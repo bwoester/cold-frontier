@@ -16,11 +16,11 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | FACILITY_OPERATIONAL   | 1      | 1       | -       | -        |
 
   Scenario: Staggered completions contribute only from their completion times
-    Given the phase fixture has opening stock "ENERGY=2" and these facilities
+    Given the phase fixture has opening stock "ENERGY=4" and these facilities
       | type           | state  | build seconds | upkeep/hour | output/hour |
       | ENERGY_STORAGE | queued | 1             | ENERGY=1800 | -           |
-      | OBSERVATORY    | queued | 2             | ENERGY=1800 | -           |
-    When the colony advances through game seconds "3"
+      | OBSERVATORY    | queued | 5             | ENERGY=1800 | -           |
+    When the colony advances through game seconds "7"
     Then phase facility 1 is OPERATING
     And phase facility 2 is OPERATING
     And phase stock contains 1 ENERGY
@@ -28,10 +28,12 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | kind                   | second | subject | amounts  | eligible |
       | CONSTRUCTION_COMPLETED | 1      | 1       | -        | -        |
       | FACILITY_OPERATIONAL   | 1      | 1       | -        | -        |
-      | CONSTRUCTION_COMPLETED | 3      | 2       | -        | -        |
-      | UPKEEP_PAID            | 3      | -       | ENERGY=1 | ENERGY=2 |
-      | FACILITY_OPERATIONAL   | 3      | 2       | -        | -        |
-    When the colony advances through game seconds "4"
+      | UPKEEP_PAID            | 3      | -       | ENERGY=1 | ENERGY=4 |
+      | UPKEEP_PAID            | 5      | -       | ENERGY=1 | ENERGY=3 |
+      | CONSTRUCTION_COMPLETED | 7      | 2       | -        | -        |
+      | UPKEEP_PAID            | 7      | -       | ENERGY=1 | ENERGY=2 |
+      | FACILITY_OPERATIONAL   | 7      | 2       | -        | -        |
+    When the colony advances through game seconds "8"
     Then phase stock contains 0 ENERGY
 
   Scenario: A failed multi-resource bill retains eligible stock and fractional carry

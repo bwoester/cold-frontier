@@ -42,7 +42,6 @@ public final class ColonyEconomy {
     private final EnumMap<ResourceType, GameTime> upkeepCarry = new EnumMap<>(ResourceType.class);
     private final List<ColonyState.Facility> facilities = new ArrayList<>();
     private final TreeMap<String, ColonyState.RecipeWork> recipes = new TreeMap<>();
-    private final List<ColonyEvent> events = new ArrayList<>();
     private Map<ResourceType, Long> earned = Map.of();
     private Map<ResourceType, Long> due = Map.of();
     private UpkeepShutdownStrategy.Shortfall shortfall;
@@ -105,11 +104,6 @@ public final class ColonyEconomy {
 
     public boolean isOperating(long facilityId) {
         return facilities.stream().anyMatch(facility -> facility.id() == facilityId && facility.status() == OPERATING);
-    }
-
-    /** Events emitted by this loaded colony instance, in phase order. */
-    public List<ColonyEvent> events() {
-        return List.copyOf(events);
     }
 
     public void save() {
@@ -216,7 +210,7 @@ public final class ColonyEconomy {
         }
         var shortage = shortfall;
         var candidates = facilities.stream().filter(facility -> facility.status() != SHUT_DOWN)
-                .map(facility -> new UpkeepShutdownStrategy.Candidate(facility, data(facility.building())))
+                .map(facility -> new UpkeepShutdownStrategy.Candidate(facility, upkeepFor(facility.building())))
                 .filter(candidate -> candidate.hourlyUpkeep().amounts().keySet().stream().anyMatch(type ->
                         shortage.due().amountOf(type) > shortage.eligibleStock().getOrDefault(type, 0L)))
                 .toList();
@@ -278,12 +272,12 @@ public final class ColonyEconomy {
     private Map<ResourceType, Long> upkeepRates() {
         var rates = new EnumMap<ResourceType, Long>(ResourceType.class);
         facilities.stream().filter(facility -> facility.status() == OPERATING)
-                .forEach(facility -> data(facility.building()).amounts()
+                .forEach(facility -> upkeepFor(facility.building()).amounts()
                         .forEach((type, rate) -> rates.merge(type, rate, Math::addExact)));
         return rates;
     }
 
-    private ResourceAmounts data(Building building) {
+    private ResourceAmounts upkeepFor(Building building) {
         return buildings.data(building).upkeepPerHour();
     }
 
@@ -344,9 +338,7 @@ public final class ColonyEconomy {
 
     private void emit(GameTime time, ColonyEvent.Kind kind, String subject,
                       Map<ResourceType, Long> amounts, Map<ResourceType, Long> eligible) {
-        var event = new ColonyEvent(time, kind, subject, amounts, eligible);
-        audit.set(event);
-        events.add(event);
+        audit.set(new ColonyEvent(time, kind, subject, amounts, eligible));
     }
 
     private static String subject(ColonyState.Facility facility) {

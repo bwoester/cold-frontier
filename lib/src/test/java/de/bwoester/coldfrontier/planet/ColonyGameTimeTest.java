@@ -41,8 +41,8 @@ class ColonyGameTimeTest {
             assertEquals(openingEnergy == 1, colony.isOperating(2));
             assertEquals(openingEnergy == 1 ? List.of(PRODUCTION, CONSTRUCTION_COMPLETED, UPKEEP_PAID, FACILITY_OPERATIONAL)
                             : List.of(PRODUCTION, CONSTRUCTION_COMPLETED, UPKEEP_SHORTFALL, SHUTDOWN),
-                    colony.events().stream().map(ColonyEvent::kind).toList());
-            assertTrue(colony.events().stream().allMatch(event -> event.time().equals(time)));
+                    simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
+            assertTrue(simulation.colonyEvents().stream().allMatch(event -> event.time().equals(time)));
         }
     }
 
@@ -60,7 +60,7 @@ class ColonyGameTimeTest {
         assertEquals(0, simulation.account().getBalance().amountOf(ICE));
         assertEquals(0, simulation.account().getBalance().amountOf(WATER));
         assertEquals(List.of(RECIPE_STARTED, UPKEEP_SHORTFALL, SHUTDOWN),
-                colony.events().stream().map(ColonyEvent::kind).toList());
+                simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
     }
 
     @Test
@@ -77,11 +77,11 @@ class ColonyGameTimeTest {
         subdivided.coordinator().advanceTo(wholeIron);
         subdivided.coordinator().advanceTo(wholeIron);
 
-        var outcomes = direct.planet().colony().events();
+        var outcomes = direct.colonyEvents();
         assertEquals(List.of(CONSTRUCTION_COMPLETED, FACILITY_OPERATIONAL, PRODUCTION),
                 outcomes.stream().map(ColonyEvent::kind).toList());
         assertEquals(List.of(completion, completion, wholeIron), outcomes.stream().map(ColonyEvent::time).toList());
-        assertEquals(outcomes, subdivided.planet().colony().events());
+        assertEquals(outcomes, subdivided.colonyEvents());
         assertEquals(direct.planet().colony().state(), subdivided.planet().colony().state());
         assertEquals(direct.account().getBalance(), subdivided.account().getBalance());
         assertEquals(1, direct.account().getBalance().amountOf(IRON));

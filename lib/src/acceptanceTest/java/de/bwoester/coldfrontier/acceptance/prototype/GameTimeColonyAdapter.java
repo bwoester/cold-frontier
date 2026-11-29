@@ -85,7 +85,7 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
 
     @Override
     public List<Audit> audit() {
-        return simulation.planet().colony().events().stream().map(event -> {
+        return simulation.colonyEvents().stream().map(event -> {
             long nanos = event.time().numerator().divideAndRemainder(event.time().denominator())[0].longValueExact();
             if (!event.time().equals(GameTime.of(nanos))) {
                 throw new IllegalStateException("Scenario requires whole-nanosecond audit times");

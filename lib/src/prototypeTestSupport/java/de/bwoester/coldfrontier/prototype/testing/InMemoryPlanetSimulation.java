@@ -32,13 +32,14 @@ import de.bwoester.coldfrontier.production.ProductionService;
 
 import java.time.Duration;
 import java.util.ArrayDeque;
+import java.util.List;
 import java.util.Map;
 
 public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, PlanetAccount account,
                                        UserAccount userAccount, BuildingService buildingService,
                                        ProgressService progressService,
                                        Value<ResourceSetMsg> remainder,
-                                       Value<Long> tick, GameTimeCoordinator coordinator, InputService input) {
+                                       Value<Long> tick, GameTimeCoordinator coordinator, InMemoryDataAccess data) {
     public static InMemoryPlanetSimulation create(Duration tickDuration, BuildingDataProvider buildings,
                                                   Map<Building, Long> completedBuildings,
                                                   PlanetResourceSetMsg initialBalance, ResourceSetMsg initialRemainder) {
@@ -80,7 +81,12 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
         var coordinator = new GameTimeCoordinator(values.get(GameTime.class, "game-time"), GameTime.ZERO);
         coordinator.add(planet);
         return new InMemoryPlanetSimulation(ticker, planet, account, userAccount, buildingService, progress,
-                remainder, tick, coordinator, input);
+                remainder, tick, coordinator, data);
+    }
+
+    public List<ColonyEvent> colonyEvents() {
+        return data.getData().stream().map(entry -> entry.event().payload())
+                .filter(ColonyEvent.class::isInstance).map(ColonyEvent.class::cast).toList();
     }
 
     public Duration gameTime() {
