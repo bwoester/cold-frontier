@@ -47,6 +47,55 @@ class ColonyGameTimeTest {
     }
 
     @Test
+    void failedPlayerActionLeavesEarnedWorkSettledAtItsOriginalTime() {
+        var simulation = create(Map.of(ENERGY, 2L), Map.of(Building.IRON_MINE, 1L),
+                Map.of(Building.IRON_MINE, facility(1, Map.of(ENERGY, 3600L), Map.of(IRON, 3600L))));
+        var coordinator = simulation.coordinator();
+        var first = GameTime.of(Duration.ofSeconds(1));
+        var second = GameTime.of(Duration.ofSeconds(2));
+        var failure = new IllegalStateException("Player action failed");
+        var laterFailure = new IllegalArgumentException("Another player action failed");
+        List<Long> observedIron = new ArrayList<>();
+        coordinator.schedulePlayerAction(first, () -> { throw failure; });
+        coordinator.schedulePlayerAction(first,
+                () -> observedIron.add(simulation.account().getBalance().amountOf(IRON)));
+        coordinator.schedulePlayerAction(first, () -> { throw laterFailure; });
+
+        assertSame(failure, assertThrows(IllegalStateException.class, () -> coordinator.advanceTo(second)));
+        assertEquals(List.of(laterFailure), List.of(failure.getSuppressed()));
+        assertEquals(first, coordinator.now());
+        assertEquals(List.of(0L), observedIron);
+        assertEquals(1, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(1, simulation.account().getBalance().amountOf(ENERGY));
+
+        coordinator.advanceTo(second);
+        assertEquals(2, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(0, simulation.account().getBalance().amountOf(ENERGY));
+        assertEquals(List.of(0L), observedIron);
+        var events = simulation.colonyEvents();
+        assertEquals(List.of(PRODUCTION, UPKEEP_PAID, PRODUCTION, UPKEEP_PAID),
+                events.stream().map(ColonyEvent::kind).toList());
+        assertEquals(List.of(first, first, second, second), events.stream().map(ColonyEvent::time).toList());
+    }
+
+    @Test
+    void failedOpeningSystemInputPreventsSkippingAnUnsettledBoundary() {
+        var simulation = create(Map.of(), Map.of(Building.IRON_MINE, 1L),
+                Map.of(Building.IRON_MINE, facility(1, Map.of(), Map.of(IRON, 3600L))));
+        var coordinator = simulation.coordinator();
+        var first = GameTime.of(Duration.ofSeconds(1));
+        var second = GameTime.of(Duration.ofSeconds(2));
+        var failure = new IllegalStateException("System input failed");
+        coordinator.scheduleSystemInput(first, () -> { throw failure; });
+
+        assertSame(failure, assertThrows(IllegalStateException.class, () -> coordinator.advanceTo(second)));
+        assertThrows(IllegalStateException.class, () -> coordinator.advanceTo(second));
+        assertEquals(first, coordinator.now());
+        assertEquals(0, simulation.account().getBalance().amountOf(IRON));
+        assertTrue(simulation.colonyEvents().isEmpty());
+    }
+
+    @Test
     void fundedRecipeKeepsProgressWhenItsLastContributorShutsDown() {
         var simulation = create(Map.of(ICE, 1L), Map.of(Building.STEEL_MILL, 1L),
                 Map.of(Building.STEEL_MILL, facility(1, Map.of(ENERGY, 3600L), Map.of())));

@@ -32,6 +32,7 @@ public final class GameTimeCoordinator {
     private GameTime now;
     private boolean opened;
     private boolean processing;
+    private boolean interruptedAdvance;
 
     /**
      * Restores the game clock from storage or uses the supplied starting time.
@@ -82,7 +83,10 @@ public final class GameTimeCoordinator {
     /**
      * Queues a player action so it sees opening system changes and the stock
      * available before earned output is credited. Actions at the same time run in
-     * registration order. The callback queue is held in memory.
+     * registration order. If an action throws a runtime exception, the other
+     * actions and phases at that time still run. The coordinator reports the
+     * failure after saving the boundary. Callbacks are responsible for keeping
+     * their own changes consistent on failure. The queue is held in memory.
      *
      * @param time absolute game time before its phases have opened
      * @param action work to perform in the player phase
@@ -105,7 +109,8 @@ public final class GameTimeCoordinator {
      * exact game nanoseconds delegates scheduling to {@link #advanceTo(GameTime)}.
      *
      * @param target time measured from game time zero
-     * @throws IllegalArgumentException if the target precedes the clock or phases are running
+     * @throws IllegalArgumentException if the target precedes the clock or an advance is running
+     * @see #advanceTo(GameTime)
      */
     public synchronized void advanceTo(Duration target) {
         advanceTo(GameTime.of(target));
@@ -118,18 +123,47 @@ public final class GameTimeCoordinator {
      * another set of phases. The initial opening and queued legacy player inputs
      * are processed at the current clock before advancing elapsed work.
      *
+     * <p>For example, if a player action throws at the first production event,
+     * that event and any due upkeep are settled before the failure is reported.
+     * A subsequent advance starts from the settled time. A failure outside
+     * player callbacks can leave the advance incomplete and prevents this
+     * coordinator from advancing again.
+     *
      * @param target absolute time in game nanoseconds, including fractional nanoseconds
-     * @throws IllegalArgumentException if the target precedes the clock or phases are running
+     * @throws IllegalArgumentException if the target precedes the clock or an advance is running
+     * @throws IllegalStateException if an earlier advance was left incomplete
+     * @throws RuntimeException the first player callback failure after settlement, with later failures suppressed
      */
     public synchronized void advanceTo(GameTime target) {
         if (processing || target.compareTo(now) < 0) {
-            throw new IllegalArgumentException("Cannot advance backwards or during a gameplay phase");
+            throw new IllegalArgumentException("Cannot advance backwards or during an advance");
         }
+        if (interruptedAdvance) {
+            throw new IllegalStateException("Cannot continue after an incomplete advance");
+        }
+
+        RuntimeException actionFailure;
+        processing = true;
+        try {
+            actionFailure = advanceUntil(target);
+        } catch (RuntimeException | Error failure) {
+            interruptedAdvance = true;
+            throw failure;
+        } finally {
+            processing = false;
+        }
+        if (actionFailure != null) {
+            throw actionFailure;
+        }
+    }
+
+    private RuntimeException advanceUntil(GameTime target) {
         // Legacy commands without effective times enter at the current time when submitted.
+        RuntimeException actionFailure = null;
         if (!opened || planets.stream().anyMatch(Planet::hasPendingPlayerInput)) {
-            processBoundary(now);
+            actionFailure = processBoundary(now);
         }
-        while (now.compareTo(target) < 0) {
+        while (actionFailure == null && now.compareTo(target) < 0) {
             GameTime boundary = inputs.isEmpty() ? null : inputs.firstKey();
             for (Planet planet : planets) {
                 var change = planet.colony().nextChange().map(now::add);
@@ -142,9 +176,10 @@ public final class GameTimeCoordinator {
                 save();
             } else {
                 advanceElapsed(boundary);
-                processBoundary(boundary);
+                actionFailure = processBoundary(boundary);
             }
         }
+        return actionFailure;
     }
 
     private void advanceElapsed(GameTime end) {
@@ -153,25 +188,38 @@ public final class GameTimeCoordinator {
         now = end;
     }
 
-    private void processBoundary(GameTime time) {
-        processing = true;
-        try {
-            BoundaryInputs due = inputs.remove(time);
-            if (due != null) {
-                due.system().forEach(Runnable::run);
-                due.player().forEach(Runnable::run);
-            }
-            planets.forEach(Planet::handleInput);
-            planets.forEach(planet -> planet.colony().settleEarnedWork(time));
-            planets.forEach(planet -> planet.colony().settleSupply(time));
-            planets.forEach(planet -> planet.colony().applyShortfall(time));
-            planets.forEach(Planet::handleQueuedUnits);
-            planets.forEach(planet -> planet.colony().activateWork(time));
-            opened = true;
-            save();
-        } finally {
-            processing = false;
+    private RuntimeException processBoundary(GameTime time) {
+        BoundaryInputs due = inputs.remove(time);
+        RuntimeException actionFailure = null;
+        if (due != null) {
+            due.system().forEach(Runnable::run);
+            actionFailure = runPlayerActions(due.player());
         }
+        planets.forEach(Planet::handleInput);
+        planets.forEach(planet -> planet.colony().settleEarnedWork(time));
+        planets.forEach(planet -> planet.colony().settleSupply(time));
+        planets.forEach(planet -> planet.colony().applyShortfall(time));
+        planets.forEach(Planet::handleQueuedUnits);
+        planets.forEach(planet -> planet.colony().activateWork(time));
+        save();
+        opened = true;
+        return actionFailure;
+    }
+
+    private static RuntimeException runPlayerActions(List<Runnable> actions) {
+        RuntimeException firstFailure = null;
+        for (Runnable action : actions) {
+            try {
+                action.run();
+            } catch (RuntimeException failure) {
+                if (firstFailure == null) {
+                    firstFailure = failure;
+                } else if (firstFailure != failure) {
+                    firstFailure.addSuppressed(failure);
+                }
+            }
+        }
+        return firstFailure;
     }
 
     private void save() {
