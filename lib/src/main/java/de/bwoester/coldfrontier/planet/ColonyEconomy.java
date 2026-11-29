@@ -251,20 +251,9 @@ public final class ColonyEconomy {
         if (earned.isEmpty()) {
             return;
         }
-        var committed = earned;
-        if (!transaction("Colony production", committed, TransactionMsg.TransactionType.INCOME)) {
-            // A legacy negative net rate must not prevent other earned output being credited.
-            var income = new EnumMap<ResourceType, Long>(ResourceType.class);
-            committed.forEach((type, amount) -> {
-                if (amount > 0) {
-                    income.put(type, amount);
-                }
-            });
-            post("Colony production", income, TransactionMsg.TransactionType.INCOME);
-            committed = income;
-        }
-        if (!committed.isEmpty()) {
-            emit(time, PRODUCTION, "", committed, Map.of());
+        // Legacy signed production posts output and consumption together, as in the tick path.
+        if (transaction("Colony production", earned, TransactionMsg.TransactionType.INCOME)) {
+            emit(time, PRODUCTION, "", earned, Map.of());
         }
         earned = Map.of();
     }

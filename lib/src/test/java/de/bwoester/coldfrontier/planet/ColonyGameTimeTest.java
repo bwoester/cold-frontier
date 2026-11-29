@@ -5,6 +5,7 @@ import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
+import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
 import de.bwoester.coldfrontier.production.recipe.RecipeProcessing;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
@@ -93,6 +94,20 @@ class ColonyGameTimeTest {
         assertEquals(first, coordinator.now());
         assertEquals(0, simulation.account().getBalance().amountOf(IRON));
         assertTrue(simulation.colonyEvents().isEmpty());
+    }
+
+    @Test
+    void legacyMineOnlyCreditsIronWhenItsEnergyConsumptionCanBeBooked() {
+        var simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
+                new StaticBuildingDataProvider(), Map.of(Building.IRON_MINE, 1L),
+                new PlanetResourceSetMsg(Map.of(ENERGY, 1L)), ResourceSetMsg.createDefault());
+
+        simulation.coordinator().advanceTo(Duration.ofSeconds(2));
+
+        assertEquals(1, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(0, simulation.account().getBalance().amountOf(ENERGY));
+        assertEquals(List.of(GameTime.of(Duration.ofSeconds(1))),
+                simulation.colonyEvents().stream().map(ColonyEvent::time).toList());
     }
 
     @Test
