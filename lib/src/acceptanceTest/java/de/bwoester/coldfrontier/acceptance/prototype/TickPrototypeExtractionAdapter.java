@@ -19,6 +19,7 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
     private static final BigDecimal REMAINDER_DENOMINATOR = BigDecimal.valueOf(Duration.ofHours(1).toNanos());
 
     private InMemoryPlanetSimulation simulation;
+    private Duration gameTime;
     private long storageCapacity;
 
     @Override
@@ -40,6 +41,7 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
         if (!fixture.startTime().isZero()) {
             throw new IllegalArgumentException("The prototype fixture starts at game time zero");
         }
+        gameTime = Duration.ZERO;
         storageCapacity = fixture.storageCapacity();
         BuildingMsg mine = new BuildingMsg(Building.IRON_MINE.toString(), buildTimeSeconds, ResourceSetMsg.createDefault(),
                 ironOnly(fixture.ironPerHour()));
@@ -53,7 +55,8 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
 
     @Override
     public void advanceTo(Duration gameTime) {
-        simulation.ticker().advanceTo(gameTime);
+        simulation.coordinator().advanceTo(gameTime);
+        this.gameTime = gameTime;
     }
 
     @Override
@@ -63,9 +66,12 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
         if (available >= storageCapacity) {
             throw new IllegalStateException("The prototype adapter only supports non-binding iron storage limits");
         }
-        long numerator = simulation.remainder().get().planetResources().amountOf(IRON);
-        BigDecimal retained = BigDecimal.valueOf(numerator).divide(REMAINDER_DENOMINATOR);
-        return new IronState(simulation.gameTime(), available, retained);
+        var carry = simulation.planet().colony().state().productionCarry()
+                .getOrDefault(IRON, de.bwoester.coldfrontier.time.GameTime.ZERO);
+        BigDecimal retained = new BigDecimal(carry.numerator()).divide(
+                new BigDecimal(carry.denominator()), java.math.MathContext.DECIMAL128);
+        return new IronState(gameTime, available, retained);
+
     }
 
     @Override

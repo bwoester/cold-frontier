@@ -1,6 +1,11 @@
 package de.bwoester.coldfrontier.prototype.testing;
 
 import de.bwoester.coldfrontier.TickCoordinator;
+import de.bwoester.coldfrontier.GameTimeCoordinator;
+import de.bwoester.coldfrontier.planet.ColonyEvent;
+import de.bwoester.coldfrontier.planet.ColonyState;
+import de.bwoester.coldfrontier.planet.UpkeepShutdownStrategy;
+import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.accounting.AccountingService;
 import de.bwoester.coldfrontier.accounting.Ledger;
 import de.bwoester.coldfrontier.accounting.PlanetAccount;
@@ -33,7 +38,7 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
                                        UserAccount userAccount, BuildingService buildingService,
                                        ProgressService progressService,
                                        Value<ResourceSetMsg> remainder,
-                                       Value<Long> tick) {
+                                       Value<Long> tick, GameTimeCoordinator coordinator, InputService input) {
     public static InMemoryPlanetSimulation create(Duration tickDuration, BuildingDataProvider buildings,
                                                   Map<Building, Long> completedBuildings,
                                                   PlanetResourceSetMsg initialBalance, ResourceSetMsg initialRemainder) {
@@ -70,8 +75,12 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
                 new PlanetMsg(planetId, null, null, null, null)),
                 input, buildingService, accounting, new ProductionService(buildings, tickDuration), remainder, progress);
         ticker.add(planet);
+        planet.enableGameTime(values.get(ColonyState.class, "colony-state"),
+                values.get(ColonyEvent.class, "colony-events"), UpkeepShutdownStrategy.newestFirst());
+        var coordinator = new GameTimeCoordinator(values.get(GameTime.class, "game-time"), GameTime.ZERO);
+        coordinator.add(planet);
         return new InMemoryPlanetSimulation(ticker, planet, account, userAccount, buildingService, progress,
-                remainder, tick);
+                remainder, tick, coordinator, input);
     }
 
     public Duration gameTime() {

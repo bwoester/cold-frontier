@@ -4,6 +4,8 @@ import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.data.Value;
+import de.bwoester.coldfrontier.time.GameTime;
+import de.bwoester.coldfrontier.time.Progression;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -77,7 +79,7 @@ public class ProgressService {
     public boolean hasBuildingInProgress() {
         ProgressMsg latest = progressLog.get();
         // Check if there's a latest progress message that is not completed
-        return latest != null && latest.progress() < 1.0;
+        return latest != null && !isComplete(latest);
     }
 
     /**
@@ -148,6 +150,37 @@ public class ProgressService {
         }
     }
 
+    /** Remaining continuous construction work. Legacy saves begin at their recorded fraction. */
+    public Optional<GameTime> nextCompletion() {
+        return currentConstruction().flatMap(progress -> constructionWork(progress).nextWhole());
+    }
+
+    public void advanceConstruction(GameTime elapsed) {
+        currentConstruction().ifPresent(progress -> {
+            var work = constructionWork(progress).advance(elapsed);
+            GameTime completed = work.whole() == 0 ? work.carry() : GameTime.ONE;
+            progressLog.set(new CreateBuildingProgressMsg(progress.building(), progress.timeToBuildMultiplier(),
+                    completed.fraction(), false, completed));
+        });
+    }
+
+    private Optional<CreateBuildingProgressMsg> currentConstruction() {
+        return progressLog.get() instanceof CreateBuildingProgressMsg building && !building.consumed()
+                ? Optional.of(building) : Optional.empty();
+    }
+
+    private Progression constructionWork(CreateBuildingProgressMsg progress) {
+        long seconds = buildingDataProvider.getData(progress.building()).buildTimeSeconds();
+        GameTime duration = GameTime.of(Duration.ofSeconds(seconds))
+                .multiply(GameTime.of(BigDecimal.valueOf(progress.timeToBuildMultiplier())));
+        if (duration.signum() <= 0) {
+            throw new IllegalStateException("Construction duration must be positive");
+        }
+        GameTime carry = progress.exactProgress() == null
+                ? GameTime.of(BigDecimal.valueOf(progress.progress())) : progress.exactProgress();
+        return new Progression(carry, GameTime.ONE.divide(duration));
+    }
+
     /**
      * Retrieves and marks as consumed any completed building.
      * <p>
@@ -172,7 +205,7 @@ public class ProgressService {
         }
 
         // If the latest message represents a completed building that hasn't been consumed yet
-        if (latest.progress() >= 1.0 && !latest.consumed() && latest instanceof CreateBuildingProgressMsg buildingProgress) {
+        if (isComplete(latest) && !latest.consumed() && latest instanceof CreateBuildingProgressMsg buildingProgress) {
             // Mark the building as consumed in the event log
             CreateBuildingProgressMsg consumedMsg = new CreateBuildingProgressMsg(
                     buildingProgress.building(),
@@ -188,4 +221,11 @@ public class ProgressService {
 
         return Optional.empty();
     }
+    private static boolean isComplete(ProgressMsg progress) {
+        if (progress instanceof CreateBuildingProgressMsg building && building.exactProgress() != null) {
+            return building.exactProgress().compareTo(GameTime.ONE) >= 0;
+        }
+        return progress.progress() >= 1.0;
+    }
+
 }

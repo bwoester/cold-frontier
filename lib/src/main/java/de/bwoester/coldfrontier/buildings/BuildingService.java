@@ -21,6 +21,14 @@ public class BuildingService {
         this.buildingDataProvider = buildingDataProvider;
     }
 
+    public boolean hasQueuedConstruction() {
+        return !constructionQueue.get().queuedBuildings().isEmpty();
+    }
+
+    public BuildingMsg data(Building building) {
+        return buildingDataProvider.getData(building);
+    }
+
     public BuildingCountersMsg getBuildings() {
         return buildings.get();
     }

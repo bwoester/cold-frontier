@@ -40,13 +40,14 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
         var completedBuildings = buildings.isEmpty() ? Map.<Building, Long>of() : Map.of(Building.SOLAR_POWER_PLANT, 1L);
         simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
                 buildings::get, completedBuildings, PlanetResourceSetMsg.fromResourceAmounts(stock), initialRemainder);
-        simulation.planet().initializeRecipeProcessing(
-                new RecipeProcessing(recipe, fixture.waterPerHour(), Map.of(WATER, fixture.waterStorage())));
+        simulation.planet().colony().registerRecipe("water",
+                new RecipeProcessing(recipe, fixture.waterPerHour(), Map.of(WATER, fixture.waterStorage())), null);
+        simulation.coordinator().advanceTo(Duration.ZERO);
     }
 
     @Override
     public void advanceTo(Duration gameTime) {
-        simulation.ticker().advanceTo(gameTime);
+        simulation.coordinator().advanceTo(gameTime);
     }
 
     private static ResourceSetMsg energyOnly(long energy) {
@@ -55,9 +56,9 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
 
     @Override
     public WaterState readState() {
-        var state = simulation.planet().recipeState();
-        var stock = state.stock();
+        var work = simulation.planet().colony().state().recipes().getFirst().progress();
+        var stock = simulation.account().getBalance();
         return new WaterState(stock.amountOf(ICE), stock.amountOf(ENERGY), stock.amountOf(WATER),
-                state.progressFraction());
+                work == null ? java.util.OptionalDouble.empty() : java.util.OptionalDouble.of(work.fraction()));
     }
 }

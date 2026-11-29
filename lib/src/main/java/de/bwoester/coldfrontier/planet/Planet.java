@@ -39,6 +39,27 @@ public class Planet implements TickComponent {
     private RecipeProcessing recipeProcessing;
     private OptionalLong completedRecipeWork = OptionalLong.empty();
 
+    private ColonyEconomy colony;
+
+    public ColonyEconomy enableGameTime(Value<ColonyState> state, Value<ColonyEvent> audit,
+                                       UpkeepShutdownStrategy shutdownStrategy) {
+        if (colony != null) {
+            throw new IllegalStateException("Game-time colony is already enabled");
+        }
+        colony = new ColonyEconomy(planetData.get().id(), buildingService, progressService, productionService,
+                accountingService, productionRemainder.get(), state, audit, shutdownStrategy);
+        return colony;
+    }
+
+    public ColonyEconomy colony() {
+        return java.util.Objects.requireNonNull(colony, "Game-time colony has not been enabled");
+    }
+
+    public boolean hasPendingPlayerInput() {
+        return inputService.hasNewInput(CreateBuildingInputMsg.class,
+                input -> input.planetId().equals(planetData.get().id()));
+    }
+
     /** Configures the prepared planet's recipe and starts the first operation at game time zero if supplied. */
     public void initializeRecipeProcessing(RecipeProcessing processing) {
         if (recipeProcessing != null) {

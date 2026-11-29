@@ -38,6 +38,10 @@ public class InputService {
         add(inputMsg, newInput);
     }
 
+    public synchronized <T extends InputMsg> boolean hasNewInput(Class<T> type, Predicate<T> predicate) {
+        return !find(type, predicate, newInput).isEmpty();
+    }
+
     /**
      * Moves matching {@link InputMsg}s from NEW to STARTED.
      *

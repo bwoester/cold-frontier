@@ -1,6 +1,7 @@
 package de.bwoester.coldfrontier.progress;
 
 import de.bwoester.coldfrontier.buildings.Building;
+import de.bwoester.coldfrontier.time.GameTime;
 
 /**
  * Progress message for tracking building construction.
@@ -17,9 +18,14 @@ public record CreateBuildingProgressMsg(
     Building building, 
     double timeToBuildMultiplier, 
     double progress, 
-    boolean consumed
+    boolean consumed,
+    GameTime exactProgress
 ) implements ProgressMsg {
     
+    public CreateBuildingProgressMsg(Building building, double multiplier, double progress, boolean consumed) {
+        this(building, multiplier, progress, consumed, null);
+    }
+
     /**
      * Creates a new building progress message with unconsumed status.
      * 

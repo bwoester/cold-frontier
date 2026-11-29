@@ -11,7 +11,11 @@ import de.bwoester.coldfrontier.data.Value;
 import de.bwoester.coldfrontier.data.ValuesUtil;
 import de.bwoester.coldfrontier.input.InputQueueMsg;
 import de.bwoester.coldfrontier.input.InputService;
+import de.bwoester.coldfrontier.planet.ColonyEvent;
+import de.bwoester.coldfrontier.planet.ColonyState;
 import de.bwoester.coldfrontier.planet.Planet;
+import de.bwoester.coldfrontier.planet.UpkeepShutdownStrategy;
+import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.planet.PlanetMsg;
 import de.bwoester.coldfrontier.planet.PlanetService;
 import de.bwoester.coldfrontier.production.ProductionService;
@@ -32,7 +36,8 @@ public class ColdFrontier {
     private static final String TICK_DURATION_PROPERTY = "cold-frontier.tick-duration";
     private final ValuesUtil valuesUtil;
     private final PlayerLedgerRepo playerLedgerRepo;
-    private final TickCoordinator tickCoordinator;
+    private final GameTimeCoordinator gameTime;
+    private final Duration legacyTickDuration;
     private final UserService userService;
     private final PlanetService planetService;
 
@@ -52,13 +57,18 @@ public class ColdFrontier {
     private ColdFrontier(Duration tickDuration) {
         valuesUtil = ValuesUtil.create();
         Value<Long> tick = valuesUtil.get(Long.class, "tick", 0L);
-        tickCoordinator = new TickCoordinator(tick, tickDuration);
+        if (tickDuration.isZero() || tickDuration.isNegative()) {
+            throw new IllegalArgumentException("Tick duration must be positive");
+        }
+        legacyTickDuration = tickDuration;
         // A saved tick is meaningful only with the resolution at which it was recorded.
         Duration initialDuration = tick.get() == 0 ? tickDuration : TickCoordinator.DEFAULT_TICK_DURATION;
         Value<String> savedTickDuration = valuesUtil.get(String.class, "tick-duration", initialDuration.toString());
         if (!tickDuration.equals(Duration.parse(savedTickDuration.get()))) {
             throw new IllegalArgumentException("Tick duration cannot change for an existing simulation");
         }
+        gameTime = new GameTimeCoordinator(valuesUtil.get(GameTime.class, "game-time"),
+                GameTime.of(tickDuration).multiply(GameTime.of(tick.get())));
         playerLedgerRepo = new PlayerLedgerRepo(valuesUtil);
         planetService = new PlanetService(valuesUtil);
         userService = new UserService(valuesUtil, planetService, playerLedgerRepo);
@@ -72,7 +82,7 @@ public class ColdFrontier {
     }
 
     public void advanceTo(Duration gameTime) {
-        tickCoordinator.advanceTo(gameTime);
+        this.gameTime.advanceTo(gameTime);
     }
 
     private void init() {
@@ -114,7 +124,7 @@ public class ColdFrontier {
         BuildingDataProvider buildingDataProvider = new StaticBuildingDataProvider();
         BuildingService buildingService = new BuildingService(buildings, constructionQueue, buildingDataProvider);
 
-        ProductionService productionService = new ProductionService(buildingDataProvider, tickCoordinator.tickDuration());
+        ProductionService productionService = new ProductionService(buildingDataProvider, legacyTickDuration);
 
         Value<ProgressMsg> progress = valuesUtil.get(ProgressMsg.class, Keys.Progress.building(planetId));
         ProgressService progressService = new ProgressService(progress, buildingDataProvider);
@@ -123,7 +133,10 @@ public class ColdFrontier {
                 Keys.Planet.productionRemainder(planetId), ResourceSetMsg.createDefault());
         Planet planet = new Planet(planetData, inputService, buildingService, accountingService,
                 productionService, productionRemainder, progressService);
-        tickCoordinator.add(planet);
+        String key = Keys.Planet.planet(planetId);
+        planet.enableGameTime(valuesUtil.get(ColonyState.class, key + ".colony-state"),
+                valuesUtil.get(ColonyEvent.class, key + ".colony-events"), UpkeepShutdownStrategy.newestFirst());
+        gameTime.add(planet);
     }
 
 }

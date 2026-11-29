@@ -33,6 +33,18 @@ public final class RecipeProcessing {
         });
     }
 
+    public Recipe recipe() {
+        return recipe;
+    }
+
+    public Map<ResourceType, Long> storageLimits() {
+        return storageLimits;
+    }
+
+    public long operationsPerHour() {
+        return operationsPerHour;
+    }
+
     public State initialize(ResourceAmounts openingStock) {
         storageLimits.forEach((type, limit) -> {
             if (openingStock.amountOf(type) > limit) {
