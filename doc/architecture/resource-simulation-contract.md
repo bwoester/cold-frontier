@@ -57,9 +57,9 @@ For drinking-water demand, apply the [confirmed availability rule](../game-desig
 
 ### Building-Specific Upkeep Effects
 
-The [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) apply to every building whose current state requires upkeep. Use the same payment timing and all-or-nothing withdrawal rules for each building. A failed payment shuts the affected building down at the effective shortage time. Stop its contributions to extraction and recipe processing at that boundary. End upkeep for the stopped operation and retain progress already earned. A missed payment creates no arrears. Building-specific rules govern any additional effects of the shutdown and the conditions for resuming operation.
+The [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) pool accrual by resource. Apply all-or-nothing withdrawal to the colony bill. On failure, shut down the buildings selected by the strategy at the effective shortage time. Stop its contributions to extraction and recipe processing at that boundary. End upkeep for the stopped operation and retain progress already earned. A missed payment creates no arrears. Building-specific rules govern any additional effects of the shutdown and the conditions for resuming operation.
 
-**Architecture goal.** Follow the open–closed principle for reactions to unpaid upkeep. The upkeep evaluator determines payment and reports a shortage for each affected building at its effective game time. The simulation applies the common shutdown rule. Separate domain components own the building-specific consequences and recovery. A new consequence should extend that logic without requiring a building-specific branch in the evaluator.
+**Architecture goal.** Follow the open–closed principle for reactions to unpaid upkeep. The evaluator attempts one pooled bill and reports its due amounts and eligible stock at the effective game time. A separate strategy selects eligible buildings for shutdown. The simulation applies the common shutdown rule. Separate domain components own the building-specific consequences and recovery. A new consequence should extend that logic without requiring a building-specific branch in the evaluator.
 
 The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, the orbital shipyard logic starts a controlled descent and pauses construction, while the research logic removes the facility's contribution to the player's research rate.
 
@@ -82,6 +82,8 @@ The [`TickCoordinator`](../../lib/src/main/java/de/bwoester/coldfrontier/TickCoo
 | 9 | Cleanup (`handleCleanup`) | Technical cleanup needs no domain phase. An expiry with a gameplay effect, such as the end of a bonus, needs a rule defining when it takes effect. |
 
 ### When a Separate Phase Makes Sense
+
+The [colony gameplay phase diagram](../game-design/colony-phases.md) describes the game-time sequence for the colony economy. The tick table above describes the earlier coordinator.
 
 A domain phase defines **what state subsequent game rules see at the same game time**. A separate phase makes sense when ordering groups of actions changes an observable result and can be explained as a shared rule. A suitable test compares orderings that produce different stocks, permitted actions, or domain events.
 

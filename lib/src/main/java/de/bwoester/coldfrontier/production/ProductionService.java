@@ -26,10 +26,7 @@ public class ProductionService {
     /**
      * Creates a production calculator for a fixed tick duration in game time.
      *
-     * <p>A {@link Duration} exposes whole seconds and a nanosecond adjustment. Combining
-     * them as {@code seconds * 1_000_000_000 + nanos} gives the exact tick length in
-     * nanoseconds. Using {@link BigInteger} keeps the conversion exact even if the
-     * total exceeds the range of a {@code long}.
+     * <p>The tick duration is represented exactly in game nanoseconds.
      */
     public ProductionService(BuildingDataProvider buildingDataProvider, Duration tickDuration) {
         if (tickDuration.isZero() || tickDuration.isNegative()) {

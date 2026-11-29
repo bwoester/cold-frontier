@@ -1,82 +1,66 @@
-@pending @issue-53
-Feature: Fixed upkeep is paid in whole units before operating
+Feature: Buildings accrue a pooled colony upkeep bill
   Scope: Game behavior.
-  Purpose: Specifies payments, shortages, and recovery for upkeep-dependent operation.
-  Rationale: Buildings prepay only the whole units due and accrue no upkeep during shutdown.
+  Purpose: Specifies and verifies payment, shortage, and completion timing.
+  Rationale: Operating facilities accrue each resource together and whole amounts due at one time form a single bill.
 
-  Rule: Each resource is paid when its next coverage period starts
+  Scenario: A building completes with empty stock and no charge
+    Given the phase fixture has opening stock "-" and these facilities
+      | type          | state  | build seconds | upkeep/hour | output/hour |
+      | ENERGY_STORAGE | queued | 1             | ENERGY=3600 | -           |
+    When the colony advances through game seconds "1"
+    Then phase facility 1 is OPERATING
+    And phase stock contains 0 ENERGY
+    And the colony phase audit is
+      | kind                   | second | subject | amounts | eligible |
+      | CONSTRUCTION_COMPLETED | 1      | 1       | -       | -        |
+      | FACILITY_OPERATIONAL   | 1      | 1       | -       | -        |
 
-    Scenario: Different rates renew independently and simultaneous demands are paid together
-      Given a building is due to complete at game minute 0
-      And it needs 2 units of fuel and 1 unit of energy per game hour while operational
-      And the colony has 3 units of fuel and 1 unit of energy before completion
-      And no other process changes those stocks through game minute 60
-      When the simulation advances to game minute 0
-      Then the building is operational
-      And the colony has 2 units of fuel and 0 units of energy
-      When the simulation advances to game minute 30
-      Then the building is operational
-      And the colony has 1 unit of fuel and 0 units of energy
-      When the simulation advances to game minute 59
-      Then the building is still operational
-      And the colony has 1 unit of fuel and 0 units of energy
-      When the simulation advances to game minute 60
-      Then the building is undersupplied
-      And the colony has 1 unit of fuel and 0 units of energy
-      And the upkeep audit at game minute 60 records 1 fuel and 1 energy due and no payment
+  Scenario: Staggered completions contribute only from their completion times
+    Given the phase fixture has opening stock "ENERGY=2" and these facilities
+      | type           | state  | build seconds | upkeep/hour | output/hour |
+      | ENERGY_STORAGE | queued | 1             | ENERGY=1800 | -           |
+      | OBSERVATORY    | queued | 2             | ENERGY=1800 | -           |
+    When the colony advances through game seconds "3"
+    Then phase facility 1 is OPERATING
+    And phase facility 2 is OPERATING
+    And phase stock contains 1 ENERGY
+    And the colony phase audit is
+      | kind                   | second | subject | amounts  | eligible |
+      | CONSTRUCTION_COMPLETED | 1      | 1       | -        | -        |
+      | FACILITY_OPERATIONAL   | 1      | 1       | -        | -        |
+      | CONSTRUCTION_COMPLETED | 3      | 2       | -        | -        |
+      | UPKEEP_PAID            | 3      | -       | ENERGY=1 | ENERGY=2 |
+      | FACILITY_OPERATIONAL   | 3      | 2       | -        | -        |
+    When the colony advances through game seconds "4"
+    Then phase stock contains 0 ENERGY
 
-    Scenario: A newly completed building cannot partly pay its initial upkeep
-      Given a building is due to complete at game minute 0
-      And it needs 2 units of fuel and 1 unit of energy per game hour while operational
-      And the colony has 1 unit of fuel and 0 units of energy before completion
-      And no other process changes those stocks at game minute 0
-      When the simulation advances to game minute 0
-      Then the building has completed and is undersupplied
-      And the colony has 1 unit of fuel and 0 units of energy
-      And the upkeep audit at game minute 0 records 1 fuel and 1 energy due and no payment
+  Scenario: A failed multi-resource bill retains eligible stock and fractional carry
+    Given the phase fixture has opening stock "VV4A=1" and these facilities
+      | type        | state     | build seconds | upkeep/hour                      | output/hour |
+      | OBSERVATORY | operating | 1             | ENERGY=3600,VV4A=3600,WATER=1800 | -           |
+    When the colony advances through game seconds "1,3"
+    Then phase facility 1 is SHUT_DOWN
+    And phase stock contains 1 VV4A
+    And phase upkeep retains "1/2" of WATER
+    And phase upkeep retains "0/1" of ENERGY
+    And the colony phase audit is
+      | kind             | second | subject | amounts         | eligible        |
+      | UPKEEP_SHORTFALL | 1      | -       | ENERGY=1,VV4A=1 | ENERGY=0,VV4A=1 |
+      | SHUTDOWN         | 1      | 1       | -               | -               |
 
-  Rule: Shutdown stops upkeep and does not create arrears
+  @pending @issue-53
+  Scenario: Research resumes from retained progress after its facility returns to operation
+    Given a supplied research facility has accrued 10 research points on the active topic
+    When the facility shuts down at a pooled energy shortage
+    Then its research contribution stops and the topic retains 10 research points
+    When the facility resumes operation under its research recovery rules
+    Then its contribution continues from the recovery time using the retained progress
 
-    Scenario: Research resumes from retained progress with upkeep paid only for new operation
-      Given a research facility completes at game minute 0
-      And it needs 1 unit of energy per game hour while operational
-      And it contributes 10 research points per hour when supplied
-      And the player has no other research capacity
-      And the player's active topic requires 50 research points and has 0 progress at game minute 0
-      And the colony has 1 unit of energy before the facility completes
-      And no other process changes that stock except a resupply becoming eligible for upkeep at game minute 180
-      And the resupply adds 2 units of energy
-      When the simulation advances to game minute 60
-      Then the facility is undersupplied
-      And the colony has 0 units of energy
-      And the player's research capacity is 0 research points per hour
-      And the active topic has accumulated 10 research points
-      When the simulation advances to game minute 179
-      Then the facility is still undersupplied
-      And the active topic has accumulated 10 research points
-      And the upkeep audit records no further payments or shortfalls for the facility after game minute 60
-      When the simulation advances to game minute 180
-      Then the facility is operational
-      And the colony has 1 unit of energy
-      And the upkeep audit at game minute 180 records 1 energy paid for the facility
-      And the player's research capacity is 10 research points per hour
-      And the active topic still has 10 research points
-      When the simulation advances to game minute 210
-      Then the active topic has accumulated 15 research points
-
-    Scenario: An orbital shipyard stops accruing orbital upkeep when it grounds
-      Given a shipyard is operational in orbit and its paid coverage expires at game minute 60
-      And its next payment of 1 unit of fuel is due at game minute 60
-      And its controlled descent would finish before game minute 120
-      And the colony has 0 units of fuel through game minute 60
-      And its active ship order has 40 percent progress at game minute 60 before the shortage takes effect
-      And the colony receives 2 units of fuel eligible for upkeep at game minute 120
-      And no player orders an ascent and no other process changes the fuel stock through game minute 180
-      When the simulation advances to game minute 60
-      Then the upkeep audit records a shortage effective at game minute 60 and the start of a controlled descent
-      And the ship order is paused at 40 percent progress
-      When the simulation advances to game minute 180
-      Then the shipyard is not operational in orbit
-      And the ship order is paused at 40 percent progress
-      And the colony has 2 units of fuel
-      And the upkeep audit records no further orbital upkeep payments or shortfalls after game minute 60
+  @pending @issue-53
+  Scenario: A selected orbital shipyard descends and retains ship construction progress
+    Given two shipyards are operational in orbit and the newer yard has a ship order at 40 percent
+    When a pooled fuel bill fails and the strategy selects the newer yard
+    Then the newer yard starts a controlled descent and pauses its order at 40 percent
+    And the older yard stays in orbit
+    When fuel returns and no player orders an ascent
+    Then the grounded yard accrues no orbital upkeep and its ship order stays paused
