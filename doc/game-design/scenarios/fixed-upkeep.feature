@@ -50,6 +50,22 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | UPKEEP_SHORTFALL | 1      | -       | ENERGY=1,VV4A=1 | ENERGY=0,VV4A=1 |
       | SHUTDOWN         | 1      | 1       | -               | -               |
 
+  Scenario: A newly completed building can be selected for shutdown
+    Given the phase fixture has opening stock "-" and these facilities
+      | type           | state     | build seconds | upkeep/hour | output/hour |
+      | IRON_MINE      | operating | 1             | ENERGY=3600 | IRON=3600   |
+      | OBSERVATORY    | queued    | 1             | ENERGY=3600 | -           |
+    When the colony advances through game seconds "1"
+    Then phase facility 1 is OPERATING
+    And phase facility 2 is SHUT_DOWN
+    And phase stock contains 1 IRON
+    And the colony phase audit is
+      | kind                   | second | subject | amounts  | eligible |
+      | PRODUCTION             | 1      | -       | IRON=1   | -        |
+      | CONSTRUCTION_COMPLETED | 1      | 2       | -        | -        |
+      | UPKEEP_SHORTFALL       | 1      | -       | ENERGY=1 | ENERGY=0 |
+      | SHUTDOWN               | 1      | 2       | -        | -        |
+
   @pending @issue-53
   Scenario: Research resumes from retained progress after its facility returns to operation
     Given a supplied research facility has accrued 10 research points on the active topic
