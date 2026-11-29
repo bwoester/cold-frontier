@@ -15,20 +15,14 @@ import java.util.Optional;
 import static de.bwoester.coldfrontier.TickCoordinator.DEFAULT_TICK_DURATION;
 
 /**
- * Tracks the progress of buildings on a planet.
- * <p>
- * This service maintains state information about buildings that are currently under construction
- * and provides methods to start construction, update construction progress, and retrieve completed
- * buildings. Progress information is stored in a game event log as progress messages.
- * </p>
- * <p>
- * The service ensures that building construction follows these rules:
- * <ul>
- *   <li>Only one building can be in progress at a time</li>
- *   <li>Construction progress increments based on the building's defined construction time</li>
- *   <li>Completed buildings must be retrieved before starting new construction</li>
- * </ul>
- * </p>
+ * Tracks work on the current building so a colony can register each
+ * completion once and release the construction slot for the next order.
+ * The service stores the work fraction and whether completion was consumed.
+ *
+ * <p>The game-time path predicts and advances exact completion boundaries
+ * using {@link #nextCompletion()} and {@link #advanceConstruction(GameTime)}.
+ * The tick prototype uses {@link #increaseProgress(Duration)} to advance one
+ * configured interval.
  */
 public class ProgressService {
 
@@ -73,7 +67,7 @@ public class ProgressService {
     /**
      * Checks if there is currently a building under construction.
      *
-     * @return {@code true} if a building is currently under construction (progress < 100%),
+     * @return {@code true} if a building is currently under construction (less than one whole building),
      * {@code false} otherwise
      */
     public boolean hasBuildingInProgress() {
@@ -150,11 +144,30 @@ public class ProgressService {
         }
     }
 
-    /** Remaining continuous construction work. Legacy saves begin at their recorded fraction. */
+    /**
+     * Predicts when construction reaches one whole building. The coordinator uses
+     * the result to settle completion before integrating any work at the new rates.
+     * The prediction uses the saved fraction and the base duration multiplied
+     * by the construction modifier. Older saves start at their recorded fraction.
+     *
+     * @return remaining game nanoseconds, or empty when there is no unprocessed construction
+     */
     public Optional<GameTime> nextCompletion() {
         return currentConstruction().flatMap(progress -> constructionWork(progress).nextWhole());
     }
 
+    /**
+     * Accrues construction progress for a scheduled interval. It stores an
+     * exact fraction for subsequent advances and keeps an approximate value
+     * for legacy consumers. Completion is recorded at one whole unit and
+     * can then be consumed by {@link #pollCompletedBuilding()}.
+     *
+     * <p>A three-second building at a multiplier of {@code 1.1} completes
+     * after exactly 3.3 game seconds. A checkpoint at 3 seconds preserves
+     * partial work without completing the building.
+     *
+     * @param elapsed game nanoseconds to accrue, up to the scheduled completion
+     */
     public void advanceConstruction(GameTime elapsed) {
         currentConstruction().ifPresent(progress -> {
             var work = constructionWork(progress).advance(elapsed);

@@ -3,8 +3,10 @@ package de.bwoester.coldfrontier.progress;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 /**
- * Represents a progress message for tracking the completion status of various operations.
- * This is a sealed interface with specific implementations for different types of progress.
+ * Exposes work progress to callers that need to display it or consume a
+ * completion. The persisted construction record is deserialized as
+ * {@link CreateBuildingProgressMsg}, so older saves remain readable
+ * without a type discriminator.
  */
 @JsonDeserialize(as = CreateBuildingProgressMsg.class)
 public sealed interface ProgressMsg permits CreateBuildingProgressMsg {

@@ -4,15 +4,15 @@ import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.time.GameTime;
 
 /**
- * Progress message for tracking building construction.
- * This record implements the {@link ProgressMsg} interface and provides information about 
- * a building's construction state, including the building reference, time modifiers, 
- * current progress, and whether the completed construction has been processed.
- * 
- * @param building the building being constructed
- * @param timeToBuildMultiplier a multiplier that affects the building construction time
- * @param progress the current construction progress (0.0 to 1.0 where 1.0 means complete)
- * @param consumed indicates if the completed construction has been processed
+ * Stores the queued building's construction progress. The game-time scheduler
+ * uses the exact fraction to predict completion after resuming, and legacy
+ * consumers can still read the approximate progress value.
+ *
+ * @param building building being constructed
+ * @param timeToBuildMultiplier factor applied to the base duration
+ * @param progress fraction for legacy consumers, where one means complete
+ * @param consumed whether the completed building has already been registered
+ * @param exactProgress exact fraction of one building, or {@code null} for legacy progress
  */
 public record CreateBuildingProgressMsg(
     Building building, 
@@ -22,6 +22,15 @@ public record CreateBuildingProgressMsg(
     GameTime exactProgress
 ) implements ProgressMsg {
     
+    /**
+     * Creates a construction record in the legacy progress format. Game-time
+     * advancement converts the recorded fraction when it next accrues work.
+     *
+     * @param building building being constructed
+     * @param multiplier factor applied to the base duration
+     * @param progress fraction already completed
+     * @param consumed whether the completed building has already been registered
+     */
     public CreateBuildingProgressMsg(Building building, double multiplier, double progress, boolean consumed) {
         this(building, multiplier, progress, consumed, null);
     }

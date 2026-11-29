@@ -74,6 +74,14 @@ public class ColdFrontier {
         userService = new UserService(valuesUtil, planetService, playerLedgerRepo);
     }
 
+    /**
+     * Creates the simulation, restores its game clock and loads the active
+     * players' planets and colony state.
+     *
+     * @param tickDuration the tick duration used to interpret a legacy save's clock
+     * @return the initialized simulation
+     * @throws IllegalArgumentException if the tick duration is nonpositive or conflicts with the saved duration
+     */
     public static ColdFrontier create(Duration tickDuration) {
         log.info("Creating Cold Frontier instance...");
         ColdFrontier coldFrontier = new ColdFrontier(tickDuration);
@@ -81,6 +89,13 @@ public class ColdFrontier {
         return coldFrontier;
     }
 
+    /**
+     * Runs the normal simulation path through every colony boundary due by
+     * the requested game time.
+     *
+     * @param gameTime absolute time measured from game time zero
+     * @throws IllegalArgumentException if the time precedes the current clock or phases are running
+     */
     public void advanceTo(Duration gameTime) {
         this.gameTime.advanceTo(gameTime);
     }

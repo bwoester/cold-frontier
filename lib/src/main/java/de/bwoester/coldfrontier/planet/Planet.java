@@ -41,6 +41,17 @@ public class Planet implements TickComponent {
 
     private ColonyEconomy colony;
 
+    /**
+     * Attaches the event-driven economy to the planet once. It reuses the
+     * planet's ledger, building inventory and construction queue, and loads
+     * operating progress from the supplied storage.
+     *
+     * @param state storage for exact carry and operating status
+     * @param audit destination for colony events
+     * @param shutdownStrategy policy for selecting facilities after an unpaid upkeep bill
+     * @return the economy to register with the game-time coordinator
+     * @throws IllegalStateException if the economy is already attached
+     */
     public ColonyEconomy enableGameTime(Value<ColonyState> state, Value<ColonyEvent> audit,
                                        UpkeepShutdownStrategy shutdownStrategy) {
         if (colony != null) {
@@ -51,10 +62,23 @@ public class Planet implements TickComponent {
         return colony;
     }
 
+    /**
+     * Gets the attached economy used to advance and inspect the planet at
+     * exact game times.
+     *
+     * @return the attached colony economy
+     * @throws NullPointerException if game-time coordination has not been enabled
+     */
     public ColonyEconomy colony() {
         return java.util.Objects.requireNonNull(colony, "Game-time colony has not been enabled");
     }
 
+    /**
+     * Checks for queued construction actions addressed to this planet so the
+     * game-time coordinator can open its input phase for legacy messages.
+     *
+     * @return whether this planet has a pending construction action
+     */
     public boolean hasPendingPlayerInput() {
         return inputService.hasNewInput(CreateBuildingInputMsg.class,
                 input -> input.planetId().equals(planetData.get().id()));

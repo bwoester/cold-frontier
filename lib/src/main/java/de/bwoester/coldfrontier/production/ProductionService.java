@@ -16,7 +16,10 @@ import java.util.EnumSet;
 import java.util.Map;
 
 /**
- * Calculates the production of a planet.
+ * Pools the net production rates of a planet's operating buildings. The
+ * game-time coordinator uses the pooled rate to schedule whole-unit changes.
+ * The tick prototype uses the same rate with {@link Progression} and converts
+ * the resulting carry back to its original saved numerator format.
  */
 public class ProductionService {
 
@@ -26,7 +29,12 @@ public class ProductionService {
     /**
      * Creates a production calculator for a fixed tick duration in game time.
      *
-     * <p>The tick duration is represented exactly in game nanoseconds.
+     * The duration is converted to exact game nanoseconds so subsecond ticks
+     * can contribute fractional production without rounding.
+     *
+     * @param buildingDataProvider source of building rates
+     * @param tickDuration interval used by the tick-based production method
+     * @throws IllegalArgumentException if the tick duration is nonpositive
      */
     public ProductionService(BuildingDataProvider buildingDataProvider, Duration tickDuration) {
         if (tickDuration.isZero() || tickDuration.isNegative()) {
@@ -36,7 +44,15 @@ public class ProductionService {
         nanosPerTick = GameTime.of(tickDuration);
     }
 
-    /** Calculates production and consumption for exactly one configured tick. */
+    /**
+     * Calculates the whole stock changes and retained fractions for one
+     * configured tick. It advances planetary resources and player credits
+     * separately from their respective saved fractions.
+     *
+     * @param buildingCounters buildings contributing to production during the tick
+     * @param previousRemainder signed numerators over the number of nanoseconds in one game hour
+     * @return bookable amounts and the carry to use for the next tick
+     */
     public ProductionStep calculateTickProduction(BuildingCountersMsg buildingCounters,
                                                    ResourceSetMsg previousRemainder) {
         ResourceSetMsg rate = calculateProductionPerHour(buildingCounters);
@@ -62,7 +78,14 @@ public class ProductionService {
         return new ProductionStep(wholeUnits, remainder);
     }
 
-    /** Returns the combined net production rate in resource units per game hour. */
+    /**
+     * Multiplies each building type's rate by its operating count and sums
+     * the results. Pooling before advancing time lets several buildings
+     * contribute to the same whole-unit threshold.
+     *
+     * @param buildingCounters operating building counts by type
+     * @return the combined signed rate in resource units per game hour
+     */
     public ResourceSetMsg calculateProductionPerHour(BuildingCountersMsg buildingCounters) {
         ResourceSetMsg production = ResourceSetMsg.createDefault();
         for (Map.Entry<Building, Long> counter : buildingCounters.counters().entrySet()) {
@@ -95,6 +118,9 @@ public class ProductionService {
      * That is a quarter unit. Starting from zero, the fourth tick books one iron
      * and leaves a zero remainder. A consumption rate is negative and uses the
      * same calculation.
+     *
+     * @param wholeUnits signed whole-unit stock changes
+     * @param remainder signed fractional numerators over the number of nanoseconds in one game hour
      */
     public record ProductionStep(ResourceSetMsg wholeUnits, ResourceSetMsg remainder) {
     }
