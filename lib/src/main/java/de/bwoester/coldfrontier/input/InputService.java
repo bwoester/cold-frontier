@@ -39,20 +39,6 @@ public class InputService {
     }
 
     /**
-     * Checks for pending input without moving it out of the new queue. The
-     * game-time coordinator uses this to recognize legacy player actions
-     * waiting for an input phase.
-     *
-     * @param <T> input message type
-     * @param type class of the input messages to check
-     * @param predicate additional filter for the matching input, such as planet ID
-     * @return whether a matching message is waiting
-     */
-    public synchronized <T extends InputMsg> boolean hasNewInput(Class<T> type, Predicate<T> predicate) {
-        return !find(type, predicate, newInput).isEmpty();
-    }
-
-    /**
      * Moves matching {@link InputMsg}s from NEW to STARTED.
      *
      * @param tClass    the class of input messages to handle

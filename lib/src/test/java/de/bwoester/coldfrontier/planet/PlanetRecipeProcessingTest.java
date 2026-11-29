@@ -47,7 +47,7 @@ class PlanetRecipeProcessingTest {
     void minedIceStartsTheRecipeAtTheBoundaryWithoutBackdatingWork() {
         var production = new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(ICE, 3600L)), 0);
         var simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
-                building -> new BuildingMsg(building.name(), 1, ResourceSetMsg.createDefault(), production),
+                building -> new BuildingMsg(building.name(), 1, ResourceSetMsg.createDefault(), production, ResourceAmounts.EMPTY),
                 Map.of(Building.IRON_MINE, 1L), new PlanetResourceSetMsg(Map.of(ENERGY, 2L)), ResourceSetMsg.createDefault());
         simulation.planet().initializeRecipeProcessing(new RecipeProcessing(waterRecipe, 3600, Map.of()));
         assertFalse(simulation.planet().hasRecipeInProgress());

@@ -4,6 +4,8 @@ import de.bwoester.coldfrontier.TickCoordinator;
 import de.bwoester.coldfrontier.GameTimeCoordinator;
 import de.bwoester.coldfrontier.planet.ColonyEvent;
 import de.bwoester.coldfrontier.planet.ColonyState;
+import de.bwoester.coldfrontier.planet.RecipeStartStrategy;
+import de.bwoester.coldfrontier.resources.ResourceType;
 import de.bwoester.coldfrontier.planet.UpkeepShutdownStrategy;
 import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.accounting.AccountingService;
@@ -32,6 +34,8 @@ import de.bwoester.coldfrontier.production.ProductionService;
 
 import java.time.Duration;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.TreeMap;
 import java.util.List;
 import java.util.Map;
 
@@ -43,6 +47,24 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
     public static InMemoryPlanetSimulation create(Duration tickDuration, BuildingDataProvider buildings,
                                                   Map<Building, Long> completedBuildings,
                                                   PlanetResourceSetMsg initialBalance, ResourceSetMsg initialRemainder) {
+        return create(tickDuration, buildings, completedBuildings, initialBalance, initialRemainder,
+                Map.of(), RecipeStartStrategy.stableIdOrder());
+    }
+
+    public static InMemoryPlanetSimulation createGameTime(BuildingDataProvider buildings,
+                                                           Map<Building, Long> completedBuildings,
+                                                           PlanetResourceSetMsg initialBalance,
+                                                           Map<ResourceType, GameTime> productionCarry,
+                                                           RecipeStartStrategy recipeStartStrategy) {
+        return create(TickCoordinator.DEFAULT_TICK_DURATION, buildings, completedBuildings, initialBalance,
+                ResourceSetMsg.createDefault(), productionCarry, recipeStartStrategy);
+    }
+
+    private static InMemoryPlanetSimulation create(Duration tickDuration, BuildingDataProvider buildings,
+                                                   Map<Building, Long> completedBuildings,
+                                                   PlanetResourceSetMsg initialBalance, ResourceSetMsg initialRemainder,
+                                                   Map<ResourceType, GameTime> productionCarry,
+                                                   RecipeStartStrategy recipeStartStrategy) {
         String planetId = "test-planet";
         InMemoryDataAccess data = new InMemoryDataAccess();
         InMemoryValueRepository values = new InMemoryValueRepository(data.getData(), new EventFactory(() -> 0L));
@@ -76,8 +98,18 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
                 new PlanetMsg(planetId, null, null, null, null)),
                 input, buildingService, accounting, new ProductionService(buildings, tickDuration), remainder, progress);
         ticker.add(planet);
-        planet.enableGameTime(values.get(ColonyState.class, "colony-state"),
-                values.get(ColonyEvent.class, "colony-events"), UpkeepShutdownStrategy.newestFirst());
+        var state = values.get(ColonyState.class, "colony-state");
+        if (!productionCarry.isEmpty()) {
+            var facilities = new ArrayList<ColonyState.Facility>();
+            new TreeMap<>(completedBuildings).forEach((building, count) -> {
+                for (long i = 0; i < count; i++) {
+                    facilities.add(new ColonyState.Facility(facilities.size() + 1L, building, ColonyState.Status.OPERATING));
+                }
+            });
+            state.set(new ColonyState(productionCarry, Map.of(), facilities, List.of(), Map.of(), Map.of()));
+        }
+        planet.enableGameTime(state, values.get(ColonyEvent.class, "colony-events"),
+                UpkeepShutdownStrategy.newestFirst(), recipeStartStrategy);
         var coordinator = new GameTimeCoordinator(values.get(GameTime.class, "game-time"), GameTime.ZERO);
         coordinator.add(planet);
         return new InMemoryPlanetSimulation(ticker, planet, account, userAccount, buildingService, progress,

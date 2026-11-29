@@ -9,7 +9,7 @@ import de.bwoester.coldfrontier.buildings.BuildingCountersMsg;
 import de.bwoester.coldfrontier.buildings.BuildingService;
 import de.bwoester.coldfrontier.data.Value;
 import de.bwoester.coldfrontier.production.ProductionService;
-import de.bwoester.coldfrontier.production.recipe.RecipeProcessing;
+import de.bwoester.coldfrontier.production.recipe.Recipe;
 import de.bwoester.coldfrontier.progress.ProgressService;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.resources.ResourceType;
@@ -18,6 +18,9 @@ import de.bwoester.coldfrontier.time.Progression;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -50,34 +53,36 @@ public final class ColonyEconomy {
     private final Value<ColonyState> savedState;
     private final Value<ColonyEvent> audit;
     private final UpkeepShutdownStrategy shutdownStrategy;
+    private final RecipeStartStrategy recipeStartStrategy;
     private final EnumMap<ResourceType, GameTime> productionCarry = new EnumMap<>(ResourceType.class);
     private final EnumMap<ResourceType, GameTime> upkeepCarry = new EnumMap<>(ResourceType.class);
     private final List<ColonyState.Facility> facilities = new ArrayList<>();
     private final TreeMap<String, ColonyState.RecipeWork> recipes = new TreeMap<>();
+    private final Map<String, Long> recipeRates = new HashMap<>();
+    private final EnumMap<ResourceType, Long> storageLimits = new EnumMap<>(ResourceType.class);
     private Map<ResourceType, Long> earned = Map.of();
     private Map<ResourceType, Long> due = Map.of();
     private UpkeepShutdownStrategy.Shortfall shortfall;
     private long drinkingWater;
 
     /**
-     * Loads the colony's operating snapshot. For an older save, restores the
-     * production carry from its hourly numerator and assigns stable IDs to
-     * completed buildings in building-type order.
+     * Loads the colony's operating snapshot. For a new colony, assigns stable
+     * IDs to completed buildings in building-type order.
      *
      * @param planetId planet whose ledger holds colony stock
      * @param buildings source of facility definitions and completed building counts
      * @param construction service that measures and completes building work
      * @param production calculator for operating facilities' production rates
      * @param accounting service that posts stock transactions
-     * @param legacyRemainder signed production numerators used if no operating snapshot exists
      * @param savedState storage for the colony snapshot
      * @param audit destination for timestamped gameplay outcomes
      * @param shutdownStrategy policy for selecting facilities after a pooled bill fails
+     * @param recipeStartStrategy policy for ordering recipes competing for stock
      */
     public ColonyEconomy(String planetId, BuildingService buildings, ProgressService construction,
-                         ProductionService production, AccountingService accounting, ResourceSetMsg legacyRemainder,
+                         ProductionService production, AccountingService accounting,
                          Value<ColonyState> savedState, Value<ColonyEvent> audit,
-                         UpkeepShutdownStrategy shutdownStrategy) {
+                         UpkeepShutdownStrategy shutdownStrategy, RecipeStartStrategy recipeStartStrategy) {
         this.planetId = planetId;
         this.buildings = buildings;
         this.construction = construction;
@@ -86,15 +91,16 @@ public final class ColonyEconomy {
         this.savedState = savedState;
         this.audit = audit;
         this.shutdownStrategy = shutdownStrategy;
+        this.recipeStartStrategy = recipeStartStrategy;
         if (savedState.isPresent()) {
             ColonyState state = savedState.get();
             productionCarry.putAll(state.productionCarry());
             upkeepCarry.putAll(state.upkeepCarry());
             facilities.addAll(state.facilities());
             state.recipes().forEach(recipe -> recipes.put(recipe.id(), recipe));
+            recipeRates.putAll(state.recipeRates());
+            storageLimits.putAll(state.storageLimits());
         } else {
-            legacyRemainder.planetResources().amounts().forEach(this::loadLegacyCarry);
-            loadLegacyCarry(CREDITS, legacyRemainder.credits());
             new TreeMap<>(buildings.getBuildings().counters()).forEach((building, count) -> {
                 for (long i = 0; i < count; i++) {
                     addFacility(building, OPERATING);
@@ -103,28 +109,57 @@ public final class ColonyEconomy {
         }
     }
 
-    private void loadLegacyCarry(ResourceType type, long numerator) {
-        if (numerator != 0) {
-            productionCarry.put(type, GameTime.of(numerator).divide(GameTime.HOUR));
+    /**
+     * Registers a recipe and its initial rate. Eligible recipes compete for
+     * stock under the configured start strategy after residents and upkeep are served.
+     *
+     * @param id unique colony-local recipe ID
+     * @param recipe inputs and outputs for one operation
+     * @param contributors facility type providing capacity, or {@code null} for a colony-wide rate
+     * @param hourlyRate operations per game hour per contributor or for the whole colony
+     * @throws IllegalArgumentException if the ID is already registered or the rate is negative
+     */
+    public void registerRecipe(String id, Recipe recipe, Building contributors, long hourlyRate) {
+        requireNonnegative(hourlyRate);
+        if (recipes.putIfAbsent(id, new ColonyState.RecipeWork(id, recipe, contributors, null)) != null) {
+            throw new IllegalArgumentException("Recipe already registered: " + id);
+        }
+        recipeRates.put(id, hourlyRate);
+    }
+
+    /**
+     * Changes a registered recipe's rate at the current boundary. Work already
+     * earned is retained. For example, setting the rate to zero pauses the funded
+     * unit and a later positive rate resumes from its saved progress.
+     *
+     * @param id the registered recipe
+     * @param hourlyRate new operations per game hour per contributor or for the whole colony
+     * @throws IllegalArgumentException if the ID is unknown or the rate is negative
+     */
+    public void setRecipeRate(String id, long hourlyRate) {
+        requireNonnegative(hourlyRate);
+        if (recipeRates.replace(id, hourlyRate) == null) {
+            throw new IllegalArgumentException("Unknown recipe: " + id);
         }
     }
 
     /**
-     * Registers one shared operation for a recipe. The colony starts the first
-     * unit when the recipe has capacity and can prepay its inputs. Use a stable
-     * ID because competing recipe starts are evaluated in ID order.
+     * Sets a colony storage limit used when crediting recipe output. Call at a
+     * gameplay boundary so output finishing there uses the limit visible in its
+     * settlement phase. The limit does not withdraw existing stock.
      *
-     * @param id unique recipe ID within the colony
-     * @param processing recipe definition, hourly capacity and output storage limits
-     * @param contributors facility type whose operating instances each contribute
-     *         the configured rate, or {@code null} to use that rate for the colony
-     * @throws IllegalArgumentException if the recipe ID is already registered
+     * @param resource the constrained output resource
+     * @param limit maximum whole units the colony can hold
+     * @throws IllegalArgumentException if the limit is negative
      */
-    public void registerRecipe(String id, RecipeProcessing processing, Building contributors) {
-        var recipe = new ColonyState.RecipeWork(id, processing.recipe(), processing.storageLimits(),
-                contributors, processing.operationsPerHour(), null);
-        if (recipes.putIfAbsent(id, recipe) != null) {
-            throw new IllegalArgumentException("Recipe already registered: " + id);
+    public void setStorageLimit(ResourceType resource, long limit) {
+        requireNonnegative(limit);
+        storageLimits.put(resource, limit);
+    }
+
+    private static void requireNonnegative(long value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("Rate or storage limit must be nonnegative");
         }
     }
 
@@ -151,7 +186,8 @@ public final class ColonyEconomy {
      * @return the current operating snapshot
      */
     public ColonyState state() {
-        return new ColonyState(productionCarry, upkeepCarry, facilities, List.copyOf(recipes.values()));
+        return new ColonyState(productionCarry, upkeepCarry, facilities, List.copyOf(recipes.values()),
+                recipeRates, storageLimits);
     }
 
     /**
@@ -233,7 +269,7 @@ public final class ColonyEconomy {
                 return recipe;
             }
             var before = stock();
-            var after = before.credit(recipe.recipe().outputs(), recipe.storageLimits());
+            var after = before.credit(recipe.recipe().outputs(), storageLimits);
             var credited = PlanetResourceSetMsg.fromResourceAmounts(after)
                     .subtract(PlanetResourceSetMsg.fromResourceAmounts(before)).amounts();
             post("Recipe output", credited, TransactionMsg.TransactionType.INCOME);
@@ -251,7 +287,7 @@ public final class ColonyEconomy {
         if (earned.isEmpty()) {
             return;
         }
-        // Legacy signed production posts output and consumption together, as in the tick path.
+        // Book signed production and its consumption together.
         if (transaction("Colony production", earned, TransactionMsg.TransactionType.INCOME)) {
             emit(time, PRODUCTION, "", earned, Map.of());
         }
@@ -340,18 +376,32 @@ public final class ColonyEconomy {
             emit(time, FACILITY_OPERATIONAL, subject(facility), Map.of(), Map.of());
             return facility.withStatus(OPERATING);
         });
-        recipes.replaceAll((id, recipe) -> {
-            if (recipe.progress() != null || recipeCapacity(recipe) == 0) {
-                return recipe;
-            }
+        if (recipes.isEmpty()) {
+            return;
+        }
+        var openingStock = stock();
+        var candidates = recipes.values().stream()
+                .filter(recipe -> recipe.progress() == null)
+                .map(recipe -> new RecipeStartStrategy.Candidate(recipe.id(), recipe.recipe(), recipeCapacity(recipe)))
+                .filter(candidate -> candidate.capacity() > 0 && openingStock.withdraw(candidate.recipe().inputs()).isPresent())
+                .toList();
+        if (candidates.isEmpty()) {
+            return;
+        }
+        var order = recipeStartStrategy.order(openingStock, candidates);
+        var eligibleIds = candidates.stream().map(RecipeStartStrategy.Candidate::id).toList();
+        if (order.size() != eligibleIds.size() || !new HashSet<>(order).equals(Set.copyOf(eligibleIds))) {
+            throw new IllegalStateException("Recipe start strategy must order each eligible recipe exactly once");
+        }
+        for (String id : order) {
+            var recipe = recipes.get(id);
             var inputs = recipe.recipe().inputs();
-            if (stock().withdraw(inputs).isEmpty()) {
-                return recipe;
+            if (stock().withdraw(inputs).isPresent()) {
+                post("Recipe inputs", inputs.amounts(), TransactionMsg.TransactionType.EXPENSE);
+                emit(time, RECIPE_STARTED, id, inputs.amounts(), Map.of());
+                recipes.put(id, recipe.withProgress(GameTime.ZERO));
             }
-            post("Recipe inputs", inputs.amounts(), TransactionMsg.TransactionType.EXPENSE);
-            emit(time, RECIPE_STARTED, id, inputs.amounts(), Map.of());
-            return recipe.withProgress(GameTime.ZERO);
-        });
+        }
     }
 
     private ColonyState.Facility addFacility(Building building, ColonyState.Status status) {
@@ -387,11 +437,11 @@ public final class ColonyEconomy {
 
     private long recipeCapacity(ColonyState.RecipeWork recipe) {
         if (recipe.contributors() == null) {
-            return recipe.hourlyRate();
+            return recipeRates.get(recipe.id());
         }
         long count = facilities.stream().filter(facility -> facility.building() == recipe.contributors()
                 && facility.status() == OPERATING).count();
-        return Math.multiplyExact(count, recipe.hourlyRate());
+        return Math.multiplyExact(count, recipeRates.get(recipe.id()));
     }
 
     private Progression recipeProgress(ColonyState.RecipeWork recipe) {

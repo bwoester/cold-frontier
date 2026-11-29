@@ -32,9 +32,11 @@ flowchart TD
 - Newly completed water can satisfy demand immediately. Residents have first
   claim before upkeep or cooling. Upkeep can use any eligible output that remains.
 - New recipe starts can use any remaining whole units, including another recipe's
-  output. If two ready recipes compete for the same inputs, the prototype
-  evaluates them in stable recipe ID order. Prepay each whole recipe together
-  when it starts. Its work begins at zero at the current game time.
+  output. When ready recipes compete for inputs, the recipe start strategy
+  orders the attempts. The first strategy uses stable recipe ID order.
+  Each start checks and prepays its inputs against the remaining stock.
+  Funded work uses the colony's current rate over each interval and credits
+  output against the storage limit in effect at completion.
 
 **Delivery follow-up.** Evaluate moving finished transfers to **Settle earned
 work** under [#36](https://github.com/bwoester/cold-frontier/issues/36).

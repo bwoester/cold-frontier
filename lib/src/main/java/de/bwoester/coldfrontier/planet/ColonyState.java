@@ -17,9 +17,12 @@ import java.util.Map;
  * @param upkeepCarry accrued fractional upkeep by resource, including resources with zero current rate
  * @param facilities completed facilities in stable ID order
  * @param recipes registered recipes and any funded operation in progress
+ * @param recipeRates current operations per game hour per contributor or colony-wide
+ * @param storageLimits current colony stock caps applied when crediting recipe output
  */
 public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<ResourceType, GameTime> upkeepCarry,
-                          List<Facility> facilities, List<RecipeWork> recipes) {
+                          List<Facility> facilities, List<RecipeWork> recipes,
+                          Map<String, Long> recipeRates, Map<ResourceType, Long> storageLimits) {
     /**
      * Copies the snapshot collections so later phase changes cannot change this snapshot.
      */
@@ -28,6 +31,8 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
         upkeepCarry = Map.copyOf(upkeepCarry);
         facilities = List.copyOf(facilities);
         recipes = List.copyOf(recipes);
+        recipeRates = Map.copyOf(recipeRates);
+        storageLimits = Map.copyOf(storageLimits);
     }
 
     /**
@@ -66,19 +71,16 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
     }
 
     /**
-     * A recipe's shared capacity configuration and saved work. A null progress
+     * A recipe's definition and saved work. A null progress
      * means a unit still needs funding. Zero progress means ingredients have
      * already been committed and work can begin as soon as capacity is available.
      *
      * @param id stable ID used to order recipes competing for stock
      * @param recipe inputs and outputs of a single unit
-     * @param storageLimits maximum stock by constrained output resource
      * @param contributors facility type contributing capacity, or {@code null} for a colony-wide rate
-     * @param hourlyRate units per game hour per operating contributor, or for the whole colony
      * @param progress exact funded work toward one operation, or {@code null}
      */
-    public record RecipeWork(String id, Recipe recipe, Map<ResourceType, Long> storageLimits,
-                             Building contributors, long hourlyRate, GameTime progress) {
+    public record RecipeWork(String id, Recipe recipe, Building contributors, GameTime progress) {
         /**
          * Records a progress change without changing the recipe's configuration.
          *
@@ -86,7 +88,7 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
          * @return the updated recipe work record
          */
         public RecipeWork withProgress(GameTime next) {
-            return new RecipeWork(id, recipe, storageLimits, contributors, hourlyRate, next);
+            return new RecipeWork(id, recipe, contributors, next);
         }
     }
 }

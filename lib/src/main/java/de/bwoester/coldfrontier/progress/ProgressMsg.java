@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 /**
  * Exposes work progress to callers that need to display it or consume a
  * completion. The persisted construction record is deserialized as
- * {@link CreateBuildingProgressMsg}, so older saves remain readable
- * without a type discriminator.
+ * {@link CreateBuildingProgressMsg}, the concrete work record used by the
+ * construction service.
  */
 @JsonDeserialize(as = CreateBuildingProgressMsg.class)
 public sealed interface ProgressMsg permits CreateBuildingProgressMsg {

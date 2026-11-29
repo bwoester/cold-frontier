@@ -7,7 +7,6 @@ import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
-import de.bwoester.coldfrontier.production.recipe.RecipeProcessing;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.resources.ResourceType;
@@ -44,7 +43,7 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
     @Override
     public void registerRecipe(String id, long rate, Map<String, Long> inputs, Map<String, Long> outputs) {
         var recipe = new Recipe(new ResourceAmounts(resourceAmounts(inputs)), new ResourceAmounts(resourceAmounts(outputs)));
-        simulation.planet().colony().registerRecipe(id, new RecipeProcessing(recipe, rate, Map.of()), null);
+        simulation.planet().colony().registerRecipe(id, recipe, null, rate);
     }
 
     @Override

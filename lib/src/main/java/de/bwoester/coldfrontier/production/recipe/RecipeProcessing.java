@@ -10,11 +10,9 @@ import java.util.OptionalDouble;
 import java.util.OptionalLong;
 
 /**
- * Defines a prepaid recipe, its processing rate and its output limits.
- * The event-driven economy uses this configuration to schedule shared
- * recipe work alongside other stock changes. The tick prototype also
- * uses it directly to withdraw ingredients, advance one funded operation
- * and credit its output to a prepared stock.
+ * Runs prepaid recipe operations against prepared stock in the tick
+ * prototype. This processor owns fixed rates and limits for those ticks.
+ * The game-time colony reads its current rates and storage at each boundary.
  */
 public final class RecipeProcessing {
     private static final long WORK_PER_OPERATION = Duration.ofHours(1).toNanos();
@@ -25,7 +23,7 @@ public final class RecipeProcessing {
     private final Map<ResourceType, Long> storageLimits;
 
     /**
-     * Prepares a recipe configuration that can be used by either coordinator.
+     * Prepares a recipe configuration for the fixed-tick processor.
      * Capacity and storage limits are validated before the recipe can spend stock.
      *
      * @param recipe inputs and outputs of one operation
@@ -46,36 +44,6 @@ public final class RecipeProcessing {
                 throw new IllegalArgumentException("Invalid storage limit for " + type);
             }
         });
-    }
-
-    /**
-     * Gets the recipe whose inputs fund each unit and whose outputs are
-     * credited at completion.
-     *
-     * @return the configured inputs and outputs
-     */
-    public Recipe recipe() {
-        return recipe;
-    }
-
-    /**
-     * Gets the stock caps used when crediting output. Resources absent from
-     * the map have no cap.
-     *
-     * @return immutable limits by constrained resource
-     */
-    public Map<ResourceType, Long> storageLimits() {
-        return storageLimits;
-    }
-
-    /**
-     * Gets the configured rate used by the scheduler to predict a funded
-     * unit's completion time.
-     *
-     * @return operations per game hour at the configured capacity
-     */
-    public long operationsPerHour() {
-        return operationsPerHour;
     }
 
     /**

@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.production;
 
+import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.buildings.Building;
@@ -44,8 +45,8 @@ class ProductionServiceTest {
         ResourceSetMsg productionA = new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(ENERGY, 1L)), 1);
         ResourceSetMsg productionB = new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(ENERGY, -2L, IRON, 2L)), 2);
 
-        BuildingMsg buildingMsgA = new BuildingMsg(Building.SOLAR_CELL.toString(), 1, ResourceSetMsg.createDefault(), productionA);
-        BuildingMsg buildingMsgB = new BuildingMsg(Building.IRON_MINE.toString(), 1, ResourceSetMsg.createDefault(), productionB);
+        BuildingMsg buildingMsgA = new BuildingMsg(Building.SOLAR_CELL.toString(), 1, ResourceSetMsg.createDefault(), productionA, ResourceAmounts.EMPTY);
+        BuildingMsg buildingMsgB = new BuildingMsg(Building.IRON_MINE.toString(), 1, ResourceSetMsg.createDefault(), productionB, ResourceAmounts.EMPTY);
 
         // Mock building data provider
         when(buildingDataProvider.getData(buildingA)).thenReturn(buildingMsgA);
@@ -82,7 +83,7 @@ class ProductionServiceTest {
         Building building = Building.IRON_MINE;
         ResourceSetMsg hourlyRate = new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 3L, ENERGY, -3L, ICE, 3L)), 0);
         when(buildingDataProvider.getData(building)).thenReturn(
-                new BuildingMsg(building.toString(), 2, ResourceSetMsg.createDefault(), hourlyRate));
+                new BuildingMsg(building.toString(), 2, ResourceSetMsg.createDefault(), hourlyRate, ResourceAmounts.EMPTY));
         BuildingCountersMsg buildings = new BuildingCountersMsg(Map.of(building, 1L));
         ResourceSetMsg remainder = ResourceSetMsg.createDefault();
         for (int tick = 1; tick < 1200; tick++) {

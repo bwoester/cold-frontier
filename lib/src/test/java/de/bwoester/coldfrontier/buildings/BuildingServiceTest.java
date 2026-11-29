@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.buildings;
 
+import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.TestValues;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
@@ -54,8 +55,7 @@ class BuildingServiceTest {
                 Building.IRON_MINE.toString(),
                 1,
                 IRON_MINE_COSTS,
-                ResourceSetMsg.createDefault()
-        ));
+                ResourceSetMsg.createDefault(), ResourceAmounts.EMPTY));
     }
 
     @AfterEach

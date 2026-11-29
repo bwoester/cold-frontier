@@ -7,7 +7,6 @@ import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
-import de.bwoester.coldfrontier.production.recipe.RecipeProcessing;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.resources.ResourceType;
@@ -16,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -115,9 +115,9 @@ class ColonyGameTimeTest {
         var simulation = create(Map.of(ICE, 1L), Map.of(Building.STEEL_MILL, 1L),
                 Map.of(Building.STEEL_MILL, facility(1, Map.of(ENERGY, 3600L), Map.of())));
         var colony = simulation.planet().colony();
-        colony.registerRecipe("water", new RecipeProcessing(
+        colony.registerRecipe("water",
                 new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L))),
-                1800, Map.of()), Building.STEEL_MILL);
+                Building.STEEL_MILL, 1800);
         simulation.coordinator().advanceTo(Duration.ofSeconds(3));
 
         assertEquals(GameTime.ONE.divide(GameTime.of(2)), colony.state().recipes().getFirst().progress());
@@ -125,6 +125,47 @@ class ColonyGameTimeTest {
         assertEquals(0, simulation.account().getBalance().amountOf(WATER));
         assertEquals(List.of(RECIPE_STARTED, UPKEEP_SHORTFALL, SHUTDOWN),
                 simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
+    }
+
+    @Test
+    void fundedRecipeUsesCurrentCapacityAndStorageAtDifferentBoundaries() {
+        var simulation = create(Map.of(ICE, 1L), Map.of(), Map.of());
+        var colony = simulation.planet().colony();
+        var coordinator = simulation.coordinator();
+        colony.registerRecipe("water", new Recipe(new ResourceAmounts(Map.of(ICE, 1L)),
+                new ResourceAmounts(Map.of(WATER, 2L))), null, 900);
+        colony.setStorageLimit(WATER, 2);
+        var first = GameTime.of(Duration.ofSeconds(2));
+        var second = GameTime.of(Duration.ofSeconds(3));
+        coordinator.schedulePlayerAction(first, () -> colony.setRecipeRate("water", 1800));
+        coordinator.scheduleSystemInput(second, () -> colony.setStorageLimit(WATER, 1));
+
+        coordinator.advanceTo(first);
+        assertEquals(GameTime.ONE.divide(GameTime.of(2)), colony.state().recipes().getFirst().progress());
+        coordinator.advanceTo(second);
+
+        assertEquals(0, simulation.account().getBalance().amountOf(ICE));
+        assertEquals(1, simulation.account().getBalance().amountOf(WATER));
+        assertEquals(List.of(RECIPE_STARTED, RECIPE_COMPLETED), simulation.colonyEvents().stream()
+                .map(ColonyEvent::kind).toList());
+        assertEquals(second, simulation.colonyEvents().getLast().time());
+        assertEquals(Map.of(WATER, 1L), simulation.colonyEvents().getLast().amounts());
+    }
+
+    @Test
+    void recipeStartStrategyCanChooseWhichRecipeGetsTheLastInput() {
+        var simulation = InMemoryPlanetSimulation.createGameTime(new StaticBuildingDataProvider(), Map.of(),
+                new PlanetResourceSetMsg(Map.of(ICE, 1L)), Map.of(), (stock, candidates) ->
+                        candidates.stream().map(RecipeStartStrategy.Candidate::id).sorted(Comparator.reverseOrder()).toList());
+        var colony = simulation.planet().colony();
+        var inputs = new ResourceAmounts(Map.of(ICE, 1L));
+        colony.registerRecipe("a-water", new Recipe(inputs, new ResourceAmounts(Map.of(WATER, 1L))), null, 3600);
+        colony.registerRecipe("b-iron", new Recipe(inputs, new ResourceAmounts(Map.of(IRON, 1L))), null, 3600);
+
+        simulation.coordinator().advanceTo(Duration.ofSeconds(1));
+        assertEquals(1, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(0, simulation.account().getBalance().amountOf(WATER));
+        assertEquals(List.of("b-iron", "b-iron"), simulation.colonyEvents().stream().map(ColonyEvent::subject).toList());
     }
 
     @Test

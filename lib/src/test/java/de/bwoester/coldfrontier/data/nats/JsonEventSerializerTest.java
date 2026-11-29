@@ -65,23 +65,18 @@ class JsonEventSerializerTest {
         var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
         var state = new ColonyState(Map.of(IRON, exact), Map.of(ENERGY, exact),
                 List.of(new ColonyState.Facility(1, Building.IRON_MINE, ColonyState.Status.SHUT_DOWN)),
-                List.of(new ColonyState.RecipeWork("water", recipe, Map.of(), Building.STEEL_MILL, 7, exact)));
+                List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact)),
+                Map.of("water", 7L), Map.of(WATER, 12L));
         var event = new Event<>(0, state);
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
     }
 
     @Test
-    void constructionProgressReadsLegacyJsonAndRetainsExactProgress() throws Exception {
+    void constructionProgressRetainsExactProgress() throws Exception {
         var serializer = new JsonEventSerializer<>(mapper, ProgressMsg.class);
-        byte[] storedJson = """
-                {"tick":1,"payload":{"building":"IRON_MINE","timeToBuildMultiplier":1.1,
-                 "progress":0.5,"consumed":false}}
-                """.getBytes(StandardCharsets.UTF_8);
-        assertEquals(new Event<>(1, new CreateBuildingProgressMsg(Building.IRON_MINE, 1.1, 0.5)),
-                serializer.deserialize(storedJson));
         var exact = GameTime.ONE.divide(GameTime.of(7));
         Event<ProgressMsg> event = new Event<>(1,
-                new CreateBuildingProgressMsg(Building.IRON_MINE, 1.1, exact.fraction(), false, exact));
+                new CreateBuildingProgressMsg(Building.IRON_MINE, 1.1, exact, false));
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
     }
 

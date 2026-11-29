@@ -1,17 +1,17 @@
 package de.bwoester.coldfrontier.acceptance.prototype;
 
-import de.bwoester.coldfrontier.TickCoordinator;
+import de.bwoester.coldfrontier.planet.RecipeStartStrategy;
+import de.bwoester.coldfrontier.resources.ResourceType;
+import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.acceptance.WaterProcessingTestEngine;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
-import de.bwoester.coldfrontier.production.recipe.RecipeProcessing;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 
-import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.Map;
 
@@ -20,8 +20,6 @@ import static de.bwoester.coldfrontier.resources.ResourceType.ICE;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 
 public final class TickPrototypeWaterProcessingAdapter implements WaterProcessingTestEngine {
-    private static final BigDecimal REMAINDER_DENOMINATOR = BigDecimal.valueOf(Duration.ofHours(1).toNanos());
-
     private InMemoryPlanetSimulation simulation;
 
     @Override
@@ -32,16 +30,16 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
         var stock = new ResourceAmounts(Map.of(ICE, fixture.ice(), ENERGY, fixture.energy(), WATER, fixture.water()));
         var buildings = fixture.powerPlant()
                 .map(plant -> Map.of(Building.SOLAR_POWER_PLANT, new BuildingMsg(Building.SOLAR_POWER_PLANT.name(),
-                        0, ResourceSetMsg.createDefault(), energyOnly(plant.energyPerHour()))))
+                        0, ResourceSetMsg.createDefault(), energyOnly(plant.energyPerHour()), ResourceAmounts.EMPTY)))
                 .orElseGet(Map::of);
-        var initialRemainder = fixture.powerPlant()
-                .map(plant -> energyOnly(plant.retainedEnergy().multiply(REMAINDER_DENOMINATOR).longValueExact()))
-                .orElseGet(ResourceSetMsg::createDefault);
+        Map<ResourceType, GameTime> productionCarry = fixture.powerPlant()
+                .map(plant -> Map.of(ENERGY, GameTime.of(plant.retainedEnergy()))).orElseGet(Map::of);
         var completedBuildings = buildings.isEmpty() ? Map.<Building, Long>of() : Map.of(Building.SOLAR_POWER_PLANT, 1L);
-        simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
-                buildings::get, completedBuildings, PlanetResourceSetMsg.fromResourceAmounts(stock), initialRemainder);
-        simulation.planet().colony().registerRecipe("water",
-                new RecipeProcessing(recipe, fixture.waterPerHour(), Map.of(WATER, fixture.waterStorage())), null);
+        simulation = InMemoryPlanetSimulation.createGameTime(buildings::get, completedBuildings,
+                PlanetResourceSetMsg.fromResourceAmounts(stock), productionCarry, RecipeStartStrategy.stableIdOrder());
+        var colony = simulation.planet().colony();
+        colony.setStorageLimit(WATER, fixture.waterStorage());
+        colony.registerRecipe("water", recipe, null, fixture.waterPerHour());
         simulation.coordinator().advanceTo(Duration.ZERO);
     }
 

@@ -120,8 +120,8 @@ public final class GameTimeCoordinator {
      * Advances through every due boundary up to and including the given time.
      * After each boundary the coordinator reads the resulting rates and schedules
      * again. At a target between events it saves elapsed progress without running
-     * another set of phases. The initial opening and queued legacy player inputs
-     * are processed at the current clock before advancing elapsed work.
+     * another set of phases. A fresh simulation processes its opening once
+     * before advancing elapsed work.
      *
      * <p>For example, if a player action throws at the first production event,
      * that event and any due upkeep are settled before the failure is reported.
@@ -158,9 +158,8 @@ public final class GameTimeCoordinator {
     }
 
     private RuntimeException advanceUntil(GameTime target) {
-        // Legacy commands without effective times enter at the current time when submitted.
         RuntimeException actionFailure = null;
-        if (!opened || planets.stream().anyMatch(Planet::hasPendingPlayerInput)) {
+        if (!opened) {
             actionFailure = processBoundary(now);
         }
         while (actionFailure == null && now.compareTo(target) < 0) {

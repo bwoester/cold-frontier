@@ -83,7 +83,7 @@ The [`TickCoordinator`](../../lib/src/main/java/de/bwoester/coldfrontier/TickCoo
 
 ### When a Separate Phase Makes Sense
 
-The [colony gameplay phase diagram](../game-design/colony-phases.md) describes the game-time sequence for the colony economy. The tick table above describes the earlier coordinator.
+The [colony gameplay phase diagram](../game-design/colony-phases.md) describes the game-time sequence for the colony economy. The tick table above describes the earlier coordinator. [#68](https://github.com/bwoester/cold-frontier/issues/68) tracks retiring the fixed-tick code.
 
 A domain phase defines **what state subsequent game rules see at the same game time**. A separate phase makes sense when ordering groups of actions changes an observable result and can be explained as a shared rule. A suitable test compares orderings that produce different stocks, permitted actions, or domain events.
 
@@ -114,3 +114,20 @@ Ordering simultaneous effects, handling chains of consequences at the same game 
 ## Mathematics of Ice Extraction
 
 [Continuous ice extraction](../game-design/continuous-ice-extraction.md) shows how to calculate a proportional extraction model directly within a valid interval and why direct and segmented advancement are mathematically equivalent. It starts with the deposit and extracted quantity. Stocks, available whole units, bottlenecks, and feedback into other mechanics still need to be evaluated together under this contract. Advancement to the next external event must still account for any intervening internal transitions.
+
+## Fleet Detection and Arrival
+
+Fleet visibility is a server-side game-flow decision. A future detection
+mechanic can predict when an approaching fleet enters scanner range from
+its arrival time and the colony's operating scanner capacity. A scanner
+capacity change requires reevaluating that prediction. Any scheduled
+detection should recheck current eligibility before publishing a result.
+When detection coincides with a change in scanner availability, the
+visibility mechanic needs a defined order relative to supply and activation.
+
+Detection can be a boundary even when stock and production rates stay the
+same. The server publishes an incoming-fleet update or notification only
+after detection. Client responses and event streams must omit hidden fleet
+data until then. An actual arrival or resolved attack is a separate boundary
+that can change colony stock. The ordering of an attack against other
+same-time changes belongs to the conflict rules.

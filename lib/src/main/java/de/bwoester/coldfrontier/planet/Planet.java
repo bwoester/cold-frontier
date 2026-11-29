@@ -49,16 +49,17 @@ public class Planet implements TickComponent {
      * @param state storage for exact carry and operating status
      * @param audit destination for colony events
      * @param shutdownStrategy policy for selecting facilities after an unpaid upkeep bill
+     * @param recipeStartStrategy policy for ordering eligible recipe starts
      * @return the economy to register with the game-time coordinator
      * @throws IllegalStateException if the economy is already attached
      */
     public ColonyEconomy enableGameTime(Value<ColonyState> state, Value<ColonyEvent> audit,
-                                       UpkeepShutdownStrategy shutdownStrategy) {
+                                       UpkeepShutdownStrategy shutdownStrategy, RecipeStartStrategy recipeStartStrategy) {
         if (colony != null) {
             throw new IllegalStateException("Game-time colony is already enabled");
         }
         colony = new ColonyEconomy(planetData.get().id(), buildingService, progressService, productionService,
-                accountingService, productionRemainder.get(), state, audit, shutdownStrategy);
+                accountingService, state, audit, shutdownStrategy, recipeStartStrategy);
         return colony;
     }
 
@@ -71,17 +72,6 @@ public class Planet implements TickComponent {
      */
     public ColonyEconomy colony() {
         return java.util.Objects.requireNonNull(colony, "Game-time colony has not been enabled");
-    }
-
-    /**
-     * Checks for queued construction actions addressed to this planet so the
-     * game-time coordinator can open its input phase for legacy messages.
-     *
-     * @return whether this planet has a pending construction action
-     */
-    public boolean hasPendingPlayerInput() {
-        return inputService.hasNewInput(CreateBuildingInputMsg.class,
-                input -> input.planetId().equals(planetData.get().id()));
     }
 
     /** Configures the prepared planet's recipe and starts the first operation at game time zero if supplied. */

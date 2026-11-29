@@ -60,7 +60,7 @@ public class ProgressService {
      */
     public void startBuilding(Building building, double timeToBuildMultiplier) {
         // Create a new progress entry with 0% progress
-        CreateBuildingProgressMsg progressMsg = new CreateBuildingProgressMsg(building, timeToBuildMultiplier, 0.0);
+        CreateBuildingProgressMsg progressMsg = new CreateBuildingProgressMsg(building, timeToBuildMultiplier, GameTime.ZERO, false);
         progressLog.set(progressMsg);
     }
 
@@ -133,11 +133,8 @@ public class ProgressService {
             // Increment the completed ticks by 1
             completedTicks++;
 
-            double newProgress = completedTicks >= totalTicksRequired
-                    ? 1.0
-                    : (double) completedTicks / totalTicksRequired;
-
-            // Create and add new progress message (still not consumed)
+            GameTime newProgress = completedTicks >= totalTicksRequired
+                    ? GameTime.ONE : GameTime.of(completedTicks).divide(GameTime.of(totalTicksRequired));
             CreateBuildingProgressMsg newProgressMsg = new CreateBuildingProgressMsg(
                     building, timeToBuildMultiplier, newProgress, false);
             progressLog.set(newProgressMsg);
@@ -148,7 +145,7 @@ public class ProgressService {
      * Predicts when construction reaches one whole building. The coordinator uses
      * the result to settle completion before integrating any work at the new rates.
      * The prediction uses the saved fraction and the base duration multiplied
-     * by the construction modifier. Older saves start at their recorded fraction.
+     * by the construction modifier.
      *
      * @return remaining game nanoseconds, or empty when there is no unprocessed construction
      */
@@ -158,8 +155,7 @@ public class ProgressService {
 
     /**
      * Accrues construction progress for a scheduled interval. It stores an
-     * exact fraction for subsequent advances and keeps an approximate value
-     * for legacy consumers. Completion is recorded at one whole unit and
+     * exact fraction for subsequent advances. Completion is recorded at one whole unit and
      * can then be consumed by {@link #pollCompletedBuilding()}.
      *
      * <p>A three-second building at a multiplier of {@code 1.1} completes
@@ -173,7 +169,7 @@ public class ProgressService {
             var work = constructionWork(progress).advance(elapsed);
             GameTime completed = work.whole() == 0 ? work.carry() : GameTime.ONE;
             progressLog.set(new CreateBuildingProgressMsg(progress.building(), progress.timeToBuildMultiplier(),
-                    completed.fraction(), false, completed));
+                    completed, false));
         });
     }
 
@@ -189,9 +185,7 @@ public class ProgressService {
         if (duration.signum() <= 0) {
             throw new IllegalStateException("Construction duration must be positive");
         }
-        GameTime carry = progress.exactProgress() == null
-                ? GameTime.of(BigDecimal.valueOf(progress.progress())) : progress.exactProgress();
-        return new Progression(carry, GameTime.ONE.divide(duration));
+        return new Progression(progress.exactProgress(), GameTime.ONE.divide(duration));
     }
 
     /**
@@ -223,7 +217,7 @@ public class ProgressService {
             CreateBuildingProgressMsg consumedMsg = new CreateBuildingProgressMsg(
                     buildingProgress.building(),
                     buildingProgress.timeToBuildMultiplier(),
-                    buildingProgress.progress(),
+                    buildingProgress.exactProgress(),
                     true // Mark as consumed
             );
             progressLog.set(consumedMsg);
@@ -235,7 +229,7 @@ public class ProgressService {
         return Optional.empty();
     }
     private static boolean isComplete(ProgressMsg progress) {
-        if (progress instanceof CreateBuildingProgressMsg building && building.exactProgress() != null) {
+        if (progress instanceof CreateBuildingProgressMsg building) {
             return building.exactProgress().compareTo(GameTime.ONE) >= 0;
         }
         return progress.progress() >= 1.0;
