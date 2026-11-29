@@ -8,7 +8,8 @@ import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.resources.ResourceType;
 
-import java.math.BigInteger;
+import de.bwoester.coldfrontier.time.GameTime;
+import de.bwoester.coldfrontier.time.Progression;
 import java.time.Duration;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -19,10 +20,7 @@ import java.util.Map;
  */
 public class ProductionService {
 
-    private static final BigInteger NANOS_PER_HOUR = BigInteger.valueOf(Duration.ofHours(1).toNanos());
-    private static final BigInteger NANOS_PER_SECOND = BigInteger.valueOf(Duration.ofSeconds(1).toNanos());
-
-    private final BigInteger nanosPerTick;
+    private final GameTime nanosPerTick;
     private final BuildingDataProvider buildingDataProvider;
 
     /**
@@ -38,8 +36,7 @@ public class ProductionService {
             throw new IllegalArgumentException("Tick duration must be positive");
         }
         this.buildingDataProvider = buildingDataProvider;
-        nanosPerTick = BigInteger.valueOf(tickDuration.getSeconds()).multiply(NANOS_PER_SECOND)
-                .add(BigInteger.valueOf(tickDuration.getNano()));
+        nanosPerTick = GameTime.of(tickDuration);
     }
 
     /** Calculates production and consumption for exactly one configured tick. */
@@ -107,11 +104,10 @@ public class ProductionService {
 
     private record ResourceDelta(long wholeUnits, long remainderNumerator) {
 
-        static ResourceDelta calculate(long unitsPerHour, BigInteger nanosPerTick, long previousNumerator) {
-            BigInteger total = BigInteger.valueOf(unitsPerHour).multiply(nanosPerTick)
-                    .add(BigInteger.valueOf(previousNumerator));
-            BigInteger[] parts = total.divideAndRemainder(NANOS_PER_HOUR);
-            return new ResourceDelta(parts[0].longValueExact(), parts[1].longValueExact());
+        static ResourceDelta calculate(long unitsPerHour, GameTime nanosPerTick, long previousNumerator) {
+            var delta = Progression.hourly(GameTime.of(previousNumerator).divide(GameTime.HOUR), unitsPerHour)
+                    .advance(nanosPerTick);
+            return new ResourceDelta(delta.whole(), delta.carry().multiply(GameTime.HOUR).whole());
         }
     }
 
