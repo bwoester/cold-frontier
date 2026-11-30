@@ -95,3 +95,37 @@ Feature: Shared processing capacity for the same recipe
       | Completion preserves the existing half-unit without retroactive production              | 3           | 0     | 0.5      | running                 |
       | Remaining work finishes with the increased capacity without restarting                  | 3, 4.5      | 1     | 0        | waiting for ingredients |
       | Crossing construction completion uses its effective time without an explicit checkpoint | 4.5         | 1     | 0        | waiting for ingredients |
+
+  Scenario Outline: An upkeep shutdown reduces shared capacity without losing funded work
+    Given the colony has 2 operational water plants at game second 0
+    And each plant can process 900 water units per hour and requires 1800 energy per hour as fixed upkeep
+    And the pool contains 1 ice and 2 energy before processing starts
+    When water processing starts at minute 0
+    And the simulation advances through game seconds "<checkpoints>"
+    Then exactly 1 plant has shut down
+    And exactly 1 plant remains operational
+    And the pool contains 0 ice and 0 energy
+    And exactly 1 ice and 2 energy have been taken for processing in total
+    And exactly 0 whole water units are available
+    And shared processing progress is <progress> water units
+    And water processing is "running"
+
+    Examples:
+      | checkpoints | progress |
+      | 1           | 0.5      |
+      | 2           | 0.75     |
+      | 0.5, 1, 2, 2 | 0.75   |
+
+  Scenario: Losing all capacity pauses a funded unit without refunding or losing progress
+    Given the colony has 1 operational water plant at game second 0
+    And each plant can process 1800 water units per hour and requires 3600 energy per hour as fixed upkeep
+    And the pool contains 1 ice and 2 energy before processing starts
+    When water processing starts at minute 0
+    And the simulation advances through game seconds "1, 3, 3"
+    Then exactly 1 plant has shut down
+    And exactly 0 plants remain operational
+    And the pool contains 0 ice and 0 energy
+    And exactly 1 ice and 2 energy have been taken for processing in total
+    And exactly 0 whole water units are available
+    And shared processing progress is 0.5 water units
+    And water processing is "paused without capacity"
