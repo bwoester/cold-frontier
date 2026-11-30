@@ -1,5 +1,7 @@
 # Colony gameplay phases
 
+**Maturity:** Main phase order decided and implemented for the current economy in #67, with acceptance and audit coverage extended in #70. Research-specific effects and delivery lifecycle remain unimplemented; delivery placement is still under review in #36.
+
 A colony advances to the earliest due action or work threshold. All phases at
 that time take zero game time. Later phases can use stock and capacity changes
 committed by earlier phases. Earned output and accrued upkeep use the rates in
@@ -28,7 +30,7 @@ flowchart TD
   bill already accrued and triggers no additional charge. Its operating effects
   become visible after supply evaluation if it stays supplied. A player action at
   that time uses the prerequisites available in the player phase. The
-  research-specific case remains in [#64](https://github.com/bwoester/cold-frontier/issues/64).
+  research-specific case is tracked in [#72](https://github.com/bwoester/cold-frontier/issues/72).
 - Newly completed water can satisfy demand immediately. Residents have first
   claim before upkeep or cooling. Upkeep can use any eligible output that remains.
 - New recipe starts can use any remaining whole units, including another recipe's
