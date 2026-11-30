@@ -1,9 +1,10 @@
 @pending @issue-27
-Feature: Delivery completion makes cargo available immediately
+Feature: Delivery completion makes cargo available during earned-work settlement
   Scope: Game behavior.
   Purpose: Specifies when successfully unloaded cargo becomes available.
   Rationale: The economy rules distinguish an ongoing unloading operation from
-  the completed transfer of cargo into the destination stockpile.
+  the completed transfer of cargo into the destination stockpile. Player actions
+  precede delivery settlement; automatic supply and new recipe starts follow it.
 
   Scenario: Completed unloading credits only the cargo that fits
     Given a transport is due to finish unloading 30 units of ice at minute 36
@@ -30,7 +31,7 @@ Feature: Delivery completion makes cargo available immediately
     And the seventh unit of water is in production
     And the advance emits no ingredient shortage for the water recipe
 
-  Scenario: A player action uses delivered ice before the water plant can use it
+  Scenario: A player action cannot spend ice delivered later in the same game time
     Given a water plant is due to finish its sixth unit of water at minute 36
     And the destination stockpile contains 5 units of water and no ice
     And starting the next unit requires 1 unit of ice and 2 units of energy
@@ -40,10 +41,28 @@ Feature: Delivery completion makes cargo available immediately
     And a player action costing 1 unit of ice is due at minute 36
     And the player action meets all other requirements and does not affect the water plant
     When the simulation advances to minute 36
-    Then the player action succeeds and consumes the delivered ice
+    Then the player action is rejected for insufficient ice
     And the stockpile contains 6 units of water and no ice
-    And the water plant cannot start the seventh unit for lack of ice
-    And the advance emits exactly one water recipe shortage at minute 36 with ice missing and sufficient energy
+    And the seventh unit of water is in production
+    And the advance emits no ingredient shortage for the water recipe
+
+  Scenario Outline: A same-time player action frees storage before unloading settles
+    Given the destination has 20 units of ice and capacity for 20 units
+    And a transport is due to finish unloading 10 units of ice at minute 36
+    And the destination is authorized to accept the delivery
+    And a player action costing 10 units of ice is due at minute 36
+    And the player action meets all other requirements
+    And no other process changes the destination ice stockpile
+    When the simulation advances through game minutes "<checkpoints>"
+    Then the player action succeeds and consumes 10 units of ice
+    And the destination ice stockpile contains 20 units
+    And none of the delivered ice remains aboard the transport
+    And exactly one delivery completion event at minute 36 records 10 units accepted and 0 units lost
+
+    Examples:
+      | checkpoints |
+      | 36          |
+      | 35,36,36    |
 
   Scenario: Cancelling unloading before completion leaves the cargo aboard
     Given a fleet is unloading 30 units of ice with completion due at minute 36
