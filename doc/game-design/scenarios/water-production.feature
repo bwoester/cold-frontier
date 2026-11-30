@@ -3,6 +3,9 @@ Feature: Water production with a limited ice stockpile
   Purpose: Specifies agreed behavior for the first resource simulation stage.
   Rationale: Stock, production progress, and the effective time of depletion
   should agree across simulation engine implementations.
+  In this fixture, ice depletion means the recipe cannot fund its next unit after
+  finishing its last prepaid unit, not the earlier withdrawal of the last ice.
+  Energy is also exhausted; the ice shortage must still be observable.
 
   Background:
     Given a planet is prepared with 6 units of ice and 0 units of water before production starts
@@ -74,5 +77,7 @@ Feature: Water production with a limited ice stockpile
     Then the advance emits no ice depletion event
     When water production advances to minute 36
     Then the advance emits exactly one ice depletion event with effective game time minute 36
+    When water production advances to minute 36
+    Then the advance emits no events
     When water production advances to minute 60
     Then the advance emits no ice depletion event
