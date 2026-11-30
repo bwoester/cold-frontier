@@ -142,19 +142,19 @@ public class WaterProductionSteps {
         assertEquals(List.of(), engine.latestAudit());
     }
 
-    @Then("the advance emits no ice depletion event")
-    public void noIceDepletion() {
-        assertEquals(List.of(), iceDepletions(engine.latestAudit()));
+    @Then("the advance emits no ingredient shortage for the water recipe")
+    public void noRecipeShortage() {
+        assertEquals(List.of(), recipeShortages(engine.latestAudit()));
     }
 
-    @Then("exactly one ice depletion event records minute {long} as its effective game time")
-    public void iceDepletionInHistory(long minute) {
-        assertIceDepletion(minute, engine.audit());
+    @Then("the audit records exactly one water recipe shortage at minute {long} with both ice and energy missing")
+    public void recipeShortageInHistory(long minute) {
+        assertRecipeShortage(minute, engine.audit());
     }
 
-    @Then("the advance emits exactly one ice depletion event with effective game time minute {long}")
-    public void iceDepletionInAdvance(long minute) {
-        assertIceDepletion(minute, engine.latestAudit());
+    @Then("the advance emits exactly one water recipe shortage at minute {long} with both ice and energy missing")
+    public void recipeShortageInAdvance(long minute) {
+        assertRecipeShortage(minute, engine.latestAudit());
     }
 
     @Then("the advance prepays the final water unit at minute {long}")
@@ -172,15 +172,13 @@ public class WaterProductionSteps {
         assertEquals(completion, engine.latestAudit().getFirst());
     }
 
-    private void assertIceDepletion(long minute, List<SimulationAudit.Audit> events) {
-        var recipeShortages = events.stream().filter(event -> event.isRecipeShortfall("water")).toList();
+    private void assertRecipeShortage(long minute, List<SimulationAudit.Audit> events) {
         assertEquals(List.of(new SimulationAudit.Audit("RECIPE_SHORTFALL", Duration.ofMinutes(minute), "water",
                 Map.of("ICE", icePerUnit, "ENERGY", energyPerUnit), Map.of("ICE", 0L, "ENERGY", 0L))),
-                recipeShortages);
+                recipeShortages(events));
     }
 
-    private static List<SimulationAudit.Audit> iceDepletions(List<SimulationAudit.Audit> events) {
-        return events.stream().filter(event -> event.isRecipeShortfall("water")
-                && event.eligible().get("ICE") < event.amounts().get("ICE")).toList();
+    private static List<SimulationAudit.Audit> recipeShortages(List<SimulationAudit.Audit> events) {
+        return events.stream().filter(event -> event.isRecipeShortfall("water")).toList();
     }
 }

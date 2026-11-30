@@ -1,11 +1,10 @@
 Feature: Water production with a limited ice stockpile
   Scope: Game behavior.
   Purpose: Specifies agreed behavior for the first resource simulation stage.
-  Rationale: Stock, production progress, and the effective time of depletion
+  Rationale: Stock, production progress, and the effective time of ingredient shortages
   should agree across simulation engine implementations.
-  In this fixture, ice depletion means the recipe cannot fund its next unit after
-  finishing its last prepaid unit, not the earlier withdrawal of the last ice.
-  Energy is also exhausted; the ice shortage must still be observable.
+  The last prepayment uses the remaining ice and energy at minute 30.
+  The recipe is short of both ingredients when it needs to fund its next unit at minute 36.
 
   Background:
     Given a planet is prepared with 6 units of ice and 0 units of water before production starts
@@ -58,25 +57,25 @@ Feature: Water production with a limited ice stockpile
     When water production advances to minute 0
     Then the advance emits no events
 
-  Scenario Outline: The ice depletion event has the same effective time across checkpoints <checkpoints>
+  Scenario Outline: The water recipe shortage has the same effective time across checkpoints <checkpoints>
     When water production advances through minutes "<checkpoints>"
-    Then exactly one ice depletion event records minute 36 as its effective game time
+    Then the audit records exactly one water recipe shortage at minute 36 with both ice and energy missing
 
     Examples:
       | checkpoints    |
       | 60             |
       | 30, 33, 36, 60 |
 
-  Scenario: The depletion event belongs to the advance that reaches it
+  Scenario: The water recipe shortage belongs to the advance that reaches it
     When water production advances to minute 30
-    Then the advance emits no ice depletion event
+    Then the advance emits no ingredient shortage for the water recipe
     And the advance prepays the final water unit at minute 30
     When water production advances to minute 33
-    Then the advance emits no ice depletion event
+    Then the advance emits no ingredient shortage for the water recipe
     When water production advances to minute 36
     Then the final water unit completes at minute 36
-    And the advance emits exactly one ice depletion event with effective game time minute 36
+    And the advance emits exactly one water recipe shortage at minute 36 with both ice and energy missing
     When water production advances to minute 36
     Then the advance emits no events
     When water production advances to minute 60
-    Then the advance emits no ice depletion event
+    Then the advance emits no ingredient shortage for the water recipe

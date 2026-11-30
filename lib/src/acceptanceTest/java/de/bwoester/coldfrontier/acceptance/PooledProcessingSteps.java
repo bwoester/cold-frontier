@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.acceptance;
 
+import de.bwoester.coldfrontier.acceptance.PooledProcessingTestEngine.Progress;
 import de.bwoester.coldfrontier.acceptance.SimulationAudit.Audit;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -46,8 +47,8 @@ public final class PooledProcessingSteps {
         energyPerUnit = energy;
     }
 
-    @Given("^(?:each plant maintains its stated operating capacity once completed|"
-            + "no processes other than the stated water production and construction change resource stocks or processing capacity)$")
+    @Given("each plant contributes its stated capacity while operational")
+    @Given("only the stated water production, construction, upkeep and shutdowns can change stocks or capacity")
     public void isolatedProcessing() {
         // Only the facilities and stock changes declared in the scenario are prepared.
     }
@@ -127,19 +128,26 @@ public final class PooledProcessingSteps {
         assertEquals(water, engine.readState().water(), "water stock");
     }
 
-    @Then("shared processing progress is {bigdecimal} water units")
-    public void progress(BigDecimal progress) {
-        assertProgress(progress, engine.readState().fundedProgress().orElse(BigDecimal.ZERO));
+    @Then("shared processing progress is {word} water units")
+    public void progress(String expected) {
+        String[] ratio = expected.split("/", 2);
+        var numerator = new BigDecimal(ratio[0]);
+        var denominator = ratio.length == 2 ? new BigDecimal(ratio[1]) : BigDecimal.ONE;
+        assertProgress(numerator, denominator, engine.readState().fundedProgress().orElse(Progress.ZERO));
     }
 
     @Then("the second water unit has started with progress of {bigdecimal} water units")
     public void secondUnit(BigDecimal progress) {
-        assertProgress(progress, engine.readState().fundedProgress().orElseThrow());
+        assertProgress(progress, BigDecimal.ONE, engine.readState().fundedProgress().orElseThrow());
         assertEquals(2, starts().size(), "number of funded units");
     }
 
-    private static void assertProgress(BigDecimal expected, BigDecimal actual) {
-        assertEquals(expected.stripTrailingZeros(), actual.stripTrailingZeros(), "shared processing progress");
+    private static void assertProgress(BigDecimal numerator, BigDecimal denominator, Progress actual) {
+        var expectedProduct = numerator.multiply(new BigDecimal(actual.denominator()));
+        var actualProduct = denominator.multiply(new BigDecimal(actual.numerator()));
+        assertTrue(expectedProduct.compareTo(actualProduct) == 0,
+                () -> "Expected progress " + numerator + "/" + denominator
+                        + " but was " + actual.numerator() + "/" + actual.denominator());
     }
 
     @Then("water processing is {string}")
@@ -153,6 +161,10 @@ public final class PooledProcessingSteps {
             case "waiting for ingredients" -> {
                 assertTrue(state.fundedProgress().isEmpty(), "no unit has been prepaid");
                 assertTrue(state.capacity() > 0, "positive operating capacity");
+                // The observed pool is eligible stock in these isolated fixtures.
+                assertTrue(state.ice() < icePerUnit || state.energy() < energyPerUnit,
+                        () -> "Expected insufficient ingredients with " + state.ice() + " ice and "
+                                + state.energy() + " energy eligible");
             }
             case "paused without capacity" -> {
                 assertTrue(state.fundedProgress().isPresent(), "the prepaid unit is retained");

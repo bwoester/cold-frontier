@@ -12,7 +12,6 @@ import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.time.GameTime;
 
-import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -72,8 +71,8 @@ public final class GameTimePooledProcessingAdapter implements PooledProcessingTe
         var stock = simulation.account().getBalance();
         return new State(stock.amountOf(WATER), stock.amountOf(ICE), stock.amountOf(ENERGY),
                 colony.operatingCount(PLANT), plant == null ? 0 : plant.shutDown(), colony.recipeCapacity(RECIPE),
-                Optional.ofNullable(work.progress()).map(progress -> new BigDecimal(progress.numerator())
-                        .divide(new BigDecimal(progress.denominator()))));
+                Optional.ofNullable(work.progress())
+                        .map(progress -> new Progress(progress.numerator(), progress.denominator())));
     }
 
     @Override

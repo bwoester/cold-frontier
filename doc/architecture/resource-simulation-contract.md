@@ -14,7 +14,7 @@ The result contains the updated state and the game time reached, along with the 
 
 Facilities advance together in the context of the colony. The caller does not specify rates or the order of individual facilities.
 
-**Waterworks example.** In the [water production acceptance case](../game-design/scenarios/water-production.feature), the depletion event belongs to the interval that reaches minute 36. A subsequent interval starting at minute 36 does not report it again.
+**Waterworks example.** In the [water production acceptance case](../game-design/scenarios/water-production.feature), the recipe ingredient shortage belongs to the interval that reaches minute 36. A subsequent interval starting at minute 36 does not report it again.
 
 ### Construction Completion, Fractions, and Availability
 
@@ -37,9 +37,9 @@ The shared operation accumulates progress in game time at its effective pooled r
 - **Minute 0:** Before production first starts, the prepared pool contains 6 ice and 0 water. On initialization, the plant withdraws 1 ice and 2 energy and starts the first unit. The initialized state at minute 0 contains 5 ice and 0 water in the pool and the first unit in progress. Advancing to the game time already reached returns that state without new events. The first unit becomes available at minute 6.
 - **Minute 30:** The fifth unit of water becomes available. The plant withdraws the last unit of ice and 2 energy for the sixth unit. The pool has no ice left.
 - **Minute 33:** The pool contains 5 water and 0 ice. The sixth unit is half finished.
-- **Minute 36:** The sixth unit of water becomes available. The plant cannot start another unit because there is no ice. The depletion event occurs at this time.
+- **Minute 36:** The sixth unit of water becomes available. The plant cannot start another unit because both ice and energy are insufficient. The recipe reports an ingredient shortage at this time.
 
-In the acceptance case, the depletion event marks the transition from active production to insufficient ingredients for the next unit. The pool reaches zero when the last ice is withdrawn at minute 30. At minute 36 both ice and energy are insufficient. What happens to inputs already withdrawn if production is canceled remains open.
+The ingredient shortage marks the failed start of the next unit. Both ingredients reach zero at minute 30 when they are withdrawn for the last funded unit. What happens to inputs already withdrawn if production is canceled remains open.
 
 ## Responsibilities When Adding Other Game Mechanics
 
@@ -104,7 +104,7 @@ Game flow coordination processes the **due command to complete unloading** at th
 
 A cancellation effective before completion stops unloading. All cargo stays with the fleet. The originally scheduled completion does not credit any cargo. The effects of combat, ship destruction, and possible cargo losses during unloading remain open. Once completion has been processed successfully, a subsequent action against the transport cannot prevent the transfer. This includes an attack in a later phase at the same game time.
 
-If ice is credited at minute 36 and at least 1 ice and 2 energy remain after player commands, the water plant starts the seventh unit as soon as the sixth finishes. No ice depletion event occurs. The [unloading completion Gherkin scenarios](../game-design/scenarios/delivery-completion.feature) test the actions taking effect together. Ordering within a group remains part of the [open question on command ordering](command-ordering.md).
+If ice is credited at minute 36 and at least 1 ice and 2 energy remain after player commands, the water plant starts the seventh unit as soon as the sixth finishes. No ingredient shortage occurs for the water recipe. The [unloading completion Gherkin scenarios](../game-design/scenarios/delivery-completion.feature) test the actions taking effect together. Ordering within a group remains part of the [open question on command ordering](command-ordering.md).
 
 ## Events from the Economy
 

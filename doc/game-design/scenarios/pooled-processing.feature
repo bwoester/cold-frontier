@@ -9,8 +9,8 @@ Feature: Shared processing capacity for the same recipe
     Given a colony starts at minute 0 with 0 water and no processing in progress
     And the water recipe requires 1 ice and 2 energy per whole unit of water
     And water storage has capacity for 100 units
-    And each plant maintains its stated operating capacity once completed
-    And no processes other than the stated water production and construction change resource stocks or processing capacity
+    And each plant contributes its stated capacity while operational
+    And only the stated water production, construction, upkeep and shutdowns can change stocks or capacity
 
   Scenario Outline: Scarce ingredients and shared capacity - <coverage>
     Given the colony has <plants> water plants each capable of <rate> water units per hour
@@ -29,6 +29,7 @@ Feature: Shared processing capacity for the same recipe
       | Two plants start with ingredients for only one output unit          | 2      | 10   | 0                  | 0     | 0        | running                 |
       | A single equivalent plant reaches half completion                   | 1      | 20   | 1.5                | 0     | 0.5      | running                 |
       | Two plants share progress without funding two separate units        | 2      | 10   | 1.5                | 0     | 0.5      | running                 |
+      | Pooled progress retains an exact third                              | 2      | 10   | 1                  | 0     | 1/3      | running                 |
       | One equivalent plant completes the funded unit                      | 1      | 20   | 3                  | 1     | 0        | waiting for ingredients |
       | Combined capacity completes the unit sooner than either plant alone | 2      | 10   | 3                  | 1     | 0        | waiting for ingredients |
       | Intermediate updates preserve progress and do not debit twice       | 2      | 10   | 0.75, 1.5, 2.25, 3 | 1     | 0        | waiting for ingredients |
