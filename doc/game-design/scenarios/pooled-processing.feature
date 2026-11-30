@@ -1,4 +1,3 @@
-@pending @issue-17
 Feature: Shared processing capacity for the same recipe
   Scope: Game behavior.
   Purpose: Specifies agreed common processing with explicit input, continuous-operation and construction cases.

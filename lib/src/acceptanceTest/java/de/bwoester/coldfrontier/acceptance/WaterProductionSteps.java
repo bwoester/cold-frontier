@@ -6,6 +6,8 @@ import io.cucumber.java.en.When;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.ServiceLoader;
 
@@ -21,11 +23,15 @@ public class WaterProductionSteps {
     private long ice;
     private long energy;
     private long water;
-    private long waterStorage;
+    private final SimulationSteps simulation;
     private long waterPerHour;
     private long icePerUnit;
     private long energyPerUnit;
     private Optional<WaterProcessingTestEngine.PowerPlantFixture> powerPlant = Optional.empty();
+
+    public WaterProductionSteps(SimulationSteps simulation) {
+        this.simulation = simulation;
+    }
 
     @Given("a planet is prepared with {long} units of ice and {long} units of water before production starts")
     public void prepareStock(long initialIce, long initialWater) {
@@ -49,11 +55,6 @@ public class WaterProductionSteps {
         energy = initialEnergy;
     }
 
-    @Given("water storage has capacity for {long} units")
-    public void setWaterStorage(long capacity) {
-        waterStorage = capacity;
-    }
-
     @Given("no other processes change these stocks")
     public void useIsolatedColony() {
         // The fixture supplies only the buildings described by the scenario.
@@ -67,7 +68,7 @@ public class WaterProductionSteps {
     @Given("the simulation is initialized at minute 0")
     public void initialize() {
         engine.initialize(new WaterProcessingTestEngine.WaterFixture(
-                ice, energy, water, waterStorage, waterPerHour, icePerUnit, energyPerUnit, powerPlant));
+                ice, energy, water, simulation.waterStorage(), waterPerHour, icePerUnit, energyPerUnit, powerPlant));
     }
 
     @Then("at minute 0 the pool contains {long} units of ice and no water")
@@ -134,5 +135,52 @@ public class WaterProductionSteps {
     @Then("the water plant is no longer producing")
     public void checkStopped() {
         assertFalse(engine.readState().unitInProgress(), "no unit of water is in progress");
+    }
+
+    @Then("the advance emits no events")
+    public void noEvents() {
+        assertEquals(List.of(), engine.latestAudit());
+    }
+
+    @Then("the advance emits no ice depletion event")
+    public void noIceDepletion() {
+        assertEquals(List.of(), iceDepletions(engine.latestAudit()));
+    }
+
+    @Then("exactly one ice depletion event records minute {long} as its effective game time")
+    public void iceDepletionInHistory(long minute) {
+        assertIceDepletion(minute, engine.audit());
+    }
+
+    @Then("the advance emits exactly one ice depletion event with effective game time minute {long}")
+    public void iceDepletionInAdvance(long minute) {
+        assertIceDepletion(minute, engine.latestAudit());
+    }
+
+    @Then("the advance prepays the final water unit at minute {long}")
+    public void finalPrepayment(long minute) {
+        var starts = engine.latestAudit().stream().filter(event -> event.kind().equals("RECIPE_STARTED")
+                && event.subject().equals("water")).toList();
+        assertEquals(new SimulationAudit.Audit("RECIPE_STARTED", Duration.ofMinutes(minute), "water",
+                Map.of("ICE", icePerUnit, "ENERGY", energyPerUnit), Map.of()), starts.getLast());
+    }
+
+    @Then("the final water unit completes at minute {long}")
+    public void finalCompletion(long minute) {
+        var completion = new SimulationAudit.Audit("RECIPE_COMPLETED", Duration.ofMinutes(minute), "water",
+                Map.of("WATER", 1L), Map.of());
+        assertEquals(completion, engine.latestAudit().getFirst());
+    }
+
+    private void assertIceDepletion(long minute, List<SimulationAudit.Audit> events) {
+        var recipeShortages = events.stream().filter(event -> event.isRecipeShortfall("water")).toList();
+        assertEquals(List.of(new SimulationAudit.Audit("RECIPE_SHORTFALL", Duration.ofMinutes(minute), "water",
+                Map.of("ICE", icePerUnit, "ENERGY", energyPerUnit), Map.of("ICE", 0L, "ENERGY", 0L))),
+                recipeShortages);
+    }
+
+    private static List<SimulationAudit.Audit> iceDepletions(List<SimulationAudit.Audit> events) {
+        return events.stream().filter(event -> event.isRecipeShortfall("water")
+                && event.eligible().get("ICE") < event.amounts().get("ICE")).toList();
     }
 }

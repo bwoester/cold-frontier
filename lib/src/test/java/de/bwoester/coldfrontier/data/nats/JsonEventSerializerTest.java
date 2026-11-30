@@ -1,6 +1,7 @@
 package de.bwoester.coldfrontier.data.nats;
 
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.data.Event;
@@ -66,10 +67,20 @@ class JsonEventSerializerTest {
         var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
         var state = new ColonyState(Map.of(IRON, exact), Map.of(ENERGY, exact),
                 Map.of(Building.IRON_MINE, new FacilityGroup(8, 2, new long[]{0, 2}, Map.of(0, exact))),
-                List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact)),
+                List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact),
+                        new ColonyState.RecipeWork("blocked", recipe, Building.STEEL_MILL, null, true)),
                 Map.of("water", 7L), Map.of(WATER, 12L));
         var event = new Event<>(0, state);
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
+    }
+
+    @Test
+    void recipeWorkWithoutASavedShortageFlagDefaultsToNoEpisode() throws Exception {
+        var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
+        var work = new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, null);
+        ObjectNode json = mapper.valueToTree(work);
+        json.remove("shortageReported");
+        assertEquals(work, mapper.treeToValue(json, ColonyState.RecipeWork.class));
     }
 
     @Test

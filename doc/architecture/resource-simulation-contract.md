@@ -39,7 +39,7 @@ The shared operation accumulates progress in game time at its effective pooled r
 - **Minute 33:** The pool contains 5 water and 0 ice. The sixth unit is half finished.
 - **Minute 36:** The sixth unit of water becomes available. The plant cannot start another unit because there is no ice. The depletion event occurs at this time.
 
-In the acceptance case, the depletion event marks the transition from active production to insufficient ice for the next unit. The pool reaches zero when the last ice is withdrawn at minute 30. What happens to inputs already withdrawn if production is canceled remains open.
+In the acceptance case, the depletion event marks the transition from active production to insufficient ingredients for the next unit. The pool reaches zero when the last ice is withdrawn at minute 30. At minute 36 both ice and energy are insufficient. What happens to inputs already withdrawn if production is canceled remains open.
 
 ## Responsibilities When Adding Other Game Mechanics
 
@@ -109,6 +109,27 @@ If ice is credited at minute 36 and at least 1 ice and 2 energy remain after pla
 ## Events from the Economy
 
 The result can report a transition handled within the economy. For example, in the waterworks scenario the recipe stops starting new units when there is no ice left for the next unit. The audit event records the effective game time.
+
+### Recipe shortage episodes
+
+During recipe activation, an unfunded recipe with positive effective capacity
+enters a shortage episode when the eligible stock cannot cover atomic prepayment.
+This can happen at initialization, when capacity becomes available, or when
+trying to start the next unit. Eligibility reflects earlier phases and the
+existing recipe start order. The event records the recipe, effective game time,
+and required and eligible quantities for every ingredient. Compare those
+quantities to identify the deficits at entry.
+
+Stock reaching zero and funded work pausing for lack of capacity are separate
+outcomes. An open shortage episode persists through changes in ingredient
+availability and temporary loss of capacity. It remains open in saved state
+until a successful start, after which a later blocked start can emit a new event.
+Older snapshots without episode state can emit at their next eligible blocked
+evaluation. The event records the original conditions for audit purposes.
+Current ingredient availability and capacity can change independently.
+
+The [restart examples](../game-design/scenarios/water-production-restart.feature)
+cover both automatic restart and the lifecycle of a shortage episode.
 
 If a transition can affect another mechanic at an earlier time, game flow coordination must account for it at that point before finalizing dependent states at later times. This also applies to feedback into the economy. A log evaluated only at the end is insufficient for this purpose.
 

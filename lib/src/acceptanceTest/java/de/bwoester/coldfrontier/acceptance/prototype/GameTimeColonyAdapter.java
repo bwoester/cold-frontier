@@ -16,10 +16,10 @@ import java.time.Duration;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 
 public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
     private InMemoryPlanetSimulation simulation;
+    private GameTimeAudit audit;
 
     @Override
     public void initialize(Map<String, Long> stock, List<Facility> facilities) {
@@ -36,6 +36,7 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
         });
         simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
                 data::get, completed, planetary(stock), ResourceSetMsg.createDefault());
+        audit = new GameTimeAudit(simulation);
         facilities.stream().filter(facility -> !facility.completed()).map(facility -> Building.valueOf(facility.type()))
                 .forEach(simulation.buildingService()::addToConstructionQueue);
     }
@@ -54,7 +55,7 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
 
     @Override
     public void advanceTo(Duration time) {
-        simulation.coordinator().advanceTo(time);
+        audit.advanceTo(time);
     }
 
     @Override
@@ -85,18 +86,6 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
         return recipe.progress() == null ? "unfunded" : fraction(recipe.progress());
     }
 
-    @Override
-    public List<Audit> audit() {
-        return simulation.colonyEvents().stream().map(event -> {
-            long nanos = event.time().numerator().divideAndRemainder(event.time().denominator())[0].longValueExact();
-            if (!event.time().equals(GameTime.of(nanos))) {
-                throw new IllegalStateException("Scenario requires whole-nanosecond audit times");
-            }
-            return new Audit(event.kind().name(), Duration.ofNanos(nanos), event.subject(),
-                    names(event.amounts()), names(event.eligibleStock()));
-        }).toList();
-    }
-
     private static String fraction(GameTime value) {
         return value.numerator() + "/" + value.denominator();
     }
@@ -111,9 +100,13 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
         return result;
     }
 
-    private static Map<String, Long> names(Map<ResourceType, Long> amounts) {
-        var result = new TreeMap<String, Long>();
-        amounts.forEach((type, amount) -> result.put(type.name(), amount));
-        return result;
+    @Override
+    public List<Audit> audit() {
+        return audit.audit();
+    }
+
+    @Override
+    public List<Audit> latestAudit() {
+        return audit.latestAudit();
     }
 }

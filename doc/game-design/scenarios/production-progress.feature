@@ -39,7 +39,6 @@ Feature: Production progress across updates and building completion
       | Direct advancement retains a remainder after a whole unit         | 30                           | 30     | 1         | 0.5      |
       | Partitioned advancement retains the same whole unit and remainder | 10, 20, 30                   | 30     | 1         | 0.5      |
 
-  @pending @issue-18
   Scenario: Repeated times preserve partial and whole production without emitting new events
     Given the test mine is already completed and operational at minute 0
     When the simulation advances to minute 10

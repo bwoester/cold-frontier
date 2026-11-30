@@ -13,6 +13,7 @@ import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 
 import static de.bwoester.coldfrontier.resources.ResourceType.ENERGY;
@@ -21,6 +22,7 @@ import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 
 public final class TickPrototypeWaterProcessingAdapter implements WaterProcessingTestEngine {
     private InMemoryPlanetSimulation simulation;
+    private GameTimeAudit audit;
 
     @Override
     public void initialize(WaterFixture fixture) {
@@ -40,12 +42,13 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
         var colony = simulation.planet().colony();
         colony.setStorageLimit(WATER, fixture.waterStorage());
         colony.registerRecipe("water", recipe, null, fixture.waterPerHour());
-        simulation.coordinator().advanceTo(Duration.ZERO);
+        audit = new GameTimeAudit(simulation);
+        audit.advanceTo(Duration.ZERO);
     }
 
     @Override
     public void advanceTo(Duration gameTime) {
-        simulation.coordinator().advanceTo(gameTime);
+        audit.advanceTo(gameTime);
     }
 
     private static ResourceSetMsg energyOnly(long energy) {
@@ -58,5 +61,14 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
         var stock = simulation.account().getBalance();
         return new WaterState(stock.amountOf(ICE), stock.amountOf(ENERGY), stock.amountOf(WATER),
                 work == null ? java.util.OptionalDouble.empty() : java.util.OptionalDouble.of(work.fraction()));
+    }
+    @Override
+    public List<Audit> audit() {
+        return audit.audit();
+    }
+
+    @Override
+    public List<Audit> latestAudit() {
+        return audit.latestAudit();
     }
 }

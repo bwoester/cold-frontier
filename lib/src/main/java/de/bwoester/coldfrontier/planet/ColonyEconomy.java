@@ -385,9 +385,10 @@ public final class ColonyEconomy {
      * Makes surviving completions operational and starts unfunded recipes that
      * have both capacity and all required inputs. The colony withdraws each
      * recipe's full ingredients from remaining stock before starting its unit
-     * at zero progress.
+     * at zero progress. When an unfunded recipe has capacity and eligible
+     * stock is insufficient, the first failed evaluation reports the shortage.
      *
-     * @param time effective game timestamp for activation and recipe starts
+     * @param time effective game timestamp for activation, starts and shortages
      */
     public void activateWork(GameTime time) {
         if (pendingBuilding != null) {
@@ -400,14 +401,30 @@ public final class ColonyEconomy {
             return;
         }
         var openingStock = stock();
-        var candidates = recipes.values().stream()
-                .filter(recipe -> recipe.progress() == null)
-                .map(recipe -> new RecipeStartStrategy.Candidate(recipe.id(), recipe.recipe(), recipeCapacity(recipe)))
-                .filter(candidate -> candidate.capacity() > 0 && openingStock.withdraw(candidate.recipe().inputs()).isPresent())
-                .toList();
-        if (candidates.isEmpty()) {
-            return;
+        var candidates = new ArrayList<RecipeStartStrategy.Candidate>();
+        var initiallyShort = new ArrayList<ColonyState.RecipeWork>();
+        for (var recipe : recipes.values()) {
+            long capacity = recipeCapacity(recipe);
+            if (recipe.progress() != null || capacity == 0) {
+                continue;
+            }
+            if (openingStock.withdraw(recipe.recipe().inputs()).isPresent()) {
+                candidates.add(new RecipeStartStrategy.Candidate(recipe.id(), recipe.recipe(), capacity));
+            } else {
+                initiallyShort.add(recipe);
+            }
         }
+        if (!candidates.isEmpty()) {
+            startRecipes(time, openingStock, List.copyOf(candidates));
+        }
+        if (!initiallyShort.isEmpty()) {
+            var remaining = stock();
+            initiallyShort.forEach(recipe -> reportRecipeShortfall(time, recipe, remaining));
+        }
+    }
+
+    private void startRecipes(GameTime time, ResourceAmounts openingStock,
+                              List<RecipeStartStrategy.Candidate> candidates) {
         var order = recipeStartStrategy.order(openingStock, candidates);
         var eligibleIds = candidates.stream().map(RecipeStartStrategy.Candidate::id).toList();
         if (order.size() != eligibleIds.size() || !new HashSet<>(order).equals(Set.copyOf(eligibleIds))) {
@@ -416,12 +433,26 @@ public final class ColonyEconomy {
         for (String id : order) {
             var recipe = recipes.get(id);
             var inputs = recipe.recipe().inputs();
-            if (stock().withdraw(inputs).isPresent()) {
+            var eligible = stock();
+            if (eligible.withdraw(inputs).isPresent()) {
                 post("Recipe inputs", inputs.amounts(), TransactionMsg.TransactionType.EXPENSE);
                 emit(time, RECIPE_STARTED, id, inputs.amounts(), Map.of());
-                recipes.put(id, recipe.withProgress(GameTime.ZERO));
+                recipes.put(id, new ColonyState.RecipeWork(id, recipe.recipe(), recipe.contributors(), GameTime.ZERO));
+            } else {
+                reportRecipeShortfall(time, recipe, eligible);
             }
         }
+    }
+
+    private void reportRecipeShortfall(GameTime time, ColonyState.RecipeWork recipe, ResourceAmounts stock) {
+        if (recipe.shortageReported()) {
+            return;
+        }
+        var required = recipe.recipe().inputs().amounts();
+        var eligible = new EnumMap<ResourceType, Long>(ResourceType.class);
+        required.keySet().forEach(type -> eligible.put(type, stock.amountOf(type)));
+        emit(time, RECIPE_SHORTFALL, recipe.id(), required, eligible);
+        recipes.put(recipe.id(), new ColonyState.RecipeWork(recipe.id(), recipe.recipe(), recipe.contributors(), null, true));
     }
 
     private Map<ResourceType, Long> productionRates() {
@@ -454,6 +485,20 @@ public final class ColonyEconomy {
 
     private ResourceAmounts upkeepFor(Building building) {
         return buildings.data(building).upkeepPerHour();
+    }
+
+    /**
+     * Reads the effective shared capacity of a registered recipe.
+     * @param id the registered recipe ID
+     * @return operations per game hour
+     * @throws IllegalArgumentException if the recipe is unknown
+     */
+    public long recipeCapacity(String id) {
+        var recipe = recipes.get(id);
+        if (recipe == null) {
+            throw new IllegalArgumentException("Unknown recipe: " + id);
+        }
+        return recipeCapacity(recipe);
     }
 
     private long recipeCapacity(ColonyState.RecipeWork recipe) {

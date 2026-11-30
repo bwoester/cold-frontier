@@ -3,6 +3,7 @@ package de.bwoester.coldfrontier.planet;
 import de.bwoester.coldfrontier.TickCoordinator;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
+import de.bwoester.coldfrontier.accounting.TransactionMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
@@ -190,10 +191,11 @@ class ColonyGameTimeTest {
 
         assertEquals(0, simulation.account().getBalance().amountOf(ICE));
         assertEquals(1, simulation.account().getBalance().amountOf(WATER));
-        assertEquals(List.of(RECIPE_STARTED, RECIPE_COMPLETED), simulation.colonyEvents().stream()
+        assertEquals(List.of(RECIPE_STARTED, RECIPE_COMPLETED, RECIPE_SHORTFALL), simulation.colonyEvents().stream()
                 .map(ColonyEvent::kind).toList());
-        assertEquals(second, simulation.colonyEvents().getLast().time());
-        assertEquals(Map.of(WATER, 1L), simulation.colonyEvents().getLast().amounts());
+        var completion = simulation.colonyEvents().get(1);
+        assertEquals(second, completion.time());
+        assertEquals(Map.of(WATER, 1L), completion.amounts());
     }
 
     @Test
@@ -209,7 +211,89 @@ class ColonyGameTimeTest {
         simulation.coordinator().advanceTo(Duration.ofSeconds(1));
         assertEquals(1, simulation.account().getBalance().amountOf(IRON));
         assertEquals(0, simulation.account().getBalance().amountOf(WATER));
-        assertEquals(List.of("b-iron", "b-iron"), simulation.colonyEvents().stream().map(ColonyEvent::subject).toList());
+        assertEquals(List.of("b-iron", "a-water", "b-iron", "b-iron"),
+                simulation.colonyEvents().stream().map(ColonyEvent::subject).toList());
+    }
+
+    @Test
+    void recipeShortfallRecordsAllIngredientsAtThePrioritizedFailedAttempt() {
+        var simulation = InMemoryPlanetSimulation.createGameTime(new StaticBuildingDataProvider(), Map.of(),
+                new PlanetResourceSetMsg(Map.of(ICE, 1L, ENERGY, 2L)), Map.of(), RecipeStartStrategy.stableIdOrder());
+        var colony = simulation.planet().colony();
+        var output = new ResourceAmounts(Map.of(WATER, 1L));
+        colony.registerRecipe("first", new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), output), null, 3600);
+        colony.registerRecipe("second", new Recipe(new ResourceAmounts(Map.of(ICE, 1L, ENERGY, 2L)), output), null, 3600);
+        colony.registerRecipe("third", new Recipe(new ResourceAmounts(Map.of(ENERGY, 2L)), output), null, 3600);
+
+        simulation.coordinator().advanceTo(GameTime.ZERO);
+
+        var events = simulation.colonyEvents();
+        assertEquals(List.of(RECIPE_STARTED, RECIPE_SHORTFALL, RECIPE_STARTED),
+                events.stream().map(ColonyEvent::kind).toList());
+        assertEquals(new ColonyEvent(GameTime.ZERO, RECIPE_SHORTFALL, "second",
+                Map.of(ICE, 1L, ENERGY, 2L), Map.of(ICE, 0L, ENERGY, 2L)), events.get(1));
+        assertEquals(0, simulation.account().getBalance().amountOf(ENERGY));
+    }
+
+    @Test
+    void unfundedRecipeReportsItsFirstShortageWhenCapacityActivates() {
+        var simulation = create(Map.of(), Map.of(), Map.of(Building.STEEL_MILL, facility(2, Map.of(), Map.of())));
+        var colony = simulation.planet().colony();
+        colony.registerRecipe("water", new Recipe(new ResourceAmounts(Map.of(ICE, 1L)),
+                new ResourceAmounts(Map.of(WATER, 1L))), Building.STEEL_MILL, 3600);
+        simulation.progressService().startBuilding(Building.STEEL_MILL, 1);
+
+        simulation.coordinator().advanceTo(Duration.ofSeconds(1));
+        assertTrue(simulation.colonyEvents().isEmpty());
+
+        var completion = GameTime.of(Duration.ofSeconds(2));
+        simulation.coordinator().advanceTo(completion);
+        var events = simulation.colonyEvents();
+        assertEquals(List.of(CONSTRUCTION_COMPLETED, FACILITY_OPERATIONAL, RECIPE_SHORTFALL),
+                events.stream().map(ColonyEvent::kind).toList());
+        assertEquals(new ColonyEvent(completion, RECIPE_SHORTFALL, "water",
+                Map.of(ICE, 1L), Map.of(ICE, 0L)), events.getLast());
+    }
+
+    @Test
+    void restoredRecipeDoesNotRepeatAShortageAndCanStartANewEpisode() {
+        var buildings = new StaticBuildingDataProvider();
+        var strategy = RecipeStartStrategy.stableIdOrder();
+        var original = InMemoryPlanetSimulation.createGameTime(buildings, Map.of(),
+                new PlanetResourceSetMsg(Map.of(ICE, 1L)), Map.of(), strategy);
+        var inputs = new ResourceAmounts(Map.of(ICE, 1L, ENERGY, 2L));
+        original.planet().colony().registerRecipe("water",
+                new Recipe(inputs, new ResourceAmounts(Map.of(WATER, 1L))), null, 3600);
+        var one = GameTime.of(Duration.ofSeconds(1));
+        var two = GameTime.of(Duration.ofSeconds(2));
+        var three = GameTime.of(Duration.ofSeconds(3));
+        var four = GameTime.of(Duration.ofSeconds(4));
+        original.coordinator().advanceTo(one);
+        assertEquals(List.of(new ColonyEvent(GameTime.ZERO, RECIPE_SHORTFALL, "water",
+                inputs.amounts(), Map.of(ICE, 1L, ENERGY, 0L))), original.colonyEvents());
+
+        var restored = original.restoreGameTime(buildings, strategy);
+        assertEquals(one, restored.coordinator().now());
+        restored.coordinator().advanceTo(one);
+        assertTrue(restored.colonyEvents().isEmpty());
+        restored.coordinator().scheduleSystemInput(two, () -> creditEnergy(restored, 1));
+        restored.coordinator().advanceTo(two);
+        assertTrue(restored.colonyEvents().isEmpty());
+        assertEquals(1, restored.account().getBalance().amountOf(ICE));
+        assertEquals(1, restored.account().getBalance().amountOf(ENERGY));
+
+        restored.coordinator().scheduleSystemInput(three, () -> creditEnergy(restored, 1));
+        restored.coordinator().advanceTo(four);
+        restored.coordinator().advanceTo(four);
+        assertEquals(List.of(new ColonyEvent(three, RECIPE_STARTED, "water", inputs.amounts(), Map.of()),
+                new ColonyEvent(four, RECIPE_COMPLETED, "water", Map.of(WATER, 1L), Map.of()),
+                new ColonyEvent(four, RECIPE_SHORTFALL, "water", inputs.amounts(), Map.of(ICE, 0L, ENERGY, 0L))),
+                restored.colonyEvents());
+    }
+
+    private static void creditEnergy(InMemoryPlanetSimulation simulation, long amount) {
+        simulation.account().executeTransaction(new TransactionMsg("Test stock credit", TransactionMsg.TransactionType.INCOME,
+                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(ENERGY, amount)), 0)));
     }
 
     @Test
