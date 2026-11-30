@@ -5,7 +5,7 @@ import java.time.Duration;
 import java.util.Optional;
 import java.util.OptionalDouble;
 
-public interface WaterProcessingTestEngine {
+public interface WaterProcessingTestEngine extends SimulationAudit {
     void initialize(WaterFixture fixture);
 
     void advanceTo(Duration gameTime);

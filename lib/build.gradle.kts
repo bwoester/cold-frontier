@@ -90,6 +90,7 @@ val acceptanceTest = testing.suites.register<JvmTestSuite>("acceptanceTest") {
         implementation(project())
         implementation(platform(libs.junit.bom))
         implementation(libs.cucumber.java)
+        implementation(libs.cucumber.picocontainer)
         implementation(libs.cucumber.junit.platform.engine)
         // Use the Gherkin parser version selected by Cucumber.
         implementation("io.cucumber:gherkin")

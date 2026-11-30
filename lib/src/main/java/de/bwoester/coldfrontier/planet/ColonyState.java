@@ -44,8 +44,21 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
      * @param recipe inputs and outputs of a single unit
      * @param contributors facility type contributing capacity, or {@code null} for a colony-wide rate
      * @param progress exact funded work toward one operation, or {@code null}
+     * @param shortageReported whether a shortage has been reported since the last successful start
      */
-    public record RecipeWork(String id, Recipe recipe, Building contributors, GameTime progress) {
+    public record RecipeWork(String id, Recipe recipe, Building contributors, GameTime progress,
+                             boolean shortageReported) {
+        /**
+         * Creates recipe work with no open shortage episode.
+         * @param id stable recipe identifier
+         * @param recipe unit inputs and outputs
+         * @param contributors facility type providing capacity, or {@code null}
+         * @param progress exact funded work, or {@code null}
+         */
+        public RecipeWork(String id, Recipe recipe, Building contributors, GameTime progress) {
+            this(id, recipe, contributors, progress, false);
+        }
+
         /**
          * Records a progress change without changing the recipe's configuration.
          *
@@ -53,7 +66,7 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
          * @return the updated recipe work record
          */
         public RecipeWork withProgress(GameTime next) {
-            return new RecipeWork(id, recipe, contributors, next);
+            return new RecipeWork(id, recipe, contributors, next, shortageReported);
         }
     }
 }

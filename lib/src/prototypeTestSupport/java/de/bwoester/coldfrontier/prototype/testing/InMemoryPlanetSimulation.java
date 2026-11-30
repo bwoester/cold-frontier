@@ -60,11 +60,34 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
                 ResourceSetMsg.createDefault(), productionCarry, recipeStartStrategy);
     }
 
+    /** Restores the saved economy and clock in a fresh fixture with no construction orders. */
+    public InMemoryPlanetSimulation restoreGameTime(BuildingDataProvider buildings,
+                                                    RecipeStartStrategy recipeStartStrategy) {
+        if (progressService.hasBuildingInProgress() || buildingService.hasQueuedConstruction()) {
+            throw new IllegalStateException("The restore fixture requires idle construction");
+        }
+        var values = new InMemoryValueRepository(data.getData(), new EventFactory(() -> 0L));
+        var state = values.get(ColonyState.class, "colony-state").get();
+        var time = values.get(GameTime.class, "game-time").get();
+        return create(TickCoordinator.DEFAULT_TICK_DURATION, buildings, buildingService.getBuildings().counters(),
+                account.getBalance(), ResourceSetMsg.createDefault(), Map.of(), recipeStartStrategy, state, time);
+    }
+
     private static InMemoryPlanetSimulation create(Duration tickDuration, BuildingDataProvider buildings,
                                                    Map<Building, Long> completedBuildings,
                                                    PlanetResourceSetMsg initialBalance, ResourceSetMsg initialRemainder,
                                                    Map<ResourceType, GameTime> productionCarry,
                                                    RecipeStartStrategy recipeStartStrategy) {
+        return create(tickDuration, buildings, completedBuildings, initialBalance, initialRemainder,
+                productionCarry, recipeStartStrategy, null, null);
+    }
+
+    private static InMemoryPlanetSimulation create(Duration tickDuration, BuildingDataProvider buildings,
+                                                   Map<Building, Long> completedBuildings,
+                                                   PlanetResourceSetMsg initialBalance, ResourceSetMsg initialRemainder,
+                                                   Map<ResourceType, GameTime> productionCarry,
+                                                   RecipeStartStrategy recipeStartStrategy,
+                                                   ColonyState restoredState, GameTime restoredTime) {
         String planetId = "test-planet";
         InMemoryDataAccess data = new InMemoryDataAccess();
         InMemoryValueRepository values = new InMemoryValueRepository(data.getData(), new EventFactory(() -> 0L));
@@ -100,14 +123,20 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
         planet.enableFixedTicks(remainder);
         ticker.add(planet);
         var state = values.get(ColonyState.class, "colony-state");
-        if (!productionCarry.isEmpty()) {
+        if (restoredState != null) {
+            state.set(restoredState);
+        } else if (!productionCarry.isEmpty()) {
             var facilities = new EnumMap<Building, FacilityGroup>(Building.class);
             completedBuildings.forEach((building, count) -> facilities.put(building, FacilityGroup.prepared(count)));
             state.set(new ColonyState(productionCarry, Map.of(), facilities, List.of(), Map.of(), Map.of()));
         }
         planet.enableGameTime(state, values.get(ColonyEvent.class, "colony-events"),
                 UpkeepShutdownStrategy.newestFirst(), recipeStartStrategy);
-        var coordinator = new GameTimeCoordinator(values.get(GameTime.class, "game-time"), GameTime.ZERO);
+        var savedTime = values.get(GameTime.class, "game-time");
+        if (restoredTime != null) {
+            savedTime.set(restoredTime);
+        }
+        var coordinator = new GameTimeCoordinator(savedTime, GameTime.ZERO);
         coordinator.add(planet);
         return new InMemoryPlanetSimulation(ticker, planet, account, userAccount, buildingService, progress,
                 remainder, tick, coordinator, data);

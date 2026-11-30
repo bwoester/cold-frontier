@@ -52,6 +52,8 @@ public record ColonyEvent(GameTime time, Kind kind, String subject,
         /** A newly completed facility became operational after supply evaluation. */
         FACILITY_OPERATIONAL,
         /** A recipe prepaid its inputs and began at zero progress. */
-        RECIPE_STARTED
+        RECIPE_STARTED,
+        /** A recipe entered an ingredient shortage. Quantities cover every required ingredient. */
+        RECIPE_SHORTFALL
     }
 }

@@ -343,6 +343,8 @@ Processing a whole output unit starts as soon as all its inputs and effective pr
 
 Work progresses continuously in game time at the effective pooled rate. Keep fractional progress with the unit in progress and credit the whole output exactly once to its designated stock on completion. If inputs and effective capacity are available, the next unit starts at that same game time. A shortage of ingredients for that next unit leaves any already funded unit able to finish while it has operating capacity. Additional advances preserve the funded inputs, progress, and completion time.
 
+The [recipe shortage episode policy](../architecture/resource-simulation-contract.md#recipe-shortage-episodes) defines the corresponding audit events.
+
 **Effect of new construction on processing in progress.** Until effective completion, only existing capacity counts. From completion onward, a new building with the same recipe contributes to the remaining work of a unit already started. Retain existing progress. There is no retroactive acceleration, restart, or second withdrawal of inputs for that unit. Under constant operating conditions, the remaining time follows from unfinished work and the effective pooled capacity after completion.
 
 **Capacity change example.** A water plant at 10 water/h starts a unit at minute 0. A second plant, also at 10 water/h, completes at minute 3. At that point 0.5 water has been produced and no whole unit is available. At 20 water/h, the remaining 0.5 water takes 1.5 more minutes. The unit completes at minute 4.5. Only 1 ice and 2 energy are withdrawn in total. The times are test values and leave technical time resolution open.

@@ -12,13 +12,14 @@ import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 
 import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
 
 public final class TickPrototypeExtractionAdapter implements ExtractionTestEngine {
     private InMemoryPlanetSimulation simulation;
-    private Duration gameTime;
+    private GameTimeAudit audit;
     private long storageCapacity;
 
     @Override
@@ -40,7 +41,6 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
         if (!fixture.startTime().isZero()) {
             throw new IllegalArgumentException("The prototype fixture starts at game time zero");
         }
-        gameTime = Duration.ZERO;
         storageCapacity = fixture.storageCapacity();
         BuildingMsg mine = new BuildingMsg(Building.IRON_MINE.toString(), buildTimeSeconds, ResourceSetMsg.createDefault(),
                 ironOnly(fixture.ironPerHour()), ResourceAmounts.EMPTY);
@@ -49,12 +49,12 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
         simulation = InMemoryPlanetSimulation.createGameTime(building -> mine, completedBuildings,
                 ironOnly(fixture.availableIron()).planetResources(),
                 Map.of(IRON, GameTime.of(fixture.retainedIron())), RecipeStartStrategy.stableIdOrder());
+        audit = new GameTimeAudit(simulation);
     }
 
     @Override
     public void advanceTo(Duration gameTime) {
-        simulation.coordinator().advanceTo(gameTime);
-        this.gameTime = gameTime;
+        audit.advanceTo(gameTime);
     }
 
     @Override
@@ -68,7 +68,7 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
                 .getOrDefault(IRON, GameTime.ZERO);
         BigDecimal retained = new BigDecimal(carry.numerator()).divide(
                 new BigDecimal(carry.denominator()), java.math.MathContext.DECIMAL128);
-        return new IronState(gameTime, available, retained);
+        return new IronState(GameTimeAudit.duration(simulation.coordinator().now()), available, retained);
 
     }
 
@@ -86,5 +86,14 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
 
     private static ResourceSetMsg ironOnly(long iron) {
         return new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, iron)), 0);
+    }
+    @Override
+    public List<Audit> audit() {
+        return audit.audit();
+    }
+
+    @Override
+    public List<Audit> latestAudit() {
+        return audit.latestAudit();
     }
 }

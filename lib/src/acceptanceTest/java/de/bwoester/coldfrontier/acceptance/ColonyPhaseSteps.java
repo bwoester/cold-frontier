@@ -63,7 +63,7 @@ public final class ColonyPhaseSteps {
 
     @Then("the colony phase audit is")
     public void audit(DataTable table) {
-        var expected = table.asMaps().stream().map(row -> new ColonyPhaseTestEngine.Audit(
+        var expected = table.asMaps().stream().map(row -> new SimulationAudit.Audit(
                 row.get("kind"), Duration.ofSeconds(Long.parseLong(row.get("second"))),
                 row.get("subject").equals("-") ? "" : row.get("subject"),
                 amounts(row.get("amounts")), amounts(row.get("eligible")))).toList();

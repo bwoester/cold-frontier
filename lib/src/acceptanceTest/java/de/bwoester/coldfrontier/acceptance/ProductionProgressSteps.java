@@ -2,10 +2,10 @@ package de.bwoester.coldfrontier.acceptance;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.util.List;
 import java.util.ServiceLoader;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,6 +22,15 @@ public class ProductionProgressSteps {
     private Duration completionTime;
     private Duration targetTime;
     private BigDecimal initialProgress;
+    private ExtractionObservation beforeAdvance;
+    private final SimulationSteps steps;
+
+    public ProductionProgressSteps(SimulationSteps steps) {
+        this.steps = steps;
+    }
+
+    private record ExtractionObservation(ExtractionTestEngine.IronState iron, ExtractionTestEngine.MineStatus mine) {}
+
 
     @Given("a colony has {long} units of iron and no other producing buildings")
     public void initialIron(long iron) {
@@ -62,6 +71,7 @@ public class ProductionProgressSteps {
     public void completedMine(long minute) {
         assertEquals(startTime, Duration.ofMinutes(minute), "completed mine must be operational at the start");
         engine.startWithCompletedMines(mineFixture(), 1);
+        steps.useClock(this::advanceTo);
     }
 
     @Given("the test mine is under construction with effective completion at minute {long}")
@@ -78,6 +88,7 @@ public class ProductionProgressSteps {
     public void constructionCompletion(long minute) {
         assertEquals(completionTime, Duration.ofMinutes(minute), "scheduled completion time");
         engine.startWithMineUnderConstruction(mineFixture(), 0, completionTime);
+        steps.useClock(this::advanceTo);
     }
 
     @Given("a colony starts at minute {long} with {long} available iron and {bigdecimal} shared iron extraction progress")
@@ -97,6 +108,7 @@ public class ProductionProgressSteps {
     public void pooledExtractionRate(long rate) {
         extractionRate(rate);
         engine.startWithCompletedMines(mineFixture(), completedMines);
+        steps.useClock(this::advanceTo);
     }
 
     @Given("mine A is completed at minute {long} and extracts {long} iron units per hour")
@@ -113,23 +125,27 @@ public class ProductionProgressSteps {
     @Given("mine B completes at minute {long} with its costs already paid and no further construction consumption")
     public void secondMineCompletion(long minute) {
         engine.startWithMineUnderConstruction(mineFixture(), completedMines, Duration.ofMinutes(minute));
+        steps.useClock(this::advanceTo);
     }
 
     private ExtractionTestEngine.MineFixture mineFixture() {
         return new ExtractionTestEngine.MineFixture(startTime, initialIron, initialProgress, ironPerHour, storageCapacity);
     }
 
-    @When("the simulation advances through minutes {string}")
-    public void advanceThrough(String checkpoints) {
-        for (String checkpoint : checkpoints.split(",")) {
-            advanceTo(Long.parseLong(checkpoint.trim()));
-        }
+    private void advanceTo(Duration time) {
+        beforeAdvance = observe();
+        targetTime = time;
+        engine.advanceTo(time);
     }
 
-    @When("the simulation advances to minute {long}")
-    public void advanceTo(long minute) {
-        targetTime = Duration.ofMinutes(minute);
-        engine.advanceTo(targetTime);
+    private ExtractionObservation observe() {
+        return new ExtractionObservation(engine.readIron(), engine.readMineStatus(1));
+    }
+
+    @Then("the state is unchanged and the advance emits no events")
+    public void verifyNoChange() {
+        assertEquals(beforeAdvance, observe(), "extraction state");
+        assertEquals(List.of(), engine.latestAudit(), "events from this advance");
     }
 
     @Then("the colony has exactly {long} whole unit(s) of iron available")

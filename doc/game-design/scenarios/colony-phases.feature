@@ -25,6 +25,8 @@ Feature: Colony phases share stock at the same effective time
       | kind                   | second | subject  | amounts  | eligible |
       | RECIPE_STARTED         | 0      | steel    | IRON=1   | -        |
       | RECIPE_STARTED         | 0      | water    | ICE=1    | -        |
+      | RECIPE_SHORTFALL       | 0      | assembly | STEEL=1  | STEEL=0  |
+      | RECIPE_SHORTFALL       | 0      | cooling  | WATER=1  | WATER=0  |
       | PRODUCTION             | 1      | -        | ENERGY=1 | -        |
       | RECIPE_COMPLETED       | 1      | steel    | STEEL=1  | -        |
       | RECIPE_COMPLETED       | 1      | water    | WATER=1  | -        |
@@ -33,6 +35,8 @@ Feature: Colony phases share stock at the same effective time
       | UPKEEP_PAID            | 1      | -        | ENERGY=1 | ENERGY=1 |
       | FACILITY_OPERATIONAL   | 1      | ENERGY_STORAGE | -        | -        |
       | RECIPE_STARTED         | 1      | assembly | STEEL=1  | -        |
+      | RECIPE_SHORTFALL       | 1      | steel    | IRON=1   | IRON=0   |
+      | RECIPE_SHORTFALL       | 1      | water    | ICE=1    | ICE=0    |
 
     Examples:
       | checkpoints     |

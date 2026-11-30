@@ -3,7 +3,7 @@ package de.bwoester.coldfrontier.acceptance;
 import java.math.BigDecimal;
 import java.time.Duration;
 
-public interface ExtractionTestEngine {
+public interface ExtractionTestEngine extends SimulationAudit {
     void startWithCompletedMines(MineFixture fixture, long completedMines);
 
     /**

@@ -28,7 +28,7 @@ Feature: Delivery completion makes cargo available immediately
     When the simulation advances to minute 36
     Then the stockpile contains 6 units of water and no ice
     And the seventh unit of water is in production
-    And the advance emits no ice depletion event
+    And the advance emits no ingredient shortage for the water recipe
 
   Scenario: A player action uses delivered ice before the water plant can use it
     Given a water plant is due to finish its sixth unit of water at minute 36
@@ -43,7 +43,7 @@ Feature: Delivery completion makes cargo available immediately
     Then the player action succeeds and consumes the delivered ice
     And the stockpile contains 6 units of water and no ice
     And the water plant cannot start the seventh unit for lack of ice
-    And the advance emits exactly one ice depletion event with effective game time minute 36
+    And the advance emits exactly one water recipe shortage at minute 36 with ice missing and sufficient energy
 
   Scenario: Cancelling unloading before completion leaves the cargo aboard
     Given a fleet is unloading 30 units of ice with completion due at minute 36
