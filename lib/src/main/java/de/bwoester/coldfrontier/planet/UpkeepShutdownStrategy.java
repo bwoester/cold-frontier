@@ -45,23 +45,26 @@ public interface UpkeepShutdownStrategy {
     record Candidate(ColonyState.Facility facility, ResourceAmounts hourlyUpkeep) {}
 
     /**
-     * Creates the default policy that selects the highest facility ID for each
-     * deficient resource. IDs are assigned in completion order and break
-     * same-time ties. A facility selected for multiple resources shuts down once.
+     * Creates the default policy that selects the latest construction completion
+     * for each deficient resource. The highest facility ID breaks same-time ties.
+     * A facility selected for multiple resources shuts down once.
      *
      * <p>For example, if energy is deficient and facilities 2 and 5 both use
-     * energy, the strategy selects 5. A new facility can be selected even
-     * when the failed bill was accrued by older facilities.
+     * energy, the strategy selects whichever completed later. If they completed
+     * at the same time, it selects 5. A new facility can be selected even when
+     * the failed bill was accrued by older facilities.
      *
      * @return the newest-eligible-first strategy
      */
     static UpkeepShutdownStrategy newestFirst() {
         return (shortfall, candidates) -> {
+            var byCompletion = Comparator.comparing(ColonyState.Facility::completedAt)
+                    .thenComparingLong(ColonyState.Facility::id);
             Set<Long> selected = new LinkedHashSet<>();
             for (ResourceType type : ResourceType.values()) {
                 if (shortfall.due().amountOf(type) > shortfall.eligibleStock().getOrDefault(type, 0L)) {
                     candidates.stream().filter(candidate -> candidate.hourlyUpkeep().amountOf(type) > 0)
-                            .max(Comparator.comparingLong(candidate -> candidate.facility().id()))
+                            .max(Comparator.comparing(Candidate::facility, byCompletion))
                             .ifPresent(candidate -> selected.add(candidate.facility().id()));
                 }
             }

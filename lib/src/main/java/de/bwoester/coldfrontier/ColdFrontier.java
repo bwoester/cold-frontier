@@ -3,7 +3,6 @@ package de.bwoester.coldfrontier;
 import de.bwoester.coldfrontier.accounting.AccountingService;
 import de.bwoester.coldfrontier.accounting.Ledger;
 import de.bwoester.coldfrontier.accounting.PlayerLedgerRepo;
-import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.TransactionMsg;
 import de.bwoester.coldfrontier.buildings.*;
 import de.bwoester.coldfrontier.data.Keys;
@@ -123,15 +122,13 @@ public class ColdFrontier {
         BuildingDataProvider buildingDataProvider = new StaticBuildingDataProvider();
         BuildingService buildingService = new BuildingService(buildings, constructionQueue, buildingDataProvider);
 
-        ProductionService productionService = new ProductionService(buildingDataProvider, TickCoordinator.DEFAULT_TICK_DURATION);
+        ProductionService productionService = new ProductionService(buildingDataProvider);
 
         Value<ProgressMsg> progress = valuesUtil.get(ProgressMsg.class, Keys.Progress.building(planetId));
         ProgressService progressService = new ProgressService(progress, buildingDataProvider);
 
-        Value<ResourceSetMsg> productionRemainder = valuesUtil.get(ResourceSetMsg.class,
-                Keys.Planet.productionRemainder(planetId), ResourceSetMsg.createDefault());
         Planet planet = new Planet(planetData, inputService, buildingService, accountingService,
-                productionService, productionRemainder, progressService);
+                productionService, progressService);
         String key = Keys.Planet.planet(planetId);
         planet.enableGameTime(valuesUtil.get(ColonyState.class, key + ".colony-state"),
                 valuesUtil.get(ColonyEvent.class, key + ".colony-events"), UpkeepShutdownStrategy.newestFirst(),

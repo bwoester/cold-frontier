@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
 import static de.bwoester.coldfrontier.resources.ResourceType.*;
@@ -40,11 +41,29 @@ class ColonyGameTimeTest {
             assertEquals(List.of(false), observations);
             assertEquals(1, simulation.account().getBalance().amountOf(IRON));
             assertEquals(openingEnergy == 1, colony.isOperating(2));
+            assertEquals(time, colony.state().facilities().getLast().completedAt());
             assertEquals(openingEnergy == 1 ? List.of(PRODUCTION, CONSTRUCTION_COMPLETED, UPKEEP_PAID, FACILITY_OPERATIONAL)
                             : List.of(PRODUCTION, CONSTRUCTION_COMPLETED, UPKEEP_SHORTFALL, SHUTDOWN),
                     simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
             assertTrue(simulation.colonyEvents().stream().allMatch(event -> event.time().equals(time)));
         }
+    }
+
+    @Test
+    void shutdownOrdersByCompletionTimeBeforeBreakingTiesById() {
+        var strategy = UpkeepShutdownStrategy.newestFirst();
+        var demand = new ResourceAmounts(Map.of(ENERGY, 1L));
+        var shortage = new UpkeepShutdownStrategy.Shortfall(demand, Map.of(ENERGY, 0L));
+        var later = GameTime.of(Duration.ofSeconds(1));
+        var olderWithHigherId = new UpkeepShutdownStrategy.Candidate(
+                new ColonyState.Facility(9, Building.IRON_MINE, GameTime.ZERO, ColonyState.Status.OPERATING), demand);
+        var newer = new UpkeepShutdownStrategy.Candidate(
+                new ColonyState.Facility(1, Building.IRON_MINE, later, ColonyState.Status.OPERATING), demand);
+        var sameTime = new UpkeepShutdownStrategy.Candidate(
+                new ColonyState.Facility(2, Building.IRON_MINE, later, ColonyState.Status.PENDING_SUPPLY), demand);
+
+        assertEquals(Set.of(1L), strategy.select(shortage, List.of(olderWithHigherId, newer)));
+        assertEquals(Set.of(2L), strategy.select(shortage, List.of(sameTime, olderWithHigherId, newer)));
     }
 
     @Test

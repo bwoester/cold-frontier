@@ -96,14 +96,16 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
                 ResourceSetMsg.class, "remainder", initialRemainder);
         var planet = new Planet(values.get(PlanetMsg.class, "planet",
                 new PlanetMsg(planetId, null, null, null, null)),
-                input, buildingService, accounting, new ProductionService(buildings, tickDuration), remainder, progress);
+                input, buildingService, accounting, new ProductionService(buildings), progress);
+        planet.enableFixedTicks(remainder);
         ticker.add(planet);
         var state = values.get(ColonyState.class, "colony-state");
         if (!productionCarry.isEmpty()) {
             var facilities = new ArrayList<ColonyState.Facility>();
             new TreeMap<>(completedBuildings).forEach((building, count) -> {
                 for (long i = 0; i < count; i++) {
-                    facilities.add(new ColonyState.Facility(facilities.size() + 1L, building, ColonyState.Status.OPERATING));
+                    facilities.add(new ColonyState.Facility(facilities.size() + 1L, building, GameTime.ZERO,
+                            ColonyState.Status.OPERATING));
                 }
             });
             state.set(new ColonyState(productionCarry, Map.of(), facilities, List.of(), Map.of(), Map.of()));

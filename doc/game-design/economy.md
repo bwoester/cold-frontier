@@ -160,7 +160,7 @@ remains, even if shutdown temporarily takes its rate to zero.
 selected shutdowns before starting new work. The strategy can choose a facility
 that completes at this time. Its selection changes future capacity and demand.
 The prototype's first strategy selects the newest eligible contributor for
-each deficient resource, using stable facility IDs. [#47](https://github.com/bwoester/cold-frontier/issues/47)
+each deficient resource by construction completion time. Stable facility IDs break same-time ties. [#47](https://github.com/bwoester/cold-frontier/issues/47)
 tracks other possible strategies.
 
 - **Extraction.** A stopped building ends its contribution to shared extraction.

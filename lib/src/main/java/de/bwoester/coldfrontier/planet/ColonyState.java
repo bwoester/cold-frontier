@@ -56,9 +56,10 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
      *
      * @param id stable colony-local ID
      * @param building facility type used to resolve rates
+     * @param completedAt effective game time of construction completion
      * @param status current supply and operating status
      */
-    public record Facility(long id, Building building, Status status) {
+    public record Facility(long id, Building building, GameTime completedAt, Status status) {
         /**
          * Creates the updated facility record while preserving its identity and type.
          *
@@ -66,7 +67,7 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
          * @return the updated facility record
          */
         public Facility withStatus(Status next) {
-            return new Facility(id, building, next);
+            return new Facility(id, building, completedAt, next);
         }
     }
 

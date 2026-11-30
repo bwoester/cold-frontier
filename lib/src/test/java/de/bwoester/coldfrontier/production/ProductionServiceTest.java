@@ -33,7 +33,7 @@ class ProductionServiceTest {
 
     @BeforeEach
     void setUp() {
-        productionService = new ProductionService(buildingDataProvider, Duration.ofSeconds(1));
+        productionService = new ProductionService(buildingDataProvider);
     }
 
     @Test
@@ -87,12 +87,12 @@ class ProductionServiceTest {
         BuildingCountersMsg buildings = new BuildingCountersMsg(Map.of(building, 1L));
         ResourceSetMsg remainder = ResourceSetMsg.createDefault();
         for (int tick = 1; tick < 1200; tick++) {
-            ProductionService.ProductionStep step = productionService.calculateTickProduction(buildings, remainder);
+            ProductionService.ProductionStep step = productionService.calculateTickProduction(buildings, remainder, Duration.ofSeconds(1));
             assertEquals(ResourceSetMsg.createDefault(), step.wholeUnits());
             remainder = step.remainder();
         }
 
-        ProductionService.ProductionStep step = productionService.calculateTickProduction(buildings, remainder);
+        ProductionService.ProductionStep step = productionService.calculateTickProduction(buildings, remainder, Duration.ofSeconds(1));
         assertEquals(new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 1L, ENERGY, -1L, ICE, 1L)), 0), step.wholeUnits());
         assertEquals(ResourceSetMsg.createDefault(), step.remainder());
     }
@@ -100,7 +100,7 @@ class ProductionServiceTest {
     @Test
     void carriesFractionForwardWhenResourceHasNoCurrentRate() {
         var remainder = new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(ICE, 1_800_000_000_000L)), 0);
-        var step = productionService.calculateTickProduction(new BuildingCountersMsg(Map.of()), remainder);
+        var step = productionService.calculateTickProduction(new BuildingCountersMsg(Map.of()), remainder, Duration.ofSeconds(1));
 
         assertEquals(ResourceSetMsg.createDefault(), step.wholeUnits());
         assertEquals(remainder, step.remainder());

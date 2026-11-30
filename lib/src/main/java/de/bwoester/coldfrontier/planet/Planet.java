@@ -34,8 +34,8 @@ public class Planet implements TickComponent {
     private final BuildingService buildingService;
     private final AccountingService accountingService;
     private final ProductionService productionService;
-    private final Value<ResourceSetMsg> productionRemainder;
     private final ProgressService progressService;
+    private Value<ResourceSetMsg> tickProductionRemainder;
     private RecipeProcessing recipeProcessing;
     private OptionalLong completedRecipeWork = OptionalLong.empty();
 
@@ -72,6 +72,16 @@ public class Planet implements TickComponent {
      */
     public ColonyEconomy colony() {
         return java.util.Objects.requireNonNull(colony, "Game-time colony has not been enabled");
+    }
+
+    /**
+     * Attaches the production carry used by the fixed-tick prototype.
+     * Game-time colonies persist their own exact work through {@link #enableGameTime}.
+     *
+     * @param remainder storage for the fixed-tick production numerator
+     */
+    public void enableFixedTicks(Value<ResourceSetMsg> remainder) {
+        tickProductionRemainder = java.util.Objects.requireNonNull(remainder);
     }
 
     /** Configures the prepared planet's recipe and starts the first operation at game time zero if supplied. */
@@ -129,9 +139,9 @@ public class Planet implements TickComponent {
 
     @Override
     public void handleResourceUpdates(Duration tickDuration) {
-        ResourceSetMsg previousRemainder = productionRemainder.get();
+        ResourceSetMsg previousRemainder = tickProductionRemainder.get();
         ProductionService.ProductionStep production = productionService.calculateTickProduction(
-                buildingService.getBuildings(), previousRemainder);
+                buildingService.getBuildings(), previousRemainder, tickDuration);
         TransactionMsg transaction = new TransactionMsg(
                 "Planet production", TransactionMsg.TransactionType.INCOME, production.wholeUnits());
         String planetId = planetData.get().id();
@@ -141,7 +151,7 @@ public class Planet implements TickComponent {
         }
         if (accountingService.executeTransaction(planetId, transaction)
                 && !production.remainder().equals(previousRemainder)) {
-            productionRemainder.set(production.remainder());
+            tickProductionRemainder.set(production.remainder());
         }
         // TODO deplete mined resources from planet
 

@@ -67,7 +67,7 @@ public final class ColonyEconomy {
 
     /**
      * Loads the colony's operating snapshot. For a new colony, assigns stable
-     * IDs to completed buildings in building-type order.
+     * IDs to prepared buildings in building-type order at game time zero.
      *
      * @param planetId planet whose ledger holds colony stock
      * @param buildings source of facility definitions and completed building counts
@@ -103,7 +103,7 @@ public final class ColonyEconomy {
         } else {
             new TreeMap<>(buildings.getBuildings().counters()).forEach((building, count) -> {
                 for (long i = 0; i < count; i++) {
-                    addFacility(building, OPERATING);
+                    addFacility(building, GameTime.ZERO, OPERATING);
                 }
             });
         }
@@ -278,7 +278,7 @@ public final class ColonyEconomy {
         });
         construction.pollCompletedBuilding().ifPresent(building -> {
             buildings.addAll(new BuildingCountersMsg(Map.of(building, 1L)));
-            var facility = addFacility(building, PENDING_SUPPLY);
+            var facility = addFacility(building, time, PENDING_SUPPLY);
             emit(time, CONSTRUCTION_COMPLETED, subject(facility), Map.of(), Map.of());
         });
     }
@@ -404,8 +404,8 @@ public final class ColonyEconomy {
         }
     }
 
-    private ColonyState.Facility addFacility(Building building, ColonyState.Status status) {
-        var facility = new ColonyState.Facility((long) facilities.size() + 1, building, status);
+    private ColonyState.Facility addFacility(Building building, GameTime completedAt, ColonyState.Status status) {
+        var facility = new ColonyState.Facility((long) facilities.size() + 1, building, completedAt, status);
         facilities.add(facility);
         return facility;
     }

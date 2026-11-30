@@ -23,25 +23,17 @@ import java.util.Map;
  */
 public class ProductionService {
 
-    private final GameTime nanosPerTick;
     private final BuildingDataProvider buildingDataProvider;
 
     /**
-     * Creates a production calculator for a fixed tick duration in game time.
-     *
-     * The duration is converted to exact game nanoseconds so subsecond ticks
-     * can contribute fractional production without rounding.
+     * Creates a calculator for rates defined by the building catalog.
+     * Both coordinators use these hourly rates, with elapsed time supplied
+     * by the coordinator that applies them.
      *
      * @param buildingDataProvider source of building rates
-     * @param tickDuration interval used by the tick-based production method
-     * @throws IllegalArgumentException if the tick duration is nonpositive
      */
-    public ProductionService(BuildingDataProvider buildingDataProvider, Duration tickDuration) {
-        if (tickDuration.isZero() || tickDuration.isNegative()) {
-            throw new IllegalArgumentException("Tick duration must be positive");
-        }
+    public ProductionService(BuildingDataProvider buildingDataProvider) {
         this.buildingDataProvider = buildingDataProvider;
-        nanosPerTick = GameTime.of(tickDuration);
     }
 
     /**
@@ -51,10 +43,16 @@ public class ProductionService {
      *
      * @param buildingCounters buildings contributing to production during the tick
      * @param previousRemainder signed numerators over the number of nanoseconds in one game hour
+     * @param tickDuration interval passed by the fixed-tick prototype
      * @return bookable amounts and the carry to use for the next tick
+     * @throws IllegalArgumentException if the tick duration is nonpositive
      */
     public ProductionStep calculateTickProduction(BuildingCountersMsg buildingCounters,
-                                                   ResourceSetMsg previousRemainder) {
+                                                   ResourceSetMsg previousRemainder, Duration tickDuration) {
+        if (tickDuration.isZero() || tickDuration.isNegative()) {
+            throw new IllegalArgumentException("Tick duration must be positive");
+        }
+        GameTime nanosPerTick = GameTime.of(tickDuration);
         ResourceSetMsg rate = calculateProductionPerHour(buildingCounters);
         PlanetResourceSetMsg planetaryRate = rate.planetResources();
         PlanetResourceSetMsg planetaryRemainder = previousRemainder.planetResources();

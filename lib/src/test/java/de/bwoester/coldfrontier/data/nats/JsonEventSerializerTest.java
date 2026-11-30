@@ -64,7 +64,7 @@ class JsonEventSerializerTest {
         var exact = GameTime.ONE.divide(GameTime.of(7));
         var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
         var state = new ColonyState(Map.of(IRON, exact), Map.of(ENERGY, exact),
-                List.of(new ColonyState.Facility(1, Building.IRON_MINE, ColonyState.Status.SHUT_DOWN)),
+                List.of(new ColonyState.Facility(1, Building.IRON_MINE, exact, ColonyState.Status.SHUT_DOWN)),
                 List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact)),
                 Map.of("water", 7L), Map.of(WATER, 12L));
         var event = new Event<>(0, state);
