@@ -4,12 +4,21 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.data.Event;
+import de.bwoester.coldfrontier.buildings.Building;
+import de.bwoester.coldfrontier.planet.ColonyState;
+import de.bwoester.coldfrontier.planet.FacilityGroup;
+import de.bwoester.coldfrontier.production.recipe.Recipe;
+import de.bwoester.coldfrontier.progress.CreateBuildingProgressMsg;
+import de.bwoester.coldfrontier.progress.ProgressMsg;
+import de.bwoester.coldfrontier.resources.ResourceAmounts;
+import de.bwoester.coldfrontier.time.GameTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 import static de.bwoester.coldfrontier.resources.ResourceType.ENERGY;
@@ -48,6 +57,28 @@ class JsonEventSerializerTest {
         var event = new Event<>(42, new PlanetResourceSetMsg(Map.of(IRON, 3L, ENERGY, -4L, ICE, 2L, WATER, 1L)));
         assertEquals(event, serializer.deserialize(storedJson));
         assertEquals(mapper.readTree(storedJson), mapper.readTree(serializer.serialize(event)));
+    }
+
+    @Test
+    void colonyStatePreservesFractionalProgressAndFacilityStatus() throws Exception {
+        var serializer = new JsonEventSerializer<>(mapper, ColonyState.class);
+        var exact = GameTime.ONE.divide(GameTime.of(7));
+        var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
+        var state = new ColonyState(Map.of(IRON, exact), Map.of(ENERGY, exact),
+                Map.of(Building.IRON_MINE, new FacilityGroup(8, 2, new long[]{0, 2}, Map.of(0, exact))),
+                List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact)),
+                Map.of("water", 7L), Map.of(WATER, 12L));
+        var event = new Event<>(0, state);
+        assertEquals(event, serializer.deserialize(serializer.serialize(event)));
+    }
+
+    @Test
+    void constructionProgressRetainsExactProgress() throws Exception {
+        var serializer = new JsonEventSerializer<>(mapper, ProgressMsg.class);
+        var exact = GameTime.ONE.divide(GameTime.of(7));
+        Event<ProgressMsg> event = new Event<>(1,
+                new CreateBuildingProgressMsg(Building.IRON_MINE, 1.1, exact, false));
+        assertEquals(event, serializer.deserialize(serializer.serialize(event)));
     }
 
     @Test

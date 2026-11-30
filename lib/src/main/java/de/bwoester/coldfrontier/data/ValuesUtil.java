@@ -41,25 +41,7 @@ public class ValuesUtil implements ValueRepository, DataAccess {
     private static ValuesUtil createInMemoryImpl() {
         InMemoryDataAccess dataAccess = new InMemoryDataAccess();
 
-        // Bootstrap instance
-        // We kick off with an EventFactory that always returns 0 for the current tick value.
-        // This means all Value instances we get from the intermediary bootstrap ValueRepository would always
-        // wrap payloads with an Event envelop that indicates the event would have been generated at tick 0, which is
-        // obviously wrong.
-        // But it allows us to access the tick value, which we only have to read, not write.
-        Value<Long> bootstrapTick = new InMemoryValueRepository(dataAccess.getData(), new EventFactory(() -> 0L))
-                .get(Long.class, "tick", 0L);
-
-        // Actually used instance
-        // Once we got the bootstrap tick value, we can create the actual EventFactory, which will always use the
-        // value of the referenced tick as the current tick value. This means all Value instances we get from the
-        // actual ValueRepository will always wrap payloads with an Event envelop that indicates the event has been
-        // generated at the correct tick.
-        // When the tick Value instance is obtained from the actual ValueRepository, it can be read and written like
-        // all other Value instances. And because Value instances are references to data stored in the backend, both
-        // the actual tick Value instance and the bootstrap tick Value instance, which is used for the actual
-        // EventFactory, will see the updated value when they get the data via Value.get().
-        ValueRepository valueRepository = new InMemoryValueRepository(dataAccess.getData(), new EventFactory(bootstrapTick::get));
+        ValueRepository valueRepository = new InMemoryValueRepository(dataAccess.getData(), gameTimeEventFactory());
 
         return new ValuesUtil(dataAccess, valueRepository);
     }
@@ -68,29 +50,15 @@ public class ValuesUtil implements ValueRepository, DataAccess {
         NatsDataAccess dataAccess = new NatsDataAccess(natsEndpoint);
         dataAccess.init();
 
-        ObjectMapper objectMapper = objectMapper();
-
-        // Bootstrap instance
-        // We kick off with an EventFactory that always returns 0 for the current tick value.
-        // This means all Value instances we get from the intermediary bootstrap ValueRepository would always
-        // wrap payloads with an Event envelop that indicates the event would have been generated at tick 0, which is
-        // obviously wrong.
-        // But it allows us to access the tick value, which we only have to read, not write.
-        Value<Long> bootstrapTick = new NatsValueRepository(dataAccess.getKv(), new EventFactory(() -> 0L), objectMapper)
-                .get(Long.class, "tick", 0L);
-
-        // Actually used instance
-        // Once we got the bootstrap tick value, we can create the actual EventFactory, which will always use the
-        // value of the referenced tick as the current tick value. This means all Value instances we get from the
-        // actual ValueRepository will always wrap payloads with an Event envelop that indicates the event has been
-        // generated at the correct tick.
-        // When the tick Value instance is obtained from the actual ValueRepository, it can be read and written like
-        // all other Value instances. And because Value instances are references to data stored in the backend, both
-        // the actual tick Value instance and the bootstrap tick Value instance, which is used for the actual
-        // EventFactory, will see the updated value when they get the data via Value.get().
-        ValueRepository valueRepository = new NatsValueRepository(dataAccess.getKv(), new EventFactory(bootstrapTick::get), objectMapper);
+        ValueRepository valueRepository = new NatsValueRepository(dataAccess.getKv(), gameTimeEventFactory(),
+                objectMapper());
 
         return new ValuesUtil(dataAccess, valueRepository);
+    }
+
+    private static EventFactory gameTimeEventFactory() {
+        // The storage envelope still has a tick field. Colony events carry their own exact time.
+        return new EventFactory(() -> 0L);
     }
 
     private static String getNatsEndpoint() {

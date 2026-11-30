@@ -57,13 +57,20 @@ For drinking-water demand, apply the [confirmed availability rule](../game-desig
 
 ### Building-Specific Upkeep Effects
 
-The [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) apply to every building whose current state requires upkeep. Use the same payment timing and all-or-nothing withdrawal rules for each building. A failed payment shuts the affected building down at the effective shortage time. Stop its contributions to extraction and recipe processing at that boundary. End upkeep for the stopped operation and retain progress already earned. A missed payment creates no arrears. Building-specific rules govern any additional effects of the shutdown and the conditions for resuming operation.
+The [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) pool accrual by resource. Apply all-or-nothing withdrawal to the colony bill. On failure, shut down the buildings selected by the strategy at the effective shortage time. Stop its contributions to extraction and recipe processing at that boundary. End upkeep for the stopped operation and retain progress already earned. A missed payment creates no arrears. Building-specific rules govern any additional effects of the shutdown and the conditions for resuming operation.
 
-**Architecture goal.** Follow the open–closed principle for reactions to unpaid upkeep. The upkeep evaluator determines payment and reports a shortage for each affected building at its effective game time. The simulation applies the common shutdown rule. Separate domain components own the building-specific consequences and recovery. A new consequence should extend that logic without requiring a building-specific branch in the evaluator.
+**Architecture goal.** Follow the open–closed principle for reactions to unpaid upkeep. The evaluator attempts one pooled bill and reports its due amounts and eligible stock at the effective game time. A separate strategy selects eligible buildings for shutdown. The simulation applies the common shutdown rule. Separate domain components own the building-specific consequences and recovery. A new consequence should extend that logic without requiring a building-specific branch in the evaluator.
 
-The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, the orbital shipyard logic starts a controlled descent and pauses construction, while the research logic removes the facility's contribution to the player's research rate.
+The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, the orbital shipyard logic starts a controlled descent and removes that yard’s contribution to pooled construction, while the research logic removes the facility's contribution to the player's research rate.
 
-**Implementation options.** A listener, registered handler, or plugin can receive the per-building outcome and apply its domain rule. The dispatch mechanism, execution boundary, and plugin loading model remain open. See [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) and [#49](https://github.com/bwoester/cold-frontier/issues/49).
+The prototype keeps building counts by type for pooled rates. Shutdown
+strategies can inspect operating completion times, stored as a count for
+prepared buildings and a compact chronological history for later completions.
+The default strategy uses completion time and compares building type names
+only for same-time ties. A shutdown removes one eligible completion and
+adds one to the shut-down count.
+
+**Implementation options.** A listener, registered handler, or plugin can receive the shutdown outcome by building type and apply its domain rule. The dispatch mechanism, execution boundary, and plugin loading model remain open. See [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) and [#49](https://github.com/bwoester/cold-frontier/issues/49).
 
 ## Phase Order of the Tick Prototype
 
@@ -82,6 +89,8 @@ The [`TickCoordinator`](../../lib/src/main/java/de/bwoester/coldfrontier/TickCoo
 | 9 | Cleanup (`handleCleanup`) | Technical cleanup needs no domain phase. An expiry with a gameplay effect, such as the end of a bonus, needs a rule defining when it takes effect. |
 
 ### When a Separate Phase Makes Sense
+
+The [colony gameplay phase diagram](../game-design/colony-phases.md) describes the game-time sequence for the colony economy. The tick table above describes the earlier coordinator. [#68](https://github.com/bwoester/cold-frontier/issues/68) tracks retiring the fixed-tick code.
 
 A domain phase defines **what state subsequent game rules see at the same game time**. A separate phase makes sense when ordering groups of actions changes an observable result and can be explained as a shared rule. A suitable test compares orderings that produce different stocks, permitted actions, or domain events.
 
@@ -112,3 +121,20 @@ Ordering simultaneous effects, handling chains of consequences at the same game 
 ## Mathematics of Ice Extraction
 
 [Continuous ice extraction](../game-design/continuous-ice-extraction.md) shows how to calculate a proportional extraction model directly within a valid interval and why direct and segmented advancement are mathematically equivalent. It starts with the deposit and extracted quantity. Stocks, available whole units, bottlenecks, and feedback into other mechanics still need to be evaluated together under this contract. Advancement to the next external event must still account for any intervening internal transitions.
+
+## Fleet Detection and Arrival
+
+Fleet visibility is a server-side game-flow decision. A future detection
+mechanic can predict when an approaching fleet enters scanner range from
+its arrival time and the colony's operating scanner capacity. A scanner
+capacity change requires reevaluating that prediction. Any scheduled
+detection should recheck current eligibility before publishing a result.
+When detection coincides with a change in scanner availability, the
+visibility mechanic needs a defined order relative to supply and activation.
+
+Detection can be a boundary even when stock and production rates stay the
+same. The server publishes an incoming-fleet update or notification only
+after detection. Client responses and event streams must omit hidden fleet
+data until then. An actual arrival or resolved attack is a separate boundary
+that can change colony stock. The ordering of an attack against other
+same-time changes belongs to the conflict rules.

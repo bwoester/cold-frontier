@@ -4,6 +4,8 @@ import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.data.Value;
+import de.bwoester.coldfrontier.time.GameTime;
+import de.bwoester.coldfrontier.time.Progression;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -13,20 +15,14 @@ import java.util.Optional;
 import static de.bwoester.coldfrontier.TickCoordinator.DEFAULT_TICK_DURATION;
 
 /**
- * Tracks the progress of buildings on a planet.
- * <p>
- * This service maintains state information about buildings that are currently under construction
- * and provides methods to start construction, update construction progress, and retrieve completed
- * buildings. Progress information is stored in a game event log as progress messages.
- * </p>
- * <p>
- * The service ensures that building construction follows these rules:
- * <ul>
- *   <li>Only one building can be in progress at a time</li>
- *   <li>Construction progress increments based on the building's defined construction time</li>
- *   <li>Completed buildings must be retrieved before starting new construction</li>
- * </ul>
- * </p>
+ * Tracks work on the current building so a colony can register each
+ * completion once and release the construction slot for the next order.
+ * The service stores the work fraction and whether completion was consumed.
+ *
+ * <p>The game-time path predicts and advances exact completion boundaries
+ * using {@link #nextCompletion()} and {@link #advanceConstruction(GameTime)}.
+ * The tick prototype uses {@link #increaseProgress(Duration)} to advance one
+ * configured interval.
  */
 public class ProgressService {
 
@@ -64,20 +60,20 @@ public class ProgressService {
      */
     public void startBuilding(Building building, double timeToBuildMultiplier) {
         // Create a new progress entry with 0% progress
-        CreateBuildingProgressMsg progressMsg = new CreateBuildingProgressMsg(building, timeToBuildMultiplier, 0.0);
+        CreateBuildingProgressMsg progressMsg = new CreateBuildingProgressMsg(building, timeToBuildMultiplier, GameTime.ZERO, false);
         progressLog.set(progressMsg);
     }
 
     /**
      * Checks if there is currently a building under construction.
      *
-     * @return {@code true} if a building is currently under construction (progress < 100%),
+     * @return {@code true} if a building is currently under construction (less than one whole building),
      * {@code false} otherwise
      */
     public boolean hasBuildingInProgress() {
         ProgressMsg latest = progressLog.get();
         // Check if there's a latest progress message that is not completed
-        return latest != null && latest.progress() < 1.0;
+        return latest != null && !isComplete(latest);
     }
 
     /**
@@ -137,15 +133,59 @@ public class ProgressService {
             // Increment the completed ticks by 1
             completedTicks++;
 
-            double newProgress = completedTicks >= totalTicksRequired
-                    ? 1.0
-                    : (double) completedTicks / totalTicksRequired;
-
-            // Create and add new progress message (still not consumed)
+            GameTime newProgress = completedTicks >= totalTicksRequired
+                    ? GameTime.ONE : GameTime.of(completedTicks).divide(GameTime.of(totalTicksRequired));
             CreateBuildingProgressMsg newProgressMsg = new CreateBuildingProgressMsg(
                     building, timeToBuildMultiplier, newProgress, false);
             progressLog.set(newProgressMsg);
         }
+    }
+
+    /**
+     * Predicts when construction reaches one whole building. The coordinator uses
+     * the result to settle completion before integrating any work at the new rates.
+     * The prediction uses the saved fraction and the base duration multiplied
+     * by the construction modifier.
+     *
+     * @return remaining game nanoseconds, or empty when there is no unprocessed construction
+     */
+    public Optional<GameTime> nextCompletion() {
+        return currentConstruction().flatMap(progress -> constructionWork(progress).nextWhole());
+    }
+
+    /**
+     * Accrues construction progress for a scheduled interval. It stores an
+     * exact fraction for subsequent advances. Completion is recorded at one whole unit and
+     * can then be consumed by {@link #pollCompletedBuilding()}.
+     *
+     * <p>A three-second building at a multiplier of {@code 1.1} completes
+     * after exactly 3.3 game seconds. A checkpoint at 3 seconds preserves
+     * partial work without completing the building.
+     *
+     * @param elapsed game nanoseconds to accrue, up to the scheduled completion
+     */
+    public void advanceConstruction(GameTime elapsed) {
+        currentConstruction().ifPresent(progress -> {
+            var work = constructionWork(progress).advance(elapsed);
+            GameTime completed = work.whole() == 0 ? work.carry() : GameTime.ONE;
+            progressLog.set(new CreateBuildingProgressMsg(progress.building(), progress.timeToBuildMultiplier(),
+                    completed, false));
+        });
+    }
+
+    private Optional<CreateBuildingProgressMsg> currentConstruction() {
+        return progressLog.get() instanceof CreateBuildingProgressMsg building && !building.consumed()
+                ? Optional.of(building) : Optional.empty();
+    }
+
+    private Progression constructionWork(CreateBuildingProgressMsg progress) {
+        long seconds = buildingDataProvider.getData(progress.building()).buildTimeSeconds();
+        GameTime duration = GameTime.of(Duration.ofSeconds(seconds))
+                .multiply(GameTime.of(BigDecimal.valueOf(progress.timeToBuildMultiplier())));
+        if (duration.signum() <= 0) {
+            throw new IllegalStateException("Construction duration must be positive");
+        }
+        return new Progression(progress.exactProgress(), GameTime.ONE.divide(duration));
     }
 
     /**
@@ -172,12 +212,12 @@ public class ProgressService {
         }
 
         // If the latest message represents a completed building that hasn't been consumed yet
-        if (latest.progress() >= 1.0 && !latest.consumed() && latest instanceof CreateBuildingProgressMsg buildingProgress) {
+        if (isComplete(latest) && !latest.consumed() && latest instanceof CreateBuildingProgressMsg buildingProgress) {
             // Mark the building as consumed in the event log
             CreateBuildingProgressMsg consumedMsg = new CreateBuildingProgressMsg(
                     buildingProgress.building(),
                     buildingProgress.timeToBuildMultiplier(),
-                    buildingProgress.progress(),
+                    buildingProgress.exactProgress(),
                     true // Mark as consumed
             );
             progressLog.set(consumedMsg);
@@ -188,4 +228,11 @@ public class ProgressService {
 
         return Optional.empty();
     }
+    private static boolean isComplete(ProgressMsg progress) {
+        if (progress instanceof CreateBuildingProgressMsg building) {
+            return building.exactProgress().compareTo(GameTime.ONE) >= 0;
+        }
+        return progress.progress() >= 1.0;
+    }
+
 }

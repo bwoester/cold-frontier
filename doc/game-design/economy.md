@@ -143,31 +143,49 @@ The stock coverage horizon, the conditions for restoring curtailed production, t
 
 **Industrial example.** Test values: A steelworks needs 10 iron per hour at full capacity. Its mines supply 6 per hour and no stock or delivery makes up the gap. The colony can operate only within that input budget over time. The player can add extraction capacity, arrange imports, or accept idle time. The exact timing and output depend on whole-unit starts and the effective recipes.
 
-**Confirmed rule for all buildings with fixed upkeep.** When upkeep is due, deduct all amounts due for that building together if every required resource is available. If any of those amounts cannot be paid, the entire demand remains unpaid and all of its resources stay available for other eligible uses. Fixed upkeep remains due in any building state that requires it, including while an optional production recipe is paused. [#47](https://github.com/bwoester/cold-frontier/issues/47) tracks how to choose among competing demands. Actual operating requirements and recipe ingredients still determine whether production is feasible. The headquarters proposal supplies its protected minimum independently of ordinary upkeep.
+**Pooled fixed upkeep.** Each operating building contributes its hourly demand to
+the colony's pool for that resource. Demand accrues at the rates in effect over
+the elapsed interval. All whole amounts due at one instant form a single bill.
+Eligible stock includes completed output and stock left after resident drinking
+water. Deduct the whole bill together if stock covers it. Otherwise keep the
+stock and record the full bill and eligible stock for each billed resource.
 
-**Example.** Two buildings each need 2 water and 3 water remain after drinking-water allocation. Pay one demand in full and leave 1 water available. Total demand is 4, payment is 2, and unmet upkeep is 2. If 1 water and 2 energy are due at the same game time and only 1 water and 1 energy remain, deduct neither resource for that demand.
+**Example.** A building completes at 12:00 and requires 2 fuel and 1 energy per
+game hour. At 12:00 it pays nothing. At 12:30 one fuel is due. At 13:00 one fuel
+and one energy are due together. If only fuel is available at 13:00, the colony
+deducts neither resource. The missed whole amounts expire. Any fractional demand
+remains, even if shutdown temporarily takes its rate to zero.
 
-**Confirmed payment timing.** The first payment for upkeep applicable to a new building is due at its effective completion time. Each required resource is paid one whole unit in advance. That unit covers the time it takes to consume it at the applicable rate. Each resource renews when its own paid coverage expires. Apply all-or-nothing payment to the units due for the same building at the same effective game time. An empty stock does not interrupt coverage already paid for. If a payment fails, the shortage takes effect at that time. [#36](https://github.com/bwoester/cold-frontier/issues/36) still tracks whether production completing at the same time can fund the payment.
+**Shutdown.** At the effective time of a shortfall, the colony applies the
+selected shutdowns before starting new work. The strategy can choose a facility
+that completes at this time. Its selection changes future capacity and demand.
+The prototype's first strategy selects the newest eligible contributor for
+each deficient resource by construction completion time. Building type names
+break ties between groups of the same age.
+[#47](https://github.com/bwoester/cold-frontier/issues/47) tracks other strategies.
 
-**Example of different rates.** A building completes at 12:00 and needs 2 fuel and 1 energy per game hour. Pay 1 of each at 12:00 and a second fuel at 12:30. This covers the first hour. At 13:00, both renewals are due together. If either is unavailable, neither is withdrawn.
+- **Extraction.** A stopped building ends its contribution to shared extraction.
+  Earned output has already entered the stockpile.
+- **Recipe processing.** A stopped building ends its contribution to shared
+  processing. Other operating buildings can finish the funded unit. If capacity
+  falls to zero, the unit retains its prepaid ingredients and progress.
+- **Building-specific effects.** An orbital shipyard makes a controlled descent
+  and ceases contributing shipbuilding capacity. Under the pooled shipbuilding
+  proposal, the colony retains funded ship progress and other operating yards
+  continue at their combined rate. A research facility ceases contributing
+  research capacity, and the active topic retains earned progress. Recovery
+  follows each building's rules. See [#49](https://github.com/bwoester/cold-frontier/issues/49)
+  and [account-wide research](#account-wide-research).
 
-**Confirmed shutdown and restart.** A building whose due upkeep cannot be paid in full shuts down at the effective time of the failed payment. A failed payment creates no arrears. Upkeep for the stopped operation ceases at that time. When it resumes under its building-specific rules, new payments cover operation from that point forward.
-
-- **Extraction.** A stopped building ceases to withdraw from planetary deposits, produce resources, and contribute to shared extraction progress.
-- **Recipe processing.** A stopped building accepts no new recipe inputs, produces no further output, and contributes no capacity to shared processing. Already funded work keeps its ingredients and earned progress. Other operating buildings running the same recipe continue at their combined effective rate. If no capacity remains, work pauses.
-
-The [fixed upkeep Gherkin scenarios](scenarios/fixed-upkeep.feature) specify payment timing, shutdown, and recovery.
-
-**Building-specific consequences of unpaid upkeep.** The shutdown applies to every building with an unpaid upkeep demand. Each building's rules determine the additional consequences for its services or operating state and what it takes to recover. For example, an orbital shipyard makes a controlled descent and pauses ship construction when it cannot pay its orbital upkeep. See [#49](https://github.com/bwoester/cold-frontier/issues/49) for confirmed building-specific effects.
-
-**Research facility example (confirmed).** A research facility whose fixed upkeep is unpaid contributes zero research points per hour to its owner's research capacity. Ongoing research uses the remaining capacity from the effective game time of the change. If total capacity falls to zero, ongoing research pauses and retains accumulated progress. A facility can contribute again when its upkeep is fully paid and its other operating requirements are met. See [account-wide research](#account-wide-research) for start and slot rules and [S7](#s7--impaired-construction-or-research-progress) for a capacity example.
+The [colony phase order](colony-phases.md) and
+[fixed upkeep scenarios](scenarios/fixed-upkeep.feature) show when these rules apply.
 
 ### Resource Allocation Audit
 
 The audit history explains the colony's allocation decisions and their consequences at the effective game time:
 
 - **Drinking-water optimization.** When it is triggered, record what the normal allocation would have produced or supplied, the projected shortfall that triggered the change, the strategy chosen, and its effect on supply and affected operations. In the steelworks example, show the competing energy demand, the energy redirected to the waterworks, and the change in drinking-water output.
-- **Fixed upkeep.** Record the demand, the amount paid, and any shortfall. Identify the building that cannot be supplied, its effective shutdown time, and any building-specific transition that follows. For an orbital shipyard, this includes the controlled descent and pause in ship construction. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.
+- **Fixed upkeep.** Record the demand, the amount paid, and any shortfall. Record the eligible stock for a failed bill, the buildings selected for shutdown, and any building-specific transition that follows. For an orbital shipyard, this includes the controlled descent and pause in ship construction. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.
 - **Mining and recipes.** Show what mining and recipes do with the remaining eligible stock and operational infrastructure, including relevant output, recipe starts or blocks, and their effective order when they share a game time.
 
 ### Planned Verification
@@ -382,10 +400,10 @@ In this fixture, the candidate pays the priority demand at minute 3 and makes th
 - **Open cancellation questions.** Can cancellation be withdrawn? How do attacks, destroyed construction slots, or storage limits affect a cancellation in progress?
 - **Operating conditions.** Power and free population are initial candidates. Other conditions can be added, and the list remains open. Free population is the surplus above ongoing building staffing needs. See [[economy#Population and Labor|Population and Labor]]. Its use in orders remains open.
 - **Preliminary preference to avoid standstill.** The project owner would initially prefer to avoid complete standstill during shortages so accounts cannot become entirely stuck. Minimum progress and its rationale and limits remain open. A positive rate without power or population has not been specified.
-- **Loss of an order prerequisite.** Destroying a shipyard loses its ships under construction and their progress. Other prerequisite losses remain open.
+- **Proposed pooled ship construction.** The colony owns ship construction work. Operating shipyards contribute to throughput, like mines contributing to extraction. Losing a shipyard reduces subsequent throughput. Funded work retains its progress and pauses if there is no remaining capacity.
 - **Design tension.** Losing a prerequisite could wipe out weeks of saved-up investment. The historical frequency of such cases is unknown. Assuming they are rare does not establish that the loss is acceptable.
 
-**Proposed distinction.** Consider start prerequisites such as unlocks, operating conditions that affect progress, and the physical facility that carries out an order separately. Losing a research building can have different consequences from losing the shipyard where a ship is being built. Classify each prerequisite in the context of its mechanic. A general cancellation rule for all prerequisite losses remains open.
+**Proposed distinction.** Consider start prerequisites such as unlocks, operating conditions that affect progress, and the physical facility that carries out an order separately. Losing a research prerequisite can have different consequences from losing a shipyard’s contribution to pooled construction. Classify each prerequisite in the context of its mechanic. A general cancellation rule for all prerequisite losses remains open.
 
 **Additional check for blocked progress.** If delayed cancellation holds a construction slot until it completes, determine whether lack of power or staff can also slow cancellation. One proposal keeps voluntary cancellation available as a time-bounded way out. The rule remains open.
 
@@ -407,7 +425,7 @@ In this fixture, the candidate pays the priority demand at minute 3 and makes th
 
 **Confirmed rule.** Each planet has its own building construction queue. Initially, exactly one building order can wait in addition to the active order. A queued order costs more and takes longer to build. The preliminary balancing value is a multiplicative 10% surcharge per waiting slot on cost and time. Slot 1 has factor 1.1, and slot 2 has 1.1 × 1.1 = 1.21. Deduct the increased cost on entry. The time surcharge determined by the slot on entry remains in effect when the order moves up and starts. A second waiting slot can be unlocked later, for example through optional genetics.
 
-**Provisional construction duration rule.** Apply the time multipliers in effect at construction start to the base duration before rounding. Round the result to the nearest whole game second, with half seconds rounded up and a minimum duration of one game second. For a 10-second base duration, factors of 1.24, 1.25, and 1.26 give 12, 13, and 13 game seconds. This rule applies to construction duration at start. The rule for remaining work after a mid-construction speed change and the rounding of costs, refunds, and other modified quantities are open.
+**Construction duration.** Apply the time multiplier in effect at construction start to the base duration. Construction reaches one whole building at the resulting effective time, including fractional game seconds. For a 10-second base duration, factors of 1.24, 1.25, and 1.26 give 12.4, 12.5, and 12.6 game seconds. Mid-construction speed changes and rounding of costs and refunds are separate rules.
 
 **Open.** Affected resources, interaction with free construction minutes (BFM), and the unlock mechanism.
 
@@ -575,7 +593,10 @@ For ice, the minimum yield direction and S5 apply.
 
 ### S8 – Shipyard Destruction During Construction
 
-An orbital shipyard is destroyed while one or more ships are being built. Unfinished ships and their progress are lost. Treat waiting orders as voluntarily canceled. Refund a fixed share of the cost actually paid. When to credit the refund upon shipyard loss remains open. For ships already started, a partial refund under the same rule is an option under discussion alongside the loss of all costs. The ships and their progress are still lost. Rules for damage without destruction remain open.
+Under the pooled shipbuilding proposal, destroying an orbital shipyard reduces
+the colony's shipbuilding throughput. Funded ship construction retains its
+progress and pauses if the colony loses all contributing capacity. Rules for
+damaged facilities and voluntary order cancellation remain separate.
 
 **Later idea from IceWars recollections.** Salvaging and reusing space debris could soften costly losses. Whether shipyards generate debris on destruction, how much, who can salvage it, and what materials are recovered remain open.
 

@@ -34,10 +34,55 @@ public class Planet implements TickComponent {
     private final BuildingService buildingService;
     private final AccountingService accountingService;
     private final ProductionService productionService;
-    private final Value<ResourceSetMsg> productionRemainder;
     private final ProgressService progressService;
+    private Value<ResourceSetMsg> tickProductionRemainder;
     private RecipeProcessing recipeProcessing;
     private OptionalLong completedRecipeWork = OptionalLong.empty();
+
+    private ColonyEconomy colony;
+
+    /**
+     * Attaches the event-driven economy to the planet once. It reuses the
+     * planet's ledger, building inventory and construction queue, and loads
+     * operating progress from the supplied storage.
+     *
+     * @param state storage for exact carry and operating status
+     * @param audit destination for colony events
+     * @param shutdownStrategy policy for selecting facilities after an unpaid upkeep bill
+     * @param recipeStartStrategy policy for ordering eligible recipe starts
+     * @return the economy to register with the game-time coordinator
+     * @throws IllegalStateException if the economy is already attached
+     */
+    public ColonyEconomy enableGameTime(Value<ColonyState> state, Value<ColonyEvent> audit,
+                                       UpkeepShutdownStrategy shutdownStrategy, RecipeStartStrategy recipeStartStrategy) {
+        if (colony != null) {
+            throw new IllegalStateException("Game-time colony is already enabled");
+        }
+        colony = new ColonyEconomy(planetData.get().id(), buildingService, progressService, productionService,
+                accountingService, state, audit, shutdownStrategy, recipeStartStrategy);
+        return colony;
+    }
+
+    /**
+     * Gets the attached economy used to advance and inspect the planet at
+     * exact game times.
+     *
+     * @return the attached colony economy
+     * @throws NullPointerException if game-time coordination has not been enabled
+     */
+    public ColonyEconomy colony() {
+        return java.util.Objects.requireNonNull(colony, "Game-time colony has not been enabled");
+    }
+
+    /**
+     * Attaches the production carry used by the fixed-tick prototype.
+     * Game-time colonies persist their own exact work through {@link #enableGameTime}.
+     *
+     * @param remainder storage for the fixed-tick production numerator
+     */
+    public void enableFixedTicks(Value<ResourceSetMsg> remainder) {
+        tickProductionRemainder = java.util.Objects.requireNonNull(remainder);
+    }
 
     /** Configures the prepared planet's recipe and starts the first operation at game time zero if supplied. */
     public void initializeRecipeProcessing(RecipeProcessing processing) {
@@ -94,9 +139,9 @@ public class Planet implements TickComponent {
 
     @Override
     public void handleResourceUpdates(Duration tickDuration) {
-        ResourceSetMsg previousRemainder = productionRemainder.get();
+        ResourceSetMsg previousRemainder = tickProductionRemainder.get();
         ProductionService.ProductionStep production = productionService.calculateTickProduction(
-                buildingService.getBuildings(), previousRemainder);
+                buildingService.getBuildings(), previousRemainder, tickDuration);
         TransactionMsg transaction = new TransactionMsg(
                 "Planet production", TransactionMsg.TransactionType.INCOME, production.wholeUnits());
         String planetId = planetData.get().id();
@@ -106,7 +151,7 @@ public class Planet implements TickComponent {
         }
         if (accountingService.executeTransaction(planetId, transaction)
                 && !production.remainder().equals(previousRemainder)) {
-            productionRemainder.set(production.remainder());
+            tickProductionRemainder.set(production.remainder());
         }
         // TODO deplete mined resources from planet
 

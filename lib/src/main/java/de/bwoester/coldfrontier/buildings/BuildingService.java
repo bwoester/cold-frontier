@@ -21,6 +21,27 @@ public class BuildingService {
         this.buildingDataProvider = buildingDataProvider;
     }
 
+    /**
+     * Checks whether paid construction is waiting to start, without removing an
+     * order from the queue.
+     *
+     * @return whether the queue contains a building order
+     */
+    public boolean hasQueuedConstruction() {
+        return !constructionQueue.get().queuedBuildings().isEmpty();
+    }
+
+    /**
+     * Looks up the definition used by construction and the colony economy to
+     * obtain time, costs and operating rates.
+     *
+     * @param building building type to look up
+     * @return the definition supplied by the configured provider
+     */
+    public BuildingMsg data(Building building) {
+        return buildingDataProvider.getData(building);
+    }
+
     public BuildingCountersMsg getBuildings() {
         return buildings.get();
     }

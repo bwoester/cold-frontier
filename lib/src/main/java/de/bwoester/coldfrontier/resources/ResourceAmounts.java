@@ -6,6 +6,9 @@ import java.util.Optional;
 
 /** Immutable, nonnegative whole amounts. An absent resource has an amount of zero. */
 public record ResourceAmounts(Map<ResourceType, Long> amounts) {
+    /** An explicit absence of resource amounts, for example a building with no upkeep. */
+    public static final ResourceAmounts EMPTY = new ResourceAmounts(Map.of());
+
 
     public ResourceAmounts {
         var entries = new EnumMap<ResourceType, Long>(ResourceType.class);

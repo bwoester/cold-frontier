@@ -8,43 +8,51 @@ import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.resources.ResourceType;
 
-import java.math.BigInteger;
+import de.bwoester.coldfrontier.time.GameTime;
+import de.bwoester.coldfrontier.time.Progression;
 import java.time.Duration;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.Map;
 
 /**
- * Calculates the production of a planet.
+ * Pools the net production rates of a planet's operating buildings. The
+ * game-time coordinator uses the pooled rate to schedule whole-unit changes.
+ * The tick prototype uses the same rate with {@link Progression} and converts
+ * the resulting carry back to its original saved numerator format.
  */
 public class ProductionService {
 
-    private static final BigInteger NANOS_PER_HOUR = BigInteger.valueOf(Duration.ofHours(1).toNanos());
-    private static final BigInteger NANOS_PER_SECOND = BigInteger.valueOf(Duration.ofSeconds(1).toNanos());
-
-    private final BigInteger nanosPerTick;
     private final BuildingDataProvider buildingDataProvider;
 
     /**
-     * Creates a production calculator for a fixed tick duration in game time.
+     * Creates a calculator for rates defined by the building catalog.
+     * Both coordinators use these hourly rates, with elapsed time supplied
+     * by the coordinator that applies them.
      *
-     * <p>A {@link Duration} exposes whole seconds and a nanosecond adjustment. Combining
-     * them as {@code seconds * 1_000_000_000 + nanos} gives the exact tick length in
-     * nanoseconds. Using {@link BigInteger} keeps the conversion exact even if the
-     * total exceeds the range of a {@code long}.
+     * @param buildingDataProvider source of building rates
      */
-    public ProductionService(BuildingDataProvider buildingDataProvider, Duration tickDuration) {
+    public ProductionService(BuildingDataProvider buildingDataProvider) {
+        this.buildingDataProvider = buildingDataProvider;
+    }
+
+    /**
+     * Calculates the whole stock changes and retained fractions for one
+     * configured tick. It advances planetary resources and player credits
+     * separately from their respective saved fractions.
+     *
+     * @param buildingCounters buildings contributing to production during the tick
+     * @param previousRemainder signed numerators over the number of nanoseconds in one game hour
+     * @param tickDuration interval passed by the fixed-tick prototype
+     * @return bookable amounts and the carry to use for the next tick
+     * @throws IllegalArgumentException if the tick duration is nonpositive
+     */
+    public ProductionStep calculateTickProduction(BuildingCountersMsg buildingCounters,
+                                                   ResourceSetMsg previousRemainder, Duration tickDuration) {
         if (tickDuration.isZero() || tickDuration.isNegative()) {
             throw new IllegalArgumentException("Tick duration must be positive");
         }
-        this.buildingDataProvider = buildingDataProvider;
-        nanosPerTick = BigInteger.valueOf(tickDuration.getSeconds()).multiply(NANOS_PER_SECOND)
-                .add(BigInteger.valueOf(tickDuration.getNano()));
-    }
-
-    /** Calculates production and consumption for exactly one configured tick. */
-    public ProductionStep calculateTickProduction(BuildingCountersMsg buildingCounters,
-                                                   ResourceSetMsg previousRemainder) {
+        GameTime nanosPerTick = GameTime.of(tickDuration);
         ResourceSetMsg rate = calculateProductionPerHour(buildingCounters);
         PlanetResourceSetMsg planetaryRate = rate.planetResources();
         PlanetResourceSetMsg planetaryRemainder = previousRemainder.planetResources();
@@ -68,7 +76,14 @@ public class ProductionService {
         return new ProductionStep(wholeUnits, remainder);
     }
 
-    /** Returns the combined net production rate in resource units per game hour. */
+    /**
+     * Multiplies each building type's rate by its operating count and sums
+     * the results. Pooling before advancing time lets several buildings
+     * contribute to the same whole-unit threshold.
+     *
+     * @param buildingCounters operating building counts by type
+     * @return the combined signed rate in resource units per game hour
+     */
     public ResourceSetMsg calculateProductionPerHour(BuildingCountersMsg buildingCounters) {
         ResourceSetMsg production = ResourceSetMsg.createDefault();
         for (Map.Entry<Building, Long> counter : buildingCounters.counters().entrySet()) {
@@ -101,17 +116,19 @@ public class ProductionService {
      * That is a quarter unit. Starting from zero, the fourth tick books one iron
      * and leaves a zero remainder. A consumption rate is negative and uses the
      * same calculation.
+     *
+     * @param wholeUnits signed whole-unit stock changes
+     * @param remainder signed fractional numerators over the number of nanoseconds in one game hour
      */
     public record ProductionStep(ResourceSetMsg wholeUnits, ResourceSetMsg remainder) {
     }
 
     private record ResourceDelta(long wholeUnits, long remainderNumerator) {
 
-        static ResourceDelta calculate(long unitsPerHour, BigInteger nanosPerTick, long previousNumerator) {
-            BigInteger total = BigInteger.valueOf(unitsPerHour).multiply(nanosPerTick)
-                    .add(BigInteger.valueOf(previousNumerator));
-            BigInteger[] parts = total.divideAndRemainder(NANOS_PER_HOUR);
-            return new ResourceDelta(parts[0].longValueExact(), parts[1].longValueExact());
+        static ResourceDelta calculate(long unitsPerHour, GameTime nanosPerTick, long previousNumerator) {
+            var delta = Progression.hourly(GameTime.of(previousNumerator).divide(GameTime.HOUR), unitsPerHour)
+                    .advance(nanosPerTick);
+            return new ResourceDelta(delta.whole(), delta.carry().multiply(GameTime.HOUR).whole());
         }
     }
 

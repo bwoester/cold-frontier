@@ -3,7 +3,6 @@ package de.bwoester.coldfrontier;
 import de.bwoester.coldfrontier.accounting.AccountingService;
 import de.bwoester.coldfrontier.accounting.Ledger;
 import de.bwoester.coldfrontier.accounting.PlayerLedgerRepo;
-import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.TransactionMsg;
 import de.bwoester.coldfrontier.buildings.*;
 import de.bwoester.coldfrontier.data.Keys;
@@ -11,7 +10,12 @@ import de.bwoester.coldfrontier.data.Value;
 import de.bwoester.coldfrontier.data.ValuesUtil;
 import de.bwoester.coldfrontier.input.InputQueueMsg;
 import de.bwoester.coldfrontier.input.InputService;
+import de.bwoester.coldfrontier.planet.ColonyEvent;
+import de.bwoester.coldfrontier.planet.ColonyState;
 import de.bwoester.coldfrontier.planet.Planet;
+import de.bwoester.coldfrontier.planet.UpkeepShutdownStrategy;
+import de.bwoester.coldfrontier.planet.RecipeStartStrategy;
+import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.planet.PlanetMsg;
 import de.bwoester.coldfrontier.planet.PlanetService;
 import de.bwoester.coldfrontier.production.ProductionService;
@@ -29,17 +33,15 @@ import java.util.Map;
 @Slf4j
 public class ColdFrontier {
 
-    private static final String TICK_DURATION_PROPERTY = "cold-frontier.tick-duration";
     private final ValuesUtil valuesUtil;
     private final PlayerLedgerRepo playerLedgerRepo;
-    private final TickCoordinator tickCoordinator;
+    private final GameTimeCoordinator gameTime;
     private final UserService userService;
     private final PlanetService planetService;
 
     public static void main(String[] args) {
         log.info("Starting Cold Frontier...");
-        String tickDuration = System.getProperty(TICK_DURATION_PROPERTY, TickCoordinator.DEFAULT_TICK_DURATION.toString());
-        ColdFrontier.create(Duration.parse(tickDuration));
+        ColdFrontier.create();
         try {
             while (true) {
                 Thread.sleep(50);
@@ -49,30 +51,36 @@ public class ColdFrontier {
         }
     }
 
-    private ColdFrontier(Duration tickDuration) {
+    private ColdFrontier() {
         valuesUtil = ValuesUtil.create();
-        Value<Long> tick = valuesUtil.get(Long.class, "tick", 0L);
-        tickCoordinator = new TickCoordinator(tick, tickDuration);
-        // A saved tick is meaningful only with the resolution at which it was recorded.
-        Duration initialDuration = tick.get() == 0 ? tickDuration : TickCoordinator.DEFAULT_TICK_DURATION;
-        Value<String> savedTickDuration = valuesUtil.get(String.class, "tick-duration", initialDuration.toString());
-        if (!tickDuration.equals(Duration.parse(savedTickDuration.get()))) {
-            throw new IllegalArgumentException("Tick duration cannot change for an existing simulation");
-        }
+        gameTime = new GameTimeCoordinator(valuesUtil.get(GameTime.class, "game-time"), GameTime.ZERO);
         playerLedgerRepo = new PlayerLedgerRepo(valuesUtil);
         planetService = new PlanetService(valuesUtil);
         userService = new UserService(valuesUtil, planetService, playerLedgerRepo);
     }
 
-    public static ColdFrontier create(Duration tickDuration) {
+    /**
+     * Creates the simulation, restores its game clock and loads the active
+     * players' planets and colony state.
+     *
+     * @return the initialized simulation
+     */
+    public static ColdFrontier create() {
         log.info("Creating Cold Frontier instance...");
-        ColdFrontier coldFrontier = new ColdFrontier(tickDuration);
+        ColdFrontier coldFrontier = new ColdFrontier();
         coldFrontier.init();
         return coldFrontier;
     }
 
+    /**
+     * Runs the normal simulation path through every colony boundary due by
+     * the requested game time.
+     *
+     * @param gameTime absolute time measured from game time zero
+     * @throws IllegalArgumentException if the time precedes the current clock or phases are running
+     */
     public void advanceTo(Duration gameTime) {
-        tickCoordinator.advanceTo(gameTime);
+        this.gameTime.advanceTo(gameTime);
     }
 
     private void init() {
@@ -114,16 +122,18 @@ public class ColdFrontier {
         BuildingDataProvider buildingDataProvider = new StaticBuildingDataProvider();
         BuildingService buildingService = new BuildingService(buildings, constructionQueue, buildingDataProvider);
 
-        ProductionService productionService = new ProductionService(buildingDataProvider, tickCoordinator.tickDuration());
+        ProductionService productionService = new ProductionService(buildingDataProvider);
 
         Value<ProgressMsg> progress = valuesUtil.get(ProgressMsg.class, Keys.Progress.building(planetId));
         ProgressService progressService = new ProgressService(progress, buildingDataProvider);
 
-        Value<ResourceSetMsg> productionRemainder = valuesUtil.get(ResourceSetMsg.class,
-                Keys.Planet.productionRemainder(planetId), ResourceSetMsg.createDefault());
         Planet planet = new Planet(planetData, inputService, buildingService, accountingService,
-                productionService, productionRemainder, progressService);
-        tickCoordinator.add(planet);
+                productionService, progressService);
+        String key = Keys.Planet.planet(planetId);
+        planet.enableGameTime(valuesUtil.get(ColonyState.class, key + ".colony-state"),
+                valuesUtil.get(ColonyEvent.class, key + ".colony-events"), UpkeepShutdownStrategy.newestFirst(),
+                RecipeStartStrategy.stableIdOrder());
+        gameTime.add(planet);
     }
 
 }

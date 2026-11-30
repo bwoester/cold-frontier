@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.planet;
 
+import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.TickCoordinator;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
@@ -20,7 +21,7 @@ class PlanetProductionTest {
         var hourlyRate = new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 3600L)), 1800);
         var startingBalance = new PlanetResourceSetMsg(Map.of());
         var simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
-                building -> new BuildingMsg(building.name(), 1, ResourceSetMsg.createDefault(), hourlyRate),
+                building -> new BuildingMsg(building.name(), 1, ResourceSetMsg.createDefault(), hourlyRate, ResourceAmounts.EMPTY),
                 Map.of(Building.IRON_MINE, 1L), startingBalance, ResourceSetMsg.createDefault());
 
         simulation.ticker().tick();

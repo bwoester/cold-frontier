@@ -1,6 +1,8 @@
 package de.bwoester.coldfrontier.acceptance.prototype;
 
-import de.bwoester.coldfrontier.TickCoordinator;
+import de.bwoester.coldfrontier.resources.ResourceAmounts;
+import de.bwoester.coldfrontier.planet.RecipeStartStrategy;
+import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.acceptance.ExtractionTestEngine;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
@@ -15,10 +17,8 @@ import java.util.Map;
 import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
 
 public final class TickPrototypeExtractionAdapter implements ExtractionTestEngine {
-    // The prototype expresses its stored numerator over the number of nanoseconds per game hour.
-    private static final BigDecimal REMAINDER_DENOMINATOR = BigDecimal.valueOf(Duration.ofHours(1).toNanos());
-
     private InMemoryPlanetSimulation simulation;
+    private Duration gameTime;
     private long storageCapacity;
 
     @Override
@@ -40,20 +40,21 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
         if (!fixture.startTime().isZero()) {
             throw new IllegalArgumentException("The prototype fixture starts at game time zero");
         }
+        gameTime = Duration.ZERO;
         storageCapacity = fixture.storageCapacity();
         BuildingMsg mine = new BuildingMsg(Building.IRON_MINE.toString(), buildTimeSeconds, ResourceSetMsg.createDefault(),
-                ironOnly(fixture.ironPerHour()));
-        long initialNumerator = fixture.retainedIron().multiply(REMAINDER_DENOMINATOR).longValueExact();
+                ironOnly(fixture.ironPerHour()), ResourceAmounts.EMPTY);
         Map<Building, Long> completedBuildings = completedMines == 0
                 ? Map.of() : Map.of(Building.IRON_MINE, completedMines);
-        simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION, building -> mine,
-                completedBuildings, ironOnly(fixture.availableIron()).planetResources(),
-                ironOnly(initialNumerator));
+        simulation = InMemoryPlanetSimulation.createGameTime(building -> mine, completedBuildings,
+                ironOnly(fixture.availableIron()).planetResources(),
+                Map.of(IRON, GameTime.of(fixture.retainedIron())), RecipeStartStrategy.stableIdOrder());
     }
 
     @Override
     public void advanceTo(Duration gameTime) {
-        simulation.ticker().advanceTo(gameTime);
+        simulation.coordinator().advanceTo(gameTime);
+        this.gameTime = gameTime;
     }
 
     @Override
@@ -63,9 +64,12 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
         if (available >= storageCapacity) {
             throw new IllegalStateException("The prototype adapter only supports non-binding iron storage limits");
         }
-        long numerator = simulation.remainder().get().planetResources().amountOf(IRON);
-        BigDecimal retained = BigDecimal.valueOf(numerator).divide(REMAINDER_DENOMINATOR);
-        return new IronState(simulation.gameTime(), available, retained);
+        var carry = simulation.planet().colony().state().productionCarry()
+                .getOrDefault(IRON, GameTime.ZERO);
+        BigDecimal retained = new BigDecimal(carry.numerator()).divide(
+                new BigDecimal(carry.denominator()), java.math.MathContext.DECIMAL128);
+        return new IronState(gameTime, available, retained);
+
     }
 
     @Override

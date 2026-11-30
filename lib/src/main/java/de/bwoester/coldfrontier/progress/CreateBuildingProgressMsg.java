@@ -1,33 +1,27 @@
 package de.bwoester.coldfrontier.progress;
 
 import de.bwoester.coldfrontier.buildings.Building;
+import de.bwoester.coldfrontier.time.GameTime;
+
+import java.util.Objects;
 
 /**
- * Progress message for tracking building construction.
- * This record implements the {@link ProgressMsg} interface and provides information about 
- * a building's construction state, including the building reference, time modifiers, 
- * current progress, and whether the completed construction has been processed.
- * 
- * @param building the building being constructed
- * @param timeToBuildMultiplier a multiplier that affects the building construction time
- * @param progress the current construction progress (0.0 to 1.0 where 1.0 means complete)
- * @param consumed indicates if the completed construction has been processed
+ * Stores construction work as an exact fraction so the scheduler can restore
+ * the same completion time. The tick prototype also reads a decimal view.
+ *
+ * @param building building being constructed
+ * @param timeToBuildMultiplier factor applied to the base duration
+ * @param exactProgress work already earned, where one whole unit means complete
+ * @param consumed whether the completed building has already been registered
  */
-public record CreateBuildingProgressMsg(
-    Building building, 
-    double timeToBuildMultiplier, 
-    double progress, 
-    boolean consumed
-) implements ProgressMsg {
-    
-    /**
-     * Creates a new building progress message with unconsumed status.
-     * 
-     * @param building the building being constructed
-     * @param timeToBuildMultiplier multiplier for build time
-     * @param progress current progress value (0.0 to 1.0)
-     */
-    public CreateBuildingProgressMsg(Building building, double timeToBuildMultiplier, double progress) {
-        this(building, timeToBuildMultiplier, progress, false);
+public record CreateBuildingProgressMsg(Building building, double timeToBuildMultiplier,
+                                        GameTime exactProgress, boolean consumed) implements ProgressMsg {
+    public CreateBuildingProgressMsg {
+        Objects.requireNonNull(exactProgress, "exactProgress");
+    }
+
+    @Override
+    public double progress() {
+        return exactProgress.fraction();
     }
 }

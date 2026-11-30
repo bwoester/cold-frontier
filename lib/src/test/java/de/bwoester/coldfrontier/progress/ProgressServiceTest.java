@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.progress;
 
+import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.TestValues;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
@@ -87,7 +88,7 @@ class ProgressServiceTest {
     @Test
     void hasBuildingInProgress_WithCompletedBuilding_ShouldReturnFalse() {
         // Given
-        progress.set(new CreateBuildingProgressMsg(building, 1.0, 1.0, false));
+        progress.set(new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, false));
         
         // When & Then
         assertFalse(progressService.hasBuildingInProgress());
@@ -162,7 +163,7 @@ class ProgressServiceTest {
     @Test
     void increaseProgress_WithCompletedButNotConsumedBuilding_ShouldNotIncreaseProgress() {
         // Given
-        CreateBuildingProgressMsg msg = new CreateBuildingProgressMsg(building, 1.0, 1.0, false);
+        CreateBuildingProgressMsg msg = new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, false);
         progress.set(msg);
 
         // TODO register a watcher and verify no new messages are added?
@@ -177,7 +178,7 @@ class ProgressServiceTest {
     @Test
     void increaseProgress_WithCompletedAndConsumedBuilding_ShouldDoNothing() {
         // Given
-        CreateBuildingProgressMsg msg = new CreateBuildingProgressMsg(building, 1.0, 1.0, true);
+        CreateBuildingProgressMsg msg = new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, true);
         progress.set(msg);
 
         // When
@@ -211,7 +212,7 @@ class ProgressServiceTest {
     @Test
     void pollCompletedBuilding_WithCompletedBuilding_ShouldReturnAndMarkConsumed() {
         // Given
-        progress.set(new CreateBuildingProgressMsg(building, 1.0, 1.0, false));
+        progress.set(new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, false));
         
         // When
         Optional<Building> result = progressService.pollCompletedBuilding();
@@ -228,7 +229,7 @@ class ProgressServiceTest {
     @Test
     void pollCompletedBuilding_WithAlreadyConsumedBuilding_ShouldReturnEmpty() {
         // Given
-        progress.set(new CreateBuildingProgressMsg(building, 1.0, 1.0, true));
+        progress.set(new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, true));
         
         // When
         Optional<Building> result = progressService.pollCompletedBuilding();

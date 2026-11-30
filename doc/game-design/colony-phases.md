@@ -1,0 +1,50 @@
+# Colony gameplay phases
+
+A colony advances to the earliest due action or work threshold. All phases at
+that time take zero game time. Later phases can use stock and capacity changes
+committed by earlier phases. Earned output and accrued upkeep use the rates in
+effect over the elapsed interval. An advance that ends between events reports
+the progress at that time.
+
+```mermaid
+flowchart TD
+    System["Opening system input · credit due deliveries against opening storage"]
+    Player["Player actions · check available stock and prerequisites, commit accepted actions"]
+    Earned["Settle earned work · credit mining and funded recipe output, register completed buildings"]
+    Supply["Supply · serve residents, then attempt the pooled upkeep bill"]
+    Shutdown["Shortfall · record the bill and eligible stock, apply selected shutdowns"]
+    Start["Activate supplied facilities · start queued construction and eligible prepaid recipes"]
+    System --> Player --> Earned --> Supply
+    Supply -->|"No bill or bill paid"| Start
+    Supply -->|"Bill unpaid"| Shutdown --> Start
+```
+
+- Due unloading is opening system input. It uses the storage space available at
+  that point and commits accepted cargo before player actions. The transport
+  lifecycle is covered by the
+  [delivery scenarios](scenarios/delivery-completion.feature).
+- Earned work includes construction that reaches one whole building. A completed
+  facility can be selected for shutdown immediately. It adds no demand to the
+  bill already accrued and triggers no additional charge. Its operating effects
+  become visible after supply evaluation if it stays supplied. A player action at
+  that time uses the prerequisites available in the player phase. The
+  research-specific case remains in [#64](https://github.com/bwoester/cold-frontier/issues/64).
+- Newly completed water can satisfy demand immediately. Residents have first
+  claim before upkeep or cooling. Upkeep can use any eligible output that remains.
+- New recipe starts can use any remaining whole units, including another recipe's
+  output. When ready recipes compete for inputs, the recipe start strategy
+  orders the attempts. The first strategy uses stable recipe ID order.
+  Each start checks and prepays its inputs against the remaining stock.
+  Funded work uses the colony's current rate over each interval and credits
+  output against the storage limit in effect at completion.
+
+**Delivery follow-up.** Evaluate moving finished transfers to **Settle earned
+work** under [#36](https://github.com/bwoester/cold-frontier/issues/36).
+Compare a same-time player action that needs the delivered ice against an
+empty store, and a same-time action that frees space in a full store before the
+unload. Update the delivery rules and acceptance examples together if the
+ordering changes.
+
+See the [phase scenarios](scenarios/colony-phases.feature) for a combined
+boundary and the [resource simulation contract](../architecture/resource-simulation-contract.md)
+for coordination responsibilities.
