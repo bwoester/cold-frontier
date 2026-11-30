@@ -43,7 +43,7 @@ Feature: Colony phases share stock at the same effective time
       | 1               |
       | 0,0.25,0.75,1,1 |
 
-  @pending @issue-64
+  @pending @issue-72
   Scenario: Starting research cannot use an unlock that becomes available later at the same time
     Given a research facility completes when a pooled bill is due
     And a player action at the same time requires its research unlock
