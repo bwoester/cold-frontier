@@ -8,6 +8,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 
 ## Sections
 
+- [Frontend Design Vision](game-design/frontend-design-vision.md) – IceWars layout heritage, cold deep-space atmosphere, holographic identity and modern usability.
 - [Game Mechanics](game-design/overview.md) – map of topics and current understanding.
 - [Planetary Economy](game-design/economy.md) – the first topic explored in depth, with questions and examples.
 - [Continuous Ice Extraction](game-design/continuous-ice-extraction.md) – formulas, parameters, examples, and charts for advancing the simulation between events.
