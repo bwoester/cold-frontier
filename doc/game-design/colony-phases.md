@@ -1,6 +1,6 @@
 # Colony gameplay phases
 
-**Maturity:** Main phase order decided and implemented for the current economy in #67, with acceptance and audit coverage extended in #70. Research-specific effects and delivery lifecycle remain unimplemented; delivery placement is still under review in #36.
+**Maturity:** Main phase order decided and implemented for the current economy in #67, with acceptance and audit coverage extended in #70. Research-specific effects and delivery lifecycle remain unimplemented; delivery placement is decided in #36 but not implemented (#27).
 
 A colony advances to the earliest due action or work threshold. All phases at
 that time take zero game time. Later phases can use stock and capacity changes
@@ -10,9 +10,9 @@ the progress at that time.
 
 ```mermaid
 flowchart TD
-    System["Opening system input · credit due deliveries against opening storage"]
+    System["Opening system input · register due inputs"]
     Player["Player actions · check available stock and prerequisites, commit accepted actions"]
-    Earned["Settle earned work · credit mining and funded recipe output, register completed buildings"]
+    Earned["Settle earned work · credit mining, funded recipe output and completed deliveries, register completed buildings"]
     Supply["Supply · serve residents, then attempt the pooled upkeep bill"]
     Shutdown["Shortfall · record the bill and eligible stock, apply selected shutdowns"]
     Start["Activate supplied facilities · start queued construction and eligible prepaid recipes"]
@@ -21,10 +21,7 @@ flowchart TD
     Supply -->|"Bill unpaid"| Shutdown --> Start
 ```
 
-- Due unloading is opening system input. It uses the storage space available at
-  that point and commits accepted cargo before player actions. The transport
-  lifecycle is covered by the
-  [delivery scenarios](scenarios/delivery-completion.feature).
+- Due unloading settles with earned work after player actions and before supply and new recipe starts. Player actions cannot use cargo that only becomes available during settlement. Unloading checks free storage at settlement, including changes committed by earlier player actions. The [delivery scenarios](scenarios/delivery-completion.feature) specify this decided but unimplemented behavior (#27).
 - Earned work includes construction that reaches one whole building. A completed
   facility can be selected for shutdown immediately. It adds no demand to the
   bill already accrued and triggers no additional charge. Its operating effects
@@ -32,7 +29,7 @@ flowchart TD
   that time uses the prerequisites available in the player phase. The
   research-specific case is tracked in [#72](https://github.com/bwoester/cold-frontier/issues/72).
 - Newly completed water can satisfy demand immediately. Residents have first
-  claim before upkeep or cooling. Upkeep can use any eligible output that remains.
+  claim before upkeep or cooling. Upkeep can use any eligible output that remains. The current engine allocates explicitly supplied resident demand; autonomous continuous demand generation is tracked in #74 and shortage reactions in #30.
 - New recipe starts can use any remaining whole units, including another recipe's
   output. When ready recipes compete for inputs, the recipe start strategy
   orders the attempts. The first strategy uses stable recipe ID order.
@@ -40,12 +37,7 @@ flowchart TD
   Funded work uses the colony's current rate over each interval and credits
   output against the storage limit in effect at completion.
 
-**Delivery follow-up.** Evaluate moving finished transfers to **Settle earned
-work** under [#36](https://github.com/bwoester/cold-frontier/issues/36).
-Compare a same-time player action that needs the delivered ice against an
-empty store, and a same-time action that frees space in a full store before the
-unload. Update the delivery rules and acceptance examples together if the
-ordering changes.
+**Open transport details (#27).** Cancellation at the exact completion time is not decided by this phase placement. Ordering of competing same-phase credits that contend for limited storage also remains to be specified if observable outcomes differ.
 
 See the [phase scenarios](scenarios/colony-phases.feature) for a combined
 boundary and the [resource simulation contract](../architecture/resource-simulation-contract.md)
