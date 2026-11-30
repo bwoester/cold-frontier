@@ -46,9 +46,9 @@ public final class ColonyPhaseSteps {
         assertEquals(amount, engine.stock(resource), resource);
     }
 
-    @Then("phase facility {long} is {word}")
-    public void status(long id, String expected) {
-        assertEquals(expected, engine.facilityStatus(id));
+    @Then("phase colony has {long} {word} buildings of type {word}")
+    public void facilityCount(long count, String status, String type) {
+        assertEquals(count, engine.facilityCount(type, status));
     }
 
     @Then("phase upkeep retains {string} of {word}")

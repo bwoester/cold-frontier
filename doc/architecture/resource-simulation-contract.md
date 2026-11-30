@@ -61,9 +61,16 @@ The [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-
 
 **Architecture goal.** Follow the open–closed principle for reactions to unpaid upkeep. The evaluator attempts one pooled bill and reports its due amounts and eligible stock at the effective game time. A separate strategy selects eligible buildings for shutdown. The simulation applies the common shutdown rule. Separate domain components own the building-specific consequences and recovery. A new consequence should extend that logic without requiring a building-specific branch in the evaluator.
 
-The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, the orbital shipyard logic starts a controlled descent and pauses construction, while the research logic removes the facility's contribution to the player's research rate.
+The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, the orbital shipyard logic starts a controlled descent and removes that yard’s contribution to pooled construction, while the research logic removes the facility's contribution to the player's research rate.
 
-**Implementation options.** A listener, registered handler, or plugin can receive the per-building outcome and apply its domain rule. The dispatch mechanism, execution boundary, and plugin loading model remain open. See [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) and [#49](https://github.com/bwoester/cold-frontier/issues/49).
+The prototype keeps building counts by type for pooled rates. Shutdown
+strategies can inspect operating completion times, stored as a count for
+prepared buildings and a compact chronological history for later completions.
+The default strategy uses completion time and compares building type names
+only for same-time ties. A shutdown removes one eligible completion and
+adds one to the shut-down count.
+
+**Implementation options.** A listener, registered handler, or plugin can receive the shutdown outcome by building type and apply its domain rule. The dispatch mechanism, execution boundary, and plugin loading model remain open. See [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) and [#49](https://github.com/bwoester/cold-frontier/issues/49).
 
 ## Phase Order of the Tick Prototype
 

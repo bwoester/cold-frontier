@@ -8,12 +8,12 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | type          | state  | build seconds | upkeep/hour | output/hour |
       | ENERGY_STORAGE | queued | 1             | ENERGY=3600 | -           |
     When the colony advances through game seconds "1"
-    Then phase facility 1 is OPERATING
+    Then phase colony has 1 operating buildings of type ENERGY_STORAGE
     And phase stock contains 0 ENERGY
     And the colony phase audit is
       | kind                   | second | subject | amounts | eligible |
-      | CONSTRUCTION_COMPLETED | 1      | 1       | -       | -        |
-      | FACILITY_OPERATIONAL   | 1      | 1       | -       | -        |
+      | CONSTRUCTION_COMPLETED | 1      | ENERGY_STORAGE | -       | -        |
+      | FACILITY_OPERATIONAL   | 1      | ENERGY_STORAGE | -       | -        |
 
   Scenario: Staggered completions contribute only from their completion times
     Given the phase fixture has opening stock "ENERGY=4" and these facilities
@@ -21,18 +21,18 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | ENERGY_STORAGE | queued | 1             | ENERGY=1800 | -           |
       | OBSERVATORY    | queued | 5             | ENERGY=1800 | -           |
     When the colony advances through game seconds "7"
-    Then phase facility 1 is OPERATING
-    And phase facility 2 is OPERATING
+    Then phase colony has 1 operating buildings of type ENERGY_STORAGE
+    And phase colony has 1 operating buildings of type OBSERVATORY
     And phase stock contains 1 ENERGY
     And the colony phase audit is
       | kind                   | second | subject | amounts  | eligible |
-      | CONSTRUCTION_COMPLETED | 1      | 1       | -        | -        |
-      | FACILITY_OPERATIONAL   | 1      | 1       | -        | -        |
+      | CONSTRUCTION_COMPLETED | 1      | ENERGY_STORAGE | -        | -        |
+      | FACILITY_OPERATIONAL   | 1      | ENERGY_STORAGE | -        | -        |
       | UPKEEP_PAID            | 3      | -       | ENERGY=1 | ENERGY=4 |
       | UPKEEP_PAID            | 5      | -       | ENERGY=1 | ENERGY=3 |
-      | CONSTRUCTION_COMPLETED | 7      | 2       | -        | -        |
+      | CONSTRUCTION_COMPLETED | 7      | OBSERVATORY    | -        | -        |
       | UPKEEP_PAID            | 7      | -       | ENERGY=1 | ENERGY=2 |
-      | FACILITY_OPERATIONAL   | 7      | 2       | -        | -        |
+      | FACILITY_OPERATIONAL   | 7      | OBSERVATORY    | -        | -        |
     When the colony advances through game seconds "8"
     Then phase stock contains 0 ENERGY
 
@@ -41,14 +41,14 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | type        | state     | build seconds | upkeep/hour                      | output/hour |
       | OBSERVATORY | operating | 1             | ENERGY=3600,VV4A=3600,WATER=1800 | -           |
     When the colony advances through game seconds "1,3"
-    Then phase facility 1 is SHUT_DOWN
+    Then phase colony has 1 shut-down buildings of type OBSERVATORY
     And phase stock contains 1 VV4A
     And phase upkeep retains "1/2" of WATER
     And phase upkeep retains "0/1" of ENERGY
     And the colony phase audit is
       | kind             | second | subject | amounts         | eligible        |
       | UPKEEP_SHORTFALL | 1      | -       | ENERGY=1,VV4A=1 | ENERGY=0,VV4A=1 |
-      | SHUTDOWN         | 1      | 1       | -               | -               |
+      | SHUTDOWN         | 1      | OBSERVATORY    | -               | -               |
 
   Scenario: A newly completed building can be selected for shutdown
     Given the phase fixture has opening stock "-" and these facilities
@@ -56,15 +56,15 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | IRON_MINE      | operating | 1             | ENERGY=3600 | IRON=3600   |
       | OBSERVATORY    | queued    | 1             | ENERGY=3600 | -           |
     When the colony advances through game seconds "1"
-    Then phase facility 1 is OPERATING
-    And phase facility 2 is SHUT_DOWN
+    Then phase colony has 1 operating buildings of type IRON_MINE
+    And phase colony has 1 shut-down buildings of type OBSERVATORY
     And phase stock contains 1 IRON
     And the colony phase audit is
       | kind                   | second | subject | amounts  | eligible |
       | PRODUCTION             | 1      | -       | IRON=1   | -        |
-      | CONSTRUCTION_COMPLETED | 1      | 2       | -        | -        |
+      | CONSTRUCTION_COMPLETED | 1      | OBSERVATORY    | -        | -        |
       | UPKEEP_SHORTFALL       | 1      | -       | ENERGY=1 | ENERGY=0 |
-      | SHUTDOWN               | 1      | 2       | -        | -        |
+      | SHUTDOWN               | 1      | OBSERVATORY    | -        | -        |
 
   @pending @issue-53
   Scenario: Research resumes from retained progress after its facility returns to operation
@@ -76,9 +76,10 @@ Feature: Buildings accrue a pooled colony upkeep bill
 
   @pending @issue-53
   Scenario: A selected orbital shipyard descends and retains ship construction progress
-    Given two shipyards are operational in orbit and the newer yard has a ship order at 40 percent
+    Given two shipyards are operational in orbit and their shared ship order is at 40 percent
     When a pooled fuel bill fails and the strategy selects the newer yard
-    Then the newer yard starts a controlled descent and pauses its order at 40 percent
-    And the older yard stays in orbit
+    Then the newer yard starts a controlled descent
+    And the shared order retains its 40 percent progress
+    And the older yard stays in orbit and contributes to the shared order at the reduced rate
     When fuel returns and no player orders an ascent
-    Then the grounded yard accrues no orbital upkeep and its ship order stays paused
+    Then the grounded yard accrues no orbital upkeep and contributes no shipbuilding capacity

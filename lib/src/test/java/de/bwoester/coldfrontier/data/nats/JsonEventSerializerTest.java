@@ -6,6 +6,7 @@ import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.data.Event;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.planet.ColonyState;
+import de.bwoester.coldfrontier.planet.FacilityGroup;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
 import de.bwoester.coldfrontier.progress.CreateBuildingProgressMsg;
 import de.bwoester.coldfrontier.progress.ProgressMsg;
@@ -64,7 +65,7 @@ class JsonEventSerializerTest {
         var exact = GameTime.ONE.divide(GameTime.of(7));
         var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
         var state = new ColonyState(Map.of(IRON, exact), Map.of(ENERGY, exact),
-                List.of(new ColonyState.Facility(1, Building.IRON_MINE, exact, ColonyState.Status.SHUT_DOWN)),
+                Map.of(Building.IRON_MINE, new FacilityGroup(8, 2, new long[]{0, 2}, Map.of(0, exact))),
                 List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact)),
                 Map.of("water", 7L), Map.of(WATER, 12L));
         var event = new Event<>(0, state);

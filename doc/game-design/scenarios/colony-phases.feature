@@ -18,7 +18,7 @@ Feature: Colony phases share stock at the same effective time
     Then phase stock contains 0 WATER
     And phase stock contains 0 ENERGY
     And phase stock contains 0 STEEL
-    And phase facility 3 is OPERATING
+    And phase colony has 1 operating buildings of type ENERGY_STORAGE
     And phase recipe "assembly" has progress "0/1"
     And phase recipe "cooling" has progress "unfunded"
     And the colony phase audit is
@@ -28,10 +28,10 @@ Feature: Colony phases share stock at the same effective time
       | PRODUCTION             | 1      | -        | ENERGY=1 | -        |
       | RECIPE_COMPLETED       | 1      | steel    | STEEL=1  | -        |
       | RECIPE_COMPLETED       | 1      | water    | WATER=1  | -        |
-      | CONSTRUCTION_COMPLETED | 1      | 3        | -        | -        |
+      | CONSTRUCTION_COMPLETED | 1      | ENERGY_STORAGE | -        | -        |
       | DRINKING_WATER         | 1      | -        | WATER=1  | WATER=1  |
       | UPKEEP_PAID            | 1      | -        | ENERGY=1 | ENERGY=1 |
-      | FACILITY_OPERATIONAL   | 1      | 3        | -        | -        |
+      | FACILITY_OPERATIONAL   | 1      | ENERGY_STORAGE | -        | -        |
       | RECIPE_STARTED         | 1      | assembly | STEEL=1  | -        |
 
     Examples:

@@ -15,13 +15,13 @@ import java.util.Map;
  *
  * @param productionCarry uncredited production or consumption fractions by resource
  * @param upkeepCarry accrued fractional upkeep by resource, including resources with zero current rate
- * @param facilities completed facilities in stable ID order
+ * @param facilities operating and shut-down counts with compact operating ages, by building type
  * @param recipes registered recipes and any funded operation in progress
  * @param recipeRates current operations per game hour per contributor or colony-wide
  * @param storageLimits current colony stock caps applied when crediting recipe output
  */
 public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<ResourceType, GameTime> upkeepCarry,
-                          List<Facility> facilities, List<RecipeWork> recipes,
+                          Map<Building, FacilityGroup> facilities, List<RecipeWork> recipes,
                           Map<String, Long> recipeRates, Map<ResourceType, Long> storageLimits) {
     /**
      * Copies the snapshot collections so later phase changes cannot change this snapshot.
@@ -29,46 +29,10 @@ public record ColonyState(Map<ResourceType, GameTime> productionCarry, Map<Resou
     public ColonyState {
         productionCarry = Map.copyOf(productionCarry);
         upkeepCarry = Map.copyOf(upkeepCarry);
-        facilities = List.copyOf(facilities);
+        facilities = Map.copyOf(facilities);
         recipes = List.copyOf(recipes);
         recipeRates = Map.copyOf(recipeRates);
         storageLimits = Map.copyOf(storageLimits);
-    }
-
-    /**
-     * Determines whether a completed facility contributes to future work.
-     * Pending facilities await their first supply evaluation. Operating
-     * facilities contribute capacity and accrue upkeep. Shut-down facilities
-     * remain completed but cease contributing.
-     */
-    public enum Status {
-        /** Construction is complete and supply evaluation is still pending. */
-        PENDING_SUPPLY,
-        /** The facility contributes its applicable operating and upkeep rates. */
-        OPERATING,
-        /** The facility remains completed and contributes no operating or upkeep rates. */
-        SHUT_DOWN
-    }
-
-    /**
-     * A completed building with its own identity and operating status.
-     * Individual IDs let the strategy distinguish buildings of the same type.
-     *
-     * @param id stable colony-local ID
-     * @param building facility type used to resolve rates
-     * @param completedAt effective game time of construction completion
-     * @param status current supply and operating status
-     */
-    public record Facility(long id, Building building, GameTime completedAt, Status status) {
-        /**
-         * Creates the updated facility record while preserving its identity and type.
-         *
-         * @param next status after the phase change
-         * @return the updated facility record
-         */
-        public Facility withStatus(Status next) {
-            return new Facility(id, building, completedAt, next);
-        }
     }
 
     /**

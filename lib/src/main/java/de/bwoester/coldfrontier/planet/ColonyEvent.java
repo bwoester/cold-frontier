@@ -13,11 +13,11 @@ import java.util.Map;
  * <p>For example, an upkeep shortfall records the entire bill in
  * {@code amounts} and the stock checked for that bill in
  * {@code eligibleStock}. The subsequent shutdown is recorded separately
- * at the same timestamp with the facility ID as the subject.
+ * at the same timestamp with the affected building type as the subject.
  *
  * @param time effective timestamp in game nanoseconds
  * @param kind the outcome that determines the meaning of the quantities
- * @param subject recipe or facility ID when applicable, or an empty string
+ * @param subject recipe ID or building type when applicable, or an empty string
  * @param amounts whole units involved in the outcome by resource
  * @param eligibleStock stock seen by the supply decision, or an empty map
  */

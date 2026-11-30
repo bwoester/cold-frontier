@@ -35,13 +35,16 @@ class ColonyGameTimeTest {
             simulation.progressService().startBuilding(Building.OBSERVATORY, 1);
             var time = GameTime.of(Duration.ofSeconds(1));
             List<Boolean> observations = new ArrayList<>();
-            simulation.coordinator().schedulePlayerAction(time, () -> observations.add(colony.isOperating(2)));
+            simulation.coordinator().schedulePlayerAction(time, () -> observations.add(colony.operatingCount(Building.OBSERVATORY) > 0));
             simulation.coordinator().advanceTo(time);
 
             assertEquals(List.of(false), observations);
             assertEquals(1, simulation.account().getBalance().amountOf(IRON));
-            assertEquals(openingEnergy == 1, colony.isOperating(2));
-            assertEquals(time, colony.state().facilities().getLast().completedAt());
+            assertEquals(openingEnergy == 1, colony.operatingCount(Building.OBSERVATORY) > 0);
+            var group = colony.state().facilities().get(Building.OBSERVATORY);
+            assertEquals(openingEnergy == 1 ? java.util.Optional.of(time) : java.util.Optional.empty(),
+                    group.newestCompletion());
+            assertEquals(1 - openingEnergy, group.shutDown());
             assertEquals(openingEnergy == 1 ? List.of(PRODUCTION, CONSTRUCTION_COMPLETED, UPKEEP_PAID, FACILITY_OPERATIONAL)
                             : List.of(PRODUCTION, CONSTRUCTION_COMPLETED, UPKEEP_SHORTFALL, SHUTDOWN),
                     simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
@@ -50,20 +53,42 @@ class ColonyGameTimeTest {
     }
 
     @Test
-    void shutdownOrdersByCompletionTimeBeforeBreakingTiesById() {
+    void shutdownOrdersByExactCompletionTimeBeforeBreakingTiesByType() {
         var strategy = UpkeepShutdownStrategy.newestFirst();
         var demand = new ResourceAmounts(Map.of(ENERGY, 1L));
         var shortage = new UpkeepShutdownStrategy.Shortfall(demand, Map.of(ENERGY, 0L));
-        var later = GameTime.of(Duration.ofSeconds(1));
-        var olderWithHigherId = new UpkeepShutdownStrategy.Candidate(
-                new ColonyState.Facility(9, Building.IRON_MINE, GameTime.ZERO, ColonyState.Status.OPERATING), demand);
+        var later = GameTime.ONE.divide(GameTime.of(7));
+        var base = FacilityGroup.prepared(1);
+        var older = new UpkeepShutdownStrategy.Candidate(
+                Building.SOLAR_POWER_PLANT, base, java.util.Optional.empty(), demand);
         var newer = new UpkeepShutdownStrategy.Candidate(
-                new ColonyState.Facility(1, Building.IRON_MINE, later, ColonyState.Status.OPERATING), demand);
+                Building.IRON_MINE, base.activate(later), java.util.Optional.empty(), demand);
         var sameTime = new UpkeepShutdownStrategy.Candidate(
-                new ColonyState.Facility(2, Building.IRON_MINE, later, ColonyState.Status.PENDING_SUPPLY), demand);
+                Building.OBSERVATORY, base, java.util.Optional.of(later), demand);
 
-        assertEquals(Set.of(1L), strategy.select(shortage, List.of(olderWithHigherId, newer)));
-        assertEquals(Set.of(2L), strategy.select(shortage, List.of(sameTime, olderWithHigherId, newer)));
+        assertEquals(Set.of(new UpkeepShutdownStrategy.Selection(Building.IRON_MINE, later)),
+                strategy.select(shortage, List.of(older, newer)));
+        assertEquals(Set.of(new UpkeepShutdownStrategy.Selection(Building.OBSERVATORY, later)),
+                strategy.select(shortage, List.of(sameTime, older, newer)));
+    }
+
+    @Test
+    void pooledCapacityDropsByOneWhenNewestOfSameTypeShutsDown() {
+        var simulation = create(Map.of(ENERGY, 2L), Map.of(Building.IRON_MINE, 1L),
+                Map.of(Building.IRON_MINE, facility(1, Map.of(ENERGY, 3600L), Map.of(IRON, 3600L))));
+        simulation.progressService().startBuilding(Building.IRON_MINE, 1);
+        simulation.coordinator().advanceTo(Duration.ofMillis(1500));
+        var group = simulation.planet().colony().state().facilities().get(Building.IRON_MINE);
+        assertEquals(2, group.operatingCount());
+        assertEquals(GameTime.of(Duration.ofSeconds(1)), group.completionAt(1));
+
+        simulation.coordinator().advanceTo(Duration.ofSeconds(2));
+        var after = simulation.planet().colony().state().facilities().get(Building.IRON_MINE);
+        assertEquals(1, after.operatingCount());
+        assertEquals(1, after.shutDown());
+        assertEquals(GameTime.ZERO, after.completionAt(0));
+        assertEquals(3, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(2, group.operatingCount());
     }
 
     @Test

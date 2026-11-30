@@ -160,8 +160,9 @@ remains, even if shutdown temporarily takes its rate to zero.
 selected shutdowns before starting new work. The strategy can choose a facility
 that completes at this time. Its selection changes future capacity and demand.
 The prototype's first strategy selects the newest eligible contributor for
-each deficient resource by construction completion time. Stable facility IDs break same-time ties. [#47](https://github.com/bwoester/cold-frontier/issues/47)
-tracks other possible strategies.
+each deficient resource by construction completion time. Building type names
+break ties between groups of the same age.
+[#47](https://github.com/bwoester/cold-frontier/issues/47) tracks other strategies.
 
 - **Extraction.** A stopped building ends its contribution to shared extraction.
   Earned output has already entered the stockpile.
@@ -169,7 +170,9 @@ tracks other possible strategies.
   processing. Other operating buildings can finish the funded unit. If capacity
   falls to zero, the unit retains its prepaid ingredients and progress.
 - **Building-specific effects.** An orbital shipyard makes a controlled descent
-  and retains paused ship construction. A research facility ceases contributing
+  and ceases contributing shipbuilding capacity. Under the pooled shipbuilding
+  proposal, the colony retains funded ship progress and other operating yards
+  continue at their combined rate. A research facility ceases contributing
   research capacity, and the active topic retains earned progress. Recovery
   follows each building's rules. See [#49](https://github.com/bwoester/cold-frontier/issues/49)
   and [account-wide research](#account-wide-research).
@@ -397,10 +400,10 @@ In this fixture, the candidate pays the priority demand at minute 3 and makes th
 - **Open cancellation questions.** Can cancellation be withdrawn? How do attacks, destroyed construction slots, or storage limits affect a cancellation in progress?
 - **Operating conditions.** Power and free population are initial candidates. Other conditions can be added, and the list remains open. Free population is the surplus above ongoing building staffing needs. See [[economy#Population and Labor|Population and Labor]]. Its use in orders remains open.
 - **Preliminary preference to avoid standstill.** The project owner would initially prefer to avoid complete standstill during shortages so accounts cannot become entirely stuck. Minimum progress and its rationale and limits remain open. A positive rate without power or population has not been specified.
-- **Loss of an order prerequisite.** Destroying a shipyard loses its ships under construction and their progress. Other prerequisite losses remain open.
+- **Proposed pooled ship construction.** The colony owns ship construction work. Operating shipyards contribute to throughput, like mines contributing to extraction. Losing a shipyard reduces subsequent throughput. Funded work retains its progress and pauses if there is no remaining capacity.
 - **Design tension.** Losing a prerequisite could wipe out weeks of saved-up investment. The historical frequency of such cases is unknown. Assuming they are rare does not establish that the loss is acceptable.
 
-**Proposed distinction.** Consider start prerequisites such as unlocks, operating conditions that affect progress, and the physical facility that carries out an order separately. Losing a research building can have different consequences from losing the shipyard where a ship is being built. Classify each prerequisite in the context of its mechanic. A general cancellation rule for all prerequisite losses remains open.
+**Proposed distinction.** Consider start prerequisites such as unlocks, operating conditions that affect progress, and the physical facility that carries out an order separately. Losing a research prerequisite can have different consequences from losing a shipyard’s contribution to pooled construction. Classify each prerequisite in the context of its mechanic. A general cancellation rule for all prerequisite losses remains open.
 
 **Additional check for blocked progress.** If delayed cancellation holds a construction slot until it completes, determine whether lack of power or staff can also slow cancellation. One proposal keeps voluntary cancellation available as a time-bounded way out. The rule remains open.
 
@@ -590,7 +593,10 @@ For ice, the minimum yield direction and S5 apply.
 
 ### S8 – Shipyard Destruction During Construction
 
-An orbital shipyard is destroyed while one or more ships are being built. Unfinished ships and their progress are lost. Treat waiting orders as voluntarily canceled. Refund a fixed share of the cost actually paid. When to credit the refund upon shipyard loss remains open. For ships already started, a partial refund under the same rule is an option under discussion alongside the loss of all costs. The ships and their progress are still lost. Rules for damage without destruction remain open.
+Under the pooled shipbuilding proposal, destroying an orbital shipyard reduces
+the colony's shipbuilding throughput. Funded ship construction retains its
+progress and pauses if the colony loses all contributing capacity. Rules for
+damaged facilities and voluntary order cancellation remain separate.
 
 **Later idea from IceWars recollections.** Salvaging and reusing space debris could soften costly losses. Whether shipyards generate debris on destruction, how much, who can salvage it, and what materials are recovered remain open.
 

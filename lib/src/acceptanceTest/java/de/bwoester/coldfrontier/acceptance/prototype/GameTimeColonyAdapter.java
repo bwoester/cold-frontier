@@ -63,10 +63,13 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
     }
 
     @Override
-    public String facilityStatus(long id) {
-        return simulation.planet().colony().state().facilities().stream()
-                .filter(facility -> facility.id() == id).map(facility -> facility.status().name())
-                .findFirst().orElse("UNDER_CONSTRUCTION");
+    public long facilityCount(String type, String status) {
+        var group = simulation.planet().colony().state().facilities().get(Building.valueOf(type));
+        return switch (status) {
+            case "operating" -> group == null ? 0 : group.operatingCount();
+            case "shut-down" -> group == null ? 0 : group.shutDown();
+            default -> throw new IllegalArgumentException("Unknown facility status: " + status);
+        };
     }
 
     @Override

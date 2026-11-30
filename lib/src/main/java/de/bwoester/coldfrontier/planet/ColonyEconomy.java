@@ -17,7 +17,9 @@ import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.time.Progression;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,7 +29,6 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
-import static de.bwoester.coldfrontier.planet.ColonyState.Status.*;
 import static de.bwoester.coldfrontier.resources.ResourceType.CREDITS;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 
@@ -56,7 +57,9 @@ public final class ColonyEconomy {
     private final RecipeStartStrategy recipeStartStrategy;
     private final EnumMap<ResourceType, GameTime> productionCarry = new EnumMap<>(ResourceType.class);
     private final EnumMap<ResourceType, GameTime> upkeepCarry = new EnumMap<>(ResourceType.class);
-    private final List<ColonyState.Facility> facilities = new ArrayList<>();
+    private static final FacilityGroup EMPTY_GROUP = FacilityGroup.prepared(0);
+    private final EnumMap<Building, FacilityGroup> facilities = new EnumMap<>(Building.class);
+    private Building pendingBuilding;
     private final TreeMap<String, ColonyState.RecipeWork> recipes = new TreeMap<>();
     private final Map<String, Long> recipeRates = new HashMap<>();
     private final EnumMap<ResourceType, Long> storageLimits = new EnumMap<>(ResourceType.class);
@@ -66,8 +69,8 @@ public final class ColonyEconomy {
     private long drinkingWater;
 
     /**
-     * Loads the colony's operating snapshot. For a new colony, assigns stable
-     * IDs to prepared buildings in building-type order at game time zero.
+     * Loads the colony's operating snapshot. Prepared buildings share a
+     * completion count at game time zero.
      *
      * @param planetId planet whose ledger holds colony stock
      * @param buildings source of facility definitions and completed building counts
@@ -96,16 +99,13 @@ public final class ColonyEconomy {
             ColonyState state = savedState.get();
             productionCarry.putAll(state.productionCarry());
             upkeepCarry.putAll(state.upkeepCarry());
-            facilities.addAll(state.facilities());
+            facilities.putAll(state.facilities());
             state.recipes().forEach(recipe -> recipes.put(recipe.id(), recipe));
             recipeRates.putAll(state.recipeRates());
             storageLimits.putAll(state.storageLimits());
         } else {
-            new TreeMap<>(buildings.getBuildings().counters()).forEach((building, count) -> {
-                for (long i = 0; i < count; i++) {
-                    addFacility(building, GameTime.ZERO, OPERATING);
-                }
-            });
+            buildings.getBuildings().counters().forEach((building, count) ->
+                    facilities.put(building, FacilityGroup.prepared(count)));
         }
     }
 
@@ -191,15 +191,13 @@ public final class ColonyEconomy {
     }
 
     /**
-     * Checks whether a facility's operating effects are available. A completed
-     * facility only becomes operational during activation after its first
-     * supply evaluation.
-     *
-     * @param facilityId stable colony-local facility ID
-     * @return whether the facility exists and is operating
+     * Counts buildings whose operating effects are available for this type.
+     * Construction pending its first supply evaluation contributes no capacity.
+     * @param building building type
+     * @return operating buildings of the requested type
      */
-    public boolean isOperating(long facilityId) {
-        return facilities.stream().anyMatch(facility -> facility.id() == facilityId && facility.status() == OPERATING);
+    public long operatingCount(Building building) {
+        return facilities.getOrDefault(building, EMPTY_GROUP).operatingCount();
     }
 
     /**
@@ -278,8 +276,8 @@ public final class ColonyEconomy {
         });
         construction.pollCompletedBuilding().ifPresent(building -> {
             buildings.addAll(new BuildingCountersMsg(Map.of(building, 1L)));
-            var facility = addFacility(building, time, PENDING_SUPPLY);
-            emit(time, CONSTRUCTION_COMPLETED, subject(facility), Map.of(), Map.of());
+            pendingBuilding = building;
+            emit(time, CONSTRUCTION_COMPLETED, building.name(), Map.of(), Map.of());
         });
     }
 
@@ -330,33 +328,56 @@ public final class ColonyEconomy {
     /**
      * Applies the strategy's selections after an unpaid bill. The colony filters
      * candidates to facilities that contribute to a deficient resource, validates
-     * the returned IDs and changes future operating capacity. Funded recipe
+     * the returned selections and changes future operating capacity. Funded recipe
      * work and fractional upkeep remain recorded.
      *
      * @param time effective game timestamp for the selected shutdowns
-     * @throws IllegalStateException if the strategy returns an ineligible facility ID
+     * @throws IllegalStateException if the strategy returns an ineligible building type or completion time
      */
     public void applyShortfall(GameTime time) {
         if (shortfall == null) {
             return;
         }
         var shortage = shortfall;
-        var candidates = facilities.stream().filter(facility -> facility.status() != SHUT_DOWN)
-                .map(facility -> new UpkeepShutdownStrategy.Candidate(facility, upkeepFor(facility.building())))
-                .filter(candidate -> candidate.hourlyUpkeep().amounts().keySet().stream().anyMatch(type ->
-                        shortage.due().amountOf(type) > shortage.eligibleStock().getOrDefault(type, 0L)))
-                .toList();
-        var selected = shutdownStrategy.select(shortage, candidates);
-        if (!candidates.stream().map(candidate -> candidate.facility().id()).toList().containsAll(selected)) {
-            throw new IllegalStateException("Shutdown strategy selected an ineligible facility");
+        var eligible = new EnumMap<Building, UpkeepShutdownStrategy.Candidate>(Building.class);
+        var types = EnumSet.noneOf(Building.class);
+        types.addAll(facilities.keySet());
+        if (pendingBuilding != null) {
+            types.add(pendingBuilding);
         }
-        facilities.replaceAll(facility -> {
-            if (!selected.contains(facility.id())) {
-                return facility;
+        for (Building building : types) {
+            var group = facilities.getOrDefault(building, EMPTY_GROUP);
+            boolean pending = building == pendingBuilding;
+            if (group.operatingCount() == 0 && !pending) {
+                continue;
             }
-            emit(time, SHUTDOWN, subject(facility), Map.of(), Map.of());
-            return facility.withStatus(SHUT_DOWN);
-        });
+            var demand = upkeepFor(building);
+            if (demand.amounts().keySet().stream().anyMatch(shortage::deficient)) {
+                eligible.put(building, new UpkeepShutdownStrategy.Candidate(building, group,
+                        pending ? Optional.of(time) : Optional.empty(), demand));
+            }
+        }
+        Building completing = pendingBuilding;
+        var selected = shutdownStrategy.select(shortage, List.copyOf(eligible.values())).stream()
+                .sorted(Comparator.comparing(UpkeepShutdownStrategy.Selection::building)
+                        .thenComparing(UpkeepShutdownStrategy.Selection::completedAt)).toList();
+        for (var selection : selected) {
+            var candidate = eligible.get(selection.building());
+            if (candidate == null || !candidate.includes(selection.completedAt())) {
+                throw new IllegalStateException("Shutdown strategy selected an ineligible completion");
+            }
+        }
+        for (var selection : selected) {
+            var building = selection.building();
+            var group = facilities.getOrDefault(building, EMPTY_GROUP);
+            if (building == completing && time.equals(selection.completedAt())) {
+                facilities.put(building, group.stopPending());
+                pendingBuilding = null;
+            } else {
+                facilities.put(building, group.stop(selection.completedAt()));
+            }
+            emit(time, SHUTDOWN, building.name(), Map.of(), Map.of());
+        }
         shortfall = null;
     }
 
@@ -369,13 +390,12 @@ public final class ColonyEconomy {
      * @param time effective game timestamp for activation and recipe starts
      */
     public void activateWork(GameTime time) {
-        facilities.replaceAll(facility -> {
-            if (facility.status() != PENDING_SUPPLY) {
-                return facility;
-            }
-            emit(time, FACILITY_OPERATIONAL, subject(facility), Map.of(), Map.of());
-            return facility.withStatus(OPERATING);
-        });
+        if (pendingBuilding != null) {
+            var group = facilities.getOrDefault(pendingBuilding, EMPTY_GROUP);
+            facilities.put(pendingBuilding, group.activate(time));
+            emit(time, FACILITY_OPERATIONAL, pendingBuilding.name(), Map.of(), Map.of());
+            pendingBuilding = null;
+        }
         if (recipes.isEmpty()) {
             return;
         }
@@ -404,16 +424,13 @@ public final class ColonyEconomy {
         }
     }
 
-    private ColonyState.Facility addFacility(Building building, GameTime completedAt, ColonyState.Status status) {
-        var facility = new ColonyState.Facility((long) facilities.size() + 1, building, completedAt, status);
-        facilities.add(facility);
-        return facility;
-    }
-
     private Map<ResourceType, Long> productionRates() {
         var operating = new EnumMap<Building, Long>(Building.class);
-        facilities.stream().filter(facility -> facility.status() == OPERATING)
-                .forEach(facility -> operating.merge(facility.building(), 1L, Math::addExact));
+        facilities.forEach((building, group) -> {
+            if (group.operatingCount() > 0) {
+                operating.put(building, group.operatingCount());
+            }
+        });
         var rates = production.calculateProductionPerHour(new BuildingCountersMsg(operating));
         var result = new EnumMap<ResourceType, Long>(ResourceType.class);
         result.putAll(rates.planetResources().amounts());
@@ -425,9 +442,13 @@ public final class ColonyEconomy {
 
     private Map<ResourceType, Long> upkeepRates() {
         var rates = new EnumMap<ResourceType, Long>(ResourceType.class);
-        facilities.stream().filter(facility -> facility.status() == OPERATING)
-                .forEach(facility -> upkeepFor(facility.building()).amounts()
-                        .forEach((type, rate) -> rates.merge(type, rate, Math::addExact)));
+        facilities.forEach((building, group) -> {
+            long count = group.operatingCount();
+            if (count > 0) {
+                upkeepFor(building).amounts().forEach((type, rate) ->
+                        rates.merge(type, Math.multiplyExact(rate, count), Math::addExact));
+            }
+        });
         return rates;
     }
 
@@ -439,8 +460,7 @@ public final class ColonyEconomy {
         if (recipe.contributors() == null) {
             return recipeRates.get(recipe.id());
         }
-        long count = facilities.stream().filter(facility -> facility.building() == recipe.contributors()
-                && facility.status() == OPERATING).count();
+        long count = operatingCount(recipe.contributors());
         return Math.multiplyExact(count, recipeRates.get(recipe.id()));
     }
 
@@ -495,7 +515,4 @@ public final class ColonyEconomy {
         audit.set(new ColonyEvent(time, kind, subject, amounts, eligible));
     }
 
-    private static String subject(ColonyState.Facility facility) {
-        return Long.toString(facility.id());
-    }
 }

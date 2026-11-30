@@ -1,71 +1,84 @@
 package de.bwoester.coldfrontier.planet;
 
+import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.resources.ResourceType;
+import de.bwoester.coldfrontier.time.GameTime;
 
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
- * Selects facilities to shut down after the colony cannot pay a pooled bill.
- * The strategy can change which capacity is lost while the colony owns
- * eligibility, payment, shutdown effects and recordkeeping. Implementations
- * should return the same choice for the same inputs so replay is reproducible.
+ * Selects reductions in operating capacity after a pooled upkeep bill fails.
+ * Strategies inspect grouped counts and ages while the colony owns eligibility,
+ * payment and the resulting state changes.
  */
 @FunctionalInterface
 public interface UpkeepShutdownStrategy {
     /**
-     * Chooses from the eligible facilities for a particular failed bill.
-     * The colony validates the returned IDs before applying any shutdowns.
-     *
-     * @param shortfall the amounts due and eligible stock after residents are served
-     * @param candidates facilities with demand for at least one deficient resource
-     * @return the stable IDs of the selected facilities
+     * Chooses which eligible completions to stop.
+     * @param shortfall the whole bill and available stock
+     * @param candidates groups contributing to a deficient resource
+     * @return selections, each reducing its group by one building
      */
-    Set<Long> select(Shortfall shortfall, List<Candidate> candidates);
+    Set<Selection> select(Shortfall shortfall, List<Candidate> candidates);
 
     /**
-     * The facts behind a failed pooled bill, used to identify which resources
-     * were deficient at settlement.
-     *
-     * @param due all whole units due on the bill
+     * The facts behind a failed pooled bill.
+     * @param due all whole units due
      * @param eligibleStock stock available for each billed resource before payment
      */
-    record Shortfall(ResourceAmounts due, Map<ResourceType, Long> eligibleStock) {}
+    record Shortfall(ResourceAmounts due, Map<ResourceType, Long> eligibleStock) {
+        boolean deficient(ResourceType type) {
+            return due.amountOf(type) > eligibleStock.getOrDefault(type, 0L);
+        }
+    }
 
     /**
-     * An eligible facility and the rates it would contribute while operating.
-     *
-     * @param facility facility identity and status
-     * @param hourlyUpkeep whole units per game hour by resource
+     * Identifies one unit of capacity to stop by building type and age.
+     * @param building selected building type
+     * @param completedAt effective time of its construction completion
      */
-    record Candidate(ColonyState.Facility facility, ResourceAmounts hourlyUpkeep) {}
+    record Selection(Building building, GameTime completedAt) {}
 
     /**
-     * Creates the default policy that selects the latest construction completion
-     * for each deficient resource. The highest facility ID breaks same-time ties.
-     * A facility selected for multiple resources shuts down once.
-     *
-     * <p>For example, if energy is deficient and facilities 2 and 5 both use
-     * energy, the strategy selects whichever completed later. If they completed
-     * at the same time, it selects 5. A new facility can be selected even when
-     * the failed bill was accrued by older facilities.
-     *
+     * Describes a type eligible to lose capacity at this boundary.
+     * @param building building type
+     * @param facilities existing operating counts and ages
+     * @param pendingCompletion completion awaiting supply, or empty
+     * @param hourlyUpkeep rates per operating building
+     */
+    record Candidate(Building building, FacilityGroup facilities, Optional<GameTime> pendingCompletion,
+                     ResourceAmounts hourlyUpkeep) {
+        GameTime newestCompletion() {
+            return pendingCompletion.orElseGet(() -> facilities.newestCompletion().orElseThrow());
+        }
+
+        boolean includes(GameTime completion) {
+            return pendingCompletion.filter(completion::equals).isPresent() || facilities.canStop(completion);
+        }
+    }
+
+    /**
+     * Selects the latest completion for each deficient resource. Building type
+     * names break equal-time ties across types, and selecting the same
+     * completion for multiple resources reduces capacity only once.
      * @return the newest-eligible-first strategy
      */
     static UpkeepShutdownStrategy newestFirst() {
+        var byCompletion = Comparator.comparing(Candidate::newestCompletion)
+                .thenComparing(candidate -> candidate.building().name());
         return (shortfall, candidates) -> {
-            var byCompletion = Comparator.comparing(ColonyState.Facility::completedAt)
-                    .thenComparingLong(ColonyState.Facility::id);
-            Set<Long> selected = new LinkedHashSet<>();
+            Set<Selection> selected = new LinkedHashSet<>();
             for (ResourceType type : ResourceType.values()) {
-                if (shortfall.due().amountOf(type) > shortfall.eligibleStock().getOrDefault(type, 0L)) {
+                if (shortfall.deficient(type)) {
                     candidates.stream().filter(candidate -> candidate.hourlyUpkeep().amountOf(type) > 0)
-                            .max(Comparator.comparing(Candidate::facility, byCompletion))
-                            .ifPresent(candidate -> selected.add(candidate.facility().id()));
+                            .max(byCompletion)
+                            .ifPresent(candidate -> selected.add(new Selection(candidate.building(), candidate.newestCompletion())));
                 }
             }
             return selected;

@@ -16,7 +16,7 @@ public interface ColonyPhaseTestEngine {
     void scheduleDrinkingWater(Duration time, long amount);
     void advanceTo(Duration time);
     long stock(String resource);
-    String facilityStatus(long id);
+    long facilityCount(String type, String status);
     String upkeepCarry(String resource);
     String recipeProgress(String id);
     List<Audit> audit();
