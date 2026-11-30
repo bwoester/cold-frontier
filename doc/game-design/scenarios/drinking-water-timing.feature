@@ -1,4 +1,4 @@
-@pending @issue-36
+@pending @issue-30
 Feature: Completed water can satisfy drinking-water demand at the same game time
   Scope: Game behavior.
   Purpose: Specifies when a shortfall starts and ends.
