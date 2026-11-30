@@ -143,7 +143,7 @@ The stock coverage horizon, the conditions for restoring curtailed production, t
 
 **Industrial example.** Test values: A steelworks needs 10 iron per hour at full capacity. Its mines supply 6 per hour and no stock or delivery makes up the gap. The colony can operate only within that input budget over time. The player can add extraction capacity, arrange imports, or accept idle time. The exact timing and output depend on whole-unit starts and the effective recipes.
 
-**Pooled fixed upkeep.** Each operating building contributes its hourly demand to
+**Pooled fixed upkeep (decided and implemented in #67; verified by #70).** Each operating building contributes its hourly demand to
 the colony's pool for that resource. Demand accrues at the rates in effect over
 the elapsed interval. All whole amounts due at one instant form a single bill.
 Eligible stock includes completed output and stock left after resident drinking
@@ -169,13 +169,7 @@ break ties between groups of the same age.
 - **Recipe processing.** A stopped building ends its contribution to shared
   processing. Other operating buildings can finish the funded unit. If capacity
   falls to zero, the unit retains its prepaid ingredients and progress.
-- **Building-specific effects.** An orbital shipyard makes a controlled descent
-  and ceases contributing shipbuilding capacity. Under the pooled shipbuilding
-  proposal, the colony retains funded ship progress and other operating yards
-  continue at their combined rate. A research facility ceases contributing
-  research capacity, and the active topic retains earned progress. Recovery
-  follows each building's rules. See [#49](https://github.com/bwoester/cold-frontier/issues/49)
-  and [account-wide research](#account-wide-research).
+- **Building-specific effects (not implemented).** Research capacity and recovery follow the [decided research rules](#account-wide-research). Orbital shipyards are a [deferred feature concept](#orbital-shipyards-deferred-feature); their earlier agreed upkeep effects remain useful context, but pooled shipbuilding is still a proposal.
 
 The [colony phase order](colony-phases.md) and
 [fixed upkeep scenarios](scenarios/fixed-upkeep.feature) show when these rules apply.
@@ -185,7 +179,7 @@ The [colony phase order](colony-phases.md) and
 The audit history explains the colony's allocation decisions and their consequences at the effective game time:
 
 - **Drinking-water optimization.** When it is triggered, record what the normal allocation would have produced or supplied, the projected shortfall that triggered the change, the strategy chosen, and its effect on supply and affected operations. In the steelworks example, show the competing energy demand, the energy redirected to the waterworks, and the change in drinking-water output.
-- **Fixed upkeep.** Record the demand, the amount paid, and any shortfall. Record the eligible stock for a failed bill, the buildings selected for shutdown, and any building-specific transition that follows. For an orbital shipyard, this includes the controlled descent and pause in ship construction. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.
+- **Fixed upkeep.** Record the demand, the amount paid, and any shortfall. Record the eligible stock for a failed bill, the buildings selected for shutdown, and any building-specific transition that follows. For the future orbital shipyard feature, this would include the controlled descent and loss of that yard's capacity. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.
 - **Mining and recipes.** Show what mining and recipes do with the remaining eligible stock and operational infrastructure, including relevant output, recipe starts or blocks, and their effective order when they share a game time.
 
 ### Planned Verification
@@ -279,7 +273,7 @@ These cases describe future checks for rules still to be decided.
 | Voluntary construction cancellation | The player receives only part of the resources spent, even for an order that is still waiting. | Confirmed rule. A fixed share applies regardless of progress. The share, rounding, and affected resources remain open. |
 | Purpose of cancellation losses | Construction slots should not provide lossless protection against raids. | Confirmed design intent. Partial refunds alone might still leave profitable protection strategies. |
 | Buildings and research under impaired conditions | Progress should slow, for example when power is scarce. | Confirmed design direction. Define triggers, severity, combined effects, and recovery. The preliminary preference is to avoid a complete stop. Research with zero research capacity pauses under the confirmed upkeep rule. No general loss of existing progress has been established. |
-| Orbital shipyards | Destruction also destroys ships being built there. | Confirmed rule. Treat waiting orders as voluntarily canceled. Destruction triggers remain open. |
+| Orbital shipyards | Earlier yard-local rule: destruction also destroys ships being built there; waiting orders are treated as voluntarily canceled. | Previously agreed in the yard-local model; revisit against the later pooled shipbuilding proposal. See [deferred orbital shipyard concept](#orbital-shipyards-deferred-feature). |
 | Different order types | Conditions and consequences can differ for construction, research, and shipbuilding. Other rules can follow. | Game design flexibility. There is no requirement for a universal job framework or plugin system. |
 
 **Time and costs.** Prepaid construction costs and progress over time are separate domain quantities. Limited construction capacity makes time strategically valuable without requiring a shared account that spends both time and materials. The earlier model of consuming time continuously as a resource is historical design work. Ongoing staffing is defined as an assigned number of people. Consumable operating inputs are expressed as amounts per unit of time. Specific energy, consumption, and progress rules remain open.
@@ -441,9 +435,23 @@ Historical inspiration: [[icewars-references#Player Recollection – Planetary C
 
 ## Account-Wide Research
 
+**Maturity:** Decided rules, not implemented. Candidate for near-term development once the economy and a running prototype are ready. Follow-up: [#72](https://github.com/bwoester/cold-frontier/issues/72).
+
 **Confirmed rules.** A player can have one research topic in progress across the entire account. Research has no waiting queue. An otherwise eligible topic can start with zero research points per hour if the account has no topic in progress. It occupies the account's research slot immediately and begins to accumulate progress automatically when capacity becomes positive. A paused topic still occupies the slot. The next topic needs its own start order once the slot is free. Other start prerequisites and research costs remain open.
 
 **Example.** A player's research facilities contribute zero points per hour because their upkeep is unpaid. The player starts a topic while a resupply transport is en route. A second start order from another colony is refused because the first topic already occupies the account's slot. When the supplies arrive and upkeep is covered, the first topic starts gaining progress automatically. The player does not need to return to issue another order.
+
+**Capacity and recovery (decided).** Operating research facilities contribute to the account-wide rate. An unpaid upkeep shutdown removes the affected contribution at its effective game time. Remaining capacity continues work; zero capacity pauses the topic without losing earned points. Contributions resume once the facilities are supplied and meet their other operating requirements, without arrears or a new research order. The concrete facility recovery trigger, costs, prerequisites, unlock lifetime and cross-colony coordination remain open.
+
+**Same-time eligibility (decided example, not implemented).** An action evaluated in the player phase cannot use a research unlock that becomes available later at the same time. A completing facility that is selected for shutdown does not grant its operating unlock; a surviving facility can grant it after settlement. Start eligibility is distinct from research progress capacity. See the [phase scenarios](scenarios/colony-phases.feature) and [upkeep scenarios](scenarios/fixed-upkeep.feature).
+
+## Orbital Shipyards (Deferred Feature)
+
+**Maturity:** Deferred feature concept; not implemented. Earlier agreed design context is retained here, not a commitment to implement or refine it now. Follow-up: [#73](https://github.com/bwoester/cold-frontier/issues/73).
+
+**Earlier agreed design.** Planetary and orbital yards of different sizes support different ship classes. Orbital construction is faster and less expensive. Orbital yards require continuous fuel upkeep. When selected for shutdown after a pooled shortfall, a yard makes a controlled descent, lands undamaged, loses its contribution to shipbuilding and incurs no orbital upkeep while grounded. The player can order ascent by paying a one-time fuel cost at order entry; ascent takes time and occupies the colony building construction queue. The yard contributes again once in orbit and supplied. No automatic ascent; no loss of earned work merely due to upkeep shutdown.
+
+**Proposal / unresolved conflict.** The original yard-local model lost ships under construction when their yard was destroyed and treated waiting orders as voluntarily canceled. The later pooled shipbuilding proposal instead retains funded shared progress and reduces capacity, pausing if none remains. Reconcile these models when shipbuilding is designed; the two-yard 40% scenario is provisional. The scope of queues, capacity, ascent/descent timing, destruction consequences and balancing values remains open. See [#49](https://github.com/bwoester/cold-frontier/issues/49) for historical context; its earlier per-building payment model was superseded by pooled upkeep in #53/#67.
 
 ## Storage and Bunkers
 
