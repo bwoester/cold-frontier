@@ -66,7 +66,7 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | UPKEEP_SHORTFALL       | 1      | -       | ENERGY=1 | ENERGY=0 |
       | SHUTDOWN               | 1      | OBSERVATORY    | -        | -        |
 
-  @pending @issue-53
+  @pending @issue-72
   Scenario: Research resumes from retained progress after its facility returns to operation
     Given a supplied research facility has accrued 10 research points on the active topic
     When the facility shuts down at a pooled energy shortage
@@ -74,8 +74,10 @@ Feature: Buildings accrue a pooled colony upkeep bill
     When the facility resumes operation under its research recovery rules
     Then its contribution continues from the recovery time using the retained progress
 
-  @pending @issue-53
+  @pending @issue-73
   Scenario: A selected orbital shipyard descends and retains ship construction progress
+    # Provisional design example: assumes pooled shipbuilding, which is not yet decided.
+    # Revisit with #73 before binding; not an accepted specification of shipbuilding.
     Given two shipyards are operational in orbit and their shared ship order is at 40 percent
     When a pooled fuel bill fails and the strategy selects the newer yard
     Then the newer yard starts a controlled descent
