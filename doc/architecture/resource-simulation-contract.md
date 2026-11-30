@@ -57,11 +57,13 @@ For drinking-water demand, apply the [confirmed availability rule](../game-desig
 
 ### Building-Specific Upkeep Effects
 
+**Maturity:** Generic pooled upkeep, shortfall and shutdown for extraction and processing are implemented (#67, #70). The extension design below is a goal, not an implemented dispatch mechanism. Research-specific behavior is decided but deferred until research is implemented ([#72](https://github.com/bwoester/cold-frontier/issues/72)); orbital shipyards are a deferred concept ([#73](https://github.com/bwoester/cold-frontier/issues/73)).
+
 The [fixed upkeep rules](../game-design/economy.md#colony-survival-and-critical-supply) pool accrual by resource. Apply all-or-nothing withdrawal to the colony bill. On failure, shut down the buildings selected by the strategy at the effective shortage time. Stop its contributions to extraction and recipe processing at that boundary. End upkeep for the stopped operation and retain progress already earned. A missed payment creates no arrears. Building-specific rules govern any additional effects of the shutdown and the conditions for resuming operation.
 
 **Architecture goal.** Follow the open–closed principle for reactions to unpaid upkeep. The evaluator attempts one pooled bill and reports its due amounts and eligible stock at the effective game time. A separate strategy selects eligible buildings for shutdown. The simulation applies the common shutdown rule. Separate domain components own the building-specific consequences and recovery. A new consequence should extend that logic without requiring a building-specific branch in the evaluator.
 
-The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, the orbital shipyard logic starts a controlled descent and removes that yard’s contribution to pooled construction, while the research logic removes the facility's contribution to the player's research rate.
+The game flow applies the relevant effect before advancing work that depends on the affected building or service. The same state and allocation outcome must produce the same transition on replay. Repeated evaluation of a building already in the same shortage state must avoid starting the transition again. For example, future orbital shipyard logic would start a controlled descent and remove the yard's contribution to construction (the pooled shipbuilding model remains proposed), while future research logic would remove the facility's contribution to the player's research rate.
 
 The prototype keeps building counts by type for pooled rates. Shutdown
 strategies can inspect operating completion times, stored as a count for
