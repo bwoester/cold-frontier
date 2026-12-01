@@ -1,7 +1,7 @@
 Game loop
 =========
 
-Use game loop with phases to separate concerns.
+These historical design notes describe the fixed-tick prototype. The [current colony gameplay phases](game-design/colony-phases.md) govern the game-time simulation.
 
 1. Input Processing
 

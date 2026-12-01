@@ -43,7 +43,7 @@ class InputServiceTest {
     @Test
     void add_ShouldAddInputToNewInputsLog() {
         // Given
-        TestInputMsg inputMsg = new TestInputMsg(1L);
+        TestInputMsg inputMsg = new TestInputMsg();
         Queue<InputMsg> initialQueue = new LinkedList<>();
         InputQueueMsg initialQueueMsg = new InputQueueMsg(initialQueue);
 
@@ -63,8 +63,8 @@ class InputServiceTest {
     @Test
     void startInputHandling_ShouldMoveMatchingInputsFromNewToStarted() {
         // Given
-        TestInputMsg inputMsg1 = new TestInputMsg(1L, "planet-1");
-        TestInputMsg inputMsg2 = new TestInputMsg(2L, "planet-2");
+        TestInputMsg inputMsg1 = new TestInputMsg("planet-1");
+        TestInputMsg inputMsg2 = new TestInputMsg("planet-2");
 
         Queue<InputMsg> initialNewQueue = new LinkedList<>();
         initialNewQueue.add(inputMsg1);
@@ -104,7 +104,7 @@ class InputServiceTest {
     @Test
     void finishInputHandling_ShouldMoveInputFromStartedToFinished() {
         // Given
-        TestInputMsg inputMsg = new TestInputMsg(1L);
+        TestInputMsg inputMsg = new TestInputMsg();
 
         Queue<InputMsg> initialStartedQueue = new LinkedList<>();
         initialStartedQueue.add(inputMsg);
@@ -135,7 +135,7 @@ class InputServiceTest {
     @Test
     void failedInputHandling_ShouldMoveInputFromStartedToFailed() {
         // Given
-        TestInputMsg inputMsg = new TestInputMsg(1L);
+        TestInputMsg inputMsg = new TestInputMsg();
         RuntimeException exception = new RuntimeException("Test error");
 
         Queue<InputMsg> initialStartedQueue = new LinkedList<>();
@@ -169,47 +169,15 @@ class InputServiceTest {
     }
 
     @Test
-    void verifyState_ShouldCleanUpOldInputs() {
-        // Given
-        long currentTick = 5L;
-        TestInputMsg oldInput = new TestInputMsg(2L); // 3 ticks ago
-        TestInputMsg recentInput = new TestInputMsg(4L); // 1 tick ago
-
-        Queue<InputMsg> newInputQueue = new LinkedList<>();
-        newInputQueue.add(oldInput);
-        newInputQueue.add(recentInput);
-        InputQueueMsg newInputQueueMsg = new InputQueueMsg(newInputQueue);
-
-        when(newInputsLog.isPresent()).thenReturn(true);
-        when(newInputsLog.get()).thenReturn(newInputQueueMsg);
-
-        // Empty started and failed queues
-        when(startedInputsLog.isPresent()).thenReturn(false);
-        when(failedInputsLog.isPresent()).thenReturn(false);
-
-        // When
-        inputService.verifyState(currentTick);
-
-        // Then
-        // Verify old inputs were removed
-        verify(newInputsLog).set(inputQueueMsgCaptor.capture());
-        InputQueueMsg capturedNewMsg = inputQueueMsgCaptor.getValue();
-        assertEquals(1, capturedNewMsg.msgQueue().size());
-        assertEquals(recentInput, capturedNewMsg.msgQueue().peek());
-    }
-
-    @Test
     void verifyState_ShouldHandleStartedInputs() {
         // Given
-        long currentTick = 5L;
-        TestInputMsg startedInput = new TestInputMsg(4L);
+        TestInputMsg startedInput = new TestInputMsg();
 
         Queue<InputMsg> startedInputQueue = new LinkedList<>();
         startedInputQueue.add(startedInput);
         InputQueueMsg startedInputQueueMsg = new InputQueueMsg(startedInputQueue);
 
-        // Empty new and failed queues
-        when(newInputsLog.isPresent()).thenReturn(false);
+        // Empty failed queue
 
         when(startedInputsLog.isPresent()).thenReturn(true);
         when(startedInputsLog.get()).thenReturn(startedInputQueueMsg);
@@ -218,7 +186,7 @@ class InputServiceTest {
         when(failedInputsLog.isPresent()).thenReturn(false);
 
         // When
-        inputService.verifyState(currentTick);
+        inputService.verifyState();
 
         // Then
         // Verify an empty input queue was set on started inputs
@@ -230,24 +198,22 @@ class InputServiceTest {
     @Test
     void verifyState_ShouldLogFailedInputs() {
         // Given
-        long currentTick = 5L;
-        TestInputMsg originalInput = new TestInputMsg(4L);
+        TestInputMsg originalInput = new TestInputMsg();
         RuntimeException exception = new RuntimeException("Test error");
-        FailedInputMsg failedInputMsg = new FailedInputMsg(4L, originalInput, exception);
+        FailedInputMsg failedInputMsg = new FailedInputMsg(originalInput, exception);
 
         Queue<InputMsg> failedInputQueue = new LinkedList<>();
         failedInputQueue.add(failedInputMsg);
         InputQueueMsg failedInputQueueMsg = new InputQueueMsg(failedInputQueue);
 
-        // Empty new and started queues
-        when(newInputsLog.isPresent()).thenReturn(false);
+        // Empty started queue
         when(startedInputsLog.isPresent()).thenReturn(false);
 
         when(failedInputsLog.isPresent()).thenReturn(true);
         when(failedInputsLog.get()).thenReturn(failedInputQueueMsg);
 
         // When
-        inputService.verifyState(currentTick);
+        inputService.verifyState();
 
         // Then
         // Verify an empty input queue was set on failed inputs

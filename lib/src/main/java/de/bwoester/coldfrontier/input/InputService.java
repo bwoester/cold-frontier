@@ -70,40 +70,14 @@ public class InputService {
      * @param reason   the error that happened during input handling
      */
     synchronized public void failedInputHandling(InputMsg inputMsg, Throwable reason) {
-        add(new FailedInputMsg(0, inputMsg, reason), failedInput);
+        add(new FailedInputMsg(inputMsg, reason), failedInput);
         remove(inputMsg, startedInput);
     }
 
     /**
-     * Verifies input handling has been properly completed.
-     * There might be NEW inputs that arrived after we started this tick's input processing, this is okay.
-     * But there must not be:
-     * <ul>
-     *     <li>NEW inputs from more than one tick ago -> we have a type of input that no component cares about</li>
-     *     <li>STARTED inputs -> should have FINISHED or FAILED</li>
-     *     <li>FAILED inputs -> log/ alert?</li>
-     * </ul>
-     * TODO: also clean up?
-     *
-     * @param tick the current game tick
+     * Reports and clears incomplete and failed input handling.
      */
-    synchronized public void verifyState(long tick) {
-        // Check for NEW inputs from more than one tick ago
-        if (newInput.isPresent()) {
-            Queue<InputMsg> oldInputs = newInput.get().msgQueue().stream()
-                    .filter(msg -> tick - msg.inputTick() > 1)
-                    .collect(Collectors.toCollection(LinkedList::new));
-
-            if (!oldInputs.isEmpty()) {
-                log.error("Found {} unhandled input(s) from more than one tick ago!", oldInputs.size());
-                for (InputMsg oldInput : oldInputs) {
-                    log.error("Unhandled input: {}", oldInput);
-                }
-                // Clean up by removing old inputs
-                removeAll(oldInputs, newInput);
-            }
-        }
-
+    synchronized public void verifyState() {
         // Check for any remaining STARTED inputs
         if (startedInput.isPresent() && !startedInput.get().msgQueue().isEmpty()) {
             Queue<InputMsg> startedInputs = startedInput.get().msgQueue();

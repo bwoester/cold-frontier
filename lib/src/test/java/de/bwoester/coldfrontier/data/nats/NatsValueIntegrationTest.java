@@ -44,7 +44,6 @@ class NatsValueIntegrationTest {
     private static final TestData TEST_VALUE = new TestData(TEST_VALUE_DATA);
     
     private EventSerializer<TestData> serializer;
-    private EventFactory eventFactory;
 
     @BeforeAll
     static void setupNats() throws IOException, InterruptedException {
@@ -77,15 +76,14 @@ class NatsValueIntegrationTest {
         kvm.create(kvc);
         keyValue = natsConnection.keyValue(bucketName);
         
-        // Create serializer and event factory
+        // Create serializer
         ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.registerModule(new JavaTimeModule());
         
         serializer = new JsonEventSerializer<>(objectMapper, TestData.class);
-        eventFactory = new EventFactory(() -> 0L);
         
         // Create the NatsValue instance to test
-        natsValue = new NatsValue<>(keyValue, testKey, serializer, eventFactory);
+        natsValue = new NatsValue<>(keyValue, testKey, serializer);
     }
     
     @AfterEach

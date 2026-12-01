@@ -41,7 +41,7 @@ public class ValuesUtil implements ValueRepository, DataAccess {
     private static ValuesUtil createInMemoryImpl() {
         InMemoryDataAccess dataAccess = new InMemoryDataAccess();
 
-        ValueRepository valueRepository = new InMemoryValueRepository(dataAccess.getData(), gameTimeEventFactory());
+        ValueRepository valueRepository = new InMemoryValueRepository(dataAccess.getData());
 
         return new ValuesUtil(dataAccess, valueRepository);
     }
@@ -50,15 +50,9 @@ public class ValuesUtil implements ValueRepository, DataAccess {
         NatsDataAccess dataAccess = new NatsDataAccess(natsEndpoint);
         dataAccess.init();
 
-        ValueRepository valueRepository = new NatsValueRepository(dataAccess.getKv(), gameTimeEventFactory(),
-                objectMapper());
+        ValueRepository valueRepository = new NatsValueRepository(dataAccess.getKv(), objectMapper());
 
         return new ValuesUtil(dataAccess, valueRepository);
-    }
-
-    private static EventFactory gameTimeEventFactory() {
-        // The storage envelope still has a tick field. Colony events carry their own exact time.
-        return new EventFactory(() -> 0L);
     }
 
     private static String getNatsEndpoint() {

@@ -19,7 +19,6 @@ import de.bwoester.coldfrontier.buildings.BuildingCountersMsg;
 import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingService;
 import de.bwoester.coldfrontier.buildings.ConstructionQueueMsg;
-import de.bwoester.coldfrontier.data.EventFactory;
 import de.bwoester.coldfrontier.data.Value;
 import de.bwoester.coldfrontier.data.memory.InMemoryDataAccess;
 import de.bwoester.coldfrontier.data.memory.InMemoryValueRepository;
@@ -54,7 +53,7 @@ public record InMemoryPlanetSimulation(Planet planet, PlanetAccount account,
         if (progressService.hasBuildingInProgress() || buildingService.hasQueuedConstruction()) {
             throw new IllegalStateException("The restore fixture requires idle construction");
         }
-        var values = new InMemoryValueRepository(data.getData(), new EventFactory(() -> 0L));
+        var values = new InMemoryValueRepository(data.getData());
         var state = values.get(ColonyState.class, "colony-state").get();
         var time = values.get(GameTime.class, "game-time").get();
         return create(buildings, buildingService.getBuildings().counters(), account.getBalance(),
@@ -69,7 +68,7 @@ public record InMemoryPlanetSimulation(Planet planet, PlanetAccount account,
                                                    ColonyState restoredState, GameTime restoredTime) {
         String planetId = "test-planet";
         InMemoryDataAccess data = new InMemoryDataAccess();
-        InMemoryValueRepository values = new InMemoryValueRepository(data.getData(), new EventFactory(() -> 0L));
+        InMemoryValueRepository values = new InMemoryValueRepository(data.getData());
         Value<PlanetResourceSetMsg> balance = values.get(
                 PlanetResourceSetMsg.class, "balance", initialBalance);
         PlanetAccount account = new PlanetAccount(balance);

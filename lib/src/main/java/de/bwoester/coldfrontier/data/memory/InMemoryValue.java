@@ -13,7 +13,6 @@ public class InMemoryValue<T> implements Value<T> {
     private final List<ValueEntry<?>> data;
     private final BucketAndKey bucketAndKey;
     private final Class<T> payloadClass;
-    private final EventFactory eventFactory;
 
     @Override
     public boolean isPresent() {
@@ -43,13 +42,13 @@ public class InMemoryValue<T> implements Value<T> {
 
     @Override
     public void set(T value) {
-        Event<T> event = eventFactory.createEvent(value);
+        Event<T> event = new Event<>(value);
         data.add(new ValueEntry<>(bucketAndKey, event));
     }
 
     @Override
     public void delete() {
-        Event<T> event = eventFactory.createEvent(null);
+        Event<T> event = new Event<>(null);
         data.add(new ValueEntry<>(bucketAndKey, event));
     }
 

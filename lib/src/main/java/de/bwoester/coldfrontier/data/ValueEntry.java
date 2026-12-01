@@ -4,8 +4,7 @@ package de.bwoester.coldfrontier.data;
  * Represents an entry in the key-value store with its metadata.
  * <p>
  * This record encapsulates all information about a specific value in the key-value store,
- * including its location (bucket and key), the value itself, and metadata about the entry
- * such as tick, revision, and the operation that was performed.
+ * including its bucket, key, and payload.
  *
  * @param <T> The type of the value stored in this entry
  */

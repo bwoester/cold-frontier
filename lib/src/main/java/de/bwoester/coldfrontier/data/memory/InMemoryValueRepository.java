@@ -9,10 +9,9 @@ import java.util.List;
 public class InMemoryValueRepository extends AbstractValueRepository {
 
     private final List<ValueEntry<?>> data;
-    private final EventFactory eventFactory;
 
     @Override
     protected <T> Value<T> createValue(Class<T> clazz, String key) {
-        return new InMemoryValue<>(data, new BucketAndKey(GAME_EVENTS_BUCKET, key), clazz, eventFactory);
+        return new InMemoryValue<>(data, new BucketAndKey(GAME_EVENTS_BUCKET, key), clazz);
     }
 }

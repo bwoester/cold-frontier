@@ -21,7 +21,7 @@ type: game-design
 | Orbital shipyards | Deferred feature concept; earlier upkeep effects retained, pooled shipbuilding still proposed. | [Orbital shipyards](economy.md#orbital-shipyards-deferred-feature), [#73](https://github.com/bwoester/cold-frontier/issues/73) |
 | Battles / wars | Project goal. The mechanic is still unspecified. | [IceWars References](icewars-references.md) |
 | Visibility / sensors | Phases and TODOs in code and notes. | [Current Technical State](../architecture/current-state.md) |
-| Game time / events | Exact game-time advancement and colony phases implemented for the current economy; legacy tick cleanup #68 and execution architecture remain open. Configurable round speed is a future idea. | [Colony gameplay phases](colony-phases.md), [Round Speed](#round-speed), [Current Technical State](../architecture/current-state.md) |
+| Game time / events | Exact game-time advancement and colony phases are implemented for the current economy. Execution architecture remains open. Configurable round speed is a future idea. | [Colony gameplay phases](colony-phases.md), [Round Speed](#round-speed), [Current Technical State](../architecture/current-state.md) |
 | Advisors / narrative / humor | Existing character and tone documents. Interactive advisors are a low-priority idea. | [Interactive Advisors](#interactive-advisors), [Narrative Tone](../personas/overall-tone.md), [Advisor Relationships](../personas/interpersonal-dynamics.md) |
 | Players / alliances / social interaction | Players are implemented and alliances are historically documented. Rules remain open. | [IceWars References](icewars-references.md) |
 

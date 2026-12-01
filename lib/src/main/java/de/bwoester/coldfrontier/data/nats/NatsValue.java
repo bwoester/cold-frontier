@@ -14,7 +14,6 @@ public class NatsValue<T> implements Value<T> {
     private final KeyValue kv;
     private final String key;
     private final EventSerializer<T> serializer;
-    private final EventFactory eventFactory;
 
     @Override
     public boolean isPresent() {
@@ -40,7 +39,7 @@ public class NatsValue<T> implements Value<T> {
     @Override
     public void set(T value) {
         try {
-            Event<T> event = eventFactory.createEvent(value);
+            Event<T> event = new Event<>(value);
             kv.put(key, serializer.serialize(event));
         } catch (IOException | JetStreamApiException e) {
             throw new RuntimeException(e);
@@ -58,7 +57,7 @@ public class NatsValue<T> implements Value<T> {
 
     @Override
     public ValueWatchSubscription watch(ValueWatcher<T> watcher) throws JetStreamApiException, IOException, InterruptedException {
-        NatsValueWatcher<T> natsValueWatcher = new NatsValueWatcher<>(watcher, serializer, eventFactory);
+        NatsValueWatcher<T> natsValueWatcher = new NatsValueWatcher<>(watcher, serializer);
         return new NatsValueWatchSubscription(kv.watch(key, natsValueWatcher));
     }
 }

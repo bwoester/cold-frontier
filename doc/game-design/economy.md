@@ -31,7 +31,7 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 **Waterworks example.** The confirmed recipe converts 1 ice and 2 energy into 1 water. Small and large waterworks use this same unit recipe and can contribute different processing rates. Their rates are balancing values.
 
-**Current code.** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep. The fixed-tick prototype still pools signed rates (#68).
+**Current code.** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep.
 
 **To investigate.** Input and output recipes, simultaneous competing consumers, priorities, partial operation, storage eligibility, time resolution, rounding, saturation, and cascading shortages.
 
@@ -302,7 +302,7 @@ These cases describe future checks for rules still to be decided.
 2. At the effective time, account for the new building as complete. Completion itself creates no resources and does not change production retroactively during the construction period.
 3. After completion, the building can produce according to its operating conditions. A tick or advancement call must not introduce an additional delay.
 
-This sequence defines when the gameplay effects apply. Technical phases, tick duration, and calculation method remain open, as do other actions that take effect at the same time and their priorities.
+This sequence defines when the gameplay effects apply. The current implementation uses the colony gameplay phases. Other actions that can take effect at the same time still need their own priority rules.
 
 **Rates and availability.** Building production rates are displayed per hour. Internal time units, calculation frequency, and crediting frequency remain open. A whole unit becomes available as soon as production reaches the amount needed under the effective operating conditions. For extraction, determine that amount per colony and resource as described below. There is no fixed delay, such as a minute before the first unit.
 

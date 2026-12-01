@@ -4,6 +4,6 @@ import de.bwoester.coldfrontier.buildings.Building;
 
 import java.util.UUID;
 
-public record CreateBuildingInputMsg(long inputTick, UUID inputUuid, Building building, String planetId) implements InputMsg {
+public record CreateBuildingInputMsg(UUID inputUuid, Building building, String planetId) implements InputMsg {
 
 }

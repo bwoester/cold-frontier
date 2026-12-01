@@ -1,18 +1,10 @@
 package de.bwoester.coldfrontier.data;
 
 /**
- * Represents an immutable event in the messaging system.
- * 
- * @param <T> The type of the payload this event carries
+ * Wraps a value-store payload. Domain payloads carry their own effective game time when needed.
+ *
+ * @param <T> payload type
+ * @param payload stored value or {@code null} for a deletion notification
  */
-public record Event<T>(
-        /**
-         * The tick (time point) when this event occurred
-         */
-        long tick,
-
-        /**
-         * The actual payload data of the event
-         */
-        T payload) {
+public record Event<T>(T payload) {
 }

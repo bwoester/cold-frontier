@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /**
  * Stores construction work as an exact fraction so the scheduler can restore
- * the same completion time. The tick prototype also reads a decimal view.
+ * the same completion time. A decimal view is available for inspection.
  *
  * @param building building being constructed
  * @param timeToBuildMultiplier factor applied to the base duration
