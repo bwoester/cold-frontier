@@ -12,7 +12,7 @@ the progress at that time.
 flowchart TD
     System["Opening system input · register due inputs"]
     Player["Player actions · check available stock and prerequisites, commit accepted actions"]
-    Earned["Settle earned work · credit mining, funded recipe output and completed deliveries, register completed buildings"]
+    Earned["Settle earned work · credit extraction, recipes, deliveries; then register completed buildings"]
     Supply["Supply · serve residents, then attempt the pooled upkeep bill"]
     Shutdown["Shortfall · record the bill and eligible stock, apply selected shutdowns"]
     Start["Activate supplied facilities · start queued construction and eligible prepaid recipes"]
@@ -39,7 +39,11 @@ flowchart TD
 
 **Transport cancellation (decided, not implemented; #27).** A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard. At equal effective times, player actions take precedence. A later cancellation cannot undo a settled transfer; this does not authorize retroactive late commands.
 
-**Settlement ordering (#27).** With unchanged storage capacity and no intervening withdrawals, competing same-time credits have the same total accepted quantity and overflow regardless of order. Use a deterministic order for attribution in individual audit events. Proposed convention: extraction, recipe output, construction completion, then deliveries; stable domain identifiers within a group where needed. Exact ordering convention awaits confirmation; no new allocation strategy or earlier activation of storage benefits is implied.
+**Settlement ordering (decided; #27, #75).** Settle extraction output, recipe output, delivery completion, then construction completion. Use stable domain identifiers within groups where needed for deterministic audit attribution. With unchanged capacity and no intervening withdrawals, aggregate stock and overflow are independent of the order of credits. Construction completion is last for clarity, not to enforce the activation rule.
+
+**Operational benefits (decided gameplay rule, partial implementation; #75).** A completed building exists but remains pending activation until the activation phase after supply and shutdown evaluation. All operational benefits (including extraction, processing, storage capacity, scanner range, research and operating unlocks) require operational status, not merely a completed building count. A pending building can be selected for shutdown without contributing to the already accrued bill. If selected, it never grants operating benefits at that boundary; otherwise it becomes operational at the same effective time. This rule must hold independently of the ordering of earned-work substeps. Existing extraction, recipe and upkeep rates already use operating counts; full enforcement and storage boundary tests are tracked in #75.
+
+**Example (test values).** Stock 90, operational storage capacity 100, earned output 15 and a storage building completing at the same time that would add 20 capacity. Credit only 10, lose 5; if activated, capacity becomes 120 but stock remains 100. Later credits can use the new space. If the building is selected for shutdown, its additional capacity never becomes available.
 
 See the [phase scenarios](scenarios/colony-phases.feature) for a combined
 boundary and the [resource simulation contract](../architecture/resource-simulation-contract.md)
