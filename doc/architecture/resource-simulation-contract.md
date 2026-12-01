@@ -57,13 +57,15 @@ For drinking-water demand, apply the [confirmed availability rule](../game-desig
 
 ### Building Activation Boundary
 
-**Decided gameplay rule; partial implementation (#75).** Physical completion does not confer operational benefits. Pending facilities are eligible for shutdown selection but do not contribute operating effects or retroactive upkeep. Only facilities activated after supply and shutdown evaluation grant operational benefits, including storage capacity, production, research and scanner effects. All operational-effect consumers must use the operational state, not the completed count. This invariant is independent of the earned-work substep order. Construction completion is placed last for clarity. Existing operating counts and pending completion representation may be retained or refined; no per-building object or persistence model is prescribed. See [colony gameplay phases](../game-design/colony-phases.md) for the storage example and #75 for executable verification and JavaDoc requirements.
+**Implemented for current game-time facility effects (#75).** Construction records physical completion and leaves the facility pending. Shutdown evaluation can select a pending facility. After supply and shutdown, activation adds each survivor to the operating group at the same effective time. Operating counts govern extraction, upkeep, facility-backed recipe rates and storage contributions. The activation gate holds independently of the order of earned-work substeps, where construction currently settles last. The pending completion is local to the boundary. Settled checkpoints retain the facility groups, and future operating effects such as research and scanner range follow the same gate. See the [colony gameplay phases](../game-design/colony-phases.md).
 
 ### Storage Capacity Loss and Ordered Audit
 
-**Decided gameplay rule (#75), implementation pending.** Reduce effective capacity when an operating storage benefit ceases. Immediately discard excess stock for each limited resource; subsequent activation at the same effective game time does not undo that loss. This applies regardless of the cause of capacity loss. Keep the stock invariant at committed gameplay boundaries for supported credit paths; consistent enforcement across all origins is tracked separately in #76.
+**Implemented for recipe credits and upkeep shutdowns (#75).** For resources that require storage, sum contributions from operating facilities. The sum can be zero. Resources that require no storage have unlimited capacity. Recipes credit only the amount that fits at settlement. Signed extraction accounting still bypasses this check, with consistent enforcement across stock-credit sources tracked in [#76](https://github.com/bwoester/cold-frontier/issues/76).
 
-Audit observations must reconstruct the causal order at equal effective timestamps: shutdown or other cause, effective capacity decrease, actual discarded quantities, and subsequent activation/capacity increase. Preserve enough information to explain previous and resulting capacity, resource-specific loss and the responsible transition, with reproducible order including across supported settled-checkpoint restoration. Event names, schema and persistence mechanism are implementation choices; no global ordering across independent colonies or new event-sourcing architecture is required. See the [phase trade-offs](../game-design/colony-phases.md#storage-loss-and-balancing-considerations).
+An upkeep shutdown that reduces capacity immediately discards excess stock for each affected resource. A later increase at the same effective game time cannot recover the loss. The gameplay rule also applies to future causes of capacity loss. For a shutdown, the engine emits the shortfall and shutdown before the capacity change and any discarded quantities. A subsequent activation and its capacity increase follow at the same timestamp. Capacity changes include the previous and resulting capacity by resource. See the [phase trade-offs](../game-design/colony-phases.md#storage-loss-and-balancing-considerations).
+
+In-memory tests verify emission order and confirm that restore from a settled checkpoint does not apply the loss again. Serialization tests round-trip individual audit payloads. Runtime audit writes use one NATS key-value key per colony with up to ten revisions per key, and the runtime read API does not expose that history. Retrieval of a historical sequence after restart remains unverified and is tracked in [#78](https://github.com/bwoester/cold-frontier/issues/78).
 
 ### Building-Specific Upkeep Effects
 
@@ -121,6 +123,10 @@ If ice is credited at minute 36 and at least 1 ice and 2 energy are eligible aft
 ## Events from the Economy
 
 The result can report a transition handled within the economy. For example, in the waterworks scenario the recipe stops starting new units when there is no ice left for the next unit. The audit event records the effective game time.
+
+### Recipe output and storage overflow
+
+`RECIPE_COMPLETED` records the recipe ID, effective time and quantities accepted into stock. The configured output for that operation is needed to calculate rejected output, as the event and the ledger credit both carry only accepted quantities. Explicit per-resource produced, accepted and lost quantities for incoming credits are tracked in [#76](https://github.com/bwoester/cold-frontier/issues/76).
 
 ### Recipe shortage episodes
 
