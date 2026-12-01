@@ -22,10 +22,11 @@ import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
+import java.util.Set;
 import java.util.TreeMap;
 
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
@@ -37,7 +38,10 @@ import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
  * This keeps decisions about competing demands with the colony while the
  * {@link de.bwoester.coldfrontier.GameTimeCoordinator} orders phases across
  * planets. The economy uses the existing ledger and construction queue and
- * stores fractional progress and facility status separately.
+ * stores fractional progress and facility status separately. Construction
+ * completion records physical existence. Every operating benefit is gated on
+ * activation after supply and shutdown evaluation, even if earned-work
+ * substeps are reordered.
  *
  * <p>On a boundary, {@link #advanceWork} measures the preceding interval with
  * its original rates. The settlement methods then credit earnings and complete
@@ -59,10 +63,9 @@ public final class ColonyEconomy {
     private final EnumMap<ResourceType, GameTime> upkeepCarry = new EnumMap<>(ResourceType.class);
     private static final FacilityGroup EMPTY_GROUP = FacilityGroup.prepared(0);
     private final EnumMap<Building, FacilityGroup> facilities = new EnumMap<>(Building.class);
-    private Building pendingBuilding;
+    private PendingCompletion pendingCompletion;
     private final TreeMap<String, ColonyState.RecipeWork> recipes = new TreeMap<>();
     private final Map<String, Long> recipeRates = new HashMap<>();
-    private final EnumMap<ResourceType, Long> storageLimits = new EnumMap<>(ResourceType.class);
     private Map<ResourceType, Long> earned = Map.of();
     private Map<ResourceType, Long> due = Map.of();
     private UpkeepShutdownStrategy.Shortfall shortfall;
@@ -102,7 +105,6 @@ public final class ColonyEconomy {
             facilities.putAll(state.facilities());
             state.recipes().forEach(recipe -> recipes.put(recipe.id(), recipe));
             recipeRates.putAll(state.recipeRates());
-            storageLimits.putAll(state.storageLimits());
         } else {
             buildings.getBuildings().counters().forEach((building, count) ->
                     facilities.put(building, FacilityGroup.prepared(count)));
@@ -144,22 +146,31 @@ public final class ColonyEconomy {
     }
 
     /**
-     * Sets a colony storage limit used when crediting recipe output. Call at a
-     * gameplay boundary so output finishing there uses the limit visible in its
-     * settlement phase. The limit does not withdraw existing stock.
+     * Reads effective planetary storage supplied by operating facilities. Pending
+     * and shut-down buildings contribute no capacity.
      *
-     * @param resource the constrained output resource
-     * @param limit maximum whole units the colony can hold
-     * @throws IllegalArgumentException if the limit is negative
+     * @param resource the resource to look up
+     * @return the finite capacity, including zero, or empty for unlimited storage
      */
-    public void setStorageLimit(ResourceType resource, long limit) {
-        requireNonnegative(limit);
-        storageLimits.put(resource, limit);
+    public OptionalLong storageCapacity(ResourceType resource) {
+        return resource.requiresStorage() ? OptionalLong.of(limitedStorageCapacity(resource)) : OptionalLong.empty();
+    }
+
+    private long limitedStorageCapacity(ResourceType resource) {
+        long capacity = 0;
+        for (var entry : facilities.entrySet()) {
+            long count = entry.getValue().operatingCount();
+            if (count > 0) {
+                long contribution = buildings.data(entry.getKey()).storageCapacity().amountOf(resource);
+                capacity = Math.addExact(capacity, Math.multiplyExact(count, contribution));
+            }
+        }
+        return capacity;
     }
 
     private static void requireNonnegative(long value) {
         if (value < 0) {
-            throw new IllegalArgumentException("Rate or storage limit must be nonnegative");
+            throw new IllegalArgumentException("Rate must be nonnegative");
         }
     }
 
@@ -181,18 +192,20 @@ public final class ColonyEconomy {
     /**
      * Builds a snapshot of exact carry, facility status and funded recipe work
      * for persistence and inspection. The snapshot copies the collections so
-     * later phases can update the colony independently.
+     * later phases can update the colony independently. A completion awaiting
+     * activation is visible through {@link #pendingCompletion()}.
      *
      * @return the current operating snapshot
      */
     public ColonyState state() {
         return new ColonyState(productionCarry, upkeepCarry, facilities, List.copyOf(recipes.values()),
-                recipeRates, storageLimits);
+                recipeRates);
     }
 
     /**
      * Counts buildings whose operating effects are available for this type.
-     * Construction pending its first supply evaluation contributes no capacity.
+     * A completed building contributes only after activation, following supply
+     * and shutdown evaluation.
      * @param building building type
      * @return operating buildings of the requested type
      */
@@ -201,11 +214,34 @@ public final class ColonyEconomy {
     }
 
     /**
-     * Stores the current snapshot so the next threshold can be reconstructed
-     * from saved work and operating status. The coordinator calls this after
-     * settlement or when stopping between events.
+     * Reads the physically completed building awaiting activation or shutdown.
+     *
+     * @return the boundary-local completion, if any
+     */
+    public Optional<PendingCompletion> pendingCompletion() {
+        return Optional.ofNullable(pendingCompletion);
+    }
+
+    /**
+     * A completed facility with no operating benefits. The construction queue
+     * has one active slot, so a colony can stage one completion per boundary.
+     *
+     * @param building completed building type
+     * @param completedAt exact effective time of the completion
+     */
+    public record PendingCompletion(Building building, GameTime completedAt) {}
+
+    /**
+     * Saves settled operating status and exact work at a coordinator checkpoint.
+     * Pending completions are boundary-local. Restore resumes from a completed
+     * save, with no replay of a partially applied boundary.
+     *
+     * @throws IllegalStateException if a completion is awaiting activation or shutdown
      */
     public void save() {
+        if (pendingCompletion != null) {
+            throw new IllegalStateException("Cannot save a pending completion");
+        }
         savedState.set(state());
     }
 
@@ -253,30 +289,43 @@ public final class ColonyEconomy {
     }
 
     /**
-     * Credits whole production and completed prepaid recipes to the shared
-     * stock, then records completed construction as pending supply. This
-     * makes earned output available for same-time demands without adding a
-     * new facility's upkeep to the bill already accrued.
+     * Settles extraction, then recipe output, then construction completion.
+     * Future delivery completion belongs between recipes and construction.
+     * Construction creates a pending facility. Even if a credit were settled
+     * after completion, it would still use only operating storage capacity.
+     * The newly completed facility also contributes nothing to accrued upkeep.
      *
      * @param time effective game timestamp for credited work and completions
      */
     public void settleEarnedWork(GameTime time) {
         settleProduction(time);
+        settleRecipeOutput(time);
+        settleConstruction(time);
+    }
+
+    void settleRecipeOutput(GameTime time) {
         recipes.replaceAll((id, recipe) -> {
             if (!GameTime.ONE.equals(recipe.progress())) {
                 return recipe;
             }
+            var output = recipe.recipe().outputs();
+            var limits = new EnumMap<ResourceType, Long>(ResourceType.class);
+            output.amounts().keySet().forEach(type ->
+                    storageCapacity(type).ifPresent(capacity -> limits.put(type, capacity)));
             var before = stock();
-            var after = before.credit(recipe.recipe().outputs(), storageLimits);
+            var after = before.credit(output, limits);
             var credited = PlanetResourceSetMsg.fromResourceAmounts(after)
                     .subtract(PlanetResourceSetMsg.fromResourceAmounts(before)).amounts();
             post("Recipe output", credited, TransactionMsg.TransactionType.INCOME);
             emit(time, RECIPE_COMPLETED, id, credited, Map.of());
             return recipe.withProgress(null);
         });
+    }
+
+    void settleConstruction(GameTime time) {
         construction.pollCompletedBuilding().ifPresent(building -> {
+            pendingCompletion = new PendingCompletion(building, time);
             buildings.addAll(new BuildingCountersMsg(Map.of(building, 1L)));
-            pendingBuilding = building;
             emit(time, CONSTRUCTION_COMPLETED, building.name(), Map.of(), Map.of());
         });
     }
@@ -328,8 +377,9 @@ public final class ColonyEconomy {
     /**
      * Applies the strategy's selections after an unpaid bill. The colony filters
      * candidates to facilities that contribute to a deficient resource, validates
-     * the returned selections and changes future operating capacity. Funded recipe
-     * work and fractional upkeep remain recorded.
+     * the returned selections and changes operating capacity. Each storage
+     * decrease discards excess immediately, before any same-time activation can
+     * increase capacity. Funded recipe work and fractional upkeep remain recorded.
      *
      * @param time effective game timestamp for the selected shutdowns
      * @throws IllegalStateException if the strategy returns an ineligible building type or completion time
@@ -342,22 +392,22 @@ public final class ColonyEconomy {
         var eligible = new EnumMap<Building, UpkeepShutdownStrategy.Candidate>(Building.class);
         var types = EnumSet.noneOf(Building.class);
         types.addAll(facilities.keySet());
-        if (pendingBuilding != null) {
-            types.add(pendingBuilding);
+        var completing = pendingCompletion;
+        if (completing != null) {
+            types.add(completing.building());
         }
         for (Building building : types) {
             var group = facilities.getOrDefault(building, EMPTY_GROUP);
-            boolean pending = building == pendingBuilding;
+            boolean pending = completing != null && building == completing.building();
             if (group.operatingCount() == 0 && !pending) {
                 continue;
             }
             var demand = upkeepFor(building);
             if (demand.amounts().keySet().stream().anyMatch(shortage::deficient)) {
                 eligible.put(building, new UpkeepShutdownStrategy.Candidate(building, group,
-                        pending ? Optional.of(time) : Optional.empty(), demand));
+                        pending ? Optional.of(completing.completedAt()) : Optional.empty(), demand));
             }
         }
-        Building completing = pendingBuilding;
         var selected = shutdownStrategy.select(shortage, List.copyOf(eligible.values())).stream()
                 .sorted(Comparator.comparing(UpkeepShutdownStrategy.Selection::building)
                         .thenComparing(UpkeepShutdownStrategy.Selection::completedAt)).toList();
@@ -370,32 +420,38 @@ public final class ColonyEconomy {
         for (var selection : selected) {
             var building = selection.building();
             var group = facilities.getOrDefault(building, EMPTY_GROUP);
-            if (building == completing && time.equals(selection.completedAt())) {
+            if (completing != null && building == completing.building()
+                    && completing.completedAt().equals(selection.completedAt())) {
                 facilities.put(building, group.stopPending());
-                pendingBuilding = null;
+                pendingCompletion = null;
+                emit(time, SHUTDOWN, building.name(), Map.of(), Map.of());
             } else {
-                facilities.put(building, group.stop(selection.completedAt()));
+                changeOperatingGroup(time, building, group.stop(selection.completedAt()), SHUTDOWN);
             }
-            emit(time, SHUTDOWN, building.name(), Map.of(), Map.of());
         }
         shortfall = null;
     }
 
     /**
      * Makes surviving completions operational and starts unfunded recipes that
-     * have both capacity and all required inputs. The colony withdraws each
-     * recipe's full ingredients from remaining stock before starting its unit
-     * at zero progress. When an unfunded recipe has capacity and eligible
-     * stock is insufficient, the first failed evaluation reports the shortage.
+     * have both capacity and all required inputs. A survivor first grants its
+     * operating benefits here, at its completion time. Those benefits cannot
+     * change earlier settlement or the rates used for elapsed work.
+     *
+     * <p>The colony withdraws each recipe's full ingredients from remaining
+     * stock before starting its unit at zero progress. When an unfunded recipe
+     * has capacity and eligible stock is insufficient, the first failed
+     * evaluation reports the shortage.
      *
      * @param time effective game timestamp for activation, starts and shortages
      */
     public void activateWork(GameTime time) {
-        if (pendingBuilding != null) {
-            var group = facilities.getOrDefault(pendingBuilding, EMPTY_GROUP);
-            facilities.put(pendingBuilding, group.activate(time));
-            emit(time, FACILITY_OPERATIONAL, pendingBuilding.name(), Map.of(), Map.of());
-            pendingBuilding = null;
+        if (pendingCompletion != null) {
+            var completion = pendingCompletion;
+            var building = completion.building();
+            var group = facilities.getOrDefault(building, EMPTY_GROUP);
+            pendingCompletion = null;
+            changeOperatingGroup(time, building, group.activate(completion.completedAt()), FACILITY_OPERATIONAL);
         }
         if (recipes.isEmpty()) {
             return;
@@ -420,6 +476,37 @@ public final class ColonyEconomy {
         if (!initiallyShort.isEmpty()) {
             var remaining = stock();
             initiallyShort.forEach(recipe -> reportRecipeShortfall(time, recipe, remaining));
+        }
+    }
+
+    /**
+     * Applies one facility's operating transition and reconciles each affected
+     * stock before another transition can increase capacity at the same time.
+     */
+    private void changeOperatingGroup(GameTime time, Building building, FacilityGroup next, ColonyEvent.Kind event) {
+        var resources = buildings.data(building).storageCapacity().amounts().keySet();
+        var previousCapacity = new EnumMap<ResourceType, Long>(ResourceType.class);
+        resources.forEach(type -> previousCapacity.put(type, limitedStorageCapacity(type)));
+        facilities.put(building, next);
+        emit(time, event, building.name(), Map.of(), Map.of());
+        if (previousCapacity.isEmpty()) {
+            return;
+        }
+
+        var capacity = new EnumMap<ResourceType, Long>(ResourceType.class);
+        var losses = new EnumMap<ResourceType, Long>(ResourceType.class);
+        var stock = stock();
+        previousCapacity.forEach((type, previous) -> {
+            long current = limitedStorageCapacity(type);
+            capacity.put(type, current);
+            if (current < previous && stock.amountOf(type) > current) {
+                losses.put(type, stock.amountOf(type) - current);
+            }
+        });
+        post("Storage overflow", losses, TransactionMsg.TransactionType.EXPENSE);
+        audit.set(new ColonyEvent(time, STORAGE_CAPACITY_CHANGED, building.name(), capacity, Map.of(), previousCapacity));
+        if (!losses.isEmpty()) {
+            emit(time, STORAGE_LOST, building.name(), losses, Map.of());
         }
     }
 

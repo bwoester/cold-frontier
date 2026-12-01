@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.Set;
 
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
@@ -51,6 +53,123 @@ class ColonyGameTimeTest {
                     simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
             assertTrue(simulation.colonyEvents().stream().allMatch(event -> event.time().equals(time)));
         }
+    }
+
+    @Test
+    void pendingCompletionCannotIncreaseCapacityEvenWhenItSettlesBeforeRecipeOutput() {
+        var simulation = create(Map.of(WATER, 90L, STEEL, 1L, VV4A, 1L, ENERGY, 1L),
+                Map.of(Building.CITY_CENTER, 1L),
+                Map.of(Building.CITY_CENTER, facility(1, Map.of(), Map.of(), Map.of(WATER, 100L)),
+                        Building.ENERGY_STORAGE, facility(1, Map.of(ENERGY, 3600L), Map.of(IRON, 3600L),
+                                Map.of(WATER, 20L))));
+        var colony = simulation.planet().colony();
+        var time = GameTime.of(Duration.ofSeconds(1));
+        colony.registerRecipe("water", new Recipe(new ResourceAmounts(Map.of(STEEL, 1L)),
+                new ResourceAmounts(Map.of(WATER, 15L, CHEMICAL_ELEMENTS, 1L))), null, 3600);
+        colony.registerRecipe("storage-work", new Recipe(new ResourceAmounts(Map.of(VV4A, 1L)),
+                new ResourceAmounts(Map.of(STEEL, 1L))), Building.ENERGY_STORAGE, 3600);
+        simulation.progressService().startBuilding(Building.ENERGY_STORAGE, 1);
+        simulation.coordinator().advanceTo(GameTime.ZERO);
+        colony.advanceWork(time);
+
+        // Deliberately observe and settle the recipe after the real construction completion.
+        colony.settleConstruction(time);
+        assertEquals(1L, simulation.buildingService().getBuildings().counters().get(Building.ENERGY_STORAGE));
+        assertEquals(Optional.of(new ColonyEconomy.PendingCompletion(Building.ENERGY_STORAGE, time)),
+                colony.pendingCompletion());
+        assertEquals(0, colony.operatingCount(Building.ENERGY_STORAGE));
+        assertEquals(0, colony.recipeCapacity("storage-work"));
+        assertEquals(OptionalLong.of(100), colony.storageCapacity(WATER));
+        assertEquals(OptionalLong.of(0), colony.storageCapacity(ICE));
+        assertEquals(OptionalLong.empty(), colony.storageCapacity(IRON));
+        assertThrows(IllegalStateException.class, colony::save);
+
+        colony.settleRecipeOutput(time);
+        colony.settleSupply(time);
+        colony.applyShortfall(time);
+        assertEquals(OptionalLong.of(100), colony.storageCapacity(WATER));
+        assertEquals(100, simulation.account().getBalance().amountOf(WATER));
+        assertEquals(0, simulation.account().getBalance().amountOf(CHEMICAL_ELEMENTS));
+        assertEquals(1, simulation.account().getBalance().amountOf(ENERGY));
+        assertEquals(0, simulation.account().getBalance().amountOf(IRON));
+
+        colony.activateWork(time);
+        assertTrue(colony.pendingCompletion().isEmpty());
+        assertEquals(1, colony.operatingCount(Building.ENERGY_STORAGE));
+        assertEquals(3600, colony.recipeCapacity("storage-work"));
+        assertEquals(OptionalLong.of(120), colony.storageCapacity(WATER));
+        assertEquals(100, simulation.account().getBalance().amountOf(WATER));
+        assertEquals(1, simulation.account().getBalance().amountOf(ENERGY));
+        assertEquals(0, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(List.of(CONSTRUCTION_COMPLETED, RECIPE_COMPLETED, FACILITY_OPERATIONAL,
+                        STORAGE_CAPACITY_CHANGED, RECIPE_STARTED, RECIPE_SHORTFALL),
+                simulation.colonyEvents().stream().filter(event -> event.time().equals(time)).map(ColonyEvent::kind).toList());
+        assertEquals(GameTime.ZERO, colony.state().recipes().stream()
+                .filter(recipe -> recipe.id().equals("storage-work")).findFirst().orElseThrow().progress());
+
+        var next = time.add(time);
+        colony.advanceWork(time);
+        colony.settleEarnedWork(next);
+        colony.settleSupply(next);
+        assertEquals(1, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(0, simulation.account().getBalance().amountOf(ENERGY));
+    }
+
+    @Test
+    void replacementCapacityAndLossSurviveASettledRestoreWithoutRepeating() {
+        var definitions = Map.of(
+                Building.CITY_CENTER, facility(1, Map.of(), Map.of(), Map.of(ICE, 100L, WATER, 50L)),
+                Building.ENERGY_STORAGE, facility(1, Map.of(ENERGY, 3600L), Map.of(), Map.of(ICE, 100L, WATER, 20L)),
+                Building.CIVILIAN_BUNKER, facility(1, Map.of(), Map.of(), Map.of(ICE, 100L, WATER, 20L)));
+        var stock = Map.of(ICE, 180L, WATER, 65L, IRON, 500L);
+        var prepared = Map.of(Building.CITY_CENTER, 1L, Building.ENERGY_STORAGE, 1L);
+        var direct = create(stock, prepared, definitions);
+        var subdivided = create(stock, prepared, definitions);
+        direct.progressService().startBuilding(Building.CIVILIAN_BUNKER, 1);
+        subdivided.progressService().startBuilding(Building.CIVILIAN_BUNKER, 1);
+
+        var time = GameTime.of(Duration.ofSeconds(1));
+        direct.coordinator().advanceTo(time);
+        subdivided.coordinator().advanceTo(Duration.ofMillis(250));
+        subdivided.coordinator().advanceTo(Duration.ofMillis(750));
+        subdivided.coordinator().advanceTo(time);
+        subdivided.coordinator().advanceTo(time);
+        var events = direct.colonyEvents();
+        assertEquals(List.of(CONSTRUCTION_COMPLETED, UPKEEP_SHORTFALL, SHUTDOWN, STORAGE_CAPACITY_CHANGED,
+                STORAGE_LOST, FACILITY_OPERATIONAL, STORAGE_CAPACITY_CHANGED),
+                events.stream().map(ColonyEvent::kind).toList());
+        assertTrue(events.stream().allMatch(event -> event.time().equals(time)));
+        assertEquals(Map.of(ICE, 200L, WATER, 70L), events.get(3).previousCapacity());
+        assertEquals(Map.of(ICE, 100L, WATER, 50L), events.get(3).amounts());
+        assertEquals(Map.of(ICE, 80L, WATER, 15L), events.get(4).amounts());
+        assertEquals(Map.of(ICE, 200L, WATER, 70L), events.getLast().amounts());
+        assertEquals(events, subdivided.colonyEvents());
+        assertEquals(direct.planet().colony().state(), subdivided.planet().colony().state());
+        assertEquals(direct.account().getBalance(), subdivided.account().getBalance());
+
+        var phased = create(stock, prepared, definitions);
+        phased.progressService().startBuilding(Building.CIVILIAN_BUNKER, 1);
+        phased.coordinator().advanceTo(GameTime.ZERO);
+        var colony = phased.planet().colony();
+        colony.advanceWork(time);
+        colony.settleEarnedWork(time);
+        colony.settleSupply(time);
+        colony.applyShortfall(time);
+        assertTrue(colony.pendingCompletion().isPresent());
+        assertEquals(OptionalLong.of(100), colony.storageCapacity(ICE));
+        assertEquals(100, phased.account().getBalance().amountOf(ICE));
+        assertEquals(events.subList(0, 5), phased.colonyEvents());
+        colony.activateWork(time);
+        assertEquals(events, phased.colonyEvents());
+        assertEquals(direct.account().getBalance(), phased.account().getBalance());
+
+        var restored = subdivided.restoreGameTime(definitions::get, RecipeStartStrategy.stableIdOrder());
+        restored.coordinator().advanceTo(time);
+        restored.coordinator().advanceTo(Duration.ofSeconds(2));
+        assertTrue(restored.colonyEvents().isEmpty());
+        assertEquals(subdivided.planet().colony().state(), restored.planet().colony().state());
+        assertEquals(OptionalLong.of(200), restored.planet().colony().storageCapacity(ICE));
+        assertEquals(Map.of(ICE, 100L, WATER, 50L, IRON, 500L), restored.account().getBalance().amounts());
     }
 
     @Test
@@ -174,27 +293,32 @@ class ColonyGameTimeTest {
 
     @Test
     void fundedRecipeUsesCurrentCapacityAndStorageAtDifferentBoundaries() {
-        var simulation = create(Map.of(ICE, 1L), Map.of(), Map.of());
+        var simulation = create(Map.of(ICE, 1L, WATER, 1L), Map.of(Building.CITY_CENTER, 1L, Building.ENERGY_STORAGE, 1L),
+                Map.of(Building.CITY_CENTER, facility(1, Map.of(), Map.of(), Map.of(WATER, 2L)),
+                        Building.ENERGY_STORAGE, facility(1, Map.of(ENERGY, 1200L), Map.of(), Map.of(WATER, 1L))));
         var colony = simulation.planet().colony();
         var coordinator = simulation.coordinator();
         colony.registerRecipe("water", new Recipe(new ResourceAmounts(Map.of(ICE, 1L)),
                 new ResourceAmounts(Map.of(WATER, 2L))), null, 900);
-        colony.setStorageLimit(WATER, 2);
         var first = GameTime.of(Duration.ofSeconds(2));
         var second = GameTime.of(Duration.ofSeconds(3));
-        coordinator.schedulePlayerAction(first, () -> colony.setRecipeRate("water", 1800));
-        coordinator.scheduleSystemInput(second, () -> colony.setStorageLimit(WATER, 1));
+        coordinator.schedulePlayerAction(second, () -> colony.setRecipeRate("water", 1800));
 
         coordinator.advanceTo(first);
         assertEquals(GameTime.ONE.divide(GameTime.of(2)), colony.state().recipes().getFirst().progress());
+        assertEquals(OptionalLong.of(3), colony.storageCapacity(WATER));
         coordinator.advanceTo(second);
+        assertEquals(OptionalLong.of(2), colony.storageCapacity(WATER));
+        assertEquals(1, simulation.account().getBalance().amountOf(WATER));
+        coordinator.advanceTo(Duration.ofMillis(3500));
 
         assertEquals(0, simulation.account().getBalance().amountOf(ICE));
-        assertEquals(1, simulation.account().getBalance().amountOf(WATER));
-        assertEquals(List.of(RECIPE_STARTED, RECIPE_COMPLETED, RECIPE_SHORTFALL), simulation.colonyEvents().stream()
-                .map(ColonyEvent::kind).toList());
-        var completion = simulation.colonyEvents().get(1);
-        assertEquals(second, completion.time());
+        assertEquals(2, simulation.account().getBalance().amountOf(WATER));
+        assertEquals(List.of(RECIPE_STARTED, UPKEEP_SHORTFALL, SHUTDOWN, STORAGE_CAPACITY_CHANGED,
+                        RECIPE_COMPLETED, RECIPE_SHORTFALL),
+                simulation.colonyEvents().stream().map(ColonyEvent::kind).toList());
+        var completion = simulation.colonyEvents().get(4);
+        assertEquals(GameTime.of(Duration.ofMillis(3500)), completion.time());
         assertEquals(Map.of(WATER, 1L), completion.amounts());
     }
 
@@ -257,9 +381,9 @@ class ColonyGameTimeTest {
 
     @Test
     void restoredRecipeDoesNotRepeatAShortageAndCanStartANewEpisode() {
-        var buildings = new StaticBuildingDataProvider();
+        var buildings = Map.of(Building.CITY_CENTER, facility(1, Map.of(), Map.of(), Map.of(WATER, 1L)));
         var strategy = RecipeStartStrategy.stableIdOrder();
-        var original = InMemoryPlanetSimulation.createGameTime(buildings, Map.of(),
+        var original = InMemoryPlanetSimulation.createGameTime(buildings::get, Map.of(Building.CITY_CENTER, 1L),
                 new PlanetResourceSetMsg(Map.of(ICE, 1L)), Map.of(), strategy);
         var inputs = new ResourceAmounts(Map.of(ICE, 1L, ENERGY, 2L));
         original.planet().colony().registerRecipe("water",
@@ -272,7 +396,7 @@ class ColonyGameTimeTest {
         assertEquals(List.of(new ColonyEvent(GameTime.ZERO, RECIPE_SHORTFALL, "water",
                 inputs.amounts(), Map.of(ICE, 1L, ENERGY, 0L))), original.colonyEvents());
 
-        var restored = original.restoreGameTime(buildings, strategy);
+        var restored = original.restoreGameTime(buildings::get, strategy);
         assertEquals(one, restored.coordinator().now());
         restored.coordinator().advanceTo(one);
         assertTrue(restored.colonyEvents().isEmpty());
@@ -328,8 +452,14 @@ class ColonyGameTimeTest {
     }
 
     private static BuildingMsg facility(long seconds, Map<ResourceType, Long> upkeep, Map<ResourceType, Long> output) {
+        return facility(seconds, upkeep, output, Map.of());
+    }
+
+    private static BuildingMsg facility(long seconds, Map<ResourceType, Long> upkeep, Map<ResourceType, Long> output,
+                                        Map<ResourceType, Long> storage) {
         return new BuildingMsg("fixture", seconds, ResourceSetMsg.createDefault(),
-                new ResourceSetMsg(new PlanetResourceSetMsg(output), 0), new ResourceAmounts(upkeep));
+                new ResourceSetMsg(new PlanetResourceSetMsg(output), 0), new ResourceAmounts(upkeep),
+                new ResourceAmounts(storage));
     }
 
     private static InMemoryPlanetSimulation create(Map<ResourceType, Long> stock, Map<Building, Long> completed,

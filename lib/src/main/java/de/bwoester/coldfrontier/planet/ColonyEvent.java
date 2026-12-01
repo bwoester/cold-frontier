@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.planet;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import de.bwoester.coldfrontier.resources.ResourceType;
 import de.bwoester.coldfrontier.time.GameTime;
 
@@ -20,15 +21,32 @@ import java.util.Map;
  * @param subject recipe ID or building type when applicable, or an empty string
  * @param amounts whole units involved in the outcome by resource
  * @param eligibleStock stock seen by the supply decision, or an empty map
+ * @param previousCapacity capacity before a storage capacity change, or an empty map
  */
 public record ColonyEvent(GameTime time, Kind kind, String subject,
-                          Map<ResourceType, Long> amounts, Map<ResourceType, Long> eligibleStock) {
+                          Map<ResourceType, Long> amounts, Map<ResourceType, Long> eligibleStock,
+                          @JsonInclude(JsonInclude.Include.NON_EMPTY) Map<ResourceType, Long> previousCapacity) {
     /**
      * Copies the quantity maps so the audit record remains stable after settlement.
      */
     public ColonyEvent {
         amounts = Map.copyOf(amounts);
         eligibleStock = Map.copyOf(eligibleStock);
+        previousCapacity = previousCapacity == null ? Map.of() : Map.copyOf(previousCapacity);
+    }
+
+    /**
+     * Creates an outcome with no previous storage capacity to report.
+     *
+     * @param time effective timestamp in game nanoseconds
+     * @param kind the outcome that determines the meaning of the quantities
+     * @param subject recipe ID or building type when applicable
+     * @param amounts whole units involved in the outcome by resource
+     * @param eligibleStock stock seen by the supply decision, or an empty map
+     */
+    public ColonyEvent(GameTime time, Kind kind, String subject, Map<ResourceType, Long> amounts,
+                       Map<ResourceType, Long> eligibleStock) {
+        this(time, kind, subject, amounts, eligibleStock, Map.of());
     }
 
     /**
@@ -49,6 +67,10 @@ public record ColonyEvent(GameTime time, Kind kind, String subject,
         UPKEEP_SHORTFALL,
         /** An eligible facility lost its operating capacity. */
         SHUTDOWN,
+        /** Operating storage changed. Amounts contain the new capacities for affected resources. */
+        STORAGE_CAPACITY_CHANGED,
+        /** Excess stock was discarded after a capacity decrease. Amounts contain the losses. */
+        STORAGE_LOST,
         /** A newly completed facility became operational after supply evaluation. */
         FACILITY_OPERATIONAL,
         /** A recipe prepaid its inputs and began at zero progress. */

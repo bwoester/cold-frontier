@@ -46,7 +46,7 @@ final class GameTimeAudit implements SimulationAudit {
 
     private static Audit project(ColonyEvent event) {
         return new Audit(event.kind().name(), duration(event.time()), event.subject(),
-                names(event.amounts()), names(event.eligibleStock()));
+                names(event.amounts()), names(event.eligibleStock()), names(event.previousCapacity()));
     }
 
     private static Map<String, Long> names(Map<ResourceType, Long> amounts) {

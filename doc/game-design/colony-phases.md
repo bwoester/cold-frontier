@@ -1,6 +1,6 @@
 # Colony gameplay phases
 
-**Maturity:** Main phase order decided and implemented for the current economy in #67, with acceptance and audit coverage extended in #70. Research-specific effects and delivery lifecycle remain unimplemented; delivery placement is decided in #36 but not implemented (#27).
+**Maturity:** The current economy implements the main phase order (#67, #70), the activation boundary, recipe output capacity checks and immediate stock loss on storage shutdown (#75). Signed extraction credits still bypass the storage cap. [#76](https://github.com/bwoester/cold-frontier/issues/76) tracks consistent cap enforcement across stock credits. Research effects (#72) and delivery (#27, #36) remain deferred.
 
 A colony advances to the earliest due action or work threshold. All phases at
 that time take zero game time. Later phases can use stock and capacity changes
@@ -34,22 +34,27 @@ flowchart TD
   output. When ready recipes compete for inputs, the recipe start strategy
   orders the attempts. The first strategy uses stable recipe ID order.
   Each start checks and prepays its inputs against the remaining stock.
-  Funded work uses the colony's current rate over each interval and credits
-  output against the storage limit in effect at completion.
+  Funded work uses the colony's current rate over each interval. Completed
+  recipes credit the portion of output that fits at settlement. For each
+  resource requiring storage, capacity is the sum of operating building
+  contributions and can be zero. Resources that need no storage have unlimited
+  capacity.
 
 **Transport cancellation (decided, not implemented; #27).** A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard. At equal effective times, player actions take precedence. A later cancellation cannot undo a settled transfer; this does not authorize retroactive late commands.
 
 **Settlement ordering (decided; #27, #75).** Settle extraction output, recipe output, delivery completion, then construction completion. Use stable domain identifiers within groups where needed for deterministic audit attribution. With unchanged capacity and no intervening withdrawals, aggregate stock and overflow are independent of the order of credits. Construction completion is last for clarity, not to enforce the activation rule.
 
-**Operational benefits (decided gameplay rule, partial implementation; #75).** A completed building exists but remains pending activation until the activation phase after supply and shutdown evaluation. All operational benefits (including extraction, processing, storage capacity, scanner range, research and operating unlocks) require operational status, not merely a completed building count. A pending building can be selected for shutdown without contributing to the already accrued bill. If selected, it never grants operating benefits at that boundary; otherwise it becomes operational at the same effective time. This rule must hold independently of the ordering of earned-work substeps. Existing extraction, recipe and upkeep rates already use operating counts; full enforcement and storage boundary tests are tracked in #75.
+**Operational benefits (#75).** A physically completed facility stays pending until activation, after supply and shutdown evaluation. It is eligible for shutdown without adding to the upkeep bill already accrued. A survivor becomes operational at the same effective time. Extraction and upkeep rates, facility-backed recipe rates and storage capacity all use the operating count, regardless of the ordering of earned-work substeps. Future effects such as research unlocks and scanner range follow the same activation rule.
 
-**Example (test values).** Stock 90, operational storage capacity 100, earned output 15 and a storage building completing at the same time that would add 20 capacity. Credit only 10, lose 5; if activated, capacity becomes 120 but stock remains 100. Later credits can use the new space. If the building is selected for shutdown, its additional capacity never becomes available.
+**Recipe settlement example (fixture values).** A colony holds 90 ice with 100 capacity when a recipe yields 15 ice and a store that can add 20 capacity completes. The recipe credits 10 and discards 5. Activation raises capacity to 120 and stock stays at 100. Later recipe credits can use the space. A store shut down while pending never adds capacity.
 
 ### Storage loss and balancing considerations
 
-**Decided rule (#75).** Discard stock exceeding reduced effective capacity immediately when that decrease takes effect. Do not defer the loss until activation or the end of the effective timestamp. A later activation cannot recover lost stock. Preserve the causal order of capacity changes and losses even when timestamps are equal.
+**Storage shutdown (#75).** The game-time economy discards excess stock as soon as shutdown lowers effective capacity. A later activation at the same effective time leaves that loss in place. The audit records the cause, old and new capacity, and discarded amounts by resource before any later activation at that timestamp.
 
-Example (fixture values): two operational stores provide 100 capacity each; stock is 180. A third store providing 100 completes. An upkeep shortfall selects one previously operating store for shutdown, while the pending replacement survives (e.g. the replacement has no upkeep). Shutdown reduces capacity to 100 and immediately discards 80. Activation then restores capacity to 200; stock remains 100. The ordered audit must explain the construction completion, shortfall, shutdown, capacity decrease, loss and later activation/capacity increase.
+Example (fixture values): two operational stores provide 100 capacity each; stock is 180. A third store providing 100 completes. An upkeep shortfall selects one previously operating store for shutdown, while the pending replacement survives (e.g. the replacement has no upkeep). Shutdown reduces capacity to 100 and immediately discards 80. Activation then restores capacity to 200; stock remains 100. The engine emits the construction completion, shortfall, shutdown, capacity decrease, loss, activation and capacity increase in that order.
+
+Executable scenarios verify the emitted order. Settled-checkpoint restore tests verify that losses are not applied again. The runtime keeps at most ten revisions for the colony audit key and has no history read API. Historical audit retrieval after restart is tracked in [#78](https://github.com/bwoester/cold-frontier/issues/78).
 
 **Trade-offs to revisit during balancing (not open implementation decisions).**
 

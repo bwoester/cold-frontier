@@ -18,7 +18,9 @@ import java.util.TreeMap;
  * <p>The next boundary is the earliest scheduled input or colony work threshold.
  * Colonies accrue work at the rates in effect before that boundary. They then
  * process system inputs, player actions, earned output, supply, shutdowns and
- * new work in that order. All colonies finish each phase before the next starts.
+ * activation in that order. All colonies finish each phase before the next starts.
+ * Construction creates physical inventory during earned-work settlement.
+ * Operating effects become available only in activation, after shutdowns.
  *
  * <p>For example, if a power plant produces one energy unit at the instant upkeep needs
  * one, the supply phase can spend that unit. A caller can stop just before that

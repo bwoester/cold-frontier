@@ -38,14 +38,18 @@ public final class GameTimePooledProcessingAdapter implements PooledProcessingTe
         }).orElse(0L);
         var building = new BuildingMsg(PLANT.name(), buildSeconds, ResourceSetMsg.createDefault(),
                 ResourceSetMsg.createDefault(), new ResourceAmounts(Map.of(ENERGY, fixture.upkeepPerHour())));
+        var storage = new BuildingMsg(Building.CITY_CENTER.name(), 0, ResourceSetMsg.createDefault(),
+                ResourceSetMsg.createDefault(), ResourceAmounts.EMPTY,
+                new ResourceAmounts(Map.of(WATER, fixture.waterStorage())));
+        var buildings = Map.of(PLANT, building, Building.CITY_CENTER, storage);
         var stock = new PlanetResourceSetMsg(Map.of(ICE, fixture.ice(), ENERGY, fixture.energy(), WATER, fixture.water()));
-        simulation = InMemoryPlanetSimulation.createGameTime(type -> type == PLANT ? building : null,
-                Map.of(PLANT, fixture.plants()), stock, Map.of(), RecipeStartStrategy.stableIdOrder());
+        simulation = InMemoryPlanetSimulation.createGameTime(buildings::get,
+                Map.of(PLANT, fixture.plants(), Building.CITY_CENTER, 1L), stock, Map.of(),
+                RecipeStartStrategy.stableIdOrder());
         if (fixture.constructionCompletion().isPresent()) {
             simulation.progressService().startBuilding(PLANT, 1);
         }
         var colony = simulation.planet().colony();
-        colony.setStorageLimit(WATER, fixture.waterStorage());
         colony.registerRecipe(RECIPE, new Recipe(
                 new ResourceAmounts(Map.of(ICE, fixture.icePerUnit(), ENERGY, fixture.energyPerUnit())),
                 new ResourceAmounts(Map.of(WATER, 1L))), PLANT, fixture.waterPerHour());

@@ -5,10 +5,11 @@ Feature: Colony phases share stock at the same effective time
 
   Scenario Outline: Earned output can satisfy residents, upkeep, and a recipe start at the same time
     Given the phase fixture has opening stock "ICE=1,IRON=1" and these facilities
-      | type              | state     | build seconds | upkeep/hour | output/hour |
-      | SOLAR_POWER_PLANT | operating | 1             | -           | ENERGY=3600 |
-      | OBSERVATORY       | operating | 1             | ENERGY=3600 | -           |
-      | ENERGY_STORAGE    | queued    | 1             | -           | -           |
+      | type              | state     | build seconds | upkeep/hour | output/hour | storage |
+      | SOLAR_POWER_PLANT | operating | 1             | -           | ENERGY=3600 | -       |
+      | OBSERVATORY       | operating | 1             | ENERGY=3600 | -           | -       |
+      | ENERGY_STORAGE    | queued    | 1             | -           | -           | -       |
+      | CITY_CENTER       | operating | 1             | -           | -           | WATER=1 |
     And recipe "water" processes 3600 units per hour from "ICE=1" into "WATER=1"
     And recipe "steel" processes 3600 units per hour from "IRON=1" into "STEEL=1"
     And recipe "assembly" processes 3600 units per hour from "STEEL=1" into "VV4A=1"
@@ -42,6 +43,31 @@ Feature: Colony phases share stock at the same effective time
       | checkpoints     |
       | 1               |
       | 0,0.25,0.75,1,1 |
+
+  Scenario Outline: Earned recipe output cannot use storage from a facility completing at the same time
+    Given the phase fixture has opening stock "ICE=90,IRON=2" and these facilities
+      | type           | state     | build seconds | upkeep/hour | output/hour | storage |
+      | CITY_CENTER    | operating | 1             | -           | -           | ICE=100 |
+      | ENERGY_STORAGE | queued    | 1             | -           | -           | ICE=20  |
+    And recipe "ice" processes 3600 units per hour from "IRON=1" into "ICE=15"
+    When the colony advances through game seconds "<boundary>"
+    Then phase stock contains 100 ICE
+    And phase storage capacity is 120 ICE
+    And the colony phase audit is
+      | kind                     | second | subject        | amounts | eligible | previous capacity |
+      | RECIPE_STARTED           | 0      | ice            | IRON=1  | -        | -                 |
+      | RECIPE_COMPLETED         | 1      | ice            | ICE=10  | -        | -                 |
+      | CONSTRUCTION_COMPLETED   | 1      | ENERGY_STORAGE | -       | -        | -                 |
+      | FACILITY_OPERATIONAL     | 1      | ENERGY_STORAGE | -       | -        | -                 |
+      | STORAGE_CAPACITY_CHANGED | 1      | ENERGY_STORAGE | ICE=120 | -        | ICE=100           |
+      | RECIPE_STARTED           | 1      | ice            | IRON=1  | -        | -                 |
+    When the colony advances through game seconds "<later>"
+    Then phase stock contains 115 ICE
+
+    Examples:
+      | boundary     | later    |
+      | 1            | 2        |
+      | 0.25,0.75,1,1 | 1.5,2,2 |
 
   @pending @issue-72
   Scenario: Starting research cannot use an unlock that becomes available later at the same time

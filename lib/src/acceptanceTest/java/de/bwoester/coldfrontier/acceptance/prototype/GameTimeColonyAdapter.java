@@ -1,11 +1,11 @@
 package de.bwoester.coldfrontier.acceptance.prototype;
 
-import de.bwoester.coldfrontier.TickCoordinator;
 import de.bwoester.coldfrontier.acceptance.ColonyPhaseTestEngine;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
+import de.bwoester.coldfrontier.planet.RecipeStartStrategy;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
@@ -29,13 +29,13 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
             Building building = Building.valueOf(facility.type());
             data.put(building, new BuildingMsg(facility.type(), facility.buildSeconds(),
                     ResourceSetMsg.createDefault(), new ResourceSetMsg(planetary(facility.production()), 0),
-                    new ResourceAmounts(resourceAmounts(facility.upkeep()))));
+                    new ResourceAmounts(resourceAmounts(facility.upkeep())), new ResourceAmounts(resourceAmounts(facility.storage()))));
             if (facility.completed()) {
                 completed.merge(building, 1L, Math::addExact);
             }
         });
-        simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
-                data::get, completed, planetary(stock), ResourceSetMsg.createDefault());
+        simulation = InMemoryPlanetSimulation.createGameTime(
+                data::get, completed, planetary(stock), Map.of(), RecipeStartStrategy.stableIdOrder());
         audit = new GameTimeAudit(simulation);
         facilities.stream().filter(facility -> !facility.completed()).map(facility -> Building.valueOf(facility.type()))
                 .forEach(simulation.buildingService()::addToConstructionQueue);
@@ -64,10 +64,18 @@ public final class GameTimeColonyAdapter implements ColonyPhaseTestEngine {
     }
 
     @Override
+    public long storageCapacity(String resource) {
+        return simulation.planet().colony().storageCapacity(ResourceType.valueOf(resource)).orElseThrow();
+    }
+
+    @Override
     public long facilityCount(String type, String status) {
-        var group = simulation.planet().colony().state().facilities().get(Building.valueOf(type));
+        var building = Building.valueOf(type);
+        var colony = simulation.planet().colony();
+        var group = colony.state().facilities().get(building);
         return switch (status) {
-            case "operating" -> group == null ? 0 : group.operatingCount();
+            case "completed" -> simulation.buildingService().getBuildings().counters().getOrDefault(building, 0L);
+            case "operating" -> colony.operatingCount(building);
             case "shut-down" -> group == null ? 0 : group.shutDown();
             default -> throw new IllegalArgumentException("Unknown facility status: " + status);
         };

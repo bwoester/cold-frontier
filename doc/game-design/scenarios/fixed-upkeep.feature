@@ -52,12 +52,14 @@ Feature: Buildings accrue a pooled colony upkeep bill
 
   Scenario: A newly completed building can be selected for shutdown
     Given the phase fixture has opening stock "-" and these facilities
-      | type           | state     | build seconds | upkeep/hour | output/hour |
-      | IRON_MINE      | operating | 1             | ENERGY=3600 | IRON=3600   |
-      | OBSERVATORY    | queued    | 1             | ENERGY=3600 | -           |
+      | type           | state     | build seconds | upkeep/hour | output/hour | storage |
+      | IRON_MINE      | operating | 1             | ENERGY=3600 | IRON=3600   | -       |
+      | OBSERVATORY    | queued    | 1             | ENERGY=3600 | -           | ICE=20  |
     When the colony advances through game seconds "1"
     Then phase colony has 1 operating buildings of type IRON_MINE
+    And phase colony has 1 completed buildings of type OBSERVATORY
     And phase colony has 1 shut-down buildings of type OBSERVATORY
+    And phase storage capacity is 0 ICE
     And phase stock contains 1 IRON
     And the colony phase audit is
       | kind                   | second | subject | amounts  | eligible |
@@ -65,6 +67,50 @@ Feature: Buildings accrue a pooled colony upkeep bill
       | CONSTRUCTION_COMPLETED | 1      | OBSERVATORY    | -        | -        |
       | UPKEEP_SHORTFALL       | 1      | -       | ENERGY=1 | ENERGY=0 |
       | SHUTDOWN               | 1      | OBSERVATORY    | -        | -        |
+
+  Scenario: Ordinary storage shutdown discards excess stock immediately
+    Given the phase fixture has opening stock "ICE=180,IRON=500" and these facilities
+      | type           | state     | build seconds | upkeep/hour | output/hour | storage |
+      | CITY_CENTER    | operating | 1             | -           | -           | ICE=100 |
+      | ENERGY_STORAGE | operating | 1             | ENERGY=3600 | -           | ICE=100 |
+    When the colony advances through game seconds "1,1"
+    Then phase storage capacity is 100 ICE
+    And phase stock contains 100 ICE
+    And phase stock contains 500 IRON
+    And phase colony has 1 completed buildings of type ENERGY_STORAGE
+    And phase colony has 1 shut-down buildings of type ENERGY_STORAGE
+    And the colony phase audit is
+      | kind                     | second | subject        | amounts  | eligible | previous capacity |
+      | UPKEEP_SHORTFALL         | 1      | -              | ENERGY=1 | ENERGY=0 | -                 |
+      | SHUTDOWN                 | 1      | ENERGY_STORAGE | -        | -        | -                 |
+      | STORAGE_CAPACITY_CHANGED | 1      | ENERGY_STORAGE | ICE=100  | -        | ICE=200           |
+      | STORAGE_LOST             | 1      | ENERGY_STORAGE | ICE=80   | -        | -                 |
+
+  Scenario Outline: Same-time activation of replacement storage cannot recover discarded stock
+    Given the phase fixture has opening stock "ICE=180" and these facilities
+      | type            | state     | build seconds | upkeep/hour | output/hour | storage |
+      | CITY_CENTER     | operating | 1             | -           | -           | ICE=100 |
+      | ENERGY_STORAGE  | operating | 1             | ENERGY=3600 | -           | ICE=100 |
+      | CIVILIAN_BUNKER | queued    | 1             | -           | -           | ICE=100 |
+    When the colony advances through game seconds "<checkpoints>"
+    Then phase storage capacity is 200 ICE
+    And phase stock contains 100 ICE
+    And phase colony has 1 shut-down buildings of type ENERGY_STORAGE
+    And phase colony has 1 operating buildings of type CIVILIAN_BUNKER
+    And the colony phase audit is
+      | kind                     | second | subject         | amounts  | eligible | previous capacity |
+      | CONSTRUCTION_COMPLETED   | 1      | CIVILIAN_BUNKER | -        | -        | -                 |
+      | UPKEEP_SHORTFALL         | 1      | -               | ENERGY=1 | ENERGY=0 | -                 |
+      | SHUTDOWN                 | 1      | ENERGY_STORAGE  | -        | -        | -                 |
+      | STORAGE_CAPACITY_CHANGED | 1      | ENERGY_STORAGE  | ICE=100  | -        | ICE=200           |
+      | STORAGE_LOST             | 1      | ENERGY_STORAGE  | ICE=80   | -        | -                 |
+      | FACILITY_OPERATIONAL     | 1      | CIVILIAN_BUNKER | -        | -        | -                 |
+      | STORAGE_CAPACITY_CHANGED | 1      | CIVILIAN_BUNKER | ICE=200  | -        | ICE=100           |
+
+    Examples:
+      | checkpoints   |
+      | 1             |
+      | 0.25,0.75,1,1 |
 
   @pending @issue-72
   Scenario: Research resumes from retained progress after its facility returns to operation

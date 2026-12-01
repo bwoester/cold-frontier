@@ -1,6 +1,7 @@
 package de.bwoester.coldfrontier.acceptance.prototype;
 
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
+import de.bwoester.coldfrontier.planet.ColonyEvent;
 import de.bwoester.coldfrontier.planet.RecipeStartStrategy;
 import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.acceptance.ExtractionTestEngine;
@@ -21,6 +22,8 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
     private InMemoryPlanetSimulation simulation;
     private GameTimeAudit audit;
     private long storageCapacity;
+    private long preparedMines;
+    private GameTime scheduledCompletion;
 
     @Override
     public void startWithCompletedMines(MineFixture fixture, long completedMines) {
@@ -34,6 +37,7 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
             throw new IllegalArgumentException("The prototype fixture requires a positive whole-second build time");
         }
         start(fixture, completedMines, buildTime.toSeconds());
+        scheduledCompletion = GameTime.of(completionTime);
         simulation.progressService().startBuilding(Building.IRON_MINE, 1.0);
     }
 
@@ -42,6 +46,8 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
             throw new IllegalArgumentException("The prototype fixture starts at game time zero");
         }
         storageCapacity = fixture.storageCapacity();
+        preparedMines = completedMines;
+        scheduledCompletion = null;
         BuildingMsg mine = new BuildingMsg(Building.IRON_MINE.toString(), buildTimeSeconds, ResourceSetMsg.createDefault(),
                 ironOnly(fixture.ironPerHour()), ResourceAmounts.EMPTY);
         Map<Building, Long> completedBuildings = completedMines == 0
@@ -74,12 +80,27 @@ public final class TickPrototypeExtractionAdapter implements ExtractionTestEngin
 
     @Override
     public MineStatus readMineStatus(long mineNumber) {
-        long completed = simulation.buildingService().getBuildings().counters().getOrDefault(Building.IRON_MINE, 0L);
-        if (mineNumber <= completed) {
-            return MineStatus.OPERATIONAL;
+        var colony = simulation.planet().colony();
+        var group = colony.state().facilities().get(Building.IRON_MINE);
+        if (mineNumber > 0 && mineNumber <= preparedMines) {
+            // Prepared mines in this fixture share time zero and have no upkeep.
+            return mineNumber <= group.preparedOperating() ? MineStatus.OPERATIONAL : MineStatus.SHUT_DOWN;
         }
-        if (mineNumber == completed + 1 && simulation.progressService().hasBuildingInProgress()) {
-            return MineStatus.UNDER_CONSTRUCTION;
+        if (scheduledCompletion != null && mineNumber == preparedMines + 1) {
+            if (simulation.progressService().hasBuildingInProgress()) {
+                return MineStatus.UNDER_CONSTRUCTION;
+            }
+            if (colony.pendingCompletion().filter(pending -> pending.building() == Building.IRON_MINE
+                    && pending.completedAt().equals(scheduledCompletion)).isPresent()) {
+                return MineStatus.PENDING_ACTIVATION;
+            }
+            if (group != null && group.newestCompletion().filter(scheduledCompletion::equals).isPresent()) {
+                return MineStatus.OPERATIONAL;
+            }
+            if (simulation.colonyEvents().stream().anyMatch(event -> event.kind() == ColonyEvent.Kind.CONSTRUCTION_COMPLETED
+                    && event.subject().equals(Building.IRON_MINE.name()) && event.time().equals(scheduledCompletion))) {
+                return MineStatus.SHUT_DOWN;
+            }
         }
         throw new IllegalStateException("No test mine with number " + mineNumber);
     }
