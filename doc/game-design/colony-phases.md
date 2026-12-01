@@ -37,7 +37,9 @@ flowchart TD
   Funded work uses the colony's current rate over each interval and credits
   output against the storage limit in effect at completion.
 
-**Open transport details (#27).** Cancellation at the exact completion time is not decided by this phase placement. Ordering of competing same-phase credits that contend for limited storage also remains to be specified if observable outcomes differ.
+**Transport cancellation (decided, not implemented; #27).** A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard. At equal effective times, player actions take precedence. A later cancellation cannot undo a settled transfer; this does not authorize retroactive late commands.
+
+**Settlement ordering (#27).** With unchanged storage capacity and no intervening withdrawals, competing same-time credits have the same total accepted quantity and overflow regardless of order. Use a deterministic order for attribution in individual audit events. Proposed convention: extraction, recipe output, construction completion, then deliveries; stable domain identifiers within a group where needed. Exact ordering convention awaits confirmation; no new allocation strategy or earlier activation of storage benefits is implied.
 
 See the [phase scenarios](scenarios/colony-phases.feature) for a combined
 boundary and the [resource simulation contract](../architecture/resource-simulation-contract.md)
