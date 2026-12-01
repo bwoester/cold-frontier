@@ -45,6 +45,24 @@ flowchart TD
 
 **Example (test values).** Stock 90, operational storage capacity 100, earned output 15 and a storage building completing at the same time that would add 20 capacity. Credit only 10, lose 5; if activated, capacity becomes 120 but stock remains 100. Later credits can use the new space. If the building is selected for shutdown, its additional capacity never becomes available.
 
+### Storage loss and balancing considerations
+
+**Decided rule (#75).** Discard stock exceeding reduced effective capacity immediately when that decrease takes effect. Do not defer the loss until activation or the end of the effective timestamp. A later activation cannot recover lost stock. Preserve the causal order of capacity changes and losses even when timestamps are equal.
+
+Example (fixture values): two operational stores provide 100 capacity each; stock is 180. A third store providing 100 completes. An upkeep shortfall selects one previously operating store for shutdown, while the pending replacement survives (e.g. the replacement has no upkeep). Shutdown reduces capacity to 100 and immediately discards 80. Activation then restores capacity to 200; stock remains 100. The ordered audit must explain the construction completion, shortfall, shutdown, capacity decrease, loss and later activation/capacity increase.
+
+**Trade-offs to revisit during balancing (not open implementation decisions).**
+
+| Rule | Advantages | Player-facing cost / balancing consideration |
+| --- | --- | --- |
+| Player actions before earned settlement | Actions cannot use not-yet-settled benefits; cancellation wins equal-time ties; actions may free space for delivery | An action can fail even though sufficient resources arrive at the same effective time |
+| Earned settlement before supply | Same-time production can meet resident demand and upkeep | Full storage may discard output before later consumption frees room |
+| Supply and shutdown before activation | New facilities cannot confer effects before supply evaluation; newly completed facilities can be selected for shutdown; consistent operational state | Newly completed storage cannot save incoming overflow; simultaneous replacement cannot save stock lost to earlier shutdown |
+| Immediate loss on capacity decrease | Uniform capacity invariant, deterministic consequences, no special grace period | Harsh for temporary shutdowns; loss may surprise players when final capacity is unchanged or increased |
+| Alternative considered: defer capacity-loss evaluation until activation | More forgiving when replacement capacity becomes operational at the same time | Temporarily allows unsupported stock; adds a storage-specific exception; not selected |
+
+Keep these consequences visible during later balancing, particularly when deciding which storage technologies require upkeep. Revisit rules explicitly if playtesting justifies a change; do not silently alter phase order. No grace period or advanced storage technology is decided.
+
 See the [phase scenarios](scenarios/colony-phases.feature) for a combined
 boundary and the [resource simulation contract](../architecture/resource-simulation-contract.md)
 for coordination responsibilities.
