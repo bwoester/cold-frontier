@@ -64,12 +64,28 @@ Feature: Delivery completion makes cargo available during earned-work settlement
       | 36          |
       | 35,36,36    |
 
-  Scenario: Cancelling unloading before completion leaves the cargo aboard
+  Scenario Outline: Cancelling unloading at or before completion leaves the cargo aboard
     Given a fleet is unloading 30 units of ice with completion due at minute 36
     And the destination has no ice and can accept the entire delivery
     And no other process changes the fleet cargo or destination ice stockpile
-    When the player cancels unloading at minute 35
+    When the player cancels unloading at minute <cancellation>
     And the simulation advances to minute 36
     Then all 30 units of ice remain aboard the fleet
     And the destination ice stockpile remains empty
     And no successful delivery completion event is emitted
+
+    Examples:
+      | cancellation |
+      | 35           |
+      | 36           |
+
+  Scenario: Cancelling unloading after completion cannot undo the transfer
+    Given a fleet is unloading 30 units of ice with completion due at minute 36
+    And the destination has no ice and can accept the entire delivery
+    And no other process changes the fleet cargo or destination ice stockpile
+    When the simulation advances to minute 36
+    And the player attempts to cancel unloading at minute 37
+    And the simulation advances to minute 37
+    Then the destination ice stockpile contains 30 units of ice
+    And none of the delivered ice remains aboard the fleet
+    And exactly one successful delivery completion event at minute 36 records 30 units accepted and 0 units lost
