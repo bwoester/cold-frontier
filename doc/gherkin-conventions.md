@@ -53,9 +53,9 @@ In `lib`, the repository layout follows these responsibilities.
 | Path | Responsibility |
 | --- | --- |
 | [`doc/game-design/scenarios`](game-design/scenarios/) | Game rules and expected outcomes shared across engines |
-| [`lib/src/acceptanceTest`](../lib/src/acceptanceTest/) | Cucumber steps and the test interface. The `acceptance/prototype` package translates the contract for the tick engine. A service provider file binds the adapter to the suite. |
-| [`lib/src/test`](../lib/src/test/) | Tests of individual components and prototype behavior, including the `prototype/characterization` suite |
-| [`lib/src/prototypeTestSupport`](../lib/src/prototypeTestSupport/) | In-memory tick-engine fixtures shared by the adapter and characterization tests |
+| [`lib/src/acceptanceTest`](../lib/src/acceptanceTest/) | Cucumber steps and the test interface. The `acceptance/prototype` package translates the contract for the game-time engine. A service provider file binds the adapter to the suite. |
+| [`lib/src/test`](../lib/src/test/) | Tests of individual components and prototype behavior |
+| [`lib/src/prototypeTestSupport`](../lib/src/prototypeTestSupport/) | In-memory game-time fixtures shared by the acceptance adapters and unit tests |
 
 Adapters translate fixture data, actions and observations. They must not implement
 missing production rules, fabricate audit events, suppress duplicates or silently
