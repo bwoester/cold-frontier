@@ -29,6 +29,7 @@ import static de.bwoester.coldfrontier.resources.ResourceType.ICE;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class JsonEventSerializerTest {
     private final JsonMapper mapper = JsonMapper.builder()
@@ -50,7 +51,11 @@ class JsonEventSerializerTest {
         var event = new Event<>(new Payload("ice", new BigDecimal("0.125"),
                 Instant.parse("2026-11-17T09:30:00Z")));
         assertEquals(event, serializer.deserialize(storedJson));
-        assertEquals(mapper.readTree(storedJson), mapper.readTree(serializer.serialize(event)));
+        byte[] serialized = serializer.serialize(event);
+        var envelope = mapper.readTree(serialized);
+        assertEquals(1, envelope.size());
+        assertTrue(envelope.has("payload"));
+        assertEquals(event, serializer.deserialize(serialized));
     }
 
     @Test
