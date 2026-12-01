@@ -31,6 +31,7 @@ import java.util.TreeMap;
 
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
 import static de.bwoester.coldfrontier.resources.ResourceType.CREDITS;
+import static de.bwoester.coldfrontier.resources.ResourceType.ENERGY;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 
 /**
@@ -73,7 +74,8 @@ public final class ColonyEconomy {
 
     /**
      * Loads the colony's operating snapshot. Prepared buildings share a
-     * completion count at game time zero.
+     * completion count at game time zero. An older snapshot's signed energy
+     * fraction is restored as accrued upkeep for the migrated iron mine.
      *
      * @param planetId planet whose ledger holds colony stock
      * @param buildings source of facility definitions and completed building counts
@@ -84,6 +86,7 @@ public final class ColonyEconomy {
      * @param audit destination for timestamped gameplay outcomes
      * @param shutdownStrategy policy for selecting facilities after a pooled bill fails
      * @param recipeStartStrategy policy for ordering recipes competing for stock
+     * @throws IllegalArgumentException if a legacy signed carry has no supported conversion
      */
     public ColonyEconomy(String planetId, BuildingService buildings, ProgressService construction,
                          ProductionService production, AccountingService accounting,
@@ -100,8 +103,8 @@ public final class ColonyEconomy {
         this.recipeStartStrategy = recipeStartStrategy;
         if (savedState.isPresent()) {
             ColonyState state = savedState.get();
-            productionCarry.putAll(state.productionCarry());
             upkeepCarry.putAll(state.upkeepCarry());
+            state.productionCarry().forEach(this::restoreProductionCarry);
             facilities.putAll(state.facilities());
             state.recipes().forEach(recipe -> recipes.put(recipe.id(), recipe));
             recipeRates.putAll(state.recipeRates());
@@ -109,6 +112,22 @@ public final class ColonyEconomy {
             buildings.getBuildings().counters().forEach((building, count) ->
                     facilities.put(building, FacilityGroup.prepared(count)));
         }
+    }
+
+    private void restoreProductionCarry(ResourceType type, GameTime carry) {
+        if (carry.signum() >= 0) {
+            productionCarry.put(type, carry);
+            return;
+        }
+        // The old live catalog charged only the iron mine's energy through production.
+        // A separate accrued energy upkeep bill has no defined merge rule.
+        GameTime demand = GameTime.ZERO.subtract(carry);
+        if (type != ENERGY || demand.compareTo(GameTime.ONE) >= 0
+                || upkeepCarry.getOrDefault(ENERGY, GameTime.ZERO).signum() != 0) {
+            throw new IllegalArgumentException("Cannot migrate legacy production carry for " + type
+                    + " on planet " + planetId);
+        }
+        upkeepCarry.put(ENERGY, demand);
     }
 
     /**
@@ -291,6 +310,8 @@ public final class ColonyEconomy {
     /**
      * Settles extraction, then recipe output, then construction completion.
      * Future delivery completion belongs between recipes and construction.
+     * Finished output that exceeds storage is lost at this boundary. The
+     * subsequent supply phase bills upkeep independently of output acceptance.
      * Construction creates a pending facility. Even if a credit were settled
      * after completion, it would still use only operating storage capacity.
      * The newly completed facility also contributes nothing to accrued upkeep.
@@ -308,16 +329,8 @@ public final class ColonyEconomy {
             if (!GameTime.ONE.equals(recipe.progress())) {
                 return recipe;
             }
-            var output = recipe.recipe().outputs();
-            var limits = new EnumMap<ResourceType, Long>(ResourceType.class);
-            output.amounts().keySet().forEach(type ->
-                    storageCapacity(type).ifPresent(capacity -> limits.put(type, capacity)));
-            var before = stock();
-            var after = before.credit(output, limits);
-            var credited = PlanetResourceSetMsg.fromResourceAmounts(after)
-                    .subtract(PlanetResourceSetMsg.fromResourceAmounts(before)).amounts();
-            post("Recipe output", credited, TransactionMsg.TransactionType.INCOME);
-            emit(time, RECIPE_COMPLETED, id, credited, Map.of());
+            var output = PlanetResourceSetMsg.fromResourceAmounts(recipe.recipe().outputs());
+            settleOutput(time, RECIPE_COMPLETED, id, "Recipe output", output.amounts());
             return recipe.withProgress(null);
         });
     }
@@ -334,11 +347,29 @@ public final class ColonyEconomy {
         if (earned.isEmpty()) {
             return;
         }
-        // Book signed production and its consumption together.
-        if (transaction("Colony production", earned, TransactionMsg.TransactionType.INCOME)) {
-            emit(time, PRODUCTION, "", earned, Map.of());
-        }
+        settleOutput(time, PRODUCTION, planetId, "Colony production", earned);
         earned = Map.of();
+    }
+
+    /** Accepts finished output using current operating capacity and records even a wholly lost credit. */
+    private void settleOutput(GameTime time, ColonyEvent.Kind kind, String subject, String description,
+                              Map<ResourceType, Long> produced) {
+        var limits = new EnumMap<ResourceType, Long>(ResourceType.class);
+        produced.keySet().forEach(type ->
+                storageCapacity(type).ifPresent(capacity -> limits.put(type, capacity)));
+        var before = stock();
+        var after = before.credit(new ResourceAmounts(produced), limits);
+        var credited = new EnumMap<ResourceType, Long>(ResourceType.class);
+        var output = new EnumMap<ResourceType, ColonyEvent.Output>(ResourceType.class);
+        produced.forEach((type, quantity) -> {
+            long accepted = after.amountOf(type) - before.amountOf(type);
+            if (accepted > 0) {
+                credited.put(type, accepted);
+            }
+            output.put(type, new ColonyEvent.Output(quantity, accepted, quantity - accepted));
+        });
+        post(description, credited, TransactionMsg.TransactionType.INCOME);
+        audit.set(new ColonyEvent(time, kind, subject, credited, Map.of(), Map.of(), output));
     }
 
     /**
@@ -549,13 +580,7 @@ public final class ColonyEconomy {
                 operating.put(building, group.operatingCount());
             }
         });
-        var rates = production.calculateProductionPerHour(new BuildingCountersMsg(operating));
-        var result = new EnumMap<ResourceType, Long>(ResourceType.class);
-        result.putAll(rates.planetResources().amounts());
-        if (rates.credits() != 0) {
-            result.put(CREDITS, rates.credits());
-        }
-        return result;
+        return production.gameTimeOutputPerHour(new BuildingCountersMsg(operating));
     }
 
     private Map<ResourceType, Long> upkeepRates() {

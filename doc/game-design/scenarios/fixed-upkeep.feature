@@ -62,11 +62,11 @@ Feature: Buildings accrue a pooled colony upkeep bill
     And phase storage capacity is 0 ICE
     And phase stock contains 1 IRON
     And the colony phase audit is
-      | kind                   | second | subject | amounts  | eligible |
-      | PRODUCTION             | 1      | -       | IRON=1   | -        |
-      | CONSTRUCTION_COMPLETED | 1      | OBSERVATORY    | -        | -        |
-      | UPKEEP_SHORTFALL       | 1      | -       | ENERGY=1 | ENERGY=0 |
-      | SHUTDOWN               | 1      | OBSERVATORY    | -        | -        |
+      | kind                   | second | subject     | amounts  | eligible | produced/accepted/lost |
+      | PRODUCTION             | 1      | test-planet | IRON=1   | -        | IRON=1/1/0             |
+      | CONSTRUCTION_COMPLETED | 1      | OBSERVATORY | -        | -        | -                      |
+      | UPKEEP_SHORTFALL       | 1      | -           | ENERGY=1 | ENERGY=0 | -                      |
+      | SHUTDOWN               | 1      | OBSERVATORY | -        | -        | -                      |
 
   Scenario: Ordinary storage shutdown discards excess stock immediately
     Given the phase fixture has opening stock "ICE=180,IRON=500" and these facilities

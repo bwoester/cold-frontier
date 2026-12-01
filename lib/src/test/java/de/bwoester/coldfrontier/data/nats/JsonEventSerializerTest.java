@@ -95,6 +95,21 @@ class JsonEventSerializerTest {
     }
 
     @Test
+    void outputAuditRoundTripsIncludingZeroAcceptanceAndReadsOlderCompletion() throws Exception {
+        var serializer = new JsonEventSerializer<>(mapper, ColonyEvent.class);
+        var completed = new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.RECIPE_COMPLETED, "ice",
+                Map.of(ICE, 10L), Map.of(), Map.of(),
+                Map.of(ICE, new ColonyEvent.Output(15, 10, 5), WATER, new ColonyEvent.Output(1, 0, 1)));
+        var event = new Event<>(0, completed);
+        assertEquals(event, serializer.deserialize(serializer.serialize(event)));
+
+        ObjectNode olderEvent = mapper.valueToTree(completed);
+        olderEvent.remove("output");
+        assertEquals(new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.RECIPE_COMPLETED, "ice",
+                Map.of(ICE, 10L), Map.of()), mapper.treeToValue(olderEvent, ColonyEvent.class));
+    }
+
+    @Test
     void recipeWorkWithoutASavedShortageFlagDefaultsToNoEpisode() throws Exception {
         var recipe = new Recipe(new ResourceAmounts(Map.of(ICE, 1L)), new ResourceAmounts(Map.of(WATER, 1L)));
         var work = new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, null);

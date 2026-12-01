@@ -34,7 +34,7 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
         var buildings = new EnumMap<Building, BuildingMsg>(Building.class);
         buildings.put(Building.CITY_CENTER, new BuildingMsg(Building.CITY_CENTER.name(), 0,
                 ResourceSetMsg.createDefault(), ResourceSetMsg.createDefault(), ResourceAmounts.EMPTY,
-                new ResourceAmounts(Map.of(WATER, fixture.waterStorage()))));
+                new ResourceAmounts(Map.of(WATER, fixture.waterStorage(), ENERGY, fixture.energyStorage()))));
         fixture.powerPlant().ifPresent(plant -> buildings.put(Building.SOLAR_POWER_PLANT,
                 new BuildingMsg(Building.SOLAR_POWER_PLANT.name(), 0, ResourceSetMsg.createDefault(),
                         energyOnly(plant.energyPerHour()), ResourceAmounts.EMPTY)));

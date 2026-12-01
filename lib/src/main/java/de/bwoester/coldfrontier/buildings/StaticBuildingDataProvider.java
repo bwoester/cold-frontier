@@ -18,7 +18,8 @@ public class StaticBuildingDataProvider implements BuildingDataProvider {
     {
         data.put(Building.IRON_MINE, new BuildingMsg(Building.IRON_MINE.toString(), 2L,
                 new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 1L, ENERGY, 1L, POPULATION, 1L)), 1),
-                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 3600L, ENERGY, -3600L)), 0), ResourceAmounts.EMPTY
+                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 3600L)), 0),
+                new ResourceAmounts(Map.of(ENERGY, 3600L))
         ));
     }
 

@@ -31,13 +31,17 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 **Waterworks example.** The confirmed recipe converts 1 ice and 2 energy into 1 water. Small and large waterworks use this same unit recipe and can contribute different processing rates. Their rates are balancing values.
 
-**Current code.** `ProductionService` sums signed hourly rates per resource from all buildings on a planet. Fractional amounts carry forward across ticks. The result includes any credits generated on the planet, which are booked to the owning player account. It does not yet account for shortages, input availability, or modifiers. `IRON_MINE` is an example configured with positive iron production and negative energy production. These values are provisional.
+**Current code.** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep. The fixed-tick prototype still pools signed rates (#68).
 
 **To investigate.** Input and output recipes, simultaneous competing consumers, priorities, partial operation, storage eligibility, time resolution, rounding, saturation, and cascading shortages.
 
 ## Declining Yield and Time as a Resource
 
 **Status.** The project owner confirmed this design direction on 2026-11-01. Specific rules, curves, and thresholds remain under discussion. Historical IceWars values are documented separately in [[icewars-references#Player Recollection – Ice Extraction and Competing Construction Priorities|the IceWars account of ice extraction and competing construction priorities]].
+
+**Confirmed depletion rule.** Actual extraction, including output discarded because storage is full or unavailable, determines deposit depletion under the future depletion rules. Storage acceptance affects only the stock credited to the colony. [Storage decision in #76](https://github.com/bwoester/cold-frontier/issues/76#issuecomment-7315275944)
+
+**Implementation and verification deferred.** The game-time simulation does not yet update deposits as extraction occurs. Once depletion is implemented, verify that equal actual extraction causes equal depletion across otherwise equivalent runs with different storage acceptance.
 
 Declining deposit yields should increase the effort required to maintain supply. Additional extraction facilities compete with research, military, and other economic buildings for limited construction capacity. Technologies can temporarily ease that pressure. Alternative sources should restore room for long-term development.
 

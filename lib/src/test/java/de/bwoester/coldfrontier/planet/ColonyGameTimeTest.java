@@ -104,6 +104,10 @@ class ColonyGameTimeTest {
         assertEquals(List.of(CONSTRUCTION_COMPLETED, RECIPE_COMPLETED, FACILITY_OPERATIONAL,
                         STORAGE_CAPACITY_CHANGED, RECIPE_STARTED, RECIPE_SHORTFALL),
                 simulation.colonyEvents().stream().filter(event -> event.time().equals(time)).map(ColonyEvent::kind).toList());
+        var completion = simulation.colonyEvents().stream().filter(event -> event.kind() == RECIPE_COMPLETED)
+                .findFirst().orElseThrow();
+        assertEquals(Map.of(WATER, new ColonyEvent.Output(15, 10, 5),
+                CHEMICAL_ELEMENTS, new ColonyEvent.Output(1, 0, 1)), completion.output());
         assertEquals(GameTime.ZERO, colony.state().recipes().stream()
                 .filter(recipe -> recipe.id().equals("storage-work")).findFirst().orElseThrow().progress());
 
@@ -261,17 +265,23 @@ class ColonyGameTimeTest {
     }
 
     @Test
-    void legacyMineOnlyCreditsIronWhenItsEnergyConsumptionCanBeBooked() {
-        var simulation = InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION,
+    void migratedMineKeepsEarnedIronAndShutsDownOnUnpaidUpkeep() {
+        var simulation = InMemoryPlanetSimulation.createGameTime(
                 new StaticBuildingDataProvider(), Map.of(Building.IRON_MINE, 1L),
-                new PlanetResourceSetMsg(Map.of(ENERGY, 1L)), ResourceSetMsg.createDefault());
+                new PlanetResourceSetMsg(Map.of(ENERGY, 1L)), Map.of(), RecipeStartStrategy.stableIdOrder());
 
-        simulation.coordinator().advanceTo(Duration.ofSeconds(2));
+        simulation.coordinator().advanceTo(Duration.ofSeconds(3));
+        simulation.coordinator().advanceTo(Duration.ofSeconds(3));
 
-        assertEquals(1, simulation.account().getBalance().amountOf(IRON));
+        assertEquals(2, simulation.account().getBalance().amountOf(IRON));
         assertEquals(0, simulation.account().getBalance().amountOf(ENERGY));
-        assertEquals(List.of(GameTime.of(Duration.ofSeconds(1))),
-                simulation.colonyEvents().stream().map(ColonyEvent::time).toList());
+        assertEquals(0, simulation.planet().colony().operatingCount(Building.IRON_MINE));
+        var events = simulation.colonyEvents();
+        assertEquals(List.of(PRODUCTION, UPKEEP_PAID, PRODUCTION, UPKEEP_SHORTFALL, SHUTDOWN),
+                events.stream().map(ColonyEvent::kind).toList());
+        assertEquals(List.of(1L, 1L, 2L, 2L, 2L).stream()
+                .map(second -> GameTime.of(Duration.ofSeconds(second))).toList(),
+                events.stream().map(ColonyEvent::time).toList());
     }
 
     @Test
@@ -410,7 +420,8 @@ class ColonyGameTimeTest {
         restored.coordinator().advanceTo(four);
         restored.coordinator().advanceTo(four);
         assertEquals(List.of(new ColonyEvent(three, RECIPE_STARTED, "water", inputs.amounts(), Map.of()),
-                new ColonyEvent(four, RECIPE_COMPLETED, "water", Map.of(WATER, 1L), Map.of()),
+                new ColonyEvent(four, RECIPE_COMPLETED, "water", Map.of(WATER, 1L), Map.of(), Map.of(),
+                        Map.of(WATER, new ColonyEvent.Output(1, 1, 0))),
                 new ColonyEvent(four, RECIPE_SHORTFALL, "water", inputs.amounts(), Map.of(ICE, 0L, ENERGY, 0L))),
                 restored.colonyEvents());
     }

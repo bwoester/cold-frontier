@@ -12,7 +12,7 @@ public interface WaterProcessingTestEngine extends SimulationAudit {
 
     WaterState readState();
 
-    record WaterFixture(long ice, long energy, long water, long waterStorage,
+    record WaterFixture(long ice, long energy, long water, long waterStorage, long energyStorage,
                         long waterPerHour, long icePerUnit, long energyPerUnit,
                         Optional<PowerPlantFixture> powerPlant) {
     }

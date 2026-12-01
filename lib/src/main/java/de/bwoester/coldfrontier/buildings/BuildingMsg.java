@@ -14,7 +14,7 @@ import java.util.Objects;
  * @param id building definition identifier
  * @param buildTimeSeconds base duration in game seconds before construction multipliers
  * @param costs resources needed to order construction
- * @param productionPerHour net output per game hour, including negative rates for legacy consumption
+ * @param productionPerHour output per game hour. Only the fixed-tick prototype accepts negative rates
  * @param upkeepPerHour nonnegative planetary upkeep per game hour
  * @param storageCapacity capacity per resource provided while the facility is operational
  */

@@ -11,6 +11,7 @@ Feature: Water production with a limited ice stockpile
     And its water plant produces 10 units of water per hour when fully supplied
     And each unit of water requires 1 unit of ice and 2 units of energy
     And the planet has 12 units of energy before production starts
+    And energy storage has capacity for 12 units
     And water storage has capacity for 100 units
     And no other processes change these stocks
     And the simulation is initialized at minute 0
