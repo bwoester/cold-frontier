@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.acceptance;
 
+import de.bwoester.coldfrontier.planet.ColonyEvent;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -168,7 +169,8 @@ public class WaterProductionSteps {
     @Then("the final water unit completes at minute {long}")
     public void finalCompletion(long minute) {
         var completion = new SimulationAudit.Audit("RECIPE_COMPLETED", Duration.ofMinutes(minute), "water",
-                Map.of("WATER", 1L), Map.of());
+                Map.of("WATER", 1L), Map.of(), Map.of(),
+                Map.of("WATER", new ColonyEvent.Output(1, 1, 0)));
         assertEquals(completion, engine.latestAudit().getFirst());
     }
 

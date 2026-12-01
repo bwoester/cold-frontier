@@ -1,6 +1,6 @@
 # Colony gameplay phases
 
-**Maturity:** The current economy implements the main phase order (#67, #70), the activation boundary, recipe output capacity checks and immediate stock loss on storage shutdown (#75). Signed extraction credits still bypass the storage cap. [#76](https://github.com/bwoester/cold-frontier/issues/76) tracks consistent cap enforcement across stock credits. Research effects (#72) and delivery (#27, #36) remain deferred.
+**Maturity:** The current economy implements the main phase order (#67, #70), the activation boundary and immediate stock loss on storage shutdown (#75), and storage limits with separate output audit for extraction and recipe credits (#76). Research effects (#72) and delivery (#27, #36) remain deferred.
 
 A colony advances to the earliest due action or work threshold. All phases at
 that time take zero game time. Later phases can use stock and capacity changes

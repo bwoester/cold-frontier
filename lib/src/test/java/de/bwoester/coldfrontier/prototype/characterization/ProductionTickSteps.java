@@ -3,8 +3,9 @@ package de.bwoester.coldfrontier.prototype.characterization;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.buildings.Building;
-import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
+import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
+import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -15,6 +16,7 @@ import java.util.Map;
 
 import static de.bwoester.coldfrontier.resources.ResourceType.ENERGY;
 import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
+import static de.bwoester.coldfrontier.resources.ResourceType.POPULATION;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -39,7 +41,12 @@ public class ProductionTickSteps {
     }
 
     private void preparePlanet(long energy, Duration tickDuration, boolean completedMine) {
-        simulation = InMemoryPlanetSimulation.create(tickDuration, new StaticBuildingDataProvider(),
+        // The fixed-tick prototype still books signed rates in a single transaction.
+        var legacyMine = new BuildingMsg(Building.IRON_MINE.name(), 2,
+                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 1L, ENERGY, 1L, POPULATION, 1L)), 1),
+                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 3600L, ENERGY, -3600L)), 0),
+                ResourceAmounts.EMPTY);
+        simulation = InMemoryPlanetSimulation.create(tickDuration, building -> legacyMine,
                 completedMine ? Map.of(Building.IRON_MINE, 1L) : Map.of(),
                 new PlanetResourceSetMsg(Map.of(ENERGY, energy)), ResourceSetMsg.createDefault());
     }

@@ -31,7 +31,7 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 **Waterworks example.** The confirmed recipe converts 1 ice and 2 energy into 1 water. Small and large waterworks use this same unit recipe and can contribute different processing rates. Their rates are balancing values.
 
-**Current code.** `ProductionService` sums signed hourly rates per resource from all buildings on a planet. Fractional amounts carry forward across ticks. The result includes any credits generated on the planet, which are booked to the owning player account. It does not yet account for shortages, input availability, or modifiers. `IRON_MINE` is an example configured with positive iron production and negative energy production. These values are provisional.
+**Current code.** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep. The fixed-tick prototype still pools signed rates (#68).
 
 **To investigate.** Input and output recipes, simultaneous competing consumers, priorities, partial operation, storage eligibility, time resolution, rounding, saturation, and cascading shortages.
 

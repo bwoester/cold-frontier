@@ -15,7 +15,7 @@ import java.util.Map;
  * and the construction service holds work on the queued building. Storage
  * capacity is derived from these settled facility groups and building definitions.
  *
- * @param productionCarry uncredited production or consumption fractions by resource
+ * @param productionCarry unfinished output fractions by resource. Older snapshots may carry legacy energy demand
  * @param upkeepCarry accrued fractional upkeep by resource, including resources with zero current rate
  * @param facilities operating and shut-down counts with compact operating ages, by building type
  * @param recipes registered recipes and any funded operation in progress

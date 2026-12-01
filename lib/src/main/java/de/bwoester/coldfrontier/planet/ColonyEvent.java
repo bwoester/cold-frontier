@@ -18,14 +18,16 @@ import java.util.Map;
  *
  * @param time effective timestamp in game nanoseconds
  * @param kind the outcome that determines the meaning of the quantities
- * @param subject recipe ID or building type when applicable, or an empty string
+ * @param subject colony ID for pooled production, recipe ID or building type when applicable, or an empty string
  * @param amounts whole units involved in the outcome by resource
  * @param eligibleStock stock seen by the supply decision, or an empty map
  * @param previousCapacity capacity before a storage capacity change, or an empty map
+ * @param output individual resource outcomes for production or recipe completion, or an empty map
  */
 public record ColonyEvent(GameTime time, Kind kind, String subject,
                           Map<ResourceType, Long> amounts, Map<ResourceType, Long> eligibleStock,
-                          @JsonInclude(JsonInclude.Include.NON_EMPTY) Map<ResourceType, Long> previousCapacity) {
+                          @JsonInclude(JsonInclude.Include.NON_EMPTY) Map<ResourceType, Long> previousCapacity,
+                          @JsonInclude(JsonInclude.Include.NON_EMPTY) Map<ResourceType, Output> output) {
     /**
      * Copies the quantity maps so the audit record remains stable after settlement.
      */
@@ -33,6 +35,22 @@ public record ColonyEvent(GameTime time, Kind kind, String subject,
         amounts = Map.copyOf(amounts);
         eligibleStock = Map.copyOf(eligibleStock);
         previousCapacity = previousCapacity == null ? Map.of() : Map.copyOf(previousCapacity);
+        output = output == null ? Map.of() : Map.copyOf(output);
+    }
+
+    /**
+     * Creates an outcome with no incoming output to report.
+     *
+     * @param time effective timestamp in game nanoseconds
+     * @param kind the outcome that determines the meaning of the quantities
+     * @param subject recipe ID or building type when applicable
+     * @param amounts whole units involved in the outcome by resource
+     * @param eligibleStock stock seen by the supply decision, or an empty map
+     * @param previousCapacity capacity before a storage capacity change, or an empty map
+     */
+    public ColonyEvent(GameTime time, Kind kind, String subject, Map<ResourceType, Long> amounts,
+                       Map<ResourceType, Long> eligibleStock, Map<ResourceType, Long> previousCapacity) {
+        this(time, kind, subject, amounts, eligibleStock, previousCapacity, Map.of());
     }
 
     /**
@@ -50,12 +68,22 @@ public record ColonyEvent(GameTime time, Kind kind, String subject,
     }
 
     /**
+     * Whole output for one resource. For pooled production the event subject
+     * identifies the colony. For recipe output it identifies the recipe.
+     *
+     * @param produced total output completed at the effective time
+     * @param accepted output added to stock
+     * @param lost output discarded because it did not fit
+     */
+    public record Output(long produced, long accepted, long lost) {}
+
+    /**
      * Identifies the phase outcome recorded in a colony audit event.
      */
     public enum Kind {
-        /** A whole net production change was booked in the ledger. */
+        /** A colony's pooled whole production finished, including any discarded output. */
         PRODUCTION,
-        /** A funded operation completed and credited the output that fit. */
+        /** A funded operation completed, including any discarded output. */
         RECIPE_COMPLETED,
         /** A building completed and entered supply evaluation. */
         CONSTRUCTION_COMPLETED,

@@ -15,11 +15,12 @@ import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.Map;
 
+import static de.bwoester.coldfrontier.resources.ResourceType.CREDITS;
+
 /**
- * Pools the net production rates of a planet's operating buildings. The
- * game-time coordinator uses the pooled rate to schedule whole-unit changes.
- * The tick prototype uses the same rate with {@link Progression} and converts
- * the resulting carry back to its original saved numerator format.
+ * Pools production rates for the game-time economy and fixed-tick prototype.
+ * Game-time production accrues output only. The fixed-tick prototype
+ * still uses signed rates and its original saved numerator format.
  */
 public class ProductionService {
 
@@ -77,9 +78,8 @@ public class ProductionService {
     }
 
     /**
-     * Multiplies each building type's rate by its operating count and sums
-     * the results. Pooling before advancing time lets several buildings
-     * contribute to the same whole-unit threshold.
+     * Pools signed rates for the fixed-tick prototype by multiplying each
+     * building type's rate by its operating count and summing the results.
      *
      * @param buildingCounters operating building counts by type
      * @return the combined signed rate in resource units per game hour
@@ -98,6 +98,30 @@ public class ProductionService {
             production = production.add(allBuildingsProd);
         }
         return production;
+    }
+
+    /**
+     * Pools nonnegative game-time output, validating each operating definition
+     * before another building's output can mask an invalid rate.
+     *
+     * @param operatingBuildings operating building counts by type
+     * @return whole units of output per game hour, including player credits
+     * @throws IllegalArgumentException if a definition has negative production
+     */
+    public Map<ResourceType, Long> gameTimeOutputPerHour(BuildingCountersMsg operatingBuildings) {
+        var output = new EnumMap<ResourceType, Long>(ResourceType.class);
+        operatingBuildings.counters().forEach((building, count) -> {
+            var rate = buildingDataProvider.getData(building).productionPerHour();
+            if (rate.credits() < 0 || rate.planetResources().amounts().values().stream().anyMatch(amount -> amount < 0)) {
+                throw new IllegalArgumentException("Negative game-time production for " + building);
+            }
+            rate.planetResources().amounts().forEach((type, amount) ->
+                    output.merge(type, Math.multiplyExact(amount, count), Math::addExact));
+            if (rate.credits() > 0) {
+                output.merge(CREDITS, Math.multiplyExact(rate.credits(), count), Math::addExact);
+            }
+        });
+        return output;
     }
 
     /**

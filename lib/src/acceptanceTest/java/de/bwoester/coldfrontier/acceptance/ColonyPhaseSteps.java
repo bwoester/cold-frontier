@@ -1,5 +1,6 @@
 package de.bwoester.coldfrontier.acceptance;
 
+import de.bwoester.coldfrontier.planet.ColonyEvent;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -73,8 +74,22 @@ public final class ColonyPhaseSteps {
                 row.get("kind"), Duration.ofSeconds(Long.parseLong(row.get("second"))),
                 row.get("subject").equals("-") ? "" : row.get("subject"),
                 amounts(row.get("amounts")), amounts(row.get("eligible")),
-                amounts(row.getOrDefault("previous capacity", "-")))).toList();
+                amounts(row.getOrDefault("previous capacity", "-")),
+                output(row.getOrDefault("produced/accepted/lost", "-")))).toList();
         assertEquals(expected, engine.audit());
+    }
+
+    private static Map<String, ColonyEvent.Output> output(String text) {
+        var result = new TreeMap<String, ColonyEvent.Output>();
+        if (!text.equals("-")) {
+            for (String item : text.split(",")) {
+                String[] field = item.trim().split("=");
+                String[] quantities = field[1].split("/");
+                result.put(field[0], new ColonyEvent.Output(Long.parseLong(quantities[0]),
+                        Long.parseLong(quantities[1]), Long.parseLong(quantities[2])));
+            }
+        }
+        return result;
     }
 
     private static Map<String, Long> amounts(String text) {
