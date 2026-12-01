@@ -27,20 +27,11 @@ public class ValueEntryPrinter {
 
     private static String prettyPrintValueEntry(ValueEntry<?> valueEntry, int bucketWidth, int keyWidth) {
         return String.format(
-                "Tick: %d | Bucket: %-" +bucketWidth+ "s | Key: %-" + keyWidth + "s | Payload: %s",
-                valueEntry.event().tick(),
+                "Bucket: %-" +bucketWidth+ "s | Key: %-" + keyWidth + "s | Payload: %s",
                 valueEntry.bucketAndKey().bucket(),
                 valueEntry.bucketAndKey().key(),
-                payloadToString(valueEntry.event().payload())
+                valueEntry.event().payload()
         );
     }
 
-    private static String payloadToString(Object payload) {
-        // Customize per type if needed
-//        if (payload instanceof BuildingCreatedEvent e) {
-//            return String.format("BuildingCreated(%s, %s)", e.planetName(), e.buildingType());
-//        }
-        // fallback to toString()
-        return payload.toString();
-    }
 }

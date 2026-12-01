@@ -29,6 +29,7 @@ import static de.bwoester.coldfrontier.resources.ResourceType.ICE;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class JsonEventSerializerTest {
     private final JsonMapper mapper = JsonMapper.builder()
@@ -40,24 +41,30 @@ class JsonEventSerializerTest {
     record Payload(String resource, BigDecimal amount, Instant recordedAt) {}
 
     @Test
-    @DisplayName("Previously stored event JSON remains readable after the Jackson upgrade")
-    void readsExistingEventFormat() throws Exception {
+    @DisplayName("The storage envelope contains only the payload")
+    void readsAndWritesPayloadOnlyEnvelope() throws Exception {
         byte[] storedJson = """
-                {"tick":42,"payload":{"resource":"ice","amount":0.125,
+                {"payload":{"resource":"ice","amount":0.125,
                  "recordedAt":"2026-11-17T09:30:00Z"}}
                 """.getBytes(StandardCharsets.UTF_8);
 
-        assertEquals(new Event<>(42, new Payload("ice", new BigDecimal("0.125"),
-                Instant.parse("2026-11-17T09:30:00Z"))), serializer.deserialize(storedJson));
+        var event = new Event<>(new Payload("ice", new BigDecimal("0.125"),
+                Instant.parse("2026-11-17T09:30:00Z")));
+        assertEquals(event, serializer.deserialize(storedJson));
+        byte[] serialized = serializer.serialize(event);
+        var envelope = mapper.readTree(serialized);
+        assertEquals(1, envelope.size());
+        assertTrue(envelope.has("payload"));
+        assertEquals(event, serializer.deserialize(serialized));
     }
 
     @Test
     void readsAndWritesKeyedPlanetaryAmounts() throws Exception {
         var serializer = new JsonEventSerializer<>(mapper, PlanetResourceSetMsg.class);
         byte[] storedJson = """
-                {"tick":42,"payload":{"amounts":{"IRON":3,"ENERGY":-4,"ICE":2,"WATER":1}}}
+                {"payload":{"amounts":{"IRON":3,"ENERGY":-4,"ICE":2,"WATER":1}}}
                 """.getBytes(StandardCharsets.UTF_8);
-        var event = new Event<>(42, new PlanetResourceSetMsg(Map.of(IRON, 3L, ENERGY, -4L, ICE, 2L, WATER, 1L)));
+        var event = new Event<>(new PlanetResourceSetMsg(Map.of(IRON, 3L, ENERGY, -4L, ICE, 2L, WATER, 1L)));
         assertEquals(event, serializer.deserialize(storedJson));
         assertEquals(mapper.readTree(storedJson), mapper.readTree(serializer.serialize(event)));
     }
@@ -72,7 +79,7 @@ class JsonEventSerializerTest {
                 List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact),
                         new ColonyState.RecipeWork("blocked", recipe, Building.STEEL_MILL, null, true)),
                 Map.of("water", 7L));
-        var event = new Event<>(0, state);
+        var event = new Event<>(state);
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
 
         ObjectNode olderSnapshot = mapper.valueToTree(state);
@@ -83,7 +90,7 @@ class JsonEventSerializerTest {
     @Test
     void capacityAuditRoundTripsAndOldEventsStillLoad() throws Exception {
         var serializer = new JsonEventSerializer<>(mapper, ColonyEvent.class);
-        var capacityChange = new Event<>(0, new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.STORAGE_CAPACITY_CHANGED,
+        var capacityChange = new Event<>(new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.STORAGE_CAPACITY_CHANGED,
                 Building.ENERGY_STORAGE.name(), Map.of(ICE, 0L), Map.of(), Map.of(ICE, 100L)));
         assertEquals(capacityChange, serializer.deserialize(serializer.serialize(capacityChange)));
 
@@ -100,7 +107,7 @@ class JsonEventSerializerTest {
         var completed = new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.RECIPE_COMPLETED, "ice",
                 Map.of(ICE, 10L), Map.of(), Map.of(),
                 Map.of(ICE, new ColonyEvent.Output(15, 10, 5), WATER, new ColonyEvent.Output(1, 0, 1)));
-        var event = new Event<>(0, completed);
+        var event = new Event<>(completed);
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
 
         ObjectNode olderEvent = mapper.valueToTree(completed);
@@ -122,16 +129,14 @@ class JsonEventSerializerTest {
     void constructionProgressRetainsExactProgress() throws Exception {
         var serializer = new JsonEventSerializer<>(mapper, ProgressMsg.class);
         var exact = GameTime.ONE.divide(GameTime.of(7));
-        Event<ProgressMsg> event = new Event<>(1,
-                new CreateBuildingProgressMsg(Building.IRON_MINE, 1.1, exact, false));
+        Event<ProgressMsg> event = new Event<>(new CreateBuildingProgressMsg(Building.IRON_MINE, 1.1, exact, false));
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
     }
 
     @Test
     @DisplayName("Generic record payloads retain decimal precision and nanoseconds through JSON")
     void roundTripPreservesPayload() throws Exception {
-        Event<Payload> event = new Event<>(Long.MAX_VALUE,
-                new Payload("water", new BigDecimal("123456789.000000001"),
+        Event<Payload> event = new Event<>(new Payload("water", new BigDecimal("123456789.000000001"),
                         Instant.parse("2026-11-17T09:30:00.123456789Z")));
 
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));

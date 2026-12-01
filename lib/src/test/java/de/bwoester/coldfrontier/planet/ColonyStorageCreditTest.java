@@ -7,7 +7,6 @@ import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
-import de.bwoester.coldfrontier.data.EventFactory;
 import de.bwoester.coldfrontier.data.memory.InMemoryValueRepository;
 import de.bwoester.coldfrontier.planet.ColonyEvent.Output;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
@@ -260,7 +259,7 @@ class ColonyStorageCreditTest {
     }
 
     private static InMemoryValueRepository values(InMemoryPlanetSimulation simulation) {
-        return new InMemoryValueRepository(simulation.data().getData(), new EventFactory(() -> 0L));
+        return new InMemoryValueRepository(simulation.data().getData());
     }
 
     private static BuildingMsg facility(long seconds, Map<ResourceType, Long> output, Map<ResourceType, Long> upkeep,

@@ -11,7 +11,7 @@ The [source catalog](../sources/icewars-catalog.md) lists the supplied materials
 ## Documented Background
 
 - The game described itself in terms of colonizing planets, competing for resources, ships, research, and increasingly complex construction and technology options. Humor and self-mockery were explicitly part of its identity. [GamesSphere – Game Description](https://www.gamessphere.de/games/icewars)
-- The game ran in real time, with rounds of about 9–12 months according to the overview. Cold Frontier's tick model remains open. [GamesSphere – Overview](https://www.gamessphere.de/games/icewars)
+- The game ran in real time, with rounds of about 9–12 months according to the overview. [GamesSphere – Overview](https://www.gamessphere.de/games/icewars)
 - Changes to research, aliens and pirates as NPCs, and quests were among the features announced in 2009. [GamesSphere – Round Restart](https://gamessphere.de/games/icewars/news/2480_rundenneustart_mit_neuen_features)
 - In 2008, new players had their own galaxies with protection mechanisms. [GamesSphere – New Players](https://gamessphere.de/games/icewars/news/1577_neueinsteiger_in_zukunft_mit_mehr_schutz)
 - In 2010, an upgrade system for existing ships was described with research prerequisites, construction costs, and time-dependent modifiers. [GamesSphere – Ship Upgrades](https://gamessphere.de/games/icewars/news/3565_pimp_my_shuttle_-_aus_alt_mach_neu)

@@ -1,6 +1,5 @@
 package de.bwoester.coldfrontier.planet;
 
-import de.bwoester.coldfrontier.TickCoordinator;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.TransactionMsg;
@@ -475,7 +474,7 @@ class ColonyGameTimeTest {
 
     private static InMemoryPlanetSimulation create(Map<ResourceType, Long> stock, Map<Building, Long> completed,
                                                     Map<Building, BuildingMsg> facilities) {
-        return InMemoryPlanetSimulation.create(TickCoordinator.DEFAULT_TICK_DURATION, facilities::get,
-                completed, new PlanetResourceSetMsg(stock), ResourceSetMsg.createDefault());
+        return InMemoryPlanetSimulation.createGameTime(facilities::get, completed, new PlanetResourceSetMsg(stock),
+                Map.of(), RecipeStartStrategy.stableIdOrder());
     }
 }

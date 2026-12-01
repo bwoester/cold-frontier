@@ -1,17 +1,15 @@
 package de.bwoester.coldfrontier.data.nats;
 
+import de.bwoester.coldfrontier.data.BucketAndKey;
 import de.bwoester.coldfrontier.data.Event;
-import de.bwoester.coldfrontier.data.EventFactory;
+import de.bwoester.coldfrontier.data.ValueEntry;
 import de.bwoester.coldfrontier.data.ValueWatcher;
-import de.bwoester.coldfrontier.data.ValueWatchSubscription;
 import io.nats.client.JetStreamApiException;
 import io.nats.client.KeyValue;
 import io.nats.client.api.KeyValueEntry;
-import io.nats.client.api.KeyValueWatcher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -33,9 +31,6 @@ class NatsValueTest {
     private EventSerializer<String> serializer;
 
     @Mock
-    private EventFactory eventFactory;
-
-    @Mock
     private KeyValueEntry keyValueEntry;
 
     @Mock
@@ -47,7 +42,7 @@ class NatsValueTest {
 
     @BeforeEach
     void setUp() {
-        natsValue = new NatsValue<>(keyValue, TEST_KEY, serializer, eventFactory);
+        natsValue = new NatsValue<>(keyValue, TEST_KEY, serializer);
     }
 
     @Test
@@ -110,26 +105,22 @@ class NatsValueTest {
 
     @Test
     void setStoresValueSuccessfully() throws JetStreamApiException, IOException {
-        when(eventFactory.createEvent(TEST_VALUE)).thenReturn(event);
-        when(serializer.serialize(event)).thenReturn(SERIALIZED_VALUE);
+        when(serializer.serialize(new Event<>(TEST_VALUE))).thenReturn(SERIALIZED_VALUE);
 
         natsValue.set(TEST_VALUE);
 
-        verify(eventFactory).createEvent(TEST_VALUE);
-        verify(serializer).serialize(event);
+        verify(serializer).serialize(new Event<>(TEST_VALUE));
         verify(keyValue).put(eq(TEST_KEY), eq(SERIALIZED_VALUE));
     }
 
     @Test
     void setThrowsRuntimeExceptionWhenExceptionOccurs() throws JetStreamApiException, IOException {
-        when(eventFactory.createEvent(TEST_VALUE)).thenReturn(event);
-        when(serializer.serialize(event)).thenReturn(SERIALIZED_VALUE);
+        when(serializer.serialize(new Event<>(TEST_VALUE))).thenReturn(SERIALIZED_VALUE);
         doThrow(new IOException("Test exception")).when(keyValue).put(eq(TEST_KEY), eq(SERIALIZED_VALUE));
 
         assertThrows(RuntimeException.class, () -> natsValue.set(TEST_VALUE));
 
-        verify(eventFactory).createEvent(TEST_VALUE);
-        verify(serializer).serialize(event);
+        verify(serializer).serialize(new Event<>(TEST_VALUE));
         verify(keyValue).put(eq(TEST_KEY), eq(SERIALIZED_VALUE));
     }
 
@@ -149,26 +140,19 @@ class NatsValueTest {
         verify(keyValue).delete(TEST_KEY);
     }
 
-//    @Test
-//    void watchCreatesSubscriptionSuccessfully() throws JetStreamApiException, IOException, InterruptedException {
-//        @SuppressWarnings("unchecked")
-//        ValueWatcher<String> valueWatcher = mock(ValueWatcher.class);
-//
-//        io.nats.client.api.KeyValueWatchSubscription mockNatsSubscription = mock(io.nats.client.api.KeyValueWatchSubscription.class);
-//
-//        ArgumentCaptor<KeyValueWatcher> watcherCaptor = ArgumentCaptor.forClass(KeyValueWatcher.class);
-//
-//        when(keyValue.watch(eq(TEST_KEY), watcherCaptor.capture())).thenReturn(mockNatsSubscription);
-//
-//        ValueWatchSubscription subscription = natsValue.watch(valueWatcher);
-//
-//        assertNotNull(subscription);
-//        assertTrue(subscription instanceof NatsValueWatchSubscription);
-//
-//        // Verify that the watcher passed to KeyValue.watch is a NatsValueWatcher
-//        KeyValueWatcher capturedWatcher = watcherCaptor.getValue();
-//        assertTrue(capturedWatcher instanceof NatsValueWatcher);
-//
-//        verify(keyValue).watch(eq(TEST_KEY), any(NatsValueWatcher.class));
-//    }
+    @Test
+    void watcherReportsDeletionWithBucketAndKey() {
+        @SuppressWarnings("unchecked")
+        ValueWatcher<String> valueWatcher = mock(ValueWatcher.class);
+        when(keyValueEntry.getBucket()).thenReturn("test-bucket");
+        when(keyValueEntry.getKey()).thenReturn(TEST_KEY);
+        var watcher = new NatsValueWatcher<>(valueWatcher, serializer);
+
+        watcher.watch(keyValueEntry);
+        watcher.endOfData();
+
+        verify(valueWatcher).watch(new ValueEntry<>(new BucketAndKey("test-bucket", TEST_KEY), new Event<>(null)));
+        verify(valueWatcher).endOfData();
+        verifyNoInteractions(serializer);
+    }
 }

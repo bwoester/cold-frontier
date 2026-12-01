@@ -6,9 +6,9 @@ type: architecture-notes
 
 This page summarizes **observed prototype code**. The target architecture and technology choices require their own decisions.
 
-- `lib/`: Java 21 library with `TickCoordinator`, `TickComponent`, `Planet`, and services for production, buildings, construction progress, accounting, and inputs.
-- `TickCoordinator`: A global tick runs phases across all registered components (input, resources, buildings, movement, conflicts, visibility, persistence, and cleanup).
-- `Planet`: Orchestrates specialized services. Production currently sums the rates of the buildings.
+- `lib/` is a Java 21 library with `GameTimeCoordinator`, `Planet`, and services for production, buildings, construction progress, accounting, and inputs.
+- `GameTimeCoordinator` advances colonies on a shared exact clock and settles economic changes in ordered phases.
+- `Planet` owns input and queue handling and connects the colony economy to the ledger, inventory, and construction progress.
 - `Value<T>`: State-oriented access with in-memory and NATS KV implementations. A value with history does not automatically constitute a domain event.
 - `AccountingService`: Checks and updates player and planet accounts. Multiple writes in the observed flow are not protected by a shared transaction.
 - `backend/`: Quarkus prototype with REST and OIDC dependencies.
@@ -16,9 +16,9 @@ This page summarizes **observed prototype code**. The target architecture and te
 
 ## Prototype Game Time
 
-`ColdFrontier.create(Duration)` configures the duration of one tick in game time. The standalone launcher defaults to one second and accepts `-Dcold-frontier.tick-duration=PT0.25S` for a 250 ms tick. A saved simulation keeps its original tick duration.
+`ColdFrontier.create()` initializes the game-time coordinator.
 
-`advanceTo(Duration)` accepts elapsed game time since tick zero and rejects targets between tick boundaries. Construction uses game seconds and preserves the prototype's existing whole-second rounding of the queue multiplier. A building becomes operational at the first tick boundary at or after its construction duration. Its production starts with the next tick. Production and consumption rates use game hours. Each resource update calculates exactly one configured tick. Accounting posts whole units, and the planet stores the signed fractional remainder for later ticks.
+`advanceTo(Duration)` advances to an exact elapsed game time. Construction completes at its exact duration, and new facilities start contributing after the activation phase. Production and upkeep accrue using hourly rates and keep exact fractional carry in the colony checkpoint.
 
 ## Known Gaps and Discussion Points
 

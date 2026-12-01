@@ -12,14 +12,13 @@ public class NatsValueWatcher<T> implements KeyValueWatcher {
 
     private final ValueWatcher<T> valueWatcher;
     private final EventSerializer<T> serializer;
-    private final EventFactory eventFactory;
 
     @Override
     public void watch(KeyValueEntry keyValueEntry) {
         byte[] serializedValue = keyValueEntry.getValue();
         try {
             Event<T> event = serializedValue == null
-                    ? eventFactory.createEvent(null)
+                    ? new Event<>(null)
                     : serializer.deserialize(serializedValue);
             BucketAndKey bucketAndKey = new BucketAndKey(keyValueEntry.getBucket(), keyValueEntry.getKey());
             valueWatcher.watch(new ValueEntry<>(bucketAndKey, event));

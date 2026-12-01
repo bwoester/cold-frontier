@@ -8,11 +8,8 @@ import de.bwoester.coldfrontier.time.GameTime;
 import de.bwoester.coldfrontier.time.Progression;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Duration;
 import java.util.Optional;
-
-import static de.bwoester.coldfrontier.TickCoordinator.DEFAULT_TICK_DURATION;
 
 /**
  * Tracks work on the current building so a colony can register each
@@ -21,8 +18,6 @@ import static de.bwoester.coldfrontier.TickCoordinator.DEFAULT_TICK_DURATION;
  *
  * <p>The game-time path predicts and advances exact completion boundaries
  * using {@link #nextCompletion()} and {@link #advanceConstruction(GameTime)}.
- * The tick prototype uses {@link #increaseProgress(Duration)} to advance one
- * configured interval.
  */
 public class ProgressService {
 
@@ -74,71 +69,6 @@ public class ProgressService {
         ProgressMsg latest = progressLog.get();
         // Check if there's a latest progress message that is not completed
         return latest != null && !isComplete(latest);
-    }
-
-    /**
-     * Increments the construction progress of the current building.
-     * <p>
-     * This method should be called once per game tick to update construction progress.
-     * The progress increment is calculated based on the building's defined construction time
-     * and any time multiplier that was set when construction started.
-     * </p>
-     * <p>
-     * If there is no building in progress, or if the current building is completed and consumed,
-     * this method does nothing.
-     * </p>
-     */
-    public void increaseProgress() {
-        increaseProgress(DEFAULT_TICK_DURATION);
-    }
-
-    public void increaseProgress(Duration tickDuration) {
-        ProgressMsg latest = progressLog.get();
-
-        // If there's no progress or it's already completed and consumed, do nothing
-        if (latest == null || (latest.progress() >= 1.0 && latest.consumed())) {
-            return;
-        }
-
-        if (latest instanceof CreateBuildingProgressMsg buildingProgress) {
-            // If progress is complete but not consumed, don't update further
-            if (buildingProgress.progress() >= 1.0) {
-                return;
-            }
-
-            Building building = buildingProgress.building();
-            double timeToBuildMultiplier = buildingProgress.timeToBuildMultiplier();
-
-            // Get the building data to determine how long it takes to build
-            BuildingMsg buildingData = buildingDataProvider.getData(building);
-
-            // Apply the construction duration rule in game seconds before mapping to ticks.
-            long roundedSeconds = BigDecimal.valueOf(buildingData.buildTimeSeconds())
-                    .multiply(BigDecimal.valueOf(timeToBuildMultiplier))
-                    .setScale(0, RoundingMode.HALF_UP)
-                    .longValueExact();
-            long buildTimeSeconds = Math.max(1, roundedSeconds);
-            Duration buildTime = Duration.ofSeconds(buildTimeSeconds);
-            long totalTicksRequired = buildTime.dividedBy(tickDuration);
-            // A completion that is off-grid becomes visible at the first following tick boundary.
-            if (!tickDuration.multipliedBy(totalTicksRequired).equals(buildTime)) {
-                totalTicksRequired = Math.incrementExact(totalTicksRequired);
-            }
-
-            // Extract the completed ticks from the current progress
-            // Current progress is a fraction: completedTicks / totalTicksRequired
-            double currentProgress = buildingProgress.progress();
-            long completedTicks = Math.round(currentProgress * totalTicksRequired);
-
-            // Increment the completed ticks by 1
-            completedTicks++;
-
-            GameTime newProgress = completedTicks >= totalTicksRequired
-                    ? GameTime.ONE : GameTime.of(completedTicks).divide(GameTime.of(totalTicksRequired));
-            CreateBuildingProgressMsg newProgressMsg = new CreateBuildingProgressMsg(
-                    building, timeToBuildMultiplier, newProgress, false);
-            progressLog.set(newProgressMsg);
-        }
     }
 
     /**
