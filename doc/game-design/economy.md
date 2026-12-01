@@ -99,6 +99,8 @@ Other options or combinations remain possible. Include labor demand for energy s
 
 ### Autonomous Starting Habitat (Proposal)
 
+**Historical distinction.** The [IceWars headquarters](icewars-references.md#historical-buildings-and-headquarters) relocated the player's home planet; it is not evidence for the proposed autonomous starting habitat.
+
 **Proposed design (2026-11-24).** At founding, the colony ship becomes an indestructible colony headquarters. It provides shelter and housing, and it produces basic drinking water without external deliveries, stocked inputs, power, or staffing. The basic service would be permanently available so the player cannot remove the last independent source. The scope of shelter and protection for stored materials remains open.
 
 **Minimum service.** With other water production stopped and water stocks empty, the headquarters must deliver water in time to sustain a viable remaining population. Competing consumers cannot take the residents' share. Set the protected population and effective water output together with [#41](https://github.com/bwoester/cold-frontier/issues/41). An average rate that meets demand is necessary. The timed scenario also has to account for the first delivery, whole units, and how population declines before the supply arrives.
@@ -123,7 +125,7 @@ A facility whose demand cannot be met experiences a shortage. Define its consequ
 
 **Confirmed requirement (2026-11-24).** The player must retain the colony's last independent recovery path for essential supply. An independent path can use the colony's own stocks and operable infrastructure without a new shipment, construction order, or manual restart. The [headquarters proposal](#autonomous-starting-habitat-proposal) would meet the minimum drinking-water requirement directly. The guarantee covers the survival needs of a viable remaining population. Beyond that minimum, the player is responsible for designing and sizing the colony's production chains. Restart and full utilization of ordinary facilities depend on their actual supply, staffing, and operating conditions.
 
-**Demand.** Drinking water is an ongoing consumption process with water as its input and no material output. Staffing does not exempt a resident from this demand. The amount per resident per game hour is open ([#41](https://github.com/bwoester/cold-frontier/issues/41)). The [reviewed IceWars sources](icewars-references.md#drinking-water-and-population) give no verified historical rate.
+**Demand.** Drinking water is an ongoing consumption process with water as its input and no material output. Staffing does not exempt a resident from this demand. The amount per resident per game hour is open ([#41](https://github.com/bwoester/cold-frontier/issues/41)). The [historical wiki evidence](icewars-references.md#drinking-water-and-population) states one water unit per 50 residents without an explicit interval; an independent historical production example supports an hourly interpretation. This is a balancing candidate, not an adopted rate.
 
 ```mermaid
 flowchart LR
