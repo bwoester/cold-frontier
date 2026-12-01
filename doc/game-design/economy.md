@@ -467,6 +467,8 @@ For the initial storage rules, chemical elements and energy each provisionally h
 
 **Configurability requirement.** Resource types, whether they require storage, and building contributions to storage and protection should be configurable in game data within the supported rules. It should be possible to add resources or change assignments without changing the simulation.
 
+**Deferred architecture idea (2026-12-01).** A resource definition could declare whether the resource requires storage, allowing new resource types and storage assignments to be introduced through game data. A later extension could make that rule depend on planet type: for example, iron and steel can be piled up on a solid planet, whereas a hypothetical colony on a gas giant might need dedicated storage for them. Gas-giant colonization and its storage rules are illustrative ideas, not decided gameplay. The existing configurability goal does not prescribe a resource registry, rule hierarchy, dynamic resource loading or planet-specific override mechanism. These ideas are explicitly outside #75 and are not required for #76; revisit when justified by game design.
+
 **Confirmed rule for initial bunkers.** Bunkers can also protect iron, steel, and VV4A up to a fixed amount per resource. For these resources with unlimited storage, bunkers provide protection capacity. The protected quantity is independent of storage capacity.
 
 When capacity is lost, discard excess stock immediately for each resource that requires storage. The discarded amount cannot be looted in subsequent raids. Whether bunkers can be destroyed remains open. Delivery from orbit is covered under Trade and Transport.
