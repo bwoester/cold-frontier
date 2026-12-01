@@ -6,6 +6,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
 import de.bwoester.coldfrontier.data.Event;
 import de.bwoester.coldfrontier.buildings.Building;
+import de.bwoester.coldfrontier.planet.ColonyEvent;
 import de.bwoester.coldfrontier.planet.ColonyState;
 import de.bwoester.coldfrontier.planet.FacilityGroup;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
@@ -27,6 +28,7 @@ import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
 import static de.bwoester.coldfrontier.resources.ResourceType.ICE;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class JsonEventSerializerTest {
     private final JsonMapper mapper = JsonMapper.builder()
@@ -69,9 +71,27 @@ class JsonEventSerializerTest {
                 Map.of(Building.IRON_MINE, new FacilityGroup(8, 2, new long[]{0, 2}, Map.of(0, exact))),
                 List.of(new ColonyState.RecipeWork("water", recipe, Building.STEEL_MILL, exact),
                         new ColonyState.RecipeWork("blocked", recipe, Building.STEEL_MILL, null, true)),
-                Map.of("water", 7L), Map.of(WATER, 12L));
+                Map.of("water", 7L));
         var event = new Event<>(0, state);
         assertEquals(event, serializer.deserialize(serializer.serialize(event)));
+
+        ObjectNode olderSnapshot = mapper.valueToTree(state);
+        olderSnapshot.putObject("storageLimits").put("WATER", 12L);
+        assertEquals(state, mapper.treeToValue(olderSnapshot, ColonyState.class));
+    }
+
+    @Test
+    void capacityAuditRoundTripsAndOldEventsStillLoad() throws Exception {
+        var serializer = new JsonEventSerializer<>(mapper, ColonyEvent.class);
+        var capacityChange = new Event<>(0, new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.STORAGE_CAPACITY_CHANGED,
+                Building.ENERGY_STORAGE.name(), Map.of(ICE, 0L), Map.of(), Map.of(ICE, 100L)));
+        assertEquals(capacityChange, serializer.deserialize(serializer.serialize(capacityChange)));
+
+        var shutdown = new ColonyEvent(GameTime.ONE, ColonyEvent.Kind.SHUTDOWN,
+                Building.ENERGY_STORAGE.name(), Map.of(), Map.of());
+        ObjectNode olderEvent = mapper.valueToTree(shutdown);
+        assertFalse(olderEvent.has("previousCapacity"));
+        assertEquals(shutdown, mapper.treeToValue(olderEvent, ColonyEvent.class));
     }
 
     @Test

@@ -20,7 +20,8 @@ public final class ColonyPhaseSteps {
     public void prepare(String stock, DataTable table) {
         var facilities = table.asMaps().stream().map(row -> new ColonyPhaseTestEngine.Facility(
                 row.get("type"), row.get("state").equals("operating"), Long.parseLong(row.get("build seconds")),
-                amounts(row.get("upkeep/hour")), amounts(row.get("output/hour")))).toList();
+                amounts(row.get("upkeep/hour")), amounts(row.get("output/hour")),
+                amounts(row.getOrDefault("storage", "-")))).toList();
         engine.initialize(amounts(stock), facilities);
     }
 
@@ -46,6 +47,11 @@ public final class ColonyPhaseSteps {
         assertEquals(amount, engine.stock(resource), resource);
     }
 
+    @Then("phase storage capacity is {long} {word}")
+    public void storageCapacity(long capacity, String resource) {
+        assertEquals(capacity, engine.storageCapacity(resource), resource);
+    }
+
     @Then("phase colony has {long} {word} buildings of type {word}")
     public void facilityCount(long count, String status, String type) {
         assertEquals(count, engine.facilityCount(type, status));
@@ -66,7 +72,8 @@ public final class ColonyPhaseSteps {
         var expected = table.asMaps().stream().map(row -> new SimulationAudit.Audit(
                 row.get("kind"), Duration.ofSeconds(Long.parseLong(row.get("second"))),
                 row.get("subject").equals("-") ? "" : row.get("subject"),
-                amounts(row.get("amounts")), amounts(row.get("eligible")))).toList();
+                amounts(row.get("amounts")), amounts(row.get("eligible")),
+                amounts(row.getOrDefault("previous capacity", "-")))).toList();
         assertEquals(expected, engine.audit());
     }
 

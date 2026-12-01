@@ -22,7 +22,9 @@ public interface ExtractionTestEngine extends SimulationAudit {
 
     enum MineStatus {
         UNDER_CONSTRUCTION,
-        OPERATIONAL
+        PENDING_ACTIVATION,
+        OPERATIONAL,
+        SHUT_DOWN
     }
 
     record MineFixture(Duration startTime, long availableIron, BigDecimal retainedIron,

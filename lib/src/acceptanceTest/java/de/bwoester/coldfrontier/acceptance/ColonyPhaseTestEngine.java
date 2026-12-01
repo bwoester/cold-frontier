@@ -6,13 +6,14 @@ import java.util.Map;
 
 public interface ColonyPhaseTestEngine extends SimulationAudit {
     record Facility(String type, boolean completed, long buildSeconds,
-                    Map<String, Long> upkeep, Map<String, Long> production) {}
+                    Map<String, Long> upkeep, Map<String, Long> production, Map<String, Long> storage) {}
 
     void initialize(Map<String, Long> stock, List<Facility> facilities);
     void registerRecipe(String id, long rate, Map<String, Long> inputs, Map<String, Long> outputs);
     void scheduleDrinkingWater(Duration time, long amount);
     void advanceTo(Duration time);
     long stock(String resource);
+    long storageCapacity(String resource);
     long facilityCount(String type, String status);
     String upkeepCarry(String resource);
     String recipeProgress(String id);

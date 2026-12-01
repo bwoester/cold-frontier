@@ -13,6 +13,7 @@ import de.bwoester.coldfrontier.resources.ResourceAmounts;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 
 import java.time.Duration;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -30,17 +31,20 @@ public final class TickPrototypeWaterProcessingAdapter implements WaterProcessin
                 new ResourceAmounts(Map.of(ICE, fixture.icePerUnit(), ENERGY, fixture.energyPerUnit())),
                 new ResourceAmounts(Map.of(WATER, 1L)));
         var stock = new ResourceAmounts(Map.of(ICE, fixture.ice(), ENERGY, fixture.energy(), WATER, fixture.water()));
-        var buildings = fixture.powerPlant()
-                .map(plant -> Map.of(Building.SOLAR_POWER_PLANT, new BuildingMsg(Building.SOLAR_POWER_PLANT.name(),
-                        0, ResourceSetMsg.createDefault(), energyOnly(plant.energyPerHour()), ResourceAmounts.EMPTY)))
-                .orElseGet(Map::of);
+        var buildings = new EnumMap<Building, BuildingMsg>(Building.class);
+        buildings.put(Building.CITY_CENTER, new BuildingMsg(Building.CITY_CENTER.name(), 0,
+                ResourceSetMsg.createDefault(), ResourceSetMsg.createDefault(), ResourceAmounts.EMPTY,
+                new ResourceAmounts(Map.of(WATER, fixture.waterStorage()))));
+        fixture.powerPlant().ifPresent(plant -> buildings.put(Building.SOLAR_POWER_PLANT,
+                new BuildingMsg(Building.SOLAR_POWER_PLANT.name(), 0, ResourceSetMsg.createDefault(),
+                        energyOnly(plant.energyPerHour()), ResourceAmounts.EMPTY)));
         Map<ResourceType, GameTime> productionCarry = fixture.powerPlant()
                 .map(plant -> Map.of(ENERGY, GameTime.of(plant.retainedEnergy()))).orElseGet(Map::of);
-        var completedBuildings = buildings.isEmpty() ? Map.<Building, Long>of() : Map.of(Building.SOLAR_POWER_PLANT, 1L);
+        var completedBuildings = new EnumMap<Building, Long>(Building.class);
+        buildings.keySet().forEach(type -> completedBuildings.put(type, 1L));
         simulation = InMemoryPlanetSimulation.createGameTime(buildings::get, completedBuildings,
                 PlanetResourceSetMsg.fromResourceAmounts(stock), productionCarry, RecipeStartStrategy.stableIdOrder());
         var colony = simulation.planet().colony();
-        colony.setStorageLimit(WATER, fixture.waterStorage());
         colony.registerRecipe("water", recipe, null, fixture.waterPerHour());
         audit = new GameTimeAudit(simulation);
         audit.advanceTo(Duration.ZERO);

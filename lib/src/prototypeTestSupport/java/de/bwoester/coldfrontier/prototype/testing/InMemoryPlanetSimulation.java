@@ -128,7 +128,7 @@ public record InMemoryPlanetSimulation(TickCoordinator ticker, Planet planet, Pl
         } else if (!productionCarry.isEmpty()) {
             var facilities = new EnumMap<Building, FacilityGroup>(Building.class);
             completedBuildings.forEach((building, count) -> facilities.put(building, FacilityGroup.prepared(count)));
-            state.set(new ColonyState(productionCarry, Map.of(), facilities, List.of(), Map.of(), Map.of()));
+            state.set(new ColonyState(productionCarry, Map.of(), facilities, List.of(), Map.of()));
         }
         planet.enableGameTime(state, values.get(ColonyEvent.class, "colony-events"),
                 UpkeepShutdownStrategy.newestFirst(), recipeStartStrategy);

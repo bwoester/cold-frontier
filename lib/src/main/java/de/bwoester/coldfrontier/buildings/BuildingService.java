@@ -42,6 +42,12 @@ public class BuildingService {
         return buildingDataProvider.getData(building);
     }
 
+    /**
+     * Reads physical completions, including pending and shut-down game-time facilities.
+     * Game-time operating benefits use the operating counts in the colony economy.
+     *
+     * @return the completed building counters by type
+     */
     public BuildingCountersMsg getBuildings() {
         return buildings.get();
     }

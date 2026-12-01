@@ -137,6 +137,12 @@ public class Planet implements TickComponent {
         }
     }
 
+    /**
+     * Updates the fixed-tick prototype, whose completed inventory is ready
+     * for the next tick. Game-time production runs through {@link ColonyEconomy}.
+     *
+     * @param tickDuration elapsed time in the fixed-tick prototype
+     */
     @Override
     public void handleResourceUpdates(Duration tickDuration) {
         ResourceSetMsg previousRemainder = tickProductionRemainder.get();
