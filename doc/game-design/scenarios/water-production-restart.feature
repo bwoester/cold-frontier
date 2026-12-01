@@ -8,6 +8,7 @@ Feature: Water production restarts when all inputs are available
     And its water plant produces 10 units of water per hour when fully supplied
     And each unit of water requires 1 unit of ice and 2 units of energy
     And the planet has 3 units of energy before production starts
+    And energy storage has capacity for 3 units
     And water storage has capacity for 100 units
     And an operational power plant produces 6 units of energy per hour with 0.1 units of retained energy production at minute 0
     And the simulation is initialized at minute 0

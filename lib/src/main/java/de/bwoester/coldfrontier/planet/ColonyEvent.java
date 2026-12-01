@@ -75,7 +75,21 @@ public record ColonyEvent(GameTime time, Kind kind, String subject,
      * @param accepted output added to stock
      * @param lost output discarded because it did not fit
      */
-    public record Output(long produced, long accepted, long lost) {}
+    public record Output(long produced, long accepted, long lost) {
+        /**
+         * Validates that nonnegative accepted and lost quantities account for all produced output.
+         *
+         * @throws IllegalArgumentException if a quantity is negative or the quantities do not balance
+         */
+        public Output {
+            if (produced < 0 || accepted < 0 || lost < 0) {
+                throw new IllegalArgumentException("Output quantities must be nonnegative");
+            }
+            if (accepted > produced || lost != produced - accepted) {
+                throw new IllegalArgumentException("Produced output must equal accepted plus lost output");
+            }
+        }
+    }
 
     /**
      * Identifies the phase outcome recorded in a colony audit event.

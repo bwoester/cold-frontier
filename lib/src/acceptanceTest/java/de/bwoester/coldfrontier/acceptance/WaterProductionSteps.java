@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.ServiceLoader;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -23,6 +24,7 @@ public class WaterProductionSteps {
 
     private long ice;
     private long energy;
+    private OptionalLong energyStorage = OptionalLong.empty();
     private long water;
     private final SimulationSteps simulation;
     private long waterPerHour;
@@ -56,6 +58,11 @@ public class WaterProductionSteps {
         energy = initialEnergy;
     }
 
+    @Given("energy storage has capacity for {long} units")
+    public void setEnergyStorage(long capacity) {
+        energyStorage = OptionalLong.of(capacity);
+    }
+
     @Given("no other processes change these stocks")
     public void useIsolatedColony() {
         // The fixture supplies only the buildings described by the scenario.
@@ -68,8 +75,11 @@ public class WaterProductionSteps {
 
     @Given("the simulation is initialized at minute 0")
     public void initialize() {
+        long energyCapacity = energyStorage.orElseThrow(
+                () -> new IllegalStateException("Water production scenario must specify energy storage capacity"));
         engine.initialize(new WaterProcessingTestEngine.WaterFixture(
-                ice, energy, water, simulation.waterStorage(), waterPerHour, icePerUnit, energyPerUnit, powerPlant));
+                ice, energy, water, simulation.waterStorage(), energyCapacity,
+                waterPerHour, icePerUnit, energyPerUnit, powerPlant));
     }
 
     @Then("at minute 0 the pool contains {long} units of ice and no water")

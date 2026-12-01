@@ -39,6 +39,10 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 **Status.** The project owner confirmed this design direction on 2026-11-01. Specific rules, curves, and thresholds remain under discussion. Historical IceWars values are documented separately in [[icewars-references#Player Recollection – Ice Extraction and Competing Construction Priorities|the IceWars account of ice extraction and competing construction priorities]].
 
+**Confirmed depletion rule.** Actual extraction, including output discarded because storage is full or unavailable, determines deposit depletion under the future depletion rules. Storage acceptance affects only the stock credited to the colony. [Storage decision in #76](https://github.com/bwoester/cold-frontier/issues/76#issuecomment-7315275944)
+
+**Implementation and verification deferred.** The game-time simulation does not yet update deposits as extraction occurs. Once depletion is implemented, verify that equal actual extraction causes equal depletion across otherwise equivalent runs with different storage acceptance.
+
 Declining deposit yields should increase the effort required to maintain supply. Additional extraction facilities compete with research, military, and other economic buildings for limited construction capacity. Technologies can temporarily ease that pressure. Alternative sources should restore room for long-term development.
 
 **Time as a resource** refers to the limited ability to put up buildings over a given period. Even with enough materials, a player cannot build hundreds of additional mines in a short time. Compensating for declining yield delays other projects. The number of construction queues and whether to model time as a storable resource remain open.
