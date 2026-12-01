@@ -1,0 +1,15 @@
+# Fixed-tick retirement coverage
+
+The reference implementation and retired tests are available at [the pre-removal revision](https://github.com/bwoester/cold-frontier/tree/9e1273c4d65479ffe8a6fbba236a16feef19fd25). This inventory accompanies [#68](https://github.com/bwoester/cold-frontier/issues/68).
+
+| Retired case | Game-time coverage and differences |
+| --- | --- |
+| Supplied mine, including direct and partitioned calls | The extraction acceptance scenarios cover checkpoints and fractional carry. `ColonyGameTimeTest` compares direct and subdivided ordered production events, final state and stock. Upkeep now settles separately from production and can trigger shutdown. |
+| Multiple tick lengths and repeated target | Exact-time extraction measures the production threshold independently of a step size. The exact construction and mining subdivision test includes a repeated target and compares the full event list. |
+| Queued mine becomes productive after construction | The exact construction and mining test and extraction acceptance scenarios verify completion, activation and subsequent production. The supplied mine and facility-phase scenarios cover upkeep and activation. Completion on a tick grid and the initial queue delay are historical behavior. |
+| Off-grid target rejected | The game-time coordinator accepts exact targets including those between events. The construction and mining test observes fractional completion and production timestamps. |
+| Signed production carry, whole iron and player credits | Extraction acceptance checks retained carry. `ColonyStorageCreditTest` covers simultaneous iron and player credit routing, nonnegative production validation, and migration of accrued legacy energy demand into upkeep. Signed net production is replaced by output and upkeep. |
+| Recipe prepayment, shortfall, progress, and storage | Water and pooled processing acceptance, `ColonyGameTimeTest` and `ColonyStorageCreditTest` cover funding from colony stock, completion, prioritization, shortage and restore, and constrained output. Work begins with funded progress at the effective start boundary. Legacy standalone recipe state and tick-level aggregation are retired. |
+| Progress service completion and consumption | Progress service unit tests advance exact work and still check one-time consumption. The game-time construction test verifies that a 3-second build with a 1.1 multiplier completes at 3.3 seconds. Legacy whole-second rounding is retired. |
+
+`GameTimeCoordinator` still calls `Planet.handleInput` and `Planet.handleQueuedUnits`. The construction queue and progress record, ledger, exact `game-time` clock, colony state and ordered colony audit continue through the existing game-time path. The retired `tick` and `remainder` values were used by the legacy test fixture and had no game-time restore reader. The serialized `Event.tick` field belongs to the shared storage envelope. Existing NATS values and watcher events still use that envelope, with a zero tick for current writes and exact timestamps carried by colony audit payloads. Its compatibility coverage remains in `JsonEventSerializerTest`.

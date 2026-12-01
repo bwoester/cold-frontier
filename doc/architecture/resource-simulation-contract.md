@@ -47,7 +47,7 @@ The ingredient shortage marks the failed start of the next unit. Both ingredient
 | --- | --- | --- |
 | Resource simulation | Compute stocks, production, consumption, and the resulting economic transitions. | Has no knowledge of transport plans, combat rules, or player commands. Advances only the state it owns. |
 | Game mechanic that owns the action | Plan or evaluate its own action and determine its effect. Examples include transport, combat, construction, and research. | A mechanic does not directly change stocks or other state it does not own. For example, completing unloading hands off cargo for acceptance according to the rules, and the outcome depends on available storage capacity. |
-| Game flow coordination | Account for the next relevant change, advance affected states to its effective game time, apply actions and consequences in the order specified by the rules, then continue. | Production and combat rules belong to their respective mechanics. The existing Tick Coordinator could be a starting point for this role. Its phases do not yet establish priority rules for every case. |
+| Game flow coordination | Account for the next relevant change, advance affected states to its effective game time, apply actions and consequences in the order specified by the rules, then continue. | Production and combat rules belong to their respective mechanics. The colony game-time coordinator applies the implemented phase order. Other mechanics require their own priority rules. |
 
 A time can be known in advance or follow from the progress of a mechanic. For example, the expected completion time of a construction order can shift because of an economic bottleneck. A spontaneous player command receives an effective game time under the rules for game flow coordination. Handling late and simultaneous actions remains part of the [open question on command ordering](command-ordering.md).
 
@@ -63,7 +63,7 @@ For drinking-water demand, apply the [confirmed availability rule](../game-desig
 
 For resources that require storage, sum contributions from operating facilities. The sum can be zero. Other resources have unlimited storage. Pooled production and recipe completions credit only the amount that fits at settlement, using the stock after player actions and before supply and activation. Finished overflow is discarded and fractional production progress carries forward. Production and recipe completion events report produced, accepted and lost quantities per resource, including fully rejected output. The colony ID and resource key identify pooled production, and recipe completions record the stable recipe ID.
 
-Game-time production rates are nonnegative. Operational resource consumption is charged through pooled upkeep or prepaid recipe inputs. The iron mine's former signed energy rate is now energy upkeep. A settled checkpoint from the old live catalog can carry a negative energy production fraction. Restore moves that accrued demand to upkeep before resuming the clock. The next settled save stores it only as upkeep. A conflicting energy upkeep fraction or another negative resource carry requires a migration decision. Signed rate support remains in the fixed-tick prototype (#68).
+Game-time production rates are nonnegative. Operational resource consumption is charged through pooled upkeep or prepaid recipe inputs. The iron mine's former signed energy rate is now energy upkeep. A settled checkpoint from the old live catalog can carry a negative energy production fraction. Restore moves that accrued demand to upkeep before resuming the clock. The next settled save stores it only as upkeep. A conflicting energy upkeep fraction or another negative resource carry requires a migration decision.
 
 An upkeep shutdown that reduces capacity immediately discards excess stock for each affected resource. A later increase at the same effective game time cannot recover the loss. The gameplay rule also applies to future causes of capacity loss. For a shutdown, the engine emits the shortfall and shutdown before the capacity change and any discarded quantities. A subsequent activation and its capacity increase follow at the same timestamp. Capacity changes include the previous and resulting capacity by resource. See the [phase trade-offs](../game-design/colony-phases.md#storage-loss-and-balancing-considerations).
 
@@ -90,7 +90,7 @@ adds one to the shut-down count.
 
 ## Phase Order of the Tick Prototype
 
-The [`TickCoordinator`](../../lib/src/main/java/de/bwoester/coldfrontier/TickCoordinator.java) first increments the tick counter and then runs each phase for all registered components. The table shows the existing sequence and the proposed interpretation of each phase in terms of game rules.
+The [historical fixed-tick coordinator](https://github.com/bwoester/cold-frontier/blob/9e1273c4d65479ffe8a6fbba236a16feef19fd25/lib/src/main/java/de/bwoester/coldfrontier/TickCoordinator.java) incremented the tick counter before running these phases.
 
 | No. | Prototype phase | Domain rationale and open questions |
 | ---: | --- | --- |
@@ -106,7 +106,7 @@ The [`TickCoordinator`](../../lib/src/main/java/de/bwoester/coldfrontier/TickCoo
 
 ### When a Separate Phase Makes Sense
 
-The [colony gameplay phase diagram](../game-design/colony-phases.md) describes the game-time sequence for the colony economy. The tick table above describes the earlier coordinator. [#68](https://github.com/bwoester/cold-frontier/issues/68) tracks retiring the fixed-tick code.
+The [colony gameplay phase diagram](../game-design/colony-phases.md) describes the game-time sequence for the colony economy. The tick table above describes the earlier coordinator. The retirement and coverage mapping are documented in [#68](https://github.com/bwoester/cold-frontier/issues/68).
 
 A domain phase defines **what state subsequent game rules see at the same game time**. A separate phase makes sense when ordering groups of actions changes an observable result and can be explained as a shared rule. A suitable test compares orderings that produce different stocks, permitted actions, or domain events.
 

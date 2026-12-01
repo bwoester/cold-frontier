@@ -21,7 +21,7 @@ import static de.bwoester.coldfrontier.resources.ResourceType.ENERGY;
 import static de.bwoester.coldfrontier.resources.ResourceType.ICE;
 import static de.bwoester.coldfrontier.resources.ResourceType.WATER;
 
-public final class TickPrototypeWaterProcessingAdapter implements WaterProcessingTestEngine {
+public final class GameTimeWaterProcessingAdapter implements WaterProcessingTestEngine {
     private InMemoryPlanetSimulation simulation;
     private GameTimeAudit audit;
 

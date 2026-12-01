@@ -12,8 +12,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -95,23 +93,23 @@ class ProgressServiceTest {
     }
     
     @Test
-    void increaseProgress_WithNoBuilding_ShouldDoNothing() {
+    void advanceConstruction_WithNoBuilding_ShouldDoNothing() {
         // When
-        progressService.increaseProgress();
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(1)));
         
         // Then
         assertFalse(progress.isPresent());
     }
     
     @Test
-    void increaseProgress_WithBuildingInProgress_ShouldIncrementProgress() {
+    void advanceConstruction_WithBuildingInProgress_ShouldIncrementProgress() {
         // Given
         progressService.startBuilding(building, 1.0);
         
         // When
         when(buildingDataProvider.getData(building)).thenReturn(buildingMsg);
         when(buildingMsg.buildTimeSeconds()).thenReturn(10L);
-        progressService.increaseProgress();
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(1)));
         
         // Then
         ProgressMsg latest = progress.get();
@@ -119,49 +117,24 @@ class ProgressServiceTest {
     }
     
     @Test
-    void increaseProgress_WithTimeToBuildMultiplier_ShouldAdjustIncrement() {
+    void advanceConstruction_WithTimeToBuildMultiplier_ShouldAdjustIncrement() {
         // Given
         progressService.startBuilding(building, 2.0); // Double the build time
         
         // When
         when(buildingDataProvider.getData(building)).thenReturn(buildingMsg);
         when(buildingMsg.buildTimeSeconds()).thenReturn(10L);
-        progressService.increaseProgress();
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(1)));
         
         // Then
         ProgressMsg latest = progress.get();
         assertEquals(0.05, latest.progress()); // Exact 1/20 progress increment
     }
     
-    @ParameterizedTest
-    @CsvSource({
-            "10, 1.00, 10",
-            "10, 0.75, 8",
-            "10, 1.24, 12",
-            "10, 1.25, 13",
-            "10, 1.26, 13",
-            "100, 1.005, 101",
-            "10, 0.04, 1"
-    })
-    void roundsModifiedDurationInGameSecondsBeforeMappingToTicks(long baseSeconds, double multiplier,
-                                                                 long expectedSeconds) {
-        when(buildingDataProvider.getData(building)).thenReturn(buildingMsg);
-        when(buildingMsg.buildTimeSeconds()).thenReturn(baseSeconds);
-        progressService.startBuilding(building, multiplier);
-
-        Duration tickDuration = Duration.ofMillis(250);
-        long ticksToComplete = Duration.ofSeconds(expectedSeconds).dividedBy(tickDuration);
-        for (long tick = 1; tick < ticksToComplete; tick++) {
-            progressService.increaseProgress(tickDuration);
-        }
-        assertTrue(progressService.pollCompletedBuilding().isEmpty());
-
-        progressService.increaseProgress(tickDuration);
-        assertEquals(Optional.of(building), progressService.pollCompletedBuilding());
-    }
-
     @Test
-    void increaseProgress_WithCompletedButNotConsumedBuilding_ShouldNotIncreaseProgress() {
+    void advanceConstruction_WithCompletedButNotConsumedBuilding_ShouldKeepCompletedProgress() {
+        when(buildingDataProvider.getData(building)).thenReturn(buildingMsg);
+        when(buildingMsg.buildTimeSeconds()).thenReturn(10L);
         // Given
         CreateBuildingProgressMsg msg = new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, false);
         progress.set(msg);
@@ -169,20 +142,20 @@ class ProgressServiceTest {
         // TODO register a watcher and verify no new messages are added?
 
         // When
-        progressService.increaseProgress();
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(1)));
         
         // Then
         assertEquals(msg, progress.get());
     }
     
     @Test
-    void increaseProgress_WithCompletedAndConsumedBuilding_ShouldDoNothing() {
+    void advanceConstruction_WithCompletedAndConsumedBuilding_ShouldDoNothing() {
         // Given
         CreateBuildingProgressMsg msg = new CreateBuildingProgressMsg(building, 1.0, GameTime.ONE, true);
         progress.set(msg);
 
         // When
-        progressService.increaseProgress();
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(1)));
         
         // Then
         assertEquals(msg, progress.get());
@@ -243,19 +216,17 @@ class ProgressServiceTest {
         // Given
         progressService.startBuilding(building, 1.0);
         
-        // Process 9 ticks (should reach 90% progress)
+        // Advance through nine seconds of construction.
         when(buildingDataProvider.getData(building)).thenReturn(buildingMsg);
         when(buildingMsg.buildTimeSeconds()).thenReturn(10L);
-        for (int i = 0; i < 9; i++) {
-            progressService.increaseProgress();
-        }
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(9)));
         
         // Verify progress at 90%
         assertEquals(0.9, progress.get().progress());
         assertTrue(progressService.hasBuildingInProgress());
         
-        // Final tick to complete building
-        progressService.increaseProgress();
+        // Advance to the exact completion time
+        progressService.advanceConstruction(GameTime.of(Duration.ofSeconds(1)));
         
         // Verify building is complete but not consumed
         assertEquals(1.0, progress.get().progress());

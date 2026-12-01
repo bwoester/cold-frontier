@@ -18,7 +18,7 @@ import java.util.Map;
 
 import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
 
-public final class TickPrototypeExtractionAdapter implements ExtractionTestEngine {
+public final class GameTimeExtractionAdapter implements ExtractionTestEngine {
     private InMemoryPlanetSimulation simulation;
     private GameTimeAudit audit;
     private long storageCapacity;
