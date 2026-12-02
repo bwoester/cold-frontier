@@ -4,6 +4,8 @@ type: architecture-notes
 ---
 # Domain Contract for Resource Simulation
 
+**Historical motivation.** The archived [IceWars resource calculation article](../game-design/icewars-references.md#historical-resource-simulation) describes elapsed-time materialization with stale rates for coupled quantities during absence. Our effective-time and subdivision-invariance requirements intentionally avoid that approximation; the historical description does not prescribe a runtime architecture. Population-dependent accrual and shortage effects remain to be specified and implemented (#74, #30).
+
 ## Stage 1
 
 The resource simulation advances the economy of a prepared colony with predefined facilities. It receives the economically relevant state at a known game time and a target game time. The game rules are available to the simulation. It computes production, consumption, and the resulting transitions from the evolving state.

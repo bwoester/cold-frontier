@@ -18,7 +18,7 @@ Track analysis, documentation, and archiving independently:
 | Documentation | **Listed:** Inventory only. **Initial findings:** Findings recorded here. **Partially incorporated:** Selected content also documented in topic pages. **Complete:** Relevant content documented in the repository with provenance and open questions. |
 | Repository archive | **Open:** No standalone copy in the repository. **Partial:** Only some material archived. **Archived:** Original or suitable export stored with provenance and an integrity check. **Excluded:** Rationale agreed and recorded. |
 
-**Current status.** 23 files inventoried. No source has been marked as fully analyzed, fully documented, or archived in the repository. Selected Tech Tree and extraction spreadsheet findings are documented. The [unit catalog](icewars-ships.md) reconstructs the resource mapping and all 64 entries of the ship cost XML. The [research matrix](icewars-ship-research.md) records 38 name-based diagram matches and 26 open matches. A common game version remains unclear. Use the table below to track individual sources.
+**Current status.** 23 files in the original Drive inventory; five additional archived wiki articles and their CDX discovery index reviewed separately below. No source has been marked as fully analyzed, fully documented, or archived in the repository. Selected Tech Tree and extraction spreadsheet findings are documented. The [unit catalog](icewars-ships.md) reconstructs the resource mapping and all 64 entries of the ship cost XML. The [research matrix](icewars-ship-research.md) records 38 name-based diagram matches and 26 open matches. A common game version remains unclear. Use the table below to track individual sources.
 
 As work continues, update the affected rows, result links, and next steps. Add newly found files without reassigning existing IDs. Record the reason for excluding a source and keep it in the inventory.
 
@@ -51,6 +51,22 @@ As work continues, update the affected rows, result links, and next steps. Add n
 | UNK-01 | [Untitled Diagram.html](https://drive.google.com/file/d/0B_fvsE93Ci4db0V6aWQxQzdGZG8/view?usp=drivesdk&resourcekey=0-XlrNEArQl1ZLYW22yfk4Kg) | 2016-02-11 | Origin unclear | Read | Initial findings | Open | Diagram decoded. It shows storage, staffing, maintenance, and sales. Its relationship to the redesign is unclear. |
 | UNK-02 | [Untitled Diagram (UNK-02)](https://drive.google.com/file/d/0B_fvsE93Ci4dUU5jVVpmdGxFZkk/view?usp=drivesdk&resourcekey=0-r27WaWVat1kELFDExBZHwQ) (`Unbenanntes Diagramm.html`) | 2016-01-26 | Origin unclear | Read | Initial findings | Open | Diagram decoded. It contains only “Button Text” and may be a placeholder. Exclusion remains open. |
 | UNK-03 | [paroScan-open-compare](https://drive.google.com/file/d/0B_fvsE93Ci4dZERzNGQtbkllck0/view?usp=drivesdk&resourcekey=0-oXNzNLpneJK2M69juFQJyQ) | 2015-11-19 | Origin unclear | Open | Listed | Open | Only metadata is known. Content and project relevance still need review. |
+
+### Archived Wiki Articles
+
+Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The original HTML was not independently retrieved. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.
+
+| ID | Article / archived capture | Last edited / revision | Analysis | Documentation | Original archive |
+| --- | --- | --- | --- | --- | --- |
+| IW-16 | [Bevölkerung](https://web.archive.org/web/20131106051804/http://doku.icewars.de/index.php/Bev%C3%B6lkerung) | 2007-07-31 / 9766 | Read | Incorporated | PDF supplied; Drive archive pending |
+| IW-17 | [Wassermangel](https://web.archive.org/web/20131106082327/http://doku.icewars.de/index.php/Wassermangel) | 2006-04-17 / 7164 | Read | Incorporated | PDF supplied; Drive archive pending |
+| IW-18 | [Ressourcenproduktionsberechnung](https://web.archive.org/web/20130825045046/http://doku.icewars.de/index.php/Ressourcenproduktionsberechnung) | 2011-06-24 / 11971 | Read | Incorporated | PDF supplied; Drive archive pending |
+| IW-19 | [Gebäude](https://web.archive.org/web/20131106021056/http://doku.icewars.de/index.php/Geb%C3%A4ude) | 2008-02-25 / 10204 | Read | Incorporated | PDF supplied; Drive archive pending |
+| IW-20 | [Hauptquartier](https://web.archive.org/web/20131106113222/http://doku.icewars.de/index.php/Hauptquartier) | 2010-10-21 / 11864 | Read | Incorporated | PDF supplied; Drive archive pending |
+
+Findings: [population and water](../game-design/icewars-references.md#drinking-water-and-population), [simulation](../game-design/icewars-references.md#historical-resource-simulation), [buildings](../game-design/icewars-references.md#historical-buildings-and-headquarters). Keep raw PDFs/HTML and capture metadata outside the public repository, preferably in the owner's Google Drive; retain analyzed findings and provenance links in Git. Original wiki redistribution rights are not verified. Do not mark Drive archival complete until files are actually uploaded.
+
+Next sources from the index: FAQ, Bevölkerungszentrum, Wasser, Förderungsgebäude, Startphase, Kolonisation, Lager, Eisabbau, Zufriedenheit and Genetik. Review article revisions and game versions independently before combining rules.
 
 ### Folders and Gaps
 
