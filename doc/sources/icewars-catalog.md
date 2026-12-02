@@ -77,6 +77,8 @@ Next sources from the index: FAQ, Bevölkerungszentrum, Wasser, Förderungsgebä
 
 ## Findings to Date
 
+The [historical building name inventory](icewars-buildings.md) collects names and candidate article titles from the supplied wiki PDFs, CDX index and previously transcribed tech-tree findings. It is preliminary and does not define Cold Frontier buildings.
+
 ### Official XMLs According to the Project Owner (IW-01 to IW-03)
 
 The originals declare ISO-8859-1 encoding. The connector sometimes appended a misleading “.xsl” to the output. Check content and original filenames independently when archiving.
