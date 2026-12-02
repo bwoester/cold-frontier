@@ -263,7 +263,9 @@ These cases describe future checks for rules still to be decided.
 
 ## Buildings and Construction
 
-**Confirmed initial scope.** Players cannot demolish buildings or select individual buildings for destruction in an attack. Ordinary raids fight defending ships and defensive structures and leave ordinary buildings outside the set of targets. Ordinary buildings can be destroyed only if the attacker explicitly chooses to attack infrastructure instead of raiding for resources and the fleet includes bombers or other ship classes capable of attacking infrastructure. Combat resolution determines which eligible buildings are lost. The exact selection method remains open.
+**Confirmed general rule.** Players cannot voluntarily demolish completed stationary buildings. Construction cancellation is a separate operation. Reversible deployment of [mobile stations](#mobile-stations-deferred-concepts) is not building demolition.
+
+**Confirmed initial combat scope.** Players cannot select individual buildings for destruction in an attack. Ordinary raids fight defending ships and defensive structures and leave ordinary buildings outside the set of targets. Ordinary buildings can be destroyed only if the attacker explicitly chooses to attack infrastructure instead of raiding for resources and the fleet includes bombers or other ship classes capable of attacking infrastructure. Combat resolution determines which eligible buildings are lost. The exact selection method remains open.
 
 **Deferred idea.** Let players manually mothball individual buildings. The effects on operating benefits and upkeep would need a separate decision if this is revisited.
 
@@ -479,6 +481,15 @@ Colonization flights occupy no colony slot en route. On arrival, check the colon
 **Proposal.** A small number of colony ship types could differ in range and starting cargo. Whether to tie their capacity to the colonization center level remains open.
 
 **Idea for later review.** A purpose-specific fleet order could combine destination, flight, and action on arrival. A dedicated mission system remains an open design idea.
+
+## Mobile Stations (Deferred Concepts)
+
+Combat bases and robot mining installations are mobile game objects between ships and buildings. They fly to planets, deploy as temporary stations, and can be packed up and converted back into ships after use. This reversible lifecycle is a distinct gameplay operation, not an exception allowing demolition of stationary buildings.
+
+- **Combat bases:** fleet logistics hubs; planetary blockade is a possible additional role, not an agreed mechanic.
+- **Robot mining:** orbital extraction with very high short-term output but extremely poor utilization of planetary deposits. The intended trade-off is rapid gain at the expense of severe deposit depletion and lasting economic damage to planets over weeks. Exact yield, depletion rates and duration remain balancing questions.
+
+Deployment, packing, operating conditions, destruction, cargo continuity, mining competition and interactions with the protected survival path remain to be designed in [#88](https://github.com/bwoester/cold-frontier/issues/88). No shared technical abstraction or implementation is decided.
 
 ## Trade and Transport
 
