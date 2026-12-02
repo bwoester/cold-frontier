@@ -13,7 +13,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 - [Planetary Economy](game-design/economy.md) – the first topic explored in depth, with questions and examples.
 - [Continuous Ice Extraction](game-design/continuous-ice-extraction.md) – formulas, parameters, examples, and charts for advancing the simulation between events.
 - [Extraction Over a Round](game-design/extraction-balancing-scenarios.md) – long-term scenarios, extreme cases, and open balancing assumptions.
-- [Historical IceWars Materials – Progress](sources/icewars-catalog.md) – source inventory, analysis, documentation, and archiving.
+- [Historical Sources](sources/README.md) – historical inventories, reconstructed data, source analysis, and archival boundaries.
 - [IceWars Research](game-design/icewars-references.md) – historical inspiration rather than Cold Frontier requirements.
 - [Current Technical State](architecture/current-state.md) – observations of the prototype, with no architectural decision implied.
 - [Command Ordering and Concurrent Actions](architecture/command-ordering.md) – an open architecture question for the entire game.
