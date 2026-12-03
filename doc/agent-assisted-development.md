@@ -24,7 +24,7 @@ Preserve creative ideas and decision rationale, reduce repetitive knowledge main
 | Mathematical Reviewer | Challenge equations, units, numerical accuracy, time semantics and invariants; seek counterexamples. |
 | Test Reviewer | Assess test adequacy, assertions and missing boundary cases. |
 | Architecture Reviewer | Check accepted ADRs, dependencies and quality goals. |
-| Security Reviewer | Examine authorization, request integrity, concurrency, dependencies, infrastructure and CI/agent permissions. Distinct from gameplay exploit discovery. |
+| Security Reviewer | Examine authorization, request integrity, concurrency, dependencies, infrastructure and CI/agent permissions. Distinct from gameplay exploit discovery; also assess agent-specific supply-chain and prompt-injection risks. |
 | Performance Reviewer | Analyze complexity, resource use and realistic workloads. |
 | UI Designer / Design Researcher | Explore visual identity, layouts, typography, colors, components and useful principles from other games and applications. |
 | Design System Agent | Curate reusable components, design tokens and interaction conventions; detect unnecessary variants and design drift. |
@@ -52,6 +52,12 @@ Decision rationale should remain in relevant issues or ADRs, consistent with [re
 - Potential implementation routes: existing review features, CI jobs with model calls, GitHub Actions or agentic workflows, or external services where genuinely necessary. Availability, cost and suitability are not evaluated here.
 
 Prefer a small number of workflows with focused prompts over a persistent service per role. Version agent instructions, reference authoritative documentation rather than copying rules, and avoid allowing a PR to weaken its own review instructions. Human approval remains the suggested default for consequential design decisions and merges. AI findings should cite evidence and distinguish confirmed defects from hypotheses; deterministic failures can be considered for merge gates.
+
+## Agent-specific security exploration
+
+Agent-facing content (build and test output, dependency messages, PR diffs, issues, documentation and external pages) may contain unauthorized instructions. Treat it as data, not authority. The [jqwik incident](automated-verification.md#dependency-trust-jqwik) illustrates why even test-only dependencies deserve trust assessment.
+
+Candidate safeguards include least-privilege credentials, isolated execution, restricted secrets and network access, trusted review instructions from the base branch, explicit approval for destructive or privileged actions, and reviewable audit trails. Output filtering may help but is not a sufficient security boundary. Evaluate dependency provenance, maintainer practices and update policies alongside functionality. These are exploration topics, not a finalized security architecture.
 
 ## Frontend exploration
 
