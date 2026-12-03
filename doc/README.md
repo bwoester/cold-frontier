@@ -20,6 +20,11 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 - [Earlier Technical Notes](notes.md) – the original collection of ideas.
 - [Narrative Tone](personas/overall-tone.md) and [Advisor Relationships](personas/interpersonal-dynamics.md) – existing character concepts.
 
+## Development and quality exploration
+
+- [Agent-assisted development and game design](agent-assisted-development.md) – optional agent roles, creative and knowledge workflows, and open integration questions.
+- [Automated verification and quality engineering](automated-verification.md) – candidate methods, tools and experiment ideas; no adoption decision implied.
+
 ## Quality Priority
 
 **Clarified by the project owner on 2026-11-01.** The simulation should be easy to understand, trace, and manage. Technical sophistication or speculative resource savings do not justify hard-to-follow processing. Evaluate the time model and execution strategy against gameplay scenarios and realistic operational goals. Global ticks and lazy advancement both remain open options. The [[sources/icewars-catalog#RD-01 Context – Earlier Lazy Approach and Current Priority|source catalog]] records lessons from the earlier lazy design.
