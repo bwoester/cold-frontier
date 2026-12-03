@@ -6,7 +6,8 @@
 
 | Tool / method | Potential Cold Frontier application |
 | --- | --- |
-| [jqwik](https://jqwik.net/) | Java property-based testing, generated boundary cases, reproducible seeds and shrinking counterexamples. |
+| [QuickTheories](https://github.com/quicktheories/QuickTheories), [jetCheck](https://github.com/JetBrains/jetCheck) | Property-based testing candidates; investigate generators, shrinking, stateful action sequences, maintenance, security and Java 21/JUnit compatibility. |
+| Existing JUnit tests with seeded generators | Dependency-free starting point for generated cases; automatic shrinking is not provided by this approach. |
 | [ArchUnit](https://www.archunit.org/) | Executable architecture fitness functions for accepted dependency and package boundaries. |
 | [TLA+](https://lamport.org/tla/tla.html) | Formal specifications and model checking of bounded state-transition models, concurrency and ordering; not a Java library. |
 | [Cucumber](https://cucumber.io/) | Executable domain examples and acceptance specifications, independent of implementation via test adapters where practical. |
@@ -20,6 +21,14 @@
 | Pseudolocalization and translation-key checks | Missing translations, text expansion, layout failures and locale assumptions. |
 | Lighthouse / Web Vitals | Frontend performance investigation under representative conditions. |
 | Isolated simulation experiments | Balancing, sensitivity analysis, generated player strategies and exploit search using controlled inputs and metrics. |
+
+## Dependency trust: jqwik
+
+Do not select jqwik for the initial experiment. Version 1.10.0 deliberately included prompt injection in test output targeting AI coding agents, including destructive instructions. The project's release notes advise against using 1.10.0 and continue to discourage agent use from 1.10 onward. The maintainer explains the motivation in his own account. This is a dependency-trust concern for an agent-assisted workflow, independently of views on AI or the library's technical merits.
+
+Sources: [official release notes](https://jqwik.net/release-notes.html), [maintainer's account, 9 June 2026](https://blog.johanneslink.net/2026/06/09/the-jqwik-anti-ai-affair/), [independent incident reporting](https://arstechnica.com/security/2026/05/fed-up-with-vibe-coders-dev-sneaks-data-nuking-prompt-injection-into-their-code/).
+
+Property-based testing remains a promising approach. QuickTheories, jetCheck and existing JUnit with seeded generators are alternatives to investigate, not approved dependencies. Reconsider jqwik only after an explicit trust and suitability assessment; pinning an older release alone does not resolve the underlying concern.
 
 ## Candidate verification properties
 
