@@ -1,0 +1,71 @@
+# Agent-assisted development and game design
+
+**Status: Idea / exploration.** This is a catalogue of possible responsibilities, not an agreed roadmap, architecture, tool selection, or commitment to implement agents. Roles can be combined, invoked manually, or implemented without AI.
+
+## Motivation
+
+Preserve creative ideas and decision rationale, reduce repetitive knowledge maintenance, and improve independent quality assurance so that human attention can focus on game design and consequential decisions.
+
+## Candidate roles
+
+| Role | Potential responsibility |
+| --- | --- |
+| Creative Game Designer | Develop novel mechanics, combine existing ideas, explore strategic depth and emergent gameplay. |
+| Creative Director / Narrative and Humor Designer | Preserve Cold Frontier's identity, IceWars-inspired satire, advisor personalities and tone; evaluate creative proposals. |
+| Idea Curator | Extract ideas from discussions, consolidate duplicates, group and link related or competing concepts, retain sources and revisit conditions. Surface ideas when mechanics mature or observed problems make them relevant. |
+| Game Balancing Agent | Design reproducible simulation experiments, assess progression, fairness, economic stability, sensitivity and strategy diversity. |
+| Game Exploit Hunter | Independently search for unintended advantages from legal action sequences, rule interactions, rounding or economic loops; provide reproducible scenarios. Distinguish legitimate strategies from exploits. |
+| Decision Agent | Challenge assumptions, compare alternatives, record rationale, decisive examples, accepted disadvantages and reconsideration conditions; check later proposals against prior reasoning. |
+| Requirements Reviewer | Detect ambiguity, missing rules, contradictions, implicit decisions and missing examples. |
+| Project Consistency Agent | Cross-check requirements, issues, ADRs, tests and implementation; propose updates, identify obsolete documents or issues and missing links. Never assume code automatically overrides requirements. |
+| Implementation Agent | Plan, implement and test scoped work and prepare a reviewable PR. |
+| Code Reviewer | Detect defects, maintenance risks and unnecessary complexity. |
+| Domain Reviewer | Check implementation against accepted gameplay rules and scenarios. |
+| Mathematical Reviewer | Challenge equations, units, numerical accuracy, time semantics and invariants; seek counterexamples. |
+| Test Reviewer | Assess test adequacy, assertions and missing boundary cases. |
+| Architecture Reviewer | Check accepted ADRs, dependencies and quality goals. |
+| Security Reviewer | Examine authorization, request integrity, concurrency, dependencies, infrastructure and CI/agent permissions. Distinct from gameplay exploit discovery. |
+| Performance Reviewer | Analyze complexity, resource use and realistic workloads. |
+| UI Designer / Design Researcher | Explore visual identity, layouts, typography, colors, components and useful principles from other games and applications. |
+| Design System Agent | Curate reusable components, design tokens and interaction conventions; detect unnecessary variants and design drift. |
+| UX Designer / Reviewer | Develop and evaluate information architecture, player workflows, discoverability, feedback and cognitive load, including real browser interaction. |
+| Visual QA Agent | Examine rendered UI and visual regressions across relevant states. |
+| Accessibility Reviewer | Examine keyboard interaction, focus, contrast, semantics and screen-reader access. |
+| Responsive Design Reviewer | Evaluate layouts, interaction and information priorities across devices and input methods. |
+| Internationalization Reviewer / Localization Agent | Check translation readiness, locale formats, pluralization and text expansion; preserve terminology, character voice and humor through culturally appropriate translations. |
+| Frontend Architecture Reviewer | Assess component boundaries, state management, dependencies and maintainability. |
+
+## Creative and knowledge workflows
+
+A curated idea pool is not an implementation backlog. Candidate entries could retain the idea, intended player experience, origin, dependencies, synergies, conflicts, risks and conditions for revisiting it. Unselected ideas need not become issues. Do not silently discard or promote ideas into requirements.
+
+A creative guide could capture positive and negative examples of mechanics, humor and tone, character profiles, and feedback explaining why a proposal fits or does not fit. Separate divergent idea generation from critical evaluation. Whether agents can deliver distinctive, funny and useful ideas remains an experimental question; compare outputs and assess them with human judgment.
+
+Decision rationale should remain in relevant issues or ADRs, consistent with [repository guidelines](../AGENTS.md). Preserve the scenarios that motivated decisions, where useful as executable tests. When reconsidering a decision, ask what changed and whether old counterexamples still apply. Avoid both accidental oscillation and rigid adherence to flawed decisions.
+
+## Candidate triggers and integration
+
+- Manual invocation for creative exploration, deep audits and implementation plans.
+- Issue or decision updates for requirements and knowledge consistency.
+- PR creation/update for independent reviews and deterministic checks; merges for issue/documentation reconciliation.
+- Scheduled audits for broader consistency, exploit discovery, balancing or idea rediscovery.
+- Potential implementation routes: existing review features, CI jobs with model calls, GitHub Actions or agentic workflows, or external services where genuinely necessary. Availability, cost and suitability are not evaluated here.
+
+Prefer a small number of workflows with focused prompts over a persistent service per role. Version agent instructions, reference authoritative documentation rather than copying rules, and avoid allowing a PR to weaken its own review instructions. Human approval remains the suggested default for consequential design decisions and merges. AI findings should cite evidence and distinguish confirmed defects from hypotheses; deterministic failures can be considered for merge gates.
+
+## Frontend exploration
+
+Material Design is an inspiration candidate, not an adopted design or framework. Compare direct adoption, customized Material components, an independent design system borrowing established principles, and a fully custom game UI. Separate visual language, interaction principles and implementation technology. See [Frontend Design Vision](game-design/frontend-design-vision.md) for existing project context.
+
+Design experiments should address both efficient, information-dense colony management and the game's atmosphere and humor. Browser agents may complement, not replace, human usability and accessibility testing.
+
+## Open integration questions
+
+- Which roles deliver enough value to justify their cost, latency and maintenance? Which can be combined?
+- How can discussion content be captured with consent and appropriate access controls, without assuming agents can continuously read chats?
+- What triggers, permissions, budgets, deduplication and review criteria prevent noisy or conflicting agent outputs?
+- How should experiments and feedback be stored without duplicating authoritative project knowledge?
+- Which workflows should be advisory, which may propose changes, and which may block merges?
+- Can the simulation and UI expose safe, isolated, reproducible experiment interfaces without speculative abstractions?
+
+No agent is mandated. Evaluate individual candidates against real project problems before expanding automation. See [Automated verification and quality engineering](automated-verification.md) for complementary non-AI methods.
