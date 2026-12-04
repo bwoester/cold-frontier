@@ -1,7 +1,6 @@
 """Experiment 2: fixed external budgets. Each row is an eligible recipe pool."""
 from fractions import Fraction as F
 from itertools import permutations, product
-from statistics import median
 from time import perf_counter_ns
 
 
@@ -66,23 +65,27 @@ def check(rows, budget, expected):
 
 
 def checks():
-    check(ONE, (30,), [(3,3,3), (3,3,3), (6,6,0)])
-    check(TWO, (30,10), [(2,2,3), (2,2,5), (6,0,3)])
+    check(ONE, (30,), [(3, 3, 3), (3, 3, 3), (6, 6, 0)])
+    check(TWO, (30, 10), [(2, 2, 3), (2, 2, 5), (6, 0, 3)])
+    # Simultaneous tight resources freeze both consumers; absent supply blocks
+    # only its users. Compare exact vertices and both objectives on the same grid.
+    check([(1, 0), (0, 1)], (0, 1), [(0, 6), (0, 6), (0, 6)])
+    check([(2, 0), (0, 2)], (1, 1), [(3, 3), (3, 3), (3, 3)])
     # ID policy changes the winner when precedence changes, never on registration order.
-    xs, _ = allocate('priority', dict(enumerate(reversed(TWO))), (30,10))
-    assert xs == (1, F(1,2), 0)
+    xs, _ = allocate('priority', dict(enumerate(reversed(TWO))), (30, 10))
+    assert xs == (1, F(1, 2), 0)
     # Acyclic fork: supplier commits 6/h independent of consumers, each needs 6/h.
     # Topological propagation is valid; giving each sibling a private 6/h is not.
-    assert allocate('joint', {0:(6,), 1:(6,)}, (6,))[0] == (F(1,2),)*2
+    assert allocate('joint', {0:(6,), 1:(6,)}, (6,))[0] == (F(1, 2),)*2
     # Disjoint budgets factor, even if a common slack energy row (max draw 12) is included.
-    full = allocate('joint', {0:(6,0,5), 1:(0,6,7)}, (3,6,12))[0]
-    split = tuple(allocate('joint', {0:(6,)}, (b,))[0][0] for b in (3,6))
-    assert full == split == (F(1,2), 1)
+    full = allocate('joint', {0:(6, 0, 5), 1:(0, 6, 7)}, (3, 6, 12))[0]
+    split = tuple(allocate('joint', {0:(6,)}, (b,))[0][0] for b in (3, 6))
+    assert full == split == (F(1, 2), 1)
     # Eligibility fixed before allocation: one fully staffed, paid 10/h contributor
     # joins one of 20/h in the SAME recipe; a 50/h unpaid contributor adds nothing.
-    capacity = sum(rate for rate, crew, paid in [(10,True,True),(20,True,True),
-                   (50,True,False),(10,False,True)] if crew and paid)
-    assert allocate('joint', {0:(capacity,), 1:(30,)}, (30,))[0] == (F(1,2),)*2
+    capacity = sum(rate for rate, crew, paid in [(10, True, True), (20, True, True),
+                   (50, True, False), (10, False, True)] if crew and paid)
+    assert allocate('joint', {0:(capacity,), 1:(30,)}, (30,))[0] == (F(1, 2),)*2
 
 
 def benchmark():
@@ -94,14 +97,13 @@ def benchmark():
             for m in METHODS[rep % 3:] + METHODS[:rep % 3]:
                 start = perf_counter_ns()
                 for _ in range(20):
-                    xs, rounds = allocate(m, requests, budget)
+                    xs, _ = allocate(m, requests, budget)
                 us = (perf_counter_ns()-start)/20000
                 if rep:
                     samples[m].append(us)
-                assert all(u <= b for u,b in zip(draw(list(requests.values()), xs), budget))
+                assert all(u <= b for u, b in zip(draw(list(requests.values()), xs), budget))
         for m, values in samples.items():
-            print(n, m, 'us/solve median, min, max:', *(round(v,1) for v in
-                  (median(values), min(values), max(values))))
+            print('samples', n, m, *(round(v, 2) for v in values))
 
 
 if __name__ == '__main__':

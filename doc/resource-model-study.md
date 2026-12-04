@@ -1,8 +1,8 @@
 # Planetary economy · Mathematical reference study for #95
 
-**Mathematical study and first offline experiment.** When can someone drink, spend a package, start a machine or lose a warehouse of goods? This study defines those observations on one game-time trajectory. The accepted whole-unit economy (A) and the proposed mixed economy (D) share pooled work, effective-time actions and binary building functions. They can give different answers even when total production agrees. B and C isolate the effects of fractional stock and continuous input withdrawal. [Owner’s assignment](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7404371531) · [Approved source audit](https://github.com/bwoester/cold-frontier/blob/edf4f817ba5bfd3dc7d6f708f7fce36ef26397bc/doc/resource-model-study.md)
+**Mathematical study and offline experiments.** When can someone drink, spend a package, start a machine or lose a warehouse of goods? This study defines those observations on one game-time trajectory. The accepted whole-unit economy (A) and the proposed mixed economy (D) share pooled work, effective-time actions and binary building functions. They can give different answers even when total production agrees. B and C isolate the effects of fractional stock and continuous input withdrawal. [Owner’s assignment](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7404371531) · [Approved source audit](https://github.com/bwoester/cold-frontier/blob/edf4f817ba5bfd3dc7d6f708f7fce36ef26397bc/doc/resource-model-study.md)
 
-Three results guide the comparison. Successive funded operations admit an exact count on intervals where every intermediate claim is accounted for. Independent branches can advance separately while their constraints and decisions factor. Where utilities feed each other, even a unique answer to an allocation objective can authorize a production chain that cannot start. The study gives a sufficient batching test, a decomposition test and startup witnesses below. All numerical examples use fixture values unless a source identifies a gameplay rate. [State and accounting](#state-rates-and-accounting) · [Decomposition and startup](#allocation-decomposition-and-causal-startup) · [Batching](#batching-successive-operations) · [Verification](#reproducible-verification-protocol) · [First offline experiment](#first-offline-experiment)
+Three results guide the comparison. Successive funded operations admit an exact count on intervals where every intermediate claim is accounted for. Independent branches can advance separately while their constraints and decisions factor. Where utilities feed each other, even a unique answer to an allocation objective can authorize a production chain that cannot start. The study gives a sufficient batching test, a decomposition test and startup witnesses below. All numerical examples use fixture values unless a source identifies a gameplay rate. [State and accounting](#state-rates-and-accounting) · [Decomposition and startup](#allocation-decomposition-and-causal-startup) · [Batching](#batching-successive-operations) · [Verification](#reproducible-verification-protocol) · [First offline experiment](#first-offline-experiment) · [Second offline experiment](#second-offline-experiment)
 
 ## Gameplay requirements and model status
 
@@ -295,7 +295,7 @@ The published instrumented one-hour baseline at 10,000 iron/h counted 10,001 pha
 
 ### First offline experiments after authorization
 
-The owner approved the isolated A experiment in row 1. Rows 2 and 3 require a further review. Open gameplay choices affect which results can be interpreted as predictions for the game. They can usually be held fixed or varied explicitly in an offline comparison.
+The owner approved the isolated A experiment and the competing-input and causal-startup experiment in rows 1 and 2. Row 3 requires a further review. Open gameplay choices affect which results can be interpreted as predictions for the game. They can usually be held fixed or varied explicitly in an offline comparison.
 
 | Sequence | Conditions needed for the comparison | Independent checks |
 | --- | --- | --- |
@@ -370,6 +370,75 @@ done
 
 Expanded records are the observation contract of this comparison. The owner favors history that explains consequential changes at their effective times and accounts for actual movements. Equivalent histories across partitions can have different physical record counts. The measured linear output work applies to the expanded contract alone. Further investigation of interval history belongs in [#78](https://github.com/bwoester/cold-frontier/issues/78#issuecomment-7411632614).
 
+## Second offline experiment
+
+**Question.** Which recipe gets the next unit of scarce supply, and can the source of that supply actually run? First hold supply and eligibility fixed. Then make energy depend on cooling water and test what can start. Both comparisons use exact arithmetic. The continuous work fractions are a D fixture with discrete ingredients funded as needed. Whole crews and upkeep determine which capacity contributes to a recipe pool before work is allocated. Neither the residual-sharing rule nor the running-history convention has been adopted. [Assignment](https://github.com/bwoester/cold-frontier/pull/100#issuecomment-7413099045) · [Allocation](https://github.com/bwoester/cold-frontier/issues/47) · [Staffing](https://github.com/bwoester/cold-frontier/issues/48) · [Upkeep](https://github.com/bwoester/cold-frontier/issues/53) · [Recovery](https://github.com/bwoester/cold-frontier/issues/96)
+
+### Fixed external budgets
+
+The compared rules have identical inputs. Independent shares split each resource in proportion to full requests and run each pool at the smallest fraction it received. Joint progressive filling raises all active work fractions equally until a resource binds or a pool reaches one. It freezes every pool drawing a newly exhausted resource and continues with the others. Stable priority serves pools in ascending recipe ID, taking the greatest feasible fraction for each. The independent-shares rule spends only what a pool can actually use.
+
+| Supply per hour | Rule | Work fractions in ID order | Supply actually used per hour | Unused per hour | Starved pools |
+| --- | --- | --- | --- | --- | ---: |
+| 30 energy | Shares or joint | ½, ½, ½ | 5 + 10 + 15 energy | 0 | 0 |
+| 30 energy | Priority | 1, 1, 0 | 10 + 20 + 0 energy | 0 | 1 |
+| 30 energy, 10 water | Shares | ⅓, ⅓, ½ | 70/3 energy, 10 water | 20/3 energy | 0 |
+| 30 energy, 10 water | Joint | ⅓, ⅓, ⅚ | 30 energy, 10 water | 0 | 0 |
+| 30 energy, 10 water | Priority | 1, 0, ½ | 30 energy, 10 water | 0 | 1 |
+
+Starvation here means zero work for an eligible pool for as long as these budgets persist. In the two-input case the ID order is steel, chemicals, mine. Only the mine can use the energy left after both water users reach ⅓. Reversing the *priority* serves the mine fully and chemicals halfway, leaving steel idle. Permuting registration order with IDs held fixed gives identical results for all six permutations. Joint filling freezes simultaneous ties together. The minimum work fraction, together with the other sorted fractions in the table, distinguishes fair sharing from maximizing resource use alone.
+
+Of the 343 possible triples on the sixths grid, 180 and 102 respectively are feasible. Independent enumeration recovers both the unique lexicographic max-min solution and the strict-priority solution on each grid. The continuous bounds are 30/60 = ½ and 10/30 = ⅓ for the least-served pool. Both are attained, and in the second case the remaining energy bounds mine utilization at ⅚. These bounds close the gap between grid points for these fixtures. [Requests and derivation](#allocation-decomposition-and-causal-startup) · [Executable allocation checks](game-design/tools/experiment_allocation.py)
+
+**Decomposition.** A fixed upstream source of 6/h feeding two recipes that each request 6/h can be solved first. Its two consumers share one budget and jointly receive 3/h each. Solving each consumer with its own copy would authorize 12/h in an acyclic network. In the disjoint-budget check, individual limits give fractions (½, 1). A common energy supply of 12/h cannot bind below those rates because even both full draws sum to 12/h. Separate and joint calculations agree. Recheck the bound when capacity, budget or eligibility changes. Two paid, staffed contributors of 10 and 20/h make one 30/h request. Unstaffed and unpaid contributors add zero. These comparisons assign neither crews nor restart permissions.
+
+### Causal startup and release
+
+Both utility stores have positive, nonbinding capacity unless the fixture specifies zero. Rates below use units per hour. Withdraw actual drinking water before cooling. Test ordinary coverage from the current facts. When that fails, protect the energy needed for current demand and split residual energy in proportion to unmet waterworks and steel requests. Return to ordinary shares within a support layer once they cover drinking. Each layer budgets solar plus the *last justified total* plant output. Only the settled rates accrue work. [Water priority](https://github.com/bwoester/cold-frontier/issues/30) · [Finite support witness](#a-water-cooled-power-plant) · [Executable causal checks](game-design/tools/experiment_startup.py)
+
+| Empty-buffer opening | Static balance permits | Supported result |
+| --- | --- | --- |
+| No independent supply or residents | Full power and water, leaving 10 energy and 8 water/h | No first input. Both pools stay idle. |
+| Solar 2, resident demand 4, no steel | Full service of 4 and full cooling | Waterworks makes 2. Residents drink both, leaving zero for cooling. |
+| Solar 4, demand 2, steel requests 20 | Full service and full power | Ordinary cold sharing produces 4/3 water. With protection, successive justified water rates are 18/7, 68/21, 344/63 and 8. The corresponding plant outputs are 40/7, 260/21, 20 and 20. The settled hourly account has 24 energy in, 8 to water and 16 to steel. Of 8 water, 2 go to residents and 2 to cooling, leaving 4. |
+| Same, water capacity zero | Produced water can be lost | All 4/3 ordinary water spills. Residents and cooling receive zero. Earlier running evidence cannot sustain the plant through this change. |
+
+What the colony does with residual energy matters. Giving exactly 2 to water and the other 2 to steel supplies residents but leaves no cooling. The four-layer witness instead shares residuals and can grow the supported flow. Crediting the sum of all layer outputs would create energy. An insufficient ordinary trial requests protection even if every supported allocation still falls short. That request grants no extra supply. Protection can find a reachable outcome unavailable to a cold ordinary trial. Repeating that ordinary trial at the opening still yields 4/3. Calling the trial never establishes a history of elapsed work.
+
+**Continuation hypothesis.** In the running variant, a pool that actually ran at full power over the preceding positive interval may propose that same power at an empty-buffer boundary if it remains eligible. Verify all gross claims and resident priority on the new right-hand interval. A failed trial must seek fresh support. The fresh variant always seeks independent support. In these fixtures the other prerequisites are fixed, so previous plant power suffices as evidence. With solar 4 and zero stocks, cold ordinary service is 4/3, and protection remains necessary at the instant. With established full power, ordinary service covers 2 immediately and protection can release. Whether a same-instant protected startup alone should qualify as established operation remains open.
+
+**Elapsed paths.** The following hand calendars supply independent integrals and expected protection flags for every caller endpoint. Work accrues between effective times. The stock-depletion check solves the first actual depletion time from the remaining stock and deficit. Resident demand is fixed at 2/h. Full energy and water accounts include production, withdrawals, drinking, cooling and export.
+
+| Path | Effective transition | End of seven days |
+| --- | --- | --- |
+| Stock covers the deficit, plant ineligible | Start with ⅔ water and solar 4. Ordinary production of 4/3 plus stock supplies both residents' units for one hour. Exactly at exhaustion, give 2 energy to water and 2 to steel. At hour 2 solar rises to 6, ordinary service reaches 2, and protection releases. | Residents drank 336. Water closes at zero. Protection was needed only from hour 1 to hour 2. |
+| Remove seed, fresh support | Start with 1 water and solar 4. Stock supports cooling, full power runs for one hour, and stock grows to 5. Export all 5 and disconnect solar at hour 1. Both stores are now empty. | No independent first input remains. Total drinking is 2. The remaining 334 units of demand go unmet. |
+| Same removal, running history | Use the same opening, elapsed production, export and empty stocks. The established plant still supplies 20. Ordinary allocation uses 20/3 for water and 40/3 for steel. Drinking and cooling each take 2. | Total drinking is 336. Water accumulates at 8/3 per hour for the last 167 hours and closes at 1336/3. |
+
+Each path passed all eight regular seven-day partitions, the seeded 353-call schedule and irregular cuts including ±1 ms at both interior boundaries. The checker compares gross quantities and water stock with the piecewise integrals at every endpoint, including the direct weekly call. Scaled integer accounts give zero balance and timing error on this grid. Repeated calls and JSON restore before, at and after seed removal preserve the committed rates, running evidence and event position. Neither convention waits a technical tick. Where a finite certificate has not been exhibited, reachability remains unresolved. In particular, repeated half-distance updates approach 1 without attaining the binary threshold in any finite step. A policy that switches all load to the currently idle route can alternate forever when recomputed simultaneously. A four-layer search is sufficient for the named startup witness only.
+
+### Reproduction and measured costs
+
+Run from the repository root with Python assertions enabled. Both commands include the correctness checks. Omitting `--benchmark` skips timing.
+
+```sh
+timeout 60s python3 -B doc/game-design/tools/experiment_allocation.py --benchmark
+timeout 90s python3 -B doc/game-design/tools/experiment_startup.py --benchmark
+```
+
+Microseconds per fixed-budget solve, median (minimum–maximum). Each of five timed samples averages 20 solves after one warmup sample, rotating method order. The two-input portfolio repeats the three demand profiles as distinct recipe IDs. The energy budget is 10 times the pool count and the integer water budget is its floor after division by three. The measurements include stable key ordering and rational arithmetic. The checks run outside the timed allocation loop. CPython 3.12.14, Linux 6.18.64 x86-64, AMD EPYC 9V74, two-CPU quota, 8 GiB limit. [Five measured samples per case](game-design/tools/allocation-startup-samples.txt)
+
+| Eligible recipe pools | Independent shares | Joint filling | Stable priority |
+| ---: | ---: | ---: | ---: |
+| 3 | 4.6 (4.4–7.4) | 23.7 (19.1–68.2) | 12.9 (11.1–16.3) |
+| 25 | 18.1 (17.8–25.7) | 71.8 (70.6–84.7) | 99.2 (92.8–144.4) |
+| 75 | 53.5 (50.0–69.9) | 201.5 (177.1–227.8) | 278.5 (264.6–303.1) |
+| 125 | 87.5 (82.4–96.5) | 310.5 (297.0–335.6) | 487.0 (451.1–548.3) |
+
+Independent shares need one budget pass and one application pass. Joint filling takes two rounds on these two-resource portfolios. Each round visits active rows to find slopes and freeze constrained pools. Priority visits each pool once in ID order. A round and a pool visit have different costs. At solar 4 with steel, a cold decision uses one ordinary layer plus four protected layers, median 49.9 (48.3–50.6) µs. The established decision uses one ordinary layer, 7.1 (6.9–7.4) µs. Each sample averages 500 decisions, with one warmup sample and five timed samples per case. The cases answer different economic questions. The 25/75/125 sizes exercise the group-count axis from #43. Instance counts, regrouping buildings, large feedback networks, changing crews, mixed bills, population dynamics and persistence are outside the timed work. [Sizing context](https://github.com/bwoester/cold-frontier/issues/43)
+
+**Design implication.** A stable order is easy to explain but can indefinitely starve an eligible recipe. Progressive filling uses otherwise stranded supply in the tested fork. Neither resolves how an empty circulation starts. Providing an independent cooling source or removing the cooling dependency could simplify startup, but would change which colonies can run without imports. The paired removal result makes that choice visible to players even with exact calculations. The flow comparisons measure alternative sharing rules within D. Experiment 1's batched A remains the whole-unit comparator for a future like-for-like evaluation.
+
 ## Owner decisions and verification before adoption
 
 1. **Resident experience.** Choose what counts as current coverage between whole claims and when marginal supply permits growth. Specify a viable population, guaranteed independent service and storage, integer thresholds and housing-loss scope. The 15/30-minute drinking timeline and the population approaching 100 give observable decisions for both survival and industrial recovery.
@@ -383,4 +452,4 @@ If a later review adopts a change, version the rules at a settled effective time
 
 The prefix formula establishes exact batching on stretches with certified funding, rates and intermediate claims. A competing order or capacity change ends that certificate unless its effect at every relevant prefix can also be recovered. **A with exact batching is a serious performance comparator for D** because it can reduce arithmetic work while retaining whole-unit availability. In the isolated seven-day experiment, both A paths reproduced every expected posting and event. With one call for the week, median elapsed time fell from 205.4 ms to 100.0 ms with batching. With one call per second, it rose from 464.3 ms to 917.5 ms. Most one-second calls occur between completions, where individual settlement only has to carry forward the funded work. Batching pays for a prefix evaluation on each of those calls. The benefit in this fixture depends on how much work each call can combine. A cheap check for a span with no crossing, or choosing individual settlement for short spans, could change that trade-off. Both optimizations remain unmeasured.
 
-Static feasibility bounds possible rates. A finite support witness establishes one attainable startup under its stated priorities and continuation convention. Neither result supplies a unique causal allocation for a general colony. The completed seven-day checks cover isolated formulas and settlement of a single constant-rate recipe pool. The coupled seven-day experiment and a measured A/D performance comparison remain outstanding.
+Static feasibility bounds possible rates. A finite support witness establishes one attainable startup under its stated priorities and continuation convention. Neither result supplies a unique causal allocation for a general colony. The completed seven-day checks cover isolated formulas, one whole-unit pool and three constant-demand paths with depletion or seed removal. The coupled seven-day experiment and a measured A/D performance comparison remain outstanding.

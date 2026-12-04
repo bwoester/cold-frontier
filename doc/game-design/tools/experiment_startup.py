@@ -62,38 +62,38 @@ def settle(solar, demand, steel, history=0, water_store=True):
 def startup_checks():
     # Static full-rate witness with zero solar or 2 solar is inward at both stores.
     # Neither balance proves these rates are reachable from empty buffers.
-    for solar, demand in [(0,0), (2,4)]:
+    for solar, demand in [(0, 0), (2, 4)]:
         assert solar+20 >= 10 and 10 >= demand+2
         _, rows = settle(solar, demand, 0)
-        assert rows == [Flow(solar, 0, solar, 0, min(demand,solar))]
-    assert trial(4,2,20,False) == [Flow(4,0,F(4,3),F(8,3),F(4,3))]
-    protected, rows = settle(4,2,20)
+        assert rows == [Flow(solar, 0, solar, 0, min(demand, solar))]
+    assert trial(4, 2, 20, False) == [Flow(4, 0, F(4, 3), F(8, 3), F(4, 3))]
+    protected, rows = settle(4, 2, 20)
     # Reserve only until ORDINARY sharing covers drinking demand; after that
     # distribute the whole supported budget in the ordinary one-to-two ratio.
     assert protected
-    assert [(r.water,r.power) for r in rows] == [
-        (F(18,7),F(40,7)), (F(68,21),F(260,21)), (F(344,63),20), (8,20)]
-    assert rows[-1] == Flow(4,20,8,16,2)
+    assert [(r.water, r.power) for r in rows] == [
+        (F(18, 7), F(40, 7)), (F(68, 21), F(260, 21)), (F(344, 63), 20), (8, 20)]
+    assert rows[-1] == Flow(4, 20, 8, 16, 2)
     assert all(r.drink == 2 and r.drink + r.cooling <= r.water for r in rows)
     # Same settled facts, same ordinary trial, despite a successful protected trial.
-    assert settle(4,2,20) == (protected, rows)
-    assert settle(4,2,20,history=20) == (False, [rows[-1]])
+    assert settle(4, 2, 20) == (protected, rows)
+    assert settle(4, 2, 20, history=20) == (False, [rows[-1]])
     # No feasible critical route through a missing store. Ordinary production spills.
-    dry = settle(4,2,20,water_store=False)[1][-1]
-    assert dry == Flow(4,0,F(4,3),F(8,3),0)
-    assert dry.water - dry.drink - dry.cooling == F(4,3)
-    assert settle(4,2,20,history=20,water_store=False)[1][-1] == dry
+    dry = settle(4, 2, 20, water_store=False)[1][-1]
+    assert dry == Flow(4, 0, F(4, 3), F(8, 3), 0)
+    assert dry.water - dry.drink - dry.cooling == F(4, 3)
+    assert settle(4, 2, 20, history=20, water_store=False)[1][-1] == dry
     # An alternative residual policy pays exactly 2 to water and 2 to steel.
     alternative = without_plant(4, 0)
-    assert alternative == Flow(4,0,2,2,2) and alternative.water-alternative.drink == 0
+    assert alternative == Flow(4, 0, 2, 2, 2) and alternative.water-alternative.drink == 0
     # Monotone convergence need not yield finite enabling. A nonmonotone
     # simultaneous best response can even alternate (both choose the empty path).
     x = F(0)
-    for k in range(1,21):
+    for k in range(1, 21):
         x = (1+x)/2
-        assert x == 1-F(1,2**k) < 1
+        assert x == 1-F(1, 2**k) < 1
     x = 0
-    for k in range(1,21):
+    for k in range(1, 21):
         x = 1-x
         assert x == k%2
     print('cold, protected, established and zero-capacity certificates passed')
@@ -121,9 +121,9 @@ class Account:
 
 def without_plant(solar, stock):
     """Plant ineligible. Protect the current shortfall, then give residual energy to steel."""
-    ordinary = min(10, F(solar,3))
+    ordinary = min(10, F(solar, 3))
     water = min(2, solar) if stock == 0 and ordinary < 2 else ordinary
-    return Flow(solar, 0, water, solar-water, 2 if stock else min(2,water))
+    return Flow(solar, 0, water, solar-water, 2 if stock else min(2, water))
 
 
 class Path:
@@ -134,12 +134,12 @@ class Path:
         if saved is not None:
             state, rates = json.loads(saved)
             self.s = Account(**state)
-            self.set_rate(Flow(*(F(v,3) for v in rates)))
+            self.set_rate(Flow(*(F(v, 3) for v in rates)))
             return
         self.s = Account()
         if case == 'seed removal':
             # Stock can fund full cooling. The resulting net water rate is positive.
-            self.set_rate(layer(4,20,2,20,False))
+            self.set_rate(layer(4, 20, 2, 20, False))
         else:
             self.s.stock = 2*SCALE//3
             self.set_rate(without_plant(4, self.s.stock))
@@ -151,7 +151,7 @@ class Path:
         self.rate = flow
         rates = (*flow, flow.cooling)
         self.units = tuple(int(3*v) for v in rates)
-        assert all(u == 3*v for u,v in zip(self.units, rates))
+        assert all(u == 3*v for u, v in zip(self.units, rates))
 
     def advance(self, end):
         s = self.s
@@ -168,7 +168,7 @@ class Path:
             elif self.case == 'stock' and s.event == 1:
                 stop = min(end, 2*HOUR)
             dt = stop-s.time
-            solar,power,water,steel,drink,cooling = self.units
+            solar, power, water, steel, drink, cooling = self.units
             s.solar += solar*dt
             s.power += power*dt
             s.made += water*dt
@@ -183,7 +183,7 @@ class Path:
                 s.exported = s.stock  # authorized draw empties the buffer as solar disconnects
                 s.stock = 0
                 prior = s.prior_power if self.continuation else 0
-                s.protected, rows = settle(0,2,20,prior)
+                s.protected, rows = settle(0, 2, 20, prior)
                 self.set_rate(rows[-1])
                 s.event = 1
             elif self.case == 'stock' and s.event == 0 and s.stock == 0:
@@ -197,18 +197,18 @@ class Path:
 
 
 def elapsed_checks():
-    for case, continuation in [('stock',False), ('seed removal',False), ('seed removal',True)]:
+    for case, continuation in [('stock', False), ('seed removal', False), ('seed removal', True)]:
         for name, targets in week_targets():
             if name == 'boundary':
-                targets = sorted(set(targets) | {h*HOUR+d for h in (1,2) for d in (-1,0,1)})
+                targets = sorted(set(targets) | {h*HOUR+d for h in (1, 2) for d in (-1, 0, 1)})
             path = Path(case, continuation)
             for t in targets:
                 path.advance(t)
                 s = path.s
-                a = min(t,HOUR)
+                a = min(t, HOUR)
                 b = t-a
                 if case == 'stock':
-                    c = max(0,t-2*HOUR)
+                    c = max(0, t-2*HOUR)
                     # Integrals from the independent hand calendar; scaled stock units.
                     expected = (12*t+6*c, 0, 4*a+6*b, 8*a+6*b+6*c, 6*t, 0, 0)
                     opening = 2*SCALE//3
@@ -216,16 +216,16 @@ def elapsed_checks():
                     assert s.protected == (HOUR<=t<2*HOUR)
                 else:
                     running = b if continuation else 0
-                    expected = (12*a,60*(a+running),24*a+20*running,48*a+40*running,
-                                6*(a+running),6*(a+running),5*SCALE if t>=HOUR else 0)
+                    expected = (12*a, 60*(a+running), 24*a+20*running, 48*a+40*running,
+                                6*(a+running), 6*(a+running), 5*SCALE if t>=HOUR else 0)
                     opening = SCALE
                     assert s.prior_power == (20 if t and (t <= HOUR or continuation) else 0)
                     assert s.event == int(t>=HOUR)
                     assert s.protected == (t>=HOUR and not continuation)
-                assert (s.solar,s.power,s.made,s.steel_energy,s.drunk,s.cooling,s.exported) == expected
+                assert (s.solar, s.power, s.made, s.steel_energy, s.drunk, s.cooling, s.exported) == expected
                 assert s.solar+s.power == s.made+s.steel_energy
                 assert s.stock == opening+s.made-s.drunk-s.cooling-s.exported
-                if name == 'boundary' and t in (0,HOUR-1,HOUR,HOUR+1,2*HOUR,WEEK):
+                if name == 'boundary' and t in (0, HOUR-1, HOUR, HOUR+1, 2*HOUR, WEEK):
                     snap = path.checkpoint()
                     path.advance(t)
                     assert path.checkpoint() == snap
@@ -240,9 +240,7 @@ if __name__ == '__main__':
     elapsed_checks()
     import sys
     if sys.argv[1:] == ['--benchmark']:
-        from statistics import median
         from timeit import repeat
-        for label, args in [('cold', (4,2,20)), ('running', (4,2,20,20))]:
+        for label, args in [('cold', (4, 2, 20)), ('running', (4, 2, 20, 20))]:
             samples = repeat(lambda: settle(*args), repeat=6, number=500)[1:]
-            print(label, 'us/settlement median, min, max:', *(round(x*2000,1)
-                  for x in (median(samples), min(samples), max(samples))))
+            print('samples', 3, label, *(round(v*2000, 2) for v in samples))
