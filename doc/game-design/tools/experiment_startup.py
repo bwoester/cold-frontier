@@ -44,10 +44,11 @@ def trial(solar, demand, steel, protected, prior_power=0, water_store=True):
         if row.power == supported:
             return layers
         if row.power < supported:
-            # Previously established full power cannot be maintained on these terms.
-            if prior_power:
+            # No water store excludes all cooling. A reduced proposal alone cannot
+            # decide whether an established loop should instead continue partially.
+            if prior_power and not water_store:
                 return trial(solar, demand, steel, protected, 0, water_store)
-            raise ValueError('cold layers do not form an increasing support witness')
+            raise ValueError('no certificate for partial continuation in this fixture')
         supported = row.power
     raise ValueError('no finite certificate within this fixture search')
 
@@ -110,6 +111,12 @@ def startup_checks():
     partial = layer(0, 20, 5, 20, False)
     assert (partial.drink, partial.power) == (5, F(50, 3))
     assert ordinary_continuation(0, 5, 20, 20) is None
+    try:
+        settle(0, 5, 20, history=20)
+    except ValueError as exc:
+        assert 'partial continuation' in str(exc)
+    else:
+        raise AssertionError('partial support was silently settled')
     print('cold, protected, established and zero-capacity certificates passed')
 
 
