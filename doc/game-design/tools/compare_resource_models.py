@@ -47,7 +47,11 @@ class Waterworks:
             return
         assert rate in (2, 1000) and mode in ('individual A', 'batched A', 'D')
         ops = 168*rate
-        self.s = State(ice=ops, energy=(2*ops if mode != 'D' else 2*(ops+1))*HOUR, starts=1)
+        self.s = State(ice=ops+1, energy=2*(ops+1)*HOUR)
+        self.s.ice -= 1
+        self.s.starts += 1
+        if mode != 'D':
+            self.s.energy -= 2*HOUR
         if mode == 'D':
             self.cover(0, HALF if rate == 2 else FULL)
 
@@ -189,6 +193,139 @@ def checks():
             print(mode, rate, 'ten schedules and restore passed')
 
 
+MINUTE = HOUR//60
+SIX = 6*MINUTE
+
+
+class Mixed:
+    """Original energy-limited waterworks. All its funding or rate changes are on six-minute boundaries."""
+    def __init__(self, mode, interrupted, saved=None):
+        self.mode = mode
+        self.interrupted = interrupted
+        self.off = (30 if interrupted else 18)*MINUTE
+        self.s = State(ice=1) if saved is None else State(**json.loads(saved))
+        self.events = []
+        if saved is None:
+            self.try_start(0)
+
+    def sunny(self, t):
+        return t < self.off and not (self.interrupted and SIX <= t < 2*SIX)
+
+    def try_start(self, t):
+        s = self.s
+        if not s.ice or s.starts > s.completed:
+            return
+        if self.mode == 'A':
+            if s.energy < 2*HOUR:
+                return
+            s.energy -= 2*HOUR
+        elif not self.sunny(t):
+            assert s.energy == 0  # these openings have no stored alternative power
+            return
+        s.ice -= 1
+        s.starts += 1
+        self.events.append((t, 'start'))
+
+    def advance(self, end):
+        s = self.s
+        assert s.time <= end <= WEEK
+        while s.time < min(end, self.off):
+            t = min(end, (s.time//SIX+1)*SIX)
+            dt = t-s.time
+            sun = self.sunny(s.time)
+            if self.mode == 'D':
+                earned = 10*dt if sun else 0
+                work = earned//2 if s.starts > s.completed else 0
+                s.energy += earned-2*work
+                s.water += work
+                s.made += work
+                s.work += work
+            elif s.starts > s.completed:
+                s.work += 10*dt
+            if self.interrupted and t == SIX:
+                bought = s.ice >= 1
+                self.events.append((t, 'buy ice', bought))
+                s.ice -= int(bought)
+            if self.mode == 'A' and sun and t % SIX == 0:
+                s.energy += HOUR
+            assert s.work <= HOUR
+            if s.work == HOUR:
+                s.work = 0
+                s.completed += 1
+                if self.mode == 'A':
+                    s.water += HOUR
+                    s.made += HOUR
+                self.events.append((t, 'complete'))
+            if self.interrupted and t == 2*SIX:
+                s.ice += 1
+                self.events.append((t, 'delivery'))
+            if self.mode == 'D' and self.interrupted and s.starts > s.completed:
+                if t == SIX:
+                    self.events.append((t, 'pause'))
+                if t == 2*SIX:
+                    self.events.append((t, 'resume'))
+            self.try_start(t)
+            s.time = t
+        s.time = end
+        events, self.events = self.events, []
+        return s.observe(), events
+
+
+def mixed_checks():
+    for interrupted in (False, True):
+        for mode in ('A', 'D'):
+            start_a = (18 if interrupted else 12)*MINUTE
+            off = (30 if interrupted else 18)*MINUTE
+            if mode == 'A':
+                rows = [(start_a, 'start'), (start_a+SIX, 'complete')]
+            else:
+                finish = (18 if interrupted else 12)*MINUTE
+                rows = [(0, 'start'), (finish, 'complete')]
+                if interrupted:
+                    rows.extend([(finish, 'start'), (off, 'complete')])
+            if interrupted:
+                rows.extend([(SIX, 'buy ice', mode == 'A'), (2*SIX, 'delivery')])
+                if mode == 'D':
+                    rows.extend([(SIX, 'pause'), (2*SIX, 'resume')])
+            rows.sort(key=lambda e:e[0])  # hand order at ties is stable
+            dates = [e[0] for e in rows]
+            for name, targets in week_targets():
+                if name == 'boundary':
+                    checks = {t+d for t in (0, SIX, 2*SIX, 15*MINUTE, 3*SIX, 4*SIX, off)
+                              for d in (-1, 0, 1) if t+d >= 0}
+                    targets = sorted(set(targets) | checks) + [WEEK]
+                pool = Mixed(mode, interrupted)
+                pos = 0
+                for t in targets:
+                    actual, events = pool.advance(t)
+                    dt = min(t, off)
+                    if interrupted:
+                        dt -= min(SIX, max(0,t-SIX))
+                    energy_in = 10*dt
+                    if mode == 'A':
+                        starts = int(t >= start_a)
+                        worked = 10*min(SIX,max(0,t-start_a))
+                        made = (worked//HOUR)*HOUR
+                        energy = (energy_in//HOUR-2*starts)*HOUR
+                    else:
+                        starts = 1+int(interrupted and t >= 3*SIX)
+                        worked = min(energy_in//2, (1+int(interrupted))*HOUR)
+                        made = worked
+                        energy = energy_in-2*worked
+                    ice = 1+int(interrupted and t >= 2*SIX)-starts-int(interrupted and mode == 'A' and t >= SIX)
+                    want = (t, ice, energy, made, worked%HOUR, starts, worked//HOUR,
+                            made, 0, 0, 0, 0, UNKNOWN)
+                    stop = bisect_right(dates,t)
+                    assert actual == want and events == rows[pos:stop], (name, mode, interrupted, t)
+                    pos = stop
+                    if name == 'boundary' and t in checks:
+                        assert pool.advance(t) == (actual, [])
+                        pool = Mixed(mode, interrupted, json.dumps(vars(pool.s)))
+                        assert pool.advance(t) == (actual, [])
+                assert pos == len(rows) and actual[0] == WEEK
+            print(mode, 'mixed interruption', interrupted, 'hand calendar and restore passed')
+
+
 def timed(mode, rate, targets):
     begin = perf_counter()
     pool = Waterworks(mode, rate)
@@ -234,3 +371,4 @@ if __name__ == '__main__':
         benchmark()
     else:
         checks()
+        mixed_checks()
