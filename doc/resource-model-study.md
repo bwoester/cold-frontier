@@ -2,7 +2,7 @@
 
 **Mathematical study and offline experiments.** When can someone drink, spend a package, start a machine or lose a warehouse of goods? This study defines those observations on one game-time trajectory. The accepted whole-unit economy (A) and the proposed mixed economy (D) share pooled work, effective-time actions and binary building functions. They can give different answers even when total production agrees. B and C isolate the effects of fractional stock and continuous input withdrawal. [Owner’s assignment](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7404371531) · [Approved source audit](https://github.com/bwoester/cold-frontier/blob/edf4f817ba5bfd3dc7d6f708f7fce36ef26397bc/doc/resource-model-study.md)
 
-Three results guide the comparison. Successive funded operations admit an exact count on intervals where every intermediate claim is accounted for. Independent branches can advance separately while their constraints and decisions factor. Where utilities feed each other, even a unique answer to an allocation objective can authorize a production chain that cannot start. The study gives a sufficient batching test, a decomposition test and startup witnesses below. All numerical examples use fixture values unless a source identifies a gameplay rate. [State and accounting](#state-rates-and-accounting) · [Decomposition and startup](#allocation-decomposition-and-causal-startup) · [Batching](#batching-successive-operations) · [Verification](#reproducible-verification-protocol) · [First offline experiment](#first-offline-experiment) · [Second offline experiment](#second-offline-experiment)
+Three results guide the comparison. Successive funded operations admit an exact count on intervals where every intermediate claim is accounted for. Independent branches can advance separately while their constraints and decisions factor. Where utilities feed each other, even a unique answer to an allocation objective can authorize a production chain that cannot start. The study gives a sufficient batching test, a decomposition test and startup witnesses below. All numerical examples use fixture values unless a source identifies a gameplay rate. [State and accounting](#state-rates-and-accounting) · [Decomposition and startup](#allocation-decomposition-and-causal-startup) · [Batching](#batching-successive-operations) · [Verification](#reproducible-verification-protocol) · [First offline experiment](#first-offline-experiment) · [Second offline experiment](#second-offline-experiment) · [Third offline experiment](#third-offline-experiment)
 
 ## Gameplay requirements and model status
 
@@ -293,7 +293,7 @@ The published instrumented one-hour baseline at 10,000 iron/h counted 10,001 pha
 
 ### First offline experiments after authorization
 
-The owner approved the isolated A experiment and the competing-input and causal-startup experiment in rows 1 and 2. Row 3 requires a further review. Open gameplay choices affect which results can be interpreted as predictions for the game. They can usually be held fixed or varied explicitly in an offline comparison.
+The owner approved the three offline experiments below. Experiment 3 studies coupled time evolution on small supported paths. Open gameplay choices affect which results can be interpreted as predictions for the game. They can usually be held fixed or varied explicitly in an offline comparison.
 
 | Sequence | Conditions needed for the comparison | Independent checks |
 | --- | --- | --- |
@@ -457,6 +457,87 @@ Independent shares need one budget pass and one application pass. Joint filling 
 
 **Design implication.** A stable order is easy to explain but can indefinitely starve an eligible recipe. Progressive filling uses otherwise stranded supply in the tested fork. Neither resolves how an empty circulation starts. Providing an independent cooling source or removing the cooling dependency could simplify startup, but would change which colonies can run without imports. The paired removal result quantifies the service lost if a supported running loop is discarded. The flow comparisons measure alternative sharing rules within D. Experiment 1's batched A remains the whole-unit comparator for a future like-for-like evaluation.
 
+## Third offline experiment
+
+**When does a declining yield actually cost the colony a crew?** In the coupled fixture below, mine output falls below the initial demand on the mine at 6.93 h. Stored water still covers the deficit until 15.94 h. Only then does population start to fall. At 26.57 h the colony loses a whole crew and extraction falls again. These are three distinct economic events. Both a piecewise analytical calculation and a separately implemented adaptive integration reproduce them. [Experiment assignment](https://github.com/bwoester/cold-frontier/pull/101#issuecomment-7417548696) · [Owner clarification](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7417660140)
+
+### Coupled mine, drinking water and workforce
+
+Times are game hours. One unit of gross extraction supplies one unit of usable water via a fully supported process. A separate source supplies 2 water/h independently of labor and deposits. Both stores start empty, with positive nonbinding water capacity. Residents receive available water first, never accrue arrears, and request $N/50$ water/h. Housing and opening population are both 350. The deposit opens at its fixed original reference of 100. An autonomous mine and a staffed mine each contribute 5/h at reference density. Six available workers are needed for the entire extra crew. The illustrative workforce map is $\\lfloor N/50\\rfloor$. On a downward crossing the settled right-hand interval uses the smaller workforce. Fixed rates, the one-to-one conversion, the workforce map and continuous population are fixture assumptions. [Survival](https://github.com/bwoester/cold-frontier/issues/30) · [Whole crews](https://github.com/bwoester/cold-frontier/issues/48) · [Drinking demand](https://github.com/bwoester/cold-frontier/issues/74) · [Depletion](https://github.com/bwoester/cold-frontier/issues/80)
+
+Write $D$ for remaining deposit, $S$ for water stock and $k=P/100$ for the current depletion coefficient. Then $D'=-kD$ and gross available water is $s=2+kD$. Before shortage, $N=350$ and $S=100(1-e^{-t/10})-5t$. Its slope first reaches zero at $10\\log 2$, with 15.342641 water still in store. The first subsequent zero of stock starts the shortage. With $S=0$, all incoming water is drunk and $N'=-\\mu(N-50s)$, where $\\mu=\\log(2)/24$. Starting a shortage segment with deposit $d$ and population $n$, at elapsed time $u$ the solution is
+
+$$
+D=d e^{-ku},\\qquad
+N=100+(n-100)e^{-\\mu u}+50\\mu k d\\,\\frac{e^{-ku}-e^{-\\mu u}}{\\mu-k}.
+$$
+
+The tested coefficients differ from $\\mu$; the equal-coefficient limit of the quotient is $u e^{-\\mu u}$. At shortage onset the population exceeds the level the inflow supports. While inflow falls, that gap stays positive: at equality mortality would be zero while supported population is still falling. The first downward crossing of 300 therefore locates the crew loss without simulating technical ticks. The reduced $P$ applies from that effective time, using the remaining deposit and the original denominator.
+
+| Effective time | What changes | Independent observation |
+| --- | --- | --- |
+| 6.931471806 h | Mine output crosses 5/h. | Stock peaks. All current drinking demand is served. |
+| 15.9362426004004 h | Water stock reaches zero from above. | Population is still 350 and deposit is 20.318787. Shortage begins on the right. |
+| 26.5685687419403 h | Population crosses 300 downward. | Deposit is 7.016842. The extra mine loses its entire crew. Its contribution falls to zero and $k$ changes from 0.1 to 0.05/h. |
+| 168 h | The autonomous sources still operate. | Population 103.748976543, deposit 0.0059565832, stock zero. Residents requested 606.521306 and drank 435.994043. The unmet 170.527263 creates no debt. |
+
+Two balances independently check the elapsed integrals. Drinking plus closing stock equals $2t+100-D$; during this fixture's shortage, cumulative unmet demand equals $(350-N)/(50\\mu)$. The autonomous 2/h supports a limiting population of 100 under this mortality law. Whether that counts as a viable colony under S11 requires a gameplay definition and a guarantee that the independent source remains available. No allocation search is needed to run this path. In the separate zero-solar example from experiment 2, ordinary service at demand 5 would require $P/3\\ge5+P/10$, hence $P\\ge150/7>20$. A protected static balance at $P=10$ would still need an admissible support transition. The owner allows a plausible, deterministic outcome without requiring a search for a rescuing equilibrium. Partial circulation remains outside these fixtures.
+
+### Controls and player-visible alternatives
+
+| Fixture | Result and trade-off |
+| --- | --- |
+| Isolated population | Fully supported logistic growth with $H=400$, $N_0=100$ and $g=\\log(3)/24$ reaches 200 at 24 h. Integrated water demand is $192\\log(1.5)/\\log(3)$. With empty storage, fixed service 2/h and opening population 200, shortage gives $N=100+100e^{-\\mu t}$, hence 150 at day one and 100.78125 at day seven. Zero population and zero growth rate are separate constant branches. |
+| Growth at marginal supply | Start at 100 residents with 2 water/h. At hour 24 supply rises to 3/h. A continuously eligible industrial consumer takes only the residual, keeping stock empty. One comparison grows logistically up to the supported population and then holds. It reaches 150 at 36.840636 h. The other caps growth by $\\mu(150-N)$ while below the limit. Here the cap binds throughout and day seven ends at 149.21875. Both hold at equality until supply rises. A job requiring 150 residents becomes eligible only in the first case within the week. |
+| Finite and asymptotic extraction | With initial deposit 100 and rate 10/h, proportional yield leaves $100/e$ at 10 h and stays positive at any finite time. Square-root yield leaves 25 at 10 h and exhausts at 20 h. A stepped proposal delivers 10/h down to 50 units and then 5/h until hour 15. The last two laws have identifiable exhaustion events; the stepped law adds an abrupt production cut. Their different staffing and planning implications would need a design decision. |
+| Storage loss | Under proportional yield with a fixed 5/h consumer, a store opening full at 100 discards the early surplus, about 15.342641. At zero capacity all gross extraction is lost and the consumer receives zero. In both cases the mine depletes by the same gross amount. The elapsed check splits at the supply/demand crossover before applying storage limits, so a weekly net deficit cannot erase an earlier overflow. |
+| Whole versus continuous drinking | At fixed population 200, A with one claim each quarter-hour and one package earned each half-hour serves 336 whole units in a week. D with continuous 2/h supply serves the same total. At the first 15-minute observation the amounts are 0 and ½ respectively. A population response between whole claims still needs a coverage rule. A with exact batching remains the whole-unit comparator. |
+
+**Housing, staffed capacity and spending.** A second colony starts with 200 residents, housing for 400, an independent input to its staffed waterworks and 8 water/h available. Water capacity is nonbinding. Workforce is $\\lfloor N/40\\rfloor$ in this fixture. Two workers operate the waterworks; three operate a workshop with one prepaid unit requiring 48 hours of eligible work. Upkeep remains funded. Extra water stays in storage after drinking. This path distinguishes exact gameplay decisions from floating-point evaluations of population.
+
+| Hour | Settled consequence |
+| ---: | --- |
+| 0 | All five jobs are filled. Debit the only ingredient package. Population grows logistically with $g=\\log(1.5)/24$. |
+| 24 | Housing falls to 160 as population reaches 240. Population is capped at 160, leaving four workers. Release the workshop crew of three. Its paid unit retains 24 hours of work. |
+| 48 | Housing returns to 400. Population can grow again; there are still only four workers. |
+| 72 | Logistic odds have risen from 2/3 to 1 in exactly 24 h, so population reaches 200. The same unit resumes with a whole crew. |
+| 96 | A player order at the completion instant sees zero finished goods and fails. Earned output then credits one good. An order 1 ms later spends it. There is one funding debit and one completion across the week. |
+
+### Numerical accuracy, gameplay outcomes and cost
+
+Run the following commands from the repository root with standard Python and assertions enabled. The first checks isolated limits and the coupled roots. The second runs the piecewise paths and storage alternatives. The third integrates the coupled mine's differential equations independently, including guard location, then times weekly solves. [Analytical fixtures](game-design/tools/experiment_dynamics.py) · [Seven-day checks](game-design/tools/experiment_dynamics_week.py) · [Adaptive calculation](game-design/tools/experiment_dynamics_numeric.py)
+
+```sh
+timeout 30s python3 -B doc/game-design/tools/experiment_dynamics.py
+timeout 90s python3 -B doc/game-design/tools/experiment_dynamics_week.py
+timeout 120s python3 -B doc/game-design/tools/experiment_dynamics_numeric.py --partitions --benchmark
+```
+
+**Effective time.** The analytical path bisects two monotone guards and evaluates each smooth segment from its effective opening. A separate 60-digit decimal calculation checks each guard's signs at the two neighboring integer milliseconds. It places shortage between 57,370,473 and 57,370,474 ms, and crew release between 95,646,847 and 95,646,848 ms. Integration uses the continuous crossing inside that bracket. The integer observation clock determines when a caller first sees the change. The housing and purchase ties have exact symbolic or integer dates; numerical tolerances confer no authority to start work or spend a good.
+
+**Numerical comparison.** Fourth-order Runge–Kutta compares a step with two half-steps, estimates local error by their difference divided by 15 and controls step size using absolute-plus-relative scaling. It brackets a downward crossing during an accepted step and reintegrates at probes before switching equations. The bisection stopping width of $10^{-12}$ h bounds the search interval for the numerical path. Error against the mathematical crossing must be measured independently.
+
+| Local step tolerance | Accepted steps, one weekly call | Absolute population error at 168 h (residents) | Larger of the two guard errors (hours) |
+| ---: | ---: | ---: | ---: |
+| 1e-5 | 25 | 1.45e-4 | 3.84e-5 |
+| 1e-7 | 54 | 4.69e-6 | 1.25e-6 |
+| 1e-9 | 130 | 1.38e-7 | 3.30e-8 |
+| 1e-11 | 321 | 3.89e-9 | 8.75e-10 |
+| 1e-13 | 797 | 1.01e-10 | 2.25e-11 |
+
+A direct weekly endpoint can pass while an earlier stock observation fails. With local tolerance `1e-12`, the first failing schedule in the versioned check is hourly at 15 h. The numerical stock is 2.6869839847754515 versus 2.6869839851570134, beyond the study threshold $10^{-10}(1+|S|)$. Adding `--check-tolerance 1e-12` to the partition check reproduces that assertion. At `1e-13` every observed deposit, population, stock, requested amount and served amount met that threshold. Error estimates are empirical for these paths.
+
+**Partition and replay.** All eight regular schedules, the seeded 353-call schedule and the 400-call boundary schedule reached the same shortage and crew regimes at every observed time. The boundary schedule samples both sides of crossings, repeated times and exact action ties. The workshop trace, retained work and spending outcomes agree exactly. Repeating a settled time and restoring JSON state preserve the outcomes. The analytical mine can reconstruct its anchors from immutable fixture inputs; the numerical checkpoint carries state, current regime, event times and proposed step. Resuming the same numerical schedule reproduces its results, while different schedules can change floating-point values. The maximum analytical mine/workshop discrepancy across the observed prefixes was $4.55\\times10^{-13}$ in the respective native units. Incrementally summing the separate storage paths gave up to $1.50\\times10^{-10}$ units of discrepancy. With one-second calls the adaptive method accepted 604,814 steps versus 797 with one weekly call. The extra work is sensitive to whether the integrator must end a step at every caller observation.
+
+**Measured cost.** For one seven-day mine solve with both guards and closing state, the five raw samples below are milliseconds per solve. Each sample averages four fresh solves, after one warmup sample per method, with alternating order. Times include analytical root searches or adaptive integration at `1e-13`. Reference checks, persistence and per-second observation are outside the timed loop. CPython 3.12.14, Linux 6.18.64 x86-64, AMD EPYC 9V74, two-CPU quota, 8 GiB limit.
+
+| Calculation | Five samples (ms, rounded to six decimals) | Median (ms) |
+| --- | --- | ---: |
+| Piecewise formula and root searches | 0.093835, 0.083618, 0.092864, 0.086550, 0.092528 | 0.09253 |
+| Adaptive integration and root searches | 11.063408, 11.262190, 11.088615, 11.253765, 10.882246 | 11.08862 |
+
+The piecewise result depends on fixed original density, a linear shortage equation and only two endogenous changes of regime. More complex feedback need not have this form. These comparisons leave the growth rule at marginal supply, workforce mapping, resource classifications and mixed upkeep timing open. The housing fixture isolates staffing with upkeep paid throughout; upkeep retries and circular restarts remain separate cases. The timings apply to this D-style fluid fixture. A production solver, a full A/D benchmark and selection of the resource model remain later decisions.
+
 ## Owner decisions and verification before adoption
 
 1. **Resident experience.** Choose what counts as current coverage between whole claims and when marginal supply permits growth. Specify a viable population, guaranteed independent service and storage, integer thresholds and housing-loss scope. The 15/30-minute drinking timeline and the population approaching 100 give observable decisions for both survival and industrial recovery.
@@ -470,4 +551,4 @@ If a later review adopts a change, version the rules at a settled effective time
 
 The prefix formula establishes exact batching on stretches with certified funding, rates and intermediate claims. A competing order or capacity change ends that certificate unless its effect at every relevant prefix can also be recovered. **A with exact batching is a serious performance comparator for D** because it can reduce arithmetic work while retaining whole-unit availability. In the isolated seven-day experiment, both A paths reproduced every expected posting and event. With one call for the week, median elapsed time fell from 205.4 ms to 100.0 ms with batching. With one call per second, it rose from 464.3 ms to 917.5 ms. Most one-second calls occur between completions, where individual settlement only has to carry forward the funded work. Batching pays for a prefix evaluation on each of those calls. The benefit in this fixture depends on how much work each call can combine. A cheap check for a span with no crossing, or choosing individual settlement for short spans, could change that trade-off. Both optimizations remain unmeasured.
 
-Static feasibility bounds possible rates. A finite support witness establishes one attainable startup under its stated priorities and continuation convention. Neither result supplies a unique causal allocation for a general colony. The completed seven-day checks cover isolated formulas, one whole-unit pool and four fixed-demand paths including same-time release, collapse and externally supported restart. The coupled seven-day experiment and a measured A/D performance comparison remain outstanding.
+Static feasibility bounds possible rates. A finite support witness establishes one attainable startup under its stated priorities and continuation convention. Neither result supplies a unique causal allocation for a general colony. Seven-day checks now include a declining deposit feeding residents, shortage-driven whole-crew loss and a separate housing and funded-work trajectory. In the coupled mine, both analytical and numerical advancement reproduce the effective transitions across caller partitions. Resource-model selection still requires a comparison of player-visible outcomes and measured costs under comparable A and D workloads.
