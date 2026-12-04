@@ -8,7 +8,7 @@ def draw(rows, fractions):
     return tuple(sum(a * x for a, x in zip(column, fractions)) for column in zip(*rows))
 
 
-def allocate(method, requests, budget):
+def allocate(method, requests, budget, active_counts=None):
     """Return fractions in stable key order and number of allocation rounds."""
     rows = [requests[key] for key in sorted(requests)]
     fractions = [F(0)] * len(rows)
@@ -16,7 +16,7 @@ def allocate(method, requests, budget):
     if method == 'shares':
         limits = [min(1, F(b, total)) if total else 1
                   for b, total in zip(budget, map(sum, zip(*rows)))]
-        fractions = [min(s for s, a in zip(limits, row) if a) for row in rows]
+        fractions = [min((s for s, a in zip(limits, row) if a), default=1) for row in rows]
         return tuple(fractions), 1
     if method == 'priority':
         for i, row in enumerate(rows):
@@ -29,6 +29,8 @@ def allocate(method, requests, budget):
     rounds = 0
     while active:
         rounds += 1
+        if active_counts is not None:
+            active_counts.append(len(active))
         slope = tuple(map(sum, zip(*(rows[i] for i in active))))
         step = min([1 - fractions[active[0]]] +
                    [F(b, a) for b, a in zip(left, slope) if a])
@@ -71,6 +73,13 @@ def checks():
     # only its users. Compare exact vertices and both objectives on the same grid.
     check([(1, 0), (0, 1)], (0, 1), [(0, 6), (0, 6), (0, 6)])
     check([(2, 0), (0, 2)], (1, 1), [(3, 3), (3, 3), (3, 3)])
+    # Four budgets, five eligible recipes. The first two constraints bind together.
+    rows = [(6, 0, 6, 0), (0, 6, 0, 6), (0, 0, 6, 6), (0, 0, 0, 6), (0, 0, 0, 0)]
+    budget = (1, 1, 4, 9)
+    check(rows, budget, [(1, 1, 2, 3, 6), (1, 1, 3, 5, 6), (1, 1, 3, 5, 6)])
+    active_counts = []
+    _, rounds = allocate('joint', dict(enumerate(rows)), budget, active_counts)
+    assert rounds == 4 and active_counts == [5, 3, 2, 1]
     # ID policy changes the winner when precedence changes, never on registration order.
     xs, _ = allocate('priority', dict(enumerate(reversed(TWO))), (30, 10))
     assert xs == (1, F(1, 2), 0)
