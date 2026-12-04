@@ -47,15 +47,26 @@ class Records:
 
 
 class Pool:
-    def __init__(self, individual, state=None, period=3600, commands=()):
+    def __init__(self, individual, state, period=3600, commands=()):
+        """Attach fixture inputs and state. Construction has no domain effects."""
         self.individual = individual
-        self.s = state if state is not None else State()
+        self.s = state
         self.period = period
         self.commands = commands
         self.records = Records()
         self.crossings = 0
         self.prefixes = 0
-        self.start()
+
+    @classmethod
+    def settle_founding(cls, individual, state, period=3600, commands=()):
+        """First domain settlement, given founding stock and already admitted commands."""
+        assert state.cursor == 0 and not state.funded and not state.work and not state.blocked
+        pool = cls(individual, state, period, commands)
+        if commands and commands[0][0] == state.time:
+            pool.advance(state.time)  # The command boundary includes the eligible-start phase.
+        else:
+            pool.start()
+        return pool
 
     def start(self):
         s = self.s
@@ -184,7 +195,7 @@ def week_checks(spare):
         audit[-1] = (WEEK, 'blocked', 0, 2)
         ledger.pop()
     for name, targets in week_targets():
-        pools = [Pool(mode, State(ice=168000 + spare)) for mode in (True, False)]
+        pools = [Pool.settle_founding(mode, State(ice=168000 + spare)) for mode in (True, False)]
         offset = 0
         for t in targets:
             done = bisect_right(times, t)
@@ -243,6 +254,8 @@ def finite_checks():
 def boundary_checks():
     # Hand calendars: issued commands and expected ordered events in game minutes.
     cases = [
+        ('buy at founding', 1, 2, 1, [(0, 'buy', 1)],
+         [(0, 'buy', True), (0, 'blocked', 0, 2)]),
         ('buy at 6', 2, 4, 9, [(6, 'buy', 1)],
          [(0, 'start'), (6, 'buy', True), (6, 'complete', 1, 0), (6, 'blocked', 0, 2)]),
         ('buy at 7', 2, 4, 9, [(7, 'buy', 1)],
@@ -263,7 +276,8 @@ def boundary_checks():
         dates = {t for t, *_ in expected}
         cuts = sorted({end} | {t + d for t in dates for d in (-1, 0, 1) if t + d >= 0})
         for individual, targets in product((True, False), ([end], cuts)):
-            pool = Pool(individual, State(ice=ice, energy=energy, capacity=cap), 6 * MINUTE, commands)
+            opening = State(ice=ice, energy=energy, capacity=cap)
+            pool = Pool.settle_founding(individual, opening, 6 * MINUTE, commands)
             ref = State(ice=ice, energy=energy, capacity=cap)
             pos = 0
             for t in targets:
@@ -310,16 +324,22 @@ def boundary_checks():
                     ref.work += t - ref.time
                 ref.time = t
                 assert (pool.s, pool.records.audit, pool.records.ledger) == (ref, rows, postings), (name, t)
-                pool = Pool(individual, State(*json.loads(json.dumps(astuple(pool.s)))), pool.period, commands)
+                pool.records.audit.clear()
+                pool.records.ledger.clear()
+                pool.advance(t)
+                assert pool.s == ref and not pool.records.audit and not pool.records.ledger
+                saved = json.dumps(astuple(pool.s))
+                pool = Pool(individual, State(*json.loads(saved)), pool.period, commands)
+                assert pool.s == ref and not pool.records.audit and not pool.records.ledger
                 pool.advance(t)
                 assert pool.s == ref and not pool.records.audit and not pool.records.ledger
             assert pos == len(expected)
-    print('four boundary scripts passed, direct and cut, including settled restores')
+    print('five boundary scripts passed, direct and cut, including settled restores')
 
 
 def timed_run(individual, targets):
     before = perf_counter()
-    pool = Pool(individual)
+    pool = Pool.settle_founding(individual, State())
     audits = postings = 0
     for t in targets:
         pool.advance(t)
