@@ -1,4 +1,6 @@
 """Independent adaptive RK4 check of the smooth regimes in the experiment 3 mine."""
+from dataclasses import asdict, dataclass, field
+import json
 from math import log
 from statistics import median
 from time import perf_counter
@@ -31,45 +33,92 @@ def double_step(y, h, phase):
     return rk4(rk4(y, h/2, phase), h/2, phase)
 
 
+@dataclass
+class Integrator:
+    tolerance: float
+    t: float = 0.
+    h: float = 1.
+    phase: int = 0
+    y: tuple = (100., 350., 0., 0., 0.)
+    events: list = field(default_factory=list)
+    accepted: int = 0
+    rejected: int = 0
+    probes: int = 0
+
+    def advance(self, end):
+        assert end >= self.t
+        while self.t < end:
+            h = min(self.h, end-self.t)
+            coarse = rk4(self.y, h, self.phase)
+            fine = double_step(self.y, h, self.phase)
+            error = max(abs(a-b)/(15*(1+abs(b))) for a,b in zip(coarse, fine))
+            factor = 2 if not error else min(2, max(.2, .9*(self.tolerance/error)**.2))
+            self.h = h*factor
+            if error > self.tolerance:
+                self.rejected += 1
+                continue
+            self.accepted += 1
+            # Stock rises initially, then has one downward crossing. Population
+            # subsequently decreases. Each accepted step can locate the first guard.
+            index, level = (2, 0) if self.phase == 0 else (1, 300)
+            if self.phase < 2 and fine[index] <= level:
+                lo, hi = 0., h
+                while hi-lo > 1e-12:
+                    mid = (lo+hi)/2
+                    self.probes += 1
+                    if double_step(self.y, mid, self.phase)[index] > level:
+                        lo = mid
+                    else:
+                        hi = mid
+                dt = (lo+hi)/2
+                self.y = list(double_step(self.y, dt, self.phase))
+                self.y[index] = level
+                self.t += dt
+                self.events.append(self.t)
+                self.phase += 1
+            else:
+                self.t += h
+                self.y = fine
+
+
 def solution(tolerance):
-    t, h, phase = 0., 1., 0
-    y = (100., 350., 0., 0., 0.)
-    events = []
-    accepted = rejected = probes = 0
-    while t < 168:
-        h = min(h, 168-t)
-        coarse = rk4(y, h, phase)
-        fine = double_step(y, h, phase)
-        error = max(abs(a-b)/(15*(1+abs(b))) for a,b in zip(coarse, fine))
-        factor = 2 if not error else min(2, max(.2, .9*(tolerance/error)**.2))
-        if error > tolerance:
-            rejected += 1
-            h *= factor
-            continue
-        accepted += 1
-        # The opening stock is zero with inward flow. On this fixture stock has
-        # only one subsequent downward crossing; population then decreases strictly.
-        index, level = (2, 0) if phase == 0 else (1, 300)
-        if phase < 2 and fine[index] <= level:
-            lo, hi = 0., h
-            while hi-lo > 1e-12:
-                mid = (lo+hi)/2
-                probes += 1
-                if double_step(y, mid, phase)[index] > level:
-                    lo = mid
-                else:
-                    hi = mid
-            dt = (lo+hi)/2
-            y = list(double_step(y, dt, phase))
-            y[index] = level
-            t += dt
-            events.append(t)
-            phase += 1
-        else:
-            t += h
-            y = fine
-        h *= factor
-    return y, events, accepted, rejected, probes
+    solver = Integrator(tolerance)
+    solver.advance(168)
+    return solver.y, solver.events, solver.accepted, solver.rejected, solver.probes
+
+
+def partition_checks(tolerance):
+    from experiment_dynamics import HOUR
+    from experiment_dynamics_week import mine_oracle, schedules
+    roots = reference_guards()
+    for name, targets, checkpoints in schedules(roots):
+        solver = Integrator(tolerance)
+        maxima = [0.]*5
+        for ms in targets:
+            t = ms/HOUR
+            solver.advance(t)
+            assert solver.phase == sum(t >= g for g in roots), (name, ms, solver.events)
+            ref = mine_oracle(t, *roots)
+            for i, (actual, expected) in enumerate(zip(solver.y, ref)):
+                error = abs(actual-expected)
+                assert error <= 1e-10*(1+abs(expected)), (name, ms, i, actual, expected)
+                maxima[i] = max(maxima[i], error)
+            if ms in checkpoints:
+                saved = json.dumps(asdict(solver))
+                solver.advance(t)
+                assert json.dumps(asdict(solver)) == saved
+                uninterrupted = solver
+                solver = Integrator(**json.loads(saved))
+                uninterrupted.advance(168)
+                replay = Integrator(**json.loads(saved))
+                replay.advance(168)
+                assert json.dumps(asdict(uninterrupted)) == json.dumps(asdict(replay))
+                solver.advance(t)
+                assert json.dumps(asdict(solver)) == saved
+        guard_error = max(abs(a-b) for a,b in zip(solver.events, roots))
+        assert guard_error < 1e-8
+        print(name, 'prefix maxima', maxima, 'guard h', guard_error,
+              'accepted steps', solver.accepted)
 
 
 def convergence():
@@ -77,7 +126,7 @@ def convergence():
     reference = mine.observe(168, 2)
     roots = reference_guards()
     previous = float('inf')
-    for tol in (1e-5, 1e-7, 1e-9, 1e-11):
+    for tol in (1e-5, 1e-7, 1e-9, 1e-11, 1e-12, 1e-13):
         state, events, accepted, rejected, probes = solution(tol)
         assert len(events) == 2 and events == sorted(events)
         errors = [abs(a-b) for a,b in zip(state, reference)]
@@ -92,14 +141,32 @@ def convergence():
 
 
 if __name__ == '__main__':
-    import sys
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--partitions', action='store_true')
+    parser.add_argument('--check-tolerance', type=float, default=1e-13)
+    parser.add_argument('--benchmark', action='store_true')
+    args = parser.parse_args()
+    if args.check_tolerance <= 0:
+        parser.error('step tolerance must be positive')
     convergence()
-    if sys.argv[1:] == ['--benchmark']:
-        samples = []
+    if args.partitions:
+        partition_checks(args.check_tolerance)
+    if args.benchmark:
+        samples = {'analytic': [], 'adaptive': []}
         for rep in range(6):
-            start = perf_counter()
-            for _ in range(4):
-                solution(1e-9)
-            if rep:
-                samples.append((perf_counter()-start)*250)
-        print('ms/week, 4 paths/sample', samples, 'median', median(samples))
+            order = ('analytic', 'adaptive') if rep%2 == 0 else ('adaptive', 'analytic')
+            for method in order:
+                start = perf_counter()
+                for _ in range(4):
+                    if method == 'analytic':
+                        mine = Mine.locate()
+                        state = mine.observe(168, 2)
+                    else:
+                        state = solution(1e-13)[0]
+                ms = (perf_counter()-start)*250
+                assert abs(state[1]-103.748976543) < 1e-6
+                if rep:
+                    samples[method].append(ms)
+        for method, values in samples.items():
+            print(method, 'ms/week, 4 paths/sample', values, 'median', median(values))

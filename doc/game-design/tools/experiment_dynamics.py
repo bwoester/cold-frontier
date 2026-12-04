@@ -1,8 +1,7 @@
 """Experiment 3. Hours and native quantities in formulas, integer ms for caller times."""
 from dataclasses import dataclass
 from decimal import Decimal as D, localcontext
-import json
-from math import ceil, exp, expm1, floor, log, log1p
+from math import exp, expm1, log, log1p
 from typing import NamedTuple
 
 from experiment_recipe_batching import WEEK, week_targets
@@ -40,7 +39,10 @@ def isolated_checks():
     n, drink = growth(100, 400, log(3)/24, 24)
     assert abs(n-200) < 1e-12 and abs(drink-192*log(1.5)/log(3)) < 1e-12
     assert growth(0, 400, 1, 24) == (0, 0) and growth(100, 400, 0, 24) == (100, 48)
-    assert 100+100*exp(-MU*168) == 100.78125
+    for t, n in [(0, 200), (24, 150), (168, 100.78125)]:
+        fixed = shortage(Water(0,200,0,0,0), .1, t)
+        assert fixed.residents == n and fixed.drunk == 2*t
+        assert abs(fixed.requested-(2*t + 2*(1-2**(-t/24))/MU)) < 1e-12
     assert marginal(24, True) == marginal(24, False) == (100, 48, 0)
     assert marginal(168, False)[0] == 150 and marginal(168, True)[0] == 149.21875
     # Compare remaining amounts with identical original deposit and initial 10/h.
@@ -49,20 +51,16 @@ def isolated_checks():
         assert max(0, 100-10*min(t, 5)-5*max(0, t-5)) == stepped
         assert max(0, 10-t/2)**2 == finite
         assert 100*exp(-t/10) > 0
-    # Continuous debit, including discard. Fixed 5/h downstream request.
-    peak = 10*log(2)
-    surplus = 50-5*peak
-    for t in (0, peak, 10, 168):
-        gross = -100*expm1(-t/10)
-        # With positive storage initially full (100), only the initial surplus spills.
-        spilling = min(t, peak)
-        lost = -100*expm1(-spilling/10)-5*spilling
-        served = min(5*t, 100+gross-lost)
-        assert 0 <= 100+gross-lost-served <= 100
-        assert abs(lost - (surplus if t>=peak else gross-5*t)) < 1e-12
-        # With capacity zero, every extracted unit is lost, including the final tail.
-        assert abs(100*exp(-t/10)+gross-100) < 1e-12
-    print('isolated population, coverage, deposit and storage checks passed')
+    # A earns a whole unit every 30 minutes, with a claim each 15 minutes.
+    # D supplies a steady 2/h against the same fixed demand of 4/h.
+    served = 0
+    for claim in range(1, 4*168+1):
+        served += int(claim%2 == 0)
+        fluid = claim/2
+        assert served == int(fluid)
+        assert fluid-served == (0.5 if claim%2 else 0)
+    assert served == 336
+    print('isolated population, coverage, deposit and fixed-demand checks passed')
 
 
 def root(f, left, right, iterations):
@@ -114,14 +112,21 @@ def reference_guards():
         k = D('0.1')
         first = root(lambda t: 100*(1-(-k*t).exp())-5*t, D(10), D(20), 150)
         a = sum(first)/2
-        d = 100*(-k*a).exp()
-        def residents(t):
-            u = t-a
-            return (100+250*(-mu*u).exp() + 50*mu*k*d*
+        def residents(t, onset):
+            u = t-onset
+            return (100+250*(-mu*u).exp() + 50*mu*k*100*(-k*onset).exp()*
                     ((-k*u).exp()-(-mu*u).exp())/(mu-k))
-        second = root(lambda t: residents(t)-300, D(20), D(48), 150)
-        for lo, hi in (first, second):
-            assert int(lo*HOUR) == int(hi*HOUR) and lo*HOUR != int(lo*HOUR)
+        second = root(lambda t: residents(t, a)-300, D(20), D(48), 150)
+        for bracket, residual in [(first, lambda t: 100*(1-(-k*t).exp())-5*t),
+                                  (second, lambda t: residents(t, a)-300)]:
+            tick = int(bracket[0]*HOUR)
+            assert tick == int(bracket[1]*HOUR)
+            assert residual(D(tick)/HOUR) > 0 > residual(D(tick+1)/HOUR)
+        # Later shortage onset increases N after onset (the initial deficit is
+        # positive). Both uncertainty endpoints give the same grid classification.
+        tick = int(second[0]*HOUR)
+        for onset in first:
+            assert residents(D(tick)/HOUR, onset) > 300 > residents(D(tick+1)/HOUR, onset)
         return float(a), float(sum(second)/2)
 
 

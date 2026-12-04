@@ -2,7 +2,7 @@
 from bisect import bisect_right
 from dataclasses import asdict, dataclass, field
 import json
-from math import ceil, exp, floor, log
+from math import ceil, exp, expm1, floor, log
 from time import perf_counter
 
 from experiment_dynamics import (HOUR, MU, WEEK, Mine, growth, marginal,
@@ -100,6 +100,30 @@ def mine_oracle(t, dry, release):
     return d, n, stock, served+(350-n)/(50*MU), served
 
 
+@dataclass
+class Store:
+    capacity: int
+    stock: float
+    t: float = 0.
+    served: float = 0.
+    lost: float = 0.
+
+    def advance(self, end):
+        peak = 10*log(2)
+        while self.t < end:
+            # One split makes net inflow monotone on each side of the peak.
+            stop = min(end, peak) if self.t < peak else end
+            dt = stop-self.t
+            gross = -100*exp(-self.t/10)*expm1(-dt/10)
+            delivered = min(self.stock+gross, 5*dt) if self.capacity else 0
+            remaining = self.stock+gross-delivered
+            loss = max(0, remaining-self.capacity)
+            self.stock = remaining-loss
+            self.lost += loss
+            self.served += delivered
+            self.t = stop
+
+
 def schedules(roots):
     edges = {DAY, 2*DAY, 3*DAY, 4*DAY, LAST_ORDER, 5*HOUR, 15*HOUR, 20*HOUR}
     for hours in (*roots, 10*log(2), 24+24*log(1.8)/log(3)):
@@ -120,6 +144,8 @@ def check_weeks():
     assert dates == [ceil(h*HOUR) for h in roots]
     for name, targets, checkpoints in schedules(roots):
         workshop = Workshop()
+        full, absent = Store(100, 100), Store(0, 0)
+        storage_error = 0.
         phase = 0
         worst = 0.
         elapsed = perf_counter()
@@ -144,12 +170,37 @@ def check_weeks():
             assert workshop.funded == (ms < 4*DAY)
             work = min(ms, DAY)+max(0, ms-3*DAY) if ms < 4*DAY else 0
             assert workshop.work == work and workshop.goods == int(ms == 4*DAY), (name, ms)
+            gross = -100*expm1(-h/10)
+            spilling = min(h, 10*log(2))
+            overflow = -100*expm1(-spilling/10)-5*spilling
+            expected_use = min(5*h, 100+gross-overflow)
+            for store, served, lost in [(full, expected_use, overflow), (absent, 0, gross)]:
+                store.advance(h)
+                diff = max(abs(store.served-served), abs(store.lost-lost),
+                           abs(store.stock-(store.capacity+gross-served-lost)))
+                assert diff < 1e-8, (name, ms, 'storage', diff)
+                storage_error = max(storage_error, diff)
             # Static marginal-boundary alternatives have no hidden time state.
             for limited in (False, True):
                 n, drink, industrial = marginal(h, limited)
+                u = max(0, h-24)
+                if limited:
+                    ref_pop = 150-50*2**(-u/24)
+                    ref_need = 2*min(h,24)+3*u-24*(1-2**(-u/24))/log(2)
+                else:
+                    cap = 24*log(1.8)/log(3)
+                    v = min(u, cap)
+                    ref_pop = 400/(1+3*3**(-v/24))
+                    ref_need = 2*min(h,24)+192/log(3)*log((3**(v/24)+3)/4)+3*(u-v)
+                assert max(abs(ref_pop-n), abs(ref_need-drink)) < 1e-10, (name, ms, limited)
                 assert 100 <= n <= 150 and industrial >= -1e-12
                 assert abs(drink+industrial-(2*min(h,24)+3*max(0,h-24))) < 1e-10
             if ms in checkpoints:
+                storage_snap = json.dumps([asdict(full), asdict(absent)])
+                full, absent = [Store(**s) for s in json.loads(storage_snap)]
+                full.advance(h)
+                absent.advance(h)
+                assert json.dumps([asdict(full), asdict(absent)]) == storage_snap
                 snap = json.dumps([phase, asdict(workshop)])
                 workshop.advance(ms)
                 assert snap == json.dumps([phase, asdict(workshop)])
@@ -158,10 +209,10 @@ def check_weeks():
                 workshop.advance(ms)
                 assert snap == json.dumps([phase, asdict(workshop)])
                 assert workshop.trace == [row for row in TRACE if row[0] <= ms]
-                assert mine.observe(h, phase) == state
+                assert Mine.locate().observe(h, phase) == state
         assert workshop.trace == TRACE and workshop.time == WEEK and phase == 2
         print(name, len(targets), 'calls; max absolute prefix error', worst,
-              'verification seconds', round(perf_counter()-elapsed, 4))
+              'storage error', storage_error, 'verification seconds', round(perf_counter()-elapsed, 4))
 
 
 if __name__ == '__main__':
