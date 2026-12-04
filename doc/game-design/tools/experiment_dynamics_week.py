@@ -124,6 +124,18 @@ class Store:
             self.t = stop
 
 
+@dataclass
+class FiniteDeposits:
+    # sqrt(D) declines by 1/2 per operating hour. Keep twice the root in ms.
+    twice_root: int = 20*HOUR
+    stepped: int = 100*HOUR  # deposit units multiplied by ms/hour
+
+    def extract(self, elapsed):
+        self.twice_root = max(0, self.twice_root-elapsed)
+        rich = min(elapsed, max(0, self.stepped-50*HOUR)//10)
+        self.stepped = max(0, self.stepped-10*rich-5*(elapsed-rich))
+
+
 def schedules(roots):
     edges = {DAY, 2*DAY, 3*DAY, 4*DAY, LAST_ORDER, 5*HOUR, 15*HOUR, 20*HOUR}
     for hours in (*roots, 10*log(2), 24+24*log(1.8)/log(3)):
@@ -146,6 +158,8 @@ def check_weeks():
         workshop = Workshop()
         full, absent = Store(100, 100), Store(0, 0)
         storage_error = 0.
+        deposits = FiniteDeposits()
+        last = 0
         phase = 0
         worst = 0.
         elapsed = perf_counter()
@@ -153,6 +167,10 @@ def check_weeks():
             while phase < 2 and ms >= dates[phase]:
                 phase += 1
             h = ms/HOUR
+            deposits.extract(ms-last)
+            last = ms
+            assert deposits.twice_root**2 == max(0, 20*HOUR-ms)**2
+            assert deposits.stepped == max(0, 100*HOUR-10*min(ms,5*HOUR)-5*max(0, ms-5*HOUR))
             assert phase == int(h>=roots[0])+int(h>=roots[1]), (name, ms, 'mine event')
             state = mine.observe(h, phase)
             ref = mine_oracle(h, *roots)
@@ -196,6 +214,10 @@ def check_weeks():
                 assert 100 <= n <= 150 and industrial >= -1e-12
                 assert abs(drink+industrial-(2*min(h,24)+3*max(0,h-24))) < 1e-10
             if ms in checkpoints:
+                saved_deposits = asdict(deposits)
+                deposits = FiniteDeposits(**json.loads(json.dumps(saved_deposits)))
+                deposits.extract(0)
+                assert asdict(deposits) == saved_deposits
                 storage_snap = json.dumps([asdict(full), asdict(absent)])
                 full, absent = [Store(**s) for s in json.loads(storage_snap)]
                 full.advance(h)
