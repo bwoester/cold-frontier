@@ -45,7 +45,9 @@ def trial(solar, demand, steel, protected, prior_power=0, water_store=True):
             return layers
         if row.power < supported:
             # Previously established full power cannot be maintained on these terms.
-            return trial(solar, demand, steel, protected, 0, water_store)
+            if prior_power:
+                return trial(solar, demand, steel, protected, 0, water_store)
+            raise ValueError('cold layers do not form an increasing support witness')
         supported = row.power
     raise ValueError('no finite certificate within this fixture search')
 
@@ -80,6 +82,7 @@ def startup_checks():
     dry = settle(4,2,20,water_store=False)[1][-1]
     assert dry == Flow(4,0,F(4,3),F(8,3),0)
     assert dry.water - dry.drink - dry.cooling == F(4,3)
+    assert settle(4,2,20,history=20,water_store=False)[1][-1] == dry
     # An alternative residual policy pays exactly 2 to water and 2 to steel.
     alternative = without_plant(4, 0)
     assert alternative == Flow(4,0,2,2,2) and alternative.water-alternative.drink == 0
@@ -128,20 +131,21 @@ class Path:
     def __init__(self, case, continuation, saved=None):
         self.case = case
         self.continuation = continuation
-        self.s = Account(**json.loads(saved)) if saved else Account()
+        if saved is not None:
+            state, rates = json.loads(saved)
+            self.s = Account(**state)
+            self.set_rate(Flow(*(F(v,3) for v in rates)))
+            return
+        self.s = Account()
         if case == 'seed removal':
-            # One water in stock supports full cooling until its first true boundary.
-            self.rate = layer(4,20,2,20,False)
-            if self.s.event:
-                # Restore settled rates from the committed branch, with no transition.
-                self.rate = Flow(0,0,0,0,0) if self.s.protected else Flow(0,20,F(20,3),F(40,3),2)
+            # Stock can fund full cooling. The resulting net water rate is positive.
+            self.set_rate(layer(4,20,2,20,False))
         else:
-            if not saved:
-                self.s.stock = 2*SCALE//3
-            # Plant ineligible throughout. Ordinary sharing with stock-backed service,
-            # then exactly 2 reserved and the residual to steel until solar increases.
-            self.rate = without_plant(6 if self.s.event == 2 else 4, self.s.stock)
-        self.set_rate(self.rate)
+            self.s.stock = 2*SCALE//3
+            self.set_rate(without_plant(4, self.s.stock))
+
+    def checkpoint(self):
+        return json.dumps([asdict(self.s), self.units[:5]])
 
     def set_rate(self, flow):
         self.rate = flow
@@ -215,21 +219,30 @@ def elapsed_checks():
                     expected = (12*a,60*(a+running),24*a+20*running,48*a+40*running,
                                 6*(a+running),6*(a+running),5*SCALE if t>=HOUR else 0)
                     opening = SCALE
+                    assert s.prior_power == (20 if t and (t <= HOUR or continuation) else 0)
                     assert s.event == int(t>=HOUR)
                     assert s.protected == (t>=HOUR and not continuation)
                 assert (s.solar,s.power,s.made,s.steel_energy,s.drunk,s.cooling,s.exported) == expected
                 assert s.solar+s.power == s.made+s.steel_energy
                 assert s.stock == opening+s.made-s.drunk-s.cooling-s.exported
                 if name == 'boundary' and t in (0,HOUR-1,HOUR,HOUR+1,2*HOUR,WEEK):
-                    snap = json.dumps(asdict(s))
+                    snap = path.checkpoint()
                     path.advance(t)
-                    assert json.dumps(asdict(path.s)) == snap
+                    assert path.checkpoint() == snap
                     path = Path(case, continuation, snap)
                     path.advance(t)
-                    assert json.dumps(asdict(path.s)) == snap
+                    assert path.checkpoint() == snap
         print(case, 'continue:', continuation, 'all ten seven-day schedules matched')
 
 
 if __name__ == '__main__':
     startup_checks()
     elapsed_checks()
+    import sys
+    if sys.argv[1:] == ['--benchmark']:
+        from statistics import median
+        from timeit import repeat
+        for label, args in [('cold', (4,2,20)), ('running', (4,2,20,20))]:
+            samples = repeat(lambda: settle(*args), repeat=6, number=500)[1:]
+            print(label, 'us/settlement median, min, max:', *(round(x*2000,1)
+                  for x in (median(samples), min(samples), max(samples))))
