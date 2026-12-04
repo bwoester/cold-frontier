@@ -59,6 +59,16 @@ def settle(solar, demand, steel, history=0, water_store=True):
     return True, trial(solar, demand, steel, True, history, water_store)
 
 
+def ordinary_continuation(solar, demand, steel, supported_power):
+    """Test one proposed rate against gross claims at empty positive-capacity stores."""
+    ordinary = layer(solar, supported_power, demand, steel, False)
+    if ordinary.power != supported_power or ordinary.drink != demand:
+        return None
+    assert ordinary.cooling + ordinary.drink <= ordinary.water
+    assert ordinary.water + ordinary.steel_energy <= solar + supported_power
+    return ordinary
+
+
 def startup_checks():
     # Static full-rate witness with zero solar or 2 solar is inward at both stores.
     # Neither balance proves these rates are reachable from empty buffers.
@@ -96,6 +106,10 @@ def startup_checks():
     for k in range(1, 21):
         x = 1-x
         assert x == k%2
+    # Residents can drink 5 here, but ordinary cooling cannot maintain full power.
+    partial = layer(0, 20, 5, 20, False)
+    assert (partial.drink, partial.power) == (5, F(50, 3))
+    assert ordinary_continuation(0, 5, 20, 20) is None
     print('cold, protected, established and zero-capacity certificates passed')
 
 
@@ -117,6 +131,7 @@ class Account:
     prior_power: int = 0
     event: int = 0
     protected: bool = False
+    last_release: int | None = None  # effective ms, selected cold-start fixture
 
 
 def without_plant(solar, stock):
@@ -137,7 +152,10 @@ class Path:
             self.set_rate(Flow(*(F(v, 3) for v in rates)))
             return
         self.s = Account()
-        if case == 'seed removal':
+        if case == 'cold startup':
+            self.s.stock = 0
+            self.start_from_seed(4)
+        elif case == 'seed removal':
             # Stock can fund full cooling. The resulting net water rate is positive.
             self.set_rate(layer(4, 20, 2, 20, False))
         else:
@@ -153,12 +171,46 @@ class Path:
         self.units = tuple(int(3*v) for v in rates)
         assert all(u == 3*v for u, v in zip(self.units, rates))
 
+    def start_from_seed(self, solar):
+        # Cold facts only: first seek ordinary support, then a finite protected witness.
+        needs_protection, witness = settle(solar, 2, 20)
+        flow = witness[-1]
+        if needs_protection:
+            ordinary = ordinary_continuation(solar, 2, 20, flow.power)
+            if ordinary is not None:
+                # The certificate justifies the rate. Only advance() changes the accounts.
+                self.s.last_release = self.s.time
+                needs_protection = False
+                flow = ordinary
+        self.s.protected = needs_protection
+        self.set_rate(flow)
+
+    def cold_boundary(self):
+        s = self.s
+        s.event += 1
+        if s.event in (1, 2):
+            s.exported += s.stock
+            s.stock = 0
+        if s.event == 1:  # solar disconnects; both stores are empty
+            flow = ordinary_continuation(0, 2, 20, self.rate.power)
+            assert flow is not None  # independent analytic expectation for this fixture
+            self.set_rate(flow)
+        elif s.event == 2:  # waterworks loses eligibility; no cooling water remains
+            self.set_rate(Flow(0, 0, 0, 0, 0))
+            s.protected = True
+        else:
+            # Waterworks returns at hour 3. Only independent solar at hours 4 and 5
+            # can now seed work. Former elapsed operation confers no entitlement.
+            self.start_from_seed({3: 0, 4: 2, 5: 4}[s.event])
+
     def advance(self, end):
         s = self.s
         assert end >= s.time
         while s.time < end:
             stop = end
-            if self.case == 'seed removal' and not s.event:
+            if self.case == 'cold startup' and s.event < 5:
+                stop = min(end, (s.event + 1)*HOUR)
+            elif self.case == 'seed removal' and not s.event:
                 stop = min(end, HOUR)
             elif self.case == 'stock' and s.event == 0:
                 deficit = self.units[4] - self.units[2]
@@ -179,7 +231,9 @@ class Path:
             assert s.stock >= 0
             s.prior_power = int(self.rate.power)  # actual positive elapsed interval
             s.time = stop
-            if self.case == 'seed removal' and not s.event and stop == HOUR:
+            if self.case == 'cold startup' and s.event < 5 and stop == (s.event + 1)*HOUR:
+                self.cold_boundary()
+            elif self.case == 'seed removal' and not s.event and stop == HOUR:
                 s.exported = s.stock  # authorized draw empties the buffer as solar disconnects
                 s.stock = 0
                 prior = s.prior_power if self.continuation else 0
@@ -235,9 +289,50 @@ def elapsed_checks():
         print(case, 'continue:', continuation, 'all ten seven-day schedules matched')
 
 
+def cold_elapsed_checks():
+    # Hand calendar in thirds of a native unit per hour. All accounts start at zero.
+    boundaries = [h*HOUR for h in range(6)]
+    off = (0, 0, 0, 0, 0, 0)
+    full_power = (12, 60, 24, 48, 6, 6)
+    right_rates = [full_power, (0, 60, 20, 40, 6, 6), off, off, (6, 0, 6, 0, 6, 0), full_power]
+    for name, targets in week_targets():
+        if name == 'boundary':
+            targets = sorted(set(targets) | {h+d for h in boundaries for d in (-1, 0, 1)
+                                            if h+d >= 0})
+        path = Path('cold startup', True)
+        for t in targets:
+            path.advance(t)
+            s = path.s
+            full = min(t, HOUR) + max(0, t-5*HOUR)
+            no_solar = min(HOUR, max(0, t-HOUR))
+            weak_seed = min(HOUR, max(0, t-4*HOUR))
+            gross = (12*full + 6*weak_seed, 60*(full+no_solar),
+                     24*full + 20*no_solar + 6*weak_seed, 48*full + 40*no_solar,
+                     6*(full+no_solar+weak_seed), 6*(full+no_solar))
+            assert (s.solar, s.power, s.made, s.steel_energy, s.drunk, s.cooling) == gross
+            assert s.solar+s.power == s.made+s.steel_energy
+            assert s.exported == 12*HOUR*(t >= HOUR) + 8*HOUR*(t >= 2*HOUR)
+            assert s.stock == s.made-s.drunk-s.cooling-s.exported >= 0
+            assert s.event == min(t//HOUR, 5)
+            assert path.units == right_rates[s.event]
+            assert s.protected == (2*HOUR <= t < 5*HOUR)
+            assert s.last_release == (5*HOUR if t >= 5*HOUR else 0)
+            assert s.prior_power == (20 if 0 < t <= 2*HOUR or t > 5*HOUR else 0)
+            if name == 'boundary' and any(abs(t-h) <= 1 for h in boundaries):
+                snap = path.checkpoint()
+                path.advance(t)
+                assert path.checkpoint() == snap
+                path = Path('cold startup', True, snap)
+                path.advance(t)
+                assert path.checkpoint() == snap
+        assert t == WEEK
+    print('certified cold opening, release, collapse and restart: all ten schedules matched')
+
+
 if __name__ == '__main__':
     startup_checks()
     elapsed_checks()
+    cold_elapsed_checks()
     import sys
     if sys.argv[1:] == ['--benchmark']:
         from timeit import repeat
