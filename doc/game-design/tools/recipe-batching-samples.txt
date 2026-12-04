@@ -1,0 +1,38 @@
+Experiment 1, original samples used in the study timing table (seconds).
+The first field on each paired timing row is the caller interval in game seconds or the schedule name.
+Timing protocol and environment: doc/resource-model-study.md, "First offline experiment".
+
+604800 individual seconds [0.21245, 0.21688, 0.18434, 0.17494, 0.20543] median 0.20543
+604800 batched seconds [0.09999, 0.10487, 0.09826, 0.09812, 0.11472] median 0.09999
+86400 individual seconds [0.2016, 0.18517, 0.20292, 0.18237, 0.17901] median 0.18517
+86400 batched seconds [0.08589, 0.09211, 0.09844, 0.0835, 0.09332] median 0.09211
+21600 individual seconds [0.16571, 0.16301, 0.16117, 0.18387, 0.1692] median 0.16571
+21600 batched seconds [0.06712, 0.066, 0.0697, 0.07092, 0.07042] median 0.0697
+3600 individual seconds [0.14921, 0.14738, 0.16048, 0.14932, 0.15548] median 0.14932
+3600 batched seconds [0.06422, 0.06637, 0.07806, 0.06396, 0.06288] median 0.06422
+600 individual seconds [0.15006, 0.13587, 0.13374, 0.14898, 0.13537] median 0.13587
+600 batched seconds [0.047, 0.04668, 0.05836, 0.05184, 0.04897] median 0.04897
+60 individual seconds [0.14503, 0.15875, 0.14806, 0.16308, 0.1658] median 0.15875
+60 batched seconds [0.06529, 0.06432, 0.06596, 0.06232, 0.06173] median 0.06432
+10 individual seconds [0.1812, 0.17406, 0.18484, 0.1746, 0.23727] median 0.1812
+10 batched seconds [0.13641, 0.14251, 0.13444, 0.13393, 0.13481] median 0.13481
+1 individual seconds [0.47098, 0.46431, 0.45767, 0.45822, 0.52434] median 0.46431
+1 batched seconds [0.89337, 0.84064, 0.93127, 0.91753, 0.97551] median 0.91753
+irregular individual seconds [0.16235, 0.15224, 0.14618, 0.13719, 0.14013] median 0.14618
+irregular batched seconds [0.06082, 0.05959, 0.06424, 0.05035, 0.05383] median 0.05959
+boundary individual seconds [0.14722, 0.1546, 0.14175, 0.14646, 0.14704] median 0.14704
+boundary batched seconds [0.05518, 0.06002, 0.072, 0.05731, 0.05283] median 0.05731
+full output emission 0.2194 s; 10000 JSON checkpoint round trips 0.07313 s
+full output emission 0.06746 s; 10000 JSON checkpoint round trips 0.05677 s
+full output emission 0.06706 s; 10000 JSON checkpoint round trips 0.06094 s
+full output emission 0.09845 s; 10000 JSON checkpoint round trips 0.07197 s
+full output emission 0.06624 s; 10000 JSON checkpoint round trips 0.0637 s
+calendar / audit / ledger seconds 0.0037952339989715256 0.055752598000253784 0.06632651600011741
+calendar / audit / ledger seconds 0.0024124529991240706 0.02504104699983145 0.025031082001078175
+calendar / audit / ledger seconds 0.0021197650021349546 0.02389510100329062 0.025194237001414876
+calendar / audit / ledger seconds 0.0019461150004644878 0.023898285002360353 0.02399745399816311
+calendar / audit / ledger seconds 0.0015968920015438925 0.021368707002693554 0.026234774999466026
+
+Separate Linux processes, ru_maxrss (KiB), one seven-day call:
+individual 72576
+batched 72572

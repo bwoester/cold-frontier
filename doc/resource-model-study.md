@@ -1,8 +1,8 @@
 # Planetary economy · Mathematical reference study for #95
 
-**Phase 2, for owner review.** When can someone drink, spend a package, start a machine or lose a warehouse of goods? This study defines those observations on one game-time trajectory. The accepted whole-unit economy (A) and the proposed mixed economy (D) share pooled work, effective-time actions and binary building functions. They can give different answers even when total production agrees. B and C isolate the effects of fractional stock and continuous input withdrawal. [Owner’s assignment](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7404371531) · [Approved source audit](https://github.com/bwoester/cold-frontier/blob/edf4f817ba5bfd3dc7d6f708f7fce36ef26397bc/doc/resource-model-study.md)
+**Mathematical study and first offline experiment.** When can someone drink, spend a package, start a machine or lose a warehouse of goods? This study defines those observations on one game-time trajectory. The accepted whole-unit economy (A) and the proposed mixed economy (D) share pooled work, effective-time actions and binary building functions. They can give different answers even when total production agrees. B and C isolate the effects of fractional stock and continuous input withdrawal. [Owner’s assignment](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7404371531) · [Approved source audit](https://github.com/bwoester/cold-frontier/blob/edf4f817ba5bfd3dc7d6f708f7fce36ef26397bc/doc/resource-model-study.md)
 
-Three results guide the comparison. Successive funded operations admit an exact count on intervals where every intermediate claim is accounted for. Independent branches can advance separately while their constraints and decisions factor. Where utilities feed each other, even a unique answer to an allocation objective can authorize a production chain that cannot start. The study gives a sufficient batching test, a decomposition test and startup witnesses below. All numerical examples use fixture values unless a source identifies a gameplay rate. [State and accounting](#state-rates-and-accounting) · [Decomposition and startup](#allocation-decomposition-and-causal-startup) · [Batching](#batching-successive-operations) · [Verification](#reproducible-verification-protocol)
+Three results guide the comparison. Successive funded operations admit an exact count on intervals where every intermediate claim is accounted for. Independent branches can advance separately while their constraints and decisions factor. Where utilities feed each other, even a unique answer to an allocation objective can authorize a production chain that cannot start. The study gives a sufficient batching test, a decomposition test and startup witnesses below. All numerical examples use fixture values unless a source identifies a gameplay rate. [State and accounting](#state-rates-and-accounting) · [Decomposition and startup](#allocation-decomposition-and-causal-startup) · [Batching](#batching-successive-operations) · [Verification](#reproducible-verification-protocol) · [First offline experiment](#first-offline-experiment)
 
 ## Gameplay requirements and model status
 
@@ -295,13 +295,80 @@ The published instrumented one-hour baseline at 10,000 iron/h counted 10,001 pha
 
 ### First offline experiments after authorization
 
-Approval for experimental implementation is the remaining gate to starting the first experiment. Open gameplay choices affect which results can be interpreted as predictions for the game. They can usually be held fixed or varied explicitly in an offline comparison.
+The owner approved the isolated A experiment in row 1. Rows 2 and 3 require a further review. Open gameplay choices affect which results can be interpreted as predictions for the game. They can usually be held fixed or varied explicitly in an offline comparison.
 
 | Sequence | Conditions needed for the comparison | Independent checks |
 | --- | --- | --- |
 | 1. Isolated A settlement and batching | Use the funded pool, fixed rate, nonbinding storage and published budgets. Compare individual settlements with prefix evaluation under the same observation and audit requirements. No unresolved owner choice enters this fixture. | Compare every prefix with the explicit crossing times, including the last affordable start. Insert the minute-6 spending order and check its outcome before batching across it. |
 | 2. Competing inputs and causal startup | Name the ordinary sharing objective, tie rule and continuation convention for each run. Run fresh-support and running-history cases separately. A unique prediction for the empty loop requires an owner choice between admissible conventions. Their comparison can proceed with both. | Use the feasible grid and continuous max-min bound for allocation. Trace the cold blocking claim and each layer of the protected startup witness. Repeat the release test at the settled timestamp and after restore with each declared history. |
 | 3. Coupled population, deposits and eligibility | Supply a coverage law, marginal-growth rule, resident-to-worker mapping and initial conditions for each branch. Parameterize mixed upkeep and zero-capacity transitions when included. A single expected answer at an ambiguous boundary requires its rule. A survival verdict also requires a definition of viable population and guaranteed service. | Recover the analytic growth, shortage and depletion curves in their isolated limits. Check balances, exact crew and funding outcomes, bracketed event times and ordered traces across the seven-day partitions. Measure A/D cost only on workloads with comparable observations. |
+
+## First offline experiment
+
+One isolated waterworks pool converts 1 ice and 2 energy into 1 water. Both paths use the same whole goods, prepayment, storage, eligible operating time and effective-time order. Individual settlement advances to each completion, credits its output and attempts the next start. Batching uses the prefix formula above to update stock and work once per eligible stretch. It still expands every completion and subsequent start or blocked start at its exact time. [Executable experiment](game-design/tools/experiment_recipe_batching.py) · [Approved scope](https://github.com/bwoester/cold-frontier/pull/99#issuecomment-7410393861)
+
+**Observable contract.** Each query returns settled stocks, capacity, cumulative loss, funded status, progress, pause/shortage state and command position. Each call emits ordered audit tuples and separate signed ledger postings. Completion records give quantities accepted and lost. Only successful stock changes generate postings. A blocked start records eligible ice and energy once per shortage episode. Time and progress are exact integers in milliseconds for these fixtures. Calls can jump directly to any target on that grid. The expanded records make every crossing directly comparable between paths.
+
+**Founding and restoration.** Founding a colony (the first planet or a later settlement) supplies opening stock. Its first domain settlement processes any admitted opening command before the first eligible recipe start. The fixture takes admission as an input. When the game first admits player commands is a separate production decision. For a restart, the input is a settled checkpoint and its command cursor. Loading it has no economic effect. Repeating the settled timestamp leaves stocks, work and records unchanged. All fixtures assume ordered commands, at most one per instant, and exact millisecond times. Other equal-time combinations and off-grid crossings fall outside these checks. [Colony phases](game-design/colony-phases.md) · [Owner clarification](https://github.com/bwoester/cold-frontier/pull/100#issuecomment-7411634361)
+
+**Where a batch ends.** A scheduled command splits the span. At an exact crossing, the pool accrues the elapsed work but holds the earned credit and next start for settlement. A player withdrawal runs first, then the earned credit uses current capacity, then a scripted capacity or eligibility change takes effect, then a new eligible unit can start. Between changes, only this pool credits water. At fixed capacity the first completions fill available space, and each later completion loses its unit. Loss can therefore be reconstructed per crossing. Pausing preserves the paid ingredients and the partially completed work.
+
+### Verification results
+
+| Comparison | Independent reference and observation |
+| --- | --- |
+| Finite funds | 2,550 cases cover five additional-start budgets, three opening progress fractions, 85 elapsed-work values, and ice-limited or energy-limited funding. Explicitly listing the possible crossing times gave identical states, ordered audit and ledger for both paths, including a single blocked start after exhaustion. |
+| Seven days at 1,000/h | The independent calendar lists a completion every 3,600 ms. Both paths matched the calendar's state and both ordered record lists at **every caller endpoint**, for two budgets across all eight regular schedules, 353 seeded irregular calls and 362 irregular/boundary calls. The last schedule includes repeated timestamps and millisecond cuts around selected crossings. Each schedule produced 168,000 water. With 168,001 opening ice and 336,002 energy, next-start prepayment left zero of both inputs and an active unit at zero progress. With one fewer ice, the final start failed and 2 energy remained. |
+| First settlement at time zero | Given 1 ice and 2 energy, an admitted purchase of 1 ice succeeds. The attempted start then records a shortage with 0 ice and 2 energy. The purchase is the only debit. Both paths remain unfunded at zero progress through repeated time-zero calls and a settled restore. |
+| Spending before a competing start | With one spare ice at opening, a minute-6 order succeeds before completion and the second unit cannot start. A minute-7 order fails after the spare ice has funded the second unit, which finishes at minute 12. |
+| Capacity and overflow | One water fits at minute 6. The minute-12 completion overflows the full store, then loss of capacity discards the stored unit. At minute 18 zero capacity loses another completion before a replacement raises capacity to two. At minute 24 one water fits. Four completed, one stored, three lost. |
+| Pause and restore | A pause at minute 3 and resumption at minute 9 give completions at minutes 12 and 18. For all five scripted cases, direct advancement and cuts immediately before, at and after each listed event matched hand-written ordered calendars. The checker independently accounts for the associated debits, credits, losses and funded work. At each cut it serializes the settled state to JSON, constructs a fresh pool with the same immutable command log, repeats the time and continues. There were no duplicate effects. |
+
+### Timing under the expanded record contract
+
+From the repository root, run with standard Python 3 and assertions enabled. Both commands completed within their separate 120-second timeboxes.
+
+```sh
+timeout 120s python3 -Bu doc/game-design/tools/experiment_recipe_batching.py
+timeout 120s python3 -Bu doc/game-design/tools/experiment_recipe_batching.py --benchmark
+```
+
+The timing fixture has one spare input set for the endpoint start. Each path creates and drains the same **336,001 logical audit records and 336,001 in-memory ledger postings**. Both use the same record constructors. The timer includes initialization, calls, state arithmetic, tuple creation and clearing the output lists at each query. Calendar checking, partition setup, JSON checkpoints and persistent I/O are outside this timing. There is one warmup pair per schedule excluded from the reported samples, then five measured pairs with alternating execution order. The table uses the original samples from before the founding correction. The timed fixture has no opening command. Each bench run prints all five observations. This run used CPython 3.12.14 on Linux 6.18.64 x86-64, AMD EPYC 9V74, a two-CPU quota and an 8 GiB container limit. Shared-host timings vary. [Original timing samples and peak RSS](game-design/tools/recipe-batching-samples.txt)
+
+Wall time in milliseconds for the full seven days, median (minimum–maximum). The individual path settles 168,000 crossings on every row and checks whether another crossing falls before the caller's cut. A prefix evaluation updates the batched state for one nonempty eligible span. Even the one-evaluation weekly batch expands 168,000 crossing times and emits 672,002 records. The prefix count measures state evaluations only.
+
+| Caller interval | Calls | Prefix evaluations | Individual (ms) | Batched (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 7 days | 1 | 1 | 205.4 (174.9–216.9) | 100.0 (98.1–114.7) |
+| 1 day | 7 | 7 | 185.2 (179.0–202.9) | 92.1 (83.5–98.4) |
+| 6 hours | 28 | 28 | 165.7 (161.2–183.9) | 69.7 (66.0–70.9) |
+| 1 hour | 168 | 168 | 149.3 (147.4–160.5) | 64.2 (62.9–78.1) |
+| 10 minutes | 1,008 | 1,008 | 135.9 (133.7–150.1) | 49.0 (46.7–58.4) |
+| 1 minute | 10,080 | 10,080 | 158.8 (145.0–165.8) | 64.3 (61.7–66.0) |
+| 10 seconds | 60,480 | 60,480 | 181.2 (174.1–237.3) | 134.8 (133.9–142.5) |
+| 1 second | 604,800 | 604,800 | 464.3 (457.7–524.3) | 917.5 (840.6–975.5) |
+| Seeded irregular | 353 | 353 | 146.2 (137.2–162.3) | 59.6 (50.4–64.2) |
+| Irregular + boundary cuts | 362 | 360 | 147.0 (141.8–154.6) | 57.3 (52.8–72.0) |
+
+Five separate in-memory measurements give the scale of reporting costs. Generating the list of 168,000 crossing timestamps took a median 2.1 ms. Given those timestamps, constructing the audit alone took 23.9 ms and constructing the ledger alone took 25.2 ms. Emitting both through the shared record constructors from a range of timestamps took 67.5 ms (66.2–219.4). Encoding and restoring a settled state in JSON 10,000 times took 63.7 ms (56.8–73.1). The benchmark prints each sample. These standalone measurements use different loops and allocation lifetimes, so subtracting them from end-to-end time would give an unreliable estimate of state arithmetic.
+
+In fresh Linux processes, one call to `timed_run` with `[WEEK]` reached 72,576 KiB peak resident memory for individual settlement and 72,572 KiB for batching (`resource.getrusage(resource.RUSAGE_SELF).ru_maxrss`). Each process held an entire week of expanded records before draining them. These figures include the interpreter. The interaction fixtures were checked for correctness only. The timings cover one constant-rate pool, in-memory output and the specified calls. To reproduce peak RSS on Linux, run each mode in a fresh process from the repository root.
+
+```sh
+for mode in individual batched; do
+  PYTHONPATH=doc/game-design/tools python3 -B - "$mode" <<'PYTHON'
+import resource
+import sys
+from experiment_recipe_batching import WEEK, timed_run
+
+mode = sys.argv[1]
+timed_run(mode == "individual", [WEEK])
+print(mode, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss, "KiB")
+PYTHON
+done
+```
+
+Expanded records are the observation contract of this comparison. The owner favors history that explains consequential changes at their effective times and accounts for actual movements. Equivalent histories across partitions can have different physical record counts. The measured linear output work applies to the expanded contract alone. Further investigation of interval history belongs in [#78](https://github.com/bwoester/cold-frontier/issues/78#issuecomment-7411632614).
 
 ## Owner decisions and verification before adoption
 
@@ -314,6 +381,6 @@ If a later review adopts a change, version the rules at a settled effective time
 
 ## Conclusion
 
-The prefix formula establishes exact batching on stretches with certified funding, rates and intermediate claims. A competing order or capacity change ends that certificate unless its effect at every relevant prefix can also be recovered. **A with exact batching is a serious performance comparator for D** because it can reduce arithmetic work while retaining whole-unit availability. Ledger and audit costs still depend on the records required.
+The prefix formula establishes exact batching on stretches with certified funding, rates and intermediate claims. A competing order or capacity change ends that certificate unless its effect at every relevant prefix can also be recovered. **A with exact batching is a serious performance comparator for D** because it can reduce arithmetic work while retaining whole-unit availability. In the isolated seven-day experiment, both A paths reproduced every expected posting and event. With one call for the week, median elapsed time fell from 205.4 ms to 100.0 ms with batching. With one call per second, it rose from 464.3 ms to 917.5 ms. Most one-second calls occur between completions, where individual settlement only has to carry forward the funded work. Batching pays for a prefix evaluation on each of those calls. The benefit in this fixture depends on how much work each call can combine. A cheap check for a span with no crossing, or choosing individual settlement for short spans, could change that trade-off. Both optimizations remain unmeasured.
 
-Static feasibility bounds possible rates. A finite support witness establishes one attainable startup under its stated priorities and continuation convention. Neither result supplies a unique causal allocation for a general colony. The completed seven-day checks cover isolated formulas. The coupled seven-day experiment and a measured A/D performance comparison remain outstanding.
+Static feasibility bounds possible rates. A finite support witness establishes one attainable startup under its stated priorities and continuation convention. Neither result supplies a unique causal allocation for a general colony. The completed seven-day checks cover isolated formulas and settlement of a single constant-rate recipe pool. The coupled seven-day experiment and a measured A/D performance comparison remain outstanding.
