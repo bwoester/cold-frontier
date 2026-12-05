@@ -1,5 +1,5 @@
 Feature: Buildings accrue a pooled colony upkeep bill
-  Current prototype regression. The engine pools whole amounts into one bill. Funding a mixed bill under the accepted resource model remains open.
+  Current prototype regression. The engine pools whole amounts into one bill. The accepted target uses continuous actual upkeep and pooled discrete prepayment; see mixed-upkeep.feature. Bound scenarios below intentionally retain the previous implementation expectations.
 
   Scenario: A building completes with empty stock and no charge
     Given the phase fixture has opening stock "-" and these facilities
