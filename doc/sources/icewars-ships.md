@@ -28,6 +28,8 @@ type: source-analysis
 
 ## Resource Mapping
 
+These IDs identify historical XML cost columns. Current Cold Frontier definitions are listed in the [resource settlement catalog](../game-design/economy.md#resource-settlement-catalog).
+
 | ID | XML name | English name |
 | ---: | --- | --- |
 | 1 | Eisen | Iron |

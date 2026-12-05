@@ -1,9 +1,5 @@
 Feature: Shared processing capacity for the same recipe
-  Scope: Game behavior.
-  Purpose: Specifies agreed common processing with explicit input, continuous-operation and construction cases.
-  Rationale: Plants of the same recipe share capacity and fund one output unit together.
-  See economy.md, section "Pooled Processing per Colony and Recipe".
-  Values are test parameters.
+  Current prototype regression. Pooling, funded progress and changing capacity remain applicable. The water and energy balances below use prototype whole-unit settlement.
 
   Background:
     Given a colony starts at minute 0 with 0 water and no processing in progress

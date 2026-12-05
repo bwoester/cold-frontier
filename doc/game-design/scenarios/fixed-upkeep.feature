@@ -1,7 +1,5 @@
 Feature: Buildings accrue a pooled colony upkeep bill
-  Scope: Game behavior.
-  Purpose: Specifies and verifies payment, shortage, and completion timing.
-  Rationale: Operating facilities accrue each resource together and whole amounts due at one time form a single bill.
+  Current prototype regression. The engine pools whole amounts into one bill. Funding a mixed bill under the accepted resource model remains open.
 
   Scenario: A building completes with empty stock and no charge
     Given the phase fixture has opening stock "-" and these facilities

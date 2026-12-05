@@ -1,7 +1,5 @@
 Feature: Water production restarts when all inputs are available
-  Scope: Game behavior.
-  Purpose: Specifies input withdrawal and automatic restart after an energy shortage.
-  Rationale: A plant starts a unit only when it can take all required inputs together.
+  Current prototype regression. The full-energy threshold and shortage episodes below describe prototype funding. Accepted settlement draws energy as supported work proceeds.
 
   Scenario: The water plant leaves ice in the pool until enough energy is available
     Given a planet is prepared with 2 units of ice and 0 units of water before production starts

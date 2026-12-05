@@ -210,7 +210,7 @@ This lets the simulation use a future yield threshold as an interval boundary. *
 
 | Boundary | What the base formula gives | What remains to define |
 | --- | --- | --- |
-| Minimum ice yield | Curve above a future threshold and the time it is reached | Positive minimum yield is a design direction. How extraction continues and where the ice comes from are open. A finite deposit and unlimited extraction cannot balance indefinitely. |
+| Minimum ice yield | Curve above a future threshold and the time it is reached | A positive ice density floor is required, with resource- and planet-type-dependent minimum densities. Values and the source of continuing extraction remain open. A finite deposit and unlimited extraction cannot balance indefinitely. |
 | Complete depletion | R approaches zero for P > 0 | Zero is never reached in finite time. The formula alone cannot determine a depletion event or shutdown. Numerical underflow has no gameplay meaning. |
 | Full storage / overflow | Total quantity extracted | Apply the existing rule for losing excess production. Define whether and how storage affects mine operation. Extraction can exceed the increase in stock. |
 | Energy, labor, and other inputs | Constant operating modifiers can be included in P | The constant-P exponential does not apply directly if supply changes. The shared economic model must determine the timing and feedback of shortages. |
@@ -238,4 +238,4 @@ At the time of writing, numerical checks covered quantity balance, zero output, 
 
 The continuous approach should be considered when refining the resource simulation. The examples show how to evaluate long intervals without calculating depletion every second. They provide no performance measurement for the whole engine and leave lazy evaluation, scheduling, and frameworks open.
 
-The next question is how to combine the proportional model with a positive minimum yield while keeping deposit size, yield, and lasting supplies distinct. Then test its interaction with storage, energy supply, and availability of whole units in concrete scenarios.
+For the required positive ice floor, specify its source and check conservation against the deposit. Test the chosen extraction law with storage, power constraints and discrete ice availability. Verify the colony’s independent survival path under its own supply rules. [Accepted minimum-density rule and survival goal](economy.md#minimum-yield-and-survival-during-absence)
