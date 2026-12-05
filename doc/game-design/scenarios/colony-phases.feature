@@ -98,3 +98,21 @@ Feature: Colony phases share stock at the same effective time
     When the colony processes that time
     Then the action cannot use the unlock
     And the topic becomes available after settlement only if the facility stays supplied
+
+  @pending @issue-107
+  Scenario Outline: An eligible replacement store preserves ice only if it activates in time
+    Given two operating stores each provide 100 ice capacity and the colony has 180 ice
+    And one store shuts down at second 60 while the other stays operational
+    And a replacement providing 100 ice capacity qualifies for activation at second <activation>
+    And there are no other stock or capacity changes
+    When the colony settles second 60
+    Then final eligible capacity is <capacity> and ice stock is <stock> at second 60
+    And <lost> ice has been lost at that boundary
+    When the colony advances through second 61
+    Then final eligible capacity is 200, ice stock is <stock> and total ice lost is <lost>
+    And a single advance across both boundaries gives the same loss and effective time if any
+
+    Examples:
+      | activation | capacity | stock | lost |
+      | 60         | 200      | 180   | 0    |
+      | 61         | 100      | 100   | 80   |

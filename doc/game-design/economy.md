@@ -71,15 +71,9 @@ The [continuous ice extraction approach](continuous-ice-extraction.md) discussed
 
 ### Minimum Yield and Survival During Absence
 
-**Confirmed protection goal.** Resource scarcity should not wipe out an account during a prolonged absence such as a vacation solely because its ice supply dries up. New players in particular should retain a basis for continued supply.
+**Accepted survival goal.** During a prolonged absence, each previously inhabited colony under the S11 conditions must retain an independently supported path to enough drinking water for a viable population. An autonomous headquarters is a proposed way to supply that water even when the ordinary ice-to-water chain stops. Its capacity and the viable population remain open. [Colony survival](#colony-survival-and-critical-supply) · [#30](https://github.com/bwoester/cold-frontier/issues/30)
 
-**Dependencies.** Water is made from ice, and the population consumes water to survive. The population rules confirmed on 2026-11-02 and the survival protection to verify are documented in [[economy#Population, Housing, and Water Supply|Population, Housing, and Water Supply]]. Growth and decline rates and the specific protection mechanism remain open.
-
-Ice should therefore retain a positive minimum yield so extraction and, in principle, water production can continue. There is no automatic refill of ice or water stocks. The goal is to keep at least some of the population alive. Preserving the entire existing population or economy is outside that guarantee. A corresponding floor for all other resources has yet to be decided.
-
-**Still to demonstrate.** Positive ice density alone cannot guarantee a viable supply. Energy, labor, processing facilities, and allocation of scarce resources can still interrupt the chain. Determine how minimum supply can continue without manual intervention and whether a viable remaining population can stabilize. Specific protection mechanisms will follow from that work.
-
-**Open balancing questions.** Initial density, minimum density, extraction capacity, depletion curve, time until pressure becomes noticeable, and supply to a remaining population. Cold Frontier has yet to adopt the historical values of 5% and 15%.
+**Open ice rule.** The original design called for ice to retain a positive minimum yield so that mining and water production could continue. That direction concerned extractable ice, with no automatic refill of stock. A mine can still lose its crew or power. Conversely, an independent water source could keep residents alive even if an ice deposit runs out. Whether ice itself must remain extractable in that case is unresolved. The depletion law, any source for continuing yield, and its balancing values belong to #80. The historical 5% and 15% values remain examples. [Original design wording](https://github.com/bwoester/cold-frontier/blob/fee9e6efc0d49006da93742823e99f5fa32e5320/doc/game-design/economy.md#mindestergiebigkeit-und-überleben-bei-abwesenheit) · [Depletion handoff](https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7433960316)
 
 ## Population, Housing, and Water Supply
 
@@ -157,14 +151,20 @@ A running loop may continue while its gross inputs, eligibility and higher-prior
 
 **Industrial example.** Test values: A steelworks needs 10 iron per hour at full capacity. Its mines supply 6 per hour and no stock or delivery makes up the gap. The colony can operate only within that input budget over time. The player can add extraction capacity, arrange imports, or accept idle time. The exact timing and output depend on whole-unit starts and the effective recipes.
 
-**Current prototype (#67, #70).** The following bill and payment example describe whole-unit upkeep. Payment timing and atomicity for mixed upkeep under the accepted model remain open. Each operating building contributes its hourly demand to
+**Accepted upkeep rules.** Service eligibility is binary. At the effective time of shutdown the affected function stops providing its service and stops accruing the upkeep associated with that operation. Missed payments create no arrears, and amounts actually paid for earlier operation stay spent. Building-specific rules determine further consequences and recovery conditions. For example, a research facility loses its contribution to the research rate while the player keeps progress already earned.
+
+**Automatic recovery.** The policy for requesting recovery of upkeep-disabled facilities is interchangeable. The initial policy requests a retry 24 elapsed game-time hours after shutdown and again 24 hours after each unsuccessful automatic attempt. A retry applies ordinary supply, staffing, allocation and building-specific eligibility checks. Only success restores the service. An optional manual request uses the same checks. A recipe paused solely for lack of an input can resume as soon as its supported work can continue. [Recovery policy](https://github.com/bwoester/cold-frontier/issues/96)
+
+**Open mixed upkeep.** For a bill with discrete and continuous charges, the owner still needs to decide when each charge is due, which charges must succeed together, and what happens to fractional carry. These decisions affect which services can operate. [#106](https://github.com/bwoester/cold-frontier/issues/106)
+
+**Current prototype (#67, #70).** Each operating building contributes its hourly demand to
 the colony's pool for that resource. Demand accrues at the rates in effect over
 the elapsed interval. All whole amounts due at one instant form a single bill.
 Eligible stock includes completed output and stock left after resident drinking
 water. Deduct the whole bill together if stock covers it. Otherwise keep the
 stock and record the full bill and eligible stock for each billed resource.
 
-**Example.** A building completes at 12:00 and requires 2 fuel and 1 energy per
+**Prototype example.** A building completes at 12:00 and requires 2 fuel and 1 energy per
 game hour. At 12:00 it pays nothing. At 12:30 one fuel is due. At 13:00 one fuel
 and one energy are due together. If only fuel is available at 13:00, the colony
 deducts neither resource. The missed whole amounts expire. Any fractional demand
@@ -192,7 +192,7 @@ The [colony phase order](colony-phases.md) and
 
 ### Resource Allocation Audit
 
-The audit history explains the colony's allocation decisions and their consequences at the effective game time:
+For the same inputs and effective times, direct and subdivided advancement must preserve which decisions took effect, their causes, and their consequences. Record layout, aggregation, retention and historical replay are separate questions in [#78](https://github.com/bwoester/cold-frontier/issues/78).
 
 - **Drinking-water priority.** When it is triggered, record what the normal allocation would have produced or supplied, the projected shortfall that triggered the change, the strategy chosen, and its effect on supply and affected operations. In the steelworks example, show the competing energy demand, the energy redirected to the waterworks, and the change in drinking-water output.
 - **Fixed upkeep.** Record the demand, the amount paid, and any shortfall. Record the eligible stock for a failed bill, the buildings selected for shutdown, and any building-specific transition that follows. For the future orbital shipyard feature, this would include the controlled descent and loss of that yard's capacity. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.
@@ -287,7 +287,7 @@ Verify that splitting an advance around a crew release preserves its effective t
 
 1. Until the effective completion time, calculate production with the facilities that were already in place. The construction site contributes no production.
 2. At the effective time, account for the new building as complete. Completion itself creates no resources and does not change production retroactively during the construction period.
-3. After completion, the building can produce according to its operating conditions. A tick or advancement call must not introduce an additional delay.
+3. An eligible completed building contributes from operational activation onward. A tick or advancement call must not introduce an additional delay.
 
 This sequence defines when the gameplay effects apply. The current implementation uses the colony gameplay phases. Other actions that can take effect at the same time still need their own priority rules.
 
@@ -307,7 +307,7 @@ Advancing directly across both intervals must yield the same state and effective
 
 **Confirmed rule (2026-11-17).** Pool all amounts of the same extracted resource within a colony, including fractions. For a discrete resource, whole units of the total are available and the remainder is shared extraction progress. For a continuous resource, the pooled yield enters stock as extracted, subject to consumption and storage. Individual mines need not complete whole units. Keep resources and colonies separate.
 
-Each building contributes according to its actual operating time and output. A new building adds extraction from completion onward and preserves the fractional progress already earned. The same total extraction under the same conditions yields the same available quantities and remaining progress, regardless of the distribution across buildings. Use effective rates so pooling accounts for actual shortages and operating conditions.
+Each building contributes according to its actual operating time and output. A new building adds extraction from operational activation onward. The pool retains the progress it earned before activation. The same total extraction under the same conditions yields the same available quantities and remaining progress, regardless of the distribution across buildings. Use effective rates so pooling accounts for actual shortages and operating conditions.
 
 **Player experience.** Availability follows the colony's total extraction. Many slow mines together regularly yield usable units without waiting for individual mines to finish.
 
@@ -512,7 +512,7 @@ General chains of fleet orders remain an idea for later. Actual cargo can differ
 
 ### S2 – Depleted Deposit (Open Variant for Other Resources)
 
-For ice, the minimum yield direction and S5 apply.
+Whether a particular ice deposit can run out is open in [#80](https://github.com/bwoester/cold-frontier/issues/80). S5 examines survival during absence.
 
 **Given** a mine extracts iron from a finite deposit.\
 **When** it empties before the end of the production interval.\
@@ -534,9 +534,9 @@ For ice, the minimum yield direction and S5 apply.
 ### S5 – Minimum Yield During a Prolonged Absence
 
 **Given** a planet has a working ice and water supply and its player is absent for a long time.\
-**When** ice density reaches a positive floor and available stocks are consumed.\
-**Then the protection goal is** for the source to keep yielding some ice and continued water supply to sustain at least some of the population. Scarcity alone should not wipe out the account.\
-**Still to determine** duration, initial conditions, minimum supply, energy and workforce dependencies, consumer priorities, and behavior during shortages. The floor alone does not establish that the goal is met.
+**When** stocks run out, compare two proposed fixtures: the ice mine continues at a positive minimum yield, or the ice deposit runs out and an independent water source remains available.\
+**Then** verify in each fixture that actual water service can sustain a viable population without player intervention.\
+**Still to determine** duration, initial conditions, minimum supply, energy and workforce dependencies, consumer priorities, and behavior during shortages. These fixtures leave the choice of ice depletion law open.
 
 ### S6 – Cost Deduction and Voluntary Cancellation
 
@@ -601,7 +601,7 @@ damaged facilities and voluntary order cancellation remain separate.
 | Supply improves again | With spare housing and sufficient water, growth can resume. The surviving population does not stay permanently stuck. |
 | Long absence / repeated advancement | The surviving population remains supplied indefinitely. Merely delaying extinction is insufficient. |
 
-**Traceability for development and support.** Reproduce the initial state, active rules, effective game times, labor allocation, and water balance. The [resource allocation audit](#resource-allocation-audit) explains which allocation decisions affected the outcome. Event sourcing and storage of every intermediate state remain open.
+**Traceability for development and support.** Given the initial state, active rules and effective interventions, the labor allocation, water balance and consequential transitions must be reproducible. The [resource allocation audit](#resource-allocation-audit) explains which allocation decisions affected the outcome. Event sourcing and storage of every intermediate state remain open.
 
 ### S12 – Ice Stock Runs Out During Water Production
 
@@ -611,7 +611,7 @@ damaged facilities and voluntary order cancellation remain separate.
 
 The example rates are test values. Building parameters remain open. The time resolution should capture the transition when stock runs out. Time unit, rounding, and technical advancement remain open.
 
-**Audit requirement.** If the water plant cannot start another unit after completion because ice is missing, a domain event records the effective game time, affected colony, and resource. The scenario's time applies even if the simulation processes the event later. The audit should trace the recipe stopping, its resulting lack of demand for recipe energy, and actual changes in other consumers to this event. Possible reallocation alone is not an observed change. Event structure, retention, and persistence remain architecture questions.
+**Audit requirement.** If the water plant cannot start another unit after completion because ice is missing, the shortage must be traceable to its effective game time, affected colony and missing resource. The scenario's time applies even if the simulation processes the event later. The explanation should connect the blocked start to its effect on recipe energy use and to any observed changes in other consumers. Possible reallocation alone is not an observed change. Event structure, retention, and persistence remain architecture questions.
 
 ### S13 – Unloading with Limited Storage Capacity
 
@@ -647,11 +647,11 @@ A colony holds 5,000 steel and has bunker protection for 1,000. At most 4,000 st
 
 | Decision still needed | Example that distinguishes possible rules | Tracking |
 | --- | --- | --- |
-| Chemical elements and future resources | Does half an extracted unit of a particular element enter stock or remain extraction progress? Decide per definition. | [#95](https://github.com/bwoester/cold-frontier/issues/95) |
-| Order, cargo and display precision | A colony holds 0.99 water and a ship has room for 1. Which load quantities may it request, and how does the UI explain the available balance? | [#95](https://github.com/bwoester/cold-frontier/issues/95), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
-| Mixed upkeep and service eligibility | One discrete filter is due and in stock but operating energy is exhausted. When does the filter leave stock? Which inputs must be available for service on the 24-hour automatic retry? | [#95](https://github.com/bwoester/cold-frontier/issues/95), [#96](https://github.com/bwoester/cold-frontier/issues/96) |
+| Chemical elements and future resources | Does half an extracted unit of a particular element enter stock or remain extraction progress? Decide per definition. | [#108](https://github.com/bwoester/cold-frontier/issues/108) |
+| Order, cargo and display precision | A colony holds 0.99 water and a ship has room for 1. Which load quantities may it request, and how does the UI explain the available balance? | [#108](https://github.com/bwoester/cold-frontier/issues/108), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
+| Mixed upkeep and service eligibility | One discrete filter is due and in stock but operating energy is exhausted. When does the filter leave stock? Which inputs must be available for service on the 24-hour automatic retry? | [#106](https://github.com/bwoester/cold-frontier/issues/106), [#96](https://github.com/bwoester/cold-frontier/issues/96) |
 | Growth at marginal supply and viable recovery | With empty stock, spare housing and supply for 150 residents, does a growing colony reach 150 in finite time and hold, or slow as its water margin vanishes? What independent supply sustains the viable population? | [#30](https://github.com/bwoester/cold-frontier/issues/30), [#74](https://github.com/bwoester/cold-frontier/issues/74) |
-| Partial continuation and collapse | A running cooled generator loses half its independent water. Which reduced rate, if any, can still support its cooling after residents drink? When is independent restart required? | [#95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7417660140) |
-| Same-time zero capacity and competing claims | The last store shuts down as a replacement activates, a delivery arrives and a recipe requests stock. Which claims are eligible across zero, and how is any loss attributed? | [#95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7356996140), [#27](https://github.com/bwoester/cold-frontier/issues/27), [#76](https://github.com/bwoester/cold-frontier/issues/76) |
+| Partial continuation and collapse | A running cooled generator loses half its independent water. Which reduced rate, if any, can still support its cooling after residents drink? When is independent restart required? | [#47](https://github.com/bwoester/cold-frontier/issues/47) |
+| Same-time zero capacity and competing claims | The last store shuts down as a replacement activates, a delivery arrives and a recipe requests stock. Which claims are eligible across zero, and how is any loss attributed? | [#107](https://github.com/bwoester/cold-frontier/issues/107), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
 
-Deposit curves, bunker protection levels, workforce thresholds and cross-mechanic command ordering also need their own gameplay examples. The [mathematical study](../resource-model-study.md) records evidence and fixture assumptions. Audit history and retrieval remain with [#78](https://github.com/bwoester/cold-frontier/issues/78).
+Generic settlement and verification of accepted examples are tracked in [#105](https://github.com/bwoester/cold-frontier/issues/105). Deposit curves and the ice floor are tracked in [#80](https://github.com/bwoester/cold-frontier/issues/80). Bunker protection levels, workforce thresholds and cross-mechanic command ordering also need their own gameplay examples. The [mathematical study](../resource-model-study.md) records evidence and fixture assumptions. Audit history and retrieval remain with [#78](https://github.com/bwoester/cold-frontier/issues/78).

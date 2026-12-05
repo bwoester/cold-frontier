@@ -1,5 +1,5 @@
-@pending @issue-95
-Feature: Each ingredient and product settles according to its declared mode
+@pending @issue-105
+Feature: Extraction and recipe quantities settle according to each resource definition
   These accepted examples specify the target economy. Rates and names in the
   fixtures are illustrative. All storage capacities are sufficient and positive.
 
@@ -57,3 +57,19 @@ Feature: Each ingredient and product settles according to its declared mode
       | 59   | 59/60   | 0       | rejected | 1    |
       | 60   | 1       | 0       | rejected | 1    |
       | 61   | 1       | 1       | accepted | 0    |
+
+  Scenario Outline: A whole-unit purchase uses exact stock from pooled continuous extraction
+    Given the fixture defines "brine" as a synthetic resource with continuous settlement
+    And two operating extractors each supply 18 brine per hour from second 0
+    And the colony opens with zero brine and has no competing claims or storage losses
+    And the fixture permits ordering one part at a price of exactly 1 brine
+    When an otherwise eligible order for one part takes effect at second <time>
+    Then exactly <available> brine is available to the order
+    And the order is <result> and leaves exactly <remaining> brine at that instant
+    And observing that instant again leaves the stock and order outcome unchanged
+
+    Examples:
+      | time | available | result   | remaining |
+      | 99   | 0.99      | rejected | 0.99      |
+      | 100  | 1         | accepted | 0         |
+      | 101  | 1.01      | accepted | 0.01      |
