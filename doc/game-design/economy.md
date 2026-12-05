@@ -155,28 +155,21 @@ A running loop may continue while its gross inputs, eligibility and higher-prior
 
 **Automatic recovery.** The policy for requesting recovery of upkeep-disabled facilities is interchangeable. The initial policy requests a retry 24 elapsed game-time hours after shutdown and again 24 hours after each unsuccessful automatic attempt. A retry applies ordinary supply, staffing, allocation and building-specific eligibility checks. Only success restores the service. An optional manual request uses the same checks. A recipe paused solely for lack of an input can resume as soon as its supported work can continue. [Recovery policy](https://github.com/bwoester/cold-frontier/issues/96)
 
-**Open mixed upkeep.** For a bill with discrete and continuous charges, the owner still needs to decide when each charge is due, which charges must succeed together, and what happens to fractional carry. These decisions affect which services can operate. [#106](https://github.com/bwoester/cold-frontier/issues/106)
+### Pooled upkeep settlement
 
-**Current prototype (#67, #70).** Each operating building contributes its hourly demand to
-the colony's pool for that resource. Demand accrues at the rates in effect over
-the elapsed interval. All whole amounts due at one instant form a single bill.
-Eligible stock includes completed output and stock left after resident drinking
-water. Deduct the whole bill together if stock covers it. Otherwise keep the
-stock and record the full bill and eligible stock for each billed resource.
+**Accepted target (#106).** Aggregate applicable upkeep rates per colony and resource, according to the actual operating states. Use each resource's declared settlement property, not its identity. An idle recipe does not waive fixed upkeep.
 
-**Prototype example.** A building completes at 12:00 and requires 2 fuel and 1 energy per
-game hour. At 12:00 it pays nothing. At 12:30 one fuel is due. At 13:00 one fuel
-and one energy are due together. If only fuel is available at 13:00, the colony
-deducts neither resource. The missed whole amounts expire. Any fractional demand
-remains, even if shutdown temporarily takes its rate to zero.
+- **Continuous resources:** Consume actual upkeep throughout supported operation. Available stock bridges a deficit between supported inflow and demand. At empty stock, full ongoing demand must be supported by flow; otherwise the affected operation cannot continue. For example, 1 energy in stock, 10 energy/h upkeep and 8 energy/h independent supply support full operation for 30 minutes. At exhaustion, shut down unless supply at that effective boundary restores full coverage.
+- **Discrete resources:** Withdraw a whole unit into a paid upkeep pool before uncovered positive demand starts or paid coverage expires. Consume the paid balance at the aggregate applicable rate. One unit supports all contributors to that resource pool for the corresponding duration, not one unit per facility. Paid coverage is not spendable or transportable stock, does not occupy ordinary storage, and is never refunded. Retain the unused balance through changes of rate, shutdown, destruction of all contributing buildings and subsequent recovery. At zero demand, consumption of coverage stops. No reset grants free operation.
+- **Mixed upkeep:** Commit discrete funding only for a configuration with supported positive operation, including full continuous upkeep and all other applicable eligibility conditions. No forecast or reserve covering the entire prepaid period is required. A discrete pool consuming 2/h prepays one unit; if continuous support fails after 6 minutes, 0.8 paid units remain for future use. If continuous support is absent from the outset, do not buy a discrete unit merely to attempt activation.
+- **Atomic funding:** At the effective boundary assess the whole proposed operating set after resident priority, including existing paid coverage and all required new discrete units. If any requirement cannot be supported, make no new discrete debit for that failed assessment. A separate strategy returns a complete feasible shutdown/activation selection in one invocation. Reevaluate the resulting supply and demand, including lost or gained operating contributions and causal support, at the same effective time. Validate the result and commit the required new discrete funding atomically for the supported set. Trial selections do not debit stock, consume coverage, advance work or trigger actual building consequences. Already earned work and actual elapsed payments are not reversed.
+- **Activation and recovery:** Newly completed buildings and eligible recovery candidates may compete with existing operating buildings; there is no unconditional incumbent protection. Individual activation prerequisites, resident priority and causal support still apply. A rejected or disabled facility provides no operating benefits. The strategy need not optimize output or minimize shutdowns; the returned set must be fully supportable. The exact policy and proposed quality goals (including avoiding pointless exchanges) are tracked in [#47](https://github.com/bwoester/cold-frontier/issues/47). Newly disabled buildings cannot automatically retry at the same instant.
 
-**Shutdown.** At the effective time of a shortfall, the colony applies the
-selected shutdowns before starting new work. The strategy can choose a facility
-that completes at this time. Its selection changes future capacity and demand.
-The prototype's first strategy selects the newest eligible contributor for
-each deficient resource by construction completion time. Building type names
-break ties between groups of the same age.
-[#47](https://github.com/bwoester/cold-frontier/issues/47) tracks other strategies.
+**Example of pooled coverage.** Two buildings together need 2 discrete units/h. One unit is prepaid at opening. After 15 minutes one building is destroyed; the remaining 0.5 paid units support the surviving 1/h demand until minute 45. If all contributors disappear instead, the balance remains until eligible demand resumes.
+
+**Current prototype (#53, #67, #70; superseded settlement).** The engine instead accrues demand retrospectively and pools whole amounts due into one atomic bill. It retains fractional unpaid carry, and its initial selection policy uses newest eligible contributors. These are implementation facts, not the target prepayment rules. The existing bound tests document that behavior until the target is implemented.
+
+**Shutdown effects.** Apply the validated selection at the effective boundary before new work. Stop the affected services and their associated upkeep; retain paid coverage and earned progress according to the rules above.
 
 - **Extraction.** A stopped building ends its contribution to shared extraction.
   Earned quantities settle according to the resource definition and storage rules.
@@ -188,7 +181,7 @@ break ties between groups of the same age.
 - **Building-specific effects (not implemented).** Research capacity and recovery follow the [decided research rules](#account-wide-research). Orbital shipyards are a [deferred feature concept](#orbital-shipyards-deferred-feature); their earlier agreed upkeep effects remain useful context, but pooled shipbuilding is still a proposal.
 
 The [colony phase order](colony-phases.md) and
-[fixed upkeep scenarios](scenarios/fixed-upkeep.feature) show when these rules apply.
+[accepted upkeep scenarios](scenarios/mixed-upkeep.feature) specify target behavior; [fixed upkeep prototype regressions](scenarios/fixed-upkeep.feature) preserve the earlier implementation expectations.
 
 ### Resource Allocation Audit
 
@@ -649,7 +642,7 @@ A colony holds 5,000 steel and has bunker protection for 1,000. At most 4,000 st
 | --- | --- | --- |
 | Chemical elements and future resources | Does half an extracted unit of a particular element enter stock or remain extraction progress? Decide per definition. | [#108](https://github.com/bwoester/cold-frontier/issues/108) |
 | Order, cargo and display precision | A colony holds 0.99 water and a ship has room for 1. Which load quantities may it request, and how does the UI explain the available balance? | [#108](https://github.com/bwoester/cold-frontier/issues/108), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
-| Mixed upkeep and service eligibility | One discrete filter is due and in stock but operating energy is exhausted. When does the filter leave stock? Which inputs must be available for service on the 24-hour automatic retry? | [#106](https://github.com/bwoester/cold-frontier/issues/106), [#96](https://github.com/bwoester/cold-frontier/issues/96) |
+| Upkeep selection and recovery details | Which supported operating set is preferred when a new facility competes with an incumbent? How do optional manual attempts interact with the automatic retry timer? | [#47](https://github.com/bwoester/cold-frontier/issues/47), [#96](https://github.com/bwoester/cold-frontier/issues/96) |
 | Growth at marginal supply and viable recovery | With empty stock, spare housing and supply for 150 residents, does a growing colony reach 150 in finite time and hold, or slow as its water margin vanishes? What independent supply sustains the viable population? | [#30](https://github.com/bwoester/cold-frontier/issues/30), [#74](https://github.com/bwoester/cold-frontier/issues/74) |
 | Partial continuation and collapse | A running cooled generator loses half its independent water. Which reduced rate, if any, can still support its cooling after residents drink? When is independent restart required? | [#47](https://github.com/bwoester/cold-frontier/issues/47) |
 | Same-time zero capacity and competing claims | The last store shuts down as a replacement activates, a delivery arrives and a recipe requests stock. Which claims are eligible across zero, and how is any loss attributed? | [#107](https://github.com/bwoester/cold-frontier/issues/107), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
