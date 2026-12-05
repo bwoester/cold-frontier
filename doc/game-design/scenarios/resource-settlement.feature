@@ -73,3 +73,28 @@ Feature: Extraction and recipe quantities settle according to each resource defi
       | 99   | 0.99      | rejected | 0.99      |
       | 100  | 1         | accepted | 0         |
       | 101  | 1.01      | accepted | 0.01      |
+
+  @issue-108
+  Scenario: Chemical elements accrue as spendable fractional stock
+    Given an eligible extractor supplies 1 chemical element per hour
+    And opening chemical stock is zero with sufficient storage
+    And no other claim or supply changes that stock
+    When the colony advances for 30 minutes
+    Then exactly 0.5 chemical elements are spendable stock
+    And no unfinished discrete extraction unit is required
+    And subdividing the interval or restoring the settled state preserves the balance
+
+  @issue-108
+  Scenario Outline: Player cargo quantities are whole units against actual stock
+    Given a colony holds 10.75 water in spendable stock
+    And a fleet can load at least 11 water
+    And all other loading requirements hold
+    When the player requests a load of <requested> water
+    Then the request is <outcome>
+    And the colony retains <remaining> water and the fleet receives <loaded> water
+
+    Examples:
+      | requested | outcome            | remaining | loaded |
+      | 10        | accepted           | 0.75      | 10     |
+      | 10.5      | invalid quantity   | 10.75     | 0      |
+      | 11        | insufficient stock | 10.75     | 0      |
