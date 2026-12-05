@@ -465,7 +465,7 @@ Deployment, packing, operating conditions, destruction, cargo continuity, mining
 
 Production and consumption on a planet directly affect its resource pool. Transports travel between planets.
 
-**Confirmed initial rule.** Unloading from orbit takes 15 minutes. On completion, cargo moves to the destination pool. In the ordinary unloading case with unchanged capacity and no competing claims, each resource is accepted up to its free storage capacity. Excess cargo is lost. An audit event records the effective completion time, transport and destination, and accepted and lost quantities per resource.
+**Confirmed initial rule.** Unloading from orbit takes 15 minutes. On completion, cargo moves to the destination pool. The gross transferred quantities enter the common stock. Reconcile remaining stock against final eligible capacity after subsequent claims. Record the effective completion time, transport, destination and gross quantities per resource; storage overflow is a separate aggregate loss.
 
 **Decided phase placement (2026-11-30, #36; not implemented).** Successful unloading settles as earned work after player actions and before resident supply, upkeep and new recipe starts. Cargo is unavailable to player actions at that instant; those actions can free storage before the transfer. Recheck recipient and permission. On successful unloading, credit the gross authorized cargo to the common stock and remove it from the fleet. Later eligible claims can use it; only the remaining stock is reconciled against final capacity under the [storage rules](#storage-and-bunkers). No loss is attributed to a particular delivery. A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard; later cancellation cannot undo completion. Same-phase credits are additive; loss attribution does not depend on credit order. The decided order is extraction, recipes, deliveries, then construction completion (#27, #75). Newly completed storage does not increase capacity until activation. See [delivery scenarios](scenarios/delivery-completion.feature).
 
@@ -610,7 +610,7 @@ The example rates are test values. Building parameters remain open. The time res
 
 ### S13 – Unloading with Limited Storage Capacity
 
-A transport unloads 30 ice from orbit. After 15 minutes the destination has 90 ice and capacity for 100. On completion, 10 ice enters the pool and 20 ice is lost. The transport retains none of the ice from the delivery. The audit event records both quantities. If stock changes during unloading, use free capacity at completion.
+A transport unloads 30 ice from orbit. After 15 minutes the destination has 90 ice and capacity for 100. On completion, all 30 ice enter the common pool and none remains aboard. With unchanged capacity and no other claims, final stock is 100 and aggregate ice loss is 20. Record the gross delivery of 30 separately from aggregate loss. Changes in stock, eligible claims or capacity at settlement can change the final balance.
 
 ### S14 – Immediate Loss When Capacity Drops
 
