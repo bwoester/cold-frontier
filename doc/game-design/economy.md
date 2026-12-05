@@ -37,15 +37,18 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 ### Resource settlement catalog
 
-Every resource definition must declare how quantities settle. The declaration governs generic extraction, recipe processing and stock accounting on both sides of any recipe, including newly introduced resources. A name, storage building or place in a recipe cannot supply a missing classification. [Owner decision in #95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7426248636)
+Every physical resource definition must declare how quantities settle. The declaration governs generic extraction, recipe processing and stock accounting on both sides of any recipe, including newly introduced resources. A name, storage building or place in a recipe cannot supply a missing classification. [Owner decision in #95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7426248636)
 
 | Resource | Settlement | What becomes available |
 | --- | --- | --- |
 | Iron, steel, VV4A, ice | Discrete | Whole goods. Unfinished work toward a good stays with its pool. |
-| Water, energy | Continuous | The quantity actually produced is available as it accrues. Consumption draws the quantity actually used. |
-| Chemical elements | Undecided | A classification decision is required before applying these rules. |
+| Water, energy, chemical elements | Continuous | The quantity actually produced is available as it accrues. Consumption draws the quantity actually used. |
 
-Each additional resource needs an explicit decision. Residents requiring water is a gameplay rule about a particular resource. Each recipe still settles all inputs and outputs by their declared properties. Settlement determines neither storage capacity, display precision, permitted order or cargo increments, nor the conditions for paying upkeep. The catalog describes the accepted design. The prototype currently uses whole stock credits and full recipe prepayment.
+Each additional physical resource needs an explicit decision. Residents requiring water is a gameplay rule about a particular resource. Each recipe still settles all inputs and outputs by their declared properties. Settlement determines neither storage capacity, display precision, permitted order or cargo increments, nor the conditions for paying upkeep. The catalog describes the accepted design. The prototype currently uses whole stock credits and full recipe prepayment.
+
+**Player order quantities (#108).** Player-specified physical resource quantities in orders, trade offers and cargo requests are whole units irrespective of settlement mode. Reject fractional requests rather than rounding or reducing them; check affordability against actual spendable stock. With 10.75 water, a request for 10 can succeed, 10.5 is invalid and 11 is unaffordable. This does not quantize continuous stock or automatic resource movements; fees, refunds, losses and other derived amounts follow their mechanic-specific rules and the applicable resource semantics. Display precision is a separate deferred UX choice: show spendable quantities unambiguously and make slow economic progress visible, potentially through context-sensitive decimals or progress indicators. Distinguish continuous fractional stock from unfinished discrete work. No numeric representation is prescribed.
+
+**Other economic quantities (#108).** Credits accrue continuously in the account-wide balance and cannot be looted. They are not physical colony or fleet stock; their scope resembles account-wide research progress, but their use differs. Do not require integration into the physical resource model or a shared abstraction with research points. Account-wide settlement, credit transfers and coordination remain to be specified separately. Population follows its own demographic rules for growth, decline, housing, drinking water and whole-person eligibility rather than generic commodity settlement. Mathematical mechanisms may be reused where justified.
 
 ## Declining Yield and Time as a Resource
 
@@ -642,8 +645,7 @@ A colony holds 5,000 steel and has bunker protection for 1,000. At most 4,000 st
 
 | Decision still needed | Example that distinguishes possible rules | Tracking |
 | --- | --- | --- |
-| Chemical elements and future resources | Does half an extracted unit of a particular element enter stock or remain extraction progress? Decide per definition. | [#108](https://github.com/bwoester/cold-frontier/issues/108) |
-| Order, cargo and display precision | A colony holds 0.99 water and a ship has room for 1. Which load quantities may it request, and how does the UI explain the available balance? | [#108](https://github.com/bwoester/cold-frontier/issues/108), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
+| Resource display UX | Context-sensitive decimals or progress indicators should explain spendable whole units and slow economic progress without confusing stock with unfinished work. | [#108](https://github.com/bwoester/cold-frontier/issues/108) |
 | Upkeep selection and recovery details | Which supported operating set is preferred when a new facility competes with an incumbent? How do optional manual attempts interact with the automatic retry timer? | [#47](https://github.com/bwoester/cold-frontier/issues/47), [#96](https://github.com/bwoester/cold-frontier/issues/96) |
 | Growth at marginal supply and viable recovery | With empty stock, spare housing and supply for 150 residents, does a growing colony reach 150 in finite time and hold, or slow as its water margin vanishes? What independent supply sustains the viable population? | [#30](https://github.com/bwoester/cold-frontier/issues/30), [#74](https://github.com/bwoester/cold-frontier/issues/74) |
 | Partial continuation and collapse | A running cooled generator loses half its independent water. Which reduced rate, if any, can still support its cooling after residents drink? When is independent restart required? | [#47](https://github.com/bwoester/cold-frontier/issues/47) |
