@@ -6,7 +6,7 @@ Feature: Delivery completion makes cargo available during earned-work settlement
   the completed transfer of cargo into the destination stockpile. Player actions
   precede delivery settlement; automatic supply and new recipe starts follow it.
 
-  Scenario: Completed unloading credits only the cargo that fits
+  Scenario: Completed unloading transfers all cargo and excess stock is lost at settlement
     Given a transport is due to finish unloading 30 units of ice at minute 36
     And the destination can accept the delivery
     And the destination has room for exactly 10 more units of ice
@@ -14,7 +14,8 @@ Feature: Delivery completion makes cargo available during earned-work settlement
     When the simulation advances to minute 36
     Then exactly 10 additional units of ice are available in the destination stockpile
     And none of the delivered ice remains aboard the transport
-    And the delivery completion event at minute 36 records 10 units accepted and 20 units lost
+    And the delivery completion at minute 36 records 30 units transferred
+    And the colony records aggregate ice overflow of 20 at minute 36
     When the simulation advances to minute 37
     Then the destination ice stockpile is unchanged
 
@@ -57,7 +58,8 @@ Feature: Delivery completion makes cargo available during earned-work settlement
     Then the player action succeeds and consumes 10 units of ice
     And the destination ice stockpile contains 20 units
     And none of the delivered ice remains aboard the transport
-    And exactly one delivery completion event at minute 36 records 10 units accepted and 0 units lost
+    And exactly one delivery completion event at minute 36 records 10 units transferred
+    And no aggregate ice overflow occurs
 
     Examples:
       | checkpoints |
@@ -88,4 +90,5 @@ Feature: Delivery completion makes cargo available during earned-work settlement
     And the simulation advances to minute 37
     Then the destination ice stockpile contains 30 units of ice
     And none of the delivered ice remains aboard the fleet
-    And exactly one successful delivery completion event at minute 36 records 30 units accepted and 0 units lost
+    And exactly one successful delivery completion event at minute 36 records 30 units transferred
+    And no aggregate ice overflow occurs
