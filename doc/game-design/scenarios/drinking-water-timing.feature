@@ -1,32 +1,28 @@
-@pending @issue-30
-Feature: Completed water can satisfy drinking-water demand at the same game time
-  Scope: Game behavior.
-  Purpose: Specifies when a shortfall starts and ends.
-  The quantities and times below are fixture values for current demand and production.
-  They do not establish a periodic drinking-water charge or a population decline rate.
+@pending @issue-30 @issue-74 @issue-95
+Feature: Residents receive available water continuously
+  These fixtures hold resident demand fixed to isolate service timing.
+  They specify no population curve or minimum viable population.
 
   Background:
-    Given the colony has 0 units of water in stock before game minute 10
-    And the residents need 1 unit of drinking water at game minute 10
-    And the waterworks is the only source of water in the scenario
+    Given residents need 4 water per hour and have first claim on water
+    And an independent source supplies 2 water per hour continuously
+    And water storage is sufficient and positive
+    And no other process changes the water balance
 
-  Scenario: Water completed when demand is due prevents a shortage
-    Given the waterworks will complete 1 unit of water at game minute 10
-    When the simulation advances to game minute 10
-    Then the residents receive 1 unit of drinking water at game minute 10
-    And the colony has 0 units of water remaining in stock
-    And no drinking-water shortage starts
-    And no workers are reassigned due to a drinking-water shortage
-    And no population decline due to a drinking-water shortage starts
+  Scenario: Stock covers the deficit until the exact exhaustion time
+    Given the colony has 1 water at minute 0
+    When the colony reaches minute 15
+    Then the residents have received 1 water and 0.5 water remains
+    When it reaches minute 30
+    Then all 2 water demanded so far have been served and stock is empty
+    And a shortfall begins at minute 30 for subsequent elapsed time
+    When it reaches minute 45
+    Then residents have received 2.5 water in total and missed 0.5 water
 
-  Scenario: Water completed later ends a shortage when it covers current demand
-    Given the waterworks will complete 1 unit of water at game minute 11
-    And the residents' current demand is still 1 unit of drinking water at game minute 11
-    When the simulation advances to game minute 10
-    Then 1 unit of drinking-water demand is unmet
-    And the drinking-water shortage starts at game minute 10
-    And population decline due to that shortage starts at game minute 10
-    When the simulation advances to game minute 11
-    Then the residents receive 1 unit of drinking water at game minute 11
-    And the colony has 0 units of water remaining in stock
-    And the drinking-water shortage ends at game minute 11
+  Scenario: Actual coverage recovers as soon as sufficient supply resumes
+    Given water stock is empty at minute 0
+    When the independent source increases to 4 water per hour at minute 15
+    Then residents have received 0.5 of the 1 water demanded so far
+    And the shortage ends at minute 15 for subsequent elapsed time
+    When the colony reaches minute 30
+    Then residents have received 1.5 water in total and stock remains empty

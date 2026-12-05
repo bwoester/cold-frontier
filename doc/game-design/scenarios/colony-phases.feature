@@ -1,7 +1,5 @@
 Feature: Colony phases share stock at the same effective time
-  Scope: Game behavior.
-  Purpose: Verifies eligibility and ordered audit outcomes with different advance subdivisions.
-  Rationale: Settling earned output before demand preserves residents' priority and lets surviving work start immediately.
+  Prototype phase and deferred gameplay cases. Bound credit, storage and bill expectations describe the current engine. See colony-phases.md for accepted phase visibility and final eligible capacity.
 
   Scenario Outline: Earned output can satisfy residents, upkeep, and a recipe start at the same time
     Given the phase fixture has opening stock "ICE=1,IRON=1" and these facilities

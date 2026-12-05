@@ -1,10 +1,5 @@
 Feature: Water production with a limited ice stockpile
-  Scope: Game behavior.
-  Purpose: Specifies agreed behavior for the first resource simulation stage.
-  Rationale: Stock, production progress, and the effective time of ingredient shortages
-  should agree across simulation engine implementations.
-  The last prepayment uses the remaining ice and energy at minute 30.
-  The recipe is short of both ingredients when it needs to fund its next unit at minute 36.
+  Current prototype regression. Whole energy prepayment and whole water credits describe the implemented engine. The accepted balances are in resource-settlement.feature and the resource simulation contract.
 
   Background:
     Given a planet is prepared with 6 units of ice and 0 units of water before production starts

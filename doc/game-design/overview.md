@@ -13,7 +13,7 @@ type: game-design
 | --- | --- | --- |
 | Evolution / balancing / play rhythm | Project goals and an Evo 1–5 proposal. Overall building efficiency, interaction load, and comparison with IceWars are under discussion. | [Evolution and Balancing](evolution-and-balancing.md) |
 | Planets / colonization | Project goal. `Planet` exists in the prototype. | [Planetary Economy](economy.md) |
-| Resources / production / bottlenecks | Project goal with parts in the code. **First area explored in depth.** | [Planetary Economy](economy.md) |
+| Resources / production / bottlenecks | Per-resource settlement accepted. The prototype still uses whole stock and full recipe prepayment. | [Resource catalog](economy.md#resource-settlement-catalog), [scenarios](scenarios/README.md) |
 | Buildings / construction orders | Building types, the queue, and progress exist in code. Rules remain open. | [[economy#Buildings and Construction]] |
 | Research / technologies | Account-wide slot and capacity rules decided; not implemented. Near-term candidate after the economy and running prototype. | [Account-wide research](economy.md#account-wide-research), [#72](https://github.com/bwoester/cold-frontier/issues/72) |
 | Trade / transport / market | Project goal. The mechanic is still unspecified. | [[economy#Trade and Transport]] |

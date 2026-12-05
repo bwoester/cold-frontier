@@ -6,7 +6,7 @@ type: source-catalog
 
 **Inventory last checked.** 2026-11-01. Starting point: [IceWars Google Drive folder](https://drive.google.com/drive/folders/0B_fvsE93Ci4dTTlvWEFnYkZXYTQ).
 
-The aim is to preserve and analyze earlier work in the repository with traceable origins. A mention in conversation or a Drive link is only a starting point. Historical IceWars data, community material, and earlier project redesigns retain their individual provenance. Current rules require separate decisions.
+The aim is to preserve and analyze earlier work in the repository with traceable origins. A mention in conversation or a Drive link is only a starting point. Historical IceWars data, community material, and earlier project redesigns retain their individual provenance. Cold Frontier’s accepted classifications are in the [resource settlement catalog](../game-design/economy.md#resource-settlement-catalog). Legacy identifiers and trade data do not determine settlement.
 
 ## Reading and Updating Progress
 

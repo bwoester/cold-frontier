@@ -1,0 +1,59 @@
+@pending @issue-95
+Feature: Each ingredient and product settles according to its declared mode
+  These accepted examples specify the target economy. Rates and names in the
+  fixtures are illustrative. All storage capacities are sufficient and positive.
+
+  Scenario Outline: A mixed recipe keeps its funded work when a continuous input runs out
+    Given a pooled recipe can perform 10 operations per hour
+    And each operation takes 1 discrete <package>, 2 discrete <parts> and 2 continuous <input>
+    And each operation yields 1 discrete <product> and 2 continuous <output>
+    And the colony has exactly 1 <package>, 2 <parts> and 1 <input>, with neither output in stock
+    And the facilities are eligible throughout and no other work or demand draws from stock
+    When supported work starts at minute 0
+    Then the 1 <package> and both <parts> have been committed and the 1 <input> is still in stock
+    When the colony reaches minute 3
+    Then the operation is half complete with 0 <input>, 0 <product> and 1 <output> in stock
+    When it reaches minute 9 without further supply
+    Then progress and all five stock balances are unchanged
+    When 1 more <input> becomes available at minute 9
+    Then the same funded operation resumes at half progress with 1 <input> in stock
+    And restoring a settled save from the pause and applying that same supply produces the same resumption
+    When the colony reaches minute 12
+    Then exactly one operation has completed and no second operation is funded
+    And stock contains 0 <package>, 0 <parts>, 0 <input>, 1 <product> and 2 <output>
+    And restoring the settled state and observing minute 12 again leaves these balances and completion count unchanged
+
+    Examples:
+      | package | parts  | input  | product | output  |
+      | ice     | steel  | energy | iron    | water   |
+      | pellet  | sleeve | charge | insert  | coolant |
+
+  Scenario Outline: A blocked operation commits no part of its discrete bill
+    Given an operation needs 1 discrete ice, 2 discrete steel and a continuous energy input
+    And the pool has 1 ice, <steel> steel and <energy> energy
+    And no other supply exists and the facilities are otherwise ready
+    When the pool evaluates a start
+    Then all stocks are unchanged and there is no funded operation
+
+    Examples:
+      | steel | energy |
+      | 1     | 2      |
+      | 2     | 0      |
+
+  Scenario Outline: A player order at a completion boundary sees accrued flow before discrete settlement
+    Given a funded operation starts at second 0 and takes exactly 60 seconds
+    And it earns 1 continuous water and 1 discrete iron per operation
+    And no previous output, further operation or competing use exists
+    And an otherwise valid order costs exactly 1 iron
+    When that order takes effect at second <time>
+    Then the player phase sees <accrued> water already earned and <visible> iron available
+    And the order is <result>
+    When the colony advances through second 61
+    Then final stock is 1 water and <iron> iron
+    And the operation completed once at second 60 regardless of intermediate observations
+
+    Examples:
+      | time | accrued | visible | result   | iron |
+      | 59   | 59/60   | 0       | rejected | 1    |
+      | 60   | 1       | 0       | rejected | 1    |
+      | 61   | 1       | 1       | accepted | 0    |

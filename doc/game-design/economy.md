@@ -7,6 +7,8 @@ focus: true
 
 **Status.** Design exploration with some explicitly confirmed rules and directions. A complete rules specification has yet to be accepted.
 
+The [resource settlement catalog](#resource-settlement-catalog) and [pooled recipe rules](#pooled-processing-per-colony-and-recipe) specify the accepted model. The [open decisions](#open-resource-model-decisions) list cases that still need gameplay choices.
+
 The [project stages overview](project-stages.md) gives the planned development scope and discussion status. On this page, each initial version refers to the mechanic being described.
 
 ## Target Experience (Project Goal)
@@ -31,9 +33,19 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 **Waterworks example.** The confirmed recipe converts 1 ice and 2 energy into 1 water. Small and large waterworks use this same unit recipe and can contribute different processing rates. Their rates are balancing values.
 
-**Current code.** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep.
+**Current prototype (whole-unit settlement).** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep.
 
-**To investigate.** Input and output recipes, simultaneous competing consumers, priorities, partial operation, storage eligibility, time resolution, rounding, saturation, and cascading shortages.
+### Resource settlement catalog
+
+Every resource definition must declare how quantities settle. The declaration governs generic extraction, recipe processing and stock accounting on both sides of any recipe, including newly introduced resources. A name, storage building or place in a recipe cannot supply a missing classification. [Owner decision in #95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7426248636)
+
+| Resource | Settlement | What becomes available |
+| --- | --- | --- |
+| Iron, steel, VV4A, ice | Discrete | Whole goods. Unfinished work toward a good stays with its pool. |
+| Water, energy | Continuous | The quantity actually produced is available as it accrues. Consumption draws the quantity actually used. |
+| Chemical elements | Undecided | A classification decision is required before applying these rules. |
+
+Each additional resource needs an explicit decision. Residents requiring water is a gameplay rule about a particular resource. Each recipe still settles all inputs and outputs by their declared properties. Settlement determines neither storage capacity, display precision, permitted order or cargo increments, nor the conditions for paying upkeep. The catalog describes the accepted design. The prototype currently uses whole stock credits and full recipe prepayment.
 
 ## Declining Yield and Time as a Resource
 
@@ -78,7 +90,7 @@ Ice should therefore retain a positive minimum yield so extraction and, in princ
 | Free housing and sufficient water | The population grows. The growth rate and exact conditions remain open. |
 | Housing is lost | The population immediately drops to remaining housing capacity if it exceeds it. Losing unused capacity leaves the population intact. |
 | Water production falls below consumption while stocks still cover demand | The stock covers demand. The production deficit alone causes no population loss. |
-| The stock can no longer meet water demand | The population shrinks over time until supply is sufficient for the remaining population. The decline rate and partial supply behavior remain open. |
+| The stock can no longer meet water demand | The population shrinks over time until supply is sufficient for the remaining population. Actual service can be partial. The initial strategy to investigate scales population-proportional decline by the uncovered share. Its parameters and behavior at marginal supply remain open. |
 
 **Confirmed protection goal.** A previously inhabited world should retain a viable population without player intervention despite a water shortage and the resulting feedback between production and labor. Protection applies per planet. The survival of a separate colony does not satisfy it.
 
@@ -103,7 +115,7 @@ Other options or combinations remain possible. Include labor demand for energy s
 
 **Proposed design (2026-11-24).** At founding, the colony ship becomes an indestructible colony headquarters. It provides shelter and housing, and it produces basic drinking water without external deliveries, stocked inputs, power, or staffing. The basic service would be permanently available so the player cannot remove the last independent source. The scope of shelter and protection for stored materials remains open.
 
-**Minimum service.** With other water production stopped and water stocks empty, the headquarters must deliver water in time to sustain a viable remaining population. Competing consumers cannot take the residents' share. Dimension the protected population and effective water output using the confirmed drinking-water rate below (#41). An average rate that meets demand is necessary. The timed scenario also has to account for the first delivery, whole units, and how population declines before the supply arrives.
+**Minimum service.** With other water production stopped and water stocks empty, the headquarters must deliver water in time to sustain a viable remaining population. Competing consumers cannot take the residents' share. Dimension the protected population and effective water output using the confirmed drinking-water rate below (#41). An average rate that meets demand is necessary. The timed scenario also has to account for when usable flow begins and how population changes before it covers demand.
 
 **Balancing candidates.** Housing for 200 and slow growth starting from a surviving population of at least two, given spare housing and sufficient water. These figures are provisional. Housing capacity and the population that the water output can sustain are separate. If two residents can survive on the basic output, growth beyond two also requires water for the additional population.
 
@@ -113,7 +125,7 @@ Other options or combinations remain possible. Include labor demand for energy s
 
 **Confirmed rule (2026-11-03).** Available water first meets the drinking water needs of the entire current population. Other consumers can use the remainder. If the water is insufficient for the population, apply the stock and population decline rules.
 
-**Confirmed timing ([#48](https://github.com/bwoester/cold-frontier/issues/48)).** Water completed by the waterworks at the effective game time of residents' drinking-water demand is eligible to satisfy that demand immediately. If eligible supply covers current demand, no drinking-water shortage begins. If supply falls short, the shortage and population decline begin at that time. The shortage ends when available supply covers current demand, whether supply rises or demand falls. See the [drinking-water timing scenarios](scenarios/drinking-water-timing.feature). Same-time availability is decided (#36) and implemented for explicitly supplied demand. Autonomous continuous accumulation and scheduling are tracked in [#74](https://github.com/bwoester/cold-frontier/issues/74); the initial consumption rate is decided in #41, and shortage lifecycle, population and staffing effects remain in #30.
+**Accepted timing.** Residents continuously receive available water up to actual demand. Stock covers a flow deficit until it runs out. At empty stock, supply of 2 water/h against demand of 4 water/h leaves half the demand uncovered immediately. A shortage ends when current supply covers current demand. Later production does not pay missed drinks. The prototype serves explicitly supplied demand at boundaries. Autonomous demand and population responses have separate implementation work. [Drinking-water examples](scenarios/drinking-water-timing.feature) · [#74](https://github.com/bwoester/cold-frontier/issues/74) · [#30](https://github.com/bwoester/cold-frontier/issues/30)
 
 A facility whose demand cannot be met experiences a shortage. Define its consequences per consumer and input. Reduced output and possible damage to buildings that rely on cooling are proposals. Thresholds, duration, recovery, and sharing the remainder among facilities of equal priority remain open.
 
@@ -121,7 +133,7 @@ A facility whose demand cannot be met experiences a shortage. Define its consequ
 
 ### Colony Survival and Critical Supply
 
-**Game rule.** Each colony automatically prioritizes sustaining its own population during a shortage. Drinking water is the currently defined ongoing survival need. Available drinking water goes to the entire current population first. Production reallocation is conditional on the stock coverage described below. An ongoing deficit can still exhaust stocks and cause population decline. [S11](#s11--survival-despite-water-and-labor-feedback) defines the goal of sustaining a viable remaining population.
+**Game rule.** Each colony automatically prioritizes sustaining its own population during a shortage. Drinking water is the currently defined ongoing survival need. Available drinking water goes to the entire current population first. Upstream production gets priority when ordinary allocation would leave actual drinking demand uncovered. An ongoing deficit can still exhaust stocks and cause population decline. [S11](#s11--survival-despite-water-and-labor-feedback) defines the goal of sustaining a viable remaining population.
 
 **Confirmed requirement (2026-11-24).** The player must retain the colony's last independent recovery path for essential supply. An independent path can use the colony's own stocks and operable infrastructure without a new shipment, construction order, or manual restart. The [headquarters proposal](#autonomous-starting-habitat-proposal) would meet the minimum drinking-water requirement directly. The guarantee covers the survival needs of a viable remaining population. Beyond that minimum, the player is responsible for designing and sizing the colony's production chains. Restart and full utilization of ordinary facilities depend on their actual supply, staffing, and operating conditions.
 
@@ -135,13 +147,9 @@ flowchart LR
     Waterworks -->|Water| Cooling["Industrial cooling"]
 ```
 
-**Proposed allocation order ([#30](https://github.com/bwoester/cold-frontier/issues/30)).**
+**Allocation direction.** Residents have first claim on usable water. Prefer a causally supported essential supply path when ordinary allocation would leave actual resident demand uncovered. Release that preference when ordinary allocation can sustain both the established path and resident service, including at the same effective time. Remaining supply covers eligible upkeep and ordinary production. Binary services and whole crews constrain every allocation. Joint progressive filling of relative operating rates is a provisional strategy for ordinary work. The colony need not find a globally optimal allocation.
 
-1. **Drinking water.** While existing stock can cover residents' drinking-water needs, leave the normal production allocation in place for this purpose. When stocks run too low to cover those needs, prioritize feasible water production, including the upstream inputs and workers it needs. Where feasible, target sustained production that covers resident demand before allocating any water to other consumers, including consumers within the supply chain. Check that the chain can actually operate with those allocations. For example, a generator can count toward sustained supply only if its own cooling needs can also be met. When full coverage is infeasible, reduce the shortfall as far as feasible and apply the population rules above.
-2. **Fixed upkeep.** Use the remaining eligible supply to cover whole upkeep demands of existing infrastructure. Apply any modeled building-specific consequences to the affected facilities.
-3. **Other production.** Apply the mining and recipe rules to the remaining eligible stock and operational infrastructure. Further optimization and possible player control are open.
-
-The stock coverage horizon, the conditions for restoring curtailed production, the choice among feasible allocations, and input reservations for blocked processes remain open.
+A running loop may continue while its gross inputs, eligibility and higher-priority claims are supported. After collapse, a restart needs usable stock, independent production or imports from outside the loop. A static balance around a waterworks and a cooled generator cannot start either from empty stocks by itself. The outcome under partial support remains open. [Allocation and release decision](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7416963726) · [Owner clarification](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7417660140)
 
 **Example for #30.** Residents need 2 water per hour. The waterworks can make 2 per hour using 2 ice and 4 energy. The colony can supply the ice and generates 4 energy per hour after other essential loads. The steelworks competes for 2 of those 4 energy per hour and the colony has no spare energy in stock. While the water stock covers resident demand, the colony uses it and does not curtail the steelworks for drinking water. When the stock can no longer cover demand, curtailing the steelworks can free enough energy for full water production. If the colony can extract only 1 ice per hour and has no ice in stock, the waterworks can sustain at most 1 water per hour even with all 4 energy. These rates are illustrative and assume the required inputs are available when due.
 
@@ -149,7 +157,7 @@ The stock coverage horizon, the conditions for restoring curtailed production, t
 
 **Industrial example.** Test values: A steelworks needs 10 iron per hour at full capacity. Its mines supply 6 per hour and no stock or delivery makes up the gap. The colony can operate only within that input budget over time. The player can add extraction capacity, arrange imports, or accept idle time. The exact timing and output depend on whole-unit starts and the effective recipes.
 
-**Pooled fixed upkeep (decided and implemented in #67; verified by #70).** Each operating building contributes its hourly demand to
+**Current prototype (#67, #70).** The following bill and payment example describe whole-unit upkeep. Payment timing and atomicity for mixed upkeep under the accepted model remain open. Each operating building contributes its hourly demand to
 the colony's pool for that resource. Demand accrues at the rates in effect over
 the elapsed interval. All whole amounts due at one instant form a single bill.
 Eligible stock includes completed output and stock left after resident drinking
@@ -171,10 +179,10 @@ break ties between groups of the same age.
 [#47](https://github.com/bwoester/cold-frontier/issues/47) tracks other strategies.
 
 - **Extraction.** A stopped building ends its contribution to shared extraction.
-  Earned output has already entered the stockpile.
+  Earned quantities settle according to the resource definition and storage rules.
 - **Recipe processing.** A stopped building ends its contribution to shared
-  processing. Other operating buildings can finish the funded unit. If capacity
-  falls to zero, the unit retains its prepaid ingredients and progress.
+  processing. Other operating buildings can finish the funded unit while its continuous inputs are supported. If capacity
+  falls to zero, the operation retains its committed discrete ingredients and progress. Work can resume only with supported continuous inputs.
 - **Activation boundary (decided gameplay rule; partial implementation, #75).** Construction completion establishes physical existence, not operational benefits. All operational effects, including storage capacity and scanner range, require operational status after supply and shutdown evaluation. A newly completed building selected for shutdown never grants its benefits. The rule is independent of the ordering of earned-work substeps; completing construction last is a readability convention. See [colony phases](colony-phases.md).
 
 - **Building-specific effects (not implemented).** Research capacity and recovery follow the [decided research rules](#account-wide-research). Orbital shipyards are a [deferred feature concept](#orbital-shipyards-deferred-feature); their earlier agreed upkeep effects remain useful context, but pooled shipbuilding is still a proposal.
@@ -186,7 +194,7 @@ The [colony phase order](colony-phases.md) and
 
 The audit history explains the colony's allocation decisions and their consequences at the effective game time:
 
-- **Drinking-water optimization.** When it is triggered, record what the normal allocation would have produced or supplied, the projected shortfall that triggered the change, the strategy chosen, and its effect on supply and affected operations. In the steelworks example, show the competing energy demand, the energy redirected to the waterworks, and the change in drinking-water output.
+- **Drinking-water priority.** When it is triggered, record what the normal allocation would have produced or supplied, the projected shortfall that triggered the change, the strategy chosen, and its effect on supply and affected operations. In the steelworks example, show the competing energy demand, the energy redirected to the waterworks, and the change in drinking-water output.
 - **Fixed upkeep.** Record the demand, the amount paid, and any shortfall. Record the eligible stock for a failed bill, the buildings selected for shutdown, and any building-specific transition that follows. For the future orbital shipyard feature, this would include the controlled descent and loss of that yard's capacity. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.
 - **Mining and recipes.** Show what mining and recipes do with the remaining eligible stock and operational infrastructure, including relevant output, recipe starts or blocks, and their effective order when they share a game time.
 
@@ -201,7 +209,7 @@ S9–S11 below are domain test specifications. Once production, consumption, lab
 - Every citizen is available to work in principle. The initial design has no separate labor participation rate or population groups.
 - Buildings create ongoing labor demand. Economic work does not consume citizens as a material.
 - If population exceeds ongoing staffing needs, the surplus is **free population**. It enables orders with a population cost.
-- If population falls below staffing needs, the economy is understaffed. How the productivity of individual buildings falls remains open.
+- If population falls below staffing needs, the economy is understaffed. Release whole crews as needed. The choice among competing jobs remains open.
 - Whether individual construction and research orders need ongoing staff or only their operating buildings do remains open.
 
 **Terms.** For population P and total ongoing building staffing demand D, the surplus is max(0, P − D) and the shortfall max(0, D − P). These figures describe demand and leave staffing order and productivity formulas open. With demand of 1,000 and 800 citizens, the shortfall is 200 workers.
@@ -226,42 +234,17 @@ S9–S11 below are domain test specifications. Once production, consumption, lab
 
 - Model fleet personnel separately or solely through population construction costs.
 - Reassign staff between the economy and fleet, and temporarily deactivate ships.
-- These options remain open. Crew management is outside the scope of the first economy model.
+- These options remain open. Fleet crew management is outside the scope of the first economy model.
 
 ### Allocation and Productivity During Understaffing
 
-**Status as of 2026-11-02.** Prioritizing critical infrastructure is a confirmed direction. Which parts of the supply chain qualify and how much essential supply to protect remain open. Preventing full extinction (S11) remains a separate requirement.
+**Accepted direction.** Assign whole crews. A building function is either eligible or ineligible. When the available workforce falls below occupied jobs, release whole crews immediately. Workers reassigned elsewhere retain those jobs on recovery. A crew assigned to an eligible facility remains part of resident water demand. Actual throughput still depends on supported inputs and pooled capacity. Losing one of two identical crews can reduce the pool's capacity without making either crew fractional. [Staffing decision and study](../resource-model-study.md#gameplay-requirements-and-model-status)
 
-Decide the following three questions separately.
-
-| Topic | Question | Status |
-| --- | --- | --- |
-| Labor allocation | How many citizens does each facility receive when labor is scarce? | Automatic allocation prioritizes [critical infrastructure](#colony-survival-and-critical-supply). The algorithm is open. Allocation proportional to demand is a simple starting candidate. |
-| Productivity | How much does a facility produce given its staffing? | Linear scaling is a pragmatic starting candidate. A curve with modest effects for mild shortages and severe effects for larger shortages is a later option. |
-| Timing | When does understaffing take effect, how long does it last, and how does recovery work? | A grace period or delayed effect is an idea. Duration, fatigue, and backlog rules remain open. |
-
-With prioritization, use the **staffing ratio per facility**. A fully staffed facility receives no global shortage penalty solely because other sectors are understaffed. The exact allocation of productivity remains open.
-
-**Possible stages, subject to future decisions:**
-
-1. **Simple start.** Allocate automatically, protect critical supply, and cover other staffing needs proportionally. Initially scale output linearly with actual staffing. Linear scaling remains a proposed formula.
-2. **Selectable priority profiles.** For example, extraction, shipbuilding, or trade. Players can set priorities without managing each facility. Define the protected supply so a profile cannot accidentally bypass survival protection.
-3. **Individual control.** Players decide where citizens work. Deferred to a possible later stage.
-
-Assess productivity curves and delayed effects independently of these control levels. A general strategy, rule, or plugin framework is currently outside the requirements.
+**Open.** Which whole crew is released when several jobs compete, and what happens exactly at a population threshold? Selectable priority profiles and manual assignment are possible future controls. The exact allocation policy must preserve critical supply, worker exclusivity and reproducibility.
 
 **Specialization idea.** Genetics could support economic specialization and reward collaboration. See [[icewars-references#Player Recollection – Specialization Through Genetics|the IceWars account of genetic specializations]]. A switchable allocation profile and a permanent specialization bonus have different effects. Their integration, costs, and whether specializations can change remain open.
 
-**Edge cases and future tests:**
-
-- **Small shortfalls.** A nearly flat initial curve could make sustained, deliberate understaffing attractive. Assess the size of this possible strategic effect.
-- **Resetting the grace period.** Check whether briefly restoring or reallocating staff repeatedly can indefinitely avoid penalties. Assess whether penalties track the length or severity of the shortage and how fast recovery occurs. No particular memory or fatigue formula is assumed.
-- **Reassignment.** Define what happens to existing strain or backlogs when a profile changes. A citizen cannot be assigned to multiple jobs at the same time.
-- **Advancing in time.** Any grace period must work independently of logins and consistently for both short increments and long advances.
-- **Interactions.** Test staffing shortages, missing inputs, and basic supply together with S11. Adding staff must not enable indefinite operation without consuming required materials.
-- **Traceability.** Players should see actual staffing, output, and remaining grace period where applicable. Development and support must be able to reproduce relevant inputs and timing effects.
-
-These cases describe future checks for rules still to be decided.
+Verify that splitting an advance around a crew release preserves its effective time and that adding workers cannot make unsupported production feasible.
 
 ## Buildings and Construction
 
@@ -308,13 +291,9 @@ These cases describe future checks for rules still to be decided.
 
 This sequence defines when the gameplay effects apply. The current implementation uses the colony gameplay phases. Other actions that can take effect at the same time still need their own priority rules.
 
-**Rates and availability.** Building production rates are displayed per hour. Internal time units, calculation frequency, and crediting frequency remain open. A whole unit becomes available as soon as production reaches the amount needed under the effective operating conditions. For extraction, determine that amount per colony and resource as described below. There is no fixed delay, such as a minute before the first unit.
+**Rates and availability.** Hourly rates apply over elapsed game time under actual operating conditions. Discrete production retains unfinished progress until a whole good becomes available. Continuous output is available as earned. Additional queries, shorter advances and construction completion preserve both stock and unfinished work. A newly activated building contributes only from activation onward.
 
-**Production progress and player actions.** Unfinished fractions are domain-relevant production progress. Players cannot spend them as whole units, and subsequent production must retain them. Whether the implementation stores fractions directly or represents progress in another lossless way remains open. For extraction, pool the amounts under the next rule. For processing, pool capacity per colony and recipe as described below.
-
-**Independence from queries and advancement intervals.** Given the same initial state and effective changes, extra intermediate queries or shorter advancement intervals must neither lose production nor delay availability of whole units. This also applies to advancement across construction completion. The new building contributes only for the time after completion.
-
-**Test example with no fixed time unit.** A newly completed building starts with zero production progress. It is supplied throughout, and storage limits and other interventions are outside the example. Two consecutive intervals each yield half a unit of progress.
+**Discrete iron example.** A new operating mine starts from zero with sufficient storage. Each of two consecutive intervals yields half an iron.
 
 | Checkpoint | Total produced | Available for player actions | Remaining fractional progress |
 | --- | ---: | ---: | ---: |
@@ -326,7 +305,7 @@ Advancing directly across both intervals must yield the same state and effective
 
 ### Pooled Extraction per Colony and Resource
 
-**Confirmed rule (2026-11-17).** Pool all amounts of the same extracted resource within a colony, including fractions. Whole units of the total are available, and the remaining fraction is retained as shared extraction progress. Individual mines need not complete whole units. Keep resources and colonies separate.
+**Confirmed rule (2026-11-17).** Pool all amounts of the same extracted resource within a colony, including fractions. For a discrete resource, whole units of the total are available and the remainder is shared extraction progress. For a continuous resource, the pooled yield enters stock as extracted, subject to consumption and storage. Individual mines need not complete whole units. Keep resources and colonies separate.
 
 Each building contributes according to its actual operating time and output. A new building adds extraction from completion onward and preserves the fractional progress already earned. The same total extraction under the same conditions yields the same available quantities and remaining progress, regardless of the distribution across buildings. Use effective rates so pooling accounts for actual shortages and operating conditions.
 
@@ -336,44 +315,18 @@ The [pooled extraction Gherkin scenarios](scenarios/pooled-extraction.feature) e
 
 ### Pooled Processing per Colony and Recipe
 
-**Confirmed order (2026-11-21).** Apply mining results to the colony's stockpile
-before evaluating new recipe starts at the same game time. A recipe can start using
-newly available whole mined units immediately, with progress accruing from that time.
-The [resource allocation audit](#resource-allocation-audit) must distinguish mining and recipe changes and show their order when both take effect at the same game time. See the [proposed alternative](#common-stock-snapshot-for-resource-updates-proposal).
+Buildings in one colony running the same effective recipe contribute their supported rates to one shared operation. Different recipes and colonies retain separate progress even when their outputs coincide. Earned extraction settles before eligible new starts at the same game time.
 
-**Confirmed rule (2026-11-17).** These rules apply to all recipe-producing buildings. Buildings in the same colony that run the same recipe contribute their effective rates to one shared processing operation. Unfinished work belongs to that operation. Separate colonies and distinct recipes each have their own progress, even when they produce the same resource.
-
-**Confirmed accounting rule.** Available colony stock and resource credits and debits use whole units. Fractional production progress and accrued demand are retained separately; they are not spendable stock. Recipe inputs are prepaid in full before work starts. Processing a whole output unit starts as soon as all its inputs and effective processing capacity are available. Withdraw all inputs together from the pool exactly once and assign them to the shared unit in progress. One complete set of inputs suffices regardless of how many buildings contribute. If a component is missing, nothing is withdrawn and the unit does not start.
-
-Work progresses continuously in game time at the effective pooled rate. Keep fractional progress with the unit in progress and credit the whole output exactly once to its designated stock on completion. If inputs and effective capacity are available, the next unit starts at that same game time. A shortage of ingredients for that next unit leaves any already funded unit able to finish while it has operating capacity. Additional advances preserve the funded inputs, progress, and completion time.
-
-The [recipe shortage episode policy](../architecture/resource-simulation-contract.md#recipe-shortage-episodes) defines the corresponding audit events.
-
-**Effect of new construction on processing in progress.** Until effective completion, only existing capacity counts. From completion onward, a new building with the same recipe contributes to the remaining work of a unit already started. Retain existing progress. There is no retroactive acceleration, restart, or second withdrawal of inputs for that unit. Under constant operating conditions, the remaining time follows from unfinished work and the effective pooled capacity after completion.
-
-**Capacity change example.** A water plant at 10 water/h starts a unit at minute 0. A second plant, also at 10 water/h, completes at minute 3. At that point 0.5 water has been produced and no whole unit is available. At 20 water/h, the remaining 0.5 water takes 1.5 more minutes. The unit completes at minute 4.5. Only 1 ice and 2 energy are withdrawn in total. The times are test values and leave technical time resolution open.
-
-With scarce inputs, buildings using the same recipe can all contribute to the pooled operation. Other operating conditions still determine their effective capacity. Competition between different recipes for the same inputs and grouping of recipes with different efficiencies remain separate questions.
-
-**Test example.** Two water plants at 10 water/h each pool 20 water/h. With exactly 1 ice and 2 energy, they start a pooled water unit available after 3 minutes. Total withdrawals are 1 ice and 2 energy. Without resupply, a second unit does not begin. One facility at 20 water/h yields the same progression under identical conditions. These are test parameters.
-
-The [pooled processing Gherkin scenarios](scenarios/pooled-processing.feature) cover scarce inputs, fractional progress, segmented advancement, incomplete ingredients, consecutive units, and construction completion during processing. The existing single-plant scenarios remain valid special cases. Technical events for individual units and a processing loop remain implementation choices.
-
-#### Common Stock Snapshot for Resource Updates (Proposal)
-
-**Domain time.** Production, consumption, and stock coverage evolve continuously in game time under their effective conditions. A pooled whole unit becomes available according to the applicable game rule for its effective completion time. Evaluating the colony later must preserve the effective times and outcomes of intervening changes. Fixed-resolution evaluation and calculation over elapsed spans are implementation options.
-
-**Strict snapshot variant.** Mining and processing share the same opening stock for new withdrawals, so each unit can be allocated only once. A strict version excludes outputs produced within a resource update from that update's withdrawals. They become eligible at the next allocation boundary defined by the gameplay rule. This strict snapshot variant was not selected in #36; the decided model settles earned output before supply and recipe starts. Any deferral would be a gameplay rule and must have the same effect regardless of technical tick size, lazy evaluation, or subdivision of an elapsed span. Apply drinking-water priority to eligible stock whenever demand is due. The ordering of player commands and deliveries is outside this proposal.
-
-| Boundary case | Current rule or behavior | Proposed result |
+| Moment | Discrete resources | Continuous resources |
 | --- | --- | --- |
-| A missing whole energy unit becomes available at 9:00 in the [#35 scenario](scenarios/water-production-restart.feature) | The waterworks restarts at 9:00 with zero progress and finishes at 15:00. | If the opening stock excludes that energy unit, the restart waits for the next update. The new completion time depends on the gameplay allocation boundary. |
-| The stock is empty when the waterworks completes one unit and residents and cooling each demand one | Residents receive the completed unit at that game time. Cooling receives none. | Keep completed water eligible for current drinking-water demand as required by the [confirmed rule](#priority-during-water-shortages). |
-| A mine, waterworks, and residents start from empty stocks with power already available | The mine's first whole ice unit can start the waterworks at the same time. Drinking-water timing is open. | With three illustrative gameplay allocation windows, ice completes in the first, the waterworks uses it and completes water in the second, and residents can first draw that water in the third. |
+| Start | Commit the complete set of discrete inputs together once, when positive work can begin. A missing package or lack of causal support leaves all packages in stock. | Work can use available stock or causally supported flow. The full operation's continuous inputs need not be on hand. |
+| During work | Committed inputs stay with the operation. Discrete outputs are still unavailable. | For each increment of actual work, debit each continuous input and credit each continuous output in recipe proportions, subject to storage and priority. |
+| Interruption and restart | Retain commitments and progress. On resumption use the remaining work, with no second start payment. | While work is paused, the recipe draws and produces zero. Previously earned output and actual consumption stand. |
+| Completion | Credit each discrete output once. Evaluate the next supported start at the same instant. | Only the final increment of work earns flow. Completion adds no second credit. |
 
-Each dependency can add a delay at startup or recovery under the strict snapshot variant. If replenishment then covers withdrawals at the defined boundaries, the chain can run at its normal throughput. Average rates alone can hide recurring shortages. For example, a producer that supplies 2 units every other update can feed a consumer that needs 1 per update if storage can hold the 2-unit batch. With a capacity of 1 and excess discarded on credit, the consumer can still miss every other update.
+**Waterworks example.** At 10 operations/h, a supported plant commits 1 ice at minute 0. By minute 3 it has used 1 energy and supplied 0.5 water. If a second identical plant activates then and all inputs remain supported, they finish the remaining half in 1.5 minutes. The operation has used 1 ice and 2 energy and supplied 1 water in total. With no more ice, another operation cannot start. A pause at minute 3 would instead preserve half an operation and its committed ice.
 
-**Historical alternative, not selected.** Any future reconsideration would require an explicit gameplay decision and revision of the confirmed mining order and immediate restart scenarios together. Check simultaneous completions and verify that short advances and a single advance across the same elapsed span give the same results and effective game times.
+The same rules apply to any mixture of ingredients and products, including recipes with only one settlement mode. [Mixed-resource acceptance examples](scenarios/resource-settlement.feature) · [Effective-time phases](colony-phases.md)
 
 ### Delayed Cancellation and Loss of Prerequisites
 
@@ -446,7 +399,7 @@ Historical inspiration: [[icewars-references#Player Recollection – Planetary C
 
 **Capacity source (decided 2026-12-01, implementation tracked in #75).** For each resource requiring storage, capacity is the sum of contributions of operational buildings only. There is no separate intrinsic colony base capacity; the headquarters can supply starting capacity through its ordinary building definition. Distinguish unlimited storage from limited storage with zero available capacity. Ordinary passive storage is the current design preference, not a restriction: future storage buildings may require upkeep.
 
-For resources that require storage, capacity caps stock regardless of resource origin. Consistent enforcement across extraction, recipe output and other credits is tracked in [#76](https://github.com/bwoester/cold-frontier/issues/76). Further production is lost when storage is full. Storage facilities and bunkers can support one or more resources. Capacity applies separately to each supported type. An ice and water store with capacity 100 holds 100 ice and 100 water at the same time. Free ice space cannot add water capacity. Energy has its own storage. Bunker protection applies separately per supported resource in the same way.
+For resources that require storage, capacity caps stock regardless of resource origin. Consistent enforcement across extraction, recipe output and other credits is tracked in [#76](https://github.com/bwoester/cold-frontier/issues/76). Full storage does not throttle otherwise supported work. Consumption can absorb concurrent production at positive capacity. Discard surplus that cannot fit after eligible uses. Storage facilities and bunkers can support one or more resources. Capacity applies separately to each supported type. An ice and water store with capacity 100 holds 100 ice and 100 water at the same time. Free ice space cannot add water capacity. Energy has its own storage. Bunker protection applies separately per supported resource in the same way.
 
 For the initial storage rules, chemical elements and energy each provisionally have their own storage. Ice and water share a building with separate capacity for each. Iron, steel, and VV4A can be stored without limit on the surface. Housing caps population.
 
@@ -456,7 +409,7 @@ For the initial storage rules, chemical elements and energy each provisionally h
 
 **Confirmed rule for initial bunkers.** Bunkers can also protect iron, steel, and VV4A up to a fixed amount per resource. For these resources with unlimited storage, bunkers provide protection capacity. The protected quantity is independent of storage capacity.
 
-**Capacity loss (decided, clarified 2026-12-01; #75).** Whenever effective storage capacity decreases, discard excess stock immediately for each resource requiring storage, regardless of the cause (including destruction or shutdown). Later capacity increases, even at the same effective game time, cannot restore lost stock. A pending building provides no capacity until activation. Record the capacity decrease, its cause, and discarded quantities in logically ordered events, so the player can understand a loss even if the final capacity increases. The discarded amount cannot be looted in subsequent raids. Whether bunkers can be destroyed remains open. Delivery from orbit is covered under Trade and Transport.
+**Capacity loss.** Reconcile remaining surplus against final eligible capacity at the effective instant, after supply, shutdown, activation and eligible new starts. A pending building provides no capacity. Excess during elapsed time is lost when it occurs. With zero capacity, a resource requiring storage cannot pass straight from production to a consumer. The exact treatment of provisional claims at a transition through zero and delivery-specific ties remains open. The prototype clips incoming credits and drops excess immediately on shutdown. [Storage decision](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7356996140) · [Replacement example](colony-phases.md#storage-loss-and-balancing-considerations)
 
 **Confirmed balancing direction.** Upgrade costs rise more than proportionally for storage and even more steeply for bunkers. Bunkers should protect only a small emergency reserve relative to normal stocks. Protection per resource and level is a balancing value. Small storage buildings should be cheap, level 5 should already cost much more, and level 10 should require longer saving. Level 15 should be practically unaffordable. Prices and capacity curves remain open. Capacity may grow nonlinearly.
 
@@ -517,9 +470,9 @@ Deployment, packing, operating conditions, destruction, cargo continuity, mining
 
 Production and consumption on a planet directly affect its resource pool. Transports travel between planets.
 
-**Confirmed initial rule.** Unloading from orbit takes 15 minutes. On completion, cargo moves to the destination pool up to the free storage capacity then available for each resource. Excess cargo is lost. An audit event records the effective completion time, transport and destination, and accepted and lost quantities per resource.
+**Confirmed initial rule.** Unloading from orbit takes 15 minutes. On completion, cargo moves to the destination pool. In the ordinary unloading case with unchanged capacity and no competing claims, each resource is accepted up to its free storage capacity. Excess cargo is lost. An audit event records the effective completion time, transport and destination, and accepted and lost quantities per resource.
 
-**Decided phase placement (2026-11-30, #36; not implemented).** Successful unloading settles as earned work after player actions and before resident supply, upkeep and new recipe starts. Cargo is unavailable to player actions at that instant; those actions can free storage before the transfer. Recheck recipient and permission and use storage capacity at settlement. Overflow remains lost. A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard; later cancellation cannot undo completion. Same-phase credit order does not change aggregate stock or overflow when capacity is unchanged and no withdrawals intervene. The decided order is extraction, recipes, deliveries, then construction completion (#27, #75). Newly completed storage does not increase capacity until activation. See [delivery scenarios](scenarios/delivery-completion.feature).
+**Decided phase placement (2026-11-30, #36; not implemented).** Successful unloading settles as earned work after player actions and before resident supply, upkeep and new recipe starts. Cargo is unavailable to player actions at that instant; those actions can free storage before the transfer. Recheck recipient and permission. With unchanged capacity and no competing claims, only cargo that fits is retained. The interaction between delivery-specific admission and final capacity when capacity or claims change at the same instant remains open. A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard; later cancellation cannot undo completion. Same-phase credit order does not change aggregate stock or overflow when capacity is unchanged and no withdrawals intervene. The decided order is extraction, recipes, deliveries, then construction completion (#27, #75). Newly completed storage does not increase capacity until activation. See [delivery scenarios](scenarios/delivery-completion.feature).
 
 **After successful unloading.** With a delivery-only order, the transport waits in destination orbit for instructions. If the player included a return flight or onward leg, it follows successful unloading. Fuel for every leg specified in the order is loaded at the first departure, including a planned return flight or a route with several stops.
 
@@ -623,7 +576,7 @@ damaged facilities and voluntary order cancellation remain separate.
 
 **Given** water consumption exceeds production and stock still covers actual demand fully.\
 **When** this lasts for an interval.\
-**Then** stocks fall by the deficit and the population remains supplied. Under the allocation proposal, there is no drinking-water production override while the stock covers demand.\
+**Then** stocks fall by the deficit and the population remains supplied. Ordinary allocation can continue while stock covers actual demand.\
 **When** available stock can no longer meet demand.\
 **Then** a water shortage and population decline begin at the effective time when eligible supply falls short of current demand. The decline rate remains open.
 
@@ -652,9 +605,9 @@ damaged facilities and voluntary order cancellation remain separate.
 
 ### S12 – Ice Stock Runs Out During Water Production
 
-**Waterworks example.** Under the [general recipe processing rules](#pooled-processing-per-colony-and-recipe), a waterworks with no ice in stock cannot start another unit and withdraws no energy for it. An already funded unit can still finish while the waterworks has operating capacity.
+**Waterworks example.** Under the [general recipe processing rules](#pooled-processing-per-colony-and-recipe), a waterworks with no ice in stock cannot start another unit and withdraws no energy for it. An already funded operation can finish while both its pooled capacity and its continuous energy input remain supported.
 
-**Test example.** The [water production Gherkin scenario](scenarios/water-production.feature) defines initial values, advancement, and expected stocks.
+**Test example.** The [settlement contract](../architecture/resource-simulation-contract.md#inputs-for-a-unit-in-progress) gives the accepted minute-by-minute balances. The [prototype regression](scenarios/water-production.feature) checks its earlier whole-unit behavior.
 
 The example rates are test values. Building parameters remain open. The time resolution should capture the transition when stock runs out. Time unit, rounding, and technical advancement remain open.
 
@@ -690,15 +643,15 @@ Player A begins founding on a free planet. Player B arrives during the founding 
 
 A colony holds 5,000 steel and has bunker protection for 1,000. At most 4,000 steel can be looted. If protection is lost, all 5,000 steel remains in stock and can be looted. The quantities are test values.
 
-## Open Domain Questions to Resolve First
+## Open resource-model decisions
 
-1. Which resources can be stored, and which represent capacity, rates, or population?
-2. Which stocks are owned by which level (planet, player, fleet)?
-3. How are scarce inputs allocated among consumers?
-4. Which events change production rates?
-5. What amounts are protected by resource and level, and how are exhaustible deposits handled?
-6. What timing semantics do players expect for simultaneous actions?
+| Decision still needed | Example that distinguishes possible rules | Tracking |
+| --- | --- | --- |
+| Chemical elements and future resources | Does half an extracted unit of a particular element enter stock or remain extraction progress? Decide per definition. | [#95](https://github.com/bwoester/cold-frontier/issues/95) |
+| Order, cargo and display precision | A colony holds 0.99 water and a ship has room for 1. Which load quantities may it request, and how does the UI explain the available balance? | [#95](https://github.com/bwoester/cold-frontier/issues/95), [#27](https://github.com/bwoester/cold-frontier/issues/27) |
+| Mixed upkeep and service eligibility | One discrete filter is due and in stock but operating energy is exhausted. When does the filter leave stock? Which inputs must be available for service on the 24-hour automatic retry? | [#95](https://github.com/bwoester/cold-frontier/issues/95), [#96](https://github.com/bwoester/cold-frontier/issues/96) |
+| Growth at marginal supply and viable recovery | With empty stock, spare housing and supply for 150 residents, does a growing colony reach 150 in finite time and hold, or slow as its water margin vanishes? What independent supply sustains the viable population? | [#30](https://github.com/bwoester/cold-frontier/issues/30), [#74](https://github.com/bwoester/cold-frontier/issues/74) |
+| Partial continuation and collapse | A running cooled generator loses half its independent water. Which reduced rate, if any, can still support its cooling after residents drink? When is independent restart required? | [#95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7417660140) |
+| Same-time zero capacity and competing claims | The last store shuts down as a replacement activates, a delivery arrives and a recipe requests stock. Which claims are eligible across zero, and how is any loss attributed? | [#95](https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7356996140), [#27](https://github.com/bwoester/cold-frontier/issues/27), [#76](https://github.com/bwoester/cold-frontier/issues/76) |
 
-## Next Modeling Step
-
-Use *Domain Storytelling* for a single planet with a mine, power plant, and downstream facility. Then refine the rules with *Example Mapping* (rule, example, question). Derive architecture decisions from that work.
+Deposit curves, bunker protection levels, workforce thresholds and cross-mechanic command ordering also need their own gameplay examples. The [mathematical study](../resource-model-study.md) records evidence and fixture assumptions. Audit history and retrieval remain with [#78](https://github.com/bwoester/cold-frontier/issues/78).

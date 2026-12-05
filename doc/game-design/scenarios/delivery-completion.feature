@@ -20,30 +20,30 @@ Feature: Delivery completion makes cargo available during earned-work settlement
 
   Scenario: Ice delivered at the completion of a water unit can supply the next unit
     Given a water plant is due to finish its sixth unit of water at minute 36
-    And the destination stockpile contains 5 units of water and no ice
-    And starting the next unit requires 1 unit of ice and 2 units of energy
+    And the destination began the sixth operation with 5 water and has no ice left
+    And each operation commits 1 ice and uses 2 energy in proportion to work
     And a transport is due to finish unloading 1 unit of ice into that stockpile at minute 36
     And the destination can accept the entire delivery
-    And energy and water storage are sufficient
+    And independent energy supply supports continuous work and water storage is sufficient
     And no player action changes those stocks at minute 36
     When the simulation advances to minute 36
     Then the stockpile contains 6 units of water and no ice
-    And the seventh unit of water is in production
+    And the seventh operation is funded with zero progress at minute 36
     And the advance emits no ingredient shortage for the water recipe
 
   Scenario: A player action cannot spend ice delivered later in the same game time
     Given a water plant is due to finish its sixth unit of water at minute 36
-    And the destination stockpile contains 5 units of water and no ice
-    And starting the next unit requires 1 unit of ice and 2 units of energy
+    And the destination began the sixth operation with 5 water and has no ice left
+    And each operation commits 1 ice and uses 2 energy in proportion to work
     And a transport is due to finish unloading 1 unit of ice into that stockpile at minute 36
     And the destination can accept the entire delivery
-    And energy and water storage are sufficient
+    And independent energy supply supports continuous work and water storage is sufficient
     And a player action costing 1 unit of ice is due at minute 36
     And the player action meets all other requirements and does not affect the water plant
     When the simulation advances to minute 36
     Then the player action is rejected for insufficient ice
     And the stockpile contains 6 units of water and no ice
-    And the seventh unit of water is in production
+    And the seventh operation is funded with zero progress at minute 36
     And the advance emits no ingredient shortage for the water recipe
 
   Scenario Outline: A same-time player action frees storage before unloading settles
