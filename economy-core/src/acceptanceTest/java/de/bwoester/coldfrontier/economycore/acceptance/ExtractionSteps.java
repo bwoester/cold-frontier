@@ -85,7 +85,7 @@ public class ExtractionSteps {
         colony.observe(observation);
     }
 
-    @Then("exactly {long}/{long} chemical elements are spendable stock")
+    @Then("exactly {long}\\/{long} chemical elements are spendable stock")
     public void fractionalChemicalStock(long numerator, long denominator) {
         Amount stock = colony.stock();
         assertEquals(BigInteger.valueOf(numerator).multiply(stock.denominator()),
