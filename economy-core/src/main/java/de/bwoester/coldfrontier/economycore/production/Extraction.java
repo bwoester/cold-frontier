@@ -8,6 +8,7 @@ import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import java.math.BigInteger;
 import java.time.Duration;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -20,6 +21,19 @@ public record Extraction(ResourceId resource, long operatingCount, Quantity hour
         if (operatingCount <= 0) {
             throw new IllegalArgumentException("An operating group needs a positive extractor count");
         }
+    }
+
+    /** Coalesces interchangeable groups in order of first appearance. */
+    public static List<Extraction> coalesce(List<Extraction> groups) {
+        record GroupKey(ResourceId resource, Quantity rate) {}
+        var counts = new LinkedHashMap<GroupKey, Long>();
+        for (Extraction group : groups) {
+            counts.merge(new GroupKey(group.resource, group.hourlyRatePerExtractor),
+                    group.operatingCount, Math::addExact);
+        }
+        return counts.entrySet().stream()
+                .map(entry -> new Extraction(entry.getKey().resource(), entry.getValue(), entry.getKey().rate()))
+                .toList();
     }
 
     public static Map<ResourceId, Quantity> poolRates(

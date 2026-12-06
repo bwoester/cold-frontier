@@ -114,6 +114,34 @@ class DiscreteExtractionTest {
     }
 
     @Test
+    void coalescesInterchangeableActivationsAcrossRestore() {
+        var group = new Extraction(IRON, 1, Quantity.of(3));
+        var first = new Activation(START.plusSeconds(600), group);
+        var second = new Activation(START.plusSeconds(1_200), group);
+        Instant end = START.plusSeconds(1_500);
+        var direct = simulation.advance(mine(3), end, CATALOG, List.of(first, second));
+
+        // The three spans earn 1/2, 1 and 3/4 iron respectively.
+        assertEquals(List.of(new Extraction(IRON, 3, Quantity.of(3))), direct.state().extraction());
+        assertEquals(Map.of(IRON, Quantity.of(2)), direct.grossExtraction());
+        assertEquals(direct.grossExtraction(), direct.state().stock().balances());
+        assertEquals(Map.of(IRON, Quantity.of(1, 4)), direct.state().remainder());
+
+        var prefix = simulation.advance(mine(3), first.effectiveAt(), CATALOG, List.of(first));
+        assertEquals(Map.of(IRON, Quantity.of(1, 2)), prefix.state().remainder());
+        assertTrue(prefix.grossExtraction().isEmpty());
+        var saved = prefix.state();
+        var restored = new Snapshot(saved.settledThrough(), saved.stock(), saved.extraction(), saved.remainder());
+        assertEquals(direct, new ColonySimulation().advance(restored, end, CATALOG, List.of(second)));
+
+        var faster = new Extraction(IRON, 1, Quantity.of(6));
+        var mixed = simulation.advance(mine(3), end, CATALOG, List.of(first, second, new Activation(end, faster)));
+        assertEquals(List.of(new Extraction(IRON, 3, Quantity.of(3)), faster), mixed.state().extraction());
+        assertEquals(direct.grossExtraction(), mixed.grossExtraction());
+        assertEquals(direct.state().remainder(), mixed.state().remainder());
+    }
+
+    @Test
     void restoredRemainderSurvivesAnIdleIntervalUntilActivation() {
         var fractions = new HashMap<>(Map.of(IRON, Quantity.of(1, 2)));
         var idle = new Snapshot(START, new Stock(Map.of()), List.of(), fractions);

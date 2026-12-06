@@ -125,7 +125,7 @@ public final class ColonySimulation {
         public Snapshot {
             Objects.requireNonNull(settledThrough);
             Objects.requireNonNull(stock);
-            extraction = List.copyOf(extraction);
+            extraction = Extraction.coalesce(extraction);
             var fractions = new HashMap<>(Map.copyOf(remainder));
             fractions.values().removeIf(Quantity.ZERO::equals);
             if (fractions.values().stream().anyMatch(value -> value.compareTo(Quantity.of(1)) >= 0)) {

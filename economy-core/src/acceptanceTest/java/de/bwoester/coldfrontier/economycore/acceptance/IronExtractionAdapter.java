@@ -58,7 +58,7 @@ public final class IronExtractionAdapter implements ExtractionTestEngine {
         Quantity carry = state.remainder().getOrDefault(IRON, Quantity.ZERO);
         return new IronState(Duration.between(Instant.EPOCH, state.settledThrough()),
                 available.numerator().longValueExact(),
-                new BigDecimal(carry.numerator()).divide(new BigDecimal(carry.denominator())));
+                new Ratio(carry.numerator(), carry.denominator()));
     }
 
     @Override
