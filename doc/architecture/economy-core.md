@@ -1,0 +1,55 @@
+# Economy core — accepted architecture guidelines
+
+**Status: accepted for the new core; implementation not yet established.** Scope: [#105](https://github.com/bwoester/cold-frontier/issues/105). The [prototype observations](current-state.md) remain separate. The [resource simulation contract](resource-simulation-contract.md), [gameplay rules](../game-design/economy.md) and [scenarios](../game-design/scenarios/README.md) define behavior; the [#95 study](../resource-model-study.md) supplies evidence, not implementation mandates.
+
+## 1. Isolation and build
+
+Develop only the new economy core initially, with later expansion to a new backend in mind. Same repository, independent build module and namespace (candidate economy-core / de.bwoester.coldfrontier.economycore), no dependency on legacy production classes. Tests run independently and in the overall build/CI. Keep legacy runnable. No empty future modules. Use Java current LTS and current stable compatible Gradle; verify exact versions and compatibility in planning. Other languages may be used for independent experiments; production extraction into another language requires concrete benefit, not speculative bridges.
+
+## 2. Component conventions
+
+Pragmatic hexagonal architecture: domain independent of persistence, transport and DI; dependencies point toward domain contracts. Stable service interfaces support implementation-independent acceptance tests; repositories are meaningful application-boundary ports when integration needs them, not stored-value access during calculations. Strategies are domain extension points, not necessarily infrastructure ports.
+
+Organize packages by cohesive domain responsibilities, using established terminology from accounting, production, logistics and simulation where appropriate. **Do not split feature packages into technical layer subpackages by default**: preserve Java package-private encapsulation. Technical responsibilities are visible through contracts, dependency rules and documentation rather than directory layers. Expose only necessary public types. No mandatory interface per class, redundant DTOs, generic data layer or speculative abstractions.
+
+Reference structure (conceptual, not a prescribed class list): each component documents its responsibility and invariants in package-info.java; public contracts and domain values form its boundary; implementation details remain package-private where possible. Identify collaborators and allowed dependencies, strategy extensions only when needed, and tests for the contract. Keep application coordination separate in responsibility; add layers/packages only with demonstrated need. Use a concise common vocabulary; distinguish available stock, funded work, paid upkeep coverage, gross movements, ledger and audit. Do not import double-entry accounting without a requirement.
+
+Lean architecture tests in regular build/CI enforce isolation, domain independence, meaningful component acyclicity and explicit public boundaries. ArchUnit is the preferred candidate, subject to compatibility verification. Exact package layout, API and rules remain planning outputs.
+
+## 3. Consistency and execution
+
+The colony is the primary economic consistency boundary for current requirements; revisit as game mechanics evolve. This does not imply a giant object, single persisted document, specific aggregate root or execution model. Independent colonies offer parallelization potential. Other aggregate boundaries remain open.
+
+Use a stateless simulation service contract: all relevant state, time, definitions, strategy inputs and effective external influences are explicitly available; return continuation state and meaningful domain results. No implicit wall clock, repository calls or event publication inside computation. The application coordinates persistence, inter-aggregate interaction and potentially batched writes subject to consistency/durability. Exact signatures, action representation and storage remain open. Optional caching or sessions are later measured optimizations, internal or external; cache misses, eviction, restart and worker changes must not alter domain semantics or lose required continuation state.
+
+## 4. Data and definitions
+
+Typed, human-readable IDs where meaningful: planet coordinate tuple and stable technical type names are candidates; distinguish planet and colony identities if rules require it. Aggregate interchangeable completed buildings and ships by type and integer count, grouping only by relevant state or timing. Preserve correlations between prerequisites, recovery deadlines and other relevant attributes. No default individual IDs or per-unit objects; introduce individual identity only for actual domain needs. Addressable orders, fleets and shipments are different concepts. Example: 20 mines retrying at 08:00 and 10 at 14:00 need two groups, not 30 identities. Deferred ship mechanics are not finalized here.
+
+Boundary data deeply immutable, Java records preferred where suitable for value objects, commands, results, events and snapshots. Protect nested collections. Encapsulated mutable working representations are allowed; consider allocation, copying, boxing, GC and memory locality. Measure before complex optimization.
+
+Separate definitions from state; supply immutable reusable catalogs, initially Java-coded. Computation independent of source and actual balancing values; test scenarios can supply small custom catalogs. Each resource explicitly declares settlement, never inferred from its name. No speculative loader, repository or plugin system. Reuse shared definitions, not per-colony copies. Long-term goal: one source for game data, generated help and documentation. External formats only for concrete benefits. No live catalog changes, temporal versioning, migration or reload in initial scope; future balancing/bug fixes during a round are open product requirements with effective-time consequences.
+
+Serialization is an adapter responsibility, not a domain dependency. Protobuf is a possible mapping, not a chosen format. No premature wire schemas, mappers, migrations or compatibility wrappers. During development, evolving new-core APIs and prototype formats need no backward compatibility; preserve accepted gameplay and legacy build behavior as agreed. Reassess before operating a persistent product.
+
+## 5. Time and arithmetic
+
+Continuous domain time; strong preference for Instant and Duration in domain-facing contracts and relevant state. Alternatives require strong justification; internal representations may differ. No fixed technical tick implied. Select numeric types per computation, documenting alternatives, rationale, precision, supported range, overflow, threshold and conversion behavior, error bounds/limitations and worked examples. Prefer simple analytical solutions, controlled numerical methods where necessary, and justified batching. Evaluate libraries for concrete benefits; no universal solver mandate.
+
+Reproducibility, semantic partition independence, resource conservation, correct discrete authorization and settlement, event ordering, faithful restore and justified numerical accuracy are required. Approximate continuous values need not be bit-identical across partitions; specify defensible tolerances and discrete guarantees. Never use tolerance to grant unfunded actions. See the [domain contract](resource-simulation-contract.md).
+
+## 6. Verification
+
+Business acceptance scenarios have highest priority; preserve accepted rules through implementation-independent adapters. Keep legacy-only, pending and unresolved scenarios distinct. Use unit/component tests, targeted property tests (reproducible seeds and minimized failures), independent mathematical oracles and lean architecture tests. Test conservation, capacity, partitioning, repeat/restore, equivalent grouping and identity-independent settlement. Expected values must not simply reuse the implementation algorithm. Select trustworthy compatible test dependencies; see [dependency trust](../automated-verification.md#dependency-trust-jqwik).
+
+Regular build/CI includes bounded correctness and architecture tests; larger generated runs, benchmarks, profiling, load and stress tests separately executable and run as needed. Use #43/#81 and #95 workloads, vary groups, pools, dependencies, economic events and partitions. Coverage diagnostic, no blanket threshold; no timing-based routine CI gate. Concrete tools and commands are planning outputs.
+
+## 7. Documentation and evolution
+
+Follow [AGENTS.md](../../AGENTS.md). Gameplay and scenarios own rules; architecture describes target vs observed state; ADRs record significant decisions; mathematical documentation explains derivations and examples; package-info/Javadoc document boundaries and contracts, comments explain non-obvious implementation choices. Link instead of duplicating. Prefer a shared interactive documentation destination in the future: charts for mechanics and algorithms, and Storybook component examples when frontend work warrants it. No documentation platform or frontend framework selected; no implementation of this infrastructure required for #105.
+
+Reuse requirements, scenarios and mathematical evidence; selectively reuse suitable code or concepts after checking target semantics. No wholesale legacy dependency. Planning first, owner review, then small working vertical increments with independent verification and owner merge approval. Avoid architecture-only scaffolding with no observable domain behavior. Agents (including Codex and potentially JetBrains Junie) may undertake scoped tasks; tool choice depends on task and reviewability, not a mandated provider. The owner approves consequential decisions. This document consolidates the ten alignment topics; the detailed discussion and assignment are in #105.
+
+## Open design work
+
+Concrete module name, Java/Gradle versions, component boundaries and public signatures, numeric/time internals, catalog structures, tool choices, future persistence/transport and deployment remain to be proposed or assessed when relevant. No new gameplay rules by assumption. The current slice is not a general allocation solver, live-balancing platform or new full backend.
