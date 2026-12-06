@@ -83,6 +83,7 @@ tasks.register<Test>("integrationTest") {
 
 val acceptanceTest = testing.suites.register<JvmTestSuite>("acceptanceTest") {
     useJUnitJupiter(libs.versions.junit.jupiter.get())
+    sources.java.srcDir(rootProject.layout.projectDirectory.dir("acceptance-support/src"))
     sources.java.srcDir(prototypeTestSupport)
     dependencies {
         implementation(project())

@@ -3,7 +3,7 @@ package de.bwoester.coldfrontier.acceptance;
 import java.math.BigDecimal;
 import java.time.Duration;
 
-public interface ExtractionTestEngine extends SimulationAudit {
+public interface ExtractionTestEngine {
     void startWithCompletedMines(MineFixture fixture, long completedMines);
 
     /**
@@ -14,6 +14,8 @@ public interface ExtractionTestEngine extends SimulationAudit {
     void startWithMineUnderConstruction(MineFixture fixture, long completedMines, Duration completionTime);
 
     void advanceTo(Duration gameTime);
+
+    boolean latestAdvanceHasEffects();
 
     IronState readIron();
 

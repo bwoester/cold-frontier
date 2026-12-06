@@ -48,11 +48,13 @@ interface and an adapter for each implementation. Define only the operations nee
 by the scenarios being bound. This is ordinary test code, not a custom framework
 or a cross-language protocol.
 
-In `lib`, the repository layout follows these responsibilities.
+The acceptance suites use these source directories.
 
 | Path | Responsibility |
 | --- | --- |
 | [`doc/game-design/scenarios`](game-design/scenarios/) | Game rules and expected outcomes shared across engines |
+| [`acceptance-support/src`](../acceptance-support/) | Engine-independent extraction steps and test contract compiled into both suites. |
+| [`economy-core/src/acceptanceTest`](../economy-core/src/acceptanceTest/) | Core-specific steps and adapters for the public colony simulation. |
 | [`lib/src/acceptanceTest`](../lib/src/acceptanceTest/) | Cucumber steps and the test interface. The `acceptance/prototype` package translates the contract for the game-time engine. A service provider file binds the adapter to the suite. |
 | [`lib/src/test`](../lib/src/test/) | Tests of individual components and prototype behavior |
 | [`lib/src/prototypeTestSupport`](../lib/src/prototypeTestSupport/) | In-memory game-time fixtures shared by the acceptance adapters and unit tests |
@@ -69,7 +71,7 @@ the fields and effective times stated in the feature, preserving the distinction
 between events from the latest operation and the full scenario history. Collect
 results after the engine operation completes.
 
-The legacy game behavior suite discovers all features in `doc/game-design/scenarios`. The core suite selects its implemented cases by `@economy-core` from the canonical features. The legacy suite excludes that tag.
+The legacy game behavior suite discovers all features in `doc/game-design/scenarios`. Both suites execute `@shared-extraction` cases. The core suite additionally selects `@economy-core` cases, which the legacy suite excludes.
 When a case is deliberately deferred, mark it with `@pending` and at least one
 tracking tag such as `@issue-18`. Feature tags apply to all their scenarios.
 Use a scenario or Examples tag when only part of a feature is deferred. Remove

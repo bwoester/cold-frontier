@@ -1,3 +1,4 @@
+@shared-extraction
 Feature: Production progress across updates and building completion
   Scope: Game behavior.
   Purpose: Specifies agreed production behavior using explicit examples.

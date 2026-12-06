@@ -11,8 +11,8 @@ import static io.cucumber.junit.platform.engine.Constants.JUNIT_PLATFORM_SHORT_N
 
 @Suite
 @IncludeEngines("cucumber")
-@IncludeTags("economy-core")
-@SelectClasspathResource("scenarios/resource-settlement.feature")
+@IncludeTags({"economy-core", "shared-extraction"})
+@SelectClasspathResource("scenarios")
 @ConfigurationParameter(key = JUNIT_PLATFORM_SHORT_NAMING_STRATEGY_EXAMPLE_NAME_PROPERTY_NAME, value = "pickle")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "de.bwoester.coldfrontier.economycore.acceptance")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "de.bwoester.coldfrontier.economycore.acceptance,de.bwoester.coldfrontier.acceptance")
 public class EconomyCoreAcceptanceTest {}
