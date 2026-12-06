@@ -31,20 +31,34 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     And final ice capacity is 10 and spendable ice stock is 4
     And no ice is lost and no elapsed work occurs at the boundary
 
-  Scenario: A supported recipe binds a delivered unit without any ice storage
+  Scenario: An eligible waterworks binds a delivered ice unit without storage or energy
     Given ice capacity and stock remain zero
     And a delivery transfers 1 ice at second 60
-    And an eligible recipe requires 1 discrete ice per operation
-    And all other inputs and capacity support positive work after second 60
+    And an operationally eligible waterworks requires 1 discrete ice and 2 continuous energy per operation
+    And no energy is available from stock or flow
     When the colony settles second 60
     Then the recipe has one funded operation at zero progress
     And final spendable ice stock and ice loss are both zero
     And a repeated observation or restore at second 60 does not bind or deliver again
+    When the colony reaches second 61 without energy
+    Then the operation still has zero progress and no water has been produced
+
+  Scenario: Losing energy storage prevents work while the recipe can still be funded
+    Given an operationally eligible waterworks requires 1 discrete ice and 2 continuous energy per operation
+    And opening ice stock is zero and opening energy stock is 2
+    And a delivery transfers 1 ice at second 60
+    And the last energy store shuts down at second 60
+    And no independent energy supply exists
+    When the colony settles second 60
+    Then the operation is funded with zero progress and spendable ice stock is zero
+    And final energy stock is zero and aggregate energy loss is 2
+    When the colony reaches second 61
+    Then the waterworks has consumed no energy and produced no water
 
   Scenario: Losing the last store does not prevent an eligible instantaneous claim
     Given the colony has 5 ice and capacity 10
     And its last ice store shuts down at second 60
-    And an eligible recipe can begin supported work with 2 discrete ice at second 60
+    And an operationally eligible recipe requires 2 discrete ice per operation
     When the colony settles second 60
     Then the recipe has bound 2 ice and has zero progress
     And final ice capacity and spendable stock are zero
@@ -79,9 +93,12 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     Then final capacity is 120 and stock is 105
     And gross recipe output is 15 and aggregate ice loss is zero
 
-  Scenario: Future production cannot supply its own collapsed loop
-    Given a collapsed water and energy production loop has no usable stock or independent supply
-    And the loop requires continuous water and energy to produce energy and water respectively
-    When the colony evaluates the loop at an effective boundary
-    Then neither process creates work or resources by assuming future output
-    And repeated evaluation of that boundary does not activate the loop
+  Scenario: A funded operation cannot restart its own collapsed loop
+    Given an operationally eligible waterworks uses 1 discrete ice and continuous energy to produce water
+    And an operationally eligible generator uses continuous water to produce energy
+    And the colony has 1 ice, no usable water or energy stock, and no independent water or energy supply
+    When the colony settles its opening
+    Then the waterworks has bound the ice and has zero progress
+    When the colony advances for one hour without any independent supply
+    Then neither process has progressed, drawn any continuous input or produced any output
+    And the ice remains committed to the waterworks

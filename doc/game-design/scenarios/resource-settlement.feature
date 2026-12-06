@@ -9,15 +9,15 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     And each operation yields 1 discrete <product> and 2 continuous <output>
     And the colony has exactly 1 <package>, 2 <parts> and 1 <input>, with neither output in stock
     And the facilities are eligible throughout and no other work or demand draws from stock
-    When supported work starts at minute 0
+    When the colony settles its opening at minute 0
     Then the 1 <package> and both <parts> have been committed and the 1 <input> is still in stock
     When the colony reaches minute 3
     Then the operation is half complete with 0 <input>, 0 <product> and 1 <output> in stock
-    When it reaches minute 9 without further supply
+    When it reaches minute 8 without further supply
     Then progress and all five stock balances are unchanged
     When 1 more <input> becomes available at minute 9
     Then the same funded operation resumes at half progress with 1 <input> in stock
-    And restoring a settled save from the pause and applying that same supply produces the same resumption
+    And restoring the settled state at minute 8 with the same supply due at minute 9 produces the same resumption
     When the colony reaches minute 12
     Then exactly one operation has completed and no second operation is funded
     And stock contains 0 <package>, 0 <parts>, 0 <input>, 1 <product> and 2 <output>
@@ -26,19 +26,51 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     Examples:
       | package | parts  | input  | product | output  |
       | ice     | steel  | energy | iron    | water   |
-      | pellet  | sleeve | charge | insert  | coolant |
+      | pellet  | sleeve | charge | insert  | brine   |
 
-  Scenario Outline: A blocked operation commits no part of its discrete bill
-    Given an operation needs 1 discrete ice, 2 discrete steel and a continuous energy input
-    And the pool has 1 ice, <steel> steel and <energy> energy
-    And no other supply exists and the facilities are otherwise ready
-    When the pool evaluates a start
+  Scenario: An incomplete discrete bill leaves all ingredients in stock
+    Given an eligible pool needs 1 discrete ice, 2 discrete steel and 2 continuous energy per operation
+    And the colony holds 1 ice, 1 steel and 2 energy
+    When the colony evaluates recipe funding
     Then all stocks are unchanged and there is no funded operation
 
-    Examples:
-      | steel | energy |
-      | 1     | 2      |
-      | 2     | 0      |
+  Scenario: A funded operation waits for energy at zero progress
+    Given an operationally eligible waterworks can perform 10 operations per hour
+    And each operation takes 1 discrete ice and 2 continuous energy and yields 1 continuous water
+    And the colony opens with 1 ice, 0 energy and 0 water
+    And independent energy supply of 20 per hour is due to begin at minute 9
+    When the colony settles its opening at minute 0
+    Then the operation is funded with zero progress and spendable ice stock is zero
+    And no energy has been used and no water has been produced
+    When the colony reaches minute 9
+    Then the same funded operation still has zero progress
+    And no energy has been used and no water has been produced
+    When the colony reaches minute 12
+    Then the operation is half complete with exactly 1 energy used and 0.5 water produced
+    And the discrete bill has been paid exactly once
+    And a direct advance and a subdivided advance with restore at minute 3 and repeated observations agree on funding, progress and movements
+
+  Scenario: The next operation can be funded when completion exhausts energy
+    Given an operationally eligible waterworks can perform 10 operations per hour
+    And each operation takes 1 discrete ice and 2 continuous energy and yields 1 continuous water
+    And the colony opens with 2 ice and 2 energy and receives no further inputs
+    When the colony reaches minute 6
+    Then exactly one operation has completed and produced 1 water
+    And the next operation is funded at zero progress with no spendable ice or energy left
+    When the colony reaches minute 12
+    Then the funded operation still has zero progress and the waterworks has produced no further water
+
+  Scenario: A funding strategy can choose a recipe that must wait
+    Given two operationally eligible recipe pools A and B each need 1 discrete ice per operation
+    And A also needs continuous energy while B requires no other ingredient
+    And the colony has exactly 1 ice and no energy or energy supply
+    And the fixture uses a deterministic funding strategy that orders A before B
+    When the colony settles its opening
+    Then A has one funded operation at zero progress and B has no funded operation
+    And spendable ice stock is zero
+    When the colony advances for one hour without further supply
+    Then neither pool has progressed or produced any output
+    And the ice remains committed to A
 
   Scenario Outline: A player order at a completion boundary sees accrued flow before discrete settlement
     Given a funded operation starts at second 0 and takes exactly 60 seconds
