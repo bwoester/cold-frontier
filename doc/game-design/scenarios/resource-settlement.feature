@@ -26,7 +26,7 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     Examples:
       | package | parts  | input  | product | output  |
       | ice     | steel  | energy | iron    | water   |
-      | pellet  | sleeve | charge | insert  | coolant |
+      | pellet  | sleeve | charge | insert  | brine   |
 
   Scenario: An incomplete discrete bill leaves all ingredients in stock
     Given an eligible pool needs 1 discrete ice, 2 discrete steel and 2 continuous energy per operation
