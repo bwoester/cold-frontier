@@ -1,3 +1,4 @@
+@shared-extraction
 Feature: Pooled extraction within a colony
   Scope: Game behavior.
   Purpose: Specifies agreed pooling of fractional extraction across mines.

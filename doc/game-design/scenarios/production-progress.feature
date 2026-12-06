@@ -1,3 +1,4 @@
+@shared-extraction
 Feature: Production progress across updates and building completion
   Scope: Game behavior.
   Purpose: Specifies agreed production behavior using explicit examples.
@@ -38,6 +39,12 @@ Feature: Production progress across updates and building completion
       | Progress beyond a whole unit is retained                          | 21                           | 21     | 1         | 0.05     |
       | Direct advancement retains a remainder after a whole unit         | 30                           | 30     | 1         | 0.5      |
       | Partitioned advancement retains the same whole unit and remainder | 10, 20, 30                   | 30     | 1         | 0.5      |
+
+  Scenario: A one-second observation retains an exact nonterminating fraction
+    Given the test mine is already completed and operational at minute 0
+    When the simulation advances through game seconds "1"
+    Then the colony has exactly 0 whole units of iron available
+    And the colony retains an exact iron extraction fraction of 1/1200
 
   Scenario: Repeated times preserve partial and whole production without emitting new events
     Given the test mine is already completed and operational at minute 0

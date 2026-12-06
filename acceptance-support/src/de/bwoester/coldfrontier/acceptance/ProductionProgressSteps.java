@@ -4,11 +4,12 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.Duration;
-import java.util.List;
 import java.util.ServiceLoader;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class ProductionProgressSteps {
     private final ExtractionTestEngine engine = ServiceLoader.load(ExtractionTestEngine.class)
@@ -145,7 +146,7 @@ public class ProductionProgressSteps {
     @Then("the state is unchanged and the advance emits no events")
     public void verifyNoChange() {
         assertEquals(beforeAdvance, observe(), "extraction state");
-        assertEquals(List.of(), engine.latestAudit(), "events from this advance");
+        assertFalse(engine.latestAdvanceHasEffects(), "effects from this advance");
     }
 
     @Then("the colony has exactly {long} whole unit(s) of iron available")
@@ -166,7 +167,13 @@ public class ProductionProgressSteps {
 
     @Then("the colony retains shared iron extraction progress of {bigdecimal} iron units")
     public void retainedIron(BigDecimal expected) {
-        assertEquals(expected.stripTrailingZeros(), engine.readIron().retained().stripTrailingZeros(),
+        assertEquals(ExtractionTestEngine.Ratio.fromDecimal(expected), engine.readIron().retained(),
+                "retained iron");
+    }
+
+    @Then("the colony retains an exact iron extraction fraction of {biginteger}\\/{biginteger}")
+    public void retainedIronRatio(BigInteger numerator, BigInteger denominator) {
+        assertEquals(new ExtractionTestEngine.Ratio(numerator, denominator), engine.readIron().retained(),
                 "retained iron");
     }
 

@@ -30,10 +30,12 @@ tasks.test {
 
 val acceptanceTest = testing.suites.register<JvmTestSuite>("acceptanceTest") {
     useJUnitJupiter(libs.versions.junit.jupiter.get())
+    sources.java.srcDir(rootProject.layout.projectDirectory.dir("acceptance-support/src"))
     dependencies {
         implementation(project())
         implementation(platform(libs.junit.bom))
         implementation(libs.cucumber.java)
+        implementation(libs.cucumber.picocontainer)
         implementation(libs.cucumber.junit.platform.engine)
         implementation(libs.junit.platform.suite)
     }

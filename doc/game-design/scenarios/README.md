@@ -1,13 +1,13 @@
 # Colony economy scenarios
 
-The [economy rules](../economy.md#resource-settlement-catalog) and [phase order](../colony-phases.md) define accepted behavior. Features tagged `@pending` describe cases awaiting implementation. The prototype suite excludes pending cases and cases tagged `@economy-core`. The core suite runs its tagged cases against the public colony simulation API.
+The [economy rules](../economy.md#resource-settlement-catalog) and [phase order](../colony-phases.md) define accepted behavior. Features tagged `@pending` describe cases awaiting implementation. The prototype suite excludes pending cases and cases tagged `@economy-core`. Both suites run the `@shared-extraction` cases. The core suite also runs `@economy-core` cases against the public colony simulation API.
 
 | Scope | Features | How to read the expectations |
 | --- | --- | --- |
 | Accepted mixed settlement, pending | [Extraction and recipe settlement](resource-settlement.feature), [drinking water](drinking-water-timing.feature) | Per-resource settlement, funding before continuous supply, competing discrete bills, interrupted work, resident priority, and recipe phase visibility. |
 | Accepted continuous extraction, bound in the core | [Extraction and recipe settlement](resource-settlement.feature) | Three exact brine purchase outcomes at 99, 100 and 101 seconds, plus fractional chemical extraction with subdivision and restore. |
 | Accepted mixed upkeep, pending | [Mixed upkeep](mixed-upkeep.feature) | Continuous exhaustion, pooled prepayment and retained coverage, mixed funding, feasible shutdown selection, activation and recovery. |
-| Accepted discrete extraction, bound | [Pooled iron extraction](pooled-extraction.feature), [iron progress](production-progress.feature) | Whole iron becomes available at the pooled crossing. Construction and repeated observations preserve prior progress. |
+| Accepted discrete extraction, bound in both suites | [Pooled iron extraction](pooled-extraction.feature), [iron progress](production-progress.feature) | Whole iron becomes available at the pooled crossing. Construction and repeated observations preserve prior progress. |
 | Accepted storage settlement, pending | [Storage settlement](storage-settlement.feature) | Zero-capacity transitions, instantaneous funding, elapsed flow, gross delivery contributions and aggregate losses. |
 | Accepted delivery timing, pending | [Delivery completion](delivery-completion.feature) | Authorization, cancellation, action visibility, gross transfer and aggregate overflow. |
 | Bound prototype regressions | [Water production](water-production.feature), [restart](water-production-restart.feature), [pooled processing](pooled-processing.feature) | The engine prepays energy and credits water at completion. Shared capacity and funded progress carry forward into the accepted model. |

@@ -72,7 +72,7 @@ final class ColonyExtractionAdapter implements ExtractionScenario {
         var restored = new ColonyExtractionAdapter();
         restored.resource = resource;
         restored.catalog = catalog;
-        restored.state = new Snapshot(state.settledThrough(), state.stock(), state.extraction());
+        restored.state = new Snapshot(state.settledThrough(), state.stock(), state.extraction(), state.remainder());
         restored.price = price;
         return restored;
     }

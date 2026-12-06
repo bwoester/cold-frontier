@@ -11,9 +11,7 @@ import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 
-import java.math.BigDecimal;
 import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 
 import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
@@ -72,9 +70,8 @@ public final class GameTimeExtractionAdapter implements ExtractionTestEngine {
         }
         var carry = simulation.planet().colony().state().productionCarry()
                 .getOrDefault(IRON, GameTime.ZERO);
-        BigDecimal retained = new BigDecimal(carry.numerator()).divide(
-                new BigDecimal(carry.denominator()), java.math.MathContext.DECIMAL128);
-        return new IronState(GameTimeAudit.duration(simulation.coordinator().now()), available, retained);
+        return new IronState(GameTimeAudit.duration(simulation.coordinator().now()), available,
+                new Ratio(carry.numerator(), carry.denominator()));
 
     }
 
@@ -109,12 +106,7 @@ public final class GameTimeExtractionAdapter implements ExtractionTestEngine {
         return new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, iron)), 0);
     }
     @Override
-    public List<Audit> audit() {
-        return audit.audit();
-    }
-
-    @Override
-    public List<Audit> latestAudit() {
-        return audit.latestAudit();
+    public boolean latestAdvanceHasEffects() {
+        return !audit.latestAudit().isEmpty();
     }
 }

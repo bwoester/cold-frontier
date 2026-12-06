@@ -113,11 +113,12 @@ class ColonySimulationTest {
                 new Extraction(BRINE, 1, Quantity.of(12)), new Extraction(BRINE, 2, Quantity.of(12))));
         var result = simulation.advance(grouped, Duration.ofSeconds(100), CATALOG, List.of());
         assertEquals(Map.of(BRINE, ONE), result.grossExtraction());
-        for (ResourceCatalog unsupported : List.of(new ResourceCatalog(Map.of()),
-                new ResourceCatalog(Map.of(BRINE, Settlement.DISCRETE)))) {
-            assertThrows(IllegalArgumentException.class,
-                    () -> simulation.advance(grouped, Duration.ofSeconds(100), unsupported, List.of()));
-        }
+        var discrete = new ResourceCatalog(Map.of(BRINE, Settlement.DISCRETE));
+        var halfway = simulation.advance(grouped, Duration.ofSeconds(50), discrete, List.of());
+        assertEquals(Quantity.ZERO, halfway.state().stock().available(BRINE));
+        assertEquals(Map.of(BRINE, Quantity.of(1, 2)), halfway.state().remainder());
+        assertThrows(IllegalArgumentException.class,
+                () -> simulation.advance(grouped, Duration.ofSeconds(100), new ResourceCatalog(Map.of()), List.of()));
     }
 
     @Test
