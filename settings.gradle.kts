@@ -19,4 +19,4 @@ pluginManagement {
 }
 
 rootProject.name = "cold-frontier"
-include("backend", "frontend", "lib")
+include("backend", "frontend", "lib", "economy-core")

@@ -69,7 +69,7 @@ the fields and effective times stated in the feature, preserving the distinction
 between events from the latest operation and the full scenario history. Collect
 results after the engine operation completes.
 
-The game behavior suite discovers all features in `doc/game-design/scenarios`.
+The legacy game behavior suite discovers all features in `doc/game-design/scenarios`. The core suite selects its implemented cases by `@economy-core` from the canonical features. The legacy suite excludes that tag.
 When a case is deliberately deferred, mark it with `@pending` and at least one
 tracking tag such as `@issue-18`. Feature tags apply to all their scenarios.
 Use a scenario or Examples tag when only part of a feature is deferred. Remove
