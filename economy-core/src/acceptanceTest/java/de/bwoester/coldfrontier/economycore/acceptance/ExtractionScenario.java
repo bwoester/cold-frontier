@@ -1,6 +1,6 @@
 package de.bwoester.coldfrontier.economycore.acceptance;
 
-import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.Duration;
 
 interface ExtractionScenario {
@@ -10,10 +10,12 @@ interface ExtractionScenario {
     void purchaseAt(Duration time);
     void observe(Duration time);
     ExtractionScenario restore();
-    BigDecimal stock();
-    BigDecimal grossExtraction();
+    Amount stock();
+    Amount grossExtraction();
     PurchaseObservation purchase();
     boolean emittedPurchase();
 
-    record PurchaseObservation(BigDecimal available, boolean accepted) {}
+    record Amount(BigInteger numerator, BigInteger denominator) {}
+
+    record PurchaseObservation(Amount available, boolean accepted) {}
 }

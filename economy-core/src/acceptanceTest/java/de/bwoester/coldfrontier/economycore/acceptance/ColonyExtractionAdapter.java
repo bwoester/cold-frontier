@@ -12,7 +12,6 @@ import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.Purchase
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.Snapshot;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 
-import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -55,7 +54,7 @@ final class ColonyExtractionAdapter implements ExtractionScenario {
         Instant effectiveAt = Instant.EPOCH.plus(time);
         advanceTo(effectiveAt, List.of(new Purchase("one-part", effectiveAt, 1, resource, price)));
         var outcome = latest.purchases().getFirst();
-        purchase = new PurchaseObservation(decimal(outcome.available()), outcome.decision() == Decision.ACCEPTED);
+        purchase = new PurchaseObservation(amount(outcome.available()), outcome.decision() == Decision.ACCEPTED);
     }
 
     @Override
@@ -79,13 +78,13 @@ final class ColonyExtractionAdapter implements ExtractionScenario {
     }
 
     @Override
-    public BigDecimal stock() {
-        return decimal(state.stock().available(resource));
+    public Amount stock() {
+        return amount(state.stock().available(resource));
     }
 
     @Override
-    public BigDecimal grossExtraction() {
-        return decimal(latest.grossExtraction().getOrDefault(resource, Quantity.ZERO));
+    public Amount grossExtraction() {
+        return amount(latest.grossExtraction().getOrDefault(resource, Quantity.ZERO));
     }
 
     @Override
@@ -98,7 +97,7 @@ final class ColonyExtractionAdapter implements ExtractionScenario {
         return !latest.purchases().isEmpty();
     }
 
-    private static BigDecimal decimal(Quantity quantity) {
-        return new BigDecimal(quantity.numerator()).divide(new BigDecimal(quantity.denominator()));
+    private static Amount amount(Quantity quantity) {
+        return new Amount(quantity.numerator(), quantity.denominator());
     }
 }

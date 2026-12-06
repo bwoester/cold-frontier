@@ -118,7 +118,9 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     Given an eligible extractor supplies 1 chemical element per hour
     And opening chemical stock is zero with sufficient storage
     And no other claim or supply changes that stock
-    When the colony advances for 30 minutes
+    When the colony reaches minute 20
+    Then exactly 1/3 chemical elements are spendable stock
+    When the colony reaches minute 30
     Then exactly 0.5 chemical elements are spendable stock
     And no unfinished discrete extraction unit is required
     And subdividing the interval or restoring the settled state preserves the balance

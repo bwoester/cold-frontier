@@ -5,7 +5,10 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.Duration;
+
+import de.bwoester.coldfrontier.economycore.acceptance.ExtractionScenario.Amount;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -43,18 +46,18 @@ public class ExtractionSteps {
 
     @Then("exactly {bigdecimal} brine is available to the order")
     public void availableBrine(BigDecimal expected) {
-        assertEquals(0, expected.compareTo(colony.purchase().available()));
+        assertAmount(expected, colony.purchase().available());
     }
 
     @Then("the order is {word} and leaves exactly {bigdecimal} brine at that instant")
     public void purchaseOutcome(String result, BigDecimal remaining) {
         assertEquals(result, colony.purchase().accepted() ? "accepted" : "rejected");
-        assertEquals(0, remaining.compareTo(colony.stock()));
+        assertAmount(remaining, colony.stock());
     }
 
     @Then("observing that instant again leaves the stock and order outcome unchanged")
     public void repeatObservation() {
-        BigDecimal stock = colony.stock();
+        Amount stock = colony.stock();
         colony.observe(observation);
         assertEquals(stock, colony.stock());
         assertAmount("0", colony.grossExtraction());
@@ -76,15 +79,22 @@ public class ExtractionSteps {
         // The fixture only installs the stated extractor.
     }
 
-    @When("the colony advances for {long} minutes")
+    @When("the colony reaches minute {long}")
     public void observeMinutes(long minutes) {
         observation = Duration.ofMinutes(minutes);
         colony.observe(observation);
     }
 
+    @Then("exactly {long}/{long} chemical elements are spendable stock")
+    public void fractionalChemicalStock(long numerator, long denominator) {
+        Amount stock = colony.stock();
+        assertEquals(BigInteger.valueOf(numerator).multiply(stock.denominator()),
+                stock.numerator().multiply(BigInteger.valueOf(denominator)));
+    }
+
     @Then("exactly {bigdecimal} chemical elements are spendable stock")
     public void chemicalStock(BigDecimal expected) {
-        assertEquals(0, expected.compareTo(colony.stock()));
+        assertAmount(expected, colony.stock());
     }
 
     @Then("no unfinished discrete extraction unit is required")
@@ -104,7 +114,12 @@ public class ExtractionSteps {
         assertEquals(colony.stock(), restored.stock());
     }
 
-    private static void assertAmount(String expected, BigDecimal actual) {
-        assertEquals(0, new BigDecimal(expected).compareTo(actual));
+    private static void assertAmount(String expected, Amount actual) {
+        assertAmount(new BigDecimal(expected), actual);
+    }
+
+    private static void assertAmount(BigDecimal expected, Amount actual) {
+        assertEquals(0, expected.multiply(new BigDecimal(actual.denominator()))
+                .compareTo(new BigDecimal(actual.numerator())));
     }
 }
