@@ -4,7 +4,7 @@ type: architecture-notes
 ---
 # Current Technical State of the Prototype
 
-This page summarizes **observed prototype code**. The target architecture and technology choices require their own decisions.
+This page summarizes **observed prototype code**. The accepted new-core direction is documented separately in [Economy core](economy-core.md); this page is not its design.
 
 - `lib/` is a Java 21 library with `GameTimeCoordinator`, `Planet`, and services for production, buildings, construction progress, accounting, and inputs.
 - `GameTimeCoordinator` advances colonies on a shared exact clock and settles economic changes in ordered phases.
@@ -24,8 +24,8 @@ This page summarizes **observed prototype code**. The target architecture and te
 
 - The rules for bottlenecks and resource depletion are incomplete.
 - Verify concurrent commands and the remaining game-design scenarios for construction and production end to end.
-- Event sourcing, the time model, database, messaging, RPC, backend framework, and CSS approach have no accepted decisions.
-- A framework-independent domain engine is an **architecture goal**. The current `lib` also has NATS-specific dependencies.
+- Event sourcing, technical scheduling, database, messaging, RPC, backend framework, and CSS approach remain open. The new core has an accepted continuous domain-time contract.
+- A framework-independent domain engine is an **accepted new-core constraint**. The current `lib` also has NATS-specific dependencies.
 
 ## References
 
