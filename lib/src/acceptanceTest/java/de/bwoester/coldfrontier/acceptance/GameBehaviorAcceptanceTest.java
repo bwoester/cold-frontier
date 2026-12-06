@@ -13,7 +13,7 @@ import static io.cucumber.junit.platform.engine.Constants.JUNIT_PLATFORM_SHORT_N
 @IncludeEngines("cucumber")
 @SelectClasspathResource("scenarios")
 @ConfigurationParameter(key = JUNIT_PLATFORM_SHORT_NAMING_STRATEGY_EXAMPLE_NAME_PROPERTY_NAME, value = "pickle")
-@ExcludeTags("pending")
+@ExcludeTags({"pending", "economy-core"})
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "de.bwoester.coldfrontier.acceptance")
 public class GameBehaviorAcceptanceTest {
 }

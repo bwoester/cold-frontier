@@ -2,12 +2,13 @@
 # https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
 
 [versions]
+archunit = "1.5.1"
 commons-math3 = "3.6.1"
 guava = "33.3.1-jre"
 guice = "7.0.0"
 junit-jupiter = "5.11.3"
 cucumber = "7.20.1"
-mockito = "5.17.0"
+mockito = "5.18.0"
 lombok-plugin = "9.8.2"
 slf4j-api = "2.0.17"
 logback-classic = "1.6.7"
@@ -19,6 +20,7 @@ quarkus-web-bundler = "3.0.0"
 web-bundler-native-plugin = "1.0.0"
 
 [libraries]
+archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
 commons-math3 = { module = "org.apache.commons:commons-math3", version.ref = "commons-math3" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 guice = { module = "com.google.inject:guice", version.ref = "guice" }

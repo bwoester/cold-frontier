@@ -1,6 +1,6 @@
 # Economy core — accepted architecture guidelines
 
-**Status: accepted for the new core; implementation not yet established.** Scope: [#105](https://github.com/bwoester/cold-frontier/issues/105). The [prototype observations](current-state.md) remain separate. The [resource simulation contract](resource-simulation-contract.md), [gameplay rules](../game-design/economy.md) and [scenarios](../game-design/scenarios/README.md) define behavior; the [#95 study](../resource-model-study.md) supplies evidence, not implementation mandates.
+**Status: accepted for the new core.** See the [module README](../../economy-core/README.md) for implemented scope. Scope: [#105](https://github.com/bwoester/cold-frontier/issues/105). The [prototype observations](current-state.md) remain separate. The [resource simulation contract](resource-simulation-contract.md), [gameplay rules](../game-design/economy.md) and [scenarios](../game-design/scenarios/README.md) define behavior; the [#95 study](../resource-model-study.md) supplies evidence, not implementation mandates.
 
 ## 1. Isolation and build
 
