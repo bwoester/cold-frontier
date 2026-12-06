@@ -8,3 +8,12 @@
 - Keep detailed discussions, worked comparisons and decision rationale in GitHub issues. Use ADRs for significant architectural decisions, including their consequences and status. Git history preserves earlier document versions.
 - Avoid redundant documents and speculative rules. Link to the authoritative location. Track unresolved questions in issues with enough context and examples for later review.
 - Maintain a concise README.md or equivalent index in each documentation directory, explaining its purpose, scope, boundaries and navigation to relevant contents, similar to Java package-info. Reuse an existing suitable overview instead of duplicating it; keep indexes current when adding or moving documents. Asset-only or generated directories need only an index when it adds useful context.
+
+## Development and architecture
+
+- Follow the [accepted economy-core guidelines](doc/architecture/economy-core.md) for new-core work. Keep legacy and new implementation isolated. Do not treat proposed architecture or current code as accepted gameplay.
+- Prioritize implementation-independent business acceptance tests, independent mathematical verification and lean architecture checks. Keep regular builds practical; run extensive performance and stress checks when warranted.
+- Prefer cohesive domain components, narrow public contracts, package-private implementation details and established domain terminology. Document responsibility and invariants; avoid speculative interfaces, layers and generic infrastructure abstractions.
+- Aggregate interchangeable units before introducing individual identities. Justify distinctions by actual game rules. Document significant numeric choices, limits and worked examples.
+- During current development there is no general technical backward compatibility or prototype-data migration requirement. Replace obsolete APIs and formats rather than introducing compatibility wrappers unless a concrete requirement exists. Preserve accepted gameplay contracts and agreed legacy build isolation. Reassess compatibility before operating a persistent product.
+- Keep changes small, understandable and independently reviewable. For consequential architecture changes, present alternatives and obtain owner approval before implementation; do not merge or close issues on behalf of the owner without authorization. Report tests actually executed, limitations and unresolved questions. Agent choice is task-dependent; the same rules apply to all agents.
