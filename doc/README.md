@@ -1,6 +1,6 @@
 # Cold Frontier Knowledge Base
 
-This documentation is a **working model that evolves with the project**. It does not constitute a finished requirements specification or an agreed target architecture.
+This documentation is a **working model that evolves with the project**. It does not constitute a finished requirements specification or a complete target architecture; explicitly accepted decisions are binding within their stated scope.
 
 ## Getting Started in Obsidian
 
@@ -16,6 +16,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 - [Extraction Over a Round](game-design/extraction-balancing-scenarios.md) – long-term scenarios, extreme cases, and open balancing assumptions.
 - [Historical Sources](sources/README.md) – historical inventories, reconstructed data, source analysis, and archival boundaries.
 - [IceWars Research](game-design/icewars-references.md) – historical inspiration rather than Cold Frontier requirements.
+- [Architecture overview](architecture/README.md) – accepted new-core guidelines, ADRs and observed prototype architecture.
 - [Current Technical State](architecture/current-state.md) – observations of the prototype, with no architectural decision implied.
 - [Command Ordering and Concurrent Actions](architecture/command-ordering.md) – an open architecture question for the entire game.
 - [Earlier Technical Notes](notes.md) – the original collection of ideas.
@@ -28,7 +29,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 
 ## Quality Priority
 
-**Clarified by the project owner on 2026-11-01.** The simulation should be easy to understand, trace, and manage. Technical sophistication or speculative resource savings do not justify hard-to-follow processing. Evaluate the time model and execution strategy against gameplay scenarios and realistic operational goals. Global ticks and lazy advancement both remain open options. The [[sources/icewars-catalog#RD-01 Context – Earlier Lazy Approach and Current Priority|source catalog]] records lessons from the earlier lazy design.
+**Clarified by the project owner on 2026-11-01.** The simulation should be easy to understand, trace, and manage. Technical sophistication or speculative resource savings do not justify hard-to-follow processing. Evaluate the time model and execution strategy against gameplay scenarios and realistic operational goals. The continuous domain-time contract requires semantic partition independence; technical scheduling and execution strategy remain open. The [[sources/icewars-catalog#RD-01 Context – Earlier Lazy Approach and Current Priority|source catalog]] records lessons from the earlier lazy design.
 
 ## Conventions
 

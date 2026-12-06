@@ -4,6 +4,7 @@ type: architecture-notes
 ---
 # Domain Contract for Resource Simulation
 
+The [accepted economy-core guidelines](economy-core.md) establish the isolated, stateless architecture direction; this page focuses on the domain contract and legacy observations.
 **Historical motivation.** The archived [IceWars resource calculation article](../game-design/icewars-references.md#historical-resource-simulation) describes elapsed-time materialization with stale rates for coupled quantities during absence. Our effective-time and subdivision-invariance requirements intentionally avoid that approximation; the historical description does not prescribe a runtime architecture. Population-dependent accrual and shortage effects remain to be specified and implemented (#74, #30).
 
 ## Stage 1
@@ -12,7 +13,7 @@ The resource simulation advances the economy of a prepared colony with predefine
 
 The result gives the game time reached and the updated domain state from which the colony can continue. An observation can end mid-operation.
 
-**Accepted contract.** Given the same opening state and effective interventions, direct and subdivided advancement must agree on stock, funded progress, gross production, consumption, losses and action outcomes. They must also preserve the same consequential transitions, their effective times and the order of effects where it changes an outcome. For example, comparing closing stock alone could hide a shutdown followed by recovery. Restore from a settled state must not repeat a debit, credit or action. How physical records are grouped, stored or retrieved, including any full replay capability, remains open. Time resolution, representation and solver also remain open. [History scope](https://github.com/bwoester/cold-frontier/issues/78)
+**Accepted contract.** Given the same opening state and effective interventions, direct and subdivided advancement must agree on stock, funded progress, gross production, consumption, losses and action outcomes. They must also preserve the same consequential transitions, their effective times and the order of effects where it changes an outcome. For example, comparing closing stock alone could hide a shutdown followed by recovery. Restore from a settled state must not repeat a debit, credit or action. How physical records are grouped, stored or retrieved, including any full replay capability, remains open. Exact time resolution, internal numerical representation and solver remain open; the accepted architecture strongly prefers Instant and Duration for domain-facing time values. [History scope](https://github.com/bwoester/cold-frontier/issues/78)
 
 ### Construction Completion, Fractions, and Availability
 
