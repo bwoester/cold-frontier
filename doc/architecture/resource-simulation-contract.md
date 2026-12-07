@@ -162,7 +162,7 @@ Ordering simultaneous effects, handling chains of consequences at the same game 
 
 ## Mathematics of Ice Extraction
 
-[Continuous ice extraction](../game-design/continuous-ice-extraction.md) shows how to calculate a proportional extraction model directly within a valid interval and why direct and segmented advancement are mathematically equivalent. It starts with the deposit and extracted quantity. Stocks, available whole units, bottlenecks, and feedback into other mechanics still need to be evaluated together under this contract. Advancement to the next external event must still account for any intervening internal transitions.
+[ADR 0005](adr/0005-quadratic-deposit-density.md) gives the accepted quadratic ice law and its rational advancement and crossings. Stocks, available whole units, bottlenecks, and feedback into other mechanics still need to be evaluated together under this contract. Advancement to the next external event must still account for intervening internal transitions.
 
 ## Fleet Detection and Arrival
 
