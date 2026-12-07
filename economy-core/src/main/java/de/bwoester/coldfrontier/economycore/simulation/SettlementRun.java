@@ -3,6 +3,7 @@ package de.bwoester.coldfrontier.economycore.simulation;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement;
+import de.bwoester.coldfrontier.economycore.production.Deposit;
 import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.production.RecipeWork;
@@ -29,8 +30,10 @@ final class SettlementRun {
     private final ResourceCatalog catalog;
     private Stock stock;
     private Storage storage;
-    private final List<Extraction> groups;
-    private final Map<ResourceId, Quantity> rates;
+    private Map<ResourceId, Deposit> deposits;
+    private final Map<ResourceId, Quantity> depositDebits = new HashMap<>();
+    private List<Extraction> groups;
+    private Map<ResourceId, Quantity> rates;
     private Map<ResourceId, Quantity> remainder;
     private final Map<String, Pool> pools = new LinkedHashMap<>();
     private final Map<ResourceId, Quantity> grossExtraction = new HashMap<>();
@@ -44,9 +47,16 @@ final class SettlementRun {
         this.catalog = catalog;
         stock = opening.stock();
         storage = opening.storage();
+        deposits = opening.deposits();
+        deposits.forEach((id, deposit) -> {
+            catalog.settlementOf(id);
+            if (id.equals(ResourceCatalog.ICE) && deposit.parameters().floorReserve().equals(ZERO)) {
+                throw new IllegalArgumentException("Ice requires a positive deposit floor");
+            }
+        });
         stock.balances().forEach((id, amount) -> ColonySimulation.validateAmount(catalog, id, amount));
-        groups = new ArrayList<>(opening.extraction());
-        rates = new HashMap<>(Extraction.poolRates(catalog, groups));
+        groups = opening.extraction();
+        rates = Extraction.poolRates(catalog, groups);
         remainder = opening.remainder();
         for (ResourceId id : remainder.keySet()) {
             if (catalog.settlementOf(id) != Settlement.DISCRETE) {
@@ -65,6 +75,9 @@ final class SettlementRun {
             }
             consumers.addAll(pool.work.continuousInputs());
             products.addAll(pool.work.continuousProducts());
+        }
+        if (!Collections.disjoint(consumers, deposits.keySet())) {
+            throw new IllegalArgumentException("Continuous recipe inputs require constant independent supply");
         }
         if (!Collections.disjoint(consumers, products)) {
             throw new IllegalArgumentException("Continuous recipe inputs require independent supply");
@@ -116,9 +129,11 @@ final class SettlementRun {
         while (!remaining.equals(ZERO)) {
             Quantity interval = remaining;
             for (Pool pool : pools.values()) {
-                interval = pool.limit(interval, stock.balances(), rates, remainder, storage);
+                interval = pool.limit(interval, stock.balances(), rates, remainder, storage, deposits);
             }
-            var yield = Extraction.settle(catalog, rates, remainder, interval);
+            var yield = Extraction.settle(catalog, rates, remainder, deposits, interval);
+            deposits = yield.deposits();
+            accumulate(depositDebits, yield.depositDebits());
             remainder = yield.remainder();
             accumulate(grossExtraction, yield.beforePlayers());
             accumulate(grossExtraction, yield.atBoundary());
@@ -128,8 +143,8 @@ final class SettlementRun {
             for (Pool pool : pools.values()) {
                 stock = pool.perform(interval, stock, completedOutput);
             }
-            // Net flow is constant within this span. Clipping it here accounts for earlier
-            // overflow before a player can free space or a replacement store can activate.
+            // Each balance is monotone over this span (variable deposit flow has no recipe draw).
+            // Settle earlier overflow before a purchase or a store activation can free space.
             reconcile();
             remaining = remaining.subtract(interval);
             if (remaining.equals(ZERO)) {
@@ -163,8 +178,10 @@ final class SettlementRun {
             deliveries.add(delivery);
         }
         storage = storage.change(boundary.removedStorage, boundary.addedStorage);
-        groups.addAll(boundary.activations);
-        accumulate(rates, Extraction.poolRates(catalog, boundary.activations));
+        if (!boundary.shutdowns.isEmpty() || !boundary.activations.isEmpty()) {
+            groups = Extraction.operatingAfterChanges(groups, boundary.shutdowns, boundary.activations);
+            rates = Extraction.poolRates(catalog, groups);
+        }
         boundary.capacities.forEach((id, capacity) -> {
             Pool pool = pools.get(id);
             if (pool == null) {
@@ -183,8 +200,8 @@ final class SettlementRun {
                 movements.put(id, new RecipeMovements(pool.consumed, pool.produced, pool.completed));
             }
         });
-        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage),
-                grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses);
+        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage, deposits),
+                grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses, depositDebits);
     }
 
     private static void accumulate(Map<ResourceId, Quantity> total, Map<ResourceId, Quantity> amounts) {
@@ -209,10 +226,12 @@ final class SettlementRun {
         }
 
         Quantity limit(Quantity limit, Map<ResourceId, Quantity> stock,
-                       Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder, Storage storage) {
+                       Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder, Storage storage,
+                       Map<ResourceId, Deposit> deposits) {
             if (progress.isEmpty()) {
                 workRate = ZERO;
-                return capacity.equals(ZERO) ? limit : work.fundingInterval(limit, stock, supply, remainder, storage.finite());
+                return capacity.equals(ZERO) ? limit
+                        : work.fundingInterval(limit, stock, supply, remainder, storage.finite(), deposits);
             }
             boolean openInputs = work.continuousInputs().stream().allMatch(storage::permitsFlow);
             workRate = openInputs ? work.supportedRate(capacity, stock, supply) : ZERO;

@@ -4,6 +4,7 @@ The [economy rules](../economy.md#resource-settlement-catalog) and [phase order]
 
 | Scope | Features | How to read the expectations |
 | --- | --- | --- |
+| Planetary deposit depletion, bound in the core | [Quadratic ice extraction](deposit-extraction.feature) | Exact credit and funding times, the frozen floor, storage loss and a change of active mining capacity across restore. |
 | Accepted mixed recipes, bound in the core | [Extraction and recipe settlement](resource-settlement.feature) | Both resource vocabularies, atomic funding, interrupted work and restore, competing discrete bills and 59/60/61-second player visibility. |
 | Accepted resident supply, pending | [Drinking water](drinking-water-timing.feature) | Resident priority, shortage and recovery. |
 | Accepted continuous extraction, bound in the core | [Extraction and recipe settlement](resource-settlement.feature) | Three exact brine purchase outcomes at 99, 100 and 101 seconds, plus fractional chemical extraction with subdivision and restore. |

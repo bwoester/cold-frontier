@@ -116,7 +116,7 @@ public final class RecipeWork {
     /** Earliest candidate for funding from extraction alone, bounded by the current interval. */
     public Quantity fundingInterval(Quantity limit, Map<ResourceId, Quantity> stock,
                                     Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder,
-                                    Map<ResourceId, Quantity> finiteCapacity) {
+                                    Map<ResourceId, Quantity> finiteCapacity, Map<ResourceId, Deposit> deposits) {
         Quantity wait = ZERO;
         for (var item : bill.entrySet()) {
             ResourceId id = item.getKey();
@@ -132,7 +132,16 @@ public final class RecipeWork {
                 return limit;
             }
             Quantity missingWork = item.getValue().subtract(available).subtract(remainder.getOrDefault(id, ZERO));
-            Quantity crossing = missingWork.divide(rate);
+            Deposit deposit = deposits.get(id);
+            Quantity exposure = missingWork;
+            if (deposit != null) {
+                var required = deposit.exposureFor(missingWork);
+                if (required.isEmpty()) {
+                    return limit;
+                }
+                exposure = required.get();
+            }
+            Quantity crossing = exposure.divide(rate);
             if (crossing.compareTo(wait) > 0) {
                 wait = crossing;
             }

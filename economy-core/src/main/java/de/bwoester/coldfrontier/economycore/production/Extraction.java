@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Operating extractors sharing one resource and effective hourly rate. */
+/** Operating extractors sharing one resource and rated hourly capacity. */
 public record Extraction(ResourceId resource, long operatingCount, Quantity hourlyRatePerExtractor) {
     public Extraction {
         Objects.requireNonNull(resource);
@@ -21,17 +21,41 @@ public record Extraction(ResourceId resource, long operatingCount, Quantity hour
         }
     }
 
+    private record GroupKey(ResourceId resource, Quantity rate) {}
+
     /** Coalesces interchangeable groups in order of first appearance. */
     public static List<Extraction> coalesce(List<Extraction> groups) {
-        record GroupKey(ResourceId resource, Quantity rate) {}
+        return operatingAfterChanges(groups, List.of(), List.of());
+    }
+
+    /** Removes previously operating groups and adds eligible activations at the same instant. */
+    public static List<Extraction> operatingAfterChanges(List<Extraction> groups, List<Extraction> shutdowns,
+                                                         List<Extraction> activations) {
         var counts = new LinkedHashMap<GroupKey, Long>();
+        addGroups(counts, groups);
+        for (Extraction stopped : shutdowns) {
+            var key = new GroupKey(stopped.resource, stopped.hourlyRatePerExtractor);
+            long count = counts.getOrDefault(key, 0L);
+            if (stopped.operatingCount > count) {
+                throw new IllegalArgumentException("Shutdown exceeds operating extractors for " + stopped.resource);
+            }
+            if (stopped.operatingCount == count) {
+                counts.remove(key);
+            } else {
+                counts.put(key, count - stopped.operatingCount);
+            }
+        }
+        addGroups(counts, activations);
+        return counts.entrySet().stream()
+                .map(entry -> new Extraction(entry.getKey().resource(), entry.getValue(), entry.getKey().rate()))
+                .toList();
+    }
+
+    private static void addGroups(Map<GroupKey, Long> counts, List<Extraction> groups) {
         for (Extraction group : groups) {
             counts.merge(new GroupKey(group.resource, group.hourlyRatePerExtractor),
                     group.operatingCount, Math::addExact);
         }
-        return counts.entrySet().stream()
-                .map(entry -> new Extraction(entry.getKey().resource(), entry.getValue(), entry.getKey().rate()))
-                .toList();
     }
 
     public static Map<ResourceId, Quantity> poolRates(
@@ -47,29 +71,49 @@ public record Extraction(ResourceId resource, long operatingCount, Quantity hour
         return Map.copyOf(rates);
     }
 
-    /** Credits from a constant-rate interval and the pooled progress at its end. */
+    /** Credits from an interval of constant rated capacity and the pooled progress at its end. */
     public record Yield(Map<ResourceId, Quantity> beforePlayers, Map<ResourceId, Quantity> atBoundary,
-                        Map<ResourceId, Quantity> remainder) {
+                        Map<ResourceId, Quantity> remainder, Map<ResourceId, Deposit> deposits,
+                        Map<ResourceId, Quantity> depositDebits) {
         public Yield {
             beforePlayers = Map.copyOf(beforePlayers);
             atBoundary = Map.copyOf(atBoundary);
             remainder = Map.copyOf(remainder);
+            deposits = Map.copyOf(deposits);
+            depositDebits = Map.copyOf(depositDebits);
         }
     }
 
     public static Yield settle(ResourceCatalog catalog, Map<ResourceId, Quantity> hourlyRates,
-                               Map<ResourceId, Quantity> openingRemainder, Quantity hours) {
+                               Map<ResourceId, Quantity> openingRemainder, Map<ResourceId, Deposit> deposits,
+                               Quantity hours) {
         if (hours.equals(Quantity.ZERO)) {
-            return new Yield(Map.of(), Map.of(), openingRemainder);
+            return new Yield(Map.of(), Map.of(), openingRemainder, deposits, Map.of());
         }
         var beforePlayers = new HashMap<ResourceId, Quantity>();
         var atBoundary = new HashMap<ResourceId, Quantity>();
         var remainder = new HashMap<>(openingRemainder);
+        var closingDeposits = new HashMap<>(deposits);
+        var debits = new HashMap<ResourceId, Quantity>();
         hourlyRates.forEach((resource, rate) -> {
             if (rate.equals(Quantity.ZERO)) {
                 return;
             }
-            Quantity earned = rate.multiply(hours);
+            Quantity exposure = rate.multiply(hours);
+            Quantity earned = exposure;
+            Deposit deposit = deposits.get(resource);
+            if (deposit != null) {
+                var mined = deposit.extract(exposure);
+                closingDeposits.put(resource, mined.state());
+                Quantity debit = deposit.remaining().subtract(mined.state().remaining());
+                if (!debit.equals(Quantity.ZERO)) {
+                    debits.put(resource, debit);
+                }
+                earned = mined.work();
+                if (earned.equals(Quantity.ZERO)) {
+                    return;
+                }
+            }
             if (catalog.settlementOf(resource) == Settlement.CONTINUOUS) {
                 beforePlayers.put(resource, earned);
                 return;
@@ -90,6 +134,6 @@ public record Extraction(ResourceId resource, long operatingCount, Quantity hour
                 beforePlayers.put(resource, whole);
             }
         });
-        return new Yield(beforePlayers, atBoundary, remainder);
+        return new Yield(beforePlayers, atBoundary, remainder, closingDeposits, debits);
     }
 }
