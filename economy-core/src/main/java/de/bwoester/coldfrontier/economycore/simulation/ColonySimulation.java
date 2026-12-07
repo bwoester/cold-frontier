@@ -7,24 +7,32 @@ import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
+import de.bwoester.coldfrontier.economycore.stock.Storage;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
 
-/** Stateless computation for one colony with sufficient storage and piecewise constant rates. */
+/** Stateless computation for one colony with shared storage and piecewise constant rates. */
 public final class ColonySimulation {
     /** Settles the initial funding phase, in first-appearance priority order across eligible recipe contributions. */
     public AdvanceResult open(Instant time, Stock stock, List<Extraction> groups,
                               List<RecipePool> contributions, ResourceCatalog catalog) {
+        return open(time, stock, Storage.UNLIMITED, groups, contributions, catalog);
+    }
+
+    /** Settles initial eligible funding before reconciling opening stock against operational storage. */
+    public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
+                              List<RecipePool> contributions, ResourceCatalog catalog) {
         var pools = RecipePool.atOpening(contributions);
-        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools), catalog);
-        run.fund();
+        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage), catalog);
+        run.settleOpening();
         return run.result(time);
     }
 
@@ -36,7 +44,8 @@ public final class ColonySimulation {
 
     /**
      * Settles all effective inputs in (opening.settledThrough, target]. List order decides ties
-     * within the player phase. Whole-unit credits, independent receipts, capacity changes and recipe funding follow that phase.
+     * within the player phase. Whole-unit credits, receipts, capacity changes and funding follow.
+     * Remaining stock is reconciled against final operational storage.
      */
     public AdvanceResult advance(Snapshot opening, Instant target, ResourceCatalog catalog,
                                  List<? extends EffectiveInput> inputs) {
@@ -47,12 +56,14 @@ public final class ColonySimulation {
         run.requireSettledOpening();
         var boundaries = new TreeMap<Instant, Boundary>();
         boundaries.put(target, new Boundary());
+        var deliveryIds = new HashSet<String>();
         for (EffectiveInput input : List.copyOf(inputs)) {
             Instant time = input.effectiveAt();
             if (!time.isAfter(opening.settledThrough) || time.isAfter(target)) {
                 throw new IllegalArgumentException("Input outside the advance window: " + time);
             }
             Boundary boundary = boundaries.computeIfAbsent(time, ignored -> new Boundary());
+            boundary.hasInputs = true;
             switch (input) {
                 case Purchase purchase -> {
                     validateAmount(catalog, purchase.paymentResource, purchase.totalPrice);
@@ -62,6 +73,19 @@ public final class ColonySimulation {
                 case Supply supply -> {
                     validateAmount(catalog, supply.resource, supply.amount);
                     boundary.receipts.merge(supply.resource, supply.amount, Quantity::add);
+                }
+                case Delivery delivery -> {
+                    delivery.cargo.forEach((id, amount) -> validateAmount(catalog, id, amount));
+                    if (!deliveryIds.add(delivery.id)) {
+                        throw new IllegalArgumentException("Duplicate delivery in input window: " + delivery.id);
+                    }
+                    boundary.deliveries.add(delivery);
+                }
+                case StorageChange change -> {
+                    catalog.settlementOf(change.resource);
+                    var contributions = change.transition == StoreTransition.ACTIVATION
+                            ? boundary.addedStorage : boundary.removedStorage;
+                    contributions.merge(change.resource, change.capacity, Quantity::add);
                 }
                 case Capacity capacity -> {
                     if (boundary.capacities.putIfAbsent(capacity.recipeId, capacity.operationsPerHour) != null) {
@@ -73,24 +97,28 @@ public final class ColonySimulation {
 
         Instant cursor = opening.settledThrough;
         for (var entry : boundaries.entrySet()) {
-            run.advance(Duration.between(cursor, entry.getKey()), entry.getValue());
+            run.advance(Duration.between(cursor, entry.getKey()), entry.getKey(), entry.getValue());
             cursor = entry.getKey();
         }
         return run.result(target);
     }
 
     static final class Boundary {
+        boolean hasInputs;
         final List<Purchase> purchases = new ArrayList<>();
         final List<Extraction> activations = new ArrayList<>();
         final Map<ResourceId, Quantity> receipts = new HashMap<>();
+        final List<Delivery> deliveries = new ArrayList<>();
+        final Map<ResourceId, Quantity> addedStorage = new HashMap<>();
+        final Map<ResourceId, Quantity> removedStorage = new HashMap<>();
         final Map<String, Quantity> capacities = new HashMap<>();
     }
 
-    public sealed interface EffectiveInput permits Purchase, Activation, Capacity, Supply {
+    public sealed interface EffectiveInput permits Purchase, Activation, Capacity, Supply, Delivery, StorageChange {
         Instant effectiveAt();
     }
 
-    /** Independently available stock credited in earned-work settlement. */
+    /** Independent stock receipt credited during earned-work settlement. */
     public record Supply(Instant effectiveAt, ResourceId resource, Quantity amount) implements EffectiveInput {
         public Supply {
             Objects.requireNonNull(effectiveAt);
@@ -98,6 +126,32 @@ public final class ColonySimulation {
             if (amount.equals(Quantity.ZERO)) {
                 throw new IllegalArgumentException("A supply receipt must be positive");
             }
+        }
+    }
+
+    /** Already-authorized transfer to this colony. Inputs and results retain its identity and entire cargo. */
+    public record Delivery(String id, Instant effectiveAt, Map<ResourceId, Quantity> cargo) implements EffectiveInput {
+        public Delivery {
+            Objects.requireNonNull(effectiveAt);
+            cargo = Map.copyOf(cargo);
+            if (id.isBlank() || cargo.isEmpty() || cargo.containsValue(Quantity.ZERO)) {
+                throw new IllegalArgumentException("A delivery needs an identity and positive cargo");
+            }
+        }
+    }
+
+    public enum StoreTransition {
+        ACTIVATION, SHUTDOWN
+    }
+
+    /** A store starts or stops contributing the specified capacity following an external eligibility decision. */
+    public record StorageChange(Instant effectiveAt, ResourceId resource, Quantity capacity,
+                                StoreTransition transition) implements EffectiveInput {
+        public StorageChange {
+            Objects.requireNonNull(effectiveAt);
+            Objects.requireNonNull(resource);
+            Objects.requireNonNull(capacity);
+            Objects.requireNonNull(transition);
         }
     }
 
@@ -126,7 +180,12 @@ public final class ColonySimulation {
 
     /** Settled balances, extraction carry and funded work. Pool order is the discrete funding priority. */
     public record Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
-                           Map<ResourceId, Quantity> remainder, List<RecipePool> pools) {
+                           Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage) {
+        public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
+                        Map<ResourceId, Quantity> remainder, List<RecipePool> pools) {
+            this(settledThrough, stock, extraction, remainder, pools, Storage.UNLIMITED);
+        }
+
         public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
                         Map<ResourceId, Quantity> remainder) {
             this(settledThrough, stock, extraction, remainder, List.of());
@@ -139,6 +198,7 @@ public final class ColonySimulation {
         public Snapshot {
             Objects.requireNonNull(settledThrough);
             Objects.requireNonNull(stock);
+            Objects.requireNonNull(storage);
             pools = List.copyOf(pools);
             extraction = Extraction.coalesce(extraction);
             var fractions = new HashMap<>(Map.copyOf(remainder));
@@ -180,16 +240,29 @@ public final class ColonySimulation {
         }
     }
 
+    /** Aggregate instantaneous overflow at a dated external input, excluding losses during elapsed time. */
+    public record BoundaryLoss(Instant effectiveAt, Map<ResourceId, Quantity> quantities) {
+        public BoundaryLoss {
+            Objects.requireNonNull(effectiveAt);
+            quantities = Map.copyOf(quantities);
+        }
+    }
+
     /** Only pools with movements or completions appear in recipes. */
     public record AdvanceResult(Snapshot state, Map<ResourceId, Quantity> grossExtraction,
                                 List<PurchaseOutcome> purchases, Map<String, RecipeMovements> recipes,
-                                Map<ResourceId, Quantity> grossSupply) {
+                                Map<ResourceId, Quantity> grossSupply, List<Delivery> deliveries,
+                                Map<ResourceId, Quantity> storageLoss,
+                                List<BoundaryLoss> inputBoundaryLosses) {
         public AdvanceResult {
             Objects.requireNonNull(state);
             grossExtraction = Map.copyOf(grossExtraction);
             purchases = List.copyOf(purchases);
             recipes = Map.copyOf(recipes);
             grossSupply = Map.copyOf(grossSupply);
+            deliveries = List.copyOf(deliveries);
+            storageLoss = Map.copyOf(storageLoss);
+            inputBoundaryLosses = List.copyOf(inputBoundaryLosses);
         }
     }
 }

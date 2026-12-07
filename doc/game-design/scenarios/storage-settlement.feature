@@ -1,10 +1,11 @@
-@pending @issue-107
+@issue-107
 Feature: Storage capacity reconciles shared stock after eligible boundary claims
   Accepted target. Fixtures do not assume any particular headquarters or
   building catalog. All deliveries are authorized, all other prerequisites
   hold, and no unrelated claims or flows occur unless specified.
 
-  Scenario Outline: Delivered ice may be retained by same-time activated storage
+  @economy-core
+  Scenario Outline: Delivered ice with a store that <activation> activation across seconds <checkpoints>
     Given opening ice capacity and stock are both zero
     And a delivery transfers 5 ice at second 60
     And an independently funded store of capacity 10 completes at second 60
@@ -21,6 +22,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
       | fails      | 60          | 0        | 0     | 5    |
       | fails      | 59,60,60    | 0        | 0     | 5    |
 
+  @pending
   Scenario: Delivered ice can fund activation of its own store
     Given opening ice capacity and stock are both zero
     And a delivery transfers 5 ice at second 60
@@ -31,6 +33,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     And final ice capacity is 10 and spendable ice stock is 4
     And no ice is lost and no elapsed work occurs at the boundary
 
+  @economy-core
   Scenario: An eligible waterworks binds a delivered ice unit without storage or energy
     Given ice capacity and stock remain zero
     And a delivery transfers 1 ice at second 60
@@ -43,6 +46,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     When the colony reaches second 61 without energy
     Then the operation still has zero progress and no water has been produced
 
+  @economy-core
   Scenario: Losing energy storage prevents work while the recipe can still be funded
     Given an operationally eligible waterworks requires 1 discrete ice and 2 continuous energy per operation
     And opening ice stock is zero and opening energy stock is 2
@@ -55,6 +59,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     When the colony reaches second 61
     Then the waterworks has consumed no energy and produced no water
 
+  @economy-core
   Scenario: Losing the last store does not prevent an eligible instantaneous claim
     Given the colony has 5 ice and capacity 10
     And its last ice store shuts down at second 60
@@ -64,6 +69,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     And final ice capacity and spendable stock are zero
     And aggregate ice loss is 3 at second 60
 
+  @economy-core
   Scenario: Continuous zero-capacity flow cannot serve a consumer
     Given water capacity and stock remain zero
     And independent supported production supplies 5 water per hour
@@ -73,9 +79,10 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     And actual water supplied to the consumer and final stock are both zero
     And subdividing the interval does not change those amounts
 
+  @economy-core
   Scenario: Gross credits and instantaneous claims share stock before aggregate overflow
     Given the colony has 90 ice in capacity 100
-    And extraction earns 5 ice at second 60
+    And extraction earns 5 ice through second 60, the fifth at the boundary
     And two authorized deliveries A and B transfer 10 and 5 ice at second 60 respectively
     And an eligible recipe binds 4 ice at second 60
     When the colony settles second 60
@@ -85,6 +92,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     And neither consumption nor loss is allocated to particular incoming units
     And direct and subdivided advancement, restore and repeated observations agree on the gross movements and final balance
 
+  @economy-core
   Scenario: Same-time earned output can use newly activated capacity
     Given the colony has 90 ice in capacity 100
     And a recipe earns 15 discrete ice at second 60
@@ -93,6 +101,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
     Then final capacity is 120 and stock is 105
     And gross recipe output is 15 and aggregate ice loss is zero
 
+  @pending
   Scenario: A funded operation cannot restart its own collapsed loop
     Given an operationally eligible waterworks uses 1 discrete ice and continuous energy to produce water
     And an operationally eligible generator uses continuous water to produce energy

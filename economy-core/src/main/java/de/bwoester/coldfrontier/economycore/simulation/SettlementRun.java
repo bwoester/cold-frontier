@@ -9,6 +9,7 @@ import de.bwoester.coldfrontier.economycore.production.RecipeWork;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
+import de.bwoester.coldfrontier.economycore.stock.Storage;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -27,17 +28,22 @@ import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 final class SettlementRun {
     private final ResourceCatalog catalog;
     private Stock stock;
+    private Storage storage;
     private final List<Extraction> groups;
     private final Map<ResourceId, Quantity> rates;
     private Map<ResourceId, Quantity> remainder;
     private final Map<String, Pool> pools = new LinkedHashMap<>();
     private final Map<ResourceId, Quantity> grossExtraction = new HashMap<>();
     private final Map<ResourceId, Quantity> grossSupply = new HashMap<>();
+    private final List<Delivery> deliveries = new ArrayList<>();
+    private final Map<ResourceId, Quantity> storageLoss = new HashMap<>();
+    private final List<BoundaryLoss> inputBoundaryLosses = new ArrayList<>();
     private final List<PurchaseOutcome> purchases = new ArrayList<>();
 
     SettlementRun(Snapshot opening, ResourceCatalog catalog) {
         this.catalog = catalog;
         stock = opening.stock();
+        storage = opening.storage();
         stock.balances().forEach((id, amount) -> ColonySimulation.validateAmount(catalog, id, amount));
         groups = new ArrayList<>(opening.extraction());
         rates = new HashMap<>(Extraction.poolRates(catalog, groups));
@@ -66,6 +72,9 @@ final class SettlementRun {
     }
 
     void requireSettledOpening() {
+        if (!storage.excess(stock, catalog).isEmpty()) {
+            throw new IllegalArgumentException("Settled opening stock exceeds storage capacity");
+        }
         for (Pool pool : pools.values()) {
             if (pool.progress.isEmpty() && !pool.capacity.equals(ZERO) && stock.covers(pool.work.bill())) {
                 throw new IllegalArgumentException("Unsettled recipe funding at opening; initialize with open()");
@@ -73,7 +82,21 @@ final class SettlementRun {
         }
     }
 
-    void fund() {
+    void settleOpening() {
+        fund();
+        reconcile();
+    }
+
+    private Map<ResourceId, Quantity> reconcile() {
+        var excess = storage.excess(stock, catalog);
+        if (!excess.isEmpty()) {
+            stock = stock.charge(excess).orElseThrow();
+            accumulate(storageLoss, excess);
+        }
+        return excess;
+    }
+
+    private void fund() {
         for (Pool pool : pools.values()) {
             if (pool.progress.isPresent() || pool.capacity.equals(ZERO)) {
                 continue;
@@ -87,13 +110,13 @@ final class SettlementRun {
         }
     }
 
-    void advance(Duration elapsed, Boundary boundary) {
+    void advance(Duration elapsed, Instant end, Boundary boundary) {
         Quantity remaining = Quantity.of(elapsed.getSeconds(), 3600)
                 .add(Quantity.of(elapsed.getNano(), 3_600_000_000_000L));
         while (!remaining.equals(ZERO)) {
             Quantity interval = remaining;
             for (Pool pool : pools.values()) {
-                interval = pool.limit(interval, stock.balances(), rates, remainder);
+                interval = pool.limit(interval, stock.balances(), rates, remainder, storage);
             }
             var yield = Extraction.settle(catalog, rates, remainder, interval);
             remainder = yield.remainder();
@@ -105,6 +128,9 @@ final class SettlementRun {
             for (Pool pool : pools.values()) {
                 stock = pool.perform(interval, stock, completedOutput);
             }
+            // Net flow is constant within this span. Clipping it here accounts for earlier
+            // overflow before a player can free space or a replacement store can activate.
+            reconcile();
             remaining = remaining.subtract(interval);
             if (remaining.equals(ZERO)) {
                 boundary.purchases.forEach(this::purchase);
@@ -114,6 +140,10 @@ final class SettlementRun {
                 apply(boundary);
             }
             fund();
+            var loss = reconcile();
+            if (remaining.equals(ZERO) && boundary.hasInputs && !loss.isEmpty()) {
+                inputBoundaryLosses.add(new BoundaryLoss(end, loss));
+            }
         }
     }
 
@@ -128,6 +158,11 @@ final class SettlementRun {
     private void apply(Boundary boundary) {
         stock = stock.credit(boundary.receipts);
         accumulate(grossSupply, boundary.receipts);
+        for (Delivery delivery : boundary.deliveries) {
+            stock = stock.credit(delivery.cargo());
+            deliveries.add(delivery);
+        }
+        storage = storage.change(boundary.removedStorage, boundary.addedStorage);
         groups.addAll(boundary.activations);
         accumulate(rates, Extraction.poolRates(catalog, boundary.activations));
         boundary.capacities.forEach((id, capacity) -> {
@@ -148,8 +183,8 @@ final class SettlementRun {
                 movements.put(id, new RecipeMovements(pool.consumed, pool.produced, pool.completed));
             }
         });
-        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states),
-                grossExtraction, purchases, movements, grossSupply);
+        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage),
+                grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses);
     }
 
     private static void accumulate(Map<ResourceId, Quantity> total, Map<ResourceId, Quantity> amounts) {
@@ -174,12 +209,13 @@ final class SettlementRun {
         }
 
         Quantity limit(Quantity limit, Map<ResourceId, Quantity> stock,
-                       Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder) {
+                       Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder, Storage storage) {
             if (progress.isEmpty()) {
                 workRate = ZERO;
-                return capacity.equals(ZERO) ? limit : work.fundingInterval(limit, stock, supply, remainder);
+                return capacity.equals(ZERO) ? limit : work.fundingInterval(limit, stock, supply, remainder, storage.finite());
             }
-            workRate = work.supportedRate(capacity, stock, supply);
+            boolean openInputs = work.continuousInputs().stream().allMatch(storage::permitsFlow);
+            workRate = openInputs ? work.supportedRate(capacity, stock, supply) : ZERO;
             return work.workInterval(limit, progress.get(), workRate, stock, supply);
         }
 

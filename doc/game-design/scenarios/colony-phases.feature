@@ -99,8 +99,8 @@ Feature: Colony phases share stock at the same effective time
     Then the action cannot use the unlock
     And the topic becomes available after settlement only if the facility stays supplied
 
-  @pending @issue-107
-  Scenario Outline: An eligible replacement store preserves ice only if it activates in time
+  @economy-core @issue-107
+  Scenario Outline: Ice retained when the replacement store activates at second <activation>
     Given two operating stores each provide 100 ice capacity and the colony has 180 ice
     And one store shuts down at second 60 while the other stays operational
     And a replacement providing 100 ice capacity qualifies for activation at second <activation>
