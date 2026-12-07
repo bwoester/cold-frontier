@@ -29,12 +29,23 @@ public record Stock(Map<ResourceId, Quantity> balances) {
     }
 
     public Optional<Stock> charge(ResourceId resource, Quantity amount) {
-        Quantity available = available(resource);
-        if (available.compareTo(amount) < 0) {
+        return charge(Map.of(resource, amount));
+    }
+
+    public boolean covers(Map<ResourceId, Quantity> bill) {
+        return bill.entrySet().stream().allMatch(item -> available(item.getKey()).compareTo(item.getValue()) >= 0);
+    }
+
+    /** Commits the entire bill together, including the empty bill. */
+    public Optional<Stock> charge(Map<ResourceId, Quantity> bill) {
+        if (bill.isEmpty()) {
+            return Optional.of(this);
+        }
+        if (!covers(bill)) {
             return Optional.empty();
         }
         Map<ResourceId, Quantity> updated = new HashMap<>(balances);
-        updated.put(resource, available.subtract(amount));
+        bill.forEach((id, amount) -> updated.put(id, available(id).subtract(amount)));
         return Optional.of(new Stock(updated));
     }
 }

@@ -1,0 +1,99 @@
+package de.bwoester.coldfrontier.economycore.acceptance;
+
+import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog;
+import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
+import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement;
+import de.bwoester.coldfrontier.economycore.production.Recipe;
+import de.bwoester.coldfrontier.economycore.production.RecipePool;
+import de.bwoester.coldfrontier.economycore.quantity.Quantity;
+import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation;
+import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
+import de.bwoester.coldfrontier.economycore.stock.Stock;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/** Supplies terms, eligible capacity and dated inputs. All observations come from public results. */
+final class RecipeFixture {
+    final Map<ResourceId, Settlement> modes = new HashMap<>(ResourceCatalog.coldFrontier().resources());
+    final List<EffectiveInput> inputs = new ArrayList<>();
+    List<RecipePool> pools = List.of();
+    Stock initial = new Stock(Map.of());
+    Snapshot state;
+    final List<AdvanceResult> results = new ArrayList<>();
+    private final ColonySimulation simulation = new ColonySimulation();
+
+    static ResourceId id(String name) { return new ResourceId(name); }
+    static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
+
+    void open() {
+        record(simulation.open(Instant.EPOCH, initial, List.of(), pools, new ResourceCatalog(modes)));
+    }
+
+    void advance(Instant time) {
+        if (state == null) {
+            open();
+        }
+        var window = inputs.stream().filter(input -> input.effectiveAt().isAfter(state.settledThrough())
+                && !input.effectiveAt().isAfter(time)).toList();
+        record(simulation.advance(state, time, new ResourceCatalog(modes), window));
+    }
+
+    private void record(AdvanceResult result) {
+        results.add(result);
+        state = result.state();
+    }
+
+    RecipeFixture fresh() {
+        var copy = new RecipeFixture();
+        copy.modes.putAll(modes);
+        copy.inputs.addAll(inputs);
+        copy.pools = pools;
+        copy.initial = initial;
+        return copy;
+    }
+
+    RecipeFixture restore() {
+        var copy = fresh();
+        copy.state = new Snapshot(state.settledThrough(), new Stock(state.stock().balances()), state.extraction(),
+                state.remainder(), state.pools().stream().map(pool ->
+                        new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList());
+        // Retain already observed results only in the test observer, outside the restored kernel.
+        copy.results.addAll(results);
+        return copy;
+    }
+
+    RecipePool pool(String name) {
+        return state.pools().stream().filter(p -> p.recipe().id().equals(name)).findFirst().orElseThrow();
+    }
+
+    RecipeMovements total(String name) {
+        var used = new HashMap<ResourceId, Quantity>();
+        var made = new HashMap<ResourceId, Quantity>();
+        Quantity completed = Quantity.ZERO;
+        for (var result : results) {
+            var movement = result.recipes().get(name);
+            if (movement != null) {
+                movement.consumed().forEach((id, amount) -> used.merge(id, amount, Quantity::add));
+                movement.produced().forEach((id, amount) -> made.merge(id, amount, Quantity::add));
+                completed = completed.add(movement.completed());
+            }
+        }
+        return new RecipeMovements(used, made, completed);
+    }
+
+    void checkRepeat() {
+        var before = state;
+        advance(before.settledThrough());
+        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of()), results.getLast());
+    }
+
+    void singlePool(long rate, Map<ResourceId, Quantity> inputs, Map<ResourceId, Quantity> outputs) {
+        pools = List.of(new RecipePool(new Recipe("A", inputs, outputs), Quantity.of(rate)));
+    }
+}

@@ -18,6 +18,12 @@ public class ExtractionSteps {
     private String continuousResource;
     private Duration observation;
 
+    public ExtractionSteps(ColonyClock clock) {
+        this.clock = clock;
+    }
+
+    private final ColonyClock clock;
+
     @Given("the fixture defines {string} as a synthetic resource with continuous settlement")
     public void continuousResource(String name) {
         continuousResource = name;
@@ -67,6 +73,10 @@ public class ExtractionSteps {
     @Given("an eligible extractor supplies 1 chemical element per hour")
     public void chemicalExtractor() {
         colony.openWithChemicalElements();
+        clock.observeWith(time -> {
+            observation = time;
+            colony.observe(time);
+        });
     }
 
     @Given("opening chemical stock is zero with sufficient storage")
@@ -77,12 +87,6 @@ public class ExtractionSteps {
     @Given("no other claim or supply changes that stock")
     public void noOtherMovements() {
         // The fixture only installs the stated extractor.
-    }
-
-    @When("the colony reaches minute {long}")
-    public void observeMinutes(long minutes) {
-        observation = Duration.ofMinutes(minutes);
-        colony.observe(observation);
     }
 
     @Then("exactly {long}\\/{long} chemical elements are spendable stock")

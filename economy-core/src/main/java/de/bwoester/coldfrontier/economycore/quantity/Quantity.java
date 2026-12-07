@@ -41,6 +41,18 @@ public record Quantity(BigInteger numerator, BigInteger denominator) implements 
         return new Quantity(numerator.multiply(other.numerator), denominator.multiply(other.denominator));
     }
 
+    public Quantity divide(Quantity divisor) {
+        return new Quantity(numerator.multiply(divisor.denominator), denominator.multiply(divisor.numerator));
+    }
+
+    public Quantity min(Quantity other) {
+        return compareTo(other) <= 0 ? this : other;
+    }
+
+    public Quantity floor() {
+        return new Quantity(numerator.divide(denominator), BigInteger.ONE);
+    }
+
     @Override
     public int compareTo(Quantity other) {
         return numerator.multiply(other.denominator).compareTo(other.numerator.multiply(denominator));
