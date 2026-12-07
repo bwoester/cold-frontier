@@ -181,7 +181,7 @@ Scaling fixes the expansion plan relative to the round. If absolute build times 
 | How do mine types, technologies, and build times develop? | Determines a plausible capacity path in place of arbitrary jumps. |
 | How much capacity do slow, moderate, and highly active players build? | Determines the range that balancing must cover. |
 | How do ice and water demand and stocks evolve? | Reveals actual supply gaps and warning times. |
-| When do players reach other deposits, and how does minimum yield work? | Determines available responses and the later part of the curve. |
+| When do players reach other deposits, and what minimum densities should each planet type have? | Determines available responses and the later part of the curve. Eligible mines continue producing at the floor without drawing down the deposit. See the [minimum-yield rule](economy.md#minimum-yield-and-survival-during-absence). |
 | Do targets apply to round age or colony or player age? | Late entrants and new colonies need the correct reference time. |
 
 **Proposed measurable criteria.** From around one-third, maintaining output takes a noticeable share of available construction time. From around two-thirds, a shortage is foreseeable unless the player changes sources or substantially reduces investment elsewhere. Define thresholds, warning time, and player types together. The charts alone cannot verify these effects.
