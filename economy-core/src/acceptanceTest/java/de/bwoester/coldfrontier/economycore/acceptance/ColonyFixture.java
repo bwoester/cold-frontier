@@ -3,12 +3,14 @@ package de.bwoester.coldfrontier.economycore.acceptance;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement;
+import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.Recipe;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
+import de.bwoester.coldfrontier.economycore.stock.Storage;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -19,10 +21,12 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /** Supplies terms, eligible capacity and dated inputs. All observations come from public results. */
-final class RecipeFixture {
+public final class ColonyFixture {
     final Map<ResourceId, Settlement> modes = new HashMap<>(ResourceCatalog.coldFrontier().resources());
     final List<EffectiveInput> inputs = new ArrayList<>();
     List<RecipePool> pools = List.of();
+    List<Extraction> groups = List.of();
+    Storage storage = Storage.UNLIMITED;
     Stock initial = new Stock(Map.of());
     Snapshot state;
     final List<AdvanceResult> results = new ArrayList<>();
@@ -32,7 +36,7 @@ final class RecipeFixture {
     static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
 
     void open() {
-        record(simulation.open(Instant.EPOCH, initial, List.of(), pools, new ResourceCatalog(modes)));
+        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes)));
     }
 
     void advance(Instant time) {
@@ -49,20 +53,22 @@ final class RecipeFixture {
         state = result.state();
     }
 
-    RecipeFixture fresh() {
-        var copy = new RecipeFixture();
+    ColonyFixture fresh() {
+        var copy = new ColonyFixture();
         copy.modes.putAll(modes);
         copy.inputs.addAll(inputs);
         copy.pools = pools;
         copy.initial = initial;
+        copy.groups = groups;
+        copy.storage = storage;
         return copy;
     }
 
-    RecipeFixture restore() {
+    ColonyFixture restore() {
         var copy = fresh();
         copy.state = new Snapshot(state.settledThrough(), new Stock(state.stock().balances()), state.extraction(),
                 state.remainder(), state.pools().stream().map(pool ->
-                        new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList());
+                        new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList(), new Storage(state.storage().finite()));
         // Retain already observed results only in the test observer, outside the restored kernel.
         copy.results.addAll(results);
         return copy;
@@ -90,7 +96,7 @@ final class RecipeFixture {
     void checkRepeat() {
         var before = state;
         advance(before.settledThrough());
-        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of()), results.getLast());
+        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of()), results.getLast());
     }
 
     void singlePool(long rate, Map<ResourceId, Quantity> inputs, Map<ResourceId, Quantity> outputs) {

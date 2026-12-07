@@ -1,12 +1,12 @@
 # Economy core
 
-The core advances one settled colony with pooled extraction, mixed recipes and sufficient storage. Density-dependent yield and planetary deposit accounting are tracked in [#80](https://github.com/bwoester/cold-frontier/issues/80). It returns spendable stock, unfinished work, gross extraction and supply, recipe consumption, production and completion totals, and ordered purchase outcomes. The accepted [architecture and ADRs](../doc/architecture/economy-core.md) define the module boundary. The [scenario index](../doc/game-design/scenarios/README.md) lists executable behavior and deferred work.
+The core advances one settled colony with pooled extraction, mixed recipes and shared per-resource storage. Density-dependent yield and planetary deposit accounting are tracked in [#80](https://github.com/bwoester/cold-frontier/issues/80). It returns spendable stock, unfinished work, gross extraction and supply, identified deliveries, actual recipe movements and completions, purchase outcomes and aggregate storage loss. The accepted [architecture and ADRs](../doc/architecture/economy-core.md) define the module boundary. The [scenario index](../doc/game-design/scenarios/README.md) lists executable behavior and deferred work.
 
 Call `ColonySimulation.advance` with an immutable `Snapshot`, a target `Instant` or elapsed `Duration`, a resource catalog and all effective inputs in the window `(S, T]`. The caller orders same-time purchases by their position in the input list. The service settles continuous yield and earlier discrete completions before the player phase. A whole unit completed exactly at the boundary enters stock after all same-time purchases. An independently eligible activation changes the rate for subsequent elapsed time. A restored snapshot and the same future inputs give the same result. An empty repeat emits empty movements and outcomes. Eligibility and order pricing are caller inputs. Purchase outcomes contain the actual debit and the spendable quantity visible at the action.
 
 - `simulation` coordinates effective time and purchase settlement.
 - `production` pools extractor rates and computes recipe work from capacity, resource definitions and causal supply.
-- `stock` holds spendable balances and applies atomic charges.
+- `stock` holds spendable balances, applies atomic charges and reconciles balances against operational capacity.
 - `catalog` supplies explicit resource settlement modes.
 - `quantity` provides exact nonnegative amounts shared by those components.
 
@@ -20,7 +20,15 @@ Each funded pool works at its capacity while its flow inputs are stocked. At an 
 
 A purchase sees elapsed flow and all strictly earlier discrete credits. After players, whole-unit production and dated stock receipts enter stock, capacity changes take effect, and eligible pools can pay their whole discrete bill. The result groups actual debits, credits and completions by recipe for each call. Gross extraction stays separate from recipe output and independent stock receipts.
 
-This increment assumes sufficient storage and independent continuous supply available to recipes after higher-priority claims. Each continuous ingredient has at most one consuming pool and cannot itself be a recipe flow output. The service rejects configurations outside those flow constraints. Storage reconciliation, resident demand, upkeep, general allocation and persistent audit remain follow-up work.
+Recipes use independent continuous supply available after higher-priority claims. Each continuous ingredient has at most one consuming pool and cannot itself be a recipe flow output. The service rejects configurations outside those flow constraints. Resident demand, upkeep, coupled flow networks, general allocation and persistent audit remain follow-up work.
+
+### Storage and delivery settlement
+
+Pass the sum of operating store contributions per limited resource to `open` in a `Storage`. A missing resource has unlimited storage. An explicit zero permits instantaneous claims but blocks continuous consumption through that store. The snapshot retains these capacities. Dated `StorageChange` inputs add or remove already eligible contributions. All changes at the same instant take effect together.
+
+Over each constant-rate span, positive storage permits actual consumption from independently supported inflow, including at a full store. The core reconciles the net balance under the old capacity before evaluating any endpoint action. For example, 5 water in 5 spaces with 9/h production and 4/h consumption for an hour gives 4 consumed, 5 lost and 5 still spendable. A subsequent expansion cannot recover that loss. A discrete completion due exactly at the endpoint waits for the earned-work phase.
+
+An authorized `Delivery` supplies its identity, effective instant and cargo. The caller supplies each successful transfer once. The result preserves each transfer separately from extraction, independent supply and recipe output. After all boundary receipts, operational changes and recipe funding, only the remaining excess is lost. For discrete stock, only whole units fit. `storageLoss` totals all loss by resource in the call. `inputBoundaryLosses` identifies the instantaneous portion at dated external inputs, including a storage shutdown. These quantities are already included in the total. Fleet movement, authorization, retries across application calls and durable history belong to the application or later increments.
 
 ### Extraction
 

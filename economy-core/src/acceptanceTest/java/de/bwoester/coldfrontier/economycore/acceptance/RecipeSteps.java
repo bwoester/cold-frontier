@@ -16,8 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import static de.bwoester.coldfrontier.economycore.acceptance.RecipeFixture.id;
-import static de.bwoester.coldfrontier.economycore.acceptance.RecipeFixture.minute;
+import static de.bwoester.coldfrontier.economycore.acceptance.ColonyFixture.id;
+import static de.bwoester.coldfrontier.economycore.acceptance.ColonyFixture.minute;
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,8 +25,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RecipeSteps {
     private static final Quantity ONE = Quantity.of(1), TWO = Quantity.of(2), HALF = Quantity.of(1, 2);
     private static final ResourceId ICE = id("ice"), ENERGY = id("energy"), WATER = id("water"), IRON = id("iron");
-    private final RecipeFixture colony = new RecipeFixture();
-    private RecipeFixture checkpoint;
+    private final ColonyFixture colony;
+    private ColonyFixture checkpoint;
     private long capacity;
     private Map<ResourceId, Quantity> ingredients;
     private Map<ResourceId, Quantity> products;
@@ -34,7 +34,8 @@ public class RecipeSteps {
     private PurchaseOutcome order;
     private Quantity visibleWater;
 
-    public RecipeSteps(ColonyClock clock) {
+    public RecipeSteps(ColonyClock clock, ColonyFixture colony) {
+        this.colony = colony;
         clock.observeWith(time -> colony.advance(Instant.EPOCH.plus(time)));
     }
 

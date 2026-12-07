@@ -9,10 +9,10 @@ The [economy rules](../economy.md#resource-settlement-catalog) and [phase order]
 | Accepted continuous extraction, bound in the core | [Extraction and recipe settlement](resource-settlement.feature) | Three exact brine purchase outcomes at 99, 100 and 101 seconds, plus fractional chemical extraction with subdivision and restore. |
 | Accepted mixed upkeep, pending | [Mixed upkeep](mixed-upkeep.feature) | Continuous exhaustion, pooled prepayment and retained coverage, mixed funding, feasible shutdown selection, activation and recovery. |
 | Accepted discrete extraction, bound in both suites | [Pooled iron extraction](pooled-extraction.feature), [iron progress](production-progress.feature) | Whole iron becomes available at the pooled crossing. Construction and repeated observations preserve prior progress. |
-| Accepted storage settlement, pending | [Storage settlement](storage-settlement.feature) | Zero-capacity transitions, instantaneous funding, elapsed flow, gross delivery contributions and aggregate losses. |
+| Shared storage, bound in the core | [Storage settlement](storage-settlement.feature) | Zero-capacity transitions, instantaneous funding, elapsed flow, identified deliveries and aggregate loss. Store self-funding via mixed upkeep and restart of a collapsed loop remain pending. |
 | Accepted delivery timing, pending | [Delivery completion](delivery-completion.feature) | Authorization, cancellation, action visibility, gross transfer and aggregate overflow. |
 | Bound prototype regressions | [Water production](water-production.feature), [restart](water-production-restart.feature), [pooled processing](pooled-processing.feature) | The engine prepays energy and credits water at completion. Shared capacity and funded progress carry forward into the accepted model. |
-| Phase and billing coverage | [Colony phases](colony-phases.feature), [fixed upkeep](fixed-upkeep.feature) | The bound cases include whole-unit bill or credit timing and immediate storage loss. The pending #107 outline specifies accepted positive-capacity replacement at the same instant and one second later. Activation and player-action ordering still apply. |
+| Phase and billing coverage | [Colony phases](colony-phases.feature), [fixed upkeep](fixed-upkeep.feature) | The bound cases include whole-unit bill or credit timing and immediate storage loss. The core runs the #107 replacement outline at the same instant and one second later. Activation and player-action ordering still apply. |
 
 ## Resource names in tests
 
