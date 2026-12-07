@@ -1,8 +1,8 @@
-# ADR 0005 — Quadratic deposit density for ice extraction
+# ADR 0005 — Quadratic density for mineable deposits
 
 Status: Accepted  
 Date: 2026-12-07  
-Scope: the ice-depletion increment of the economy core. [Owner decision](https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7481413134)
+Scope: the shared depletion law for mineable planetary deposits. Ice is the first implementation and verification case. [Owner decision](https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7481413134)
 
 ## Context
 
@@ -12,7 +12,7 @@ The core advances in continuous game time. Partitioning, checkpoint restoration 
 
 ## Decision
 
-Use density proportional to the **square of the remaining deposit share** above the floor. Let `S` be the original reference deposit, `R` the remaining deposit, `d0` the density at `S`, and `P` the pooled supported capacity before applying density. Above the floor, density is `d0 × (R/S)^2`, gross rate is `P × density`, and the deposit decreases by that gross output. Once the floor is reached, retain the deposit and continue ordinary production at floor efficiency.
+Use density proportional to the **square of the remaining deposit share** for mineable planetary deposits above their respective floors. A resource and planet type can have different reference deposits, initial densities and minimum densities. Ice requires a positive floor. Floor values and finite exhaustion rules for other resources remain open. With a zero floor, the quadratic law approaches zero but reaches neither zero reserve nor zero yield at a finite exposure. A finite stop would require an explicit rule. Let `S` be the original reference deposit, `R` the remaining deposit, `d0` the density at `S`, and `P` the pooled supported capacity before applying density. Above the floor, density is `d0 × (R/S)^2`, gross rate is `P × density`, and the deposit decreases by that gross output. Once the floor is reached, retain the deposit and continue ordinary production at floor efficiency.
 
 Use a rational threshold reserve `Rf` for this law and derive the configured minimum density as `d0 × (Rf/S)^2`. This preserves an exact crossing with rational settings. If a target percentage gives an irrational reserve, balance against a nearby representable floor. For example, with `d0 = 1`, choosing `Rf/S = 28/125` gives 5.0176%. Exact arbitrary floor percentages would require revisiting this parameterization.
 

@@ -162,7 +162,7 @@ Ordering simultaneous effects, handling chains of consequences at the same game 
 
 ## Mathematics of Ice Extraction
 
-[ADR 0005](adr/0005-quadratic-deposit-density.md) gives the accepted quadratic ice law and its rational advancement and crossings. Stocks, available whole units, bottlenecks, and feedback into other mechanics still need to be evaluated together under this contract. Advancement to the next external event must still account for intervening internal transitions.
+[ADR 0005](adr/0005-quadratic-deposit-density.md) gives the accepted quadratic law for mineable deposits and its rational advancement and crossings. Ice is the first implementation and verification case. Stocks, available whole units, bottlenecks, and feedback into other mechanics still need to be evaluated together under this contract. Advancement to the next external event must still account for intervening internal transitions.
 
 ## Fleet Detection and Arrival
 
