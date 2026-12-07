@@ -167,14 +167,94 @@ class MixedUpkeepTest {
         var plant = new Facility("plant", Map.of(IRON, of(1), ENERGY, of(5)), List.of(),
                 Map.of("generator", of(1)), Map.of());
         var recipe = new Recipe("generator", Map.of(IRON, of(1), WATER, of(1)), Map.of(ENERGY, of(20)));
-        var opening = sim.open(START, new Stock(Map.of(IRON, of(iron), WATER, of(water))), Storage.UNLIMITED,
+        // Bridge the first hour from stock. The next recipe bill and upkeep renewal
+        // compete for the same iron at the exact exhaustion boundary of this operating plant.
+        var start = sim.open(START, new Stock(Map.of(IRON, of(1), ENERGY, of(5))), Storage.UNLIMITED,
                 List.of(), List.of(new RecipePool(recipe, ZERO)), CATALOG, Map.of(), new Residents(0), List.of(plant));
-        assertEquals(supported, opening.state().upkeep().operating().contains("plant"));
-        assertEquals(supported ? Map.of(IRON, of(1)) : Map.of(), opening.upkeep().prepaid());
-        assertEquals(supported, opening.state().pools().getFirst().fundedProgress().isPresent());
-        assertEquals(supported ? ZERO : of(iron), opening.state().stock().available(IRON));
-        var elapsed = advance(sim, opening.state(), START.plusSeconds(1800));
+        assertEquals(Set.of("plant"), start.state().upkeep().operating());
+        var boundary = START.plusSeconds(3600);
+        var receipts = new ArrayList<EffectiveInput>();
+        receipts.add(new Supply(boundary, IRON, of(iron)));
+        if (water > 0) receipts.add(new Supply(boundary, WATER, of(water)));
+        var renewal = sim.advance(start.state(), boundary, CATALOG, receipts);
+        assertEquals(supported, renewal.state().upkeep().operating().contains("plant"));
+        assertEquals(supported ? Map.of(IRON, of(1)) : Map.of(), renewal.upkeep().prepaid());
+        assertEquals(supported, renewal.state().pools().getFirst().fundedProgress().isPresent());
+        assertEquals(supported ? ZERO : of(iron), renewal.state().stock().available(IRON));
+        var elapsed = advance(sim, renewal.state(), boundary.plusSeconds(1800));
         assertEquals(supported ? of(15, 2) : ZERO, elapsed.state().stock().available(ENERGY));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0,false", "1,true"})
+    void coldUpkeepLoopRequiresAnIndependentStart(long inflow, boolean starts) {
+        var both = Set.of("A", "B");
+        var calls = new ArrayList<Time>();
+        var sim = new ColonySimulation(decision -> {
+            calls.add(decision.time());
+            assertFalse(decision.feasible().test(both));
+            assertTrue(decision.feasible().test(Set.of()));
+            return Set.of();
+        }, DAILY);
+        var a = new Facility("A", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(2))),
+                Map.of(), Map.of());
+        var b = new Facility("B", Map.of(ENERGY, of(1)), List.of(new Extraction(WATER, 1, of(2))),
+                Map.of(), Map.of());
+        var source = new Extraction(ENERGY, 1, of(1));
+        var start = sim.open(START, new Stock(Map.of()), new Storage(Map.of(ENERGY, of(10), WATER, of(10))),
+                List.of(), List.of(), CATALOG).state();
+        var boundary = START.plusSeconds(60);
+        var inputs = new ArrayList<EffectiveInput>(List.of(new Completion(boundary, a), new Completion(boundary, b)));
+        if (inflow > 0) inputs.add(new Activation(boundary, source));
+        var result = sim.advance(start, boundary, CATALOG, inputs);
+        assertEquals(starts ? List.of() : List.of(new Time(boundary, ZERO)), calls);
+        assertEquals(starts ? both : Set.of(), result.state().upkeep().operating());
+        assertTrue(result.state().stock().balances().isEmpty());
+        assertTrue(result.grossExtraction().isEmpty());
+        assertTrue(result.upkeep().continuousPaid().isEmpty());
+        var hour = advance(sim, result.state(), boundary.plusSeconds(3600));
+        assertEquals(starts ? Map.of(ENERGY, of(3), WATER, of(2)) : Map.of(), hour.grossExtraction());
+        assertEquals(starts ? Map.of(ENERGY, of(1), WATER, of(1)) : Map.of(), hour.upkeep().continuousPaid());
+        assertEquals(starts ? Map.of(ENERGY, of(2), WATER, of(1)) : Map.of(), hour.state().stock().balances());
+        assertTrue(hour.storageLoss().isEmpty());
+        if (!starts) {
+            var invalid = new ColonySimulation(decision -> both, DAILY);
+            assertThrows(IllegalArgumentException.class, () -> invalid.advance(start, boundary, CATALOG, inputs));
+        }
+    }
+
+    @ParameterizedTest
+    @CsvSource({"1,true", "2,false"})
+    void twoProducersCannotBothClaimTheSameStartupSupply(long waterToGenerate, boolean starts) {
+        var sim = new ColonySimulation(decision -> Set.of(), DAILY);
+        var pump = new Extraction(WATER, 1, of(1));
+        var a = new Facility("A", Map.of(ENERGY, of(1)), List.of(pump), Map.of(), Map.of());
+        var b = new Facility("B", Map.of(ENERGY, of(1)), List.of(pump), Map.of(), Map.of());
+        var generator = new Facility("C", Map.of(WATER, of(waterToGenerate)),
+                List.of(new Extraction(ENERGY, 1, of(2))), Map.of(), Map.of());
+        var result = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(new Extraction(ENERGY, 1, of(1))), List.of(), CATALOG, Map.of(), new Residents(0),
+                List.of(a, b, generator));
+        assertEquals(starts ? Set.of("A", "B", "C") : Set.of(), result.state().upkeep().operating());
+    }
+
+    @Test
+    void establishedCirculationContinuesAfterItsStartupSourceStopsAtEmptyStock() {
+        var sim = new ColonySimulation(decision -> fail("Established loop is supported"), DAILY);
+        var source = new Extraction(ENERGY, 1, of(1));
+        var a = new Facility("A", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(1))), Map.of(), Map.of());
+        var b = new Facility("B", Map.of(ENERGY, of(1)), List.of(new Extraction(WATER, 1, of(1))), Map.of(), Map.of());
+        var seeded = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(source), List.of(),
+                CATALOG, Map.of(), new Residents(0), List.of(a, b));
+        var hour = START.plusSeconds(3600);
+        var cutoff = advance(sim, seeded.state(), hour, new Purchase("use stored energy", hour, 1, ENERGY, of(1)),
+                new Shutdown(hour, source));
+        assertTrue(cutoff.state().stock().balances().isEmpty());
+        var running = advance(sim, cutoff.state(), hour.plusSeconds(3600));
+        assertEquals(Set.of("A", "B"), running.state().upkeep().operating());
+        assertEquals(Map.of(ENERGY, of(1), WATER, of(1)), running.upkeep().continuousPaid());
+        assertEquals(running.upkeep().continuousPaid(), running.grossExtraction());
+        assertTrue(running.state().stock().balances().isEmpty());
     }
 
     @Test

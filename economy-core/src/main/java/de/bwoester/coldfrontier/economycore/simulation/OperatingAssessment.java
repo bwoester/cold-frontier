@@ -12,6 +12,7 @@ import de.bwoester.coldfrontier.economycore.stock.Storage;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -31,6 +32,115 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
 
     Optional<Plan> assess(Set<String> selected) {
         if (!candidates.keySet().containsAll(selected)) return Optional.empty();
+        var all = contributions(selected);
+        var renewals = new HashMap<ResourceId, Quantity>();
+        for (ResourceId resource : all.discrete.keySet()) {
+            if (coverage.getOrDefault(resource, ZERO).equals(ZERO)) renewals.put(resource, Quantity.of(1));
+        }
+        var afterUpkeep = stock.charge(renewals);
+        if (afterUpkeep.isEmpty()) return Optional.empty();
+        Stock balance = afterUpkeep.get();
+        var bills = new HashMap<String, Map<ResourceId, Quantity>>();
+        var pools = new ArrayList<RecipePool>();
+        for (var pool : basePools) {
+            String id = pool.recipe().id();
+            Quantity total = pool.operationsPerHour().add(all.recipeCapacity.getOrDefault(id, ZERO));
+            var progress = pool.fundedProgress();
+            if (progress.isEmpty() && !total.equals(ZERO)) {
+                var bill = recipes.get(id).bill();
+                var funded = balance.charge(bill);
+                if (funded.isPresent()) {
+                    balance = funded.get();
+                    progress = Optional.of(ZERO);
+                    bills.put(id, bill);
+                }
+            }
+            pools.add(new RecipePool(pool.recipe(), total, progress));
+        }
+        var flows = flowRates(all, all.continuous, balance, pools);
+        if (!flows.supported()) return Optional.empty();
+        if (!startupSupported(selected, balance, pools)) return Optional.empty();
+        return Optional.of(new Plan(balance, all.storage, all.groups, all.rates, pools,
+                bills, renewals, all.continuous, all.discrete, flows));
+    }
+
+    private boolean startupSupported(Set<String> selected, Stock balance, List<RecipePool> funded) {
+        // Pure consumers can join after supply is established. The final flow check includes them.
+        var established = new HashSet<String>();
+        var pending = new HashSet<String>();
+        for (String id : selected) {
+            var candidate = candidates.get(id);
+            var facility = candidate.facility();
+            if (facility.extraction().isEmpty() && facility.recipeCapacity().isEmpty() && facility.storage().isEmpty()) {
+                continue;
+            }
+            if (candidate.eligibility() == Upkeep.Eligibility.OPERATING) established.add(id);
+            else pending.add(id);
+        }
+        if (pending.isEmpty()) return true;
+        var suppliers = new HashSet<>(established);
+        suppliers.addAll(pending);
+        // Certify whole layers for independent facilities and one-way chains. If even one
+        // facility alone cannot start, try the other candidates before using its output.
+        while (!pending.isEmpty()) {
+            var available = contributions(established);
+            var next = new HashSet<String>();
+            for (String id : pending) {
+                var claim = continuousUpkeep(candidates.get(id).facility());
+                if (claim.isEmpty() || trialFlows(available, claim, balance, funded).supported()) next.add(id);
+            }
+            if (next.isEmpty()) return false;
+            established.addAll(next);
+            var aggregate = contributions(established).continuous;
+            if (!trialFlows(available, aggregate, balance, funded).supported()) {
+                // Individual trials may share the same seed. Verify an actual ordering.
+                return canStart(suppliers, balance, funded, new HashSet<>());
+            }
+            pending.removeAll(next);
+        }
+        return true;
+    }
+
+    private Map<ResourceId, Quantity> continuousUpkeep(Upkeep.Facility facility) {
+        var claim = new HashMap<ResourceId, Quantity>();
+        facility.hourlyUpkeep().forEach((id, amount) -> {
+            if (!amount.equals(ZERO) && catalog.settlementOf(id) == Settlement.CONTINUOUS) claim.put(id, amount);
+        });
+        return claim;
+    }
+
+    /**
+     * Look for a causal order within this one selection. Removing the last starter's output
+     * must still leave its entire upkeep and the earlier suppliers' upkeep payable. The
+     * remaining set must itself have a startup witness. An already operating set can continue
+     * on its established flows. No trial spends stock or changes the final funding priority.
+     */
+    private boolean canStart(Set<String> suppliers, Stock balance, List<RecipePool> funded, Set<Set<String>> failed) {
+        if (suppliers.stream().allMatch(id -> candidates.get(id).eligibility() == Upkeep.Eligibility.OPERATING)) {
+            return true;
+        }
+        if (failed.contains(suppliers)) return false;
+        var demand = contributions(suppliers).continuous;
+        if (demand.isEmpty()) return true;
+        var established = new HashSet<>(suppliers);
+        established.removeIf(id -> candidates.get(id).eligibility() != Upkeep.Eligibility.OPERATING);
+        if (trialFlows(contributions(established), demand, balance, funded).supported()) return true;
+
+        for (String last : suppliers) {
+            var earlier = new HashSet<>(suppliers);
+            earlier.remove(last);
+            if (trialFlows(contributions(earlier), demand, balance, funded).supported()
+                    && canStart(earlier, balance, funded, failed)) return true;
+        }
+        failed.add(suppliers);
+        return false;
+    }
+
+    private record Contributions(List<Extraction> groups, Map<ResourceId, Quantity> rates, Storage storage,
+                                 Map<String, Quantity> recipeCapacity, Map<ResourceId, Quantity> continuous,
+                                 Map<ResourceId, Quantity> discrete) {}
+
+    private Contributions contributions(Set<String> selected) {
         var groups = new ArrayList<>(baseGroups);
         var extraStorage = new HashMap<ResourceId, Quantity>();
         var capacity = new HashMap<String, Quantity>();
@@ -46,35 +156,27 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
                 if (!q.equals(ZERO)) target.merge(resource, q, Quantity::add);
             });
         }
-        Storage storage = baseStorage.change(Map.of(), extraStorage);
-        var renewals = new HashMap<ResourceId, Quantity>();
-        for (ResourceId resource : discrete.keySet()) {
-            if (coverage.getOrDefault(resource, ZERO).equals(ZERO)) renewals.put(resource, Quantity.of(1));
-        }
-        var afterUpkeep = stock.charge(renewals);
-        if (afterUpkeep.isEmpty()) return Optional.empty();
-        Stock balance = afterUpkeep.get();
-        var bills = new HashMap<String, Map<ResourceId, Quantity>>();
+        var pooled = Extraction.coalesce(groups);
+        return new Contributions(pooled, Extraction.poolRates(catalog, pooled), baseStorage.change(Map.of(), extraStorage),
+                capacity, continuous, discrete);
+    }
+
+    private FlowRates trialFlows(Contributions supplying, Map<ResourceId, Quantity> claims, Stock balance,
+                            List<RecipePool> funded) {
         var pools = new ArrayList<RecipePool>();
-        for (var pool : basePools) {
-            String id = pool.recipe().id();
-            Quantity total = pool.operationsPerHour().add(capacity.getOrDefault(id, ZERO));
-            var progress = pool.fundedProgress();
-            if (progress.isEmpty() && !total.equals(ZERO)) {
-                var bill = recipes.get(id).bill();
-                var funded = balance.charge(bill);
-                if (funded.isPresent()) {
-                    balance = funded.get();
-                    progress = Optional.of(ZERO);
-                    bills.put(id, bill);
-                }
-            }
-            pools.add(new RecipePool(pool.recipe(), total, progress));
+        for (int i = 0; i < basePools.size(); i++) {
+            var base = basePools.get(i);
+            String id = base.recipe().id();
+            Quantity capacity = base.operationsPerHour().add(supplying.recipeCapacity.getOrDefault(id, ZERO));
+            pools.add(new RecipePool(base.recipe(), capacity, funded.get(i).fundedProgress()));
         }
-        var rates = Extraction.poolRates(catalog, groups);
+        return flowRates(supplying, claims, balance, pools);
+    }
+
+    private FlowRates flowRates(Contributions supplying, Map<ResourceId, Quantity> claims, Stock balance,
+                                List<RecipePool> pools) {
+        var storage = supplying.storage;
         Stock retained = balance.charge(storage.excess(balance, catalog)).orElseThrow();
-        var flows = FlowRates.calculate(retained, storage, rates, pools, recipes, continuous, residentDemand);
-        return flows.supported() ? Optional.of(new Plan(balance, storage, Extraction.coalesce(groups), rates, pools,
-                bills, renewals, continuous, discrete, flows)) : Optional.empty();
+        return FlowRates.calculate(retained, storage, supplying.rates, pools, recipes, claims, residentDemand);
     }
 }

@@ -70,11 +70,13 @@ abstract class UpkeepSelectionContract {
 
         // Restore into a new simulation at an intermediate observation with the same future domain inputs.
         var opener = new ColonySimulation();
-        var start = opener.open(START, fixture.stock, fixture.storage, fixture.groups, fixture.pools,
+        var start = opener.open(START, fixture.stock, fixture.storage, List.of(), fixture.pools,
                 CATALOG, Map.of(), fixture.residents).state();
         var checkpoint = restoreAndReverse ? opener.advance(start, AT.minusNanos(1), CATALOG, List.of()).state() : start;
         var entries = restoreAndReverse ? fixture.facilities.reversed() : fixture.facilities;
-        var inputs = entries.stream().map(f -> new Completion(AT, f)).toList();
+        var inputs = new ArrayList<EffectiveInput>();
+        fixture.groups.forEach(group -> inputs.add(new Activation(AT, group)));
+        entries.forEach(f -> inputs.add(new Completion(AT, f)));
         var result = sim.advance(checkpoint, AT, CATALOG, inputs);
         assertEquals(List.of(result.state().upkeep().operating()), invocations);
         assertEquals(fixture.facilities.size(), result.upkeep().transitions().size());
@@ -100,10 +102,10 @@ abstract class UpkeepSelectionContract {
     void plantOutputRequiresItsSurvivingSupportedRecipe() {
         var plant = new Facility("plant", Map.of(ENERGY, of(5)), List.of(), Map.of("generator", of(1)), Map.of());
         var recipe = new Recipe("generator", Map.of(WATER, of(1)), Map.of(ENERGY, of(20)));
-        // Supply exactly the amount needed by the producer at the decision boundary from stored water.
-        verify(new Fixture(new Stock(Map.of(WATER, of(1))), Storage.UNLIMITED, List.of(),
+        // Independent startup energy pays the plant while its funded recipe uses stored water.
+        verify(new Fixture(new Stock(Map.of(WATER, of(1))), Storage.UNLIMITED, List.of(new Extraction(ENERGY, 1, of(5))),
                 List.of(new RecipePool(recipe, ZERO)), new Residents(0),
-                List.of(plant, demand("B", ENERGY, 10), demand("C", ENERGY, 10)),
+                List.of(plant, demand("B", ENERGY, 11), demand("C", ENERGY, 11)),
                 set -> set.isEmpty() || set.contains("plant") && set.size() <= 2));
     }
 
