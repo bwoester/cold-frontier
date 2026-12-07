@@ -4,9 +4,9 @@ type: balancing-exploration
 ---
 # Resource Extraction Over a Round: Scenarios and Extreme Cases
 
-**Status as of 2026-11-08.** The project owner requested this exploration. Balancing remains open. For iron, the loss of yield might remain negligible in practice. For ice, the desired direction is for the loss to become noticeable around the first third of the round and a genuine strategic problem around the second third. These timing targets are preliminary. What counts as “noticeable” or a “problem” still needs measurable criteria.
+**Balancing goal.** Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. Numeric targets and production values remain open.
 
-The [mathematical model](continuous-ice-extraction.md) explains the parameters, general integral form, and simple interval formula. Here we explore how the curves respond to different assumptions. The charts model extraction only and make no prediction about actual player behavior.
+The charts below use the [historical proportional model](continuous-ice-extraction.md) to explore the effect of different expansion paths and deposit sizes. Apply these scenarios to the [accepted quadratic model](../architecture/adr/0005-quadratic-deposit-density.md) when balancing production values. The charts model extraction only and make no prediction about actual player behavior.
 
 ## Comparison Without a Fixed Round Length
 

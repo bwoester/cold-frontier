@@ -4,7 +4,7 @@ type: mathematical-model
 ---
 # Continuous Ice Extraction Between Events
 
-**Status as of 2026-11-08.** The project owner wants the continuous evolution documented and considered as a mathematical model for the mechanic. The equations below follow from the proportional depletion model. Final balancing and the execution model of the full simulation remain open. In particular, this base model does not include a minimum ice yield.
+**Historical comparison.** This study derives the proportional depletion candidate and preserves its example results. The accepted ice law is quadratic. See [ADR 0005](../architecture/adr/0005-quadratic-deposit-density.md) for the decision, the floor and the arithmetic comparison. The examples below use the original proportional model without a floor.
 
 ## Motivation and Scope
 
@@ -210,7 +210,7 @@ This lets the simulation use a future yield threshold as an interval boundary. *
 
 | Boundary | What the base formula gives | What remains to define |
 | --- | --- | --- |
-| Minimum ice yield | Curve above a future threshold and the time it is reached | At the positive floor, eligible mines continue producing without debiting the deposit. See the [accepted minimum-density rule](economy.md#minimum-yield-and-survival-during-absence). The base formula applies above the floor if proportional decline is selected. |
+| Minimum ice yield | Curve above a future threshold and the time it is reached | At the positive floor, eligible mines continue producing without debiting the deposit. See the [accepted minimum-density rule](economy.md#minimum-yield-and-survival-during-absence). The proportional formula can locate a hypothetical floor for comparison. |
 | Complete depletion | R approaches zero for P > 0 | Zero is never reached in finite time. The formula alone cannot determine a depletion event or shutdown. Numerical underflow has no gameplay meaning. |
 | Full storage / overflow | Total quantity extracted | Apply the existing rule for losing excess production. Define whether and how storage affects mine operation. Extraction can exceed the increase in stock. |
 | Energy, labor, and other inputs | Constant operating modifiers can be included in P | The constant-P exponential does not apply directly if supply changes. The shared economic model must determine the timing and feedback of shortages. |
@@ -236,6 +236,6 @@ At the time of writing, numerical checks covered quantity balance, zero output, 
 
 ## Implications for Further Modeling
 
-The continuous approach should be considered when refining the resource simulation. The examples show how to evaluate long intervals without calculating depletion every second. They provide no performance measurement for the whole engine and leave lazy evaluation, scheduling, and frameworks open.
+The examples show how the proportional candidate evaluates long intervals analytically. The accepted quadratic model also permits direct advancement, with rational crossings for rational parameters. The worked comparisons are in [ADR 0005](../architecture/adr/0005-quadratic-deposit-density.md).
 
 Test the chosen extraction law across the minimum-density boundary. Deposit debits should match gross output earned before the boundary, and fractional work should carry across it. Include storage, power constraints, discrete ice availability and partition-independent advancement. Verify the colony’s independent survival path under its own supply rules. [Accepted minimum-density rule and survival goal](economy.md#minimum-yield-and-survival-during-absence)
