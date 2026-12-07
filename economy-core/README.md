@@ -1,6 +1,6 @@
 # Economy core
 
-The core advances one settled colony with pooled extraction, mixed recipes and shared per-resource storage. Configured planetary deposits use the [quadratic density law](../doc/architecture/adr/0005-quadratic-deposit-density.md). It returns spendable stock, unfinished work, gross extraction and supply, identified deliveries, actual recipe movements and completions, purchase outcomes and aggregate storage loss. The accepted [architecture and ADRs](../doc/architecture/economy-core.md) define the module boundary. The [scenario index](../doc/game-design/scenarios/README.md) lists executable behavior and deferred work.
+The core advances one settled colony with pooled extraction, mixed recipes, resident drinking-water service and shared per-resource storage. Configured planetary deposits use the [quadratic density law](../doc/architecture/adr/0005-quadratic-deposit-density.md). It returns spendable stock, unfinished work, gross extraction and supply, identified deliveries, actual recipe movements and completions, purchase outcomes and aggregate storage loss. The accepted [architecture and ADRs](../doc/architecture/economy-core.md) define the module boundary. The [scenario index](../doc/game-design/scenarios/README.md) lists executable behavior and deferred work.
 
 Call `ColonySimulation.advance` with an immutable `Snapshot`, a target `Instant` or elapsed `Duration`, a resource catalog and all effective inputs in the window `(S, T]`. The caller orders same-time purchases by their position in the input list. The service settles continuous yield and earlier discrete completions before the player phase. A whole unit completed exactly at the boundary enters stock after all same-time purchases. Mining activations and shutdowns change the pooled rate for subsequent elapsed time. A restored snapshot and the same future inputs give the same result. An empty repeat emits empty movements and outcomes. Eligibility and order pricing are caller inputs. Purchase outcomes contain the actual debit and the spendable quantity visible at the action.
 
@@ -20,7 +20,15 @@ Each funded pool works at its capacity while its flow inputs are stocked. At an 
 
 A purchase sees elapsed flow and all strictly earlier discrete credits. After players, whole-unit production and dated stock receipts enter stock, capacity changes take effect, and eligible pools can pay their whole discrete bill. The result groups actual debits, credits and completions by recipe for each call. Gross extraction stays separate from recipe output and independent stock receipts.
 
-Recipes use independent continuous supply available after higher-priority claims. Each continuous ingredient has at most one consuming pool and cannot itself be a recipe flow output. The service rejects configurations outside those flow constraints. Resident demand, upkeep, coupled flow networks, general allocation and persistent audit remain follow-up work.
+Recipes use independent continuous supply available after higher-priority claims. Each continuous ingredient has at most one consuming pool and cannot itself be a recipe flow output. The service rejects configurations outside those flow constraints. Upkeep, coupled flow networks, general allocation and persistent audit remain follow-up work.
+
+### Resident drinking water
+
+Pass `Residents` to `open` to configure the fixed population and its demand. The default rate is 1 water per 50 residents per game hour, so 25 residents need ½ water/h. The snapshot retains the population and per-person rate. Each result reports resident water served and unmet during the call, plus the hourly service rate effective after the final boundary. Compare that rate with `state().residents().hourlyDemand()` to observe coverage.
+
+Residents draw from shared water stock, independent constant-rate extraction and the continuous output of supported waterworks. Stock covers a deficit until the combined resident and industrial draw empties the store. At empty stock, residents have first claim on usable inflow and a supported industrial recipe can use the remainder. An explicit zero water capacity blocks both continuous draws. The existing recipe-input constraints still apply to industry, and resident draw from a density-dependent water deposit would require a variable-flow solver.
+
+For 200 residents with 1 water in stock and 2 water/h of inflow, the 2 water/h deficit empties stock at minute 30. Service then falls from 4 to 2 water/h. By minute 45 residents have received 2½ water and missed ½. A later receipt or rate change can restore full service immediately for subsequent elapsed time. Missed water creates no arrears. [Executable timing scenarios](../doc/game-design/scenarios/drinking-water-timing.feature)
 
 ### Storage and delivery settlement
 

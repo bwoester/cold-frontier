@@ -23,11 +23,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 
 /** Working state private to one stateless call. All internal intervals are exact rational hours. */
 final class SettlementRun {
     private final ResourceCatalog catalog;
+    private final Residents residents;
+    private final Quantity waterDemand;
+    private Quantity waterServed = ZERO;
+    private Quantity waterUnmet = ZERO;
     private Stock stock;
     private Storage storage;
     private Map<ResourceId, Deposit> deposits;
@@ -48,6 +53,16 @@ final class SettlementRun {
         stock = opening.stock();
         storage = opening.storage();
         deposits = opening.deposits();
+        residents = opening.residents();
+        waterDemand = residents.hourlyDemand();
+        if (!waterDemand.equals(ZERO)) {
+            if (catalog.settlementOf(WATER) != Settlement.CONTINUOUS) {
+                throw new IllegalArgumentException("Resident drinking water requires continuous settlement");
+            }
+            if (deposits.containsKey(WATER)) {
+                throw new IllegalArgumentException("Resident drinking water requires constant supply within each span");
+            }
+        }
         deposits.forEach((id, deposit) -> {
             catalog.settlementOf(id);
             if (id.equals(ResourceCatalog.ICE) && deposit.parameters().floorReserve().equals(ZERO)) {
@@ -123,11 +138,49 @@ final class SettlementRun {
         }
     }
 
+    /** Fix work rates first. An empty water buffer exposes only the independent inflow left after residents. */
+    private WaterFlow planFlows() {
+        Quantity independent = rates.getOrDefault(WATER, ZERO);
+        Quantity stored = stock.available(WATER);
+        var recipeSupply = rates;
+        if (stored.equals(ZERO) && !waterDemand.equals(ZERO) && !independent.equals(ZERO)) {
+            recipeSupply = new HashMap<>(rates);
+            recipeSupply.put(WATER, independent.subtract(waterDemand.min(independent)));
+        }
+
+        Quantity inflow = independent;
+        Quantity industry = ZERO;
+        for (Pool pool : pools.values()) {
+            pool.setRate(stock, storage, recipeSupply);
+            if (!waterDemand.equals(ZERO) && !pool.workRate.equals(ZERO)) {
+                var recipe = pool.opening.recipe();
+                inflow = inflow.add(pool.workRate.multiply(recipe.outputs().getOrDefault(WATER, ZERO)));
+                industry = industry.add(pool.workRate.multiply(recipe.inputs().getOrDefault(WATER, ZERO)));
+            }
+        }
+        Quantity served = storage.permitsFlow(WATER) ? waterDemand : ZERO;
+        if (stored.equals(ZERO)) {
+            served = served.min(inflow);
+        }
+        return new WaterFlow(served, inflow, industry);
+    }
+
+    private record WaterFlow(Quantity served, Quantity inflow, Quantity industry) {
+        Quantity limit(Quantity hours, Quantity stored) {
+            Quantity draw = served.add(industry);
+            if (draw.compareTo(inflow) > 0) {
+                return hours.min(stored.divide(draw.subtract(inflow)));
+            }
+            return hours;
+        }
+    }
+
     void advance(Duration elapsed, Instant end, Boundary boundary) {
         Quantity remaining = Quantity.of(elapsed.getSeconds(), 3600)
                 .add(Quantity.of(elapsed.getNano(), 3_600_000_000_000L));
         while (!remaining.equals(ZERO)) {
-            Quantity interval = remaining;
+            var water = planFlows();
+            Quantity interval = water.limit(remaining, stock.available(WATER));
             for (Pool pool : pools.values()) {
                 interval = pool.limit(interval, stock.balances(), rates, remainder, storage, deposits);
             }
@@ -142,6 +195,12 @@ final class SettlementRun {
             var completedOutput = new HashMap<ResourceId, Quantity>();
             for (Pool pool : pools.values()) {
                 stock = pool.perform(interval, stock, completedOutput);
+            }
+            if (!waterDemand.equals(ZERO)) {
+                Quantity served = water.served.multiply(interval);
+                stock = stock.charge(WATER, served).orElseThrow();
+                waterServed = waterServed.add(served);
+                waterUnmet = waterUnmet.add(waterDemand.subtract(water.served).multiply(interval));
             }
             // Each balance is monotone over this span (variable deposit flow has no recipe draw).
             // Settle earlier overflow before a purchase or a store activation can free space.
@@ -200,8 +259,9 @@ final class SettlementRun {
                 movements.put(id, new RecipeMovements(pool.consumed, pool.produced, pool.completed));
             }
         });
-        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage, deposits),
-                grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses, depositDebits);
+        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage, deposits, residents),
+                grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses, depositDebits,
+                new DrinkingWater(waterServed, waterUnmet, planFlows().served));
     }
 
     private static void accumulate(Map<ResourceId, Quantity> total, Map<ResourceId, Quantity> amounts) {
@@ -225,16 +285,18 @@ final class SettlementRun {
             progress = opening.fundedProgress();
         }
 
+        void setRate(Stock stock, Storage storage, Map<ResourceId, Quantity> supply) {
+            workRate = progress.isPresent() && work.continuousInputs().stream().allMatch(storage::permitsFlow)
+                    ? work.supportedRate(capacity, stock.balances(), supply) : ZERO;
+        }
+
         Quantity limit(Quantity limit, Map<ResourceId, Quantity> stock,
                        Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder, Storage storage,
                        Map<ResourceId, Deposit> deposits) {
             if (progress.isEmpty()) {
-                workRate = ZERO;
                 return capacity.equals(ZERO) ? limit
                         : work.fundingInterval(limit, stock, supply, remainder, storage.finite(), deposits);
             }
-            boolean openInputs = work.continuousInputs().stream().allMatch(storage::permitsFlow);
-            workRate = openInputs ? work.supportedRate(capacity, stock, supply) : ZERO;
             return work.workInterval(limit, progress.get(), workRate, stock, supply);
         }
 

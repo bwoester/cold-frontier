@@ -1,2 +1,2 @@
-/** Orders player actions, earned production, operating changes and atomic funding within one colony. */
+/** Settles resident service and production over elapsed time, then orders actions, receipts and funding. */
 package de.bwoester.coldfrontier.economycore.simulation;
