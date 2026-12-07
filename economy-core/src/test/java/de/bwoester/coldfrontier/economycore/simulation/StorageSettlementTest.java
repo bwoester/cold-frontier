@@ -119,10 +119,10 @@ class StorageSettlementTest {
         var rates = Map.of(ICE, of(360_000));
         // A two-hour horizon needs no internal funding boundary if fewer than one whole ice fits.
         for (var capacity : List.of(ZERO, of(1, 2))) {
-            assertEquals(of(2), work.fundingInterval(of(2), Map.of(), rates, Map.of(), Map.of(ICE, capacity)));
+            assertEquals(of(2), work.fundingInterval(of(2), Map.of(), rates, Map.of(), Map.of(ICE, capacity), Map.of()));
         }
         // One stored ice plus the next crossing can pay the bill exactly at 1/180000 hour.
-        assertEquals(of(1, 180_000), work.fundingInterval(of(2), Map.of(), rates, Map.of(), Map.of(ICE, ONE)));
+        assertEquals(of(1, 180_000), work.fundingInterval(of(2), Map.of(), rates, Map.of(), Map.of(ICE, ONE), Map.of()));
     }
 
     @Test

@@ -3,6 +3,7 @@ package de.bwoester.coldfrontier.economycore.acceptance;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement;
+import de.bwoester.coldfrontier.economycore.production.Deposit;
 import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.Recipe;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
@@ -26,6 +27,7 @@ public final class ColonyFixture {
     final List<EffectiveInput> inputs = new ArrayList<>();
     List<RecipePool> pools = List.of();
     List<Extraction> groups = List.of();
+    Map<ResourceId, Deposit> deposits = Map.of();
     Storage storage = Storage.UNLIMITED;
     Stock initial = new Stock(Map.of());
     Snapshot state;
@@ -36,7 +38,7 @@ public final class ColonyFixture {
     static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
 
     void open() {
-        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes)));
+        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits));
     }
 
     void advance(Instant time) {
@@ -60,15 +62,20 @@ public final class ColonyFixture {
         copy.pools = pools;
         copy.initial = initial;
         copy.groups = groups;
+        copy.deposits = deposits;
         copy.storage = storage;
         return copy;
     }
 
     ColonyFixture restore() {
         var copy = fresh();
+        var depositsAtRestore = new HashMap<ResourceId, Deposit>();
+        state.deposits().forEach((id, deposit) -> depositsAtRestore.put(id,
+                new Deposit(deposit.parameters(), deposit.remaining())));
         copy.state = new Snapshot(state.settledThrough(), new Stock(state.stock().balances()), state.extraction(),
                 state.remainder(), state.pools().stream().map(pool ->
-                        new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList(), new Storage(state.storage().finite()));
+                        new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList(),
+                new Storage(state.storage().finite()), depositsAtRestore);
         // Retain already observed results only in the test observer, outside the restored kernel.
         copy.results.addAll(results);
         return copy;
@@ -96,7 +103,7 @@ public final class ColonyFixture {
     void checkRepeat() {
         var before = state;
         advance(before.settledThrough());
-        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of()), results.getLast());
+        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of(), Map.of()), results.getLast());
     }
 
     void singlePool(long rate, Map<ResourceId, Quantity> inputs, Map<ResourceId, Quantity> outputs) {

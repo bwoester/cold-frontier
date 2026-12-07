@@ -3,6 +3,7 @@ package de.bwoester.coldfrontier.economycore.simulation;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement;
+import de.bwoester.coldfrontier.economycore.production.Deposit;
 import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
@@ -30,8 +31,14 @@ public final class ColonySimulation {
     /** Settles initial eligible funding before reconciling opening stock against operational storage. */
     public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
                               List<RecipePool> contributions, ResourceCatalog catalog) {
+        return open(time, stock, storage, groups, contributions, catalog, Map.of());
+    }
+
+    /** Deposits are optional per resource. Their extractors supply rated capacity at density one. */
+    public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
+                              List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits) {
         var pools = RecipePool.atOpening(contributions);
-        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage), catalog);
+        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits), catalog);
         run.settleOpening();
         return run.result(time);
     }
@@ -70,6 +77,7 @@ public final class ColonySimulation {
                     boundary.purchases.add(purchase);
                 }
                 case Activation activation -> boundary.activations.add(activation.group);
+                case Shutdown shutdown -> boundary.shutdowns.add(shutdown.group);
                 case Supply supply -> {
                     validateAmount(catalog, supply.resource, supply.amount);
                     boundary.receipts.merge(supply.resource, supply.amount, Quantity::add);
@@ -106,6 +114,7 @@ public final class ColonySimulation {
     static final class Boundary {
         boolean hasInputs;
         final List<Purchase> purchases = new ArrayList<>();
+        final List<Extraction> shutdowns = new ArrayList<>();
         final List<Extraction> activations = new ArrayList<>();
         final Map<ResourceId, Quantity> receipts = new HashMap<>();
         final List<Delivery> deliveries = new ArrayList<>();
@@ -114,7 +123,7 @@ public final class ColonySimulation {
         final Map<String, Quantity> capacities = new HashMap<>();
     }
 
-    public sealed interface EffectiveInput permits Purchase, Activation, Capacity, Supply, Delivery, StorageChange {
+    public sealed interface EffectiveInput permits Purchase, Activation, Shutdown, Capacity, Supply, Delivery, StorageChange {
         Instant effectiveAt();
     }
 
@@ -172,6 +181,14 @@ public final class ColonySimulation {
         }
     }
 
+    /** A matching operating group stops contributing rated capacity after earned production settles. */
+    public record Shutdown(Instant effectiveAt, Extraction group) implements EffectiveInput {
+        public Shutdown {
+            Objects.requireNonNull(effectiveAt);
+            Objects.requireNonNull(group);
+        }
+    }
+
     static void validateAmount(ResourceCatalog catalog, ResourceId resource, Quantity amount) {
         if (catalog.settlementOf(resource) == Settlement.DISCRETE && !amount.isWhole()) {
             throw new IllegalArgumentException("Discrete stock and charges must be whole: " + resource.name());
@@ -180,7 +197,13 @@ public final class ColonySimulation {
 
     /** Settled balances, extraction carry and funded work. Pool order is the discrete funding priority. */
     public record Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
-                           Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage) {
+                           Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage,
+                           Map<ResourceId, Deposit> deposits) {
+        public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
+                        Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage) {
+            this(settledThrough, stock, extraction, remainder, pools, storage, Map.of());
+        }
+
         public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
                         Map<ResourceId, Quantity> remainder, List<RecipePool> pools) {
             this(settledThrough, stock, extraction, remainder, pools, Storage.UNLIMITED);
@@ -199,6 +222,7 @@ public final class ColonySimulation {
             Objects.requireNonNull(settledThrough);
             Objects.requireNonNull(stock);
             Objects.requireNonNull(storage);
+            deposits = Map.copyOf(deposits);
             pools = List.copyOf(pools);
             extraction = Extraction.coalesce(extraction);
             var fractions = new HashMap<>(Map.copyOf(remainder));
@@ -253,7 +277,7 @@ public final class ColonySimulation {
                                 List<PurchaseOutcome> purchases, Map<String, RecipeMovements> recipes,
                                 Map<ResourceId, Quantity> grossSupply, List<Delivery> deliveries,
                                 Map<ResourceId, Quantity> storageLoss,
-                                List<BoundaryLoss> inputBoundaryLosses) {
+                                List<BoundaryLoss> inputBoundaryLosses, Map<ResourceId, Quantity> depositDebits) {
         public AdvanceResult {
             Objects.requireNonNull(state);
             grossExtraction = Map.copyOf(grossExtraction);
@@ -263,6 +287,7 @@ public final class ColonySimulation {
             deliveries = List.copyOf(deliveries);
             storageLoss = Map.copyOf(storageLoss);
             inputBoundaryLosses = List.copyOf(inputBoundaryLosses);
+            depositDebits = Map.copyOf(depositDebits);
         }
     }
 }
