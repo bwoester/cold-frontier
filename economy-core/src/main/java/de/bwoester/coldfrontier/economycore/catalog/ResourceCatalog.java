@@ -4,16 +4,22 @@ import java.util.Map;
 
 /** An immutable set of resource definitions shared across advances. */
 public record ResourceCatalog(Map<ResourceId, Settlement> resources) {
+    public static final ResourceId IRON = new ResourceId("iron");
+    public static final ResourceId STEEL = new ResourceId("steel");
+    public static final ResourceId VV4A = new ResourceId("vv4a");
     public static final ResourceId ICE = new ResourceId("ice");
+    public static final ResourceId WATER = new ResourceId("water");
+    public static final ResourceId ENERGY = new ResourceId("energy");
+    public static final ResourceId CHEMICAL_ELEMENTS = new ResourceId("chemical-elements");
 
     private static final ResourceCatalog COLD_FRONTIER = new ResourceCatalog(Map.of(
-            new ResourceId("iron"), Settlement.DISCRETE,
-            new ResourceId("steel"), Settlement.DISCRETE,
-            new ResourceId("vv4a"), Settlement.DISCRETE,
+            IRON, Settlement.DISCRETE,
+            STEEL, Settlement.DISCRETE,
+            VV4A, Settlement.DISCRETE,
             ICE, Settlement.DISCRETE,
-            new ResourceId("water"), Settlement.CONTINUOUS,
-            new ResourceId("energy"), Settlement.CONTINUOUS,
-            new ResourceId("chemical-elements"), Settlement.CONTINUOUS
+            WATER, Settlement.CONTINUOUS,
+            ENERGY, Settlement.CONTINUOUS,
+            CHEMICAL_ELEMENTS, Settlement.CONTINUOUS
     ));
 
     public ResourceCatalog {
