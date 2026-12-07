@@ -212,7 +212,7 @@ final class SettlementRun {
                        Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder, Storage storage) {
             if (progress.isEmpty()) {
                 workRate = ZERO;
-                return capacity.equals(ZERO) ? limit : work.fundingInterval(limit, stock, supply, remainder);
+                return capacity.equals(ZERO) ? limit : work.fundingInterval(limit, stock, supply, remainder, storage.finite());
             }
             boolean openInputs = work.continuousInputs().stream().allMatch(storage::permitsFlow);
             workRate = openInputs ? work.supportedRate(capacity, stock, supply) : ZERO;

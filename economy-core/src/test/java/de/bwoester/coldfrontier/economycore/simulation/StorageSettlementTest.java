@@ -5,6 +5,7 @@ import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.Recipe;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
+import de.bwoester.coldfrontier.economycore.production.RecipeWork;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
@@ -110,6 +111,51 @@ class StorageSettlementTest {
         assertEquals(result.state(), repeat.state());
         assertTrue(repeat.deliveries().isEmpty());
         assertTrue(repeat.storageLoss().isEmpty());
+    }
+
+    @Test
+    void extractionOnlySearchSkipsAnUnreachableDiscreteBill() {
+        var work = new RecipeWork(new Recipe("press", Map.of(ICE, of(2)), Map.of(WATER, ONE)), CATALOG);
+        var rates = Map.of(ICE, of(360_000));
+        // A two-hour horizon needs no internal funding boundary if fewer than one whole ice fits.
+        for (var capacity : List.of(ZERO, of(1, 2))) {
+            assertEquals(of(2), work.fundingInterval(of(2), Map.of(), rates, Map.of(), Map.of(ICE, capacity)));
+        }
+        // One stored ice plus the next crossing can pay the bill exactly at 1/180000 hour.
+        assertEquals(of(1, 180_000), work.fundingInterval(of(2), Map.of(), rates, Map.of(), Map.of(ICE, ONE)));
+    }
+
+    @Test
+    void aLaterDeliveryAndOneExtractionCrossingCanFundTheOtherwiseUnreachableBill() {
+        var press = new RecipePool(new Recipe("press", Map.of(ICE, of(2)), Map.of(WATER, ONE)), ONE);
+        var opening = simulation.open(START, new Stock(Map.of()), new Storage(Map.of(ICE, ZERO)),
+                List.of(new Extraction(ICE, 6_000, of(60))), List.of(press), CATALOG).state();
+        var end = START.plusSeconds(7200);
+        var waiting = advance(opening, end);
+        // 6,000 * 60/h * 2 h. Each crossing supplies only one ice before it spills.
+        assertEquals(Map.of(ICE, of(720_000)), waiting.grossExtraction());
+        assertEquals(waiting.grossExtraction(), waiting.storageLoss());
+        assertTrue(waiting.state().stock().balances().isEmpty());
+        assertTrue(waiting.state().remainder().isEmpty());
+        assertTrue(waiting.state().pools().getFirst().fundedProgress().isEmpty());
+        assertTrue(waiting.recipes().isEmpty());
+
+        // The next ice is due exactly 10 ms later. The single delivered ice completes the bill.
+        var receipt = new Delivery("ice", end.plusMillis(10), Map.of(ICE, ONE));
+        var funded = advance(waiting.state(), receipt.effectiveAt(), receipt);
+        assertEquals(List.of(receipt), funded.deliveries());
+        assertEquals(Map.of(ICE, ONE), funded.grossExtraction());
+        assertTrue(funded.storageLoss().isEmpty());
+        assertEquals(Map.of("press", new RecipeMovements(Map.of(ICE, of(2)), Map.of(), ZERO)), funded.recipes());
+        assertTrue(funded.state().stock().balances().isEmpty());
+        assertEquals(Optional.of(ZERO), funded.state().pools().getFirst().fundedProgress());
+
+        var direct = advance(opening, receipt.effectiveAt(), receipt);
+        assertEquals(funded.state(), direct.state());
+        assertEquals(funded.recipes(), direct.recipes());
+        assertEquals(funded.deliveries(), direct.deliveries());
+        assertEquals(Map.of(ICE, of(720_001)), direct.grossExtraction());
+        assertEquals(waiting.storageLoss(), direct.storageLoss());
     }
 
     @Test

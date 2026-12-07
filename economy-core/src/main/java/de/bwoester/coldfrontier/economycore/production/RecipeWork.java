@@ -113,9 +113,10 @@ public final class RecipeWork {
         return limit;
     }
 
-    /** First instant at which extraction alone can fill every missing item of the bill. */
+    /** Earliest candidate for funding from extraction alone, bounded by the current interval. */
     public Quantity fundingInterval(Quantity limit, Map<ResourceId, Quantity> stock,
-                                    Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder) {
+                                    Map<ResourceId, Quantity> supply, Map<ResourceId, Quantity> remainder,
+                                    Map<ResourceId, Quantity> finiteCapacity) {
         Quantity wait = ZERO;
         for (var item : bill.entrySet()) {
             ResourceId id = item.getKey();
@@ -124,7 +125,10 @@ public final class RecipeWork {
                 continue;
             }
             Quantity rate = supply.getOrDefault(id, ZERO);
-            if (rate.equals(ZERO)) {
+            Quantity capacity = finiteCapacity.get(id);
+            // Only settled whole stock and the one unit crossing at this instant can combine.
+            if (rate.equals(ZERO)
+                    || (capacity != null && item.getValue().compareTo(capacity.floor().add(Quantity.of(1))) > 0)) {
                 return limit;
             }
             Quantity missingWork = item.getValue().subtract(available).subtract(remainder.getOrDefault(id, ZERO));
