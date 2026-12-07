@@ -12,6 +12,7 @@ import de.bwoester.coldfrontier.economycore.stock.Storage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -245,32 +246,41 @@ class MixedUpkeepTest {
         return List.of(a, b, generator);
     }
 
-    @Test
-    void independentIceMinesDoNotMultiplyStartupOrderings() {
+    @ParameterizedTest
+    @CsvSource({"0,0", "1,25"})
+    void independentIceMinesDoNotMultiplyStartupOrderings(long upkeep, long independentSupply) {
         var facilities = new ArrayList<>(pumpLoop(2));
-        int loopStates = rejectedStartupStates(facilities, Integer.MAX_VALUE);
+        var sources = new ArrayList<>(List.of(new Extraction(ENERGY, 1, of(1))));
+        var storage = new Storage(Map.of(CHEMICAL_ELEMENTS, of(100)));
+        int loopStates = rejectedStartupStates(facilities, sources, storage, Integer.MAX_VALUE);
         assertTrue(loopStates > 0, "The failing loop exercises the ordering search");
 
+        if (independentSupply > 0) sources.add(new Extraction(CHEMICAL_ELEMENTS, 1, of(independentSupply)));
+        Map<ResourceId, Quantity> mineUpkeep = upkeep == 0 ? Map.of() : Map.of(CHEMICAL_ELEMENTS, of(upkeep));
         var mineIds = new HashSet<String>();
         for (int i = 0; i < 20; i++) {
             String id = "mine-" + i;
             mineIds.add(id);
-            facilities.add(new Facility(id, Map.of(), List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of()));
+            facilities.add(new Facility(id, mineUpkeep, List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of()));
         }
-        assertEquals(loopStates, rejectedStartupStates(facilities, loopStates));
+        assertEquals(loopStates, rejectedStartupStates(facilities, sources, storage, loopStates));
 
         var sim = new ColonySimulation(decision -> {
             assertFalse(decision.feasible().test(decision.candidates().keySet()));
             assertTrue(decision.feasible().test(mineIds));
             return mineIds;
         }, DAILY);
-        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
-                List.of(new Extraction(ENERGY, 1, of(1))), List.of(), CATALOG, Map.of(), new Residents(0), facilities);
+        var opening = sim.open(START, new Stock(Map.of()), storage, sources, List.of(),
+                CATALOG, Map.of(), new Residents(0), facilities);
         assertEquals(mineIds, opening.state().upkeep().operating());
         var hour = advance(sim, opening.state(), START.plusSeconds(3600));
-        assertEquals(Map.of(ICE, of(20), ENERGY, of(1)), hour.grossExtraction());
-        assertEquals(hour.grossExtraction(), hour.state().stock().balances());
-        assertTrue(hour.upkeep().continuousPaid().isEmpty());
+        assertEquals(of(20), hour.grossExtraction().get(ICE));
+        assertEquals(of(independentSupply), hour.grossExtraction().getOrDefault(CHEMICAL_ELEMENTS, ZERO));
+        assertEquals(upkeep == 0 ? Map.of() : Map.of(CHEMICAL_ELEMENTS, of(20)), hour.upkeep().continuousPaid());
+        var stock = new HashMap<>(Map.of(ICE, of(20), ENERGY, of(1)));
+        if (upkeep > 0) stock.put(CHEMICAL_ELEMENTS, of(5));
+        assertEquals(stock, hour.state().stock().balances());
+        assertTrue(hour.storageLoss().isEmpty());
     }
 
     @Test
@@ -288,11 +298,34 @@ class MixedUpkeepTest {
         assertEquals(Map.of(ENERGY, of(1, 2), WATER, of(1, 2)), halfHour.state().stock().balances());
     }
 
-    private static int rejectedStartupStates(List<Facility> facilities, int budget) {
+    @ParameterizedTest
+    @ValueSource(strings = {"extraction", "capacity", "storage"})
+    void fundedRecipeConnectsSuppliersAcrossItsInputAndOutput(String contribution) {
+        var water = new Extraction(WATER, 1, of(1));
+        var sources = new ArrayList<>(List.of(new Extraction(CHEMICAL_ELEMENTS, 1, of(1))));
+        if (!contribution.equals("extraction")) sources.add(water);
+        var recipe = new Recipe("generator", Map.of(WATER, of(1)), Map.of(ENERGY, of(1)));
+        var pool = new RecipePool(recipe, contribution.equals("capacity") ? ZERO : of(1));
+        var storage = contribution.equals("storage") ? new Storage(Map.of(WATER, ZERO)) : Storage.UNLIMITED;
+        var upstream = new Facility("upstream", Map.of(CHEMICAL_ELEMENTS, of(1)),
+                contribution.equals("extraction") ? List.of(water) : List.of(),
+                contribution.equals("capacity") ? Map.of("generator", of(1)) : Map.of(),
+                contribution.equals("storage") ? Map.of(WATER, of(10)) : Map.of());
+        var mine = new Facility("mine", Map.of(ENERGY, of(1)), List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of());
+        var sim = new ColonySimulation(decision -> fail("Upstream capacity supports the mine through the generator"), DAILY);
+        var opening = sim.open(START, new Stock(Map.of()), storage, sources, List.of(pool),
+                CATALOG, Map.of(), new Residents(0), List.of(upstream, mine));
+        assertEquals(Set.of("upstream", "mine"), opening.state().upkeep().operating());
+        var hour = advance(sim, opening.state(), START.plusSeconds(3600));
+        assertEquals(Map.of(ICE, of(1)), hour.state().stock().balances());
+        assertEquals(Map.of(CHEMICAL_ELEMENTS, of(1), ENERGY, of(1)), hour.upkeep().continuousPaid());
+    }
+
+    private static int rejectedStartupStates(List<Facility> facilities, List<Extraction> sources, Storage storage, int budget) {
         var candidates = new HashMap<String, Candidate>();
         facilities.forEach(f -> candidates.put(f.id(), new Candidate(f, Eligibility.COMPLETED)));
         var assessment = new OperatingAssessment(CATALOG, candidates, new Stock(Map.of()), Map.of(), ZERO,
-                List.of(new Extraction(ENERGY, 1, of(1))), Storage.UNLIMITED, List.of(), Map.of());
+                sources, storage, List.of(), Map.of());
         var states = new AtomicInteger();
         assertTrue(assessment.assess(candidates.keySet(), () -> {
             int count = states.incrementAndGet();

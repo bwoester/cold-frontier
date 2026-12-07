@@ -75,28 +75,35 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
                                      List<RecipePool> funded, Runnable onSearchState) {
         // Pure consumers can join after supply is established. The final flow check includes them.
         var ready = new HashSet<String>();
-        var established = new HashSet<String>();
-        var pending = new HashSet<String>();
+        var suppliers = new HashSet<String>();
         for (String id : selected) {
-            var candidate = candidates.get(id);
-            var facility = candidate.facility();
+            var facility = candidates.get(id).facility();
             if (facility.extraction().isEmpty() && facility.recipeCapacity().isEmpty() && facility.storage().isEmpty()) {
                 continue;
             }
-            if (continuousUpkeep(facility).isEmpty()) {
-                ready.add(id);
-            } else if (candidate.eligibility() == Upkeep.Eligibility.OPERATING) {
-                established.add(id);
-            } else {
-                pending.add(id);
-            }
+            if (continuousUpkeep(facility).isEmpty()) ready.add(id);
+            else suppliers.add(id);
         }
-        if (pending.isEmpty()) return true;
-        // Discrete renewals and recipe funding are already fixed. Suppliers with no
-        // continuous upkeep can start first in every ordering, with all their capacity.
+        if (suppliers.stream().allMatch(id -> candidates.get(id).eligibility() == Upkeep.Eligibility.OPERATING)) {
+            return true;
+        }
+        // Every group sees the same funded recipes, boundary stock and independently usable capacity.
         var fixed = contributions(independent, ready);
-        var suppliers = new HashSet<>(established);
-        suppliers.addAll(pending);
+        var groups = StartupDependencies.groups(suppliers, candidates, catalog, funded, recipes);
+        for (var group : groups) {
+            if (!canStartGroup(group, fixed, balance, funded, onSearchState)) return false;
+        }
+        return true;
+    }
+
+    private boolean canStartGroup(Set<String> suppliers, Contributions fixed, Stock balance,
+                                  List<RecipePool> funded, Runnable onSearchState) {
+        var established = new HashSet<String>();
+        var pending = new HashSet<String>();
+        for (String id : suppliers) {
+            if (candidates.get(id).eligibility() == Upkeep.Eligibility.OPERATING) established.add(id);
+            else pending.add(id);
+        }
         // Certify whole layers for independent facilities and one-way chains. If even one
         // facility alone cannot start, try the other candidates before using its output.
         while (!pending.isEmpty()) {
