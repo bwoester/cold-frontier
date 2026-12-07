@@ -13,6 +13,8 @@ import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 
+import de.bwoester.coldfrontier.economycore.simulation.Upkeep;
+
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,13 +35,14 @@ public final class ColonyFixture {
     Stock initial = new Stock(Map.of());
     Snapshot state;
     final List<AdvanceResult> results = new ArrayList<>();
-    private final ColonySimulation simulation = new ColonySimulation();
+    ColonySimulation simulation = new ColonySimulation();
+    List<Upkeep.Facility> facilities = List.of();
 
     static ResourceId id(String name) { return new ResourceId(name); }
     static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
 
     void open() {
-        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits, residents));
+        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits, residents, facilities));
     }
 
     void advance(Instant time) {
@@ -66,6 +69,8 @@ public final class ColonyFixture {
         copy.deposits = deposits;
         copy.storage = storage;
         copy.residents = residents;
+        copy.simulation = simulation;
+        copy.facilities = facilities;
         return copy;
     }
 
@@ -77,7 +82,7 @@ public final class ColonyFixture {
         copy.state = new Snapshot(state.settledThrough(), new Stock(state.stock().balances()), state.extraction(),
                 state.remainder(), state.pools().stream().map(pool ->
                         new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList(),
-                new Storage(state.storage().finite()), depositsAtRestore, state.residents());
+                new Storage(state.storage().finite()), depositsAtRestore, state.residents(), state.upkeep());
         // Retain already observed results only in the test observer, outside the restored kernel.
         copy.results.addAll(results);
         return copy;
@@ -107,7 +112,7 @@ public final class ColonyFixture {
         var rate = results.getLast().drinkingWater().servedPerHour();
         advance(before.settledThrough());
         assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of(), Map.of(),
-                new DrinkingWater(Quantity.ZERO, Quantity.ZERO, rate)), results.getLast());
+                new DrinkingWater(Quantity.ZERO, Quantity.ZERO, rate), new Upkeep.Movements(Map.of(), Map.of(), List.of())), results.getLast());
     }
 
     void singlePool(long rate, Map<ResourceId, Quantity> inputs, Map<ResourceId, Quantity> outputs) {

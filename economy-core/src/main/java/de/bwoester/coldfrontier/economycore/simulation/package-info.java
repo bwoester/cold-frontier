@@ -1,2 +1,2 @@
-/** Settles resident service and production over elapsed time, then orders actions, receipts and funding. */
+/** Settles resident service, production and fixed upkeep, with atomic operating decisions at exact boundaries. */
 package de.bwoester.coldfrontier.economycore.simulation;

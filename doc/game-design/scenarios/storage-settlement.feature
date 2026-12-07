@@ -22,7 +22,7 @@ Feature: Storage capacity reconciles shared stock after eligible boundary claims
       | fails      | 60          | 0        | 0     | 5    |
       | fails      | 59,60,60    | 0        | 0     | 5    |
 
-  @pending
+  @economy-core
   Scenario: Delivered ice can fund activation of its own store
     Given opening ice capacity and stock are both zero
     And a delivery transfers 5 ice at second 60

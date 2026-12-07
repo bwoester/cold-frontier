@@ -22,6 +22,19 @@ import java.util.TreeMap;
 
 /** Stateless computation for one colony with shared storage and piecewise constant rates. */
 public final class ColonySimulation {
+    private final Upkeep.Selection selection;
+    private final Upkeep.Recovery recovery;
+
+    public ColonySimulation() {
+        this(decision -> { throw new IllegalStateException("Upkeep shortfall requires a selection strategy"); },
+                (facility, time) -> java.util.Optional.empty());
+    }
+
+    public ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery) {
+        this.selection = Objects.requireNonNull(selection);
+        this.recovery = Objects.requireNonNull(recovery);
+    }
+
     /** Settles the initial funding phase, in first-appearance priority order across eligible recipe contributions. */
     public AdvanceResult open(Instant time, Stock stock, List<Extraction> groups,
                               List<RecipePool> contributions, ResourceCatalog catalog) {
@@ -44,9 +57,16 @@ public final class ColonySimulation {
     public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
                               List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits,
                               Residents residents) {
+        return open(time, stock, storage, groups, contributions, catalog, deposits, residents, List.of());
+    }
+
+    /** Opening groups, capacity and storage here are independent of the supplied facility contributions. */
+    public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
+                              List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits,
+                              Residents residents, List<Upkeep.Facility> facilities) {
         var pools = RecipePool.atOpening(contributions);
-        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents), catalog);
-        run.settleOpening();
+        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents), catalog, selection, recovery);
+        run.settleOpening(facilities);
         return run.result(time);
     }
 
@@ -66,7 +86,7 @@ public final class ColonySimulation {
         if (target.isBefore(opening.settledThrough)) {
             throw new IllegalArgumentException("Target precedes the settled state");
         }
-        var run = new SettlementRun(opening, catalog);
+        var run = new SettlementRun(opening, catalog, selection, recovery);
         run.requireSettledOpening();
         var boundaries = new TreeMap<Instant, Boundary>();
         boundaries.put(target, new Boundary());
@@ -79,6 +99,8 @@ public final class ColonySimulation {
             Boundary boundary = boundaries.computeIfAbsent(time, ignored -> new Boundary());
             boundary.hasInputs = true;
             switch (input) {
+                case Completion completion -> boundary.completed.add(completion.facility);
+                case Destruction destruction -> boundary.destroyed.add(destruction.facilityId);
                 case Purchase purchase -> {
                     validateAmount(catalog, purchase.paymentResource, purchase.totalPrice);
                     boundary.purchases.add(purchase);
@@ -120,6 +142,8 @@ public final class ColonySimulation {
 
     static final class Boundary {
         boolean hasInputs;
+        final List<Upkeep.Facility> completed = new ArrayList<>();
+        final List<String> destroyed = new ArrayList<>();
         final List<Purchase> purchases = new ArrayList<>();
         final List<Extraction> shutdowns = new ArrayList<>();
         final List<Extraction> activations = new ArrayList<>();
@@ -130,8 +154,23 @@ public final class ColonySimulation {
         final Map<String, Quantity> capacities = new HashMap<>();
     }
 
-    public sealed interface EffectiveInput permits Purchase, Activation, Shutdown, Capacity, Supply, Delivery, StorageChange {
+    public sealed interface EffectiveInput permits Purchase, Activation, Shutdown, Capacity, Supply, Delivery, StorageChange, Completion, Destruction {
         Instant effectiveAt();
+    }
+
+    /** Physical completion supplies an individually eligible candidate at the boundary. */
+    public record Completion(Instant effectiveAt, Upkeep.Facility facility) implements EffectiveInput {
+        public Completion {
+            Objects.requireNonNull(effectiveAt);
+            Objects.requireNonNull(facility);
+        }
+    }
+
+    public record Destruction(Instant effectiveAt, String facilityId) implements EffectiveInput {
+        public Destruction {
+            Objects.requireNonNull(effectiveAt);
+            if (facilityId.isBlank()) throw new IllegalArgumentException("Expected a facility id");
+        }
     }
 
     /** Independent stock receipt credited during earned-work settlement. */
@@ -171,7 +210,7 @@ public final class ColonySimulation {
         }
     }
 
-    /** New total eligible processing rate for an existing pool, effective for subsequent work. */
+    /** Independent processing capacity for an existing pool, in addition to operating facility contributions. */
     public record Capacity(Instant effectiveAt, String recipeId, Quantity operationsPerHour) implements EffectiveInput {
         public Capacity {
             Objects.requireNonNull(effectiveAt);
@@ -223,7 +262,13 @@ public final class ColonySimulation {
     /** Settled balances, extraction carry and funded work. Pool order is the discrete funding priority. */
     public record Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
                            Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage,
-                           Map<ResourceId, Deposit> deposits, Residents residents) {
+                           Map<ResourceId, Deposit> deposits, Residents residents, Upkeep.State upkeep) {
+        public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
+                        Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage,
+                        Map<ResourceId, Deposit> deposits, Residents residents) {
+            this(settledThrough, stock, extraction, remainder, pools, storage, deposits, residents, Upkeep.State.EMPTY);
+        }
+
         public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
                         Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage,
                         Map<ResourceId, Deposit> deposits) {
@@ -254,6 +299,7 @@ public final class ColonySimulation {
             Objects.requireNonNull(stock);
             Objects.requireNonNull(storage);
             Objects.requireNonNull(residents);
+            Objects.requireNonNull(upkeep);
             deposits = Map.copyOf(deposits);
             pools = List.copyOf(pools);
             extraction = Extraction.coalesce(extraction);
@@ -313,7 +359,7 @@ public final class ColonySimulation {
                                 Map<ResourceId, Quantity> grossSupply, List<Delivery> deliveries,
                                 Map<ResourceId, Quantity> storageLoss,
                                 List<BoundaryLoss> inputBoundaryLosses, Map<ResourceId, Quantity> depositDebits,
-                                DrinkingWater drinkingWater) {
+                                DrinkingWater drinkingWater, Upkeep.Movements upkeep) {
         public AdvanceResult {
             Objects.requireNonNull(state);
             grossExtraction = Map.copyOf(grossExtraction);
@@ -325,6 +371,7 @@ public final class ColonySimulation {
             inputBoundaryLosses = List.copyOf(inputBoundaryLosses);
             depositDebits = Map.copyOf(depositDebits);
             Objects.requireNonNull(drinkingWater);
+            Objects.requireNonNull(upkeep);
         }
     }
 }

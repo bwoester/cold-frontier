@@ -1,4 +1,4 @@
-@pending @issue-106
+@economy-core @issue-106
 Feature: Mixed fixed upkeep funds supported colony operation
   Accepted target rules. All rates, facility names and resources in the fixtures
   are illustrative. Storage is sufficient and positive, resident demand is
