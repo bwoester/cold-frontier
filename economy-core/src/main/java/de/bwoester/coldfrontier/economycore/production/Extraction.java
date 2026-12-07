@@ -5,8 +5,6 @@ import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 
-import java.math.BigInteger;
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -60,12 +58,10 @@ public record Extraction(ResourceId resource, long operatingCount, Quantity hour
     }
 
     public static Yield settle(ResourceCatalog catalog, Map<ResourceId, Quantity> hourlyRates,
-                               Map<ResourceId, Quantity> openingRemainder, Duration elapsed) {
-        if (elapsed.isZero()) {
+                               Map<ResourceId, Quantity> openingRemainder, Quantity hours) {
+        if (hours.equals(Quantity.ZERO)) {
             return new Yield(Map.of(), Map.of(), openingRemainder);
         }
-        Quantity hours = Quantity.of(elapsed.getSeconds(), 3_600)
-                .add(Quantity.of(elapsed.getNano(), 3_600_000_000_000L));
         var beforePlayers = new HashMap<ResourceId, Quantity>();
         var atBoundary = new HashMap<ResourceId, Quantity>();
         var remainder = new HashMap<>(openingRemainder);
@@ -80,7 +76,7 @@ public record Extraction(ResourceId resource, long operatingCount, Quantity hour
             }
 
             Quantity total = earned.add(openingRemainder.getOrDefault(resource, Quantity.ZERO));
-            Quantity whole = new Quantity(total.numerator().divide(total.denominator()), BigInteger.ONE);
+            Quantity whole = total.floor();
             Quantity fraction = total.subtract(whole);
             // With positive rate and elapsed time, an integral total puts precisely the last crossing at the endpoint.
             if (fraction.equals(Quantity.ZERO)) {

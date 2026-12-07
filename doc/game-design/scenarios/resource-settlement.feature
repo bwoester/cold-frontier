@@ -3,8 +3,8 @@ Feature: Extraction and recipe quantities settle according to each resource defi
   These accepted examples specify the target economy. Rates and names in the
   fixtures are illustrative. All storage capacities are sufficient and positive.
 
-  @pending
-  Scenario Outline: A mixed recipe keeps its funded work when a continuous input runs out
+  @economy-core
+  Scenario Outline: A mixed recipe keeps its funded work when <input> runs out
     Given a pooled recipe can perform 10 operations per hour
     And each operation takes 1 discrete <package>, 2 discrete <parts> and 2 continuous <input>
     And each operation yields 1 discrete <product> and 2 continuous <output>
@@ -29,14 +29,14 @@ Feature: Extraction and recipe quantities settle according to each resource defi
       | ice     | steel  | energy | iron    | water   |
       | pellet  | sleeve | charge | insert  | brine   |
 
-  @pending
+  @economy-core
   Scenario: An incomplete discrete bill leaves all ingredients in stock
     Given an eligible pool needs 1 discrete ice, 2 discrete steel and 2 continuous energy per operation
     And the colony holds 1 ice, 1 steel and 2 energy
     When the colony evaluates recipe funding
     Then all stocks are unchanged and there is no funded operation
 
-  @pending
+  @economy-core
   Scenario: A funded operation waits for energy at zero progress
     Given an operationally eligible waterworks can perform 10 operations per hour
     And each operation takes 1 discrete ice and 2 continuous energy and yields 1 continuous water
@@ -53,7 +53,7 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     And the discrete bill has been paid exactly once
     And a direct advance and a subdivided advance with restore at minute 3 and repeated observations agree on funding, progress and movements
 
-  @pending
+  @economy-core
   Scenario: The next operation can be funded when completion exhausts energy
     Given an operationally eligible waterworks can perform 10 operations per hour
     And each operation takes 1 discrete ice and 2 continuous energy and yields 1 continuous water
@@ -64,7 +64,7 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     When the colony reaches minute 12
     Then the funded operation still has zero progress and the waterworks has produced no further water
 
-  @pending
+  @economy-core
   Scenario: A funding strategy can choose a recipe that must wait
     Given two operationally eligible recipe pools A and B each need 1 discrete ice per operation
     And A also needs continuous energy while B requires no other ingredient
@@ -77,8 +77,8 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     Then neither pool has progressed or produced any output
     And the ice remains committed to A
 
-  @pending
-  Scenario Outline: A player order at a completion boundary sees accrued flow before discrete settlement
+  @economy-core
+  Scenario Outline: A player order at second <time> sees accrued flow before discrete settlement
     Given a funded operation starts at second 0 and takes exactly 60 seconds
     And it earns 1 continuous water and 1 discrete iron per operation
     And no previous output, further operation or competing use exists
