@@ -15,10 +15,13 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
@@ -227,15 +230,75 @@ class MixedUpkeepTest {
     @CsvSource({"1,true", "2,false"})
     void twoProducersCannotBothClaimTheSameStartupSupply(long waterToGenerate, boolean starts) {
         var sim = new ColonySimulation(decision -> Set.of(), DAILY);
+        var result = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(new Extraction(ENERGY, 1, of(1))), List.of(), CATALOG, Map.of(), new Residents(0),
+                pumpLoop(waterToGenerate));
+        assertEquals(starts ? Set.of("A", "B", "C") : Set.of(), result.state().upkeep().operating());
+    }
+
+    private static List<Facility> pumpLoop(long waterToGenerate) {
         var pump = new Extraction(WATER, 1, of(1));
         var a = new Facility("A", Map.of(ENERGY, of(1)), List.of(pump), Map.of(), Map.of());
         var b = new Facility("B", Map.of(ENERGY, of(1)), List.of(pump), Map.of(), Map.of());
         var generator = new Facility("C", Map.of(WATER, of(waterToGenerate)),
                 List.of(new Extraction(ENERGY, 1, of(2))), Map.of(), Map.of());
-        var result = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
-                List.of(new Extraction(ENERGY, 1, of(1))), List.of(), CATALOG, Map.of(), new Residents(0),
-                List.of(a, b, generator));
-        assertEquals(starts ? Set.of("A", "B", "C") : Set.of(), result.state().upkeep().operating());
+        return List.of(a, b, generator);
+    }
+
+    @Test
+    void independentIceMinesDoNotMultiplyStartupOrderings() {
+        var facilities = new ArrayList<>(pumpLoop(2));
+        int loopStates = rejectedStartupStates(facilities, Integer.MAX_VALUE);
+        assertTrue(loopStates > 0, "The failing loop exercises the ordering search");
+
+        var mineIds = new HashSet<String>();
+        for (int i = 0; i < 20; i++) {
+            String id = "mine-" + i;
+            mineIds.add(id);
+            facilities.add(new Facility(id, Map.of(), List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of()));
+        }
+        assertEquals(loopStates, rejectedStartupStates(facilities, loopStates));
+
+        var sim = new ColonySimulation(decision -> {
+            assertFalse(decision.feasible().test(decision.candidates().keySet()));
+            assertTrue(decision.feasible().test(mineIds));
+            return mineIds;
+        }, DAILY);
+        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(new Extraction(ENERGY, 1, of(1))), List.of(), CATALOG, Map.of(), new Residents(0), facilities);
+        assertEquals(mineIds, opening.state().upkeep().operating());
+        var hour = advance(sim, opening.state(), START.plusSeconds(3600));
+        assertEquals(Map.of(ICE, of(20), ENERGY, of(1)), hour.grossExtraction());
+        assertEquals(hour.grossExtraction(), hour.state().stock().balances());
+        assertTrue(hour.upkeep().continuousPaid().isEmpty());
+    }
+
+    @Test
+    void startupOrderingCanUseCapacityOfAnIndependentlyFundedSupplier() {
+        var facilities = new ArrayList<>(pumpLoop(1));
+        var starter = new Recipe("starter", Map.of(CHEMICAL_ELEMENTS, of(1)), Map.of(ENERGY, of(1)));
+        facilities.add(new Facility("seed", Map.of(IRON, of(1)),
+                List.of(new Extraction(CHEMICAL_ELEMENTS, 1, of(1))), Map.of("starter", of(1)), Map.of(ENERGY, of(10))));
+        var sim = new ColonySimulation(decision -> fail("The seed can start one pump, then the generator"), DAILY);
+        var opening = sim.open(START, new Stock(Map.of(IRON, of(1))), new Storage(Map.of(ENERGY, ZERO)),
+                List.of(), List.of(new RecipePool(starter, ZERO)), CATALOG, Map.of(), new Residents(0), facilities);
+        assertEquals(Set.of("A", "B", "C", "seed"), opening.state().upkeep().operating());
+        assertEquals(Map.of(IRON, of(1)), opening.upkeep().prepaid());
+        var halfHour = advance(sim, opening.state(), START.plusSeconds(1800));
+        assertEquals(Map.of(ENERGY, of(1, 2), WATER, of(1, 2)), halfHour.state().stock().balances());
+    }
+
+    private static int rejectedStartupStates(List<Facility> facilities, int budget) {
+        var candidates = new HashMap<String, Candidate>();
+        facilities.forEach(f -> candidates.put(f.id(), new Candidate(f, Eligibility.COMPLETED)));
+        var assessment = new OperatingAssessment(CATALOG, candidates, new Stock(Map.of()), Map.of(), ZERO,
+                List.of(new Extraction(ENERGY, 1, of(1))), Storage.UNLIMITED, List.of(), Map.of());
+        var states = new AtomicInteger();
+        assertTrue(assessment.assess(candidates.keySet(), () -> {
+            int count = states.incrementAndGet();
+            assertTrue(count <= budget, () -> "Expanded " + count + " states, budget " + budget);
+        }).isEmpty());
+        return states.get();
     }
 
     @Test
