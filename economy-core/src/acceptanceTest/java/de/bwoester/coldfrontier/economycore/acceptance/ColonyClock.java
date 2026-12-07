@@ -13,6 +13,7 @@ public class ColonyClock {
     }
 
     @When("the colony reaches minute {long}")
+    @When("it reaches minute {long}")
     public void reachMinute(long minute) {
         observe.accept(Duration.ofMinutes(minute));
     }

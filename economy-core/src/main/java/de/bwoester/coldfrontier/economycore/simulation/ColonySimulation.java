@@ -37,8 +37,15 @@ public final class ColonySimulation {
     /** Deposits are optional per resource. Their extractors supply rated capacity at density one. */
     public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
                               List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits) {
+        return open(time, stock, storage, groups, contributions, catalog, deposits, new Residents(0));
+    }
+
+    /** Opens the colony with fixed resident population and drinking-water balance for this scenario. */
+    public AdvanceResult open(Instant time, Stock stock, Storage storage, List<Extraction> groups,
+                              List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits,
+                              Residents residents) {
         var pools = RecipePool.atOpening(contributions);
-        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits), catalog);
+        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents), catalog);
         run.settleOpening();
         return run.result(time);
     }
@@ -195,10 +202,34 @@ public final class ColonySimulation {
         }
     }
 
+    /** All resident people, including those without a job, and their water demand per game hour. */
+    public record Residents(long population, Quantity waterPerPersonPerHour) {
+        public Residents(long population) {
+            this(population, Quantity.of(1, 50));
+        }
+
+        public Residents {
+            if (population < 0) {
+                throw new IllegalArgumentException("Resident population must be nonnegative");
+            }
+            Objects.requireNonNull(waterPerPersonPerHour);
+        }
+
+        public Quantity hourlyDemand() {
+            return waterPerPersonPerHour.multiply(Quantity.of(population));
+        }
+    }
+
     /** Settled balances, extraction carry and funded work. Pool order is the discrete funding priority. */
     public record Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
                            Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage,
-                           Map<ResourceId, Deposit> deposits) {
+                           Map<ResourceId, Deposit> deposits, Residents residents) {
+        public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
+                        Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage,
+                        Map<ResourceId, Deposit> deposits) {
+            this(settledThrough, stock, extraction, remainder, pools, storage, deposits, new Residents(0));
+        }
+
         public Snapshot(Instant settledThrough, Stock stock, List<Extraction> extraction,
                         Map<ResourceId, Quantity> remainder, List<RecipePool> pools, Storage storage) {
             this(settledThrough, stock, extraction, remainder, pools, storage, Map.of());
@@ -222,6 +253,7 @@ public final class ColonySimulation {
             Objects.requireNonNull(settledThrough);
             Objects.requireNonNull(stock);
             Objects.requireNonNull(storage);
+            Objects.requireNonNull(residents);
             deposits = Map.copyOf(deposits);
             pools = List.copyOf(pools);
             extraction = Extraction.coalesce(extraction);
@@ -272,12 +304,16 @@ public final class ColonySimulation {
         }
     }
 
+    /** Elapsed service and unmet demand in this call, plus the service rate effective after settlement. */
+    public record DrinkingWater(Quantity served, Quantity unmet, Quantity servedPerHour) {}
+
     /** Only pools with movements or completions appear in recipes. */
     public record AdvanceResult(Snapshot state, Map<ResourceId, Quantity> grossExtraction,
                                 List<PurchaseOutcome> purchases, Map<String, RecipeMovements> recipes,
                                 Map<ResourceId, Quantity> grossSupply, List<Delivery> deliveries,
                                 Map<ResourceId, Quantity> storageLoss,
-                                List<BoundaryLoss> inputBoundaryLosses, Map<ResourceId, Quantity> depositDebits) {
+                                List<BoundaryLoss> inputBoundaryLosses, Map<ResourceId, Quantity> depositDebits,
+                                DrinkingWater drinkingWater) {
         public AdvanceResult {
             Objects.requireNonNull(state);
             grossExtraction = Map.copyOf(grossExtraction);
@@ -288,6 +324,7 @@ public final class ColonySimulation {
             storageLoss = Map.copyOf(storageLoss);
             inputBoundaryLosses = List.copyOf(inputBoundaryLosses);
             depositDebits = Map.copyOf(depositDebits);
+            Objects.requireNonNull(drinkingWater);
         }
     }
 }

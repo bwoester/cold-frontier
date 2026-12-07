@@ -28,6 +28,7 @@ public final class ColonyFixture {
     List<RecipePool> pools = List.of();
     List<Extraction> groups = List.of();
     Map<ResourceId, Deposit> deposits = Map.of();
+    Residents residents = new Residents(0);
     Storage storage = Storage.UNLIMITED;
     Stock initial = new Stock(Map.of());
     Snapshot state;
@@ -38,7 +39,7 @@ public final class ColonyFixture {
     static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
 
     void open() {
-        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits));
+        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits, residents));
     }
 
     void advance(Instant time) {
@@ -64,6 +65,7 @@ public final class ColonyFixture {
         copy.groups = groups;
         copy.deposits = deposits;
         copy.storage = storage;
+        copy.residents = residents;
         return copy;
     }
 
@@ -75,7 +77,7 @@ public final class ColonyFixture {
         copy.state = new Snapshot(state.settledThrough(), new Stock(state.stock().balances()), state.extraction(),
                 state.remainder(), state.pools().stream().map(pool ->
                         new RecipePool(pool.recipe(), pool.operationsPerHour(), pool.fundedProgress())).toList(),
-                new Storage(state.storage().finite()), depositsAtRestore);
+                new Storage(state.storage().finite()), depositsAtRestore, state.residents());
         // Retain already observed results only in the test observer, outside the restored kernel.
         copy.results.addAll(results);
         return copy;
@@ -102,8 +104,10 @@ public final class ColonyFixture {
 
     void checkRepeat() {
         var before = state;
+        var rate = results.getLast().drinkingWater().servedPerHour();
         advance(before.settledThrough());
-        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of(), Map.of()), results.getLast());
+        assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of(), Map.of(),
+                new DrinkingWater(Quantity.ZERO, Quantity.ZERO, rate)), results.getLast());
     }
 
     void singlePool(long rate, Map<ResourceId, Quantity> inputs, Map<ResourceId, Quantity> outputs) {

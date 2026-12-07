@@ -6,7 +6,7 @@ The [economy rules](../economy.md#resource-settlement-catalog) and [phase order]
 | --- | --- | --- |
 | Planetary deposit depletion, bound in the core | [Quadratic ice extraction](deposit-extraction.feature) | Exact credit and funding times, the frozen floor, storage loss and a change of active mining capacity across restore. |
 | Accepted mixed recipes, bound in the core | [Extraction and recipe settlement](resource-settlement.feature) | Both resource vocabularies, atomic funding, interrupted work and restore, competing discrete bills and 59/60/61-second player visibility. |
-| Accepted resident supply, pending | [Drinking water](drinking-water-timing.feature) | Resident priority, shortage and recovery. |
+| Resident drinking water, bound in the core | [Drinking water](drinking-water-timing.feature) | Population-derived demand, exact exhaustion and immediate recovery across checkpoints. |
 | Accepted continuous extraction, bound in the core | [Extraction and recipe settlement](resource-settlement.feature) | Three exact brine purchase outcomes at 99, 100 and 101 seconds, plus fractional chemical extraction with subdivision and restore. |
 | Accepted mixed upkeep, pending | [Mixed upkeep](mixed-upkeep.feature) | Continuous exhaustion, pooled prepayment and retained coverage, mixed funding, feasible shutdown selection, activation and recovery. |
 | Accepted discrete extraction, bound in both suites | [Pooled iron extraction](pooled-extraction.feature), [iron progress](production-progress.feature) | Whole iron becomes available at the pooled crossing. Construction and repeated observations preserve prior progress. |
