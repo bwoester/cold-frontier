@@ -16,6 +16,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
@@ -66,6 +67,34 @@ class DrinkingWaterTest {
         assertEquals(new DrinkingWater(of(12, 5), of(8, 5), of(2)), direct.drinkingWater());
         assertEquals(Map.of(WATER, of(3, 5)), direct.recipes().get("industry").consumed());
         assertEquals(direct.state(), advance(exhausted.state(), HOUR).state());
+    }
+
+    @Test
+    void combinedDrawEmptiesTheBufferBetweenPublicInstants() {
+        var consumer = new RecipePool(new Recipe("industry", Map.of(WATER, of(1)), Map.of(ENERGY, of(1))), of(3));
+        var state = simulation.open(START, new Stock(Map.of(WATER, of(1))), new Storage(Map.of(WATER, of(1))),
+                List.of(), List.of(consumer), CATALOG, Map.of(), RESIDENTS).state();
+
+        // The combined 7 water/h draw exhausts 1 water after exactly 1/7 hour.
+        var before = advance(state, START.plusNanos(514_285_714_285L));
+        assertTrue(before.state().stock().available(WATER).compareTo(ZERO) > 0);
+        assertEquals(of(4), before.drinkingWater().servedPerHour());
+        var after = advance(before.state(), START.plusNanos(514_285_714_286L));
+        assertEquals(ZERO, after.state().stock().available(WATER));
+        assertEquals(ZERO, after.drinkingWater().servedPerHour());
+
+        var direct = advance(state, HOUR);
+        var closing = advance(after.state(), HOUR);
+        assertEquals(direct.state(), closing.state());
+        assertEquals(ZERO, direct.state().stock().available(WATER));
+        List<AdvanceResult> split = List.of(before, after, closing);
+        assertEquals(new DrinkingWater(of(4, 7), of(24, 7), ZERO), direct.drinkingWater());
+        assertEquals(of(4, 7), split.stream().map(result -> result.drinkingWater().served()).reduce(ZERO, Quantity::add));
+        assertEquals(of(24, 7), split.stream().map(result -> result.drinkingWater().unmet()).reduce(ZERO, Quantity::add));
+        assertEquals(Map.of(WATER, of(3, 7)), direct.recipes().get("industry").consumed());
+        assertEquals(of(3, 7), split.stream().map(result -> result.recipes().get("industry"))
+                .filter(Objects::nonNull).map(movement -> movement.consumed().getOrDefault(WATER, ZERO))
+                .reduce(ZERO, Quantity::add));
     }
 
     @Test
