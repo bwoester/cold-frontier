@@ -16,6 +16,14 @@ For competing recipe funding, a deterministic strategy can assign a feasible dis
 
 Give each use case an extension point shaped by its own inputs and result. A staffing policy and an upkeep policy can follow the same pattern with separate contracts. Introduce the extension point when there is a concrete choice to vary.
 
+### Operating selection and restart order
+
+**Accepted contract for the first iteration.** In one decision the upkeep selection strategy returns the complete proposed operating set and the order in which the core should check the selected automatic restarts. Every selected facility due for recovery occurs exactly once in that order. Continuing facilities and first activations retain their own eligibility and supply checks. An equivalent representation may derive the operating set from the result. The contract does not require storing an ID twice.
+
+The core checks the supplied order against the shared supply available for recovery at the effective boundary. Each step accounts for its claim in the trial. A newly recovering facility contributes its output over the following elapsed interval. Its output cannot fund its own admission or another recovery in the same round. The core validates the resulting operating set, including resident service, shared storage, mixed upkeep and pooled renewal. Only a valid complete proposal commits funding and facility transitions. An invalid proposal fails as a whole. Checking the proposed sequence requires no search for a different recovery order.
+
+The reusable contract tests cover order and membership, duplicate or ineligible entries, competition for the same supply and rejection without side effects. Equivalent candidate iteration orders, replay and checkpoint restore must reproduce both membership and order. A strategy may pick either of two legal orders according to its policy. For a pump and a cooled generator due together at empty water stock, putting the pump first cannot justify the generator. Repeat with sufficient water already delivered to allow both. [Selection policy](https://github.com/bwoester/cold-frontier/issues/123) · [Core contract tests](https://github.com/bwoester/cold-frontier/issues/124) · [Recovery rules](https://github.com/bwoester/cold-frontier/issues/126#accepted-rules-for-the-first-iteration)
+
 ## Starting with a simple strategy
 
 A stable ordering by persistent IDs or a reproducible draw can serve as a first strategy where the game rules leave candidates equally eligible. ID ordering can repeatedly favor the same buildings. A draw can distribute that advantage across decisions, but the same decision must produce the same outcome on replay. Derive the draw from stable simulation inputs, such as the identity of the decision and the effective game time, with candidates in a stable order.
