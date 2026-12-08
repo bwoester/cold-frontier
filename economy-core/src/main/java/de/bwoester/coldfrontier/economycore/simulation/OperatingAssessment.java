@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 
 /** Immutable boundary inputs. Trials project the same funding, capacity and flows that a successful commit uses. */
@@ -66,13 +67,17 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         }
         var flows = flowRates(all, all.continuous, balance, pools);
         if (!flows.supported()) return Optional.empty();
-        if (!startupSupported(selected, independent, balance, pools, onSearchState)) return Optional.empty();
+        if (!startupSupported(selected, independent, all.continuous, balance, pools, onSearchState)) return Optional.empty();
         return Optional.of(new Plan(balance, all.storage, all.groups, all.rates, pools,
                 bills, renewals, all.continuous, all.discrete, flows));
     }
 
-    private boolean startupSupported(Set<String> selected, Contributions independent, Stock balance,
-                                     List<RecipePool> funded, Runnable onSearchState) {
+    private boolean startupSupported(Set<String> selected, Contributions independent, Map<ResourceId, Quantity> upkeep,
+                                     Stock balance, List<RecipePool> funded, Runnable onSearchState) {
+        if (selected.stream().allMatch(id -> candidates.get(id).eligibility() == Upkeep.Eligibility.OPERATING)) {
+            return true;
+        }
+        var covered = independentlyCoveredResources(independent, upkeep, funded);
         // Pure consumers can join after supply is established. The final flow check includes them.
         var ready = new HashSet<String>();
         var suppliers = new HashSet<String>();
@@ -81,19 +86,45 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
             if (facility.extraction().isEmpty() && facility.recipeCapacity().isEmpty() && facility.storage().isEmpty()) {
                 continue;
             }
-            if (continuousUpkeep(facility).isEmpty()) ready.add(id);
+            if (covered.containsAll(continuousUpkeep(facility).keySet())) ready.add(id);
             else suppliers.add(id);
         }
         if (suppliers.stream().allMatch(id -> candidates.get(id).eligibility() == Upkeep.Eligibility.OPERATING)) {
             return true;
         }
-        // Every group sees the same funded recipes, boundary stock and independently usable capacity.
+        // Keep the certified suppliers' actual demand and output in every remaining trial.
         var fixed = contributions(independent, ready);
         var groups = StartupDependencies.groups(suppliers, candidates, catalog, funded, recipes);
         for (var group : groups) {
             if (!canStartGroup(group, fixed, balance, funded, onSearchState)) return false;
         }
         return true;
+    }
+
+    /** Bound every possible draw before admitting a supplier without searching its startup order. */
+    private Set<ResourceId> independentlyCoveredResources(Contributions independent, Map<ResourceId, Quantity> upkeep,
+                                                         List<RecipePool> funded) {
+        var maximumDraw = new HashMap<>(upkeep);
+        maximumDraw.merge(WATER, residentDemand, Quantity::add);
+        for (var pool : funded) {
+            if (pool.fundedProgress().isEmpty()) continue;
+            var recipe = pool.recipe();
+            for (var resource : recipes.get(recipe.id()).continuousInputs()) {
+                var draw = pool.operationsPerHour().multiply(recipe.inputs().get(resource));
+                maximumDraw.merge(resource, draw, Quantity::add);
+            }
+        }
+        var covered = new HashSet<ResourceId>();
+        for (var item : maximumDraw.entrySet()) {
+            var id = item.getKey();
+            // Count only pre-existing independent inflow through usable storage. Even reserving
+            // all selected upkeep and full recipe draw leaves this resource covered at every startup step.
+            if (independent.storage.permitsFlow(id)
+                    && independent.rates.getOrDefault(id, ZERO).compareTo(item.getValue()) >= 0) {
+                covered.add(id);
+            }
+        }
+        return covered;
     }
 
     private boolean canStartGroup(Set<String> suppliers, Contributions fixed, Stock balance,

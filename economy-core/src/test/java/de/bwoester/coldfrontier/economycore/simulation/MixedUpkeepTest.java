@@ -247,8 +247,8 @@ class MixedUpkeepTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"0,0", "1,25"})
-    void independentIceMinesDoNotMultiplyStartupOrderings(long upkeep, long independentSupply) {
+    @CsvSource({"0,0,0", "1,25,0", "1,25,1"})
+    void independentIceMinesDoNotMultiplyStartupOrderings(long upkeep, long independentSupply, long energyHundredths) {
         var facilities = new ArrayList<>(pumpLoop(2));
         var sources = new ArrayList<>(List.of(new Extraction(ENERGY, 1, of(1))));
         var storage = new Storage(Map.of(CHEMICAL_ELEMENTS, of(100)));
@@ -257,12 +257,10 @@ class MixedUpkeepTest {
 
         if (independentSupply > 0) sources.add(new Extraction(CHEMICAL_ELEMENTS, 1, of(independentSupply)));
         Map<ResourceId, Quantity> mineUpkeep = upkeep == 0 ? Map.of() : Map.of(CHEMICAL_ELEMENTS, of(upkeep));
+        var mines = iceMines(mineUpkeep, energyHundredths);
+        facilities.addAll(mines);
         var mineIds = new HashSet<String>();
-        for (int i = 0; i < 20; i++) {
-            String id = "mine-" + i;
-            mineIds.add(id);
-            facilities.add(new Facility(id, mineUpkeep, List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of()));
-        }
+        mines.forEach(mine -> mineIds.add(mine.id()));
         assertEquals(loopStates, rejectedStartupStates(facilities, sources, storage, loopStates));
 
         var sim = new ColonySimulation(decision -> {
@@ -277,10 +275,68 @@ class MixedUpkeepTest {
         assertEquals(of(20), hour.grossExtraction().get(ICE));
         assertEquals(of(independentSupply), hour.grossExtraction().getOrDefault(CHEMICAL_ELEMENTS, ZERO));
         assertEquals(upkeep == 0 ? Map.of() : Map.of(CHEMICAL_ELEMENTS, of(20)), hour.upkeep().continuousPaid());
-        var stock = new HashMap<>(Map.of(ICE, of(20), ENERGY, of(1)));
+        var stock = new HashMap<>(Map.of(ICE, of(20), ENERGY, of(100 + 20 * energyHundredths, 100)));
         if (upkeep > 0) stock.put(CHEMICAL_ELEMENTS, of(5));
         assertEquals(stock, hour.state().stock().balances());
         assertTrue(hour.storageLoss().isEmpty());
+    }
+
+    private static List<Facility> iceMines(Map<ResourceId, Quantity> upkeep, long energyHundredths) {
+        var extraction = new ArrayList<>(List.of(new Extraction(ICE, 1, of(1))));
+        if (energyHundredths > 0) extraction.add(new Extraction(ENERGY, 1, of(energyHundredths, 100)));
+        var mines = new ArrayList<Facility>();
+        for (int i = 0; i < 20; i++) {
+            mines.add(new Facility("mine-" + i, upkeep, extraction, Map.of(), Map.of()));
+        }
+        return mines;
+    }
+
+    @Test
+    void fullMineOutputPaysForBothPumpsAtTheExactStartupThreshold() {
+        var facilities = new ArrayList<>(pumpLoop(2));
+        facilities.addAll(iceMines(Map.of(CHEMICAL_ELEMENTS, of(1)), 5));
+        var sources = List.of(new Extraction(ENERGY, 1, of(1)), new Extraction(CHEMICAL_ELEMENTS, 1, of(25)));
+        var sim = new ColonySimulation(decision -> fail("Both pumps have full startup support"), DAILY);
+        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, sources, List.of(),
+                CATALOG, Map.of(), new Residents(0), facilities);
+        assertEquals(facilities.size(), opening.state().upkeep().operating().size());
+        var hour = advance(sim, opening.state(), START.plusSeconds(3600));
+        assertEquals(Map.of(ICE, of(20), ENERGY, of(2), CHEMICAL_ELEMENTS, of(5)), hour.state().stock().balances());
+        assertEquals(Map.of(ENERGY, of(2), WATER, of(2), CHEMICAL_ELEMENTS, of(20)), hour.upkeep().continuousPaid());
+        assertTrue(hour.storageLoss().isEmpty());
+    }
+
+    @Test
+    void residentWaterCannotAlsoCertifyTheStartupOfItsProducer() {
+        var pump = new Facility("pump", Map.of(WATER, of(1)), List.of(new Extraction(WATER, 1, of(1))),
+                Map.of(), Map.of());
+        var sim = new ColonySimulation(decision -> {
+            assertFalse(decision.feasible().test(Set.of("pump")));
+            return Set.of();
+        }, DAILY);
+        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(new Extraction(WATER, 1, of(1))),
+                List.of(), CATALOG, Map.of(), new Residents(50), List.of(pump));
+        assertTrue(opening.state().upkeep().operating().isEmpty());
+        assertEquals(of(1), advance(sim, opening.state(), START.plusSeconds(3600)).drinkingWater().served());
+    }
+
+    @Test
+    void independentInflowCanBeNeededByAFundedStartupRecipe() {
+        // The starter recipe uses the chemical flow to start the generator first. Once
+        // the generator runs, its energy supports upkeep and the mine can take the chemicals.
+        var starter = new Recipe("starter", Map.of(CHEMICAL_ELEMENTS, of(1)), Map.of(ENERGY, of(1)));
+        var generator = new Facility("generator", Map.of(ENERGY, of(1)), List.of(new Extraction(ENERGY, 1, of(2))),
+                Map.of(), Map.of());
+        var mine = new Facility("mine", Map.of(CHEMICAL_ELEMENTS, of(1)), List.of(new Extraction(ICE, 1, of(1))),
+                Map.of(), Map.of());
+        var sim = new ColonySimulation(decision -> fail("The generator can start before the mine"), DAILY);
+        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(new Extraction(CHEMICAL_ELEMENTS, 1, of(1))), List.of(new RecipePool(starter, of(1))),
+                CATALOG, Map.of(), new Residents(0), List.of(mine, generator));
+        assertEquals(Set.of("mine", "generator"), opening.state().upkeep().operating());
+        var hour = advance(sim, opening.state(), START.plusSeconds(3600));
+        assertEquals(Map.of(ICE, of(1), ENERGY, of(1)), hour.state().stock().balances());
+        assertTrue(hour.recipes().isEmpty());
     }
 
     @Test
