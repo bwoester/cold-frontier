@@ -248,7 +248,7 @@ class OrderedRecoveryTest {
         int count = mines ? 2 : 20;
         for (int i = 0; i < count; i++) {
             facilities.add(new Facility("pump-" + i, Map.of(ENERGY, of(1)),
-                    List.of(new Extraction(WATER, 1, of(fixture.startsWith("heterogeneous") ? i + 1 : 1))), Map.of(), Map.of()));
+                    List.of(new Extraction(WATER, 1, fixture.startsWith("heterogeneous") ? of(1001 + i, 1000) : of(1))), Map.of(), Map.of()));
         }
         facilities.add(new Facility("z-generator", Map.of(WATER, of(mines ? 2 : 10)),
                 List.of(new Extraction(ENERGY, 1, of(count))), Map.of(), Map.of()));
