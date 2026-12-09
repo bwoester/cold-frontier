@@ -8,16 +8,22 @@ import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 
 /** Actual rates on the right of one boundary. Every draw on a buffer shares one exhaustion calculation. */
-record FlowRates(boolean supported, Quantity residentService, Map<String, Quantity> workRates,
+record FlowRates(Set<ResourceId> shortages, Quantity residentService, Map<String, Quantity> workRates,
                  Optional<Quantity> hoursToExhaustion) {
+    boolean supported() {
+        return shortages.isEmpty();
+    }
+
     static FlowRates calculate(Stock stock, Storage storage, Map<ResourceId, Quantity> extraction,
                                List<RecipePool> pools, Map<String, RecipeWork> recipes,
                                Map<ResourceId, Quantity> upkeep, Quantity residentDemand) {
@@ -51,20 +57,27 @@ record FlowRates(boolean supported, Quantity residentService, Map<String, Quanti
         if (stock.available(WATER).equals(ZERO)) served = served.min(inflow.getOrDefault(WATER, ZERO));
         draw.merge(WATER, served, Quantity::add);
 
+        var shortages = new HashSet<ResourceId>();
         Optional<Quantity> horizon = Optional.empty();
         for (var entry : draw.entrySet()) {
             var id = entry.getKey();
             var demand = entry.getValue();
             if (demand.equals(ZERO)) continue;
-            if (!storage.permitsFlow(id)) return new FlowRates(false, served, rates, Optional.empty());
+            if (!storage.permitsFlow(id)) {
+                shortages.add(id);
+                continue;
+            }
             var supply = inflow.getOrDefault(id, ZERO);
             if (demand.compareTo(supply) > 0) {
                 var stored = stock.available(id);
-                if (stored.equals(ZERO)) return new FlowRates(false, served, rates, Optional.empty());
+                if (stored.equals(ZERO)) {
+                    shortages.add(id);
+                    continue;
+                }
                 var depletion = stored.divide(demand.subtract(supply));
                 horizon = Optional.of(horizon.map(depletion::min).orElse(depletion));
             }
         }
-        return new FlowRates(true, served, Map.copyOf(rates), horizon);
+        return new FlowRates(Set.copyOf(shortages), served, Map.copyOf(rates), horizon);
     }
 }

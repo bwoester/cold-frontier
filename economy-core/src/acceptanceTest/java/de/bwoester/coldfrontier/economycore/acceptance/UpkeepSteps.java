@@ -8,6 +8,7 @@ import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.simulation.Upkeep.*;
 import de.bwoester.coldfrontier.economycore.simulation.Upkeep.Decision;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
+import de.bwoester.coldfrontier.economycore.stock.Storage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -297,7 +298,7 @@ public class UpkeepSteps {
     public void singleCommit() {
         assertEquals(Map.of(IRON, of(1)), colony.results.getLast().upkeep().prepaid());
         assertTrue(colony.results.getLast().recipes().isEmpty());
-        assertEquals(3, events(colony).size());
+        assertEquals(List.of("B", "C"), events(colony).stream().map(Transition::facility).toList());
         colony.checkRepeat();
     }
 
@@ -404,6 +405,7 @@ public class UpkeepSteps {
                 Map.of(), Map.of());
         var generator = new Facility("generator", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(1))),
                 Map.of(), Map.of());
+        colony.storage = new Storage(Map.of(ENERGY, ZERO));
         colony.facilities = List.of(pump, generator);
         colony.open();
         assertEquals(Map.of("pump", of(8), "generator", of(8)), colony.state.upkeep().retryInHours());
@@ -412,6 +414,7 @@ public class UpkeepSteps {
     @When("solar supplies the pump and {int} water is delivered at that exact hour")
     public void retryWithCreditedWater(int water) {
         Instant due = minute(480);
+        colony.inputs.add(new StorageChange(due, ENERGY, of(100), StoreTransition.ACTIVATION));
         colony.inputs.add(new Activation(due, new Extraction(ENERGY, 1, of(1))));
         if (water > 0) colony.inputs.add(new Delivery("water", due, Map.of(WATER, of(water))));
         scripted = new Proposal(Set.of("pump"), List.of("pump"));

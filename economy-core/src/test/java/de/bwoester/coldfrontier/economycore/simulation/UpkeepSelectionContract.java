@@ -40,13 +40,13 @@ abstract class UpkeepSelectionContract {
     private record Fixture(Stock stock, Storage storage, List<Extraction> groups, List<RecipePool> pools,
                            Residents residents, List<Facility> facilities, Predicate<Set<String>> legal) {}
 
-    private AdvanceResult exercise(Fixture fixture, boolean restoreAndReverse) {
+    private AdvanceResult exercise(Fixture fixture, boolean reverse) {
         var invocations = new ArrayList<Set<String>>();
         var policy = strategy();
         var sim = new ColonySimulation(decision -> {
             var ids = decision.candidates().keySet().stream().sorted().toList();
             var ordered = new LinkedHashMap<String, Candidate>();
-            for (String id : restoreAndReverse ? ids.reversed() : ids) ordered.put(id, decision.candidates().get(id));
+            for (String id : reverse ? ids.reversed() : ids) ordered.put(id, decision.candidates().get(id));
             var input = new Upkeep.Decision(decision.time(), ordered, decision.stock(), decision.paidCoverage(),
                     decision.residentWaterPerHour(), decision.catalog(), decision.independentExtraction(),
                     decision.independentStorage(), decision.independentPools(), decision.feasible());
@@ -70,18 +70,11 @@ abstract class UpkeepSelectionContract {
             return proposal;
         }, (facility, time) -> Optional.empty());
 
-        // Restore into a new simulation at an intermediate observation with the same future domain inputs.
-        var opener = new ColonySimulation();
-        var start = opener.open(START, fixture.stock, fixture.storage, List.of(), fixture.pools,
-                CATALOG, Map.of(), fixture.residents).state();
-        var checkpoint = restoreAndReverse ? opener.advance(start, AT.minusNanos(1), CATALOG, List.of()).state() : start;
-        var entries = restoreAndReverse ? fixture.facilities.reversed() : fixture.facilities;
-        var inputs = new ArrayList<EffectiveInput>();
-        fixture.groups.forEach(group -> inputs.add(new Activation(AT, group)));
-        entries.forEach(f -> inputs.add(new Completion(AT, f)));
-        var result = sim.advance(checkpoint, AT, CATALOG, inputs);
+        var inventory = reverse ? fixture.facilities.reversed() : fixture.facilities;
+        var result = sim.openOperating(AT, fixture.stock, fixture.storage, fixture.groups, fixture.pools,
+                CATALOG, Map.of(), fixture.residents, inventory);
         assertEquals(List.of(result.state().upkeep().operating()), invocations);
-        assertEquals(fixture.facilities.size(), result.upkeep().transitions().size());
+        assertEquals(fixture.facilities.size() - result.state().upkeep().operating().size(), result.upkeep().transitions().size());
         assertTrue(result.upkeep().continuousPaid().isEmpty());
         assertTrue(result.recipes().isEmpty());
         var repeat = sim.advance(result.state(), AT, CATALOG, List.of());

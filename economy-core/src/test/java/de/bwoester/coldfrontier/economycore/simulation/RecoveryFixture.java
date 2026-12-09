@@ -28,7 +28,7 @@ final class RecoveryFixture {
                 new Facility("B", demand, List.of(), Map.of(), Map.of()),
                 new Facility("blocked", Map.of(WATER, of(1)), List.of(), Map.of(), Map.of()),
                 new Facility("incumbent", Map.of(), List.of(), Map.of(), Map.of()));
-        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(), List.of(),
+        var opening = sim.openOperating(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(), List.of(),
                 CATALOG, Map.of(), new Residents(0), facilities);
         var later = START.plusSeconds(3600);
         return sim.advance(opening.state(), later, CATALOG, List.of(new Completion(later,

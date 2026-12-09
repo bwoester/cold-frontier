@@ -12,7 +12,6 @@ import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 
-import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -173,13 +172,15 @@ final class SettlementRun {
                 throw new IllegalArgumentException("Unsettled recipe funding at opening; initialize with open()");
             }
         }
-        plan = assessment(candidates(List.of())).assess(new Upkeep.Proposal(operating, List.of()), observer).orElseThrow(() ->
+        plan = assessment(candidates(null), null).assess(new Upkeep.Proposal(operating, List.of()), observer).orElseThrow(() ->
                 new IllegalArgumentException("Unsupported operating set in checkpoint"));
         if (!plan.renewals().isEmpty()) throw new IllegalArgumentException("Unsettled upkeep at opening");
     }
 
-    void settleOpening(List<Upkeep.Facility> completed) {
-        settle(completed);
+    void settleOpening(List<Upkeep.Facility> openingInventory) {
+        for (var facility : openingInventory) register(facility);
+        operating = Set.copyOf(facilities.keySet());
+        settle(null);
         reconcile();
     }
 
@@ -192,32 +193,36 @@ final class SettlementRun {
         return excess;
     }
 
-    private Map<String, Upkeep.Candidate> candidates(List<Upkeep.Facility> completed) {
+    private Map<String, Upkeep.Candidate> candidates(Upkeep.Facility completed) {
         var result = new TreeMap<String, Upkeep.Candidate>();
         for (String id : operating) result.put(id, new Upkeep.Candidate(facilities.get(id), Upkeep.Eligibility.OPERATING));
         retries.forEach((id, delay) -> {
             if (delay.equals(ZERO)) result.put(id, new Upkeep.Candidate(facilities.get(id), Upkeep.Eligibility.RECOVERY_DUE));
         });
-        for (var facility : completed) {
-            validateFacility(facility);
-            if (facilities.putIfAbsent(facility.id(), facility) != null) {
-                throw new IllegalArgumentException("Duplicate facility " + facility.id());
-            }
-            result.put(facility.id(), new Upkeep.Candidate(facility, Upkeep.Eligibility.COMPLETED));
+        if (completed != null) {
+            register(completed);
+            result.put(completed.id(), new Upkeep.Candidate(completed, Upkeep.Eligibility.COMPLETED));
         }
         return Collections.unmodifiableSortedMap(result);
     }
 
-    private OperatingAssessment assessment(Map<String, Upkeep.Candidate> candidates) {
+    private void register(Upkeep.Facility facility) {
+        validateFacility(facility);
+        if (facilities.putIfAbsent(facility.id(), facility) != null) {
+            throw new IllegalArgumentException("Duplicate facility " + facility.id());
+        }
+    }
+
+    private OperatingAssessment assessment(Map<String, Upkeep.Candidate> candidates, Upkeep.Facility completed) {
         var independent = pools.values().stream().map(p ->
                 new RecipePool(p.opening.recipe(), p.baseCapacity, p.progress)).toList();
-        return new OperatingAssessment(catalog, candidates, stock, Map.copyOf(coverage), waterDemand,
+        return new OperatingAssessment(catalog, candidates, completed, stock, Map.copyOf(coverage), waterDemand,
                 baseGroups, baseStorage, independent, Map.copyOf(recipes));
     }
 
-    private void settle(List<Upkeep.Facility> completed) {
+    private void settle(Upkeep.Facility completed) {
         var candidates = candidates(completed);
-        var assessment = assessment(candidates);
+        var assessment = assessment(candidates, completed);
         var due = candidates.entrySet().stream()
                 .filter(entry -> entry.getValue().eligibility() == Upkeep.Eligibility.RECOVERY_DUE)
                 .map(Map.Entry::getKey).toList(); // candidates are in stable ID order
@@ -266,9 +271,8 @@ final class SettlementRun {
         }
     }
 
-    void advance(Duration elapsed, Instant end, Boundary boundary) {
-        Quantity remaining = Quantity.of(elapsed.getSeconds(), 3600)
-                .add(Quantity.of(elapsed.getNano(), 3_600_000_000_000L));
+    void advance(Upkeep.Time end, Boundary boundary) {
+        Quantity remaining = end.hoursSince(time);
         while (!remaining.equals(ZERO)) {
             var flows = plan.flows();
             Quantity interval = flows.hoursToExhaustion().orElse(remaining).min(remaining);
@@ -310,7 +314,7 @@ final class SettlementRun {
             if (remaining.equals(ZERO)) {
                 apply(boundary);
             }
-            settle(remaining.equals(ZERO) ? boundary.completed : List.of());
+            settle(remaining.equals(ZERO) ? boundary.completed : null);
             var loss = reconcile();
             if (remaining.equals(ZERO) && boundary.hasInputs && !loss.isEmpty()) {
                 inputBoundaryLosses.add(new BoundaryLoss(end, loss));

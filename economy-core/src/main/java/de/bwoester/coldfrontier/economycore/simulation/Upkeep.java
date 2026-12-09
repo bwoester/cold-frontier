@@ -10,6 +10,7 @@ import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 
 import java.math.BigInteger;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -63,14 +64,33 @@ public final class Upkeep {
     }
 
     /** Exact boundary, expressed as the preceding representable Instant plus a fraction of a nanosecond. */
-    public record Time(Instant instant, Quantity fractionOfNanosecond) {
+    public record Time(Instant instant, Quantity fractionOfNanosecond) implements Comparable<Time> {
+        private static final Quantity NANOS_PER_HOUR = Quantity.of(3_600_000_000_000L);
+
+        public Time(Instant instant) {
+            this(instant, ZERO);
+        }
+
+        @Override
+        public int compareTo(Time other) {
+            int byInstant = instant.compareTo(other.instant);
+            return byInstant == 0 ? fractionOfNanosecond.compareTo(other.fractionOfNanosecond) : byInstant;
+        }
+
+        Quantity hoursSince(Time earlier) {
+            var elapsed = Duration.between(earlier.instant, instant);
+            var nanos = Quantity.of(elapsed.getSeconds()).multiply(Quantity.of(1_000_000_000))
+                    .add(Quantity.of(elapsed.getNano())).add(fractionOfNanosecond);
+            return nanos.subtract(earlier.fractionOfNanosecond).divide(NANOS_PER_HOUR);
+        }
+
         public Time {
             Objects.requireNonNull(instant);
             if (fractionOfNanosecond.compareTo(Quantity.of(1)) >= 0) throw new IllegalArgumentException("Noncanonical time");
         }
 
         Time plusHours(Quantity hours) {
-            Quantity nanos = hours.multiply(Quantity.of(3_600_000_000_000L)).add(fractionOfNanosecond);
+            Quantity nanos = hours.multiply(NANOS_PER_HOUR).add(fractionOfNanosecond);
             Quantity whole = nanos.floor();
             var parts = whole.numerator().divideAndRemainder(BigInteger.valueOf(1_000_000_000));
             return new Time(instant.plusSeconds(parts[0].longValueExact()).plusNanos(parts[1].longValueExact()),

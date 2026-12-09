@@ -42,15 +42,17 @@ public final class ColonyFixture {
     static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
 
     void open() {
-        record(simulation.open(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits, residents, facilities));
+        record(simulation.openOperating(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits, residents, facilities));
     }
 
     void advance(Instant time) {
         if (state == null) {
             open();
         }
-        var window = inputs.stream().filter(input -> input.effectiveAt().isAfter(state.settledThrough())
-                && !input.effectiveAt().isAfter(time)).toList();
+        var start = new Upkeep.Time(state.settledThrough());
+        var end = new Upkeep.Time(time);
+        var window = inputs.stream().filter(input -> input.exactTime().compareTo(start) > 0
+                && input.exactTime().compareTo(end) <= 0).toList();
         record(simulation.advance(state, time, new ResourceCatalog(modes), window));
     }
 
