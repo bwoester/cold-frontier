@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
@@ -31,13 +32,21 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
                 Map<ResourceId, Quantity> renewals, Map<ResourceId, Quantity> continuous,
                 Map<ResourceId, Quantity> discrete, FlowRates flows) {}
 
-    Optional<Plan> assess(Set<String> selected) {
-        return assess(selected, () -> {});
-    }
+    enum Work { ASSESSMENT, RECOVERY_CLAIM, STARTUP_SUBSET }
 
-    /** The observer is called once for each distinct subset expanded by the ordering search. */
-    Optional<Plan> assess(Set<String> selected, Runnable onSearchState) {
+    Optional<Plan> assess(Upkeep.Proposal proposal, Consumer<Work> observer) {
+        observer.accept(Work.ASSESSMENT);
+        var selected = proposal.operating();
         if (!candidates.keySet().containsAll(selected)) return Optional.empty();
+        var baseline = new HashSet<>(selected);
+        for (String id : proposal.restartOrder()) {
+            if (!baseline.remove(id) || candidates.get(id).eligibility() != Upkeep.Eligibility.RECOVERY_DUE) {
+                return Optional.empty();
+            }
+        }
+        if (baseline.stream().anyMatch(id -> candidates.get(id).eligibility() == Upkeep.Eligibility.RECOVERY_DUE)) {
+            return Optional.empty();
+        }
         var independent = new Contributions(baseGroups, Extraction.poolRates(catalog, baseGroups), baseStorage,
                 Map.of(), Map.of(), Map.of());
         var all = contributions(independent, selected);
@@ -67,9 +76,28 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         }
         var flows = flowRates(all, all.continuous, balance, pools);
         if (!flows.supported()) return Optional.empty();
-        if (!startupSupported(selected, independent, all.continuous, balance, pools, onSearchState)) return Optional.empty();
+        var supplying = proposal.restartOrder().isEmpty() ? all : contributions(independent, baseline);
+        var admissionPools = proposal.restartOrder().isEmpty() ? pools : supplyingPools(supplying, pools);
+        if (!startupSupported(baseline, independent, supplying.continuous, balance, admissionPools,
+                () -> observer.accept(Work.STARTUP_SUBSET))) return Optional.empty();
+        if (!admitsRestarts(proposal.restartOrder(), supplying, balance, admissionPools, observer)) return Optional.empty();
         return Optional.of(new Plan(balance, all.storage, all.groups, all.rates, pools,
                 bills, renewals, all.continuous, all.discrete, flows));
+    }
+
+    /** One boundary budget. Earlier retries add claims, never extraction or recipe capacity. */
+    private boolean admitsRestarts(List<String> order, Contributions baseline, Stock balance,
+                                   List<RecipePool> pools, Consumer<Work> observer) {
+        if (order.isEmpty()) return true;
+        var claims = new HashMap<>(baseline.continuous);
+        var retained = balance.charge(baseline.storage.excess(balance, catalog)).orElseThrow();
+        for (String id : order) {
+            observer.accept(Work.RECOVERY_CLAIM);
+            continuousUpkeep(candidates.get(id).facility()).forEach((resource, q) -> claims.merge(resource, q, Quantity::add));
+            if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools, recipes, claims, residentDemand)
+                    .supported()) return false;
+        }
+        return true;
     }
 
     private boolean startupSupported(Set<String> selected, Contributions independent, Map<ResourceId, Quantity> upkeep,
@@ -219,6 +247,10 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
 
     private FlowRates trialFlows(Contributions supplying, Map<ResourceId, Quantity> claims, Stock balance,
                             List<RecipePool> funded) {
+        return flowRates(supplying, claims, balance, supplyingPools(supplying, funded));
+    }
+
+    private List<RecipePool> supplyingPools(Contributions supplying, List<RecipePool> funded) {
         var pools = new ArrayList<RecipePool>();
         for (int i = 0; i < basePools.size(); i++) {
             var base = basePools.get(i);
@@ -226,7 +258,7 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
             Quantity capacity = base.operationsPerHour().add(supplying.recipeCapacity.getOrDefault(id, ZERO));
             pools.add(new RecipePool(base.recipe(), capacity, funded.get(i).fundedProgress()));
         }
-        return flowRates(supplying, claims, balance, pools);
+        return pools;
     }
 
     private FlowRates flowRates(Contributions supplying, Map<ResourceId, Quantity> claims, Stock balance,

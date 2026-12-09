@@ -19,18 +19,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 
 /** Stateless computation for one colony with shared storage and piecewise constant rates. */
 public final class ColonySimulation {
     private final Upkeep.Selection selection;
     private final Upkeep.Recovery recovery;
+    private final Consumer<OperatingAssessment.Work> observer;
 
     public ColonySimulation() {
-        this(decision -> { throw new IllegalStateException("Upkeep shortfall requires a selection strategy"); },
-                (facility, time) -> java.util.Optional.empty());
+        this(decision -> { throw new IllegalStateException("Upkeep shortfall requires a selection strategy"); });
+    }
+
+    public ColonySimulation(Upkeep.Selection selection) {
+        this(selection, Upkeep.Recovery.EVERY_EIGHT_HOURS);
     }
 
     public ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery) {
+        this(selection, recovery, work -> {});
+    }
+
+    ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery,
+                     Consumer<OperatingAssessment.Work> observer) {
+        this.observer = observer;
         this.selection = Objects.requireNonNull(selection);
         this.recovery = Objects.requireNonNull(recovery);
     }
@@ -65,7 +76,8 @@ public final class ColonySimulation {
                               List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits,
                               Residents residents, List<Upkeep.Facility> facilities) {
         var pools = RecipePool.atOpening(contributions);
-        var run = new SettlementRun(new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents), catalog, selection, recovery);
+        var opening = new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents);
+        var run = new SettlementRun(opening, catalog, selection, recovery, observer);
         run.settleOpening(facilities);
         return run.result(time);
     }
@@ -86,7 +98,7 @@ public final class ColonySimulation {
         if (target.isBefore(opening.settledThrough)) {
             throw new IllegalArgumentException("Target precedes the settled state");
         }
-        var run = new SettlementRun(opening, catalog, selection, recovery);
+        var run = new SettlementRun(opening, catalog, selection, recovery, observer);
         run.requireSettledOpening();
         var boundaries = new TreeMap<Instant, Boundary>();
         boundaries.put(target, new Boundary());

@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
@@ -60,12 +61,15 @@ final class SettlementRun {
     private final Map<String, RecipeWork> recipes = new HashMap<>();
     private final Upkeep.Selection selection;
     private final Upkeep.Recovery recovery;
+    private final Consumer<OperatingAssessment.Work> observer;
     private Upkeep.Time time;
     private Storage baseStorage;
     private List<Extraction> baseGroups;
     private OperatingAssessment.Plan plan;
 
-    SettlementRun(Snapshot opening, ResourceCatalog catalog, Upkeep.Selection selection, Upkeep.Recovery recovery) {
+    SettlementRun(Snapshot opening, ResourceCatalog catalog, Upkeep.Selection selection, Upkeep.Recovery recovery,
+                  Consumer<OperatingAssessment.Work> observer) {
+        this.observer = observer;
         this.selection = selection;
         this.recovery = recovery;
         time = new Upkeep.Time(opening.settledThrough(), ZERO);
@@ -169,7 +173,7 @@ final class SettlementRun {
                 throw new IllegalArgumentException("Unsettled recipe funding at opening; initialize with open()");
             }
         }
-        plan = assessment(candidates(List.of())).assess(operating).orElseThrow(() ->
+        plan = assessment(candidates(List.of())).assess(new Upkeep.Proposal(operating, List.of()), observer).orElseThrow(() ->
                 new IllegalArgumentException("Unsupported operating set in checkpoint"));
         if (!plan.renewals().isEmpty()) throw new IllegalArgumentException("Unsettled upkeep at opening");
     }
@@ -214,13 +218,16 @@ final class SettlementRun {
     private void settle(List<Upkeep.Facility> completed) {
         var candidates = candidates(completed);
         var assessment = assessment(candidates);
-        Set<String> selected = candidates.keySet();
-        var proposal = assessment.assess(selected);
+        var due = candidates.entrySet().stream()
+                .filter(entry -> entry.getValue().eligibility() == Upkeep.Eligibility.RECOVERY_DUE)
+                .map(Map.Entry::getKey).toList(); // candidates are in stable ID order
+        var selected = new Upkeep.Proposal(candidates.keySet(), due);
+        var proposal = assessment.assess(selected, observer);
         if (proposal.isEmpty()) {
             var decision = new Upkeep.Decision(time, candidates, stock, assessment.coverage(), waterDemand,
-                    catalog, baseGroups, baseStorage, assessment.basePools(), ids -> assessment.assess(ids).isPresent());
-            selected = Set.copyOf(selection.select(decision));
-            proposal = assessment.assess(selected);
+                    catalog, baseGroups, baseStorage, assessment.basePools(), trial -> assessment.assess(trial, observer).isPresent());
+            selected = selection.select(decision);
+            proposal = assessment.assess(selected, observer);
         }
         plan = proposal.orElseThrow(() -> new IllegalArgumentException("Infeasible upkeep selection"));
         stock = plan.stock();
@@ -235,8 +242,8 @@ final class SettlementRun {
             pool.capacity = state.operationsPerHour();
         }
         plan.recipeBills().forEach((id, bill) -> accumulate(pools.get(id).consumed, bill));
-        applyTransitions(candidates, selected);
-        operating = Set.copyOf(selected);
+        applyTransitions(candidates, selected.operating());
+        operating = selected.operating();
     }
 
     private void applyTransitions(Map<String, Upkeep.Candidate> candidates, Set<String> selected) {

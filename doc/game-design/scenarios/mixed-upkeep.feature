@@ -73,10 +73,10 @@ Feature: Mixed fixed upkeep funds supported colony operation
     When the colony reaches minute 6
     Then the facility shuts down with 0 energy and 0.8 paid iron coverage
     And actual energy consumed is 1 with no arrears
-    When independent energy supply of 10 per hour begins at minute 1446
+    When independent energy supply of 10 per hour begins at minute 486
     And its scheduled automatic recovery is evaluated at that instant
     Then the facility operates with 0.8 paid iron coverage without another iron debit
-    When the colony reaches minute 1470
+    When the colony reaches minute 510
     Then the facility shuts down on exhausted iron coverage
     And no further iron or energy upkeep accrues for the disabled facility
     And repeated observations and settled restore do not duplicate payment or recovery
@@ -115,3 +115,14 @@ Feature: Mixed fixed upkeep funds supported colony operation
       | candidate              |
       | newly completed facility |
       | due recovery candidate  |
+
+  Scenario Outline: Simultaneous retries use water already available at the boundary
+    Given a disabled solar-powered pump and a disabled water-cooled generator are due at hour 8
+    When solar supplies the pump and <water> water is delivered at that exact hour
+    Then the pump recovers and the generator is <state> at hour 8
+    And at hour 16 both operate and the generator has recovered exactly once
+
+    Examples:
+      | water | state     |
+      | 0     | disabled  |
+      | 1     | operating |

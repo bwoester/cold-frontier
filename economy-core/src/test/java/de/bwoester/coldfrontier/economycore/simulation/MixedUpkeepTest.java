@@ -33,7 +33,6 @@ class MixedUpkeepTest {
     private static final ResourceCatalog CATALOG = ResourceCatalog.coldFrontier();
     private static final Instant START = Instant.EPOCH;
     private static final long NANOS_PER_HOUR = 3_600_000_000_000L;
-    private static final Recovery DAILY = (facility, time) -> Optional.of(of(24));
 
     private static Facility service(long demand) {
         return new Facility("service", Map.of(ENERGY, of(demand)), List.of(), Map.of(), Map.of());
@@ -51,7 +50,7 @@ class MixedUpkeepTest {
 
     @Test
     void upkeepAndRecipeShareOneExhaustionAndOneSupportedFlow() {
-        var sim = new ColonySimulation(decision -> fail("Full upkeep remains supported"), DAILY);
+        var sim = new ColonySimulation(decision -> fail("Full upkeep remains supported"));
         var recipe = new Recipe("consumer", Map.of(ENERGY, of(1)), Map.of(WATER, of(1)));
         var opening = open(sim, 10, 6, List.of(new RecipePool(recipe, of(8))));
         Instant empty = START.plusSeconds(900);
@@ -83,11 +82,13 @@ class MixedUpkeepTest {
         assertEquals(of(6), direct.upkeep().continuousPaid().get(ENERGY));
     }
 
-    @Test
-    void exactRetryBetweenAdjacentPublicInstantsAcrossPartitionsAndFreshRestore() {
-        var sim = new ColonySimulation(decision -> Set.of(), DAILY);
+    @ParameterizedTest(name = "{0}h retry (24h is an alternative test strategy)")
+    @ValueSource(ints = {8, 24})
+    void exactRetryBetweenAdjacentPublicInstantsAcrossPartitionsAndFreshRestore(int hours) {
+        Recovery schedule = hours == 8 ? Recovery.EVERY_EIGHT_HOURS : (facility, time) -> Optional.of(of(24));
+        var sim = new ColonySimulation(decision -> new Proposal(Set.of(), List.of()), schedule);
         var opening = open(sim, 3, 10, List.of());
-        Instant lower = START.plusSeconds(24 * 3600).plusNanos(514_285_714_285L);
+        Instant lower = START.plusSeconds(hours * 3600).plusNanos(514_285_714_285L);
         Instant upper = lower.plusNanos(1);
         var fullSupply = new Activation(lower, new Extraction(ENERGY, 1, of(7)));
         var direct = advance(sim, opening, upper, fullSupply);
@@ -100,7 +101,7 @@ class MixedUpkeepTest {
         assertEquals(List.of(shutdown), prefix.upkeep().transitions());
 
         var split = advance(sim, checkpoint, upper);
-        var fresh = new ColonySimulation(decision -> Set.of(), DAILY);
+        var fresh = new ColonySimulation(decision -> new Proposal(Set.of(), List.of()), schedule);
         var restored = advance(fresh, checkpoint, upper);
         assertEquals(split, restored);
         assertEquals(direct.state(), restored.state());
@@ -117,7 +118,7 @@ class MixedUpkeepTest {
 
     @Test
     void supplyAtExactExhaustionKeepsTheFacilityRunningAndLaterSupplyDoesNotRetryIt() {
-        var sim = new ColonySimulation(decision -> Set.of(), DAILY);
+        var sim = new ColonySimulation(decision -> new Proposal(Set.of(), List.of()));
         var opening = open(sim, 8, 10, List.of());
         Instant empty = START.plusSeconds(1800);
         var addition = new Extraction(ENERGY, 1, of(2));
@@ -135,11 +136,11 @@ class MixedUpkeepTest {
     void invalidSelectionDoesNotCommitEvenAnAffordablePartialBillOrOperatingEffects() {
         var trialStocks = new ArrayList<Stock>();
         var invalid = new ColonySimulation(decision -> {
-            assertFalse(decision.feasible().test(Set.of("B")));
-            assertTrue(decision.feasible().test(Set.of("A")));
+            assertFalse(decision.feasible().test(new Proposal(Set.of("B"), List.of())));
+            assertTrue(decision.feasible().test(new Proposal(Set.of("A"), List.of())));
             trialStocks.add(decision.stock());
-            return Set.of("B");
-        }, DAILY);
+            return new Proposal(Set.of("B"), List.of());
+        });
         var opening = invalid.open(START, new Stock(Map.of(IRON, of(1))), List.of(), List.of(), CATALOG).state();
         var end = START.plusSeconds(60);
         var first = new Completion(end, new Facility("A", Map.of(IRON, of(1)), List.of(), Map.of(), Map.of()));
@@ -153,7 +154,7 @@ class MixedUpkeepTest {
             assertTrue(opening.extraction().isEmpty());
         }
         assertEquals(List.of(opening.stock(), opening.stock()), trialStocks);
-        var valid = new ColonySimulation(decision -> Set.of("A"), DAILY);
+        var valid = new ColonySimulation(decision -> new Proposal(Set.of("A"), List.of()));
         var committed = advance(valid, opening, end, first, second);
         assertTrue(committed.state().stock().balances().isEmpty());
         assertEquals(Map.of(IRON, of(1)), committed.upkeep().prepaid());
@@ -165,9 +166,9 @@ class MixedUpkeepTest {
     @CsvSource({"1,1,false", "2,0,false", "2,1,true"})
     void plantWorkRequiresFundableRecipeAfterUpkeepAndUsableInputs(long iron, long water, boolean supported) {
         var sim = new ColonySimulation(decision -> {
-            assertFalse(decision.feasible().test(Set.of("plant")));
-            return Set.of();
-        }, DAILY);
+            assertFalse(decision.feasible().test(new Proposal(Set.of("plant"), List.of())));
+            return new Proposal(Set.of(), List.of());
+        });
         var plant = new Facility("plant", Map.of(IRON, of(1), ENERGY, of(5)), List.of(),
                 Map.of("generator", of(1)), Map.of());
         var recipe = new Recipe("generator", Map.of(IRON, of(1), WATER, of(1)), Map.of(ENERGY, of(20)));
@@ -196,10 +197,10 @@ class MixedUpkeepTest {
         var calls = new ArrayList<Time>();
         var sim = new ColonySimulation(decision -> {
             calls.add(decision.time());
-            assertFalse(decision.feasible().test(both));
-            assertTrue(decision.feasible().test(Set.of()));
-            return Set.of();
-        }, DAILY);
+            assertFalse(decision.feasible().test(new Proposal(both, List.of())));
+            assertTrue(decision.feasible().test(new Proposal(Set.of(), List.of())));
+            return new Proposal(Set.of(), List.of());
+        });
         var a = new Facility("A", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(2))),
                 Map.of(), Map.of());
         var b = new Facility("B", Map.of(ENERGY, of(1)), List.of(new Extraction(WATER, 1, of(2))),
@@ -222,7 +223,7 @@ class MixedUpkeepTest {
         assertEquals(starts ? Map.of(ENERGY, of(2), WATER, of(1)) : Map.of(), hour.state().stock().balances());
         assertTrue(hour.storageLoss().isEmpty());
         if (!starts) {
-            var invalid = new ColonySimulation(decision -> both, DAILY);
+            var invalid = new ColonySimulation(decision -> new Proposal(both, List.of()));
             assertThrows(IllegalArgumentException.class, () -> invalid.advance(start, boundary, CATALOG, inputs));
         }
     }
@@ -230,7 +231,7 @@ class MixedUpkeepTest {
     @ParameterizedTest
     @CsvSource({"1,true", "2,false"})
     void twoProducersCannotBothClaimTheSameStartupSupply(long waterToGenerate, boolean starts) {
-        var sim = new ColonySimulation(decision -> Set.of(), DAILY);
+        var sim = new ColonySimulation(decision -> new Proposal(Set.of(), List.of()));
         var result = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
                 List.of(new Extraction(ENERGY, 1, of(1))), List.of(), CATALOG, Map.of(), new Residents(0),
                 pumpLoop(waterToGenerate));
@@ -264,10 +265,10 @@ class MixedUpkeepTest {
         assertEquals(loopStates, rejectedStartupStates(facilities, sources, storage, loopStates));
 
         var sim = new ColonySimulation(decision -> {
-            assertFalse(decision.feasible().test(decision.candidates().keySet()));
-            assertTrue(decision.feasible().test(mineIds));
-            return mineIds;
-        }, DAILY);
+            assertFalse(decision.feasible().test(new Proposal(decision.candidates().keySet(), List.of())));
+            assertTrue(decision.feasible().test(new Proposal(mineIds, List.of())));
+            return new Proposal(mineIds, List.of());
+        });
         var opening = sim.open(START, new Stock(Map.of()), storage, sources, List.of(),
                 CATALOG, Map.of(), new Residents(0), facilities);
         assertEquals(mineIds, opening.state().upkeep().operating());
@@ -296,7 +297,7 @@ class MixedUpkeepTest {
         var facilities = new ArrayList<>(pumpLoop(2));
         facilities.addAll(iceMines(Map.of(CHEMICAL_ELEMENTS, of(1)), 5));
         var sources = List.of(new Extraction(ENERGY, 1, of(1)), new Extraction(CHEMICAL_ELEMENTS, 1, of(25)));
-        var sim = new ColonySimulation(decision -> fail("Both pumps have full startup support"), DAILY);
+        var sim = new ColonySimulation(decision -> fail("Both pumps have full startup support"));
         var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, sources, List.of(),
                 CATALOG, Map.of(), new Residents(0), facilities);
         assertEquals(facilities.size(), opening.state().upkeep().operating().size());
@@ -311,9 +312,9 @@ class MixedUpkeepTest {
         var pump = new Facility("pump", Map.of(WATER, of(1)), List.of(new Extraction(WATER, 1, of(1))),
                 Map.of(), Map.of());
         var sim = new ColonySimulation(decision -> {
-            assertFalse(decision.feasible().test(Set.of("pump")));
-            return Set.of();
-        }, DAILY);
+            assertFalse(decision.feasible().test(new Proposal(Set.of("pump"), List.of())));
+            return new Proposal(Set.of(), List.of());
+        });
         var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(new Extraction(WATER, 1, of(1))),
                 List.of(), CATALOG, Map.of(), new Residents(50), List.of(pump));
         assertTrue(opening.state().upkeep().operating().isEmpty());
@@ -329,7 +330,7 @@ class MixedUpkeepTest {
                 Map.of(), Map.of());
         var mine = new Facility("mine", Map.of(CHEMICAL_ELEMENTS, of(1)), List.of(new Extraction(ICE, 1, of(1))),
                 Map.of(), Map.of());
-        var sim = new ColonySimulation(decision -> fail("The generator can start before the mine"), DAILY);
+        var sim = new ColonySimulation(decision -> fail("The generator can start before the mine"));
         var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED,
                 List.of(new Extraction(CHEMICAL_ELEMENTS, 1, of(1))), List.of(new RecipePool(starter, of(1))),
                 CATALOG, Map.of(), new Residents(0), List.of(mine, generator));
@@ -345,7 +346,7 @@ class MixedUpkeepTest {
         var starter = new Recipe("starter", Map.of(CHEMICAL_ELEMENTS, of(1)), Map.of(ENERGY, of(1)));
         facilities.add(new Facility("seed", Map.of(IRON, of(1)),
                 List.of(new Extraction(CHEMICAL_ELEMENTS, 1, of(1))), Map.of("starter", of(1)), Map.of(ENERGY, of(10))));
-        var sim = new ColonySimulation(decision -> fail("The seed can start one pump, then the generator"), DAILY);
+        var sim = new ColonySimulation(decision -> fail("The seed can start one pump, then the generator"));
         var opening = sim.open(START, new Stock(Map.of(IRON, of(1))), new Storage(Map.of(ENERGY, ZERO)),
                 List.of(), List.of(new RecipePool(starter, ZERO)), CATALOG, Map.of(), new Residents(0), facilities);
         assertEquals(Set.of("A", "B", "C", "seed"), opening.state().upkeep().operating());
@@ -368,7 +369,7 @@ class MixedUpkeepTest {
                 contribution.equals("capacity") ? Map.of("generator", of(1)) : Map.of(),
                 contribution.equals("storage") ? Map.of(WATER, of(10)) : Map.of());
         var mine = new Facility("mine", Map.of(ENERGY, of(1)), List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of());
-        var sim = new ColonySimulation(decision -> fail("Upstream capacity supports the mine through the generator"), DAILY);
+        var sim = new ColonySimulation(decision -> fail("Upstream capacity supports the mine through the generator"));
         var opening = sim.open(START, new Stock(Map.of()), storage, sources, List.of(pool),
                 CATALOG, Map.of(), new Residents(0), List.of(upstream, mine));
         assertEquals(Set.of("upstream", "mine"), opening.state().upkeep().operating());
@@ -383,7 +384,8 @@ class MixedUpkeepTest {
         var assessment = new OperatingAssessment(CATALOG, candidates, new Stock(Map.of()), Map.of(), ZERO,
                 sources, storage, List.of(), Map.of());
         var states = new AtomicInteger();
-        assertTrue(assessment.assess(candidates.keySet(), () -> {
+        assertTrue(assessment.assess(new Proposal(candidates.keySet(), List.of()), work -> {
+            if (work != OperatingAssessment.Work.STARTUP_SUBSET) return;
             int count = states.incrementAndGet();
             assertTrue(count <= budget, () -> "Expanded " + count + " states, budget " + budget);
         }).isEmpty());
@@ -392,7 +394,7 @@ class MixedUpkeepTest {
 
     @Test
     void establishedCirculationContinuesAfterItsStartupSourceStopsAtEmptyStock() {
-        var sim = new ColonySimulation(decision -> fail("Established loop is supported"), DAILY);
+        var sim = new ColonySimulation(decision -> fail("Established loop is supported"));
         var source = new Extraction(ENERGY, 1, of(1));
         var a = new Facility("A", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(1))), Map.of(), Map.of());
         var b = new Facility("B", Map.of(ENERGY, of(1)), List.of(new Extraction(WATER, 1, of(1))), Map.of(), Map.of());
@@ -411,7 +413,7 @@ class MixedUpkeepTest {
 
     @Test
     void paidButIdleRecipeFacilityStillOwesUpkeepAndFundedProgressSurvivesCapacityLoss() {
-        var sim = new ColonySimulation(decision -> Set.of(), DAILY);
+        var sim = new ColonySimulation(decision -> new Proposal(Set.of(), List.of()));
         var recipe = new Recipe("works", Map.of(IRON, of(1), WATER, of(1)), Map.of(STEEL, of(1)));
         var works = new Facility("A", Map.of(ENERGY, of(2)), List.of(), Map.of("works", of(1)), Map.of());
         var start = sim.open(START, new Stock(Map.of(ENERGY, of(1), IRON, of(1), WATER, of(1, 4))), Storage.UNLIMITED,

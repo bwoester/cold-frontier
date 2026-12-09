@@ -1,0 +1,299 @@
+package de.bwoester.coldfrontier.economycore.simulation;
+
+import de.bwoester.coldfrontier.economycore.production.Extraction;
+import de.bwoester.coldfrontier.economycore.production.Recipe;
+import de.bwoester.coldfrontier.economycore.production.RecipePool;
+import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
+import de.bwoester.coldfrontier.economycore.simulation.Upkeep.*;
+import de.bwoester.coldfrontier.economycore.stock.Stock;
+import de.bwoester.coldfrontier.economycore.stock.Storage;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
+import static de.bwoester.coldfrontier.economycore.quantity.Quantity.*;
+import static de.bwoester.coldfrontier.economycore.simulation.RecoveryFixture.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class OrderedRecoveryTest {
+    private static final Proposal NONE = new Proposal(Set.of(), List.of());
+
+    @ParameterizedTest
+    @ValueSource(strings = {"missing", "duplicate", "unselected", "unknown", "not due", "incumbent", "over budget"})
+    void invalidOrderOrJointClaimRejectsTheWholeDecision(String defect) {
+        var order = switch (defect) {
+            case "missing" -> List.of("A");
+            case "duplicate" -> List.of("A", "A", "B");
+            case "unselected" -> List.of("A", "blocked", "B");
+            case "unknown" -> List.of("A", "unknown", "B");
+            case "not due" -> List.of("A", "later", "B");
+            case "incumbent" -> List.of("A", "incumbent", "B");
+            default -> List.of("A", "B");
+        };
+        var checkpoint = beforeRetry();
+        var invalid = new Proposal(Set.of("A", "B", "incumbent"), order);
+        var valid = new Proposal(Set.of("A", "incumbent"), List.of("A"));
+        var onlyB = new Proposal(Set.of("B", "incumbent"), List.of("B"));
+        var inputs = relief(defect.equals("over budget") ? 1 : 2);
+        var sim = new ColonySimulation(decision -> {
+            assertFalse(decision.feasible().test(invalid));
+            assertTrue(decision.feasible().test(valid));
+            assertTrue(decision.feasible().test(onlyB));
+            assertTrue(decision.feasible().test(KEEP));
+            assertEquals(Map.of(IRON, of(1)), decision.stock().balances());
+            assertTrue(decision.paidCoverage().isEmpty());
+            return invalid;
+        });
+        for (int attempt = 0; attempt < 2; attempt++) {
+            var error = assertThrows(IllegalArgumentException.class, () -> sim.advance(checkpoint, DUE, CATALOG, inputs));
+            assertEquals("Infeasible upkeep selection", error.getMessage());
+            assertEquals(KEEP.operating(), checkpoint.upkeep().operating());
+            assertTrue(checkpoint.upkeep().paidCoverage().isEmpty());
+        }
+        var result = new ColonySimulation(d -> valid).advance(checkpoint, DUE, CATALOG, inputs);
+        assertEquals(valid.operating(), result.state().upkeep().operating());
+        assertEquals(Map.of(IRON, of(1)), result.upkeep().prepaid());
+        assertEquals(Map.of(), result.state().stock().balances());
+        assertEquals(1, result.upkeep().transitions().stream().filter(t -> t.outcome() == Outcome.RECOVERED).count());
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void pumpFirstCannotSupplyTheGeneratorEvenThroughAFundedRecipe(boolean throughRecipe) {
+        var pump = new Facility("pump", Map.of(ENERGY, of(1), IRON, of(1)),
+                throughRecipe ? List.of() : List.of(new Extraction(WATER, 1, of(1))),
+                throughRecipe ? Map.of("waterworks", of(1)) : Map.of(), Map.of());
+        var generator = new Facility("generator", Map.of(WATER, of(1)),
+                List.of(new Extraction(ENERGY, 1, of(1))), Map.of(), Map.of());
+        var works = new Recipe("waterworks", Map.of(ICE, of(1)), Map.of(WATER, of(1)));
+        var pools = throughRecipe ? List.of(new RecipePool(works, ZERO)) : List.<RecipePool>of();
+        var checkpoint = new ColonySimulation(d -> NONE).open(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(), pools, CATALOG, Map.of(), new Residents(0), List.of(generator, pump)).state();
+        var attempts = new AtomicInteger();
+        var pumpFirst = new Proposal(Set.of("generator", "pump"), List.of("pump", "generator"));
+        var pumpOnly = new Proposal(Set.of("pump"), List.of("pump"));
+        var invalid = new ColonySimulation(d -> {
+            int before = attempts.get();
+            assertFalse(d.feasible().test(pumpFirst));
+            assertEquals(2, attempts.get() - before);
+            assertFalse(d.feasible().test(new Proposal(pumpFirst.operating(), List.of("generator", "pump"))));
+            assertEquals(3, attempts.get() - before);
+            assertTrue(d.feasible().test(pumpOnly));
+            return pumpFirst;
+        }, Recovery.EVERY_EIGHT_HOURS, work -> {
+            if (work == OperatingAssessment.Work.RECOVERY_CLAIM) attempts.incrementAndGet();
+        });
+        var inputs = new ArrayList<>(relief(1));
+        inputs.add(new Supply(DUE, ICE, of(2)));
+        assertThrows(IllegalArgumentException.class, () -> invalid.advance(checkpoint, DUE, CATALOG, inputs));
+        var committed = new ColonySimulation(d -> pumpOnly).advance(checkpoint, DUE, CATALOG, inputs);
+        assertEquals(pumpOnly.operating(), committed.state().upkeep().operating());
+        assertEquals(of(1), committed.upkeep().prepaid().get(IRON));
+        assertEquals(throughRecipe ? of(1) : of(2), committed.state().stock().available(ICE));
+        assertEquals(Map.of("generator", of(8)), committed.state().upkeep().retryInHours());
+        var half = new ColonySimulation(d -> NONE).advance(committed.state(), DUE.plusSeconds(1800), CATALOG, List.of());
+        assertEquals(of(1, 2), half.state().stock().available(WATER));
+        assertEquals(Map.of(ENERGY, of(1, 2)), half.upkeep().continuousPaid());
+    }
+
+    @Test
+    void recoveringWaterProducerCannotUseItsOwnOutputOrResidentWaterToStart() {
+        var pump = new Facility("pump", Map.of(WATER, of(1)), List.of(new Extraction(WATER, 1, of(2))),
+                Map.of(), Map.of());
+        var checkpoint = new ColonySimulation(d -> NONE).open(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(), List.of(), CATALOG, Map.of(), new Residents(50), List.of(pump)).state();
+        var withPump = new Proposal(Set.of("pump"), List.of("pump"));
+        var sim = new ColonySimulation(d -> {
+            assertFalse(d.feasible().test(withPump));
+            return NONE;
+        });
+        var inflow = new Activation(DUE, new Extraction(WATER, 1, of(1)));
+        var rejected = sim.advance(checkpoint, DUE, CATALOG, List.of(inflow));
+        assertTrue(rejected.state().upkeep().operating().isEmpty());
+        assertEquals(of(1), rejected.drinkingWater().servedPerHour());
+        var enough = sim.advance(checkpoint, DUE, CATALOG, List.of(inflow, new Supply(DUE, WATER, of(1, 60))));
+        assertEquals(withPump.operating(), enough.state().upkeep().operating());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"3,0", "4,1", "5,2"})
+    void recoveredWaterworksPaysFullUpkeepAndWorksAtTheSupportedRate(int energy, int halfWater) {
+        var works = new Recipe("waterworks", Map.of(ICE, of(1), ENERGY, of(2)), Map.of(WATER, of(1)));
+        var pump = new Facility("pump", Map.of(ENERGY, of(3)), List.of(),
+                Map.of("waterworks", of(1)), Map.of());
+        var sim = new ColonySimulation(d -> NONE);
+        var opening = sim.open(START, new Stock(Map.of(ICE, of(2))), Storage.UNLIMITED, List.of(),
+                List.of(new RecipePool(works, ZERO)), CATALOG, Map.of(), new Residents(0), List.of(pump)).state();
+        var recovered = sim.advance(opening, DUE, CATALOG, List.of(new Activation(DUE, new Extraction(ENERGY, 1, of(energy)))));
+        assertEquals(Set.of("pump"), recovered.state().upkeep().operating());
+        var hour = sim.advance(recovered.state(), DUE.plusSeconds(3600), CATALOG, List.of());
+        assertEquals(Map.of(ENERGY, of(3)), hour.upkeep().continuousPaid());
+        assertEquals(of(halfWater, 2), hour.state().stock().available(WATER));
+        assertEquals(ZERO, hour.state().stock().available(ENERGY));
+    }
+
+    @Test
+    void eitherExplicitOrderOrKeepingOnlyTheIncumbentCanBeCommitted() {
+        for (var proposal : List.of(KEEP, new Proposal(Set.of("A", "B"), List.of("B", "A")),
+                new Proposal(Set.of("A", "B"), List.of("A", "B")))) {
+            var result = new ColonySimulation(d -> proposal).advance(beforeRetry(), DUE, CATALOG, relief(2));
+            assertEquals(proposal.operating(), result.state().upkeep().operating());
+            assertEquals(proposal.restartOrder().isEmpty() ? Map.of() : Map.of(IRON, of(1)), result.upkeep().prepaid());
+        }
+    }
+
+    @Test
+    void perFacilityDeadlinesFollowFailureRecoveryAndActualExhaustion() {
+        var sim = new ColonySimulation(d -> new Proposal(d.candidates().containsKey("B")
+                && d.candidates().get("B").eligibility() == Eligibility.OPERATING ? Set.of("B") : Set.of(), List.of()));
+        var a = new Facility("A", Map.of(ENERGY, of(1)), List.of(), Map.of(), Map.of());
+        var b = new Facility("B", Map.of(WATER, of(1)), List.of(), Map.of(), Map.of());
+        var opening = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(), List.of(), CATALOG,
+                Map.of(), new Residents(0), List.of(a)).state();
+        var bOff = START.plusSeconds(900);
+        var bDue = DUE.plusSeconds(900);
+        var second = DUE.plusSeconds(8 * 3600);
+        var exhausted = second.plusSeconds(60);
+        var next = exhausted.plusSeconds(8 * 3600);
+        List<EffectiveInput> inputs = List.of(new Completion(bOff, b), new Activation(bDue, new Extraction(WATER, 1, of(1))),
+                new Supply(second, ENERGY, of(1, 60)));
+        var direct = sim.advance(opening, next, CATALOG, inputs);
+        assertEquals(List.of(event(bOff, "B", Outcome.DISABLED), event(DUE, "A", Outcome.RETRY_FAILED),
+                event(bDue, "B", Outcome.RECOVERED), event(second, "A", Outcome.RECOVERED),
+                event(exhausted, "A", Outcome.DISABLED), event(next, "A", Outcome.RETRY_FAILED)), direct.upkeep().transitions());
+        assertEquals(of(1, 60), direct.upkeep().continuousPaid().get(ENERGY));
+        assertEquals(Map.of("A", of(8)), direct.state().upkeep().retryInHours());
+        var split = sim.advance(opening, second, CATALOG, inputs);
+        assertTrue(split.state().upkeep().retryInHours().isEmpty());
+        var tail = sim.advance(split.state(), next, CATALOG, List.of());
+        assertEquals(direct.state(), tail.state());
+        assertEquals(direct.upkeep().transitions().subList(4, 6), tail.upkeep().transitions());
+    }
+
+    private static Transition event(Instant at, String id, Outcome outcome) {
+        return new Transition(new Time(at, ZERO), id, outcome);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0,0,true", "1,0,false", "1,1,true"})
+    void completedSupplyChainKeepsTheIncumbentAcrossTheHandoff(int delaySeconds, int bufferSeconds, boolean continues) {
+        var old = new Extraction(ENERGY, 1, of(1));
+        var mine = new Facility("mine", Map.of(ENERGY, of(1)), List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of());
+        var water = new Facility("source", Map.of(), List.of(new Extraction(WATER, 1, of(1))), Map.of(), Map.of());
+        var generator = new Facility("generator", Map.of(WATER, of(1)), List.of(old), Map.of(), Map.of());
+        var sim = new ColonySimulation(d -> NONE);
+        var opening = sim.open(START, new Stock(bufferSeconds == 0 ? Map.of() : Map.of(ENERGY, of(bufferSeconds, 3600))),
+                Storage.UNLIMITED, List.of(old), List.of(), CATALOG, Map.of(), new Residents(0), List.of(mine)).state();
+        var cutoff = START.plusSeconds(60);
+        var replacement = cutoff.plusSeconds(delaySeconds);
+        var result = sim.advance(opening, replacement.plusSeconds(1), CATALOG, List.of(new Shutdown(cutoff, old),
+                new Completion(replacement, generator), new Completion(replacement, water)));
+        assertEquals(continues, result.state().upkeep().operating().contains("mine"));
+        assertEquals(continues ? List.of() : List.of(event(cutoff, "mine", Outcome.DISABLED)),
+                result.upkeep().transitions().stream().filter(t -> t.facility().equals("mine")).toList());
+    }
+
+    @Test
+    void dueProducerCannotSpendEnergyNeededForAnUninterruptedHandoff() {
+        var old = new Extraction(ENERGY, 1, of(1));
+        var mine = new Facility("mine", Map.of(ENERGY, of(1)), List.of(new Extraction(ICE, 1, of(1))), Map.of(), Map.of());
+        var retry = new Facility("retry", Map.of(ENERGY, of(1), STEEL, of(1)), List.of(old), Map.of(), Map.of());
+        var source = new Facility("source", Map.of(), List.of(new Extraction(WATER, 1, of(1))), Map.of(), Map.of());
+        var plant = new Facility("plant", Map.of(WATER, of(1)), List.of(old), Map.of(), Map.of());
+        var opening = new ColonySimulation(d -> new Proposal(Set.of("mine"), List.of())).open(START, new Stock(Map.of()),
+                Storage.UNLIMITED, List.of(old), List.of(), CATALOG, Map.of(), new Residents(0), List.of(mine, retry)).state();
+        var handoff = new Proposal(Set.of("mine", "source", "plant"), List.of());
+        var sim = new ColonySimulation(d -> {
+            assertFalse(d.feasible().test(new Proposal(d.candidates().keySet(), List.of("retry"))));
+            assertTrue(d.feasible().test(handoff));
+            return handoff;
+        });
+        var result = sim.advance(opening, DUE, CATALOG, List.of(new Supply(DUE, STEEL, of(1)), new Shutdown(DUE, old),
+                new Completion(DUE, plant), new Completion(DUE, source)));
+        assertEquals(handoff.operating(), result.state().upkeep().operating());
+        assertEquals(Map.of("retry", of(8)), result.state().upkeep().retryInHours());
+        assertEquals(of(1), result.state().stock().available(STEEL));
+        assertTrue(result.upkeep().transitions().stream().noneMatch(t -> t.facility().equals("mine")));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"identical pumps", "heterogeneous pumps", "independent mines", "weakly coupled mines", "stock-backed mines"})
+    void twentyDueSuppliersNeverEnterTheCompletionOrderingSearch(String fixture) {
+        var facilities = new ArrayList<Facility>();
+        var inputs = new ArrayList<EffectiveInput>();
+        inputs.add(new Activation(DUE, new Extraction(ENERGY, 1, of(1))));
+        var selected = new ArrayList<String>();
+        boolean mines = fixture.endsWith("mines");
+        if (mines) {
+            for (int i = 0; i < 20; i++) {
+                String id = "mine-" + i;
+                var outputs = new ArrayList<>(List.of(new Extraction(ICE, 1, of(1))));
+                if (!fixture.equals("independent mines")) outputs.add(new Extraction(ENERGY, 1, of(1, 100)));
+                facilities.add(new Facility(id, Map.of(CHEMICAL_ELEMENTS, of(1)), outputs, Map.of(), Map.of()));
+                selected.add(id);
+            }
+            if (fixture.equals("stock-backed mines")) inputs.add(new Supply(DUE, CHEMICAL_ELEMENTS, of(20)));
+            else inputs.add(new Activation(DUE, new Extraction(CHEMICAL_ELEMENTS, 1, of(25))));
+        }
+        int count = mines ? 2 : 20;
+        for (int i = 0; i < count; i++) {
+            facilities.add(new Facility("pump-" + i, Map.of(ENERGY, of(1)),
+                    List.of(new Extraction(WATER, 1, of(fixture.startsWith("heterogeneous") ? i + 1 : 1))), Map.of(), Map.of()));
+        }
+        facilities.add(new Facility("z-generator", Map.of(WATER, of(mines ? 2 : 10)),
+                List.of(new Extraction(ENERGY, 1, of(count))), Map.of(), Map.of()));
+        if (!mines) selected.add("pump-0");
+        var checkpoint = new ColonySimulation(d -> NONE).open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(),
+                List.of(), CATALOG, Map.of(), new Residents(0), facilities).state();
+        var work = new EnumMap<OperatingAssessment.Work, Integer>(OperatingAssessment.Work.class);
+        var result = new Proposal(Set.copyOf(selected), selected);
+        var observed = new ColonySimulation(d -> {
+            // Includes checkpoint validation and the initial all-candidate trial before policy invocation.
+            assertEquals(2, work.get(OperatingAssessment.Work.ASSESSMENT));
+            assertEquals(mines ? 22 : 2, work.get(OperatingAssessment.Work.RECOVERY_CLAIM));
+            assertTrue(d.feasible().test(result));
+            return result;
+        }, Recovery.EVERY_EIGHT_HOURS, step -> {
+            assertNotEquals(OperatingAssessment.Work.STARTUP_SUBSET, step);
+            var visits = work.merge(step, 1, Integer::sum);
+            if (step == OperatingAssessment.Work.RECOVERY_CLAIM) assertTrue(visits <= facilities.size() + 2 * selected.size());
+        });
+        var settled = observed.advance(checkpoint, DUE, CATALOG, inputs);
+        assertEquals(4, work.get(OperatingAssessment.Work.ASSESSMENT));
+        assertEquals((mines ? 22 : 2) + 2 * selected.size(), work.get(OperatingAssessment.Work.RECOVERY_CLAIM));
+        assertEquals(result.operating(), settled.state().upkeep().operating());
+        if (!mines) {
+            var claims = new AtomicInteger();
+            var ample = new ColonySimulation(d -> fail("All pumps have power and the generator has credited water"),
+                    Recovery.EVERY_EIGHT_HOURS, step -> {
+                        assertNotEquals(OperatingAssessment.Work.STARTUP_SUBSET, step);
+                        if (step == OperatingAssessment.Work.RECOVERY_CLAIM) {
+                            assertTrue(claims.incrementAndGet() <= facilities.size());
+                        }
+                    });
+            var all = ample.advance(checkpoint, DUE, CATALOG, List.of(new Supply(DUE, WATER, of(1)),
+                    new Activation(DUE, new Extraction(ENERGY, 1, of(count)))));
+            assertEquals(facilities.size(), all.state().upkeep().operating().size());
+            assertEquals(facilities.size(), claims.get());
+        }
+        if (fixture.equals("stock-backed mines")) {
+            var half = new ColonySimulation(d -> NONE).advance(settled.state(), DUE.plusSeconds(1800), CATALOG, List.of());
+            assertEquals(Map.of(CHEMICAL_ELEMENTS, of(10), ENERGY, of(3, 5), ICE, of(10)), half.state().stock().balances());
+            assertEquals(Map.of(CHEMICAL_ELEMENTS, of(10)), half.upkeep().continuousPaid());
+            assertTrue(half.storageLoss().isEmpty());
+            var empty = new ColonySimulation(d -> NONE).advance(half.state(), DUE.plusSeconds(3600), CATALOG, List.of());
+            assertTrue(empty.state().upkeep().operating().isEmpty());
+            assertEquals(Map.of(CHEMICAL_ELEMENTS, of(10)), empty.upkeep().continuousPaid());
+        }
+    }
+}

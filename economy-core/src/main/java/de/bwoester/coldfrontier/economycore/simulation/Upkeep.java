@@ -85,7 +85,7 @@ public final class Upkeep {
     public record Decision(Time time, Map<String, Candidate> candidates, Stock stock,
                            Map<ResourceId, Quantity> paidCoverage, Quantity residentWaterPerHour,
                            ResourceCatalog catalog, List<Extraction> independentExtraction, Storage independentStorage,
-                           List<RecipePool> independentPools, Predicate<Set<String>> feasible) {
+                           List<RecipePool> independentPools, Predicate<Proposal> feasible) {
         public Decision {
             candidates = Collections.unmodifiableMap(new LinkedHashMap<>(candidates));
             independentExtraction = List.copyOf(independentExtraction);
@@ -94,14 +94,24 @@ public final class Upkeep {
         }
     }
 
+    /** The complete operating set and the validation order of its automatic restarts at this boundary. */
+    public record Proposal(Set<String> operating, List<String> restartOrder) {
+        public Proposal {
+            operating = Set.copyOf(operating);
+            restartOrder = List.copyOf(restartOrder);
+        }
+    }
+
     @FunctionalInterface
     public interface Selection {
-        Set<String> select(Decision decision);
+        Proposal select(Decision decision);
     }
 
     /** Scheduling hook after shutdown or an unsuccessful due attempt. The caller supplies the policy. */
     @FunctionalInterface
     public interface Recovery {
+        Recovery EVERY_EIGHT_HOURS = (facility, time) -> Optional.of(Quantity.of(8));
+
         Optional<Quantity> nextDelay(Facility facility, Time time);
     }
 

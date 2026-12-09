@@ -57,15 +57,17 @@ abstract class UpkeepSelectionContract {
                 for (int i = 0; i < ids.size(); i++) {
                     if ((mask & (1 << i)) != 0) trial.add(ids.get(i));
                 }
-                assertEquals(fixture.legal.test(trial), input.feasible().test(trial), trial::toString);
+                assertEquals(fixture.legal.test(trial), input.feasible().test(new Proposal(trial, List.of())), trial::toString);
             }
             assertEquals(fixture.stock, input.stock());
             assertTrue(input.paidCoverage().isEmpty());
-            var selected = Set.copyOf(policy.select(input));
+            var proposal = policy.select(input);
+            assertTrue(proposal.restartOrder().isEmpty());
+            var selected = proposal.operating();
             assertTrue(ordered.keySet().containsAll(selected));
             assertTrue(fixture.legal.test(selected), selected::toString);
             invocations.add(selected);
-            return selected;
+            return proposal;
         }, (facility, time) -> Optional.empty());
 
         // Restore into a new simulation at an intermediate observation with the same future domain inputs.
@@ -96,6 +98,53 @@ abstract class UpkeepSelectionContract {
         assertEquals(direct.state(), split.state());
         assertEquals(direct.upkeep(), split.upkeep());
         return direct;
+    }
+
+    @Test
+    void dueMembershipAndOrderAreReproducibleAcrossReplayRestoreAndCandidateIteration() {
+        var checkpoint = RecoveryFixture.beforeRetry();
+        var results = new ArrayList<Proposal>();
+        var states = new ArrayList<Snapshot>();
+        for (boolean reverse : List.of(false, false, true)) {
+            var policy = strategy();
+            var sim = new ColonySimulation(d -> {
+                var ids = d.candidates().keySet().stream().sorted().toList();
+                var candidates = new LinkedHashMap<String, Candidate>();
+                for (String id : reverse ? ids.reversed() : ids) candidates.put(id, d.candidates().get(id));
+                var input = new Upkeep.Decision(d.time(), candidates, d.stock(), d.paidCoverage(), d.residentWaterPerHour(),
+                        d.catalog(), d.independentExtraction(), d.independentStorage(), d.independentPools(), d.feasible());
+                var selectedPair = Set.of("incumbent", "A", "B");
+                for (var order : List.of(List.of("A", "B"), List.of("B", "A"))) {
+                    assertTrue(input.feasible().test(new Proposal(selectedPair, order)));
+                }
+                for (var malformed : List.of(List.of("A"), List.of("A", "A", "B"), List.of("A", "B", "blocked"),
+                        List.of("A", "later", "B"), List.of("A", "incumbent", "B"))) {
+                    assertFalse(input.feasible().test(new Proposal(selectedPair, malformed)));
+                }
+                assertTrue(input.feasible().test(RecoveryFixture.KEEP));
+                assertEquals(Map.of(IRON, of(1)), input.stock().balances());
+                assertTrue(input.paidCoverage().isEmpty());
+                var result = policy.select(input);
+                // Only A and B have support. The incumbent is optional. Any permutation of selected retries is legal.
+                assertTrue(Set.of("incumbent", "A", "B").containsAll(result.operating()));
+                var due = new HashSet<>(result.operating());
+                due.remove("incumbent");
+                assertEquals(due.size(), result.restartOrder().size());
+                assertEquals(due, Set.copyOf(result.restartOrder()));
+                assertTrue(input.feasible().test(result));
+                results.add(result);
+                return result;
+            });
+            var opening = reverse ? sim.advance(checkpoint, RecoveryFixture.DUE.minusNanos(1), CATALOG, List.of()).state()
+                    : checkpoint;
+            var settled = sim.advance(opening, RecoveryFixture.DUE, CATALOG, RecoveryFixture.relief(2));
+            states.add(settled.state());
+            assertEquals(results.getLast().operating(), settled.state().upkeep().operating());
+            assertTrue(sim.advance(settled.state(), RecoveryFixture.DUE, CATALOG, List.of()).upkeep().transitions().isEmpty());
+        }
+        assertEquals(3, results.size());
+        assertEquals(List.of(results.getFirst(), results.getFirst(), results.getFirst()), results);
+        assertEquals(List.of(states.getFirst(), states.getFirst(), states.getFirst()), states);
     }
 
     @Test
