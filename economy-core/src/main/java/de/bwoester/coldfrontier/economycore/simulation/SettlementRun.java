@@ -12,7 +12,6 @@ import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 
-import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,6 +21,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.Consumer;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
@@ -48,7 +50,33 @@ final class SettlementRun {
     private final List<BoundaryLoss> inputBoundaryLosses = new ArrayList<>();
     private final List<PurchaseOutcome> purchases = new ArrayList<>();
 
-    SettlementRun(Snapshot opening, ResourceCatalog catalog) {
+    private final Map<String, Upkeep.Facility> facilities = new HashMap<>();
+    private Set<String> operating;
+    private final Map<ResourceId, Quantity> coverage = new HashMap<>();
+    private final Map<String, Quantity> retries = new HashMap<>();
+    private final Map<ResourceId, Quantity> continuousPaid = new HashMap<>();
+    private final Map<ResourceId, Quantity> prepaid = new HashMap<>();
+    private final List<Upkeep.Transition> transitions = new ArrayList<>();
+    private final Map<String, RecipeWork> recipes = new HashMap<>();
+    private final Upkeep.Selection selection;
+    private final Upkeep.Recovery recovery;
+    private final Consumer<OperatingAssessment.Work> observer;
+    private Upkeep.Time time;
+    private Storage baseStorage;
+    private List<Extraction> baseGroups;
+    private OperatingAssessment.Plan plan;
+
+    SettlementRun(Snapshot opening, ResourceCatalog catalog, Upkeep.Selection selection, Upkeep.Recovery recovery,
+                  Consumer<OperatingAssessment.Work> observer) {
+        this.observer = observer;
+        this.selection = selection;
+        this.recovery = recovery;
+        time = new Upkeep.Time(opening.settledThrough(), ZERO);
+        var upkeep = opening.upkeep();
+        facilities.putAll(upkeep.facilities());
+        operating = upkeep.operating();
+        coverage.putAll(upkeep.paidCoverage());
+        retries.putAll(upkeep.retryInHours());
         this.catalog = catalog;
         stock = opening.stock();
         storage = opening.storage();
@@ -82,6 +110,7 @@ final class SettlementRun {
         var products = new HashSet<ResourceId>();
         for (var state : opening.pools()) {
             var pool = new Pool(state, catalog);
+            recipes.put(state.recipe().id(), pool.work);
             if (pools.putIfAbsent(state.recipe().id(), pool) != null) {
                 throw new IllegalArgumentException("Expected one pooled capacity per effective recipe");
             }
@@ -97,6 +126,41 @@ final class SettlementRun {
         if (!Collections.disjoint(consumers, products)) {
             throw new IllegalArgumentException("Continuous recipe inputs require independent supply");
         }
+        baseStorage = storage;
+        baseGroups = groups;
+        for (var facility : facilities.values()) validateFacility(facility);
+        var managedGroups = new ArrayList<Extraction>();
+        var managedStorage = new HashMap<ResourceId, Quantity>();
+        for (String id : operating) {
+            var facility = facilities.get(id);
+            managedGroups.addAll(facility.extraction());
+            accumulate(managedStorage, facility.storage());
+            facility.recipeCapacity().forEach((recipe, q) -> {
+                Pool pool = pools.get(recipe);
+                pool.baseCapacity = pool.baseCapacity.subtract(q);
+            });
+        }
+        baseGroups = Extraction.operatingAfterChanges(baseGroups, managedGroups, List.of());
+        baseStorage = baseStorage.change(managedStorage, Map.of());
+        for (var id : coverage.keySet()) {
+            if (catalog.settlementOf(id) != Settlement.DISCRETE) throw new IllegalArgumentException("Invalid coverage pool");
+        }
+    }
+
+    private void validateFacility(Upkeep.Facility facility) {
+        for (var id : facility.hourlyUpkeep().keySet()) {
+            if (catalog.settlementOf(id) == Settlement.CONTINUOUS && deposits.containsKey(id)) {
+                throw new IllegalArgumentException("Continuous upkeep needs constant supply within each span");
+            }
+        }
+        if (!pools.keySet().containsAll(facility.recipeCapacity().keySet())) {
+            throw new IllegalArgumentException("Facility contributes to an undeclared recipe");
+        }
+        Extraction.poolRates(catalog, facility.extraction());
+        for (var id : facility.storage().keySet()) {
+            catalog.settlementOf(id);
+            if (!baseStorage.finite().containsKey(id)) throw new IllegalArgumentException("Store needs a limited resource");
+        }
     }
 
     void requireSettledOpening() {
@@ -108,10 +172,15 @@ final class SettlementRun {
                 throw new IllegalArgumentException("Unsettled recipe funding at opening; initialize with open()");
             }
         }
+        plan = assessment(candidates(null), null).assess(new Upkeep.Proposal(operating, List.of()), observer).orElseThrow(() ->
+                new IllegalArgumentException("Unsupported operating set in checkpoint"));
+        if (!plan.renewals().isEmpty()) throw new IllegalArgumentException("Unsettled upkeep at opening");
     }
 
-    void settleOpening() {
-        fund();
+    void settleOpening(List<Upkeep.Facility> openingInventory) {
+        for (var facility : openingInventory) register(facility);
+        operating = Set.copyOf(facilities.keySet());
+        settle(null);
         reconcile();
     }
 
@@ -124,64 +193,95 @@ final class SettlementRun {
         return excess;
     }
 
-    private void fund() {
-        for (Pool pool : pools.values()) {
-            if (pool.progress.isPresent() || pool.capacity.equals(ZERO)) {
-                continue;
-            }
-            var charged = stock.charge(pool.work.bill());
-            if (charged.isPresent()) {
-                stock = charged.get();
-                pool.progress = Optional.of(ZERO);
-                accumulate(pool.consumed, pool.work.bill());
-            }
+    private Map<String, Upkeep.Candidate> candidates(Upkeep.Facility completed) {
+        var result = new TreeMap<String, Upkeep.Candidate>();
+        for (String id : operating) result.put(id, new Upkeep.Candidate(facilities.get(id), Upkeep.Eligibility.OPERATING));
+        retries.forEach((id, delay) -> {
+            if (delay.equals(ZERO)) result.put(id, new Upkeep.Candidate(facilities.get(id), Upkeep.Eligibility.RECOVERY_DUE));
+        });
+        if (completed != null) {
+            register(completed);
+            result.put(completed.id(), new Upkeep.Candidate(completed, Upkeep.Eligibility.COMPLETED));
+        }
+        return Collections.unmodifiableSortedMap(result);
+    }
+
+    private void register(Upkeep.Facility facility) {
+        validateFacility(facility);
+        if (facilities.putIfAbsent(facility.id(), facility) != null) {
+            throw new IllegalArgumentException("Duplicate facility " + facility.id());
         }
     }
 
-    /** Fix work rates first. An empty water buffer exposes only the independent inflow left after residents. */
-    private WaterFlow planFlows() {
-        Quantity independent = rates.getOrDefault(WATER, ZERO);
-        Quantity stored = stock.available(WATER);
-        var recipeSupply = rates;
-        if (stored.equals(ZERO) && !waterDemand.equals(ZERO) && !independent.equals(ZERO)) {
-            recipeSupply = new HashMap<>(rates);
-            recipeSupply.put(WATER, independent.subtract(waterDemand.min(independent)));
-        }
-
-        Quantity inflow = independent;
-        Quantity industry = ZERO;
-        for (Pool pool : pools.values()) {
-            pool.setRate(stock, storage, recipeSupply);
-            if (!waterDemand.equals(ZERO) && !pool.workRate.equals(ZERO)) {
-                var recipe = pool.opening.recipe();
-                inflow = inflow.add(pool.workRate.multiply(recipe.outputs().getOrDefault(WATER, ZERO)));
-                industry = industry.add(pool.workRate.multiply(recipe.inputs().getOrDefault(WATER, ZERO)));
-            }
-        }
-        Quantity served = storage.permitsFlow(WATER) ? waterDemand : ZERO;
-        if (stored.equals(ZERO)) {
-            served = served.min(inflow);
-        }
-        return new WaterFlow(served, inflow, industry);
+    private OperatingAssessment assessment(Map<String, Upkeep.Candidate> candidates, Upkeep.Facility completed) {
+        var independent = pools.values().stream().map(p ->
+                new RecipePool(p.opening.recipe(), p.baseCapacity, p.progress)).toList();
+        return new OperatingAssessment(catalog, candidates, completed, stock, Map.copyOf(coverage), waterDemand,
+                baseGroups, baseStorage, independent, Map.copyOf(recipes));
     }
 
-    private record WaterFlow(Quantity served, Quantity inflow, Quantity industry) {
-        Quantity limit(Quantity hours, Quantity stored) {
-            Quantity draw = served.add(industry);
-            if (draw.compareTo(inflow) > 0) {
-                return hours.min(stored.divide(draw.subtract(inflow)));
+    private void settle(Upkeep.Facility completed) {
+        var candidates = candidates(completed);
+        var assessment = assessment(candidates, completed);
+        var due = candidates.entrySet().stream()
+                .filter(entry -> entry.getValue().eligibility() == Upkeep.Eligibility.RECOVERY_DUE)
+                .map(Map.Entry::getKey).toList(); // candidates are in stable ID order
+        var selected = new Upkeep.Proposal(candidates.keySet(), due);
+        var proposal = assessment.assess(selected, observer);
+        if (proposal.isEmpty()) {
+            var decision = new Upkeep.Decision(time, candidates, stock, assessment.coverage(), waterDemand,
+                    catalog, baseGroups, baseStorage, assessment.basePools(), trial -> assessment.assess(trial, observer).isPresent());
+            selected = selection.select(decision);
+            proposal = assessment.assess(selected, observer);
+        }
+        plan = proposal.orElseThrow(() -> new IllegalArgumentException("Infeasible upkeep selection"));
+        stock = plan.stock();
+        storage = plan.storage();
+        groups = plan.groups();
+        rates = plan.rates();
+        accumulate(coverage, plan.renewals());
+        accumulate(prepaid, plan.renewals());
+        for (var state : plan.pools()) {
+            Pool pool = pools.get(state.recipe().id());
+            pool.progress = state.fundedProgress();
+            pool.capacity = state.operationsPerHour();
+        }
+        plan.recipeBills().forEach((id, bill) -> accumulate(pools.get(id).consumed, bill));
+        applyTransitions(candidates, selected.operating());
+        operating = selected.operating();
+    }
+
+    private void applyTransitions(Map<String, Upkeep.Candidate> candidates, Set<String> selected) {
+        for (String id : candidates.keySet()) {
+            var candidate = candidates.get(id);
+            boolean due = candidate.eligibility() == Upkeep.Eligibility.RECOVERY_DUE;
+            if (due) retries.remove(id);
+            Upkeep.Outcome outcome;
+            if (selected.contains(id)) {
+                if (candidate.eligibility() == Upkeep.Eligibility.OPERATING) continue;
+                outcome = due ? Upkeep.Outcome.RECOVERED : Upkeep.Outcome.ACTIVATED;
+            } else {
+                outcome = due ? Upkeep.Outcome.RETRY_FAILED : Upkeep.Outcome.DISABLED;
+                recovery.nextDelay(candidate.facility(), time).ifPresent(delay -> {
+                    if (delay.equals(ZERO)) throw new IllegalArgumentException("Retry delay must be positive");
+                    retries.put(id, delay);
+                });
             }
-            return hours;
+            transitions.add(new Upkeep.Transition(time, id, outcome));
         }
     }
 
-    void advance(Duration elapsed, Instant end, Boundary boundary) {
-        Quantity remaining = Quantity.of(elapsed.getSeconds(), 3600)
-                .add(Quantity.of(elapsed.getNano(), 3_600_000_000_000L));
+    void advance(Upkeep.Time end, Boundary boundary) {
+        Quantity remaining = end.hoursSince(time);
         while (!remaining.equals(ZERO)) {
-            var water = planFlows();
-            Quantity interval = water.limit(remaining, stock.available(WATER));
+            var flows = plan.flows();
+            Quantity interval = flows.hoursToExhaustion().orElse(remaining).min(remaining);
+            for (var item : plan.discrete().entrySet()) {
+                interval = interval.min(coverage.get(item.getKey()).divide(item.getValue()));
+            }
+            for (var delay : retries.values()) interval = interval.min(delay);
             for (Pool pool : pools.values()) {
+                pool.workRate = flows.workRates().get(pool.opening.recipe().id());
                 interval = pool.limit(interval, stock.balances(), rates, remainder, storage, deposits);
             }
             var yield = Extraction.settle(catalog, rates, remainder, deposits, interval);
@@ -197,11 +297,12 @@ final class SettlementRun {
                 stock = pool.perform(interval, stock, completedOutput);
             }
             if (!waterDemand.equals(ZERO)) {
-                Quantity served = water.served.multiply(interval);
+                Quantity served = flows.residentService().multiply(interval);
                 stock = stock.charge(WATER, served).orElseThrow();
                 waterServed = waterServed.add(served);
-                waterUnmet = waterUnmet.add(waterDemand.subtract(water.served).multiply(interval));
+                waterUnmet = waterUnmet.add(waterDemand.subtract(flows.residentService()).multiply(interval));
             }
+            settleElapsedUpkeep(interval);
             // Each balance is monotone over this span (variable deposit flow has no recipe draw).
             // Settle earlier overflow before a purchase or a store activation can free space.
             reconcile();
@@ -213,12 +314,28 @@ final class SettlementRun {
             if (remaining.equals(ZERO)) {
                 apply(boundary);
             }
-            fund();
+            settle(remaining.equals(ZERO) ? boundary.completed : null);
             var loss = reconcile();
             if (remaining.equals(ZERO) && boundary.hasInputs && !loss.isEmpty()) {
                 inputBoundaryLosses.add(new BoundaryLoss(end, loss));
             }
         }
+    }
+
+    private void settleElapsedUpkeep(Quantity interval) {
+        for (var item : plan.continuous().entrySet()) {
+            Quantity payment = item.getValue().multiply(interval);
+            stock = stock.charge(item.getKey(), payment).orElseThrow();
+            continuousPaid.merge(item.getKey(), payment, Quantity::add);
+        }
+        for (var item : plan.discrete().entrySet()) {
+            var id = item.getKey();
+            Quantity left = coverage.get(id).subtract(item.getValue().multiply(interval));
+            if (left.equals(ZERO)) coverage.remove(id);
+            else coverage.put(id, left);
+        }
+        retries.replaceAll((id, delay) -> delay.subtract(interval));
+        time = time.plusHours(interval);
     }
 
     private void purchase(Purchase purchase) {
@@ -236,17 +353,23 @@ final class SettlementRun {
             stock = stock.credit(delivery.cargo());
             deliveries.add(delivery);
         }
-        storage = storage.change(boundary.removedStorage, boundary.addedStorage);
+        var survivors = new HashSet<>(operating);
+        for (String id : boundary.destroyed) {
+            if (facilities.remove(id) == null) throw new IllegalArgumentException("Unknown destroyed facility " + id);
+            survivors.remove(id);
+            retries.remove(id);
+        }
+        operating = Set.copyOf(survivors);
+        baseStorage = baseStorage.change(boundary.removedStorage, boundary.addedStorage);
         if (!boundary.shutdowns.isEmpty() || !boundary.activations.isEmpty()) {
-            groups = Extraction.operatingAfterChanges(groups, boundary.shutdowns, boundary.activations);
-            rates = Extraction.poolRates(catalog, groups);
+            baseGroups = Extraction.operatingAfterChanges(baseGroups, boundary.shutdowns, boundary.activations);
         }
         boundary.capacities.forEach((id, capacity) -> {
             Pool pool = pools.get(id);
             if (pool == null) {
                 throw new IllegalArgumentException("Unknown recipe pool: " + id);
             }
-            pool.capacity = capacity;
+            pool.baseCapacity = capacity;
         });
     }
 
@@ -259,9 +382,11 @@ final class SettlementRun {
                 movements.put(id, new RecipeMovements(pool.consumed, pool.produced, pool.completed));
             }
         });
-        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage, deposits, residents),
+        return new AdvanceResult(new Snapshot(target, stock, groups, remainder, states, storage, deposits, residents,
+                new Upkeep.State(facilities, operating, coverage, retries)),
                 grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses, depositDebits,
-                new DrinkingWater(waterServed, waterUnmet, planFlows().served));
+                new DrinkingWater(waterServed, waterUnmet, plan.flows().residentService()),
+                new Upkeep.Movements(continuousPaid, prepaid, transitions));
     }
 
     private static void accumulate(Map<ResourceId, Quantity> total, Map<ResourceId, Quantity> amounts) {
@@ -272,6 +397,7 @@ final class SettlementRun {
         final RecipePool opening;
         final RecipeWork work;
         Quantity capacity;
+        Quantity baseCapacity;
         Optional<Quantity> progress;
         Quantity workRate = ZERO;
         final Map<ResourceId, Quantity> consumed = new HashMap<>();
@@ -282,12 +408,8 @@ final class SettlementRun {
             this.opening = opening;
             work = new RecipeWork(opening.recipe(), catalog);
             capacity = opening.operationsPerHour();
+            baseCapacity = capacity;
             progress = opening.fundedProgress();
-        }
-
-        void setRate(Stock stock, Storage storage, Map<ResourceId, Quantity> supply) {
-            workRate = progress.isPresent() && work.continuousInputs().stream().allMatch(storage::permitsFlow)
-                    ? work.supportedRate(capacity, stock.balances(), supply) : ZERO;
         }
 
         Quantity limit(Quantity limit, Map<ResourceId, Quantity> stock,
@@ -297,7 +419,7 @@ final class SettlementRun {
                 return capacity.equals(ZERO) ? limit
                         : work.fundingInterval(limit, stock, supply, remainder, storage.finite(), deposits);
             }
-            return work.workInterval(limit, progress.get(), workRate, stock, supply);
+            return work.completionInterval(limit, progress.get(), workRate);
         }
 
         Stock perform(Quantity hours, Stock stock, Map<ResourceId, Quantity> completedOutput) {

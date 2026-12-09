@@ -95,20 +95,9 @@ public final class RecipeWork {
         return rate;
     }
 
-    public Quantity workInterval(Quantity limit, Quantity progress, Quantity rate,
-                                 Map<ResourceId, Quantity> stock, Map<ResourceId, Quantity> supply) {
-        if (rate.equals(ZERO)) {
-            return limit;
-        }
-        if (!bill.isEmpty() || !discreteOutput.isEmpty()) {
-            limit = limit.min(Quantity.of(1).subtract(progress).divide(rate));
-        }
-        for (var item : demand.entrySet()) {
-            Quantity draw = rate.multiply(item.getValue());
-            Quantity inflow = supply.getOrDefault(item.getKey(), ZERO);
-            if (draw.compareTo(inflow) > 0) {
-                limit = limit.min(stock.get(item.getKey()).divide(draw.subtract(inflow)));
-            }
+    public Quantity completionInterval(Quantity limit, Quantity progress, Quantity rate) {
+        if (!rate.equals(ZERO) && (!bill.isEmpty() || !discreteOutput.isEmpty())) {
+            return limit.min(Quantity.of(1).subtract(progress).divide(rate));
         }
         return limit;
     }

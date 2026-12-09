@@ -6,6 +6,7 @@ import de.bwoester.coldfrontier.economycore.production.Recipe;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
+import de.bwoester.coldfrontier.economycore.simulation.Upkeep;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 import io.cucumber.java.en.Given;
@@ -78,9 +79,34 @@ public class StorageSteps {
         colony.inputs.add(iceDelivery("shipment", amount, time));
     }
 
+    @Given("a store providing {long} ice capacity completes at second {long}")
     @Given("an independently funded store of capacity {long} completes at second {long}")
     public void completedStore(long capacity, long time) {
         candidate = new StorageChange(second(time), ICE, of(capacity), ACTIVATION);
+    }
+
+    @Given("the store requires discrete ice upkeep of {long} unit per hour with no paid coverage")
+    public void storeUpkeep(long rate) {
+        var store = new Upkeep.Facility("store", Map.of(ICE, of(rate)), List.of(), Map.of(),
+                Map.of(ICE, candidate.capacity()));
+        colony.inputs.add(new Completion(candidate.effectiveAt(), store));
+    }
+
+    @Then("the store operates with {long} paid ice coverage")
+    public void fundedStore(long paid) {
+        assertTrue(colony.state.upkeep().operating().contains("store"));
+        assertEquals(of(paid), colony.state.upkeep().paidCoverage().get(ICE));
+    }
+
+    @Then("final ice capacity is {long} and spendable ice stock is {long}")
+    public void fundedStoreCapacity(long capacity, long stock) { capacityAndStock(capacity, stock); }
+
+    @Then("no ice is lost and no elapsed work occurs at the boundary")
+    public void noStoreLoss() {
+        assertTrue(colony.results.getLast().storageLoss().isEmpty());
+        assertTrue(colony.results.getLast().recipes().isEmpty());
+        assertEquals(Map.of(ICE, ONE), colony.results.getLast().upkeep().prepaid());
+        colony.checkRepeat();
     }
 
     @Given("the store {word} its activation checks")
