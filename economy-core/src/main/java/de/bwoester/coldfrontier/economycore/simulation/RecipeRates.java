@@ -111,7 +111,7 @@ record RecipeRates(Map<String, Quantity> work, Optional<WaterProtection> protect
     }
 
     private static Map<String, Quantity> allocate(Map<String, Map<ResourceId, Quantity>> requests,
-                                                           Map<ResourceId, Quantity> budgets, RecipeAllocation strategy) {
+                                                  Map<ResourceId, Quantity> budgets, RecipeAllocation strategy) {
         if (requests.isEmpty()) return Map.of();
         var shares = Map.copyOf(strategy.allocate(Map.copyOf(requests), Map.copyOf(budgets)));
         if (!shares.keySet().equals(requests.keySet())) throw new IllegalArgumentException("Wrong allocation pools");

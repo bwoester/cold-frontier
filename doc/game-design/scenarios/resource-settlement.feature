@@ -77,7 +77,7 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     Then neither pool has progressed or produced any output
     And the ice remains committed to A
 
-  @issue-130 @pending
+  @economy-core
   Scenario Outline: Distinct recipes draw energy concurrently from shared colony stock
     Given a waterworks can process 2 operations per hour, each using 1 ice and 2 energy to produce 1 water
     And a steelworks can process 2 operations per hour, each using 1 iron and 1 energy to produce 1 steel
