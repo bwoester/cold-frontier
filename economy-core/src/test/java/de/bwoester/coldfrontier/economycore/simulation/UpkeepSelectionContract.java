@@ -49,7 +49,7 @@ abstract class UpkeepSelectionContract {
             for (String id : reverse ? ids.reversed() : ids) ordered.put(id, decision.candidates().get(id));
             var input = new Upkeep.Decision(decision.time(), ordered, decision.stock(), decision.paidCoverage(),
                     decision.residentWaterPerHour(), decision.catalog(), decision.independentExtraction(),
-                    decision.independentStorage(), decision.independentPools(), decision.feasible());
+                    decision.independentStorage(), decision.independentPools(), decision.evaluate());
 
             // Exercising every trial before calling the policy must have no observable effect.
             for (int mask = 0; mask < (1 << ids.size()); mask++) {
@@ -105,7 +105,7 @@ abstract class UpkeepSelectionContract {
                 var candidates = new LinkedHashMap<String, Candidate>();
                 for (String id : reverse ? ids.reversed() : ids) candidates.put(id, d.candidates().get(id));
                 var input = new Upkeep.Decision(d.time(), candidates, d.stock(), d.paidCoverage(), d.residentWaterPerHour(),
-                        d.catalog(), d.independentExtraction(), d.independentStorage(), d.independentPools(), d.feasible());
+                        d.catalog(), d.independentExtraction(), d.independentStorage(), d.independentPools(), d.evaluate());
                 var selectedPair = Set.of("incumbent", "A", "B");
                 for (var order : List.of(List.of("A", "B"), List.of("B", "A"))) {
                     assertTrue(input.feasible().test(new Proposal(selectedPair, order)));

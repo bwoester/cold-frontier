@@ -23,6 +23,7 @@ import java.util.function.Consumer;
 
 /** Stateless computation for one colony with shared storage and piecewise constant rates. */
 public final class ColonySimulation {
+    private final RecipeAllocation allocation;
     private final Upkeep.Selection selection;
     private final Upkeep.Recovery recovery;
     private final Consumer<OperatingAssessment.Work> observer;
@@ -41,6 +42,12 @@ public final class ColonySimulation {
 
     ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery,
                      Consumer<OperatingAssessment.Work> observer) {
+        this(selection, recovery, observer, RecipeAllocation::progressive);
+    }
+
+    ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery,
+                     Consumer<OperatingAssessment.Work> observer, RecipeAllocation allocation) {
+        this.allocation = Objects.requireNonNull(allocation);
         this.observer = observer;
         this.selection = Objects.requireNonNull(selection);
         this.recovery = Objects.requireNonNull(recovery);
@@ -81,7 +88,7 @@ public final class ColonySimulation {
                                        Residents residents, List<Upkeep.Facility> operatingFacilities) {
         var pools = RecipePool.atOpening(contributions);
         var opening = new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents);
-        var run = new SettlementRun(opening, catalog, selection, recovery, observer);
+        var run = new SettlementRun(opening, catalog, selection, recovery, observer, allocation);
         run.settleOpening(operatingFacilities);
         return run.result(time);
     }
@@ -153,7 +160,7 @@ public final class ColonySimulation {
             }
         }
 
-        var run = new SettlementRun(opening, catalog, selection, recovery, observer);
+        var run = new SettlementRun(opening, catalog, selection, recovery, observer, allocation);
         run.requireSettledOpening();
         boundaries.forEach(run::advance);
         return run.result(target);

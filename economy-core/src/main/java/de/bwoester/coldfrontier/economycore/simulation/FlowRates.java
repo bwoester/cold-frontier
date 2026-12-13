@@ -26,26 +26,14 @@ record FlowRates(Set<ResourceId> shortages, Quantity residentService, Map<String
 
     static FlowRates calculate(Stock stock, Storage storage, Map<ResourceId, Quantity> extraction,
                                List<RecipePool> pools, Map<String, RecipeWork> recipes,
-                               Map<ResourceId, Quantity> upkeep, Quantity residentDemand) {
-        var reserved = new HashMap<>(upkeep);
-        reserved.merge(WATER, residentDemand, Quantity::add);
-        var recipeSupply = new HashMap<>(extraction);
-        reserved.forEach((id, claim) -> {
-            if (stock.available(id).equals(ZERO)) {
-                Quantity available = extraction.getOrDefault(id, ZERO);
-                recipeSupply.put(id, available.subtract(available.min(claim)));
-            }
-        });
-
+                               Map<ResourceId, Quantity> upkeep, Quantity residentDemand, RecipeAllocation allocation) {
+        var rates = RecipeRates.calculate(stock, storage, extraction, pools, recipes, upkeep, residentDemand, allocation);
         var inflow = new HashMap<>(extraction);
         var draw = new HashMap<>(upkeep);
-        var rates = new HashMap<String, Quantity>();
-        for (RecipePool pool : pools) {
+        for (var pool : pools) {
             var recipe = pool.recipe();
-            RecipeWork work = recipes.get(recipe.id());
-            Quantity rate = pool.fundedProgress().isPresent() && work.continuousInputs().stream().allMatch(storage::permitsFlow)
-                    ? work.supportedRate(pool.operationsPerHour(), stock.balances(), recipeSupply) : ZERO;
-            rates.put(recipe.id(), rate);
+            var work = recipes.get(recipe.id());
+            Quantity rate = rates.get(recipe.id());
             for (ResourceId id : work.continuousProducts()) {
                 inflow.merge(id, rate.multiply(recipe.outputs().get(id)), Quantity::add);
             }

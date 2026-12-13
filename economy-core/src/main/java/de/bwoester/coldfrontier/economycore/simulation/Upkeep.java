@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
@@ -101,11 +102,21 @@ public final class Upkeep {
     public enum Eligibility { OPERATING, COMPLETED, RECOVERY_DUE }
     public record Candidate(Facility facility, Eligibility eligibility) {}
 
+    /** Projected operations per hour, including a split that fails final upkeep validation.
+     * Earlier admission or funding failures have no projected rates. Trials never commit work. */
+    public record Trial(boolean supported, Map<String, Quantity> workRates) {
+        public Trial { workRates = Map.copyOf(workRates); }
+    }
+
     /** The assessment checks a complete set, including downstream funding and lost contributions. */
     public record Decision(Time time, Map<String, Candidate> candidates, Stock stock,
                            Map<ResourceId, Quantity> paidCoverage, Quantity residentWaterPerHour,
                            ResourceCatalog catalog, List<Extraction> independentExtraction, Storage independentStorage,
-                           List<RecipePool> independentPools, Predicate<Proposal> feasible) {
+                           List<RecipePool> independentPools, Function<Proposal, Trial> evaluate) {
+        public Predicate<Proposal> feasible() {
+            return proposal -> evaluate.apply(proposal).supported();
+        }
+
         public Decision {
             candidates = Collections.unmodifiableMap(new LinkedHashMap<>(candidates));
             independentExtraction = List.copyOf(independentExtraction);

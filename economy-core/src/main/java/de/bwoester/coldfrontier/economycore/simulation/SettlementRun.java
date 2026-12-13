@@ -58,6 +58,7 @@ final class SettlementRun {
     private final Map<ResourceId, Quantity> prepaid = new HashMap<>();
     private final List<Upkeep.Transition> transitions = new ArrayList<>();
     private final Map<String, RecipeWork> recipes = new HashMap<>();
+    private final RecipeAllocation allocation;
     private final Upkeep.Selection selection;
     private final Upkeep.Recovery recovery;
     private final Consumer<OperatingAssessment.Work> observer;
@@ -67,7 +68,8 @@ final class SettlementRun {
     private OperatingAssessment.Plan plan;
 
     SettlementRun(Snapshot opening, ResourceCatalog catalog, Upkeep.Selection selection, Upkeep.Recovery recovery,
-                  Consumer<OperatingAssessment.Work> observer) {
+                  Consumer<OperatingAssessment.Work> observer, RecipeAllocation allocation) {
+        this.allocation = allocation;
         this.observer = observer;
         this.selection = selection;
         this.recovery = recovery;
@@ -113,9 +115,6 @@ final class SettlementRun {
             recipes.put(state.recipe().id(), pool.work);
             if (pools.putIfAbsent(state.recipe().id(), pool) != null) {
                 throw new IllegalArgumentException("Expected one pooled capacity per effective recipe");
-            }
-            if (!Collections.disjoint(consumers, pool.work.continuousInputs())) {
-                throw new IllegalArgumentException("Competing continuous recipe budgets are unsupported");
             }
             consumers.addAll(pool.work.continuousInputs());
             products.addAll(pool.work.continuousProducts());
@@ -217,7 +216,7 @@ final class SettlementRun {
         var independent = pools.values().stream().map(p ->
                 new RecipePool(p.opening.recipe(), p.baseCapacity, p.progress)).toList();
         return new OperatingAssessment(catalog, candidates, completed, stock, Map.copyOf(coverage), waterDemand,
-                baseGroups, baseStorage, independent, Map.copyOf(recipes));
+                baseGroups, baseStorage, independent, Map.copyOf(recipes), allocation);
     }
 
     private void settle(Upkeep.Facility completed) {
@@ -230,7 +229,7 @@ final class SettlementRun {
         var proposal = assessment.assess(selected, observer);
         if (proposal.isEmpty()) {
             var decision = new Upkeep.Decision(time, candidates, stock, assessment.coverage(), waterDemand,
-                    catalog, baseGroups, baseStorage, assessment.basePools(), trial -> assessment.assess(trial, observer).isPresent());
+                    catalog, baseGroups, baseStorage, assessment.basePools(), trial -> assessment.trial(trial, observer));
             selected = selection.select(decision);
             proposal = assessment.assess(selected, observer);
         }

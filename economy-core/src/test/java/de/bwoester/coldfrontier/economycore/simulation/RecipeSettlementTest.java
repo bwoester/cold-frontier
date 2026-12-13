@@ -179,10 +179,10 @@ class RecipeSettlementTest {
     @Test
     void unsupportedOrUnsettledPoolConfigurationsFailAtTheBoundary() {
         var pool = new RecipePool(WATERWORKS, of(10));
-        var sharesEnergy = new Recipe("other", Map.of(ENERGY, ONE), Map.of(IRON, ONE));
+        var chain = new Recipe("other", Map.of(WATER, ONE), Map.of(IRON, ONE));
         var suppliesEnergy = new Recipe("coupled", Map.of(WATER, ONE), Map.of(ENERGY, ONE));
         var fractional = new Recipe("fractional", Map.of(ICE, of(1, 2)), Map.of(WATER, ONE));
-        for (var other : List.of(new Recipe("waterworks", Map.of(), Map.of(IRON, ONE)), sharesEnergy, suppliesEnergy, fractional)) {
+        for (var other : List.of(new Recipe("waterworks", Map.of(), Map.of(IRON, ONE)), chain, suppliesEnergy, fractional)) {
             assertThrows(IllegalArgumentException.class, () -> open(Map.of(), List.of(), pool, new RecipePool(other, ONE)));
         }
         var unsettled = new Snapshot(Instant.EPOCH, new Stock(Map.of(ICE, ONE)), List.of(), Map.of(), List.of(pool));
