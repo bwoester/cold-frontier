@@ -127,6 +127,11 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         for (String id : order) {
             observer.accept(Work.RECOVERY_CLAIM);
             continuousUpkeep(candidates.get(id).facility()).forEach((resource, q) -> claims.merge(resource, q, Quantity::add));
+            // A sufficient check only. Direct claims precede recipe draws, including residents'
+            // first claim on water. Work can add supply but cannot invalidate covered upkeep.
+            // If any claim needs production, evaluate the actual admission pools below.
+            if (!pools.isEmpty() && FlowRates.calculate(retained, baseline.storage, baseline.rates, List.of(),
+                    recipes, claims, residentDemand, allocation).supported()) continue;
             if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools, recipes, claims, residentDemand, allocation)
                     .supported()) return false;
         }

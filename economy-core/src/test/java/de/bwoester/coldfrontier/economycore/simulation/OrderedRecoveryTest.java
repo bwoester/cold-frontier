@@ -107,6 +107,73 @@ class OrderedRecoveryTest {
     }
 
     @Test
+    void independentlyCoveredRetriesShareWaterWithResidentsWithoutAllocatingRecipesForEachClaim() {
+        var industry = new RecipePool(new Recipe("industry", Map.of(WATER, of(1)),
+                Map.of(CHEMICAL_ELEMENTS, of(1))), of(4));
+        var facilities = List.of(new Facility("a", Map.of(WATER, of(1)), List.of(), Map.of(), Map.of()),
+                new Facility("b", Map.of(WATER, of(1)), List.of(), Map.of(), Map.of()));
+        var residents = new Residents(100);
+        var checkpoint = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(new Extraction(WATER, 1, of(2))), List.of(industry), CATALOG, Map.of(), residents, facilities).state();
+        var checks = new AtomicInteger();
+        var allocations = new AtomicInteger();
+        var sim = new ColonySimulation(d -> fail("Both retries have support"), Recovery.EVERY_EIGHT_HOURS, step -> {
+            if (step == OperatingAssessment.Work.RECOVERY_CLAIM) checks.incrementAndGet();
+        }, (requests, budgets) -> {
+            allocations.incrementAndGet();
+            return RecipeAllocation.progressive(requests, budgets);
+        });
+        var result = sim.advance(checkpoint, DUE.plusSeconds(3600), CATALOG,
+                List.of(new Activation(DUE, new Extraction(WATER, 1, of(4)))));
+        assertEquals(2, checks.get());
+        assertEquals(3, allocations.get()); // Checkpoint validation, recovery boundary and hour end.
+        assertEquals(Set.of("a", "b"), result.state().upkeep().operating());
+        assertEquals(new DrinkingWater(of(18), ZERO, of(2)), result.drinkingWater());
+        assertEquals(of(2), result.upkeep().continuousPaid().get(WATER));
+        assertEquals(of(2), result.recipes().get("industry").consumed().get(WATER));
+        assertEquals(ZERO, result.state().stock().available(WATER));
+    }
+
+    @Test
+    void directEnergyAdmissionStillReallocatesWorkForDrinkingAtTheRecoveryBoundary() {
+        var water = new Extraction(WATER, 1, of(2));
+        var pump = new RecipePool(new Recipe("pump", Map.of(ENERGY, of(1)), Map.of(WATER, of(1))), of(4));
+        var mill = new RecipePool(new Recipe("mill", Map.of(ENERGY, of(1)), Map.of(CHEMICAL_ELEMENTS, of(1))), of(8));
+        var retry = new Facility("service", Map.of(ENERGY, of(1)), List.of(), Map.of(), Map.of());
+        var checkpoint = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(water), List.of(pump, mill), CATALOG, Map.of(), new Residents(100), List.of(retry)).state();
+        var result = new ColonySimulation().advance(checkpoint, DUE.plusSeconds(3600), CATALOG,
+                List.of(new Shutdown(DUE, water), new Activation(DUE, new Extraction(ENERGY, 1, of(5)))));
+        assertEquals(Set.of("service"), result.state().upkeep().operating());
+        assertEquals(of(1), result.upkeep().continuousPaid().get(ENERGY));
+        assertEquals(new DrinkingWater(of(18), ZERO, of(2)), result.drinkingWater());
+        assertEquals(of(2), result.recipes().get("pump").produced().get(WATER));
+        assertEquals(of(2), result.recipes().get("mill").consumed().get(ENERGY));
+        assertEquals(new Time(DUE), result.protectionChanges().getFirst().time());
+    }
+
+    @Test
+    void onlyEstablishedRecipeOutputCanCoverRetriesBeyondResidentsShare() {
+        var pump = new RecipePool(new Recipe("pump", Map.of(ENERGY, of(1)), Map.of(WATER, of(1))), of(1));
+        var a = new Facility("a", Map.of(WATER, of(1)), List.of(new Extraction(WATER, 1, of(1))), Map.of(), Map.of());
+        var b = new Facility("b", Map.of(WATER, of(1)), List.of(), Map.of(), Map.of());
+        var checkpoint = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(new Extraction(WATER, 1, of(2))), List.of(pump), CATALOG, Map.of(), new Residents(100),
+                List.of(a, b)).state();
+        var keepA = new Proposal(Set.of("a"), List.of("a"));
+        var sim = new ColonySimulation(d -> {
+            // The pump can support one retry. A's extra water cannot support B in this round.
+            assertFalse(d.feasible().test(new Proposal(Set.of("a", "b"), List.of("a", "b"))));
+            assertTrue(d.feasible().test(keepA));
+            return keepA;
+        });
+        var result = sim.advance(checkpoint, DUE, CATALOG, List.of(new Activation(DUE, new Extraction(ENERGY, 1, of(1)))));
+        assertEquals(keepA.operating(), result.state().upkeep().operating());
+        assertEquals(Map.of("b", of(8)), result.state().upkeep().retryInHours());
+        assertEquals(new DrinkingWater(of(16), ZERO, of(2)), result.drinkingWater());
+    }
+
+    @Test
     void recoveringWaterProducerCannotUseItsOwnOutputOrResidentWaterToStart() {
         var pump = new Facility("pump", Map.of(WATER, of(1)), List.of(new Extraction(WATER, 1, of(2))),
                 Map.of(), Map.of());

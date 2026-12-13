@@ -27,6 +27,7 @@ import java.util.TreeMap;
 import java.util.function.Supplier;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.Settlement.CONTINUOUS;
+import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.WATER;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.*;
 
 /** Standalone, outside the test suite. See the measurement protocol in the module README. */
@@ -58,7 +59,7 @@ final class AllocationBenchmark {
             var row = new HashMap<ResourceId, Quantity>();
             for (int r = 0; r < 24; r++) {
                 if (dense ? cascade && r < k : r != k && r != 23) continue;
-                var id = new ResourceId("input" + r);
+                var id = r == 23 ? WATER : new ResourceId("input" + r);
                 modes.put(id, CONTINUOUS);
                 var amount = of(1 + (i + r) % 5);
                 row.put(id, amount);
@@ -138,19 +139,27 @@ final class AllocationBenchmark {
         var retries = new HashMap<String, Quantity>();
         for (int i = 0; i < FACILITIES; i++) {
             var id = "f" + i;
-            var costs = i < due ? Map.of(new ResourceId("input23"), of(1, 60000)) : Map.<ResourceId, Quantity>of();
+            var costs = i < due ? Map.of(WATER, of(1, 60000)) : Map.<ResourceId, Quantity>of();
             facilities.put(id, new Upkeep.Facility(id, costs, List.of(), Map.of(), Map.of()));
             if (i < due) retries.put(id, stagger ? of(i + 1, due + 1) : of(1, 2));
             else active.add(id);
         }
-        var opening = new Snapshot(Instant.EPOCH, new Stock(Map.of()), groups, Map.of(), pools, Storage.UNLIMITED,
-                Map.of(), new Residents(0), new Upkeep.State(facilities, active, Map.of(), retries));
+        // All pools and due facilities draw from the same water supply after residents.
+        var residents = new Residents(100);
+        var supply = new ArrayList<>(groups);
+        supply.add(new Extraction(WATER, 1, residents.hourlyDemand()));
+        var opening = new Snapshot(Instant.EPOCH, new Stock(Map.of()), supply, Map.of(), pools, Storage.UNLIMITED,
+                Map.of(), residents, new Upkeep.State(facilities, active, Map.of(), retries));
         Upkeep.Selection unexpected = d -> { throw new AssertionError(); };
         var sim = simulation(false, unexpected);
         var observed = simulation(true, unexpected);
         measure("retry" + due + (stagger ? "stagger" : "aligned"), stagger ? due + 1 : 2, 1,
                 () -> sim.advance(opening, Duration.ofHours(1), catalog, List.of()),
-                () -> observed.advance(opening, Duration.ofHours(1), catalog, List.of()));
+                () -> {
+                    var result = observed.advance(opening, Duration.ofHours(1), catalog, List.of());
+                    if (!result.drinkingWater().served().equals(residents.hourlyDemand())
+                            || result.state().upkeep().operating().size() != FACILITIES) throw new AssertionError();
+                });
     }
 
     private void measure(String task, int boundaries, int repetitions, Supplier<?> run, Runnable diagnostics) {
