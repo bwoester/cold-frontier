@@ -8,6 +8,7 @@ import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.WaterPro
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,7 @@ record RecipeRates(Map<String, Quantity> work, Optional<WaterProtection> protect
         var budgets = new HashMap<ResourceId, Quantity>();
         var requests = new HashMap<String, Map<ResourceId, Quantity>>();
         var rates = new HashMap<String, Quantity>();
+        var producers = new ArrayList<RecipePool>();
         for (var pool : pools) {
             var recipe = pool.recipe();
             var inputs = recipes.get(recipe.id()).continuousInputs();
@@ -53,6 +55,11 @@ record RecipeRates(Map<String, Quantity> work, Optional<WaterProtection> protect
                 row.put(id, recipe.inputs().get(id).multiply(pool.operationsPerHour()));
             }
             if (!row.isEmpty()) requests.put(recipe.id(), Map.copyOf(row));
+            // Count feasible paths before ordinary sharing. A policy can give a usable pump zero work.
+            if (!residentDemand.equals(ZERO) && recipes.get(recipe.id()).continuousProducts().contains(WATER)
+                    && row.keySet().stream().noneMatch(id -> budgets.get(id).equals(ZERO))) {
+                producers.add(pool);
+            }
         }
         var shares = allocate(requests, budgets, allocation);
         shares.forEach((id, fraction) -> rates.merge(id, fraction, Quantity::multiply));
@@ -60,9 +67,6 @@ record RecipeRates(Map<String, Quantity> work, Optional<WaterProtection> protect
         if (residentDemand.equals(ZERO) || !stock.available(WATER).equals(ZERO) || !storage.permitsFlow(WATER)) {
             return ordinary;
         }
-        var producers = pools.stream().filter(p -> p.fundedProgress().isPresent()
-                && !p.operationsPerHour().equals(ZERO)
-                && recipes.get(p.recipe().id()).continuousProducts().contains(WATER)).toList();
         if (producers.size() != 1) return ordinary; // Competing production paths belong to #47.
         var producer = producers.getFirst();
         if (!requests.containsKey(producer.recipe().id())) return ordinary;

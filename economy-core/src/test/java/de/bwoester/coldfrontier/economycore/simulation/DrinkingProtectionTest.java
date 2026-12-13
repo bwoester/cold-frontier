@@ -85,6 +85,47 @@ class DrinkingProtectionTest {
     }
 
     @Test
+    void fundedBackupWithNoUsableInputCannotDisableTheOnlyWorkingWaterworks() {
+        var backup = new RecipePool(new Recipe("backup", Map.of(CHEMICAL_ELEMENTS, of(1)),
+                Map.of(WATER, of(1))), of(3));
+        var mill = new RecipePool(new Recipe("mill", Map.of(ENERGY, of(1)), Map.of(IRON, of(1))), of(8));
+        var pools = List.of(PUMP, mill, backup);
+        var energy = new Extraction(ENERGY, 1, of(4));
+        for (var storage : List.of(Storage.UNLIMITED, new Storage(Map.of(CHEMICAL_ELEMENTS, ZERO)))) {
+            // An empty store without inflow, or a closed store even with inflow.
+            var supply = storage.permitsFlow(CHEMICAL_ELEMENTS) ? List.of(energy)
+                    : List.of(energy, new Extraction(CHEMICAL_ELEMENTS, 1, of(3)));
+            for (var order : List.of(pools, pools.reversed())) {
+                var sim = new ColonySimulation();
+                var start = sim.open(START, new Stock(Map.of()), storage, supply, order,
+                        coldFrontier(), Map.of(), new Residents(100));
+                var end = sim.advance(start.state(), Duration.ofHours(1), coldFrontier(), List.of());
+                assertEquals(new DrinkingWater(of(2), ZERO, of(2)), end.drinkingWater());
+                assertEquals(of(2), end.recipes().get("mill").consumed().get(ENERGY));
+                assertFalse(end.recipes().containsKey("backup"));
+                assertEquals("pump", start.protectionChanges().getFirst().protection().orElseThrow().producer());
+                var half = sim.advance(start.state(), Duration.ofMinutes(30), coldFrontier(), List.of());
+                var restored = new ColonySimulation().advance(half.state(), Duration.ofMinutes(30), coldFrontier(), List.of());
+                assertEquals(end.state(), restored.state());
+                assertEquals(ZERO, half.drinkingWater().unmet().add(restored.drinkingWater().unmet()));
+            }
+        }
+    }
+
+    @Test
+    void zeroOrdinaryShareDoesNotRuleOutAFeasibleWaterworks() {
+        // This ordinary policy gives the mill all available power.
+        var sim = new ColonySimulation(d -> fail(), Upkeep.Recovery.EVERY_EIGHT_HOURS, step -> {},
+                (requests, budgets) -> requests.containsKey("pump")
+                        ? Map.of("mill", of(1, 2), "pump", ZERO) : Map.of("mill", of(1, 4)));
+        var start = sim.open(START, new Stock(Map.of()), Storage.UNLIMITED, List.of(new Extraction(ENERGY, 1, of(4))),
+                List.of(PUMP, MILL), coldFrontier(), Map.of(), new Residents(100));
+        var decision = start.protectionChanges().getFirst().protection().orElseThrow();
+        assertEquals(ZERO, decision.ordinaryService());
+        assertEquals(Map.of("mill", of(2), "pump", of(2)), decision.actualWork());
+    }
+
+    @Test
     void minimumAccountsForIndependentWaterAndTheOtherLimitingIngredient() {
         var pump = new RecipePool(new Recipe("pump", Map.of(ENERGY, of(2), CHEMICAL_ELEMENTS, of(1)),
                 Map.of(WATER, of(2))), of(2));
