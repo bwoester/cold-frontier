@@ -212,4 +212,21 @@ class SharedInputTest {
         assertEquals(Map.of(ENERGY, of(2)), direct.upkeep().continuousPaid());
         for (var name : List.of("a", "b")) assertEquals(of(3, 2), direct.recipes().get(name).consumed().get(ENERGY));
     }
+
+    @Test
+    void exhaustionBetweenPublicNanosecondsReducesBothPoolsToTheSharedInflow() {
+        var pools = List.of(pool("a", Map.of(ENERGY, of(3)), IRON), pool("b", Map.of(ENERGY, of(2)), STEEL));
+        var start = sim.open(START, new Stock(Map.of(ENERGY, ONE)),
+                List.of(new Extraction(ENERGY, 1, of(3))), pools, CATALOG);
+        // Net draw 7/h. After 1/7 h at full work both continue at 3/10 for 6/7 h.
+        var direct = sim.advance(start.state(), HOUR, CATALOG, List.of());
+        assertEquals(of(12, 5), direct.recipes().get("a").consumed().get(ENERGY));
+        assertEquals(of(8, 5), direct.recipes().get("b").consumed().get(ENERGY));
+        var before = START.plusNanos(514_285_714_285L);
+        var left = sim.advance(start.state(), before, CATALOG, List.of());
+        assertEquals(of(5, 3_600_000_000_000L), left.state().stock().available(ENERGY));
+        var right = new ColonySimulation().advance(left.state(), before.plusNanos(1), CATALOG, List.of());
+        assertEquals(ZERO, right.state().stock().available(ENERGY));
+        assertEquals(direct.state(), sim.advance(right.state(), START.plusSeconds(3600), CATALOG, List.of()).state());
+    }
 }

@@ -284,7 +284,7 @@ public class AllocationSteps {
 
     @Given("the steel recipe needs 2 energy per hour at full capacity")
     public void steel() {
-        recipe("steel", Map.of(ENERGY, of(1)), id("steel-output"), 0);
+        colony.pools.add(new RecipePool(new Recipe("steel", Map.of(ENERGY, of(1)), Map.of(STEEL, of(1))), ZERO));
         contributor("steelworks", "steel", 2);
     }
 
