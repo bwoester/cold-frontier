@@ -149,4 +149,67 @@ class SharedInputTest {
                     List.of(new Extraction(ENERGY, 1, of(2))), pools, CATALOG));
         }
     }
+
+    @Test
+    void failedCoolingProjectionCannotPrepayOrStealARecipeBill() {
+        var pump = pool("pump", Map.of(ICE, ONE, ENERGY, ONE), WATER);
+        var workshop = new RecipePool(pool("workshop", Map.of(STEEL, ONE, ENERGY, ONE), IRON).recipe(), ZERO);
+        var cooling = new Upkeep.Facility("cooling", Map.of(WATER, of(2), IRON, ONE), List.of(), Map.of(), Map.of());
+        var competing = new Upkeep.Facility("mill", Map.of(), List.of(), Map.of("workshop", of(2)), Map.of());
+        var stock = new Stock(Map.of(ICE, ONE, STEEL, ONE, IRON, ONE));
+        var all = new Upkeep.Proposal(Set.of("cooling", "mill"), List.of());
+        var keep = new Upkeep.Proposal(Set.of("cooling"), List.of());
+        var service = new ColonySimulation(decision -> {
+            var failed = decision.evaluate().apply(all);
+            assertFalse(failed.supported());
+            assertEquals(Map.of("pump", ONE, "workshop", ONE), failed.workRates());
+            assertTrue(decision.feasible().test(keep));
+            assertEquals(failed, decision.evaluate().apply(all));
+            assertEquals(stock, decision.stock());
+            assertTrue(decision.paidCoverage().isEmpty());
+            return keep;
+        });
+        var supply = List.of(new Extraction(ENERGY, 1, of(2)));
+        for (var order : List.of(List.of(pump, workshop), List.of(workshop, pump))) {
+            var result = service.openOperating(START, stock, Storage.UNLIMITED, supply, order,
+                    CATALOG, Map.of(), new Residents(0), List.of(cooling, competing));
+            assertEquals(Map.of(STEEL, ONE), result.state().stock().balances());
+            assertEquals(Map.of(IRON, ONE), result.upkeep().prepaid());
+            assertEquals(Map.of(IRON, ONE), result.state().upkeep().paidCoverage());
+            assertEquals(Set.of("pump"), result.recipes().keySet());
+            assertEquals(Map.of(ICE, ONE), result.recipes().get("pump").consumed());
+            assertEquals(1, result.upkeep().transitions().size());
+            var next = service.advance(result.state(), Duration.ofMinutes(15), CATALOG, List.of());
+            assertEquals(of(1, 2), next.recipes().get("pump").produced().get(WATER));
+            assertEquals(Map.of(WATER, of(1, 2)), next.upkeep().continuousPaid());
+        }
+        // A legal alternate policy can support both facilities. Its chosen split must
+        // also be the one used for elapsed work, including after checkpoint validation.
+        var alternate = new ColonySimulation(d -> fail(), Upkeep.Recovery.EVERY_EIGHT_HOURS,
+                w -> {}, (requests, budgets) -> Map.of("pump", ONE, "workshop", ZERO));
+        var opened = alternate.openOperating(START, stock, Storage.UNLIMITED, supply, List.of(pump, workshop),
+                CATALOG, Map.of(), new Residents(0), List.of(cooling, competing));
+        assertEquals(all.operating(), opened.state().upkeep().operating());
+        assertTrue(opened.state().stock().balances().isEmpty());
+        var elapsed = alternate.advance(opened.state(), Duration.ofMinutes(15), CATALOG, List.of());
+        assertEquals(Set.of("pump"), elapsed.recipes().keySet());
+        assertEquals(Map.of(WATER, of(1, 2)), elapsed.upkeep().continuousPaid());
+    }
+
+    @Test
+    void combinedDrawIncludesFixedUpkeepBeforeAndAfterExhaustion() {
+        var pools = List.of(pool("a", Map.of(ENERGY, ONE), IRON), pool("b", Map.of(ENERGY, ONE), STEEL));
+        var fixed = new Upkeep.Facility("fixed", Map.of(ENERGY, of(2)), List.of(), Map.of(), Map.of());
+        var start = sim.openOperating(START, new Stock(Map.of(ENERGY, ONE)), Storage.UNLIMITED,
+                List.of(new Extraction(ENERGY, 1, of(4))), pools, CATALOG, Map.of(), new Residents(0), List.of(fixed));
+        var depleted = sim.advance(start.state(), Duration.ofMinutes(30), CATALOG, List.of());
+        assertEquals(ZERO, depleted.state().stock().available(ENERGY));
+        assertEquals(Map.of(ENERGY, ONE), depleted.upkeep().continuousPaid());
+        assertEquals(Map.of(IRON, ONE, STEEL, ONE), depleted.state().stock().balances());
+        var direct = sim.advance(start.state(), HOUR, CATALOG, List.of());
+        var split = sim.advance(depleted.state(), Duration.ofMinutes(30), CATALOG, List.of());
+        assertEquals(direct.state(), split.state());
+        assertEquals(Map.of(ENERGY, of(2)), direct.upkeep().continuousPaid());
+        for (var name : List.of("a", "b")) assertEquals(of(3, 2), direct.recipes().get(name).consumed().get(ENERGY));
+    }
 }
