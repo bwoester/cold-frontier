@@ -77,6 +77,31 @@ Feature: Extraction and recipe quantities settle according to each resource defi
     Then neither pool has progressed or produced any output
     And the ice remains committed to A
 
+  @issue-130 @pending
+  Scenario Outline: Distinct recipes draw energy concurrently from shared colony stock
+    Given a waterworks can process 2 operations per hour, each using 1 ice and 2 energy to produce 1 water
+    And a steelworks can process 2 operations per hour, each using 1 iron and 1 energy to produce 1 steel
+    And ice, iron and steel are discrete while energy and water are continuous
+    And both pools are eligible with no prior progress or commitments
+    And the colony starts with 2 ice, 2 iron, <stored> energy, no water and no steel
+    And energy capacity is 6 and independent energy supply is <supply> per hour
+    And there are no other claims, inputs or capacity changes
+    When the colony settles both pools at minute 0
+    Then each pool commits its own discrete ingredient and energy stock is still <stored>
+    When the colony advances through minutes "<checkpoints>"
+    Then the waterworks has consumed <waterDraw> energy and produced <water> water
+    And the steelworks has consumed <steelDraw> energy and completed <steel> steel
+    And shared energy stock is <remaining> with zero energy loss
+
+    Examples:
+      | stored | supply | checkpoints | waterDraw | steelDraw | water | steel | remaining |
+      | 6      | 0      | 30          | 2         | 1         | 1     | 1     | 3         |
+      | 6      | 0      | 60          | 4         | 2         | 2     | 2     | 0         |
+      | 6      | 0      | 15,30,60    | 4         | 2         | 2     | 2     | 0         |
+      | 3      | 0      | 30,60       | 2         | 1         | 1     | 1     | 0         |
+      | 2      | 4      | 60          | 4         | 2         | 2     | 2     | 0         |
+      | 0      | 6      | 60          | 4         | 2         | 2     | 2     | 0         |
+
   @economy-core
   Scenario Outline: A player order at second <time> sees accrued flow before discrete settlement
     Given a funded operation starts at second 0 and takes exactly 60 seconds

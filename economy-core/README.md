@@ -20,7 +20,7 @@ Each funded pool works at its capacity while its flow inputs are stocked. At an 
 
 A purchase sees elapsed flow and all strictly earlier discrete credits. After players, whole-unit production and dated stock receipts enter stock, capacity changes take effect, and eligible pools can pay their whole discrete bill. The result groups actual debits, credits and completions by recipe for each call. Gross extraction stays separate from recipe output and independent stock receipts.
 
-Recipes use independent continuous supply available after higher-priority claims. Each continuous ingredient has at most one consuming pool and cannot itself be a recipe flow output. The service rejects configurations outside those flow constraints. Coupled flow networks, general allocation and persistent audit remain follow-up work.
+**Current flow limits.** Recipes draw on independent continuous supply and usable stock after higher-priority claims. The core rejects two distinct recipe pools declaring the same continuous ingredient, even with ample stock. [Sharing a continuous ingredient](https://github.com/bwoester/cold-frontier/issues/130) is required by the [recipe rules](../doc/game-design/economy.md#pooled-processing-per-colony-and-recipe). The core also rejects a continuous resource appearing as both a recipe output and a recipe input ([#131](https://github.com/bwoester/cold-frontier/issues/131)). Both checks apply when opening the colony. General allocation and persistent audit remain follow-up work.
 
 ### Mixed building upkeep
 
