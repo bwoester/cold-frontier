@@ -33,6 +33,7 @@ final class SettlementRun {
     private final ResourceCatalog catalog;
     private final Residents residents;
     private final Quantity waterDemand;
+    private final List<ProtectionChange> protectionChanges = new ArrayList<>();
     private Quantity waterServed = ZERO;
     private Quantity waterUnmet = ZERO;
     private Stock stock;
@@ -233,7 +234,13 @@ final class SettlementRun {
             selected = selection.select(decision);
             proposal = assessment.assess(selected, observer);
         }
+        var previous = plan == null ? Optional.<WaterProtection>empty() : plan.flows().protection();
         plan = proposal.orElseThrow(() -> new IllegalArgumentException("Infeasible upkeep selection"));
+        var current = plan.flows().protection();
+        // Compare effective work, not a counterfactual that can change as a slack store fills.
+        if (!previous.map(WaterProtection::actualWork).equals(current.map(WaterProtection::actualWork))) {
+            protectionChanges.add(new ProtectionChange(time, current));
+        }
         stock = plan.stock();
         storage = plan.storage();
         groups = plan.groups();
@@ -385,7 +392,7 @@ final class SettlementRun {
                 new Upkeep.State(facilities, operating, coverage, retries)),
                 grossExtraction, purchases, movements, grossSupply, deliveries, storageLoss, inputBoundaryLosses, depositDebits,
                 new DrinkingWater(waterServed, waterUnmet, plan.flows().residentService()),
-                new Upkeep.Movements(continuousPaid, prepaid, transitions));
+                new Upkeep.Movements(continuousPaid, prepaid, transitions), protectionChanges);
     }
 
     private static void accumulate(Map<ResourceId, Quantity> total, Map<ResourceId, Quantity> amounts) {

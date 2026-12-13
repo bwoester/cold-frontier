@@ -114,7 +114,8 @@ public final class ColonyFixture {
         var rate = results.getLast().drinkingWater().servedPerHour();
         advance(before.settledThrough());
         assertEquals(new AdvanceResult(before, Map.of(), List.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of(), Map.of(),
-                new DrinkingWater(Quantity.ZERO, Quantity.ZERO, rate), new Upkeep.Movements(Map.of(), Map.of(), List.of())), results.getLast());
+                new DrinkingWater(Quantity.ZERO, Quantity.ZERO, rate), new Upkeep.Movements(Map.of(), Map.of(), List.of()), List.of()),
+                results.getLast());
     }
 
     void singlePool(long rate, Map<ResourceId, Quantity> inputs, Map<ResourceId, Quantity> outputs) {

@@ -19,7 +19,7 @@ import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 
 /** Actual rates on the right of one boundary. Every draw on a buffer shares one exhaustion calculation. */
 record FlowRates(Set<ResourceId> shortages, Quantity residentService, Map<String, Quantity> workRates,
-                 Optional<Quantity> hoursToExhaustion) {
+                 Optional<Quantity> hoursToExhaustion, Optional<ColonySimulation.WaterProtection> protection) {
     boolean supported() {
         return shortages.isEmpty();
     }
@@ -33,7 +33,7 @@ record FlowRates(Set<ResourceId> shortages, Quantity residentService, Map<String
         for (var pool : pools) {
             var recipe = pool.recipe();
             var work = recipes.get(recipe.id());
-            Quantity rate = rates.get(recipe.id());
+            Quantity rate = rates.work().get(recipe.id());
             for (ResourceId id : work.continuousProducts()) {
                 inflow.merge(id, rate.multiply(recipe.outputs().get(id)), Quantity::add);
             }
@@ -66,6 +66,6 @@ record FlowRates(Set<ResourceId> shortages, Quantity residentService, Map<String
                 horizon = Optional.of(horizon.map(depletion::min).orElse(depletion));
             }
         }
-        return new FlowRates(Set.copyOf(shortages), served, Map.copyOf(rates), horizon);
+        return new FlowRates(Set.copyOf(shortages), served, rates.work(), horizon, rates.protection());
     }
 }
