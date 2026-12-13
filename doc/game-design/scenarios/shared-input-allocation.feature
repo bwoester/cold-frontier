@@ -1,6 +1,12 @@
 @issue-130
 Feature: Ordinary recipes share continuous inputs after priority claims
-  These examples use joint progressive filling. All stores have positive, sufficient capacity.
+  Scope: Game behavior
+  Purpose: Specify expected resource sharing and upkeep checks for the initial policy in #130.
+  Rationale: A facility claims its upkeep resource directly. Residents can also need priority
+    for the inputs to drinking-water production. See "Sharing resources between upkeep and recipes" in economy.md.
+
+  Each example starts at minute 0 and uses joint progressive filling.
+  All stores have positive, sufficient capacity.
   Unless specified, stocks are empty and there are no other claims, supplies or changes.
   The named recipes are eligible and funded, with enough discrete ingredients throughout.
   All rates are per game hour. Unspecified products go into separate stores.
@@ -32,9 +38,9 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     And a pump converts 1 energy to 1 water at up to 2 water per hour
     And a workshop recipe requests 2 energy per hour
     And a facility needs 2 water per hour as fixed upkeep
-    When the colony assesses all three buildings at the same instant
+    When the colony assesses all three buildings at minute 0
     Then the pump would produce 1 water per hour and the operating set fails the cooling check
-    When the colony assesses the same set without the workshop
+    When the colony assesses the same set without the workshop from the same opening state
     Then the pump would produce 2 water per hour and full cooling is supported
     And neither trial has changed stock, work, paid coverage or building state
 
@@ -45,7 +51,7 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     And there are no residents and 1/3 water in stock
     And a second workshop joins the same recipe pool at minute 0, raising its full demand from 4 to 8 energy per hour
     And the test selection removes only the second workshop when full cooling fails
-    When the colony advances one hour
+    When the colony advances to minute 60 directly and separately with a restore at minute 30
     Then the waterworks produces 4/3 water per hour until stock reaches zero at minute 30
     And only the second workshop shuts down at minute 30
     And the waterworks supplies 2 water per hour from that instant
@@ -75,7 +81,7 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     And both recipes have only continuous inputs and outputs
     And the test policy protects drinking as a minimum share of full waterworks capacity
     And supply in the second half hour is <supply> energy per hour with no event if unchanged
-    When the colony advances one hour
+    When the colony advances to minute 60 directly and separately with a restore at minute 30
     Then protection first applies at minute <start>
     And residents have received 2 water with no unmet demand
     And the waterworks and industry have used <pump> and <industry> energy respectively
