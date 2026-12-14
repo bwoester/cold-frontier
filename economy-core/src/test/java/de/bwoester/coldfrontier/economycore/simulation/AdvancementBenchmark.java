@@ -136,6 +136,26 @@ final class AdvancementBenchmark {
         String series = args.length == 0 ? "pilot" : args[0];
         switch (series) {
             case "pilot" -> measure(pilot, DAY, true);
+            case "overlap" -> {
+                for (var mode : Mode.values()) paired(mode, 25, 25, of(1), DAY, false);
+            }
+            case "rates" -> {
+                paired(Mode.COMBINED, 25, 37, of(1), DAY, false);
+                paired(Mode.COMBINED, 25, 100, of(1), DAY, false);
+                paired(Mode.COMBINED, 100, 25, of(1), DAY, false);
+                paired(Mode.COMBINED, 25, 25, of(1, 2), DAY, false);
+                paired(Mode.COMBINED, 25, 37, of(1), Duration.ofHours(1), true);
+                paired(Mode.COMBINED, 25, 25, of(1, 2), Duration.ofHours(1), true);
+                paired(Mode.COMBINED, 100, 25, of(1, 2), Duration.ofHours(1), false);
+            }
+            case "scale-pilot" -> {
+                for (int rate : List.of(100, 1000, 10000)) throughput(rate, Duration.ofSeconds(36));
+            }
+            case "scale" -> {
+                if (args.length != 2) throw new IllegalArgumentException("Expected scale <completions per hour>");
+                throughput(Integer.parseInt(args[1]), Duration.ofHours(1));
+            }
+            case "long" -> throughput(100, Duration.ofHours(12));
             case "recovery" -> recoverySeries();
             case "catchup" -> measure(stable(Mode.OUTPUT, 25, 25, true, true), Duration.ofDays(14), true);
             case "delivery" -> delivery(stable(Mode.OUTPUT, 25, 25, true, true));
@@ -145,6 +165,16 @@ final class AdvancementBenchmark {
                 if (series.equals("full")) recoverySeries();
             }
             default -> throw new IllegalArgumentException("Unknown advancement series: " + series);
+        }
+    }
+
+    private static void throughput(int rate, Duration window) {
+        for (var mode : List.of(Mode.OUTPUT, Mode.COMBINED)) paired(mode, rate, rate, of(1), window, false);
+    }
+
+    private static void paired(Mode mode, int rate, int upkeep, Quantity coverage, Duration window, boolean partition) {
+        for (boolean stagger : List.of(false, true)) {
+            measure(generalist(mode, rate, upkeep, coverage, stagger), window, partition);
         }
     }
 

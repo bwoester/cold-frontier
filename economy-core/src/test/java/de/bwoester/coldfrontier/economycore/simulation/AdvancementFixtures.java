@@ -35,13 +35,27 @@ final class AdvancementFixtures {
     enum Mode { CONTROL, FUNDING, OUTPUT, UPKEEP, COMBINED }
 
     static Case stable(Mode mode, int rate, int count, boolean stagger, boolean generalist) {
+        return stable(mode, rate, count, stagger, generalist, rate, ONE);
+    }
+
+    /** The generalist has one colony-wide ice claim shared by 200 extractors. */
+    static Case generalist(Mode mode, int rate, int iceRate, Quantity paid, boolean stagger) {
+        var fixture = stable(mode, rate, 25, stagger, true, iceRate, paid);
+        String coverage = fixture.start().upkeep().paidCoverage().isEmpty() ? ""
+                : "-c" + paid.numerator() + "of" + paid.denominator();
+        String name = "G25-" + mode + "-r" + rate + "-u" + iceRate + coverage + (stagger ? "-stagger" : "-aligned");
+        return new Case(name, fixture.start(), fixture.catalog(), fixture.selection(), fixture.inputs());
+    }
+
+    private static Case stable(Mode mode, int rate, int count, boolean stagger, boolean generalist,
+                               int iceRate, Quantity paid) {
         if (generalist && 250 % count != 0) throw new IllegalArgumentException("Expected equal processor groups");
         boolean bills = mode == Mode.FUNDING || mode == Mode.COMBINED;
         boolean whole = mode == Mode.OUTPUT || mode == Mode.COMBINED;
         boolean prepaid = mode == Mode.UPKEEP || mode == Mode.COMBINED;
-        var catalog = new ResourceCatalog(Map.of(WATER, CONTINUOUS, CHEMICAL_ELEMENTS, CONTINUOUS,
-                IRON, bills ? DISCRETE : CONTINUOUS, STEEL, whole ? DISCRETE : CONTINUOUS,
-                ICE, prepaid ? DISCRETE : CONTINUOUS));
+        var catalog = mode == Mode.COMBINED ? coldFrontier() : new ResourceCatalog(Map.of(
+                WATER, CONTINUOUS, CHEMICAL_ELEMENTS, CONTINUOUS, IRON, bills ? DISCRETE : CONTINUOUS,
+                STEEL, whole ? DISCRETE : CONTINUOUS, ICE, prepaid ? DISCRETE : CONTINUOUS));
         var facilities = new HashMap<String, Facility>();
         var pools = new ArrayList<RecipePool>();
         for (int i = 0; i < count; i++) {
@@ -50,7 +64,7 @@ final class AdvancementFixtures {
         }
         var groups = new ArrayList<>(List.of(WATER_SOURCE));
         var storage = Storage.UNLIMITED;
-        // Hold one unit of coverage per upkeep resource, shared even when several facilities pay.
+        // Contributions are pooled before applying the opening coverage.
         if (generalist) {
             for (int i = 0; i < 1000; i++) {
                 String id = "b" + i;
@@ -59,7 +73,7 @@ final class AdvancementFixtures {
                         : List.<Extraction>of();
                 Map<String, Quantity> capacity = i >= 300 && i < 550 ? Map.of("r" + i % count, of(rate, 250)) : Map.of();
                 Map<ResourceId, Quantity> stores = i >= 550 && i < 650 ? Map.of(STEEL, of(4L * rate)) : Map.of();
-                Map<ResourceId, Quantity> upkeep = i < 200 ? Map.of(ICE, of(rate, 200)) : Map.of();
+                Map<ResourceId, Quantity> upkeep = i < 200 ? Map.of(ICE, of(iceRate, 200)) : Map.of();
                 facilities.put(id, new Facility(id, upkeep, outputs, capacity, stores));
             }
             groups.clear();
@@ -68,11 +82,11 @@ final class AdvancementFixtures {
             storage = new Storage(Map.of(STEEL, of(400L * rate)));
         } else {
             groups.add(new Extraction(CHEMICAL_ELEMENTS, 1, of(rate)));
-            facilities.put("plant", new Facility("plant", Map.of(ICE, of(rate)), List.of(), Map.of(), Map.of()));
+            facilities.put("plant", new Facility("plant", Map.of(ICE, of(iceRate)), List.of(), Map.of(), Map.of()));
         }
-        var buffer = of(rate * 400L);
-        var state = new Upkeep.State(facilities, facilities.keySet(), prepaid ? Map.of(ICE, ONE) : Map.of(), Map.of());
-        var start = new Snapshot(Instant.EPOCH, new Stock(Map.of(IRON, buffer, ICE, buffer)), groups, Map.of(),
+        var balances = Map.of(IRON, of(rate * 400L), ICE, of(iceRate * 400L));
+        var state = new Upkeep.State(facilities, facilities.keySet(), prepaid ? Map.of(ICE, paid) : Map.of(), Map.of());
+        var start = new Snapshot(Instant.EPOCH, new Stock(balances), groups, Map.of(),
                 pools, storage, Map.of(), PEOPLE, state);
         return new Case((generalist ? "generalist-" : "") + mode + "-" + rate + "-" + count
                 + (stagger ? "-stagger" : "-aligned"), start, catalog, SUPPLIED, List.of());
