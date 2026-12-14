@@ -285,11 +285,15 @@ final class SettlementRun {
             for (var item : plan.discrete().entrySet()) {
                 interval = interval.min(coverage.get(item.getKey()).divide(item.getValue()));
             }
-            for (var delay : retries.values()) interval = interval.min(delay);
+            for (var delay : retries.values()) {
+                observer.accept(OperatingAssessment.Work.RETRY_SCANNED);
+                interval = interval.min(delay);
+            }
             for (Pool pool : pools.values()) {
                 pool.workRate = flows.workRates().get(pool.opening.recipe().id());
                 interval = pool.limit(interval, stock.balances(), rates, remainder, storage, deposits);
             }
+            observer.accept(OperatingAssessment.Work.BOUNDARY);
             var yield = Extraction.settle(catalog, rates, remainder, deposits, interval);
             deposits = yield.deposits();
             accumulate(depositDebits, yield.depositDebits());

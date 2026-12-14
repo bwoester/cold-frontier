@@ -32,7 +32,8 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
                 Map<ResourceId, Quantity> renewals, Map<ResourceId, Quantity> continuous,
                 Map<ResourceId, Quantity> discrete, FlowRates flows) {}
 
-    enum Work { ASSESSMENT, RECOVERY_CLAIM, COMPLETION_CLAIM }
+    /** Optional diagnostics. A prefix can require both a direct and a recipe-aware flow calculation. */
+    enum Work { BOUNDARY, RETRY_SCANNED, ASSESSMENT, RECOVERY_CLAIM, COMPLETION_CLAIM, FLOW }
 
     Optional<Plan> assess(Upkeep.Proposal proposal, Consumer<Work> observer) {
         return project(proposal, observer).filter(plan -> plan.flows().supported());
@@ -94,6 +95,7 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
             }
         }
         if (!admitsRestarts(proposal.restartOrder(), supplying, balance, admissionPools, observer)) return Optional.empty();
+        observer.accept(Work.FLOW);
         var flows = flowRates(all, all.continuous, balance, pools);
         return Optional.of(new Plan(balance, all.storage, all.groups, all.rates, pools,
                 bills, renewals, all.continuous, all.discrete, flows));
@@ -109,6 +111,7 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         while (true) {
             observer.accept(Work.COMPLETION_CLAIM);
             var before = contributions(independent, incumbents);
+            observer.accept(Work.FLOW);
             var missing = trialFlows(before, claims, balance, funded).shortages();
             if (!Collections.disjoint(required, missing)) return false;
             // An incumbent losing its own supply cannot seed the replacement. Remove all affected
@@ -130,8 +133,12 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
             // A sufficient check only. Direct claims precede recipe draws, including residents'
             // first claim on water. Work can add supply but cannot invalidate covered upkeep.
             // If any claim needs production, evaluate the actual admission pools below.
-            if (!pools.isEmpty() && FlowRates.calculate(retained, baseline.storage, baseline.rates, List.of(),
-                    recipes, claims, residentDemand, allocation).supported()) continue;
+            if (!pools.isEmpty()) {
+                observer.accept(Work.FLOW);
+                if (FlowRates.calculate(retained, baseline.storage, baseline.rates, List.of(),
+                        recipes, claims, residentDemand, allocation).supported()) continue;
+            }
+            observer.accept(Work.FLOW);
             if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools, recipes, claims, residentDemand, allocation)
                     .supported()) return false;
         }

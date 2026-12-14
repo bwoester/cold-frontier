@@ -86,6 +86,10 @@ In the brine fixture the combined rate is 36/h, or 1/100 per second. Thus the av
 
 Build and test on JDK 25 with `bash gradlew :economy-core:build`. The module has an empty production classpath beyond the JDK. The Gradle check verifies classpath isolation and the architecture test verifies source-package dependencies. Cucumber reads the canonical `@economy-core` and `@shared-extraction` cases. The latter run through the same steps against both engines via separate test adapters. The legacy build targets Java 21.
 
+### Advancement measurements
+
+See the [advancement study](../doc/architecture/advancement.md) for reproducible production, recovery and catch-up cases, work counters and the isolated funding experiment.
+
 ### Allocation measurements
 
 Run the standalone comparison with the project JDK from the repository root. It has no test annotation or timing threshold.
