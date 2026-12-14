@@ -1,4 +1,4 @@
-@issue-130
+@economy-core
 Feature: Ordinary recipes share continuous inputs after priority claims
   Scope: Game behavior
   Purpose: Specify expected resource sharing and upkeep checks for the initial policy in #130.
@@ -11,7 +11,6 @@ Feature: Ordinary recipes share continuous inputs after priority claims
   The named recipes are eligible and funded, with enough discrete ingredients throughout.
   All rates are per game hour. Unspecified products go into separate stores.
 
-  @pending
   Scenario: Fixed upkeep takes priority over recipes drawing the same resource
     Given independent supply of 5 energy per hour and fixed upkeep of 2 energy per hour
     And two pools need 4 and 2 energy per hour respectively at full capacity
@@ -20,7 +19,6 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     And both pools have worked at half capacity, consuming 2 and 1 energy respectively
     And the energy store is empty
 
-  @pending
   Scenario: Water limits two pools and the third can use the remaining energy
     Given independent supplies of 30 energy and 10 water per hour
     And the full hourly input requirements are
@@ -32,7 +30,6 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     Then A and B have worked at 1/3 capacity and C at 5/6 capacity
     And the pools have consumed 30 energy and 10 water in total
 
-  @pending
   Scenario: A fixed cooling claim gives the pump no special claim on energy
     Given independent supply of 2 energy per hour and no residents
     And a pump converts 1 energy to 1 water at up to 2 water per hour
@@ -44,7 +41,6 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     Then the pump would produce 2 water per hour and full cooling is supported
     And neither trial has changed stock, work, paid coverage or building state
 
-  @pending
   Scenario: An industrial expansion exhausts the cooling buffer of a running plant
     Given an operating plant supplies 4 energy per hour for fixed upkeep of 2 water per hour
     And a waterworks converts 1 energy to 1 water at up to 4 water per hour
@@ -58,7 +54,6 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     And the plant has consumed 2 water and supplied 4 energy over the hour
     And direct advancement and restore at minute 30 give the same result and shutdown time
 
-  @pending
   Scenario: The water reserve delays priority for drinking until its exact exhaustion
     Given 100 residents need 2 water per hour and have 1 water stored
     And independent supply is 4 energy per hour
@@ -72,7 +67,6 @@ Feature: Ordinary recipes share continuous inputs after priority claims
     Then residents have received 4 water in total with no unmet demand
     And the steel recipe has used 2 energy in total and its building remains active
 
-  @pending
   Scenario Outline: An oversized waterworks shares energy without changing rates on observation
     Given 100 residents need 2 water per hour and have <stored> water stored
     And independent supply is 4 energy per hour

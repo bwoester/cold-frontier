@@ -26,7 +26,7 @@ import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate> candidates,
                            Upkeep.Facility completed, Stock stock, Map<ResourceId, Quantity> coverage, Quantity residentDemand,
                            List<Extraction> baseGroups, Storage baseStorage, List<RecipePool> basePools,
-                           Map<String, RecipeWork> recipes) {
+                           Map<String, RecipeWork> recipes, RecipeAllocation allocation) {
     record Plan(Stock stock, Storage storage, List<Extraction> groups, Map<ResourceId, Quantity> rates,
                 List<RecipePool> pools, Map<String, Map<ResourceId, Quantity>> recipeBills,
                 Map<ResourceId, Quantity> renewals, Map<ResourceId, Quantity> continuous,
@@ -35,6 +35,16 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
     enum Work { ASSESSMENT, RECOVERY_CLAIM, COMPLETION_CLAIM }
 
     Optional<Plan> assess(Upkeep.Proposal proposal, Consumer<Work> observer) {
+        return project(proposal, observer).filter(plan -> plan.flows().supported());
+    }
+
+    Upkeep.Trial trial(Upkeep.Proposal proposal, Consumer<Work> observer) {
+        return project(proposal, observer)
+                .map(plan -> new Upkeep.Trial(plan.flows().supported(), plan.flows().workRates()))
+                .orElseGet(() -> new Upkeep.Trial(false, Map.of()));
+    }
+
+    private Optional<Plan> project(Upkeep.Proposal proposal, Consumer<Work> observer) {
         observer.accept(Work.ASSESSMENT);
         var selected = proposal.operating();
         if (!candidates.keySet().containsAll(selected)) return Optional.empty();
@@ -85,7 +95,6 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         }
         if (!admitsRestarts(proposal.restartOrder(), supplying, balance, admissionPools, observer)) return Optional.empty();
         var flows = flowRates(all, all.continuous, balance, pools);
-        if (!flows.supported()) return Optional.empty();
         return Optional.of(new Plan(balance, all.storage, all.groups, all.rates, pools,
                 bills, renewals, all.continuous, all.discrete, flows));
     }
@@ -118,7 +127,12 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         for (String id : order) {
             observer.accept(Work.RECOVERY_CLAIM);
             continuousUpkeep(candidates.get(id).facility()).forEach((resource, q) -> claims.merge(resource, q, Quantity::add));
-            if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools, recipes, claims, residentDemand)
+            // A sufficient check only. Direct claims precede recipe draws, including residents'
+            // first claim on water. Work can add supply but cannot invalidate covered upkeep.
+            // If any claim needs production, evaluate the actual admission pools below.
+            if (!pools.isEmpty() && FlowRates.calculate(retained, baseline.storage, baseline.rates, List.of(),
+                    recipes, claims, residentDemand, allocation).supported()) continue;
+            if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools, recipes, claims, residentDemand, allocation)
                     .supported()) return false;
         }
         return true;
@@ -178,6 +192,6 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
                                 List<RecipePool> pools) {
         var storage = supplying.storage;
         Stock retained = balance.charge(storage.excess(balance, catalog)).orElseThrow();
-        return FlowRates.calculate(retained, storage, supplying.rates, pools, recipes, claims, residentDemand);
+        return FlowRates.calculate(retained, storage, supplying.rates, pools, recipes, claims, residentDemand, allocation);
     }
 }

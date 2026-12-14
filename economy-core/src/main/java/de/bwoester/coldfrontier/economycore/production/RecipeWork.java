@@ -83,18 +83,6 @@ public final class RecipeWork {
         return scaled;
     }
 
-    /** With an empty buffer the limiting ingredient must be supplied as the work occurs. */
-    public Quantity supportedRate(Quantity capacity, Map<ResourceId, Quantity> stock,
-                                  Map<ResourceId, Quantity> supply) {
-        Quantity rate = capacity;
-        for (var item : demand.entrySet()) {
-            if (stock.getOrDefault(item.getKey(), ZERO).equals(ZERO)) {
-                rate = rate.min(supply.getOrDefault(item.getKey(), ZERO).divide(item.getValue()));
-            }
-        }
-        return rate;
-    }
-
     public Quantity completionInterval(Quantity limit, Quantity progress, Quantity rate) {
         if (!rate.equals(ZERO) && (!bill.isEmpty() || !discreteOutput.isEmpty())) {
             return limit.min(Quantity.of(1).subtract(progress).divide(rate));

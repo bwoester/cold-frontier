@@ -18,11 +18,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.TreeMap;
 import java.util.function.Consumer;
 
 /** Stateless computation for one colony with shared storage and piecewise constant rates. */
 public final class ColonySimulation {
+    private final RecipeAllocation allocation;
     private final Upkeep.Selection selection;
     private final Upkeep.Recovery recovery;
     private final Consumer<OperatingAssessment.Work> observer;
@@ -41,6 +43,12 @@ public final class ColonySimulation {
 
     ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery,
                      Consumer<OperatingAssessment.Work> observer) {
+        this(selection, recovery, observer, RecipeAllocation::progressive);
+    }
+
+    ColonySimulation(Upkeep.Selection selection, Upkeep.Recovery recovery,
+                     Consumer<OperatingAssessment.Work> observer, RecipeAllocation allocation) {
+        this.allocation = Objects.requireNonNull(allocation);
         this.observer = observer;
         this.selection = Objects.requireNonNull(selection);
         this.recovery = Objects.requireNonNull(recovery);
@@ -81,7 +89,7 @@ public final class ColonySimulation {
                                        Residents residents, List<Upkeep.Facility> operatingFacilities) {
         var pools = RecipePool.atOpening(contributions);
         var opening = new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents);
-        var run = new SettlementRun(opening, catalog, selection, recovery, observer);
+        var run = new SettlementRun(opening, catalog, selection, recovery, observer, allocation);
         run.settleOpening(operatingFacilities);
         return run.result(time);
     }
@@ -153,7 +161,7 @@ public final class ColonySimulation {
             }
         }
 
-        var run = new SettlementRun(opening, catalog, selection, recovery, observer);
+        var run = new SettlementRun(opening, catalog, selection, recovery, observer, allocation);
         run.requireSettledOpening();
         boundaries.forEach(run::advance);
         return run.result(target);
@@ -393,13 +401,29 @@ public final class ColonySimulation {
     /** Elapsed service and unmet demand in this call, plus the service rate effective after settlement. */
     public record DrinkingWater(Quantity served, Quantity unmet, Quantity servedPerHour) {}
 
+    /** Hourly comparison at the instant a single producer gets a drinking-water minimum.
+     * Redirected inputs are the increase in that pool's gross withdrawals. */
+    public record WaterProtection(String producer, Quantity ordinaryService, Quantity shortfall,
+                                  Quantity actualService, Map<ResourceId, Quantity> redirectedInputs,
+                                  Map<String, Quantity> ordinaryWork, Map<String, Quantity> actualWork) {
+        public WaterProtection {
+            redirectedInputs = Map.copyOf(redirectedInputs);
+            ordinaryWork = Map.copyOf(ordinaryWork);
+            actualWork = Map.copyOf(actualWork);
+        }
+    }
+
+    /** Empty protection marks release. Observing an unchanged allocation emits no decision. */
+    public record ProtectionChange(Upkeep.Time time, Optional<WaterProtection> protection) {}
+
     /** Only pools with movements or completions appear in recipes. */
     public record AdvanceResult(Snapshot state, Map<ResourceId, Quantity> grossExtraction,
                                 List<PurchaseOutcome> purchases, Map<String, RecipeMovements> recipes,
                                 Map<ResourceId, Quantity> grossSupply, List<Delivery> deliveries,
                                 Map<ResourceId, Quantity> storageLoss,
                                 List<BoundaryLoss> inputBoundaryLosses, Map<ResourceId, Quantity> depositDebits,
-                                DrinkingWater drinkingWater, Upkeep.Movements upkeep) {
+                                DrinkingWater drinkingWater, Upkeep.Movements upkeep,
+                                List<ProtectionChange> protectionChanges) {
         public AdvanceResult {
             Objects.requireNonNull(state);
             grossExtraction = Map.copyOf(grossExtraction);
@@ -410,6 +434,7 @@ public final class ColonySimulation {
             storageLoss = Map.copyOf(storageLoss);
             inputBoundaryLosses = List.copyOf(inputBoundaryLosses);
             depositDebits = Map.copyOf(depositDebits);
+            protectionChanges = List.copyOf(protectionChanges);
             Objects.requireNonNull(drinkingWater);
             Objects.requireNonNull(upkeep);
         }

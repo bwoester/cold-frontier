@@ -10,9 +10,12 @@ public record Quantity(BigInteger numerator, BigInteger denominator) implements 
         if (numerator.signum() < 0 || denominator.signum() <= 0) {
             throw new IllegalArgumentException("Expected a nonnegative numerator and positive denominator");
         }
-        BigInteger divisor = numerator.gcd(denominator);
-        numerator = numerator.divide(divisor);
-        denominator = denominator.divide(divisor);
+        // Whole input coefficients and pooled hourly rates are already in lowest terms.
+        if (!denominator.equals(BigInteger.ONE)) {
+            BigInteger divisor = numerator.gcd(denominator);
+            numerator = numerator.divide(divisor);
+            denominator = denominator.divide(divisor);
+        }
     }
 
     public static Quantity of(long whole) {
@@ -38,6 +41,9 @@ public record Quantity(BigInteger numerator, BigInteger denominator) implements 
     }
 
     public Quantity multiply(Quantity other) {
+        if (other.numerator.signum() == 0 || numerator.signum() == 0) return ZERO;
+        if (other.numerator.equals(other.denominator)) return this;
+        if (numerator.equals(denominator)) return other;
         return new Quantity(numerator.multiply(other.numerator), denominator.multiply(other.denominator));
     }
 
