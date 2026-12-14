@@ -7,3 +7,4 @@
 - [Decision strategies](simulation-decision-strategies.md): strategy contracts and open policies.
 - [Command ordering](command-ordering.md): open coordination questions.
 - [Simulation baseline](simulation-baseline/README.md): historical measurements and limitations.
+- [Economy workload and quality scenarios](workload-model.md) – proposed capacity assumptions and measurement plan.
