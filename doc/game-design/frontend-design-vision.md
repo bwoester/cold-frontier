@@ -40,7 +40,7 @@ The Vue prototype contains early explorations of the starfield, HoloCards, navig
 
 ## Proposed next steps
 
-Compare representative screens with identical mock colony data, including normal operations and shortages. Explore the original IceWars layout references, navigation, resource displays and holographic treatments. Use the results to agree on a visual direction before extracting reusable components, design tokens and reference pages. Storybook is the preferred future home for component examples within a shared interactive documentation destination (see [economy-core documentation direction](../architecture/economy-core.md#7-documentation-and-evolution)). Platform, integration details and visual testing remain to be evaluated; no implementation is required yet.
+Compare representative screens with identical mock colony data, including normal operations and shortages. Explore the original IceWars layout references, navigation, resource displays and holographic treatments. Use the results to agree on a visual direction before extracting reusable components, design tokens and reference pages. [Local Storybook examples](../../frontend/README.md#storybook) support this exploration. Shared publishing and visual testing remain open (see [documentation direction](../architecture/economy-core.md#7-documentation-and-evolution)).
 
 ## Open questions
 
