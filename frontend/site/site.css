@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #172942;
+  font:
+    1.05rem/1.65 system-ui,
+    sans-serif;
+}
+a {
+  color: #065da0;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid #ee9224;
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.22;
+  text-wrap: balance;
+}
+h2,
+h3 {
+  margin-top: 2em;
+}
+.space {
+  color: #eefaff;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      ellipse 75% 42% at 75% 110%,
+      #06122a 85%,
+      #1c4876 94%,
+      #82cfff 96%,
+      #2366a877 97%,
+      transparent
+    ),
+    radial-gradient(ellipse at 75% 115%, #14487b, transparent 56%),
+    radial-gradient(1px 1px at 12% 31%, #badfff, transparent) 0 0 / 127px 103px,
+    radial-gradient(1.5px 1.5px at 83% 86%, #d2eaff, transparent) 0 0 / 211px 179px,
+    radial-gradient(1px 1px at 45% 60%, #90b8eb, transparent) 0 0 / 71px 97px,
+    linear-gradient(115deg, #050c1b, #0b203b);
+}
+.hub {
+  width: min(90%, 58rem);
+  padding: 3rem 0 19vh;
+}
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mast span {
+  font: bold 0.8rem monospace;
+  color: #95dcff;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.mast span::before {
+  content: '✦';
+  margin-right: 0.9em;
+  font-size: 1.3em;
+}
+.hub a,
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+.mast a:hover,
+header a:hover {
+  text-decoration: underline;
+}
+.hub h1 {
+  font-size: clamp(2.6rem, 9vw, 6.6rem);
+  letter-spacing: -0.055em;
+  margin: 0.6em 0 0;
+}
+.hub p,
+.hub nav span {
+  color: #bfd4eb;
+}
+.hub p {
+  margin: 0.5em 0 2.5rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+.hub nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.2rem;
+}
+.hub nav a {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  background: linear-gradient(120deg, #132e4bef, #0a1a31ec);
+  border: 1px solid #42698a;
+  border-radius: 0.6rem;
+  position: relative;
+}
+.hub nav a:hover {
+  border-color: #8cdeff;
+}
+.hub nav a::after {
+  content: '→';
+  position: absolute;
+  top: 0.75em;
+  right: 1em;
+  color: #99deff;
+  font-size: 1.65rem;
+}
+.hub svg {
+  width: 2rem;
+  stroke: #97dfff;
+  fill: none;
+  stroke-width: 1.6;
+}
+.hub strong {
+  display: block;
+  font-size: 1.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+header {
+  background: #091b32;
+  color: #e4f6ff;
+}
+header nav,
+.reader {
+  max-width: 76rem;
+  margin: auto;
+  padding: 1rem 4%;
+}
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  flex-wrap: wrap;
+}
+header a:first-child {
+  margin-right: auto;
+  font-weight: bold;
+}
+.reader {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 5%;
+  padding-block: 3rem;
+  overflow-wrap: anywhere;
+}
+aside {
+  position: sticky;
+  top: 1rem;
+  max-height: 90vh;
+  overflow: auto;
+  font-size: 0.94rem;
+}
+summary {
+  cursor: pointer;
+  padding: 0.55em 0;
+  font-weight: bold;
+}
+aside a {
+  display: block;
+  padding: 0.35em 0.8em;
+  border-left: 2px solid #dbe6ef;
+  text-decoration: none;
+}
+aside a:hover,
+aside [aria-current] {
+  background: #ecf6ff;
+  border-color: #18699e;
+}
+article {
+  max-width: 78ch;
+  min-width: 0;
+}
+article h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-top: 0.2em;
+}
+small {
+  color: #405f79;
+}
+blockquote {
+  border-left: 3px solid #4487b9;
+  margin: 1em 0;
+  padding: 0.2em 1em;
+  background: #eef7ff;
+}
+table,
+pre,
+.katex-display {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+}
+th,
+td {
+  border: 1px solid #cedce9;
+  padding: 0.5em 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+th,
+tr:nth-child(even),
+code,
+pre {
+  background: #f1f6fb;
+}
+code {
+  font-size: 0.93em;
+}
+pre {
+  padding: 1em;
+}
+img {
+  max-width: 100%;
+}
+.mermaid {
+  text-align: center;
+  background: white;
+  padding: 0;
+}
+.mermaid svg {
+  width: auto;
+  height: auto;
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 0.8em;
+    font-size: 0.88rem;
+  }
+  .reader {
+    display: block;
+    padding-block: 1rem;
+  }
+  aside {
+    position: static;
+    max-height: 35vh;
+    margin-bottom: 1rem;
+  }
+  .hub p {
+    margin-bottom: 1.5rem;
+  }
+}

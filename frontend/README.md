@@ -1,5 +1,9 @@
 # frontend
 
+## Project site
+
+See [publishing and local review](site/README.md) for the documentation and Storybook build.
+
 ## Storybook
 
 From this directory with Node 22.12+ or 24, run `npm ci` and `npm run storybook`.
