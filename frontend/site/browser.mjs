@@ -96,9 +96,16 @@ try {
     await page.reload()
     await story.getByText('Versorgung prüfen').click()
     await expect(story.getByText(/Zufluss 40/)).toBeVisible()
+    const explanation = story.getByText(/reicht der Vorrat noch 6 Stunden/)
+    await expect(explanation).toBeVisible()
     await capture('story')
+    await story.getByText('Versorgung prüfen').click()
+    await expect(explanation).toBeHidden()
     if (width === 390) await page.getByRole('button', { name: 'Open navigation menu' }).click()
     if (width > 760) {
+      await expect(story.locator('.corner-accent')).toHaveCount(4)
+      await page.locator('#control-accent').selectOption('top')
+      await expect(story.locator('.corner-accent')).toHaveCount(2)
       await page.locator('#control-title').fill('Test colony')
       await expect(story.getByText('Test colony')).toBeVisible()
     }

@@ -19,6 +19,42 @@ Keep `*.stories.ts` next to the components. Run `npm run build-storybook`
 for a static build in `storybook-static/`. Serve that directory over HTTP.
 See the [design vision](../doc/game-design/frontend-design-vision.md) for visual goals.
 
+### Reuse and review a component
+
+Storybook 11.0.7 uses server-side Vue docgen with TypeScript 5.9. Use Node 24
+as on Pages (Storybook minimum 22.12) and the locked Vite 6.3 dependencies.
+Neither an account nor an agent plugin is needed. From `frontend/`:
+
+1. Run `npx storybook tools docs list`, then
+   `npx storybook tools docs show --id kolonie-holocard`. These work offline
+   after install. Check the Vue source before relying on the examples. The
+   CLI finds the default slot and both optional strings with defaults, but
+   misses the runtime validator. `accent` allows `all` (default), `none`,
+   `top`, `bottom`, `left` and `right`.
+2. Read `npx storybook skills write-stories`. Reuse the adjacent story's
+   typed meta and render function. For example, `OhneTitel` sets
+   `args: { title: '' }` to exercise the missing heading with the same mock
+   supply details. Preserve existing exports for stable links.
+3. In `npm run storybook`, edit Frosthafen's title and accent and toggle
+   **Versorgung prüfen** twice. A story's `play` can use its `canvas` and
+   `userEvent` context with `expect` imported from `storybook/test`.
+   It runs on opening the story. Keep the published interaction regression
+   in [the site checks](site/README.md#local-review). Compare captures from
+   both revisions at the same widths, allowing for animated stars and glow.
+4. Before committing, run `npx storybook tools stories changed`. For a grouped
+   local review, follow `npx storybook skills ui-review` and use
+   `npx storybook tools review create` with the returned IDs and running
+   dev server. Review links require access to that server. In cloud workspaces
+   use loopback and share screenshots when the reviewer cannot reach it.
+
+`npx storybook skills --help` lists the framework-specific guides. The
+[Codex plugin or project skills](https://storybook.js.org/docs/ai/connect)
+can surface them automatically. Personal plugins are optional. Installing
+project skills would also edit agent instructions. Neither is configured here.
+`tools test run` requires the Vitest addon and Vitest 4+ with browser packages.
+This project uses Vitest 3 and Playwright. No automated accessibility addon
+or hosted visual comparison is configured.
+
 ## Recommended IDE Setup
 
 [VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
@@ -34,7 +70,7 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 ## Project Setup
 
 ```sh
-npm install
+npm ci
 ```
 
 ### Compile and Hot-Reload for Development
