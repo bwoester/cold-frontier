@@ -76,7 +76,19 @@ Design experiments should address both efficient, information-dense colony manag
 3. Exercise the interaction and record [what was tested](automated-verification.md#project-site-checks). Distinguish tests run by an agent from instructions it read.
 4. Group current stories for local review when useful. A group alone cannot show what changed between revisions. For remote review, share comparable before-and-after captures at the same viewport and state. Ask the reviewer to assess readability, usability and fit with the design vision.
 
-The pilot used the CLI without a Codex plugin. Automatic skill invocation and agent adoption across the project remain open.
+### Storybook plugin and test limitations
+
+The Codex plugin provides agent guidance. Storybook addons extend the project's testing capabilities. Installing the plugin alone would leave the test setup unchanged.
+
+| Capability | Current limitation | What works today |
+| --- | --- | --- |
+| Codex skill discovery | The pilot environment had no Storybook plugin or project-installed skills. Automatic selection of the relevant guidance was not verified. | From `frontend/`, run `npx storybook skills <id>` explicitly. The pilot used `component-docs`, `write-stories`, `test-stories` and `ui-review`. |
+| Component lookup and authoring | Reading a guide does not create a story or validate the generated prop information. | Use the CLI to find examples, check the Vue source and author a variant in the adjacent story file. |
+| Story tests | Without `@storybook/addon-vitest`, `npx storybook tools test run` reports an unknown toolset. The project uses Vitest 3. Enabling this runner would also require Vitest 4+ and browser dependencies. | A story can run a `play` interaction in the browser. The retained Frosthafen regression runs through [Playwright](automated-verification.md#project-site-checks). |
+| Accessibility | No Storybook accessibility addon or automated accessibility audit is configured. | Check keyboard navigation, focus and readability manually. |
+| Visual review | The local review requires access to the development server. The published catalogue does not expose that session or automatically compare revisions. | Use `ui-review` locally and share before-and-after screenshots for remote review. |
+
+The pilot did not evaluate whether enabling automatic skill selection improves component reuse. The [frontend setup notes](../frontend/README.md#reuse-and-review-a-component) describe optional integration.
 
 ## Open integration questions
 
