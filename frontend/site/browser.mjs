@@ -14,6 +14,31 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const errors = []
 mkdirSync('test-results/site', { recursive: true })
 try {
+  const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
+  for (const doc of [
+    'resource-model-study',
+    'game-design/continuous-ice-extraction',
+    'game-design/extraction-balancing-scenarios',
+  ]) {
+    const path = `docs/${doc}.html`
+    await reader.goto(path)
+    if (doc === 'resource-model-study') await expect(reader.locator('.mermaid svg')).toHaveCount(2)
+    for (const width of [320, 390]) {
+      const context = `${path} at ${width}px`
+      await reader.setViewportSize({ width, height: 844 })
+      const { hasMath, scrollWidth, clientWidth } = await reader.evaluate(async () => {
+        await document.fonts.ready
+        const hasMath = !!document.querySelector('article math[display="block"]')
+        const { scrollWidth, clientWidth } = document.documentElement
+        return { hasMath, scrollWidth, clientWidth }
+      })
+      if (!hasMath) errors.push(`${context}: missing display math`)
+      if (scrollWidth > clientWidth) errors.push(`${context}: page width ${scrollWidth}px`)
+    }
+  }
+  await reader.close()
+  expect(errors).toEqual([])
+
   for (const width of [1366, 390]) {
     const page = await browser.newPage({
       baseURL: server.resolvedUrls.local[0],

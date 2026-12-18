@@ -192,9 +192,11 @@ blockquote {
   padding: 0.2em 1em;
   background: #eef7ff;
 }
+.katex-block {
+  overflow-x: auto;
+}
 table,
-pre,
-.katex-display {
+pre {
   display: block;
   overflow: auto;
   border-collapse: collapse;
