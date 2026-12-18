@@ -1,8 +1,17 @@
+import { resolve } from 'node:path'
 import type { StorybookConfig } from '@storybook/vue3-vite'
 
 export default {
   framework: '@storybook/vue3-vite',
   core: { disableProjectJson: true },
+  // Vite's public directory is copied separately from the preview build in Storybook 11.
+  staticDirs: (dirs = []) =>
+    dirs.filter(dir => typeof dir === 'string' || dir.from !== resolve('public')),
+  // Keep CLI discovery locally without publishing the optional agent manifest.
+  features: (features, { configType }) => ({
+    ...features,
+    componentsManifest: configType !== 'PRODUCTION',
+  }),
   stories: ['../src/**/*.stories.ts'],
   async viteFinal(config) {
     config.publicDir = false
@@ -10,14 +19,6 @@ export default {
     config.plugins = config.plugins?.flat().filter(
       plugin => !(plugin && 'name' in plugin && plugin.name === 'vite-plugin-vue-devtools'),
     )
-    // Vue docgen includes absolute component paths in the static bundle.
-    config.plugins?.push({
-      name: 'relative-story-sources',
-      apply: 'build',
-      renderChunk(code) {
-        return code.replaceAll(process.cwd().replaceAll('\\', '/') + '/', './')
-      },
-    })
     return config
   },
 } satisfies StorybookConfig

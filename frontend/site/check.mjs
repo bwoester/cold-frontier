@@ -1,5 +1,6 @@
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
+import { join, relative, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
 const root = 'dist/site/'
@@ -39,13 +40,24 @@ assert(JSON.parse(read('storybook/index.json')).entries['kolonie-holocard--frost
 assert(read('storybook/iframe.html').includes('<html'))
 console.log('Checked', documents.size, 'pages and', links.length, 'local references')
 
+for (const name of readdirSync('public')) {
+  assert(!existsSync(root + 'storybook/' + name), 'Unexpected app asset: ' + name)
+}
+
+const workspace = resolve('..').replaceAll('\\', '/')
 for (const path of readdirSync(root, { recursive: true, withFileTypes: true })) {
   assert(!path.name.startsWith('.'), path.name)
   assert(!path.isSymbolicLink(), path.name)
   if (path.isFile()) {
+    const file = relative(root, join(path.parentPath, path.name)).replaceAll('\\', '/')
+    if (file.startsWith('storybook/')) {
+      assert(!read(file).replaceAll('\\', '/').includes(workspace), 'Workspace path in ' + file)
+    }
     assert(
-      /\.(html|css|js|svg|png|jpe?g|webp|gif|woff2)$/.test(path.name) || path.name === 'index.json',
-      path.name,
+      /\.(html|css|js|svg|png|jpe?g|webp|gif|woff2)$/.test(path.name) ||
+        file === 'storybook/index.json' ||
+        /^storybook\/services\/core\/(docgen|story-docs)\/[\w-]+\.json$/.test(file),
+      file,
     )
   }
 }
