@@ -14,7 +14,12 @@
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:docs": "node site/build.mjs",
+    "build:site": "npm run build:docs -- --clean && npm run build-storybook -- --output-dir dist/site/storybook --disable-telemetry",
+    "check:site": "node site/check.mjs",
+    "preview:site": "vite preview --outDir dist/site --base /cold-frontier/",
+    "test:site": "node site/browser.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.6",
@@ -25,6 +30,7 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@mdit/plugin-katex": "^1.2.1",
     "@playwright/test": "^1.51.1",
     "@storybook/vue3-vite": "10.4.6",
     "@tsconfig/node22": "^22.0.1",
@@ -39,8 +45,12 @@
     "eslint": "^9.22.0",
     "eslint-plugin-playwright": "^2.2.0",
     "eslint-plugin-vue": "~10.0.0",
+    "github-slugger": "^2.0.0",
     "jiti": "^2.4.2",
     "jsdom": "^26.0.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.1.0",
+    "mermaid": "^13.0.0",
     "npm-run-all2": "^7.0.2",
     "prettier": "3.5.3",
     "storybook": "10.4.6",

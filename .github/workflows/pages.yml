@@ -1,0 +1,72 @@
+name: Project site
+
+on:
+  push:
+    branches: [main]
+    paths: &inputs
+      - doc/**
+      - frontend/site/**
+      - frontend/.storybook/**
+      - frontend/src/**
+      - frontend/package*.json
+      - frontend/vite.config.*
+      - .github/workflows/pages.yml
+  pull_request:
+    branches: [main]
+    paths: *inputs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Build documentation and Storybook
+        run: npm run build:site
+      - name: Check links, anchors and artifact contents
+        run: npm run check:site
+      - name: Exercise the production site in Chrome
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+        run: npm run test:site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-screenshots
+          path: frontend/test-results/site/*.png
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+        with:
+          path: frontend/dist/site
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
