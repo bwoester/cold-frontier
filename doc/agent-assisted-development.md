@@ -1,6 +1,6 @@
 # Agent-assisted development and game design
 
-**Status: Idea / exploration.** This is a catalogue of possible responsibilities, not an agreed roadmap, architecture, tool selection, or commitment to implement agents. Roles can be combined, invoked manually, or implemented without AI.
+**Status: Exploration.** The roles below are candidates. The [component pilot](#component-reuse-and-review) describes a verified use of local tooling. Roles can be combined, invoked manually or performed without AI.
 
 ## Motivation
 
@@ -64,6 +64,19 @@ Candidate safeguards include least-privilege credentials, isolated execution, re
 Material Design is an inspiration candidate, not an adopted design or framework. Compare direct adoption, customized Material components, an independent design system borrowing established principles, and a fully custom game UI. Separate visual language, interaction principles and implementation technology. See [Frontend Design Vision](game-design/frontend-design-vision.md) for existing project context.
 
 Design experiments should address both efficient, information-dense colony management and the game's atmosphere and humor. Browser agents may complement, not replace, human usability and accessibility testing.
+
+## Component reuse and review
+
+**Observed in the [HoloCard pilot](https://github.com/bwoester/cold-frontier/pull/153).** Storybook 11's local CLI found the component, its optional props and defaults, the default slot and example uses. It reported `accent` as a string and omitted the Vue validator's allowed values. The pilot started with a named component. It leaves open how reliably an agent can select a suitable component from a larger catalogue.
+
+**Suggested workflow for UI changes**
+
+1. Describe the player action and the states to compare. Search the local catalogue for a reusable example. Follow the [frontend instructions](../frontend/README.md#reuse-and-review-a-component) for commands and optional tooling.
+2. Check the Vue source and story controls for constraints and conditional rendering. For example, an empty HoloCard title removes both the heading and its brackets. The `OhneTitel` story changes only the title argument, keeping the example content constant.
+3. Exercise the interaction and record [what was tested](automated-verification.md#project-site-checks). Distinguish tests run by an agent from instructions it read.
+4. Group current stories for local review when useful. A group alone cannot show what changed between revisions. For remote review, share comparable before-and-after captures at the same viewport and state. Ask the reviewer to assess readability, usability and fit with the design vision.
+
+The pilot used the CLI without a Codex plugin. Automatic skill invocation and agent adoption across the project remain open.
 
 ## Open integration questions
 
