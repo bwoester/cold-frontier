@@ -1,6 +1,19 @@
 # frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+## Storybook
+
+From this directory with Node 22.12+ or 24, run `npm ci` and `npm run storybook`.
+Open http://localhost:6006 and select **Kolonie → HoloCard → Frosthafen**.
+Change the title and corner accents in Controls and expand the supply details.
+The figures are illustrative. No backend or account is required.
+
+The starfield and the original GameNavigation prototype are also available.
+Planet selection is local. Links use in-memory routing and do not load game pages.
+The application layout currently uses a separate navigation variant (V5).
+
+Keep `*.stories.ts` next to the components. Run `npm run build-storybook`
+for a static build in `storybook-static/`. Serve that directory over HTTP.
+See the [design vision](../doc/game-design/frontend-design-vision.md) for visual goals.
 
 ## Recommended IDE Setup
 
