@@ -30,7 +30,11 @@ in `test-results/site/`. The same output works at any directory prefix with a tr
 
 Only `frontend/dist/site/` is deployed. It contains the hub, rendered Markdown
 from `doc/`, referenced images, CSS, Mermaid and the static Storybook catalogue
-including its story index, mock data and bundled component code. Review those
+including its story index, mock data and bundled component code. Storybook 11
+also ships static JSON for Controls and story examples under
+`services/core/{docgen,story-docs}/`. These files can contain relative paths,
+prop metadata and source snippets. The build excludes the optional component
+manifest, project.json and the game's public directory. Review the generated files
 as public content before enabling Pages. Never put secrets in examples or docs.
 
 [build.mjs](build.mjs) maps README files to directory indexes, preserves front
