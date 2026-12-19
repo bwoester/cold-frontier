@@ -37,10 +37,10 @@ in `test-results/site/`. The same output works at any directory prefix with a tr
 
 Open `docs/game-design/extraction-balancing-scenarios.html#ice-expansion` under the
 preview prefix or **Documentation → Economy → Ice expansion** in Storybook.
-Compare day 99 with day 100 using the slider’s arrow keys. Choose **Second mine
-on day 50** to see two mines temporarily trail one. Reference captures show
-[stepwise expansion on desktop](review/expansion-1366.png) and
-[the reversal on mobile](review/reversal-390.png).
+In the stepwise plan, compare **Ice density** and **Per mine** on day 100.
+Delay the second mine and observe how the yield changes. Reset and compare
+**Gross extracted** with **Total rate** on day 150. Desktop and mobile
+captures are available in the Project site run’s `site-screenshots` artifact.
 
 The article alone loads [the Vue entry](ice.js) before **Worked comparison**.
 Keep that heading when editing the [source](../../doc/game-design/extraction-balancing-scenarios.md).
@@ -53,8 +53,7 @@ This example uses the [earlier proportional curve](../../doc/game-design/continu
 with a positive floor to illustrate the trade-off between immediate output and
 later yield. Run `npm run test:unit -- --run` here to check those effects in
 [the mining tests](../src/explainers/economy/__tests__/mining.spec.ts).
-When changing the example, compare the default chart with the Markdown rows
-and refresh the reference captures from `test-results/site/`.
+When changing the example, compare the default chart with the Markdown rows.
 
 ## Search
 

@@ -6,28 +6,36 @@ type: balancing-exploration
 
 ## Stepwise Ice Mining
 
-**Can one mine outproduce three?** Planet A keeps one mine running. Planet B starts with one, adds a second on day 50 and a third on day 100. Each planet has its own ice deposit.
+**Why does each mine produce less ice over time?** All ice mines on a planet tap the same deposit. As they extract ice, the reserve shrinks and the ice becomes less dense. At lower density, each fully supplied mine produces less ice per hour.
 
-Every [starting planet](economy.md#declining-yield-and-time-as-a-resource) begins at **30% ice density**. A new mine immediately adds to the planet’s output. All the mines tap the same deposit, so extracting more ice brings the density down faster. Each mine then recovers less ice per hour. At the [minimum density](economy.md#minimum-yield-and-survival-during-absence), the reserve stops shrinking and supplied mines keep working.
+A new mine increases total output immediately. More active mines draw down the reserve faster, so density and the yield of each mine fall sooner. At the [minimum density](economy.md#minimum-yield-and-survival-during-absence), the reserve stops shrinking. Supplied mines keep producing at a steady rate.
 
-**Try it.** Move the second mine to a later day and watch how long B keeps its richer ice. The curves are illustrative. Actual dates and yields in the game may differ.
+**Try it.** Compare **Ice density** and **Per mine** on the same day. Delay the second mine on planet B and see how that changes the yield of its first mine. The curves are illustrative. Actual dates and yields in the game may differ.
 
 ### Worked comparison
 
-Here both planets start with 72,000 ice. Each supplied mine initially produces 30 ice/h. Read each row after any mine starts that day. Rates are in ice/h, rounded to three decimal places.
+Every [starting planet](economy.md#declining-yield-and-time-as-a-resource) begins at **30% ice density**. In this example, each planet has its own deposit of 72,000 ice and each mine initially produces **30 ice/h**. The deposit size and production rates are illustrative.
 
-| Day | A total | B mines | B density | B per mine | B total |
+A keeps one mine running. B adds a second on day 50 and a third on day 100. Compare the density and hourly yield of an individual mine just after any activation.
+
+| Day | A density | A per mine (ice/h) | B mines | B density | B per mine (ice/h) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 30 | 1 | 30% | 30 | 30 |
-| 50 | 18.196 | 2 | 18.196% | 18.196 | 36.392 |
-| 100 | 11.036 | 3 | 6.694% | 6.694 | 20.082 |
-| 150 | 6.694 | 3 | 1.875% | 1.875 | 5.625 |
-| 210 | 3.674 | 3 | 1.875% | 1.875 | 5.625 |
+| 0 | 30% | 30 | 1 | 30% | 30 |
+| 50 | 18.196% | 18.196 | 2 | 18.196% | 18.196 |
+| 100 | 11.036% | 11.036 | 3 | 6.694% | 6.694 |
+| 150 | 6.694% | 6.694 | 3 | 1.875% | 1.875 |
+| 210 | 3.674% | 3.674 | 3 | 1.875% | 1.875 |
 
-- **Day 50.** B doubles its hourly output. The new mine starts at the same density as the first.
-- **Day 100.** B’s third mine lifts the total from about 13.39 to 20.08 ice/h. Each mine already earns less than A’s single mine.
-- **Day 150.** A’s single mine now beats all three on B per hour. B still leads in total ice extracted so far.
-- **Day 210.** B’s mines have kept producing at minimum density while A’s yield has fallen further. B leads per hour again.
+On day 50, B’s second mine doubles total output without changing density at that instant. Over the next 50 days the two mines extract more ice together. By day 100 each mine on B produces only 6.694 ice/h, while A’s mine still produces 11.036 ice/h. B reaches minimum density first.
+
+**Optional comparison on day 150.** Switch between **Gross extracted** (all ice extracted so far) and **Total rate** (all mines combined right now).
+
+| Planet | Gross extracted (ice) | Total rate (ice/h) |
+| --- | ---: | ---: |
+| A | 55,934.628 | 6.694 |
+| B | 68,523.351 | 5.625 |
+
+B has extracted more ice overall, even though its mines temporarily produce less per hour in this example. The timing and whether this happens at all depend on the plan and the illustrative settings.
 
 The example assumes continuous supply, a rated capacity of 100 ice/h per mine, a floor reserve of 4,500 ice and a minimum density of 1.875%. These settings, the schedules and the 365-day window are illustrative. Gross extraction includes unfinished fractions before stock credits, consumption or overflow. Construction, interruptions, upkeep and storage are outside the example.
 

@@ -5,9 +5,9 @@ import { mining } from './mining'
 import MiningChart from './MiningChart.vue'
 
 const measures = {
-  total: 'Total rate',
-  perMine: 'Per mine',
   density: 'Ice density',
+  perMine: 'Per mine',
+  total: 'Total rate',
   gross: 'Gross extracted',
 } as const
 const metric = ref<keyof typeof measures>('density')
@@ -63,7 +63,7 @@ const insight = computed(() => {
   const messages = []
   if (now.count > prior.count) {
     messages.push(
-      `B jumps from ${format(prior.total)} to ${format(now.total)} ice/h. The new capacity adds output immediately. Density stays the same at that instant.`,
+      `B’s total rises from ${format(prior.total)} to ${format(now.total)} ice/h. Each new mine starts at the current density.`,
     )
   } else if (now.count === 1) {
     messages.push(
@@ -72,11 +72,13 @@ const insight = computed(() => {
   }
   if (now.perMine < first.value.perMine) {
     messages.push(
-      'B drew more ice from its deposit, so density fell faster. Each mine now yields less than A’s mine.',
+      `B drew down its reserve faster. At ${format(now.density)}% density each mine produces ${format(now.perMine)} ice/h, compared with ${format(first.value.perMine)} ice/h at ${format(first.value.density)}% on A.`,
     )
   }
   if (now.total < first.value.total) {
-    messages.push('Even together they trail A per hour, though B has extracted more ice overall.')
+    messages.push(
+      'In this example B has extracted more ice overall, even though its mines currently produce less per hour together.',
+    )
   }
   if (now.atFloor) {
     messages.push(
@@ -90,13 +92,15 @@ const insight = computed(() => {
 <template>
   <section class="ice-lab" aria-label="Ice mining comparison">
     <div class="masthead">
-      <strong>Ice mining</strong>
+      <strong>Why does each mine produce less ice over time?</strong>
       <span>{{ edited ? 'Custom exploration' : 'Illustrative plan' }}</span>
     </div>
-    <p class="note">
-      These simplified curves illustrate the effect of mining. Actual game yields and dates may
-      differ.
+    <p>
+      All mines on a planet tap the same deposit. Adding mines raises total output immediately and
+      drains the reserve faster. As density falls, each mine produces less ice per hour until
+      density reaches its minimum.
     </p>
+    <p class="note">These curves are illustrative. Actual game yields and dates may differ.</p>
     <div class="controls">
       <select v-model="preset" aria-label="Expansion preset for planet B" @change="reset">
         <option v-for="(plan, i) in presets" :key="plan.title" :value="i">{{ plan.title }}</option>
@@ -123,7 +127,9 @@ const insight = computed(() => {
         </button>
       </div>
       <button type="button" :disabled="!valid" @click="add">+ Add mine</button>
-      <p>Both planets start at 30% density. Change the illustrative values for both below.</p>
+      <p>
+        Starting planets begin at 30% ice density. The example settings below apply to both planets.
+      </p>
       <div class="parameters">
         <label
           >Deposit (ice)<input

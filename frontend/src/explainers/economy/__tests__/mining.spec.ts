@@ -4,7 +4,7 @@ import { days, presets, startingPlanet } from '../examples'
 
 const one = mining(startingPlanet, [])
 const second = mining(startingPlanet, [50])
-const steps = mining(startingPlanet, [50, 100])
+const steps = mining(startingPlanet, presets[2]!.events)
 
 describe('what changes when a player adds ice mines', () => {
   it('starts identical planets at 30% density and applies it once', () => {
@@ -46,16 +46,17 @@ describe('what changes when a player adds ice mines', () => {
     }
   })
 
-  it('shows a temporary hourly disadvantage despite a cumulative lead', () => {
-    for (const [plan, day] of [
-      [steps, 150],
-      [second, 175],
-    ] as const) {
-      expect(plan.at(100).total).toBeGreaterThan(one.at(100).total)
-      expect(plan.at(day).total).toBeLessThan(one.at(day).total)
-      expect(plan.at(day).gross).toBeGreaterThan(one.at(day).gross)
-      expect(plan.at(210).total).toBeGreaterThan(one.at(210).total)
-    }
+  it('distinguishes ice extracted so far from the hourly rate in the stepwise example', () => {
+    expect(steps.at(150).gross).toBeGreaterThan(one.at(150).gross)
+    expect(steps.at(150).total).toBeLessThan(one.at(150).total)
+    expect(steps.at(210).total).toBeGreaterThan(one.at(210).total)
+  })
+
+  it('delaying the second mine preserves density and yield for longer', () => {
+    const delayed = mining(startingPlanet, [80, 100])
+    expect(delayed.at(100).count).toBe(steps.at(100).count)
+    expect(delayed.at(100).density).toBeGreaterThan(steps.at(100).density)
+    expect(delayed.at(100).perMine).toBeGreaterThan(steps.at(100).perMine)
   })
 
   it('keeps producing at a steady positive rate once the reserve stops shrinking', () => {

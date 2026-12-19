@@ -29,7 +29,9 @@ try {
   await expect(plain).toHaveURL(site + 'docs/architecture/index.html')
   await plain.goto(article + '#worked-comparison')
   await expect(plain.locator('#worked-comparison')).toBeInViewport()
-  await expect(plain.getByText(/A’s single mine now beats all three/)).toBeVisible()
+  await expect(plain.getByText('Why does each mine produce less ice over time?')).toBeVisible()
+  await expect(plain.getByText(/All ice mines on a planet tap the same deposit/)).toBeVisible()
+  await expect(plain.getByText(/density and the yield of each mine fall sooner/)).toBeVisible()
   await plain.close()
 
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
@@ -135,7 +137,8 @@ try {
       'aria-pressed',
       'true',
     )
-    await expect(lab.getByText(/B jumps from/)).toBeVisible()
+    await expect(lab.getByText('Why does each mine produce less ice over time?')).toBeVisible()
+    await expect(lab.getByText(/At 6.694% density each mine produces 6.694 ice/)).toBeVisible()
     await lab.screenshot({ path: `test-results/site/expansion-${width}.png` })
     await day.press('ArrowLeft')
     await expect(day).toHaveValue('99')
@@ -165,9 +168,22 @@ try {
     await expect(lab.getByLabel('Floor reserve')).toHaveValue('4500')
     await expect(day).toHaveValue('100')
     await lab.locator('summary').click()
-    await lab.getByRole('combobox').selectOption({ label: 'Second mine on day 50' })
-    await expect(lab.getByText(/together they trail A/)).toBeVisible()
+    await day.fill('150')
+    await lab.getByRole('button', { name: 'Total rate' }).click()
+    await expect(lab.getByText(/B has extracted more ice overall/)).toBeVisible()
+    await expect(lab.getByRole('row', { name: /Total rate/ }).getByRole('cell')).toHaveText([
+      '6.694',
+      '5.625',
+    ])
     await lab.screenshot({ path: `test-results/site/reversal-${width}.png` })
+    await lab.getByRole('button', { name: 'Gross extracted' }).click()
+    await expect(day).toHaveValue('150')
+    await expect(lab.getByRole('row', { name: /Gross extracted/ }).getByRole('cell')).toHaveText([
+      '55,934.628',
+      '68,523.351',
+    ])
+    await lab.getByRole('combobox').selectOption({ label: 'Second mine on day 50' })
+    await expect(lab.getByText(/B · 2 mines/)).toBeVisible()
     await lab.getByRole('combobox').selectOption({ index: 0 })
     await expect(lab.getByText(/curves overlap/)).toBeVisible()
     await lab.getByRole('combobox').selectOption({ index: 3 })
@@ -262,7 +278,7 @@ try {
     await page.goto(
       'storybook/?path=/story/documentation-economy-ice-expansion--temporary-reversal',
     )
-    await expect(story.getByText(/together they trail A/)).toBeVisible()
+    await expect(story.getByText(/B has extracted more ice overall/)).toBeVisible()
     await page.goto('storybook/?path=/story/kolonie-holocard--frosthafen')
     await expect(story.getByText('Frosthafen')).toBeVisible()
     await page.reload()
