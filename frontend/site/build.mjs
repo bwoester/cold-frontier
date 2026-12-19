@@ -1,5 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path/posix'
+import * as pagefind from 'pagefind'
 import MarkdownIt from 'markdown-it'
 import GithubSlugger, { slug } from 'github-slugger'
 import { katex } from '@mdit/plugin-katex'
@@ -61,7 +62,7 @@ function destination(url, dir, token) {
 const fence = md.renderer.rules.fence
 md.renderer.rules.fence = (tokens, i, ...args) =>
   tokens[i].info === 'mermaid'
-    ? '<pre class="mermaid">' + escape(tokens[i].content) + '</pre>'
+    ? '<pre class="mermaid" data-pagefind-ignore>' + escape(tokens[i].content) + '</pre>'
     : fence(tokens, i, ...args)
 
 function directory(title, path) {
@@ -143,16 +144,24 @@ for (const page of entries) {
     `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="${root}/pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="${root}/../site.css">
+<script defer src="${root}/pagefind/pagefind-ui.js"></script>
 ${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>` : ''}
 </head><body>
 <header><nav><a href="${root}/../">← Cold Frontier</a><a href="${root}/">Docs</a>
 <a href="${root}/../storybook/">Storybook</a><a data-source="doc/${escape(file)}" href="${sourceURL('doc/' + file, preview)}">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents"><summary>All documents</summary><nav aria-label="Documents">${navigation(page, root)}</nav></details>
 ${toc.length ? `<details open><summary>On this page</summary>${toc.join('\n')}</details>` : ''}
 </aside>
 <script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('${root}/', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
 const menu = document.querySelector('.documents')
 if (matchMedia('(max-width:760px)').matches)
   document.querySelectorAll('aside > details').forEach(d => d.open = false)
@@ -163,8 +172,19 @@ menu.addEventListener('toggle', () => {
     menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
 })
 </script>
-<article>${front ? `<small>${escape(front[1].replaceAll('\n', ' · '))}</small>` : ''}${content}
-<a href="#">↑ Back to top</a></article></main></body></html>`,
+<article data-pagefind-body data-pagefind-meta="title:${escape(title)}">${front ? `<small data-pagefind-ignore>${escape(front[1].replaceAll('\n', ' · '))}</small>` : ''}${content}
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>`,
   )
 }
 console.log('Rendered', markdownFiles.length, 'documents')
+
+// Keep the entire search bundle within the directory replaced by each rebuild.
+function checked(result) {
+  if (result.errors.length) throw new Error(result.errors.join('\n'))
+  return result
+}
+const { index } = checked(await pagefind.createIndex())
+const { page_count } = checked(await index.addDirectory({ path: out + '/docs' }))
+checked(await index.writeFiles({ outputPath: out + '/docs/pagefind' }))
+await pagefind.close()
+console.log('Indexed', page_count, 'documents')

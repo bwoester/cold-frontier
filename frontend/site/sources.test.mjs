@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import test from 'node:test'
 import { JSDOM } from 'jsdom'
@@ -118,9 +118,21 @@ test('build and validate the checked-out merge tree', (t) => {
     run('check', [prefix], {}, /missing.html/)
     writeFileSync(page, html)
   }
+  const local = { GITHUB_ACTIONS: 'false' }
+  const fragments = () => readdirSync(out + '/docs/pagefind/fragment')
+  const original = fragments()
+  writeFileSync(out + '/docs/pagefind/unexpected.js', '')
+  run('check', [], {}, /unexpected.js/)
+  write('doc/nested/search.md', '# Temporary article')
+  run('build', [], local)
+  assert.equal(fragments().length, original.length + 1)
+  rmSync(root + '/doc/nested/search.md')
+  run('build', [], local)
+  assert.deepEqual(fragments(), original)
+  run('check', [], local) // Storybook survived both rebuilds.
+
   write('doc/draft.md', '[draft](draft.canvas)')
   write('doc/draft.canvas', '{}')
-  const local = { GITHUB_ACTIONS: 'false' }
   run('build', [], local)
   run('check', [], local, /Missing or unsupported target/)
   run('build', ['--clean'], local, /Missing or unsupported target/)

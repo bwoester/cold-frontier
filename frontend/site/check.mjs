@@ -53,6 +53,11 @@ for (const file of ['index.html', ...pages]) {
   const { document } = new JSDOM(read(file), { url: base + encodePath(file) }).window
   if (file !== 'index.html') {
     checkNavigation(document, file)
+    assert.equal(
+      document.querySelector('[data-pagefind-body]'),
+      document.querySelector('article'),
+      file,
+    )
     const source = document.querySelector('header a[data-source]')
     assert.equal(source?.dataset.source, sources.get(file), file + ' Source')
     assert.equal(source.href, sourceURL(sources.get(file)), file + ' Source')
@@ -100,12 +105,33 @@ for (const name of readdirSync('public')) {
   assert(!existsSync(root + 'storybook/' + name), 'Unexpected app asset: ' + name)
 }
 
+const search = 'docs/pagefind/'
+const { en } = JSON.parse(read(search + 'pagefind-entry.json')).languages
+assert.equal(en.page_count, pages.length)
+assert(existsSync(root + search + 'pagefind.' + en.hash + '.pf_meta'))
+
+function pagefindAsset(path) {
+  return (
+    /^(pagefind(-worker|-highlight)?\.js|pagefind-entry\.json|wasm\.(en|unknown)\.pagefind)$/.test(
+      path,
+    ) ||
+    /^pagefind-(component-|modular-)?ui\.(css|js)$/.test(path) ||
+    /^pagefind\.en_[a-f0-9]+\.pf_meta$/.test(path) ||
+    /^fragment\/en_[a-f0-9]+\.pf_fragment$/.test(path) ||
+    /^index\/en_[a-f0-9]+\.pf_index$/.test(path)
+  )
+}
+
 const workspace = resolve('..').replaceAll('\\', '/')
 for (const path of readdirSync(root, { recursive: true, withFileTypes: true })) {
   assert(!path.name.startsWith('.'), path.name)
   assert(!path.isSymbolicLink(), path.name)
   if (path.isFile()) {
     const file = relative(root, join(path.parentPath, path.name)).replaceAll('\\', '/')
+    if (file.startsWith(search)) {
+      assert(pagefindAsset(file.slice(search.length)), file)
+      continue
+    }
     if (file.startsWith('storybook/')) {
       assert(!read(file).replaceAll('\\', '/').includes(workspace), 'Workspace path in ' + file)
     }

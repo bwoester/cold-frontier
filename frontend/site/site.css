@@ -130,6 +130,7 @@ header {
   color: #e4f6ff;
 }
 header nav,
+[data-pagefind-ui]:not(:empty),
 .reader {
   max-width: 76rem;
   margin: auto;
@@ -145,11 +146,18 @@ header a:first-child {
   margin-right: auto;
   font-weight: bold;
 }
+[data-pagefind-ui] {
+  --pagefind-ui-scale: 0.85;
+  --pagefind-ui-primary: #065da0;
+  --pagefind-ui-text: #172942;
+  --pagefind-ui-border: #8ca2b6;
+  overflow-wrap: anywhere;
+}
 .reader {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
   gap: 5%;
-  padding-block: 3rem;
+  padding-block: 1rem 3rem;
   overflow-wrap: anywhere;
 }
 aside {
