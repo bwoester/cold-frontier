@@ -6,12 +6,14 @@ Scope: Explicit work-based energy costs in extraction recipes. [Implementation a
 
 ## Context
 
-[ADR 0005](0005-quadratic-deposit-density.md) separates supported capacity from gross yield. For a mine that uses energy, we compare two ways to charge for extraction. Let P be the supported work per hour, d the current density and e the energy cost per unit of output or work. Gross output per hour is P × d.
+The colony must be able to advance through long periods of stable operation even as its deposits deplete. The design question is whether a continuously changing yield should force us to solve for the work rates of the mine and every competing energy consumer together.
 
-- **A — Energy per unit extracted.** Charge e × P × d per hour. At the same work rate, halving density halves both output and energy use.
-- **B — Energy per unit of work.** Charge e × P per hour. At the same work rate, halving density halves output and leaves energy use unchanged.
+[ADR 0005](0005-quadratic-deposit-density.md) defines density above the floor as `d(R) = d₀ × (R/S)²`, with reference reserve S, remaining reserve R and initial density d₀. If power and other inputs support P units of mining work per hour, gross yield per hour is `P × d(R)`. We considered two ways to price that work.
 
-[Compare both options at five densities](#alternatives-at-full-operation). With no energy ingredient, both charge zero. The legacy iron mine's fixed upkeep is a separate mechanism.
+- **A — Energy per unit extracted.** Charge `e × P × d(R)` per hour, where e is the energy cost per gross unit.
+- **B — Energy per unit of work.** Charge `e × P` per hour, where e is the energy cost per work unit.
+
+[Compare unit costs at full operation](#alternatives-at-full-operation). Both options coincide for a mine with no energy cost. The legacy iron mine's fixed upkeep is a separate mechanism.
 
 ## Decision
 
@@ -21,13 +23,69 @@ Charge actual work, including progress before a whole unit is credited. Idle cap
 
 ## Why we chose B
 
-**Keep changing density out of the energy allocation and the calculation of the next empty-store time.** The density law and its integration in [ADR 0005](0005-quadratic-deposit-density.md) stay the same. Even with constant work, the instantaneous extraction rate changes continuously above the floor.
+**B lets the simulation allocate power once for a stable interval and then advance the deposit independently.** Density still changes continuously. Removing it from the power request breaks a feedback loop that would otherwise couple depletion to the progress of unrelated production.
 
-1. For an interval with unchanged capacity, other demands, supply and allocation constraints, determine the supported work rate P. With B, the mine draws e × P per hour. Density alone cannot change that demand or release power to a competing mill.
-2. With constant net energy deficit D > 0 and opening stock E, the energy store empties after E / D hours if no other event intervenes. With A, the mine's draw changes with density. Even at fixed P, finding this boundary can require solving a nonlinear equation. At an empty store, reallocating scarce power can also change P itself.
-3. For elapsed time Δt within the interval, accumulated work H = P × Δt costs e × H. Above the floor, use 1/R_end = 1/R_start + d₀ × H / S² from ADR 0005. Gross extraction there is R_start − R_end. Split at the floor and apply floor yield to the remaining work. Multiplying opening yield by the entire duration would overstate extraction during depletion.
+```mermaid
+flowchart TD
+    Supply["Available power"] --> Allocation["Power allocation"]
+    Allocation --> Work["Supported mining work"]
+    Work --> Yield["Gross extraction"]
+    Yield --> Reserve["Remaining deposit"]
+    Reserve --> Density["Density"]
+    Density --> Yield
+    Density -.->|A only| Demand["Mine power request"]
+    Demand --> Allocation
+    Allocation --> Mill["Steel mill progress"]
+```
 
-A supply change, a bill, or a downstream shortage can still end the interval earlier. The [worked examples](#why-this-matters-for-shared-supply) isolate the allocation and timing effects.
+With A, even a mill with ample iron can speed up as the deposit depletes. Its completion time depends on how power is redistributed throughout the interval. With B, removing the dashed dependency leaves the depletion calculation from ADR 0005 intact. A later shortage of iron can still affect the mill.
+
+## Why this matters for shared supply
+
+An independent generator supplies 100 energy/h. The energy store is empty and has positive capacity. An iron mine can perform 80 work units/h and a funded steel mill requests 60 energy/h at full speed. Assume e = 1 in each option, ample iron, equal relative utilization and no other constraint.
+
+For A, the shared utilization is `min(1, 100 / (80 × d + 60))`. The current density determines how fast both facilities can work. For B it stays at `100 / (80 + 60) = 5/7`. The four middle columns show energy/h. Each row shows instantaneous rates at the same density, rounded to two decimals. The two options may reach that density at different times.
+
+| Density |  A · Mine |  A · Mill |  B · Mine |  B · Mill |  B · Iron/h |
+| ------: | --------: | --------: | --------: | --------: | ----------: |
+|    100% |     57.14 |     42.86 |     57.14 |     42.86 |       57.14 |
+|     90% |     54.55 |     45.45 |     57.14 |     42.86 |       51.43 |
+|     80% |     51.61 |     48.39 |     57.14 |     42.86 |       45.71 |
+|     70% |     48.28 |     51.72 |     57.14 |     42.86 |       40.00 |
+|     60% |     44.44 |     55.56 |     57.14 |     42.86 |       34.29 |
+|     50% |     40.00 |     60.00 |     57.14 |     42.86 |       28.57 |
+
+With B the mine and mill keep drawing 400/7 and 300/7 energy/h respectively. If the mill needs one more full-speed hour of work, it finishes in 7/5 hours provided no other constraint changes. With A, extrapolating its initial speed would miss the acceleration.
+
+## Advancing a stable interval
+
+Let Δt be the duration in hours before another consequential boundary. Assume constant supply, capacities, competing requests and allocation constraints. Under B the supported work rate P stays constant in this example. Above the density floor we can compute all four quantities directly.
+
+| Quantity | Value over the interval |
+| --- | --- |
+| Supported mining work H | `P × Δt` |
+| Energy consumed | `e × H` |
+| Remaining reserve | `R_end = R_start / (1 + d₀ × R_start × H / S²)` |
+| Gross extraction | `R_start − R_end` |
+
+For example, start with S = R_start = 100, d₀ = 1 and floor reserve 20. At P = 10 and e = 1, ten hours of uninterrupted work consume 100 energy and extract 50 units. The instantaneous yield falls from 10 to 2.5 units/h. Multiplying opening yield by elapsed time would incorrectly predict 100 units.
+
+At the floor, split the calculation and apply floor yield to the remaining work. Supply changes, new bills, storage limits and material shortages can still require earlier settlement. This decision removes one continuous coupling. It establishes neither a general batching algorithm nor a measured speedup.
+
+### Exact arithmetic at a boundary
+
+Even one mine can change the arithmetic. In normalized units take S = R at opening = 1, initial density 1, floor reserve 1/5, full capacity 1/h, e = 1, opening energy 1/4 and independent supply 1/8 per hour. Assume no storage loss or other draws. Before the floor or energy exhaustion, gross extraction by time t is t/(1+t).
+
+- A empties the energy store at the first root of 1/4 + t/8 − t/(1+t) = 0, or (5 − √17)/2 hours.
+- B empties it at 1/4 + t/8 − t = 0, or 2/7 hours.
+
+Both crossings precede the full-capacity floor time of four hours. B removes this source of irrational event times. It gives no general guarantee about other coupled events or total runtime.
+
+## Consequences
+
+**Storage remains strategic under both rules.** Stored energy bridges a supply deficit until the buffer runs out. Stored iron lets the mill keep working when extraction falls below demand. Players can still build reserves for trade and investment. The time at which a buffer runs out can differ. The choice of B rests on the simpler calculation, with preservation of these storage functions as a gameplay constraint.
+
+At the density floor, reserve debit stops while supported work and its energy cost continue. Under the [storage rules](../../game-design/economy.md#storage-and-bunkers), discarded output still costs work. Neither stock credits nor reserve debit reliably measure work.
 
 ## Alternatives at full operation
 
@@ -42,18 +100,3 @@ The mine performs 100 units of work per hour. Option A charges one energy per gr
 |      5% |             5 |            5 |          100 |                        20 |
 
 A keeps unit costs stable and releases energy as yield declines. B keeps the energy required for a given work rate stable. Lower density makes each unit more expensive and may raise the cost of sustaining water supply from ice. The rows are examples, not balance targets.
-
-## Why this matters for shared supply
-
-Assume 100 energy/h, empty energy stock with positive storage capacity, mine capacity 80/h, and a funded mill requesting 60 energy/h. With equal relative utilization and no other constraint, at density 1 both variants give the mine 400/7 and the mill 300/7 energy/h. At density 1/2, A gives them 40 and 60. B preserves the earlier split and mine yield falls to 200/7 units/h. This comparison assumes the mill still has materials.
-
-Even one mine can change the arithmetic. In normalized units take S = R at opening = 1, initial density 1, floor reserve 1/5, full capacity 1/h, e = 1, opening energy 1/4 and independent supply 1/8 per hour. Assume no storage loss or other draws. Before the floor or energy exhaustion, gross extraction by time t is t/(1+t).
-
-- A empties the energy store at the first root of 1/4 + t/8 − t/(1+t) = 0, or (5 − √17)/2 hours.
-- B empties it at 1/4 + t/8 − t = 0, or 2/7 hours.
-
-Both crossings precede the full-capacity floor time of four hours. B removes this source of irrational event times. It gives no general guarantee about other coupled events or total runtime.
-
-## Consequences
-
-For constant supported work, energy consumption is linear in time even while yield changes. Changes in staffing, funding, supply or downstream availability can still force reassessment. Apply density to gross yield before settlement. Under the [current storage rules](../../game-design/economy.md#storage-and-bunkers), discarded output still costs work. At the density floor, reserve debit stops while supported work and its energy cost continue. Neither stock credits nor reserve debit reliably measure work.
