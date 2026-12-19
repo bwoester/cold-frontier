@@ -11,6 +11,7 @@ This directory contains source inventories, reconstructed historical data and an
 ## Index
 
 - [Source catalog and progress](icewars-catalog.md) — provenance, inventory, analysis and archival status.
+- [Wiki title inventory](icewars-wiki.md) — 699 title groups by topic and review priority, including unresolved spellings.
 - [Historical building inventory](icewars-buildings.md) — preliminary list of names and candidates.
 - [Historical ships and units](icewars-ships.md) — reconstructed XML export.
 - [Ship research mapping](icewars-ship-research.md) — historical research and prerequisite evidence.
