@@ -30,6 +30,23 @@ Boundary data deeply immutable, Java records preferred where suitable for value 
 
 Separate definitions from state; supply immutable reusable catalogs, initially Java-coded. Computation independent of source and actual balancing values; test scenarios can supply small custom catalogs. Each resource explicitly declares settlement, never inferred from its name. No speculative loader, repository or plugin system. Reuse shared definitions, not per-colony copies. Long-term goal: one source for game data, generated help and documentation. External formats only for concrete benefits. No live catalog changes, temporal versioning, migration or reload in initial scope; future balancing/bug fixes during a round are open product requirements with effective-time consequences.
 
+### Building definitions
+
+**Target contract · implementation pending.** Each [production or upkeep entry](../game-design/economy.md#production-and-upkeep-definitions) declares its kind and units explicitly. The following examples describe domain data. Java types and file formats remain open.
+
+| Kind | Example definition | Settlement basis |
+| --- | --- | --- |
+| Fixed-ratio conversion | 10 operations/h, inputs 1 ice and 2 energy, output 1 water per operation | Fund discrete inputs once. Settle continuous quantities with progress. |
+| Extraction | Iron deposit, 100 work units/h, cost 1 energy per work unit | Charge actual work. Apply [deposit density](adr/0005-quadratic-deposit-density.md) to yield. |
+| Extraction | Ice deposit, 100 work units/h, explicitly no work cost | Apply the same yield rule without an energy claim. |
+| Fixed upkeep | Scanner service, 2 energy per operating hour | Require service coverage under the upkeep rules. |
+
+The examples illustrate the contract. The simulation dispatches on the declared kind. A building name, energy input or resource settlement type cannot select a calculation. Reject an unclassified cost or an extraction entry specifying a fixed output ratio. Preserve different work costs when pooling capacity. For example, 10 supported work units at cost 1 and 20 at cost 2 consume 50 energy, while the shared deposit sees 30 units of work.
+
+A future balancing tool could flag a mine configured with the wrong rule or a resource cycle unsupported by the core. These are catalog checks. They do not select runtime behavior. The allowed combinations of producer and service entries remain a separate game-design decision. [ADR 0006](adr/0006-mining-energy.md) · [#142](https://github.com/bwoester/cold-frontier/issues/142)
+
+### Serialization
+
 Serialization is an adapter responsibility, not a domain dependency. Protobuf is a possible mapping, not a chosen format. No premature wire schemas, mappers, migrations or compatibility wrappers. During development, evolving new-core APIs and prototype formats need no backward compatibility; preserve accepted gameplay and legacy build behavior as agreed. Reassess before operating a persistent product.
 
 ## 5. Time and arithmetic

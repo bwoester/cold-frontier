@@ -2,7 +2,7 @@
 
 Status: Accepted  
 Date: 2026-12-16  
-Scope: Energy as a continuous mining input, if configured. [Implementation and scenarios #142](https://github.com/bwoester/cold-frontier/issues/142) · [Study #141](https://github.com/bwoester/cold-frontier/issues/141)
+Scope: Explicit work-based energy costs in extraction recipes. [Implementation and scenarios #142](https://github.com/bwoester/cold-frontier/issues/142) · [Study #141](https://github.com/bwoester/cold-frontier/issues/141)
 
 ## Context
 
@@ -15,9 +15,19 @@ Scope: Energy as a continuous mining input, if configured. [Implementation and s
 
 ## Decision
 
-Use [option B — energy per unit of work](#context) whenever a mine has an energy ingredient. Charge for partial work even before the next whole unit is credited. Over an interval charge e × H, where H is the accumulated supported work from ADR 0005 for this coefficient. Idle capacity costs zero production energy.
+Choose [B — energy per unit of work](#context) for the **extraction recipe**. The building definition explicitly declares a deposit, rated work capacity and a work cost (none or a specified amount of energy per work unit). A fixed-ratio conversion declares quantities per operation instead. Fixed upkeep declares a charge per operating time. See [production and upkeep definitions](../../game-design/economy.md#production-and-upkeep-definitions) and the [catalog contract](../economy-core.md#building-definitions).
 
-The choice of mines, energy sources and coefficients remains open. This record neither requires energy for mining nor decides which facilities may carry fixed upkeep. The conditional rule awaits implementation.
+Charge actual work, including progress before a whole unit is credited. Idle capacity costs zero production energy. Which mines consume energy and the coefficients remain open. This decision does not settle whether producers may also provide a service with fixed upkeep. Implementation is pending.
+
+## Why we chose B
+
+**Keep changing density out of the energy allocation and the calculation of the next empty-store time.** The density law and its integration in [ADR 0005](0005-quadratic-deposit-density.md) stay the same. Even with constant work, the instantaneous extraction rate changes continuously above the floor.
+
+1. For an interval with unchanged capacity, other demands, supply and allocation constraints, determine the supported work rate P. With B, the mine draws e × P per hour. Density alone cannot change that demand or release power to a competing mill.
+2. With constant net energy deficit D > 0 and opening stock E, the energy store empties after E / D hours if no other event intervenes. With A, the mine's draw changes with density. Even at fixed P, finding this boundary can require solving a nonlinear equation. At an empty store, reallocating scarce power can also change P itself.
+3. For elapsed time Δt within the interval, accumulated work H = P × Δt costs e × H. Above the floor, use 1/R_end = 1/R_start + d₀ × H / S² from ADR 0005. Gross extraction there is R_start − R_end. Split at the floor and apply floor yield to the remaining work. Multiplying opening yield by the entire duration would overstate extraction during depletion.
+
+A supply change, a bill, or a downstream shortage can still end the interval earlier. The [worked examples](#why-this-matters-for-shared-supply) isolate the allocation and timing effects.
 
 ## Alternatives at full operation
 

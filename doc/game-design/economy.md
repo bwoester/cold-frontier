@@ -29,9 +29,21 @@ Source code: [ResourceSetMsg](../../lib/src/main/java/de/bwoester/coldfrontier/a
 
 ## Production and Dependencies
 
-**Building production and consumption.** Players see hourly production and consumption rates. The [recipe processing rules](#pooled-processing-per-colony-and-recipe) apply to every building that runs a production recipe. The [fixed upkeep rules](#colony-survival-and-critical-supply) apply whenever a building's current state requires ongoing upkeep.
+### Production and upkeep definitions
 
-**Waterworks example.** The confirmed recipe converts 1 ice and 2 energy into 1 water. Small and large waterworks use this same unit recipe and can contribute different processing rates. Their rates are balancing values.
+Players see hourly rates. The building definition explicitly identifies **two production rules** and a separate **upkeep obligation**. The distinction determines what is charged. The [resource catalog](#resource-settlement-catalog) separately determines when quantities settle.
+
+| Declared kind | What the definition specifies | What happens when work stops |
+| --- | --- | --- |
+| [Fixed-ratio conversion](#pooled-processing-per-colony-and-recipe) | Inputs and outputs per completed operation, plus processing capacity | Continuous use stops. Discrete inputs can already be committed and stay bound. |
+| [Extraction](#pooled-extraction-per-colony-and-resource) | Deposit, rated work per hour and an explicit work cost, either none or energy per unit of work. Density determines yield. | No work energy is consumed. The deposit retains its remaining reserve. |
+| [Fixed upkeep](#pooled-upkeep-settlement) | Resources due per hour of operating service, independent of production | An operating service still requires coverage even at zero throughput. |
+
+**Waterworks · confirmed conversion.** One operation converts 1 ice and 2 energy into 1 water. A larger building can increase operations per hour without changing this ratio. At half progress the ice is committed, 1 energy has been used and 0.5 water delivered to the shared flow.
+
+**Mine · illustrative extraction.** At 100 supported work units/h and 1 energy per work unit, the mine draws 100 energy/h. At 50% density its instantaneous gross rate is 50 units/h. At 25% it is 25 units/h for the same power. At half the work rate, both instantaneous rates halve at a given density. These are sample rates, not a balance decision.
+
+**Scanner · illustrative service.** A powered scanner pays for operating time even when it detects nothing. Whether a producer may also carry fixed upkeep remains open.
 
 **Current prototype (whole-unit settlement).** The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep.
 
@@ -54,7 +66,7 @@ Each additional physical resource needs an explicit decision. Residents requirin
 
 **Status.** The quadratic density law for mineable planetary deposits and the positive minimum-density rule for ice are accepted. Balancing values and implementation remain open. Historical IceWars values are documented separately in [[icewars-references#Player Recollection – Ice Extraction and Competing Construction Priorities|the IceWars account of ice extraction and competing construction priorities]].
 
-**Mining energy (accepted conditional rule, implementation pending).** If mining uses energy as a continuous ingredient, energy consumption follows actual work before density reduces yield. A mine working at half capacity draws half its full production energy. Idle mines draw none for production. Whether a mine requires energy and whether a facility may have fixed upkeep are separate decisions. [ADR 0006](../architecture/adr/0006-mining-energy.md) compares the alternatives. [#142](https://github.com/bwoester/cold-frontier/issues/142) tracks implementation and tests.
+**Mining energy (accepted rule, implementation pending).** The [extraction definition](#production-and-upkeep-definitions) prices supported work before density reduces yield. [ADR 0006](../architecture/adr/0006-mining-energy.md#why-we-chose-b) explains how this simplifies power allocation and stock exhaustion. [#142](https://github.com/bwoester/cold-frontier/issues/142) tracks implementation and tests.
 
 **Confirmed depletion rule.** Above the configured minimum density, actual extraction reduces the planetary deposit, including output discarded because storage is full or unavailable. Storage acceptance affects only the stock credited to the colony. At the minimum density, the [minimum-yield rule](#minimum-yield-and-survival-during-absence) applies. [Storage decision in #76](https://github.com/bwoester/cold-frontier/issues/76#issuecomment-7315275944)
 
