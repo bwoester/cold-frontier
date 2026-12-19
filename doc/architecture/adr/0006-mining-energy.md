@@ -65,12 +65,12 @@ With B the mine and mill keep drawing 400/7 and 300/7 energy/h respectively. If 
 
 Let Δt be the duration in hours before another consequential boundary. Assume constant supply, capacities, competing requests and allocation constraints. Under B the supported work rate P stays constant in this example. Above the density floor we can compute all four quantities directly.
 
-| Quantity | Value over the interval |
-| --- | --- |
-| Supported mining work H | `P × Δt` |
-| Energy consumed | `e × H` |
-| Remaining reserve | `R_end = R_start / (1 + d₀ × R_start × H / S²)` |
-| Gross extraction | `R_start − R_end` |
+| Quantity                | Value over the interval                         |
+| ----------------------- | ----------------------------------------------- |
+| Supported mining work H | `P × Δt`                                        |
+| Energy consumed         | `e × H`                                         |
+| Remaining reserve       | `R_end = R_start / (1 + d₀ × R_start × H / S²)` |
+| Gross extraction        | `R_start − R_end`                               |
 
 For example, start with S = R_start = 100, d₀ = 1 and floor reserve 20. At P = 10 and e = 1, ten hours of uninterrupted work consume 100 energy and extract 50 units. The instantaneous yield falls from 10 to 2.5 units/h. Multiplying opening yield by elapsed time would incorrectly predict 100 units.
 
