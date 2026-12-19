@@ -11,6 +11,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 - [Frontend Design Vision](game-design/frontend-design-vision.md) – IceWars layout heritage, cold deep-space atmosphere, holographic identity and modern usability.
 - [Game Mechanics](game-design/overview.md) – map of topics and current understanding.
 - [Resource-model study #95](resource-model-study.md) – measured comparisons and mathematical evidence for the accepted direction.
+- [Economy core map](architecture/economy-core-map.md) – trace a rule change from player decisions to scenarios, measurements and research.
 - [Planetary Economy](game-design/economy.md) – accepted [resource settlement catalog](game-design/economy.md#resource-settlement-catalog), open decisions and [scenario coverage](game-design/scenarios/README.md).
 - [Continuous Ice Extraction](game-design/continuous-ice-extraction.md) – formulas, parameters, examples, and charts for advancing the simulation between events.
 - [Extraction Over a Round](game-design/extraction-balancing-scenarios.md) – long-term scenarios, extreme cases, and open balancing assumptions.
