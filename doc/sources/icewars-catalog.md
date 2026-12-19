@@ -54,6 +54,8 @@ As work continues, update the affected rows, result links, and next steps. Add n
 
 ### Archived Wiki Articles
 
+Use the [wiki title inventory](icewars-wiki.md) to select further articles from the private archive index. Its 699 title groups include the five titles below. Review status here applies only to the cited versions.
+
 Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The original HTML was not independently retrieved. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.
 
 | ID | Article / archived capture | Last edited / revision | Analysis | Documentation | Original archive |
@@ -132,7 +134,7 @@ An archived source can still require analysis. Ideas can be adopted independentl
 
 ## Next Steps
 
-1. **Archive sources.** Save originals or suitable exports in the repository. The planned structure under `doc/sources/icewars/` uses separate subdirectories for official data, community material, and earlier project designs. The directories and copies are still pending.
+1. **Archive sources.** Keep wiki captures and metadata private. For other sources, verify redistribution rights before saving originals or suitable exports in the repository. The planned structure under `doc/sources/icewars/` uses separate subdirectories for official data, community material, and earlier project designs. The directories and copies are still pending.
 2. **Preserve provenance.** Record the source ID, Drive ID or link, retrieval date, original name, known version, and SHA-256 per copy. Mark converted versions. Make project-authored texts readable in Markdown while retaining spreadsheet formulas and diagram structure.
 3. **Analyze together.** First examine RD-01 actions and conditions and the RD-02 extraction model in depth, then the data model and Tech Trees. Identify findings, earlier ideas, current decisions, and open questions for each.
 4. **Verify completion.** Document relevant content or explain its exclusion, add links to results, and verify archiving separately. Then mark the relevant area complete or archived.
