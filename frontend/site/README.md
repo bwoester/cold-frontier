@@ -33,6 +33,28 @@ Run `npm run test:site` or `npm run test:site -- /cold-frontier/pr/123/`.
 Each starts a temporary server on port 4190 and saves desktop and mobile captures
 in `test-results/site/`. The same output works at any directory prefix with a trailing slash.
 
+## Ice mining pilot
+
+Open `docs/game-design/extraction-balancing-scenarios.html#ice-expansion` under the
+preview prefix or **Documentation → Economy → Ice expansion** in Storybook.
+In the stepwise plan, compare **Ice density** and **Per mine** on day 100.
+Delay the second mine and observe how the yield changes. Reset and compare
+**Gross extracted** with **Total rate** on day 150. Desktop and mobile
+captures are available in the Project site run’s `site-screenshots` artifact.
+
+The article alone loads [the Vue entry](ice.js) before **Worked comparison**.
+Keep that heading when editing the [source](../../doc/game-design/extraction-balancing-scenarios.md).
+The Markdown comparison stays visible without JavaScript. The site build uses
+Vite with only the Vue plugin and no public directory. Storybook is a separate
+consumer of [the component](../src/explainers/economy/).
+
+Follow the [explainer conventions](../../doc/README.md#conventions).
+This example uses the [earlier proportional curve](../../doc/game-design/continuous-ice-extraction.md)
+with a positive floor to illustrate the trade-off between immediate output and
+later yield. Run `npm run test:unit -- --run` here to check those effects in
+[the mining tests](../src/explainers/economy/__tests__/mining.spec.ts).
+When changing the example, compare the default chart with the Markdown rows.
+
 ## Search
 
 Use **Search docs** on any article. Type a term such as `waterworks`, then

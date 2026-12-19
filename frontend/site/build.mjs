@@ -1,5 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path/posix'
+import { build } from 'vite'
+import vue from '@vitejs/plugin-vue'
 import * as pagefind from 'pagefind'
 import MarkdownIt from 'markdown-it'
 import GithubSlugger, { slug } from 'github-slugger'
@@ -137,7 +139,30 @@ for (const page of entries) {
       if (child.attrGet(attr)) child.attrSet(attr, destination(child.attrGet(attr), dir, child))
     }
   }
-  const content = md.renderer.render(tokens, md.options, {})
+  const ice = file === 'game-design/extraction-balancing-scenarios.md'
+  let content = md.renderer.render(tokens, md.options, {})
+  if (ice) {
+    // Only the expansion article loads Vue. Keep the game entry, plugins and public assets out.
+    await build({
+      configFile: false,
+      publicDir: false,
+      plugins: [vue()],
+      build: {
+        outDir: out + '/docs/ice',
+        rollupOptions: {
+          input: 'site/ice.js',
+          output: { entryFileNames: 'ice.js', assetFileNames: '[name][extname]' },
+        },
+      },
+    })
+
+    const marker = '<h3 id="worked-comparison">'
+    if (!content.includes(marker)) throw new Error('Missing worked comparison in ' + file)
+    content = content.replace(
+      marker,
+      '<div id="ice-expansion" data-pagefind-ignore></div>' + marker,
+    )
+  }
   mkdirSync(join(out, 'docs', dir), { recursive: true })
   writeFileSync(
     join(out, 'docs', route(file)),
@@ -146,6 +171,7 @@ for (const page of entries) {
 <title>${escape(title)} · Cold Frontier</title><link rel="icon" href="data:,">
 <link rel="stylesheet" href="${root}/pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="${root}/../site.css">
+${ice ? `<link rel="stylesheet" href="${root}/ice/ice.css"><script type="module" src="${root}/ice/ice.js"></script>` : ''}
 <script defer src="${root}/pagefind/pagefind-ui.js"></script>
 ${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>` : ''}
 </head><body>

@@ -4,7 +4,46 @@ type: balancing-exploration
 ---
 # Resource Extraction Over a Round: Scenarios and Extreme Cases
 
-**Balancing goal.** Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. Numeric targets and production values remain open.
+## Stepwise Ice Mining
+
+**Why does each mine produce less ice over time?** All ice mines on a planet tap the same deposit. As they extract ice, the reserve shrinks and the ice becomes less dense. At lower density, each fully supplied mine produces less ice per hour.
+
+A new mine increases total output immediately. More active mines draw down the reserve faster, so density and the yield of each mine fall sooner. At the [minimum density](economy.md#minimum-yield-and-survival-during-absence), the reserve stops shrinking. Supplied mines keep producing at a steady rate.
+
+**Try it.** Compare **Ice density** and **Per mine** on the same day. Delay the second mine on planet B and see how that changes the yield of its first mine. The curves are illustrative. Actual dates and yields in the game may differ.
+
+### Worked comparison
+
+Every [starting planet](economy.md#declining-yield-and-time-as-a-resource) begins at **30% ice density**. In this example, each planet has its own deposit of 72,000 ice and each mine initially produces **30 ice/h**. The deposit size and production rates are illustrative.
+
+A keeps one mine running. B adds a second on day 50 and a third on day 100. Compare the density and hourly yield of an individual mine just after any activation.
+
+| Day | A density | A per mine (ice/h) | B mines | B density | B per mine (ice/h) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 30% | 30 | 1 | 30% | 30 |
+| 50 | 18.196% | 18.196 | 2 | 18.196% | 18.196 |
+| 100 | 11.036% | 11.036 | 3 | 6.694% | 6.694 |
+| 150 | 6.694% | 6.694 | 3 | 1.875% | 1.875 |
+| 210 | 3.674% | 3.674 | 3 | 1.875% | 1.875 |
+
+On day 50, B’s second mine doubles total output without changing density at that instant. Over the next 50 days the two mines extract more ice together. By day 100 each mine on B produces only 6.694 ice/h, while A’s mine still produces 11.036 ice/h. B reaches minimum density first.
+
+**Optional comparison on day 150.** Switch between **Gross extracted** (all ice extracted so far) and **Total rate** (all mines combined right now).
+
+| Planet | Gross extracted (ice) | Total rate (ice/h) |
+| --- | ---: | ---: |
+| A | 55,934.628 | 6.694 |
+| B | 68,523.351 | 5.625 |
+
+B has extracted more ice overall, even though its mines temporarily produce less per hour in this example. The timing and whether this happens at all depend on the plan and the illustrative settings.
+
+The example assumes continuous supply, a rated capacity of 100 ice/h per mine, a floor reserve of 4,500 ice and a minimum density of 1.875%. These settings, the schedules and the 365-day window are illustrative. Gross extraction includes unfinished fractions before stock credits, consumption or overflow. Construction, interruptions, upkeep and storage are outside the example.
+
+For the game’s calculation and verification, see [ADR 0005](../architecture/adr/0005-quadratic-deposit-density.md) and the [executable scenarios](scenarios/deposit-extraction.feature).
+
+## Historical proportional model
+
+**Balancing goal.** Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. The timing targets and mine capacities remain open.
 
 The charts below use the [historical proportional model](continuous-ice-extraction.md) to explore the effect of different expansion paths and deposit sizes. Apply these scenarios to the [accepted quadratic model](../architecture/adr/0005-quadratic-deposit-density.md) when balancing production values. The charts model extraction only and make no prediction about actual player behavior.
 

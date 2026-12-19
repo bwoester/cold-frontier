@@ -17,7 +17,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 - [Resource-model study #95](resource-model-study.md) – measured comparisons and mathematical evidence for the accepted direction.
 - [Planetary Economy](game-design/economy.md) – accepted [resource settlement catalog](game-design/economy.md#resource-settlement-catalog), open decisions and [scenario coverage](game-design/scenarios/README.md).
 - [Continuous Ice Extraction](game-design/continuous-ice-extraction.md) – formulas, parameters, examples, and charts for advancing the simulation between events.
-- [Extraction Over a Round](game-design/extraction-balancing-scenarios.md) – long-term scenarios, extreme cases, and open balancing assumptions.
+- [Extraction Over a Round](game-design/extraction-balancing-scenarios.md) – [explore ice mining](game-design/extraction-balancing-scenarios.md#stepwise-ice-mining), long-term scenarios and open balancing assumptions.
 - [Historical Sources](sources/README.md) – historical inventories, reconstructed data, source analysis, and archival boundaries.
 - [IceWars Research](game-design/icewars-references.md) – historical inspiration rather than Cold Frontier requirements.
 - [Architecture overview](architecture/README.md) – accepted new-core guidelines, ADRs and observed prototype architecture.
@@ -39,6 +39,10 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 ## Conventions
 
 **Evidence labels.** `Project goal` (stated by the project), `Current code` (observed in source code), `IceWars source` (historical inspiration), `Proposal`, `Open question`. Observations of current code and historical sources do not establish binding game rules.
+
+**Interactive explainers.** Start with the question a player should be able to answer. Use a simple teaching model that preserves the relevant causes, effects and trade-offs. Label illustrative assumptions and explain where actual game outcomes may differ. Keep the model and its tests independent of the game implementation and its test fixtures. Revisit the example when the mechanic or the lesson changes. A change to the simulation algorithm alone requires no update.
+
+**When the calculation is the lesson.** If the purpose is to explain a particular calculation, name it, link its authoritative definition and verify the worked examples against it. Review those examples when the calculation changes. Make clear which parts of the example are still illustrative.
 
 **Maturity.** `Idea` → `Under discussion` → `Decided`. A rule remains open until explicitly decided. Introduce ADRs and formal requirement IDs when needed.
 
