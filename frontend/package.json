@@ -17,7 +17,7 @@
     "build-storybook": "storybook build",
     "build:docs": "node site/build.mjs",
     "build:site": "npm run build:docs -- --clean && npm run build-storybook -- --output-dir dist/site/storybook --disable-telemetry",
-    "check:site": "node site/check.mjs",
+    "check:site": "node site/check.mjs /cold-frontier/ && node site/check.mjs /cold-frontier/pr/123/ && node --test site/sources.test.mjs",
     "preview:site": "vite preview --outDir dist/site --base /cold-frontier/",
     "test:site": "node site/browser.mjs"
   },

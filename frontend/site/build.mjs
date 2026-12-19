@@ -1,19 +1,19 @@
-import { copyFileSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path/posix'
 import MarkdownIt from 'markdown-it'
 import GithubSlugger, { slug } from 'github-slugger'
 import { katex } from '@mdit/plugin-katex'
 
-const repo = 'https://github.com/bwoester/cold-frontier'
+import { encodePath, isDirectory, markdownFiles, published, route, sourceURL } from './sources.mjs'
+
+const preview = !process.argv.includes('--clean')
 const docs = '../doc'
 const out = 'dist/site'
-const pages = globSync('**/*.md', { cwd: docs }).sort()
-const route = (file) => file.replace(/(^|\/)README\.md$/, '$1index.md').replace(/\.md$/, '.html')
 const read = (file) => readFileSync(file, 'utf8')
 const md = new MarkdownIt({ linkify: true }).use(katex, { output: 'mathml' })
 const escape = md.utils.escapeHtml
 
-rmSync(process.argv.includes('--clean') ? out : out + '/docs', { recursive: true, force: true })
+rmSync(preview ? out + '/docs' : out, { recursive: true, force: true })
 mkdirSync(out + '/docs', { recursive: true })
 for (const name of ['index.html', 'site.css']) copyFileSync('site/' + name, out + '/' + name)
 copyFileSync('node_modules/mermaid/dist/mermaid.min.js', out + '/docs/mermaid.min.js')
@@ -37,18 +37,25 @@ function wikiLinks(text, dir) {
   )
 }
 
-function destination(url, dir) {
-  if (/^(?:[a-z]+:|#|\/\/)/i.test(url)) return url
-  const [path, hash] = url.split('#')
+function destination(url, dir, token) {
+  const path = url.split(/[?#]/, 1)[0]
+  const suffix = url.slice(path.length)
+  const site = path.match(published)
+  if (site) return (relative(dir, '.') || '.') + '/../' + (site[1] ? 'storybook/' : '') + suffix
+  if (/^(?:[a-z][\w+.-]*:|[?#]|\/\/)/i.test(url)) return url
+
   const target = join(dir, decodeURIComponent(path))
-  if (path.endsWith('.md') && !target.startsWith('../'))
-    return route(path) + (hash ? '#' + hash : '')
-  if (/\.(svg|png|jpe?g|webp|gif)$/i.test(path) && !target.startsWith('../')) {
-    mkdirSync(join(out, 'docs', dirname(target)), { recursive: true })
-    copyFileSync(join(docs, target), join(out, 'docs', target))
-    return url
+  const source = join('doc', target).replace(/\/$/, '')
+  if (source.startsWith('doc/') && !isDirectory(source)) {
+    if (target.endsWith('.md')) return encodePath(relative(dir, route(target))) + suffix
+    if (/\.(svg|png|jpe?g|webp|gif)$/i.test(target)) {
+      mkdirSync(join(out, 'docs', dirname(target)), { recursive: true })
+      copyFileSync(join(docs, target), join(out, 'docs', target))
+      return url
+    }
   }
-  return repo + (path.endsWith('/') ? '/tree/main/' : '/blob/main/') + join('doc', dir, url)
+  token.attrSet('data-source', source)
+  return sourceURL(source, preview) + suffix
 }
 
 const fence = md.renderer.rules.fence
@@ -61,7 +68,7 @@ function directory(title, path) {
   return { title, path, groups: new Map(), pages: [] }
 }
 const tree = directory('doc', '')
-const entries = pages.map((file) => {
+const entries = markdownFiles.map((file) => {
   const dir = dirname(file)
   const source = read(join(docs, file))
   const front = source.match(/^---\n([\s\S]*?)\n---\n/)
@@ -93,7 +100,7 @@ const byTitle = (a, b) => a.title.localeCompare(b.title, 'en')
 function navigation(current, root) {
   function link(page) {
     const active = page === current ? ' aria-current="page"' : ''
-    return `<a href="${root}/${escape(route(page.file))}"${active}>${escape(page.title)}</a>`
+    return `<a href="${root}/${encodePath(route(page.file))}"${active}>${escape(page.title)}</a>`
   }
 
   function children(group) {
@@ -126,7 +133,7 @@ for (const page of entries) {
     }
     for (const child of token.children || []) {
       const attr = child.type === 'image' ? 'src' : 'href'
-      if (child.attrGet(attr)) child.attrSet(attr, destination(child.attrGet(attr), dir))
+      if (child.attrGet(attr)) child.attrSet(attr, destination(child.attrGet(attr), dir, child))
     }
   }
   const content = md.renderer.render(tokens, md.options, {})
@@ -140,7 +147,7 @@ for (const page of entries) {
 ${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>` : ''}
 </head><body>
 <header><nav><a href="${root}/../">← Cold Frontier</a><a href="${root}/">Docs</a>
-<a href="${root}/../storybook/">Storybook</a><a href="${repo}/blob/main/doc/${file}">Source ↗</a></nav></header>
+<a href="${root}/../storybook/">Storybook</a><a data-source="doc/${escape(file)}" href="${sourceURL('doc/' + file, preview)}">Source ↗</a></nav></header>
 <main class="reader"><aside>
 <details open class="documents"><summary>All documents</summary><nav aria-label="Documents">${navigation(page, root)}</nav></details>
 ${toc.length ? `<details open><summary>On this page</summary>${toc.join('\n')}</details>` : ''}
@@ -160,4 +167,4 @@ menu.addEventListener('toggle', () => {
 <a href="#">↑ Back to top</a></article></main></body></html>`,
   )
 }
-console.log('Rendered', pages.length, 'documents')
+console.log('Rendered', markdownFiles.length, 'documents')
