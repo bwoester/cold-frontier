@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 import { encodePath, markdownFiles, published, repo, route, sourceURL } from './sources.mjs'
 
 const root = 'dist/site/'
-const base = 'https://site.invalid' + (process.argv[2] || '/cold-frontier/pr/123/')
+const origin = 'https://site.invalid'
+const base = origin + (process.argv[2] || '/cold-frontier/pr/123/')
 const read = (path) => readFileSync(root + path, 'utf8')
 const documents = new Map()
 const links = []
@@ -61,7 +62,7 @@ for (const file of ['index.html', ...pages]) {
     '[data-source], a[href], img, script[src], link[rel="stylesheet"]',
   )) {
     const url = new URL(node.href || node.src)
-    if (url.hostname === 'example.org') {
+    if (url.origin === origin) {
       assert(url.href.startsWith(base), file + ' escapes prefix ' + url)
       const path = decodeURIComponent(url.href.slice(base.length).split(/[?#]/, 1)[0]).replace(
         /(^|\/)$/,
