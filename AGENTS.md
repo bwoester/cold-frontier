@@ -8,6 +8,7 @@
 - Keep detailed discussions, worked comparisons and decision rationale in GitHub issues. Use ADRs for significant architectural decisions, including their consequences and status. Git history preserves earlier document versions.
 - Avoid redundant documents and speculative rules. Link to the authoritative location. Track unresolved questions in issues with enough context and examples for later review.
 - Maintain a concise README.md or equivalent index in each documentation directory, explaining its purpose, scope, boundaries and navigation to relevant contents, similar to Java package-info. Reuse an existing suitable overview instead of duplicating it; keep indexes current when adding or moving documents. Asset-only or generated directories need only an index when it adds useful context.
+- When creating or editing a Markdown table, align the pipes across the header, delimiter and data rows with spaces so columns are readable in plain text. Use leading and trailing pipes, at least three hyphens per delimiter cell and the intended alignment markers. Reformat the whole affected table and preserve existing content and alignment when padding cells.
 
 ## Development and architecture
 
