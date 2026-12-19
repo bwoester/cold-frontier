@@ -18,6 +18,7 @@ mkdirSync('test-results/site', { recursive: true })
 try {
   const site = server.resolvedUrls.local[0]
   const adr = 'docs/architecture/adr/0005-quadratic-deposit-density.html'
+  const article = 'docs/game-design/extraction-balancing-scenarios.html'
   const plain = await browser.newPage({
     baseURL: site,
     javaScriptEnabled: false,
@@ -26,6 +27,9 @@ try {
   await plain.goto(adr)
   await plain.locator('.documents').getByRole('link', { name: 'Architecture', exact: true }).click()
   await expect(plain).toHaveURL(site + 'docs/architecture/index.html')
+  await plain.goto(article + '#worked-comparison')
+  await expect(plain.locator('#worked-comparison')).toBeInViewport()
+  await expect(plain.getByText('74,250', { exact: true })).toBeVisible()
   await plain.close()
 
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
@@ -121,6 +125,51 @@ try {
       await expect(search.getByRole('link')).toHaveCount(0)
     }
     await capture('empty')
+    await page.goto(article + '#ice-expansion')
+    await page.reload()
+    const lab = page.getByRole('region', { name: 'Ice mining comparison' })
+    await expect(lab).toBeInViewport()
+    const day = lab.getByRole('slider')
+    await expect(day).toHaveValue('100')
+    await expect(lab.getByText(/B jumps from 9.6 to 14.4/)).toBeVisible()
+    await lab.screenshot({ path: `test-results/site/expansion-${width}.png` })
+    await day.press('ArrowLeft')
+    await expect(day).toHaveValue('99')
+    await expect(lab.getByText(/B · 2 mines/)).toBeVisible()
+    for (const label of ['Per mine', 'Gross extracted', 'Ice density']) {
+      const button = lab.getByRole('button', { name: label })
+      if (mobile) await button.tap()
+      else await button.press('Enter')
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      await expect(day).toHaveValue('99')
+    }
+    await lab.getByRole('button', { name: /B floor/ }).click()
+    await expect(day).toHaveValue('150')
+    await expect(lab.getByText(/reached the floor/)).toBeVisible()
+    await lab.locator('summary').press('Enter')
+    await lab.getByText('+ Add mine').click()
+    await lab.getByRole('spinbutton', { name: /Mine 4/ }).fill('120')
+    await expect(lab.getByText(/B · 4 mines/)).toBeVisible()
+    await lab.getByRole('button', { name: 'Remove mine 4' }).click()
+    await lab.getByRole('spinbutton', { name: /Mine 2/ }).fill('80')
+    await lab.getByLabel('Rated ice/h').fill('200')
+    await lab.getByLabel('Floor reserve').fill('90000')
+    await expect(lab.getByRole('alert')).toBeVisible()
+    await lab.getByRole('button', { name: 'Reset' }).press('Enter')
+    await expect(lab.getByRole('spinbutton', { name: /Mine 2/ })).toHaveValue('50')
+    await expect(lab.getByLabel('Rated ice/h')).toHaveValue('100')
+    await expect(lab.getByLabel('Floor reserve')).toHaveValue('18000')
+    await expect(day).toHaveValue('100')
+    await lab.locator('summary').click()
+    await lab.getByRole('combobox').selectOption({ label: 'Second mine on day 50' })
+    await expect(lab.getByText(/together they trail A/)).toBeVisible()
+    await lab.screenshot({ path: `test-results/site/reversal-${width}.png` })
+    await lab.getByRole('combobox').selectOption({ index: 0 })
+    await expect(lab.getByText(/curves overlap/)).toBeVisible()
+    await lab.getByRole('combobox').selectOption({ index: 3 })
+    await expect(lab.getByText(/B · 4 mines/)).toBeVisible()
+    await page.goto(article + '#worked-comparison')
+    await expect(page.locator('#worked-comparison')).toBeInViewport()
     page.off('request', localOnly)
     await page.goto(adr)
     for (const reload of [false, true]) {
@@ -200,8 +249,17 @@ try {
     await page.getByRole('link', { name: '← Cold Frontier' }).click()
     await page.getByRole('link', { name: /Storybook/ }).click()
     await expect(page.locator('#storybook-preview-iframe')).toBeAttached()
-    await page.goto('storybook/?path=/story/kolonie-holocard--frosthafen')
     const story = page.frameLocator('#storybook-preview-iframe')
+    await page.goto('storybook/?path=/story/documentation-economy-ice-expansion--stepwise')
+    await expect(story.getByRole('slider')).toHaveValue('100')
+    await page.reload()
+    await story.getByRole('slider').press('Home')
+    await expect(story.getByRole('slider')).toHaveValue('0')
+    await page.goto(
+      'storybook/?path=/story/documentation-economy-ice-expansion--temporary-reversal',
+    )
+    await expect(story.getByText(/together they trail A/)).toBeVisible()
+    await page.goto('storybook/?path=/story/kolonie-holocard--frosthafen')
     await expect(story.getByText('Frosthafen')).toBeVisible()
     await page.reload()
     await story.getByText('Versorgung prüfen').click()

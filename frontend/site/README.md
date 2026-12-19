@@ -33,6 +33,32 @@ Run `npm run test:site` or `npm run test:site -- /cold-frontier/pr/123/`.
 Each starts a temporary server on port 4190 and saves desktop and mobile captures
 in `test-results/site/`. The same output works at any directory prefix with a trailing slash.
 
+## Ice mining pilot
+
+Open `docs/game-design/extraction-balancing-scenarios.html#ice-expansion` under the
+preview prefix or **Documentation → Economy → Ice expansion** in Storybook.
+Compare day 99 with day 100 using the slider’s arrow keys. Choose **Second mine
+on day 50** to see two mines temporarily trail one. Reference captures show
+[stepwise expansion on desktop](review/expansion-1366.png) and
+[the reversal on mobile](review/reversal-390.png).
+
+The article alone loads [the Vue entry](ice.js) before **Worked comparison**.
+Keep that heading when editing the [source](../../doc/game-design/extraction-balancing-scenarios.md).
+The Markdown comparison stays visible without JavaScript. The site build uses
+Vite with only the Vue plugin and no public directory. Storybook is a separate
+consumer of [the component](../src/explainers/economy/).
+
+When [ADR 0005](../../doc/architecture/adr/0005-quadratic-deposit-density.md),
+`Deposit.extract` or [the scenarios](../../doc/game-design/scenarios/deposit-extraction.feature)
+change, compare the inputs, crossings and gross quantities in
+[the mining tests](../src/explainers/economy/__tests__/mining.spec.ts) with the
+original scenarios. Run `npm run test:unit -- --run` here and
+`bash gradlew :economy-core:check` at the repository root with JDK 25.
+The two suites independently check the same mining examples. They do not
+synchronize fixtures automatically. Recheck the worked numbers and presets
+separately. The explainer uses floating-point arithmetic for display and
+does not settle stock or order events.
+
 ## Search
 
 Use **Search docs** on any article. Type a term such as `waterworks`, then
