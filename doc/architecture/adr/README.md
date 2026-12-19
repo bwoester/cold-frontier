@@ -7,3 +7,4 @@ Records of significant decisions, their context, alternatives and consequences. 
 - [ADR 0003 — Domain-oriented encapsulation](0003-domain-oriented-encapsulation.md)
 - [ADR 0004 — Aggregated state and immutable boundary contracts](0004-aggregated-state.md)
 - [ADR 0005 — Quadratic density for mineable deposits](0005-quadratic-deposit-density.md)
+- [ADR 0007 — Static documentation publishing](0007-static-documentation-publishing.md)
