@@ -17,3 +17,7 @@
 - Aggregate interchangeable units before introducing individual identities. Justify distinctions by actual game rules. Document significant numeric choices, limits and worked examples.
 - During current development there is no general technical backward compatibility or prototype-data migration requirement. Replace obsolete APIs and formats rather than introducing compatibility wrappers unless a concrete requirement exists. Preserve accepted gameplay contracts and agreed legacy build isolation. Reassess compatibility before operating a persistent product.
 - Keep changes small, understandable and independently reviewable. For consequential architecture changes, present alternatives and obtain owner approval before implementation; do not merge or close issues on behalf of the owner without authorization. Report tests actually executed, limitations and unresolved questions. Agent choice is task-dependent; the same rules apply to all agents.
+
+## GitHub workflow
+
+- In pull request descriptions, use GitHub's closing keyword `Closes #<issue-number>` for each issue fully resolved by the PR, so merging into the default branch closes it automatically. Use `Refs #<issue-number>` for partial work, related issues, or overarching tracking issues with remaining scope. Verify acceptance criteria before using a closing keyword; this convention does not authorize merging or manually closing issues without owner approval.

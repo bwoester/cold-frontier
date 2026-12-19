@@ -38,9 +38,11 @@ These are working interpretations for exploration, not additional accepted requi
 
 The Vue prototype contains early explorations of the starfield, HoloCards, navigation variants and shared layouts. These are useful references, not an accepted design system. Whether they meet the vision, and which parts to retain, must be evaluated separately through rendered examples and usability review. No existing component is automatically approved or rejected by this document.
 
+Use the [published component catalogue](https://bwoester.github.io/cold-frontier/storybook/) to inspect individual states. For example, compare **Frosthafen**, **Ohne Eckakzente** and **Ohne Titel** under **Kolonie → HoloCard**. Compare each variant with Frosthafen to assess the corner accents and heading independently. These examples leave the choice of game client and visual design open.
+
 ## Proposed next steps
 
-Compare representative screens with identical mock colony data, including normal operations and shortages. Explore the original IceWars layout references, navigation, resource displays and holographic treatments. Use the results to agree on a visual direction before extracting reusable components, design tokens and reference pages. Storybook is the preferred future home for component examples within a shared interactive documentation destination (see [economy-core documentation direction](../architecture/economy-core.md#7-documentation-and-evolution)). Platform, integration details and visual testing remain to be evaluated; no implementation is required yet.
+Compare representative screens with identical mock colony data, including normal operations and shortages. Explore the original IceWars layout references, navigation, resource displays and holographic treatments. Use the results to agree on a visual direction before extracting reusable components, design tokens and reference pages. See [current browser checks](../automated-verification.md#project-site-checks) for the distinction between tested behavior and visual review.
 
 ## Open questions
 

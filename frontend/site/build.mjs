@@ -1,0 +1,190 @@
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative } from 'node:path/posix'
+import * as pagefind from 'pagefind'
+import MarkdownIt from 'markdown-it'
+import GithubSlugger, { slug } from 'github-slugger'
+import { katex } from '@mdit/plugin-katex'
+
+import { encodePath, isDirectory, markdownFiles, published, route, sourceURL } from './sources.mjs'
+
+const preview = !process.argv.includes('--clean')
+const docs = '../doc'
+const out = 'dist/site'
+const read = (file) => readFileSync(file, 'utf8')
+const md = new MarkdownIt({ linkify: true }).use(katex, { output: 'mathml' })
+const escape = md.utils.escapeHtml
+
+rmSync(preview ? out + '/docs' : out, { recursive: true, force: true })
+mkdirSync(out + '/docs', { recursive: true })
+for (const name of ['index.html', 'site.css']) copyFileSync('site/' + name, out + '/' + name)
+copyFileSync('node_modules/mermaid/dist/mermaid.min.js', out + '/docs/mermaid.min.js')
+
+// Resolve vault-root and sibling references without changing the source files.
+function wikiLinks(text, dir) {
+  return text.replace(
+    /\[\[([^#|\]]+)(?:#([^|\]]+))?(?:\|([^\]]+))?\]\]/g,
+    (_, name, heading, label) => {
+      const file = name.includes('/') ? relative(dir, name) : name
+      return (
+        '[' +
+        (label || heading || name) +
+        '](' +
+        file +
+        '.md' +
+        (heading ? '#' + slug(heading) : '') +
+        ')'
+      )
+    },
+  )
+}
+
+function destination(url, dir, token) {
+  const path = url.split(/[?#]/, 1)[0]
+  const suffix = url.slice(path.length)
+  const site = path.match(published)
+  if (site) return (relative(dir, '.') || '.') + '/../' + (site[1] ? 'storybook/' : '') + suffix
+  if (/^(?:[a-z][\w+.-]*:|[?#]|\/\/)/i.test(url)) return url
+
+  const target = join(dir, decodeURIComponent(path))
+  const source = join('doc', target).replace(/\/$/, '')
+  if (source.startsWith('doc/') && !isDirectory(source)) {
+    if (target.endsWith('.md')) return encodePath(relative(dir, route(target))) + suffix
+    if (/\.(svg|png|jpe?g|webp|gif)$/i.test(target)) {
+      mkdirSync(join(out, 'docs', dirname(target)), { recursive: true })
+      copyFileSync(join(docs, target), join(out, 'docs', target))
+      return url
+    }
+  }
+  token.attrSet('data-source', source)
+  return sourceURL(source, preview) + suffix
+}
+
+const fence = md.renderer.rules.fence
+md.renderer.rules.fence = (tokens, i, ...args) =>
+  tokens[i].info === 'mermaid'
+    ? '<pre class="mermaid" data-pagefind-ignore>' + escape(tokens[i].content) + '</pre>'
+    : fence(tokens, i, ...args)
+
+function directory(title, path) {
+  return { title, path, groups: new Map(), pages: [] }
+}
+const tree = directory('doc', '')
+const entries = markdownFiles.map((file) => {
+  const dir = dirname(file)
+  const source = read(join(docs, file))
+  const front = source.match(/^---\n([\s\S]*?)\n---\n/)
+  const body = source.slice(front?.[0].length || 0)
+  const tokens = md.parse(wikiLinks(body, dir), {})
+  const h1 = tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h1')
+  const overview = basename(file) === 'README.md'
+  const fallback = overview ? basename(join(docs, dir)) : basename(file)
+  const title = h1 < 0 ? fallback : headingText(tokens[h1 + 1])
+  const page = { file, title, tokens, front }
+
+  let group = tree
+  for (const name of file.split('/').slice(0, -1)) {
+    if (!group.groups.has(name)) group.groups.set(name, directory(name, group.path + name + '/'))
+    group = group.groups.get(name)
+  }
+  if (overview) {
+    group.overview = page
+    group.title = title
+  } else group.pages.push(page)
+  return page
+})
+
+function headingText(token) {
+  return token.children.map((t) => t.content).join('')
+}
+
+const byTitle = (a, b) => a.title.localeCompare(b.title, 'en')
+function navigation(current, root) {
+  function link(page) {
+    const active = page === current ? ' aria-current="page"' : ''
+    return `<a href="${root}/${encodePath(route(page.file))}"${active}>${escape(page.title)}</a>`
+  }
+
+  function children(group) {
+    const groups = [...group.groups.values()].sort(byTitle)
+    return [
+      ...groups.map((child) => {
+        const open = current.file.startsWith(child.path) ? ' open' : ''
+        const label = child.overview ? link(child.overview) : escape(child.title)
+        return `<details${open}><summary>${label}</summary><div>${children(child)}</div></details>`
+      }),
+      ...group.pages.toSorted(byTitle).map(link),
+    ].join('\n')
+  }
+  return link(tree.overview) + children(tree)
+}
+
+for (const page of entries) {
+  const { file, title, front, tokens } = page
+  const dir = dirname(file)
+  const root = relative(dir, '.') || '.'
+  const ids = new GithubSlugger()
+  const toc = []
+  for (const [i, token] of tokens.entries()) {
+    if (token.type === 'heading_open') {
+      const heading = headingText(tokens[i + 1])
+      const id = ids.slug(heading)
+      token.attrSet('id', id)
+      if (token.tag === 'h2' || token.tag === 'h3')
+        toc.push(`<a class="${token.tag}" href="#${id}">${escape(heading)}</a>`)
+    }
+    for (const child of token.children || []) {
+      const attr = child.type === 'image' ? 'src' : 'href'
+      if (child.attrGet(attr)) child.attrSet(attr, destination(child.attrGet(attr), dir, child))
+    }
+  }
+  const content = md.renderer.render(tokens, md.options, {})
+  mkdirSync(join(out, 'docs', dir), { recursive: true })
+  writeFileSync(
+    join(out, 'docs', route(file)),
+    `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)} · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="${root}/pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="${root}/../site.css">
+<script defer src="${root}/pagefind/pagefind-ui.js"></script>
+${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>` : ''}
+</head><body>
+<header><nav><a href="${root}/../">← Cold Frontier</a><a href="${root}/">Docs</a>
+<a href="${root}/../storybook/">Storybook</a><a data-source="doc/${escape(file)}" href="${sourceURL('doc/' + file, preview)}">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents"><summary>All documents</summary><nav aria-label="Documents">${navigation(page, root)}</nav></details>
+${toc.length ? `<details open><summary>On this page</summary>${toc.join('\n')}</details>` : ''}
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('${root}/', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = false)
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:${escape(title)}">${front ? `<small data-pagefind-ignore>${escape(front[1].replaceAll('\n', ' · '))}</small>` : ''}${content}
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>`,
+  )
+}
+console.log('Rendered', markdownFiles.length, 'documents')
+
+// Keep the entire search bundle within the directory replaced by each rebuild.
+function checked(result) {
+  if (result.errors.length) throw new Error(result.errors.join('\n'))
+  return result
+}
+const { index } = checked(await pagefind.createIndex())
+const { page_count } = checked(await index.addDirectory({ path: out + '/docs' }))
+checked(await index.writeFiles({ outputPath: out + '/docs/pagefind' }))
+await pagefind.close()
+console.log('Indexed', page_count, 'documents')

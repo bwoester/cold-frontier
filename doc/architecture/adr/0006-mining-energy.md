@@ -6,25 +6,30 @@ Scope: Energy as a continuous mining input, if configured. [Implementation and s
 
 ## Context
 
-[ADR 0005](0005-quadratic-deposit-density.md) separates supported capacity from gross yield. A mine can operate without an energy ingredient. Then both alternatives below consume zero production energy and yield the same amount for the same work. Density still affects output and depletion. The legacy prototype's iron mine has fixed energy upkeep, a separate mechanism.
+[ADR 0005](0005-quadratic-deposit-density.md) separates supported capacity from gross yield. For a mine that uses energy, we compare two ways to charge for extraction. Let P be the supported work per hour, d the current density and e the energy cost per unit of output or work. Gross output per hour is P × d.
+
+- **A — Energy per unit extracted.** Charge e × P × d per hour. At the same work rate, halving density halves both output and energy use.
+- **B — Energy per unit of work.** Charge e × P per hour. At the same work rate, halving density halves output and leaves energy use unchanged.
+
+[Compare both options at five densities](#alternatives-at-full-operation). With no energy ingredient, both charge zero. The legacy iron mine's fixed upkeep is a separate mechanism.
 
 ## Decision
 
-Use **B** for any configured mining energy ingredient. For actual supported capacity P before density, instantaneous density d and energy coefficient e, gross output per hour is P × d. Charge e × P per hour, including partial work before the next whole unit is credited. Over an interval charge e × H, where H is the accumulated supported work from ADR 0005 for this coefficient. Idle capacity costs zero production energy.
+Use [option B — energy per unit of work](#context) whenever a mine has an energy ingredient. Charge for partial work even before the next whole unit is credited. Over an interval charge e × H, where H is the accumulated supported work from ADR 0005 for this coefficient. Idle capacity costs zero production energy.
 
 The choice of mines, energy sources and coefficients remains open. This record neither requires energy for mining nor decides which facilities may carry fixed upkeep. The conditional rule awaits implementation.
 
 ## Alternatives at full operation
 
-Illustrative instantaneous rates for P = 100/h and e = 1, normalized to density 1. In A the coefficient applies to gross output. In B it applies to work.
+The mine performs 100 units of work per hour. Option A charges one energy per gross unit extracted. Option B charges one energy per unit of work.
 
-| Density | Gross units/h | A energy/h | B energy/h | B energy per gross unit |
-|---:|---:|---:|---:|---:|
-| 100% | 100 | 100 | 100 | 1 |
-| 75% | 75 | 75 | 100 | 4/3 |
-| 50% | 50 | 50 | 100 | 2 |
-| 25% | 25 | 25 | 100 | 4 |
-| 5% | 5 | 5 | 100 | 20 |
+| Density | Gross units/h | A · Energy/h | B · Energy/h | B · Energy per gross unit |
+| ------: | ------------: | -----------: | -----------: | ------------------------: |
+|    100% |           100 |          100 |          100 |                         1 |
+|     75% |            75 |           75 |          100 |                       4/3 |
+|     50% |            50 |           50 |          100 |                         2 |
+|     25% |            25 |           25 |          100 |                         4 |
+|      5% |             5 |            5 |          100 |                        20 |
 
 A keeps unit costs stable and releases energy as yield declines. B keeps the energy required for a given work rate stable. Lower density makes each unit more expensive and may raise the cost of sustaining water supply from ice. The rows are examples, not balance targets.
 
