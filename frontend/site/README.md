@@ -6,7 +6,7 @@ Keep the index current and include a textual explanation with diagrams.
 
 ## Local review
 
-Run these commands from `frontend/` with Node 24.
+Run these commands from `frontend/` in a Git checkout with Node 24.
 
 ```sh
 npm ci
@@ -19,6 +19,13 @@ Open the printed URL including `/cold-frontier/`. During editing, run
 `npm run build:docs` in another terminal and refresh. This replaces the hub and
 docs while keeping the last Storybook build. Run `npm run storybook` for component
 development with live updates. Rebuild the whole site before reviewing both together.
+
+Local builds render working files, including uncommitted edits. GitHub links
+use the last commit in the checkout and assume `bwoester/cold-frontier`.
+Changes appear there only after you commit, push and rebuild. For new pages
+and repository targets, `npm run build:docs` warns and lets you preview them
+before committing. Their source links may return 404. The full build and
+`npm run check:site` require those paths to exist at `HEAD`.
 
 For browser checks install Chromium once with `npx playwright install chromium`
 or set `CHROMIUM` to an installed Chrome or Chromium executable.
@@ -39,10 +46,22 @@ as public content before enabling Pages. Never put secrets in examples or docs.
 
 [build.mjs](build.mjs) maps README files to directory indexes, preserves front
 matter as visible text and converts the existing Obsidian links and math for browsers.
-Canvas, scenario, data and code links open the source on GitHub main and may
-require repository access. Mermaid needs JavaScript. Wide diagrams and tables
+Use relative Markdown links for Canvas, scenarios, data, code and directories.
+The renderer links these and each page’s Source action to the full Git commit.
+It keeps rendered documents and images local and resolves links to the published
+hub and Storybook relative to the current deployment. Explicit historical
+GitHub URLs stay fixed. Mermaid needs JavaScript. Wide diagrams and tables
 scroll horizontally. On phones open Storybook's bottom navigation menu to find
 the Cold Frontier link.
+
+[sources.mjs](sources.mjs) reads `HEAD` and lists files and directories in
+that commit once per process. Actions uses `GITHUB_REPOSITORY` and requires
+`GITHUB_SHA` to match the checkout. For a PR this normally means the synthetic
+merge commit in the base repository. A dirty `doc/` tree fails in Actions.
+Rebuild after switching commits. The checker verifies both prefixes and tests
+a temporary Git repository with deliberately broken links. It checks paths
+and kinds locally. GitHub access, commit retention and remote fragments
+are outside these checks.
 
 ## Owner activation and troubleshooting
 

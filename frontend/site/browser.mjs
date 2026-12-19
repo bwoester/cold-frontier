@@ -2,6 +2,8 @@ import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 import { mkdirSync } from 'node:fs'
 
+import { repo, revision } from './sources.mjs'
+
 const base = process.argv[2] || '/cold-frontier/'
 const server = await preview({
   configFile: false,
@@ -113,8 +115,15 @@ try {
     await page.getByRole('link', { name: /Documentation/ }).click()
     await expect(page.getByText('Game Design Canvas')).toHaveAttribute(
       'href',
-      /github.com.*\.canvas$/,
+      `${repo}/blob/${revision}/doc/game-design/game-design.canvas`,
     )
+    const site = server.resolvedUrls.local[0]
+    await expect(
+      page.locator('article').getByText('project hub', { exact: true }),
+    ).toHaveJSProperty('href', site)
+    await expect(
+      page.locator('article').getByText('Frosthafen', { exact: true }).first(),
+    ).toHaveJSProperty('href', site + 'storybook/?path=/story/kolonie-holocard--frosthafen')
     await page.getByRole('link', { name: 'resource settlement catalog', exact: true }).click()
     await expect(page.locator('#resource-settlement-catalog')).toBeInViewport()
     await page.goto('docs/game-design/continuous-ice-extraction.html')

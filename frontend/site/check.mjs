@@ -3,16 +3,22 @@ import { JSDOM } from 'jsdom'
 import { join, relative, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
+import { encodePath, markdownFiles, published, repo, route, sourceURL } from './sources.mjs'
+
 const root = 'dist/site/'
-const base = 'https://example.org/cold-frontier/pr/123/'
+const base = 'https://site.invalid' + (process.argv[2] || '/cold-frontier/pr/123/')
 const read = (path) => readFileSync(root + path, 'utf8')
 const documents = new Map()
 const links = []
 const pages = globSync('docs/**/*.html', { cwd: root }).sort()
 
+const sources = new Map(markdownFiles.map((file) => ['docs/' + route(file), 'doc/' + file]))
+assert.deepEqual(pages, [...sources.keys()].sort())
+let references = 0
+
 function checkNavigation(document, file) {
   const menu = document.querySelector('.documents nav')
-  const target = (link) => link.href.slice(base.length)
+  const target = (link) => decodeURIComponent(link.href.slice(base.length))
   assert.deepEqual([...menu.querySelectorAll('a')].map(target).sort(), pages, file)
   assert.deepEqual([...menu.querySelectorAll('[aria-current="page"]')].map(target), [file])
   for (const group of menu.querySelectorAll('details')) {
@@ -43,26 +49,38 @@ function checkNavigation(document, file) {
 }
 
 for (const file of ['index.html', ...pages]) {
-  const { document } = new JSDOM(read(file), { url: base + file }).window
-  if (file !== 'index.html') checkNavigation(document, file)
+  const { document } = new JSDOM(read(file), { url: base + encodePath(file) }).window
+  if (file !== 'index.html') {
+    checkNavigation(document, file)
+    const source = document.querySelector('header a[data-source]')
+    assert.equal(source?.dataset.source, sources.get(file), file + ' Source')
+    assert.equal(source.href, sourceURL(sources.get(file)), file + ' Source')
+  }
   documents.set(file, new Set([...document.querySelectorAll('[id]')].map((node) => node.id)))
   for (const node of document.querySelectorAll(
-    'a[href], img, script[src], link[rel="stylesheet"]',
+    '[data-source], a[href], img, script[src], link[rel="stylesheet"]',
   )) {
     const url = new URL(node.href || node.src)
     if (url.hostname === 'example.org') {
       assert(url.href.startsWith(base), file + ' escapes prefix ' + url)
-      links.push({
-        file,
-        path: url.pathname.slice(new URL(base).pathname.length).replace(/(^|\/)$/, '$1index.html'),
-        anchor: decodeURIComponent(url.hash.slice(1)),
-      })
+      const path = decodeURIComponent(url.href.slice(base.length).split(/[?#]/, 1)[0]).replace(
+        /(^|\/)$/,
+        '$1index.html',
+      )
+      // Storybook handles its own fragments in the browser.
+      const anchor = path === 'storybook/index.html' ? '' : decodeURIComponent(url.hash.slice(1))
+      links.push({ file, path, anchor })
     }
-    const source = url.href.match(
-      /^https:\/\/github.com\/bwoester\/cold-frontier\/(?:blob|tree)\/main\/([^#?]+)/,
-    )
-    if (source && !existsSync('../' + decodeURIComponent(source[1])))
-      console.warn(file, 'Missing repository target', source[1])
+    if (node.hasAttribute('data-source')) {
+      assert.equal(url.href.split(/[?#]/, 1)[0], sourceURL(node.dataset.source), file + ' → ' + url)
+      references++
+    } else if (url.href.startsWith(repo + '/')) {
+      // Only explicit historical references may bypass checkout validation.
+      const path = url.pathname.slice(new URL(repo).pathname.length)
+      if (/^\/(blob|tree)\//.test(path))
+        assert.match(path, /^\/(blob|tree)\/[a-f0-9]{7,40}(\/|$)/, file + ' → ' + url)
+    }
+    assert(!published.test(url.href), file + ' → ' + url)
   }
 }
 for (const { file, path, anchor } of links) {
@@ -73,7 +91,9 @@ for (const { file, path, anchor } of links) {
 }
 assert(JSON.parse(read('storybook/index.json')).entries['kolonie-holocard--frosthafen'])
 assert(read('storybook/iframe.html').includes('<html'))
-console.log('Checked', documents.size, 'pages and', links.length, 'local references')
+console.log(
+  `Checked ${documents.size} pages, ${links.length} local references and ${references} source links under ${base}`,
+)
 
 for (const name of readdirSync('public')) {
   assert(!existsSync(root + 'storybook/' + name), 'Unexpected app asset: ' + name)
