@@ -9,8 +9,10 @@ export interface Deposit {
 export function mining({ initial, floor, density, rated }: Deposit, additions: number[]) {
   const events = [...additions].sort((a, b) => a - b)
   const dailyYield = 24 * rated * density
-  // Invert ADR 0005 once, measuring supported capacity in mine-days.
-  const toFloor = (initial * (initial - floor)) / (floor * dailyYield)
+  // Teaching model: half the reserve means half the starting yield, down to the floor.
+  // Proportional depletion gives exponential decay in the combined operating time.
+  const decay = dailyYield / initial
+  const toFloor = Math.log(initial / floor) / decay
   let floorDay = toFloor
   let starts = 0
   for (const [index, day] of events.entries()) {
@@ -30,8 +32,8 @@ export function mining({ initial, floor, density, rated }: Deposit, additions: n
       count++
     }
     const atFloor = day >= floorDay
-    const reserve = atFloor ? floor : initial / (1 + (dailyYield * mineDays) / initial)
-    const fraction = density * (reserve / initial) ** 2
+    const reserve = atFloor ? floor : initial * Math.exp(-decay * mineDays)
+    const fraction = density * (reserve / initial)
     const perMine = rated * fraction
     const gross = initial - reserve + Math.max(0, mineDays - toFloor) * 24 * perMine
     return {

@@ -29,7 +29,7 @@ try {
   await expect(plain).toHaveURL(site + 'docs/architecture/index.html')
   await plain.goto(article + '#worked-comparison')
   await expect(plain.locator('#worked-comparison')).toBeInViewport()
-  await expect(plain.getByText('74,250', { exact: true })).toBeVisible()
+  await expect(plain.getByText(/A’s single mine now beats all three/)).toBeVisible()
   await plain.close()
 
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
@@ -131,12 +131,16 @@ try {
     await expect(lab).toBeInViewport()
     const day = lab.getByRole('slider')
     await expect(day).toHaveValue('100')
-    await expect(lab.getByText(/B jumps from 9.6 to 14.4/)).toBeVisible()
+    await expect(lab.getByRole('button', { name: 'Ice density' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(lab.getByText(/B jumps from/)).toBeVisible()
     await lab.screenshot({ path: `test-results/site/expansion-${width}.png` })
     await day.press('ArrowLeft')
     await expect(day).toHaveValue('99')
     await expect(lab.getByText(/B · 2 mines/)).toBeVisible()
-    for (const label of ['Per mine', 'Gross extracted', 'Ice density']) {
+    for (const label of ['Total rate', 'Per mine', 'Gross extracted', 'Ice density']) {
       const button = lab.getByRole('button', { name: label })
       if (mobile) await button.tap()
       else await button.press('Enter')
@@ -144,7 +148,7 @@ try {
       await expect(day).toHaveValue('99')
     }
     await lab.getByRole('button', { name: /B floor/ }).click()
-    await expect(day).toHaveValue('150')
+    await expect(lab.getByText('4,500', { exact: true })).toBeVisible()
     await expect(lab.getByText(/reached the floor/)).toBeVisible()
     await lab.locator('summary').press('Enter')
     await lab.getByText('+ Add mine').click()
@@ -158,7 +162,7 @@ try {
     await lab.getByRole('button', { name: 'Reset' }).press('Enter')
     await expect(lab.getByRole('spinbutton', { name: /Mine 2/ })).toHaveValue('50')
     await expect(lab.getByLabel('Rated ice/h')).toHaveValue('100')
-    await expect(lab.getByLabel('Floor reserve')).toHaveValue('18000')
+    await expect(lab.getByLabel('Floor reserve')).toHaveValue('4500')
     await expect(day).toHaveValue('100')
     await lab.locator('summary').click()
     await lab.getByRole('combobox').selectOption({ label: 'Second mine on day 50' })

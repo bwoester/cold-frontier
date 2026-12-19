@@ -48,16 +48,13 @@ The Markdown comparison stays visible without JavaScript. The site build uses
 Vite with only the Vue plugin and no public directory. Storybook is a separate
 consumer of [the component](../src/explainers/economy/).
 
-When [ADR 0005](../../doc/architecture/adr/0005-quadratic-deposit-density.md),
-`Deposit.extract` or [the scenarios](../../doc/game-design/scenarios/deposit-extraction.feature)
-change, compare the inputs, crossings and gross quantities in
-[the mining tests](../src/explainers/economy/__tests__/mining.spec.ts) with the
-original scenarios. Run `npm run test:unit -- --run` here and
-`bash gradlew :economy-core:check` at the repository root with JDK 25.
-The two suites independently check the same mining examples. They do not
-synchronize fixtures automatically. Recheck the worked numbers and presets
-separately. The explainer uses floating-point arithmetic for display and
-does not settle stock or order events.
+Follow the [explainer conventions](../../doc/README.md#conventions).
+This example uses the [earlier proportional curve](../../doc/game-design/continuous-ice-extraction.md)
+with a positive floor to illustrate the trade-off between immediate output and
+later yield. Run `npm run test:unit -- --run` here to check those effects in
+[the mining tests](../src/explainers/economy/__tests__/mining.spec.ts).
+When changing the example, compare the default chart with the Markdown rows
+and refresh the reference captures from `test-results/site/`.
 
 ## Search
 

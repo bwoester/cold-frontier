@@ -6,14 +6,13 @@ const one = mining(startingPlanet, [])
 const second = mining(startingPlanet, [50])
 const steps = mining(startingPlanet, [50, 100])
 
-describe('starting planets with illustrative capacity and reserves', () => {
-  it('applies density once, then follows the reciprocal reserve law', () => {
+describe('what changes when a player adds ice mines', () => {
+  it('starts identical planets at 30% density and applies it once', () => {
     expect(one.at(0)).toMatchObject({ density: 30, perMine: 30, total: 30, gross: 0 })
-    expect(one.at(100)).toMatchObject({ reserve: 36000, density: 7.5, total: 7.5, gross: 36000 })
-    expect(one.floorDay).toBe(300)
+    expect(steps.at(49)).toEqual(one.at(49))
   })
 
-  it('preserves reserve, density and gross across both activations', () => {
+  it('raises total output without an instant loss of density or work', () => {
     for (const [day, prior] of [
       [50, one],
       [100, second],
@@ -26,31 +25,56 @@ describe('starting planets with illustrative capacity and reserves', () => {
         total: before.perMine * (before.count + 1),
       })
     }
-    expect(steps.at(100).total).toBeCloseTo(14.4)
-    expect(steps.at(100).gross).toBe(43200)
   })
 
-  it('can temporarily trail one mine after expanding', () => {
-    expect(second.floorDay).toBe(175)
-    expect(second.at(175).total).toBe(3.75)
-    expect(second.at(175).total).toBeLessThan(one.at(175).total)
-    expect(second.at(200).total).toBeGreaterThan(one.at(200).total)
+  it('ties density to ice removed, regardless of how many mines did the work', () => {
+    // One mine for 50 days, then two for 25 days, equals one for 100 days.
+    expect(second.at(75).gross).toBeCloseTo(one.at(100).gross)
+    expect(second.at(75).density).toBeCloseTo(one.at(100).density)
+    expect(one.at(100).density).toBeLessThan(one.at(75).density)
   })
 
-  it('splits inside an interval and continues even through later activations', () => {
-    expect(steps.floorDay).toBe(150)
-    expect(steps.at(150)).toMatchObject({ reserve: 18000, density: 1.875, gross: 54000 })
-    expect(steps.at(300)).toMatchObject({ reserve: 18000, total: 5.625, gross: 74250 })
-    const extra = mining(startingPlanet, [200, 50, 100, 200])
-    expect(extra.at(200).gross).toBe(steps.at(200).gross)
-    expect(extra.at(201).gross).toBe(steps.at(200).gross + 5 * 24 * 1.875)
+  it('depletes the shared deposit faster and reduces later yield per mine', () => {
+    for (const [slower, faster] of [
+      [one, second],
+      [second, steps],
+    ] as const) {
+      expect(faster.at(120).gross).toBeGreaterThan(slower.at(120).gross)
+      expect(faster.at(120).density).toBeLessThan(slower.at(120).density)
+      expect(faster.at(120).perMine).toBeLessThan(slower.at(120).perMine)
+      expect(faster.floorDay).toBeLessThan(slower.floorDay)
+    }
   })
 
-  it('handles a fractional crossing and a mine starting exactly on the floor', () => {
-    const plan = mining(startingPlanet, [51, 175.5])
-    expect(plan.floorDay).toBe(175.5)
-    expect(plan.at(175.5)).toMatchObject({ reserve: 18000, gross: 54000, total: 5.625 })
-    expect(plan.at(176).gross).toBe(54000 + 12 * 5.625)
+  it('shows a temporary hourly disadvantage despite a cumulative lead', () => {
+    for (const [plan, day] of [
+      [steps, 150],
+      [second, 175],
+    ] as const) {
+      expect(plan.at(100).total).toBeGreaterThan(one.at(100).total)
+      expect(plan.at(day).total).toBeLessThan(one.at(day).total)
+      expect(plan.at(day).gross).toBeGreaterThan(one.at(day).gross)
+      expect(plan.at(210).total).toBeGreaterThan(one.at(210).total)
+    }
+  })
+
+  it('keeps producing at a steady positive rate once the reserve stops shrinking', () => {
+    const floor = steps.at(steps.floorDay)
+    expect(floor.reserve).toBe(startingPlanet.floor)
+    expect(floor.gross).toBe(startingPlanet.initial - startingPlanet.floor)
+    expect(floor.perMine).toBeGreaterThan(0)
+    const later = steps.at(steps.floorDay + 10)
+    expect(later.reserve).toBe(floor.reserve)
+    expect(later.density).toBe(floor.density)
+    expect(later.gross).toBeCloseTo(floor.gross + 10 * 24 * floor.total)
+  })
+
+  it('adds mines at and after the floor without draining the reserve', () => {
+    const day = second.floorDay
+    const plan = mining(startingPlanet, [day + 1, 50, day, day + 1])
+    expect(plan.at(day).gross).toBeCloseTo(second.at(day).gross)
+    expect(plan.at(day + 2).reserve).toBe(startingPlanet.floor)
+    expect(plan.at(day + 2).total).toBeCloseTo(5 * second.at(day).perMine)
   })
 
   it.each(presets)('keeps $title independent of chart resolution', ({ events }) => {
@@ -61,32 +85,5 @@ describe('starting planets with illustrative capacity and reserves', () => {
     expect(coarse.at(-1)).toEqual(plan.at(days))
     expect(coarse).toContainEqual(plan.at(plan.floorDay))
     for (const day of events) expect(coarse.filter((p) => p.day === day)).toHaveLength(2)
-  })
-})
-
-// Mining quantities only. The Java scenarios cover settlement, overflow, orders and restore.
-describe('deposit-extraction.feature', () => {
-  const fixture = { initial: 4, floor: 5 / 2, density: 1, rated: 16 }
-  const seconds = (value: number) => value / 86400
-
-  it('earns the first unit at 10/99 hours for the water operation', () => {
-    const plan = mining({ initial: 100, floor: 20, density: 1, rated: 10 }, [])
-    expect(plan.at(10 / 99 / 24).gross).toBeCloseTo(1, 10)
-    expect(plan.at(seconds(425)).reserve).toBeCloseTo((100 * 36000) / 36425, 10)
-  })
-
-  it('reaches the floor at minute 9 regardless of storage', () => {
-    const plan = mining(fixture, [])
-    expect(plan.floorDay).toBeCloseTo(seconds(540), 12)
-    expect(plan.at(seconds(1800))).toMatchObject({ reserve: 5 / 2, gross: 3 + 11 / 16 })
-  })
-
-  it('doubles capacity at second 300, crosses the floor and earns two whole ice plus a third', () => {
-    const plan = mining(fixture, [seconds(300)])
-    expect(plan.at(seconds(300)).gross).toBeCloseTo(1, 12)
-    expect(plan.floorDay).toBeCloseTo(seconds(420), 12)
-    expect(plan.at(seconds(564)).gross).toBeCloseTo(2, 12)
-    expect(plan.at(seconds(660)).reserve).toBe(5 / 2)
-    expect(plan.at(seconds(660)).gross).toBeCloseTo(2 + 1 / 3, 12)
   })
 })

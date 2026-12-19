@@ -10,7 +10,7 @@ const measures = {
   density: 'Ice density',
   gross: 'Gross extracted',
 } as const
-const metric = ref<keyof typeof measures>('total')
+const metric = ref<keyof typeof measures>('density')
 const preset = ref(2)
 const planet = ref({ ...startingPlanet })
 const additions = ref<number[]>([])
@@ -20,7 +20,7 @@ function reset() {
   additions.value = [...example.events]
   day.value = example.day
   planet.value = { ...startingPlanet }
-  metric.value = 'total'
+  metric.value = example.metric
 }
 reset()
 
@@ -63,7 +63,7 @@ const insight = computed(() => {
   const messages = []
   if (now.count > prior.count) {
     messages.push(
-      `B jumps from ${format(prior.total)} to ${format(now.total)} ice/h. Each new mine adds ${format(now.perMine)} ice/h at the current density.`,
+      `B jumps from ${format(prior.total)} to ${format(now.total)} ice/h. The new capacity adds output immediately. Density stays the same at that instant.`,
     )
   } else if (now.count === 1) {
     messages.push(
@@ -72,17 +72,15 @@ const insight = computed(() => {
   }
   if (now.perMine < first.value.perMine) {
     messages.push(
-      'B’s mines depleted their shared deposit faster. Each now yields less than A’s mine.',
+      'B drew more ice from its deposit, so density fell faster. Each mine now yields less than A’s mine.',
     )
   }
   if (now.total < first.value.total) {
-    messages.push(
-      'Even together they trail A for now. As A’s density falls, B will pull ahead again.',
-    )
+    messages.push('Even together they trail A per hour, though B has extracted more ice overall.')
   }
   if (now.atFloor) {
     messages.push(
-      `${first.value.atFloor ? 'Both planets have' : 'B has'} reached the floor. Each mine still produces ${format(now.perMine)} ice/h because the floor fixes density and stops further reserve loss.`,
+      `${first.value.atFloor ? 'Both planets have' : 'B has'} reached the floor. Density stops falling, so each supplied mine keeps producing ${format(now.perMine)} ice/h.`,
     )
   }
   return messages.join(' ')
@@ -95,6 +93,10 @@ const insight = computed(() => {
       <strong>Ice mining</strong>
       <span>{{ edited ? 'Custom exploration' : 'Illustrative plan' }}</span>
     </div>
+    <p class="note">
+      These simplified curves illustrate the effect of mining. Actual game yields and dates may
+      differ.
+    </p>
     <div class="controls">
       <select v-model="preset" aria-label="Expansion preset for planet B" @change="reset">
         <option v-for="(plan, i) in presets" :key="plan.title" :value="i">{{ plan.title }}</option>
