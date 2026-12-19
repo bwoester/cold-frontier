@@ -4,7 +4,33 @@ type: balancing-exploration
 ---
 # Resource Extraction Over a Round: Scenarios and Extreme Cases
 
-**Balancing goal.** Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. Numeric targets and production values remain open.
+**Balancing goal.** Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. The timing targets and mine capacities remain open.
+
+## Stepwise Ice Mining
+
+What happens when a third mine starts on day 100? Compare planet A’s single mine with planet B’s expansion. Each planet has its own deposit shared by all its mines.
+
+**Accepted rules.** [Starting planets](economy.md#declining-yield-and-time-as-a-resource) begin at 30% ice density. With original deposit S and remaining reserve R, density is `30% × (R/S)²` until the [minimum](economy.md#minimum-yield-and-survival-during-absence). At that point the reserve stops shrinking and supplied mines keep producing. See [ADR 0005](../architecture/adr/0005-quadratic-deposit-density.md) and the [executable scenarios](scenarios/deposit-extraction.feature), which use independent test values.
+
+**Illustrative assumptions.** Start each planet with 72,000 ice and set the floor reserve to 18,000. The minimum density is then `30% × (18,000/72,000)² = 1.875%`. Each mine is rated at 100 ice/h at full density, so its initial output is `100 × 30% = 30 ice/h`. The 365 days are a viewing window. These values and schedules are examples. Edits explore alternatives on both planets with only B’s schedule changing.
+
+### Worked comparison
+
+B adds one fully supplied mine on day 50 and another on day 100. Read each row just after any activation. Rates are in ice/h. Gross extraction includes unfinished fractions before stock credits, consumption or overflow.
+
+| Day | A total | B mines | B density | B per mine | B total | B gross ice |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 30 | 1 | 30% | 30 | 30 | 0 |
+| 50 | 13.333 | 2 | 13.333% | 13.333 | 26.667 | 24,000 |
+| 100 | 7.5 | 3 | 4.8% | 4.8 | 14.4 | 43,200 |
+| 150 | 4.8 | 3 | 1.875% | 1.875 | 5.625 | 54,000 |
+| 300 | 1.875 | 3 | 1.875% | 1.875 | 5.625 | 74,250 |
+
+On day 100, B has used 50 days of one mine and 50 days of two. At 150 mine-days its reserve is `72,000 / (1 + 150/100) = 28,800` ice. The third mine immediately raises output from 9.6 to 14.4 ice/h without changing the reserve. B reaches the floor on day 150, A on day 300. B’s cumulative output can exceed the original deposit because production continues at the floor.
+
+**Try just the second mine.** By day 175, B reaches the floor at 3.75 ice/h combined. A still earns about 3.967 ice/h from one mine. B depleted its richer layers faster. A’s rate keeps falling and soon drops below B’s steady output. The example assumes continuous supply and excludes construction, shutdowns, restarts, upkeep and storage constraints.
+
+## Historical proportional model
 
 The charts below use the [historical proportional model](continuous-ice-extraction.md) to explore the effect of different expansion paths and deposit sizes. Apply these scenarios to the [accepted quadratic model](../architecture/adr/0005-quadratic-deposit-density.md) when balancing production values. The charts model extraction only and make no prediction about actual player behavior.
 

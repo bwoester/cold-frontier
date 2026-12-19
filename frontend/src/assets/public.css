@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../explainers";
 
 @theme {
   --color-primary: oklch(0.59 0.2223 268.91);
