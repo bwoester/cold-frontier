@@ -40,6 +40,10 @@ flowchart TD
 
 With A, even a mill with ample iron can speed up as the deposit depletes. Its completion time depends on how power is redistributed throughout the interval. With B, removing the dashed dependency leaves the depletion calculation from ADR 0005 intact. A later shortage of iron can still affect the mill.
 
+### What the core must guarantee
+
+Only extraction may debit a planetary deposit. Its energy request is a function of work and a fixed coefficient. Neither current density nor instantaneous yield may feed back into the allocation of that work within a stable interval, including through another consumer or supplier. Otherwise the simplification above would fail even with B. See the [proposed enforcement in the core](../economy-core.md#enforcing-the-extraction-boundary) for the distinction between forbidden feedback and a later stock event.
+
 ## Why this matters for shared supply
 
 An independent generator supplies 100 energy/h. The energy store is empty and has positive capacity. An iron mine can perform 80 work units/h and a funded steel mill requests 60 energy/h at full speed. Assume e = 1 in each option, ample iron, equal relative utilization and no other constraint.
@@ -71,6 +75,14 @@ Let Δt be the duration in hours before another consequential boundary. Assume c
 For example, start with S = R_start = 100, d₀ = 1 and floor reserve 20. At P = 10 and e = 1, ten hours of uninterrupted work consume 100 energy and extract 50 units. The instantaneous yield falls from 10 to 2.5 units/h. Multiplying opening yield by elapsed time would incorrectly predict 100 units.
 
 At the floor, split the calculation and apply floor yield to the remaining work. Supply changes, new bills, storage limits and material shortages can still require earlier settlement. This decision removes one continuous coupling. It establishes neither a general batching algorithm nor a measured speedup.
+
+### Why the remaining feedback is tractable
+
+Extraction reduces the reserve, which lowers density and hence the next extraction rate. Above the floor, `dR/dt = −P × d₀ × R² / S²`. Taking the reciprocal gives `d(1/R)/dt = P × d₀ / S²`. The right side no longer contains R. Over two consecutive intervals the increments in 1/R simply add, so using total work H₁ + H₂ gives the same reserve as two separate advances. This holds even for different supported rates if the work in each interval is known.
+
+In the preceding example the mine reaches reserve 20 after 400 work units (40 hours). Over 14 days at 10 work units/h, it extracts 80 units before the floor and 2,960 × 0.04 = 118.4 units afterwards. The final reserve is 20 and gross output is 198.4. A direct calculation needs one floor split. The same reserve and gross output must result from 336 hourly advances.
+
+[Deposit](../../../economy-core/src/main/java/de/bwoester/coldfrontier/economycore/production/Deposit.java) already implements the direct and inverse calculations. The inverse gives the work needed for a target yield. If the next whole unit can start a waiting recipe, the simulation must account for that event before assuming the same allocation for the rest of the period.
 
 ### Exact arithmetic at a boundary
 

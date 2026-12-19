@@ -43,7 +43,18 @@ Separate definitions from state; supply immutable reusable catalogs, initially J
 
 The examples illustrate the contract. The simulation dispatches on the declared kind. A building name, energy input or resource settlement type cannot select a calculation. Reject an unclassified cost or an extraction entry specifying a fixed output ratio. Preserve different work costs when pooling capacity. For example, 10 supported work units at cost 1 and 20 at cost 2 consume 50 energy, while the shared deposit sees 30 units of work.
 
-A future balancing tool could flag a mine configured with the wrong rule or a resource cycle unsupported by the core. These are catalog checks. They do not select runtime behavior. The allowed combinations of producer and service entries remain a separate game-design decision. [ADR 0006](adr/0006-mining-energy.md) · [#142](https://github.com/bwoester/cold-frontier/issues/142)
+The allowed combinations of producer and service entries remain a separate game-design decision. [ADR 0006](adr/0006-mining-energy.md) · [#142](https://github.com/bwoester/cold-frontier/issues/142)
+
+### Enforcing the extraction boundary
+
+**Proposed for #142.** The current core separates [recipes](../../economy-core/src/main/java/de/bwoester/coldfrontier/economycore/production/Recipe.java) and [extraction](../../economy-core/src/main/java/de/bwoester/coldfrontier/economycore/production/Extraction.java). Extend this separation to powered mining. The following checks belong to the core even if the balancing editor performs the same checks earlier.
+
+1. **Separate access to deposits from access to stock.** A conversion can only spend colony goods in fixed proportions. Only an extraction entry can reference a deposit and contribute work to its depletion. It declares rated capacity and either no work cost or a constant cost per work unit. Exclude output-priced costs, variable coefficients and generic callbacks on deposit state. A recycling recipe may produce iron from scrap without touching the iron deposit. An output ID alone cannot identify mining.
+2. **Check the supported combinations.** For a first version restrict mining power to stored energy and independent constant supply between events. Keep variable deposit flows out of continuous claims that could affect allocation, including through services or other recipes. Reject unsupported combinations before advancing, with the affected definitions and dependency. An acyclic chain can still carry a variable rate. A cycle check alone is insufficient.
+3. **Protect every entry point.** Validate definitions together before use. Opening, restoration, activation and capacity changes must use those definitions and respect the same restrictions. Reject incompatible inputs before committing state. Never silently reinterpret a conversion as extraction or run an unsupported case with a constant rate.
+4. **Separate allocation from yield.** Allocate work using eligible capacities, fixed cost coefficients and available budgets. Pass the resulting work to the deposit calculation. A discrete credit that funds a consumer is an event where allocation may change. Do not silently extend the previous allocation beyond it.
+
+**Counterexample.** A mine consuming one energy per work unit follows B. If its variable continuous output directly fuels the generator supplying that same energy, depletion can still change the mine's work rate. The proposed first version rejects this configuration. A mine supplying discrete iron to a mill through stock remains possible under the existing funding and phase rules.
 
 ### Serialization
 
