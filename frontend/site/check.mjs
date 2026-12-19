@@ -8,8 +8,43 @@ const base = 'https://example.org/cold-frontier/pr/123/'
 const read = (path) => readFileSync(root + path, 'utf8')
 const documents = new Map()
 const links = []
-for (const file of ['index.html', ...globSync('docs/**/*.html', { cwd: root })]) {
+const pages = globSync('docs/**/*.html', { cwd: root }).sort()
+
+function checkNavigation(document, file) {
+  const menu = document.querySelector('.documents nav')
+  const target = (link) => link.href.slice(base.length)
+  assert.deepEqual([...menu.querySelectorAll('a')].map(target).sort(), pages, file)
+  assert.deepEqual([...menu.querySelectorAll('[aria-current="page"]')].map(target), [file])
+  for (const group of menu.querySelectorAll('details')) {
+    assert.equal(group.open, !!group.querySelector('[aria-current]'), file)
+  }
+  for (const level of [menu, ...menu.querySelectorAll('div')]) {
+    const items = [...level.children]
+    if (level === menu) assert.equal(target(items.shift()), 'docs/index.html')
+    const label = (item) => (item.querySelector('summary') || item).textContent
+    const sorted = items.toSorted(
+      (a, b) =>
+        Number(b.matches('details')) - Number(a.matches('details')) ||
+        label(a).localeCompare(label(b), 'en'),
+    )
+    assert(
+      items.every((item, i) => item === sorted[i]),
+      file + ' navigation order',
+    )
+  }
+  assert.deepEqual(
+    [...document.querySelectorAll('aside a[href^="#"]')].map((a) => [
+      a.className,
+      a.getAttribute('href'),
+    ]),
+    [...document.querySelectorAll('article h2, article h3')].map((h) => [h.localName, '#' + h.id]),
+    file,
+  )
+}
+
+for (const file of ['index.html', ...pages]) {
   const { document } = new JSDOM(read(file), { url: base + file }).window
+  if (file !== 'index.html') checkNavigation(document, file)
   documents.set(file, new Set([...document.querySelectorAll('[id]')].map((node) => node.id)))
   for (const node of document.querySelectorAll(
     'a[href], img, script[src], link[rel="stylesheet"]',

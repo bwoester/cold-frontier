@@ -42,6 +42,7 @@ try {
   for (const width of [1366, 390]) {
     const page = await browser.newPage({
       baseURL: server.resolvedUrls.local[0],
+      hasTouch: width === 390,
       viewport: { width, height: width === 390 ? 844 : 900 },
     })
     page.setDefaultTimeout(12000)
@@ -56,9 +57,57 @@ try {
       if (r.failure().errorText !== 'net::ERR_ABORTED') errors.push(r.url())
     })
     async function capture(name) {
+      await page.mouse.move(0, 0)
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
       await page.screenshot({ path: `test-results/site/${name}-${width}.png` })
     }
+    const mobile = width === 390
+    const menu = page.locator('.documents')
+    const active = menu.locator('[aria-current="page"]')
+    const architecture = menu.getByRole('link', { name: 'Architecture', exact: true })
+    const toggle = architecture.locator('..')
+    const adr = 'docs/architecture/adr/0005-quadratic-deposit-density.html'
+    await page.goto(adr)
+    for (const reload of [false, true]) {
+      if (reload) await page.reload()
+      if (mobile) await menu.locator(':scope > summary').tap()
+      await expect(active).toHaveText(/ADR 0005/)
+      await expect(active).toBeInViewport()
+      await expect(menu.locator('details[open] > summary')).toHaveText([
+        'Architecture',
+        'Architecture decision records',
+      ])
+    }
+    await page.evaluate(() => document.fonts.ready)
+    await capture('navigation')
+    if (mobile) await toggle.tap({ position: { x: 16, y: 20 } })
+    else await toggle.press('Space')
+    await expect(active).toBeHidden()
+    expect(page.url()).toContain(adr)
+    if (mobile) await architecture.tap()
+    else {
+      await page.keyboard.press('Tab')
+      await expect(architecture).toBeFocused()
+      await page.keyboard.press('Enter')
+    }
+    await expect(page).toHaveURL(/docs\/architecture\/index.html$/)
+    await expect(active).toHaveText('Architecture')
+    if (mobile) await menu.locator(':scope > summary').tap()
+    const game = menu.locator('summary').filter({ hasText: /^game-design$/ })
+    await expect(game.locator('a')).toHaveCount(0)
+    await game.click()
+    await menu.getByRole('link', { name: 'Game Mechanics Overview' }).click()
+    await expect(page).toHaveURL(/docs\/game-design\/overview.html$/)
+    await page.goto('docs/game-design/economy.html')
+    if (mobile) await page.getByText('On this page', { exact: true }).tap()
+    const indent = (level) =>
+      page
+        .locator('aside .' + level)
+        .first()
+        .evaluate((a) => parseFloat(getComputedStyle(a).paddingLeft))
+    expect(await indent('h3')).toBeGreaterThan(await indent('h2'))
+    await capture('sections')
+
     await page.goto('./')
     await capture('home')
     await page.getByRole('link', { name: /Documentation/ }).click()
