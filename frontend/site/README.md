@@ -33,10 +33,30 @@ Run `npm run test:site` or `npm run test:site -- /cold-frontier/pr/123/`.
 Each starts a temporary server on port 4190 and saves desktop and mobile captures
 in `test-results/site/`. The same output works at any directory prefix with a trailing slash.
 
+## Search
+
+Use **Search docs** on any article. Type a term such as `waterworks`, then
+Tab to a result and press Enter, or tap the title. Clear returns to the
+current article. Search requires JavaScript. The document tree, section
+links and article text remain available without it.
+
+Both build commands run Pagefind after rendering. Each build replaces
+`dist/site/docs/`, including the entire `pagefind/` directory. After adding,
+moving or deleting a page, run `npm run build:docs` and reload the preview.
+No separate indexing command, service or CDN is needed.
+
+Pagefind reads rendered articles and uses their display titles. Navigation,
+page controls, front matter and Mermaid source are excluded. The bundled UI
+locates assets relative to its own script and opens results relative to the
+docs root. When upgrading Pagefind, review its generated filenames against
+the allowlist in [check.mjs](check.mjs) and run both browser checks above
+against one build.
+
 ## Publication boundary
 
 Only `frontend/dist/site/` is deployed. It contains the hub, rendered Markdown
-from `doc/`, referenced images, CSS, Mermaid and the static Storybook catalogue
+from `doc/`, referenced images, CSS, Mermaid, the Pagefind index and UI,
+and the static Storybook catalogue
 including its story index, mock data and bundled component code. Storybook 11
 also ships static JSON for Controls and story examples under
 `services/core/{docgen,story-docs}/`. These files can contain relative paths,

@@ -16,6 +16,18 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const errors = []
 mkdirSync('test-results/site', { recursive: true })
 try {
+  const site = server.resolvedUrls.local[0]
+  const adr = 'docs/architecture/adr/0005-quadratic-deposit-density.html'
+  const plain = await browser.newPage({
+    baseURL: site,
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  })
+  await plain.goto(adr)
+  await plain.locator('.documents').getByRole('link', { name: 'Architecture', exact: true }).click()
+  await expect(plain).toHaveURL(site + 'docs/architecture/index.html')
+  await plain.close()
+
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
   for (const doc of [
     'resource-model-study',
@@ -68,7 +80,48 @@ try {
     const active = menu.locator('[aria-current="page"]')
     const architecture = menu.getByRole('link', { name: 'Architecture', exact: true })
     const toggle = architecture.locator('..')
-    const adr = 'docs/architecture/adr/0005-quadratic-deposit-density.html'
+    const search = page.getByRole('search')
+    const input = search.getByRole('textbox', { name: 'Search docs' })
+    const economy = 'docs/game-design/economy.html'
+    const localOnly = (request) => {
+      if (!request.url().startsWith(site)) errors.push(request.url())
+    }
+    page.on('request', localOnly)
+    await page.goto(adr)
+    for (const [query, title, path] of [
+      ['waterworks', 'Planetary Economy', economy],
+      ['quadratic density', 'ADR 0005 — Quadratic density for mineable deposits', adr],
+    ]) {
+      if (mobile) await input.tap()
+      else {
+        await page.locator('header a[data-source]').press('Tab')
+        await expect(input).toBeFocused()
+      }
+      await page.keyboard.type(query)
+      const hit = search.getByRole('link', { name: title, exact: true })
+      await expect(hit).toBeVisible()
+      await expect(hit).toHaveJSProperty('href', site + path)
+      if (query === 'waterworks') await capture('search')
+      if (mobile) await hit.tap()
+      else {
+        // Tab through Clear and any preceding hits without assuming result order.
+        const stops = await search.locator('button, a').count()
+        for (let i = 0; i < stops && !(await hit.evaluate((a) => a.matches(':focus'))); i++)
+          await page.keyboard.press('Tab')
+        await expect(hit).toBeFocused()
+        await page.keyboard.press('Enter')
+      }
+      await expect(page).toHaveURL(site + path)
+      await page.reload()
+      await expect(page.locator('article h1').first()).toContainText(title)
+    }
+    for (const query of ['zzznomatchxyz', '"All documents"', '"Back to top"']) {
+      await input.fill(query)
+      await expect(search.getByText('No results for ' + query, { exact: true })).toBeVisible()
+      await expect(search.getByRole('link')).toHaveCount(0)
+    }
+    await capture('empty')
+    page.off('request', localOnly)
     await page.goto(adr)
     for (const reload of [false, true]) {
       if (reload) await page.reload()
@@ -117,7 +170,6 @@ try {
       'href',
       `${repo}/blob/${revision}/doc/game-design/game-design.canvas`,
     )
-    const site = server.resolvedUrls.local[0]
     await expect(
       page.locator('article').getByText('project hub', { exact: true }),
     ).toHaveJSProperty('href', site)
