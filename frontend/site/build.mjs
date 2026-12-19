@@ -1,5 +1,5 @@
 import { copyFileSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path/posix'
+import { basename, dirname, join, relative } from 'node:path/posix'
 import MarkdownIt from 'markdown-it'
 import GithubSlugger, { slug } from 'github-slugger'
 import { katex } from '@mdit/plugin-katex'
@@ -57,27 +57,72 @@ md.renderer.rules.fence = (tokens, i, ...args) =>
     ? '<pre class="mermaid">' + escape(tokens[i].content) + '</pre>'
     : fence(tokens, i, ...args)
 
+function directory(title, path) {
+  return { title, path, groups: new Map(), pages: [] }
+}
+const tree = directory('doc', '')
 const entries = pages.map((file) => {
-  const source = read(join(docs, file))
-  const title = source.match(/^# (.+)$/m)?.[1] || file
-  return { file, source, title: escape(title) }
-})
-
-for (const { file, source, title } of entries) {
   const dir = dirname(file)
-  const root = relative(dir, '.') || '.'
+  const source = read(join(docs, file))
   const front = source.match(/^---\n([\s\S]*?)\n---\n/)
   const body = source.slice(front?.[0].length || 0)
   const tokens = md.parse(wikiLinks(body, dir), {})
+  const h1 = tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h1')
+  const overview = basename(file) === 'README.md'
+  const fallback = overview ? basename(join(docs, dir)) : basename(file)
+  const title = h1 < 0 ? fallback : headingText(tokens[h1 + 1])
+  const page = { file, title, tokens, front }
+
+  let group = tree
+  for (const name of file.split('/').slice(0, -1)) {
+    if (!group.groups.has(name)) group.groups.set(name, directory(name, group.path + name + '/'))
+    group = group.groups.get(name)
+  }
+  if (overview) {
+    group.overview = page
+    group.title = title
+  } else group.pages.push(page)
+  return page
+})
+
+function headingText(token) {
+  return token.children.map((t) => t.content).join('')
+}
+
+const byTitle = (a, b) => a.title.localeCompare(b.title, 'en')
+function navigation(current, root) {
+  function link(page) {
+    const active = page === current ? ' aria-current="page"' : ''
+    return `<a href="${root}/${escape(route(page.file))}"${active}>${escape(page.title)}</a>`
+  }
+
+  function children(group) {
+    const groups = [...group.groups.values()].sort(byTitle)
+    return [
+      ...groups.map((child) => {
+        const open = current.file.startsWith(child.path) ? ' open' : ''
+        const label = child.overview ? link(child.overview) : escape(child.title)
+        return `<details${open}><summary>${label}</summary><div>${children(child)}</div></details>`
+      }),
+      ...group.pages.toSorted(byTitle).map(link),
+    ].join('\n')
+  }
+  return link(tree.overview) + children(tree)
+}
+
+for (const page of entries) {
+  const { file, title, front, tokens } = page
+  const dir = dirname(file)
+  const root = relative(dir, '.') || '.'
   const ids = new GithubSlugger()
   const toc = []
   for (const [i, token] of tokens.entries()) {
     if (token.type === 'heading_open') {
-      const heading = tokens[i + 1].children.map((t) => t.content).join('')
+      const heading = headingText(tokens[i + 1])
       const id = ids.slug(heading)
       token.attrSet('id', id)
       if (token.tag === 'h2' || token.tag === 'h3')
-        toc.push(`<a href="#${id}">${escape(heading)}</a>`)
+        toc.push(`<a class="${token.tag}" href="#${id}">${escape(heading)}</a>`)
     }
     for (const child of token.children || []) {
       const attr = child.type === 'image' ? 'src' : 'href'
@@ -85,26 +130,32 @@ for (const { file, source, title } of entries) {
     }
   }
   const content = md.renderer.render(tokens, md.options, {})
-  const links = entries.map(
-    (page) =>
-      `<a href="${root}/${route(page.file)}" ${page.file === file ? 'aria-current="page"' : ''}>${page.title}</a>`,
-  )
   mkdirSync(join(out, 'docs', dir), { recursive: true })
   writeFileSync(
     join(out, 'docs', route(file)),
     `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Cold Frontier</title><link rel="icon" href="data:,">
+<title>${escape(title)} · Cold Frontier</title><link rel="icon" href="data:,">
 <link rel="stylesheet" href="${root}/../site.css">
 ${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>` : ''}
 </head><body>
 <header><nav><a href="${root}/../">← Cold Frontier</a><a href="${root}/">Docs</a>
 <a href="${root}/../storybook/">Storybook</a><a href="${repo}/blob/main/doc/${file}">Source ↗</a></nav></header>
 <main class="reader"><aside>
-<details><summary>All documents</summary>${links.join('\n')}</details>
+<details open class="documents"><summary>All documents</summary><nav aria-label="Documents">${navigation(page, root)}</nav></details>
 ${toc.length ? `<details open><summary>On this page</summary>${toc.join('\n')}</details>` : ''}
 </aside>
-<script>if(matchMedia("(max-width:760px)").matches) document.querySelectorAll("details").forEach(d => d.open=false)</script>
+<script>
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = false)
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
 <article>${front ? `<small>${escape(front[1].replaceAll('\n', ' · '))}</small>` : ''}${content}
 <a href="#">↑ Back to top</a></article></main></body></html>`,
   )

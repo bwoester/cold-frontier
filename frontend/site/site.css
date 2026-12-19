@@ -155,26 +155,87 @@ header a:first-child {
 aside {
   position: sticky;
   top: 1rem;
-  max-height: 90vh;
-  overflow: auto;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
   font-size: 0.94rem;
 }
+aside > details {
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+}
+aside > details[open] {
+  min-height: min(9rem, 24svh);
+}
+aside > details:not([open]) {
+  flex-shrink: 0;
+}
+aside > details > summary {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  border-bottom: 1px solid #dbe6ef;
+}
 summary {
+  scroll-margin-top: 3rem;
   cursor: pointer;
   padding: 0.55em 0;
   font-weight: bold;
 }
 aside a {
   display: block;
-  padding: 0.35em 0.8em;
+  line-height: 1.4;
+  padding: 0.65em 0.8em;
+  scroll-margin-top: 3rem;
   border-left: 2px solid #dbe6ef;
   text-decoration: none;
 }
-aside a:hover,
-aside [aria-current] {
+aside a:hover {
   background: #ecf6ff;
   border-color: #18699e;
 }
+.documents details > div {
+  margin-left: min(1rem, 5%);
+  border-left: 1px solid #dbe6ef;
+}
+.documents nav summary {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  min-height: 2.75rem;
+}
+.documents nav summary::-webkit-details-marker {
+  display: none;
+}
+.documents nav summary::before {
+  content: '▸';
+  flex: 0 0 2.75rem;
+  text-align: center;
+  color: #405f79;
+}
+.documents details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.documents summary a {
+  flex: 1;
+  padding-inline: 0.25em;
+}
+
+aside a[aria-current] {
+  background: #d7edff;
+  color: #093d68;
+  font-weight: bold;
+  border-color: #065da0;
+}
+aside .h3 {
+  padding-left: 2em;
+}
+aside :focus-visible {
+  outline-offset: -3px;
+}
+
 article {
   max-width: 78ch;
   min-width: 0;
@@ -244,7 +305,7 @@ img {
   }
   aside {
     position: static;
-    max-height: 35vh;
+    max-height: 66svh;
     margin-bottom: 1rem;
   }
   .hub p {
