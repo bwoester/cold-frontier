@@ -2,6 +2,10 @@
 
 This documentation is a **working model that evolves with the project**. It does not constitute a finished requirements specification or a complete target architecture; explicitly accepted decisions are binding within their stated scope.
 
+## Browse online
+
+The [project hub](https://bwoester.github.io/cold-frontier/) links the published documentation and [Storybook](https://bwoester.github.io/cold-frontier/storybook/). In [Frosthafen](https://bwoester.github.io/cold-frontier/storybook/?path=/story/kolonie-holocard--frosthafen), expand **Versorgung prüfen** to explore a HoloCard with illustrative data. The example runs without a game account or backend.
+
 ## Getting Started in Obsidian
 
 Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [Game Mechanics Overview](game-design/overview.md) or the visual map [Game Design Canvas](game-design/game-design.canvas). Internal links refer to files in `doc/`.
@@ -24,8 +28,9 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 
 ## Development and quality exploration
 
+- [Component reuse and review](agent-assisted-development.md#component-reuse-and-review) – what the HoloCard pilot demonstrated and what still needs human review.
 - [Agent-assisted development and game design](agent-assisted-development.md) – optional agent roles, creative and knowledge workflows, and open integration questions.
-- [Automated verification and quality engineering](automated-verification.md) – candidate methods, tools and experiment ideas; no adoption decision implied.
+- [Automated verification and quality engineering](automated-verification.md) – current project site checks and candidate methods for further experiments.
 
 ## Quality Priority
 

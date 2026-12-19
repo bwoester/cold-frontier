@@ -1,6 +1,6 @@
 # Agent-assisted development and game design
 
-**Status: Idea / exploration.** This is a catalogue of possible responsibilities, not an agreed roadmap, architecture, tool selection, or commitment to implement agents. Roles can be combined, invoked manually, or implemented without AI.
+**Status: Exploration.** The roles below are candidates. The [component pilot](#component-reuse-and-review) describes a verified use of local tooling. Roles can be combined, invoked manually or performed without AI.
 
 ## Motivation
 
@@ -64,6 +64,31 @@ Candidate safeguards include least-privilege credentials, isolated execution, re
 Material Design is an inspiration candidate, not an adopted design or framework. Compare direct adoption, customized Material components, an independent design system borrowing established principles, and a fully custom game UI. Separate visual language, interaction principles and implementation technology. See [Frontend Design Vision](game-design/frontend-design-vision.md) for existing project context.
 
 Design experiments should address both efficient, information-dense colony management and the game's atmosphere and humor. Browser agents may complement, not replace, human usability and accessibility testing.
+
+## Component reuse and review
+
+**Observed in the [HoloCard pilot](https://github.com/bwoester/cold-frontier/pull/153).** Storybook 11's local CLI found the component, its optional props and defaults, the default slot and example uses. It reported `accent` as a string and omitted the Vue validator's allowed values. The pilot started with a named component. It leaves open how reliably an agent can select a suitable component from a larger catalogue.
+
+**Suggested workflow for UI changes**
+
+1. Describe the player action and the states to compare. Search the local catalogue for a reusable example. Follow the [frontend instructions](../frontend/README.md#reuse-and-review-a-component) for commands and optional tooling.
+2. Check the Vue source and story controls for constraints and conditional rendering. For example, an empty HoloCard title removes both the heading and its brackets. The `OhneTitel` story changes only the title argument, keeping the example content constant.
+3. Exercise the interaction and record [what was tested](automated-verification.md#project-site-checks). Distinguish tests run by an agent from instructions it read.
+4. Group current stories for local review when useful. A group alone cannot show what changed between revisions. For remote review, share comparable before-and-after captures at the same viewport and state. Ask the reviewer to assess readability, usability and fit with the design vision.
+
+### Storybook plugin and test limitations
+
+The Codex plugin provides agent guidance. Storybook addons extend the project's testing capabilities. Installing the plugin alone would leave the test setup unchanged.
+
+| Capability | Current limitation | What works today |
+| --- | --- | --- |
+| Codex skill discovery | The pilot environment had no Storybook plugin or project-installed skills. Automatic selection of the relevant guidance was not verified. | From `frontend/`, run `npx storybook skills <id>` explicitly. The pilot used `component-docs`, `write-stories`, `test-stories` and `ui-review`. |
+| Component lookup and authoring | Reading a guide does not create a story or validate the generated prop information. | Use the CLI to find examples, check the Vue source and author a variant in the adjacent story file. |
+| Story tests | Without `@storybook/addon-vitest`, `npx storybook tools test run` reports an unknown toolset. The project uses Vitest 3. Enabling this runner would also require Vitest 4+ and browser dependencies. | A story can run a `play` interaction in the browser. The retained Frosthafen regression runs through [Playwright](automated-verification.md#project-site-checks). |
+| Accessibility | No Storybook accessibility addon or automated accessibility audit is configured. | Check keyboard navigation, focus and readability manually. |
+| Visual review | The local review requires access to the development server. The published catalogue does not expose that session or automatically compare revisions. | Use `ui-review` locally and share before-and-after screenshots for remote review. |
+
+The pilot did not evaluate whether enabling automatic skill selection improves component reuse. The [frontend setup notes](../frontend/README.md#reuse-and-review-a-component) describe optional integration.
 
 ## Open integration questions
 

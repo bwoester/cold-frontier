@@ -1,8 +1,16 @@
 # Automated verification and quality engineering
 
-**Status: Idea / exploration.** Candidate methods and tools, independent of whether agent workflows are adopted. Compatibility, versions, cost and existing coverage have not been evaluated. No new dependency or quality gate is mandated.
+## Project site checks
+
+**Implemented.** The [Project site workflow](../.github/workflows/pages.yml) builds the documentation and static Storybook catalogue. It checks local links, anchors and publication contents, then runs [Playwright in Chromium](../frontend/site/browser.mjs) against the combined site. See [local review](../frontend/site/README.md#local-review) for commands, including the additional nested-prefix check.
+
+- At desktop and mobile widths the checks open and reload Frosthafen, expand the supply details, verify the explanation, collapse it and return to the hub. Desktop checks also edit the title and change the corner accents.
+- The workflow saves screenshots for inspection. It does not compare pixels against a baseline or run an automated accessibility audit. The [component review workflow](agent-assisted-development.md#component-reuse-and-review) describes how to compare revisions.
+- These checks cover selected published interactions. The Storybook Vitest addon is absent. A successful site build says nothing about the full application test suite or the accuracy of the mock economy figures.
 
 ## Candidate methods and tools
+
+These are options for further evaluation. Some tools already serve the narrower checks above.
 
 | Tool / method | Potential Cold Frontier application |
 | --- | --- |
@@ -16,7 +24,7 @@
 | [JCStress](https://openjdk.org/projects/code-tools/jcstress/) | Java concurrency and memory-model stress tests; not sufficient to validate distributed transactions. |
 | Static analysis, dependency and secret scanning | Complement security and code reviews with reproducible findings. |
 | [Playwright](https://playwright.dev/) | Browser scenarios, screenshots, visual regressions and responsive viewports. |
-| [Storybook](https://storybook.js.org/) | Isolated component examples and design system exploration. |
+| [Storybook](https://storybook.js.org/) | Evaluate dedicated component tests if interactions grow beyond the published site checks. |
 | [axe-core](https://github.com/dequelabs/axe-core) | Automated accessibility checks; manual testing remains necessary. WCAG 2.2 AA is a possible target, not an accepted requirement. |
 | Pseudolocalization and translation-key checks | Missing translations, text expansion, layout failures and locale assumptions. |
 | Lighthouse / Web Vitals | Frontend performance investigation under representative conditions. |

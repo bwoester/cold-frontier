@@ -12,7 +12,7 @@ This page summarizes **observed prototype code**. The accepted new-core directio
 - `Value<T>`: State-oriented access with in-memory and NATS KV implementations. A value with history does not automatically constitute a domain event.
 - `AccountingService`: Checks and updates player and planet accounts. Multiple writes in the observed flow are not protected by a shared transaction.
 - `backend/`: Quarkus prototype with REST and OIDC dependencies.
-- `frontend/`: Vue SPA with public and protected pages and game navigation.
+- `frontend/` contains the Vue SPA prototype with public and protected pages and game navigation. [Storybook](../../frontend/README.md#storybook) renders selected components in isolation with mock data and in-memory navigation. The [project site](../../frontend/site/README.md#publication-boundary) publishes the catalogue alongside the rendered Markdown on GitHub Pages. It does not deploy the game client or backend.
 
 ## Prototype Game Time
 
