@@ -372,6 +372,23 @@ class OrderedRecoveryTest {
     }
 
     @Test
+    void aSinglePumpWithDecliningSupplyNeedsOneClaimForTheWholeBatch() {
+        var pump = new RecipePool(new Recipe("pump", Map.of(ENERGY, of(1)), Map.of(WATER, of(1))), of(12000));
+        var users = new BuildingType("user", Map.of(ENERGY, of(1), WATER, of(1)), List.of(), Map.of(), Map.of());
+        var opening = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(), List.of(pump), CATALOG, Map.of(), new Residents(0), List.of(users.units(6000))).state();
+        var checks = new AtomicInteger();
+        var sim = new ColonySimulation(d -> NONE, Recovery.EVERY_EIGHT_HOURS, work -> {
+            if (work == OperatingAssessment.Work.RECOVERY_CLAIM) checks.incrementAndGet();
+        });
+        var result = sim.advance(opening, DUE, CATALOG, List.of(new Activation(DUE, new Extraction(ENERGY, 1, of(12000)))));
+        assertEquals(1, checks.get());
+        assertEquals(Map.of("user", 6000L), result.state().upkeep().operating());
+        var shortfall = sim.advance(opening, DUE, CATALOG, List.of(new Activation(DUE, new Extraction(ENERGY, 1, of(11999)))));
+        assertTrue(shortfall.state().upkeep().operating().isEmpty());
+    }
+
+    @Test
     void laterRecipeReallocationCannotRescueAnUnsupportedIntermediateClaim() {
         var chemical = new Recipe("chemical", Map.of(WATER, of(1)), Map.of(CHEMICAL_ELEMENTS, of(3, 2)));
         var mill = new Recipe("mill", Map.of(WATER, of(1), ENERGY, of(1)), Map.of(IRON, of(1)));

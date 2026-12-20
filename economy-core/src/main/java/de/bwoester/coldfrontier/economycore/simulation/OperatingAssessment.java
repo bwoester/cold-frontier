@@ -141,7 +141,7 @@ record OperatingAssessment(ResourceCatalog catalog, Map<Upkeep.Candidate, Long> 
                         recipes, after, residentDemand, allocation).supported()) return false;
                 // When a retry competes for an empty recipe input, reallocating that input can
                 // change production non-monotonically. Preserve sequential admission in that case.
-                if (batch.count() > 1 && changesBudget(demand, retained, pools)) {
+                if (batch.count() > 1 && mayReallocate(demand, retained, pools)) {
                     for (long left = batch.count(); left > 1; left--) {
                         observer.accept(Work.RECOVERY_CLAIM);
                         addClaims(claims, demand, 1);
@@ -155,12 +155,22 @@ record OperatingAssessment(ResourceCatalog catalog, Map<Upkeep.Candidate, Long> 
         return true;
     }
 
-    private boolean changesBudget(Map<ResourceId, Quantity> demand, Stock stock, List<RecipePool> pools) {
+    /** With just one variable pool, work is the minimum of capacity and residual input limits.
+     * Each limit can only decrease as claims grow. Multiple pools can free inputs for one another. */
+    private boolean mayReallocate(Map<ResourceId, Quantity> demand, Stock stock, List<RecipePool> pools) {
+        int variablePools = 0;
+        boolean changesBudget = false;
         for (var pool : pools) {
             if (pool.fundedProgress().isEmpty() || pool.operationsPerHour().equals(ZERO)) continue;
+            boolean variable = false;
             for (var input : recipes.get(pool.recipe().id()).continuousInputs()) {
-                if (demand.containsKey(input) && stock.available(input).equals(ZERO)) return true;
+                if (stock.available(input).equals(ZERO)) {
+                    variable = true;
+                    if (demand.containsKey(input)) changesBudget = true;
+                }
             }
+            if (variable) variablePools++;
+            if (variablePools > 1 && changesBudget) return true;
         }
         return false;
     }
