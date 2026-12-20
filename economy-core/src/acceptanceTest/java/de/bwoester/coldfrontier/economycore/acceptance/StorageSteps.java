@@ -87,14 +87,14 @@ public class StorageSteps {
 
     @Given("the store requires discrete ice upkeep of {long} unit per hour with no paid coverage")
     public void storeUpkeep(long rate) {
-        var store = new Upkeep.Facility("store", Map.of(ICE, of(rate)), List.of(), Map.of(),
+        var store = new Upkeep.BuildingType("store", Map.of(ICE, of(rate)), List.of(), Map.of(),
                 Map.of(ICE, candidate.capacity()));
         colony.inputs.add(new Completion(candidate.effectiveAt(), store));
     }
 
     @Then("the store operates with {long} paid ice coverage")
     public void fundedStore(long paid) {
-        assertTrue(colony.state.upkeep().operating().contains("store"));
+        assertTrue(colony.state.upkeep().operating().containsKey("store"));
         assertEquals(of(paid), colony.state.upkeep().paidCoverage().get(ICE));
     }
 

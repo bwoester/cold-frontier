@@ -8,7 +8,7 @@ import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.simulation.Upkeep;
-import de.bwoester.coldfrontier.economycore.simulation.Upkeep.Facility;
+import de.bwoester.coldfrontier.economycore.simulation.Upkeep.BuildingType;
 import de.bwoester.coldfrontier.economycore.simulation.Upkeep.Proposal;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import io.cucumber.java.ParameterType;
@@ -20,12 +20,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Function;
 
 import static de.bwoester.coldfrontier.economycore.acceptance.ColonyFixture.*;
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.*;
+import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Candidate.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AllocationSteps {
@@ -54,7 +54,7 @@ public class AllocationSteps {
     }
 
     private void contributor(String building, String recipe, long capacity) {
-        colony.facilities.add(new Facility(building, Map.of(), List.of(), Map.of(recipe, of(capacity)), Map.of()));
+        colony.facilities.add(new BuildingType(building, Map.of(), List.of(), Map.of(recipe, of(capacity)), Map.of()).units(1));
     }
 
     private static Quantity total(ColonyFixture fixture, Function<AdvanceResult, Quantity> amount) {
@@ -64,7 +64,7 @@ public class AllocationSteps {
     @Given("independent supply of 5 energy per hour and fixed upkeep of 2 energy per hour")
     public void directClaim() {
         supply(5);
-        colony.facilities.add(new Facility("service", Map.of(ENERGY, of(2)), List.of(), Map.of(), Map.of()));
+        colony.facilities.add(new BuildingType("service", Map.of(ENERGY, of(2)), List.of(), Map.of(), Map.of()).units(1));
     }
 
     @Given("two pools need 4 and 2 energy per hour respectively at full capacity")
@@ -149,20 +149,20 @@ public class AllocationSteps {
 
     @Given("a facility needs 2 water per hour as fixed upkeep")
     public void cooling() {
-        colony.facilities.add(new Facility("cooling", Map.of(WATER, of(2)), List.of(), Map.of(), Map.of()));
+        colony.facilities.add(new BuildingType("cooling", Map.of(WATER, of(2)), List.of(), Map.of(), Map.of()).units(1));
     }
 
     @When("the colony assesses all three buildings at minute 0")
     public void all() {
         colony.simulation = new ColonySimulation(decision -> {
             boundary = decision;
-            return new Proposal(Set.of("pump", "cooling"), List.of());
+            return Proposal.all(Map.of(incumbent("pump"), 1L, incumbent("cooling"), 1L));
         });
         colony.open();
         committed = colony.state;
         assertEquals(new Upkeep.Time(minute(0)), boundary.time());
         assertEquals(3, boundary.candidates().size());
-        trial = boundary.evaluate().apply(new Proposal(boundary.candidates().keySet(), List.of()));
+        trial = boundary.evaluate().apply(Proposal.all(boundary.candidates()));
     }
 
     @Then("the pump would produce 1 water per hour and the operating set fails the cooling check")
@@ -173,7 +173,7 @@ public class AllocationSteps {
 
     @When("the colony assesses the same set without the workshop from the same opening state")
     public void withoutWorkshop() {
-        trial = boundary.evaluate().apply(new Proposal(Set.of("pump", "cooling"), List.of()));
+        trial = boundary.evaluate().apply(Proposal.all(Map.of(incumbent("pump"), 1L, incumbent("cooling"), 1L)));
     }
 
     @Then("the pump would produce 2 water per hour and full cooling is supported")
@@ -186,16 +186,16 @@ public class AllocationSteps {
     public void unchanged() {
         assertEquals(colony.initial, boundary.stock());
         assertTrue(boundary.paidCoverage().isEmpty());
-        assertTrue(boundary.candidates().values().stream().allMatch(c -> c.eligibility() == Upkeep.Eligibility.OPERATING));
-        assertEquals(Set.of("pump", "cooling"), committed.upkeep().operating());
+        assertTrue(boundary.candidates().keySet().stream().allMatch(c -> c.eligibility() == Upkeep.Eligibility.OPERATING));
+        assertEquals(Map.of("pump", 1L, "cooling", 1L), committed.upkeep().operating());
         colony.checkRepeat();
         assertEquals(committed, colony.state);
     }
 
     @Given("an operating plant supplies 4 energy per hour for fixed upkeep of 2 water per hour")
     public void plant() {
-        colony.facilities.add(new Facility("plant", Map.of(WATER, of(2)), List.of(new Extraction(ENERGY, 1, of(4))),
-                Map.of(), Map.of()));
+        colony.facilities.add(new BuildingType("plant", Map.of(WATER, of(2)), List.of(new Extraction(ENERGY, 1, of(4))),
+                Map.of(), Map.of()).units(1));
     }
 
     @Given("a waterworks converts 1 energy to 1 water at up to 4 water per hour")
@@ -218,7 +218,7 @@ public class AllocationSteps {
 
     @Given("the test selection removes only the second workshop when full cooling fails")
     public void removeSecond() {
-        selection = d -> new Proposal(Set.of("plant", "first"), List.of());
+        selection = d -> Proposal.all(Map.of(incumbent("plant"), 1L, incumbent("first"), 1L));
     }
 
     @When("the colony advances to minute 60 directly and separately with a restore at minute 30")
@@ -241,7 +241,7 @@ public class AllocationSteps {
 
     @Then("only the second workshop shuts down at minute 30")
     public void shutdown() {
-        assertEquals(List.of(new Upkeep.Transition(new Upkeep.Time(minute(30)), "second", Upkeep.Outcome.DISABLED)),
+        assertEquals(List.of(new Upkeep.Transition(new Upkeep.Time(minute(30)), "second", Upkeep.Outcome.DISABLED, 1)),
                 colony.results.getLast().upkeep().transitions());
     }
 
@@ -336,7 +336,7 @@ public class AllocationSteps {
     @Then("the steel recipe has used 2 energy in total and its building remains active")
     public void stillOperating() {
         assertEquals(of(2), colony.total("steel").consumed().get(ENERGY));
-        assertTrue(colony.state.upkeep().operating().contains("steelworks"));
+        assertTrue(colony.state.upkeep().operating().containsKey("steelworks"));
     }
 
     @Given("an industrial recipe requests 8 energy per hour")

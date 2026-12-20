@@ -86,11 +86,11 @@ public final class ColonySimulation {
      */
     public AdvanceResult openOperating(Instant time, Stock stock, Storage storage, List<Extraction> groups,
                                        List<RecipePool> contributions, ResourceCatalog catalog, Map<ResourceId, Deposit> deposits,
-                                       Residents residents, List<Upkeep.Facility> operatingFacilities) {
+                                       Residents residents, List<Upkeep.Batch> inventory) {
         var pools = RecipePool.atOpening(contributions);
         var opening = new Snapshot(time, stock, groups, Map.of(), pools, storage, deposits, residents);
         var run = new SettlementRun(opening, catalog, selection, recovery, observer, allocation);
-        run.settleOpening(operatingFacilities);
+        run.settleOpening(inventory);
         return run.result(time);
     }
 
@@ -127,9 +127,9 @@ public final class ColonySimulation {
                     if (boundary.completed != null) {
                         throw new IllegalArgumentException("Only one building may complete at " + time);
                     }
-                    boundary.completed = completion.facility;
+                    boundary.completed = completion.definition;
                 }
-                case Destruction destruction -> boundary.destroyed.add(destruction.facilityId);
+                case Destruction destruction -> boundary.destroyed.merge(destruction.group, destruction.count, Math::addExact);
                 case Purchase purchase -> {
                     validateAmount(catalog, purchase.paymentResource, purchase.totalPrice);
                     boundary.purchases.add(purchase);
@@ -169,8 +169,8 @@ public final class ColonySimulation {
 
     static final class Boundary {
         boolean hasInputs;
-        Upkeep.Facility completed;
-        final List<String> destroyed = new ArrayList<>();
+        Upkeep.BuildingType completed;
+        final Map<Upkeep.Group, Long> destroyed = new HashMap<>();
         final List<Purchase> purchases = new ArrayList<>();
         final List<Extraction> shutdowns = new ArrayList<>();
         final List<Extraction> activations = new ArrayList<>();
@@ -190,10 +190,10 @@ public final class ColonySimulation {
         }
     }
 
-    /** Physical completion supplies an individually eligible candidate at the boundary. */
-    public record Completion(Upkeep.Time exactTime, Upkeep.Facility facility) implements EffectiveInput {
-        public Completion(Instant effectiveAt, Upkeep.Facility facility) {
-            this(new Upkeep.Time(effectiveAt), facility);
+    /** Physical completion supplies one completion candidate at the boundary. */
+    public record Completion(Upkeep.Time exactTime, Upkeep.BuildingType definition) implements EffectiveInput {
+        public Completion(Instant effectiveAt, Upkeep.BuildingType definition) {
+            this(new Upkeep.Time(effectiveAt), definition);
         }
 
         public Instant effectiveAt() {
@@ -202,14 +202,16 @@ public final class ColonySimulation {
 
         public Completion {
             Objects.requireNonNull(exactTime);
-            Objects.requireNonNull(facility);
+            Objects.requireNonNull(definition);
         }
     }
 
-    public record Destruction(Instant effectiveAt, String facilityId) implements EffectiveInput {
+    /** The caller chooses the exact pre-settlement group, including any absolute retry deadline. */
+    public record Destruction(Instant effectiveAt, Upkeep.Group group, long count) implements EffectiveInput {
         public Destruction {
             Objects.requireNonNull(effectiveAt);
-            if (facilityId.isBlank()) throw new IllegalArgumentException("Expected a facility id");
+            Objects.requireNonNull(group);
+            Upkeep.positive(count);
         }
     }
 
@@ -339,7 +341,12 @@ public final class ColonySimulation {
             Objects.requireNonNull(stock);
             Objects.requireNonNull(storage);
             Objects.requireNonNull(residents);
-            Objects.requireNonNull(upkeep);
+            var at = new Upkeep.Time(settledThrough);
+            for (var group : upkeep.groups().keySet()) {
+                if (group.retryAt().isPresent() && group.retryAt().get().compareTo(at) <= 0) {
+                    throw new IllegalArgumentException("Unsettled retry in checkpoint");
+                }
+            }
             deposits = Map.copyOf(deposits);
             pools = List.copyOf(pools);
             extraction = Extraction.coalesce(extraction);

@@ -7,6 +7,7 @@ import de.bwoester.coldfrontier.economycore.production.Recipe;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
+import de.bwoester.coldfrontier.economycore.simulation.Upkeep.Proposal;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
 import org.junit.jupiter.api.Test;
@@ -21,6 +22,7 @@ import java.util.Set;
 
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.*;
+import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Candidate.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SharedInputTest {
@@ -124,12 +126,12 @@ class SharedInputTest {
     @Test
     void residentsAndCoolingTakeWaterBeforeBothOrdinaryConsumers() {
         var pools = List.of(pool("a", Map.of(WATER, ONE), IRON), pool("b", Map.of(WATER, ONE), STEEL));
-        var cooling = new Upkeep.Facility("cooling", Map.of(WATER, ONE), List.of(), Map.of(), Map.of());
-        var service = new ColonySimulation(d -> new Upkeep.Proposal(Set.of(), List.of()));
+        var cooling = new Upkeep.BuildingType("cooling", Map.of(WATER, ONE), List.of(), Map.of(), Map.of());
+        var service = new ColonySimulation(d -> Proposal.all(Map.of()));
         for (int supply : List.of(3, 5)) {
             var start = service.openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
                     List.of(new Extraction(WATER, 1, of(supply))), pools, CATALOG, Map.of(), new Residents(200),
-                    List.of(cooling));
+                    List.of(cooling.units(1)));
             var end = service.advance(start.state(), HOUR, CATALOG, List.of());
             assertEquals(supply == 3 ? of(3) : of(4), end.drinkingWater().served());
             assertEquals(supply == 3 ? ONE : ZERO, end.drinkingWater().unmet());
@@ -154,11 +156,11 @@ class SharedInputTest {
     void failedCoolingProjectionCannotPrepayOrStealARecipeBill() {
         var pump = pool("pump", Map.of(ICE, ONE, ENERGY, ONE), WATER);
         var workshop = new RecipePool(pool("workshop", Map.of(STEEL, ONE, ENERGY, ONE), IRON).recipe(), ZERO);
-        var cooling = new Upkeep.Facility("cooling", Map.of(WATER, of(2), IRON, ONE), List.of(), Map.of(), Map.of());
-        var competing = new Upkeep.Facility("mill", Map.of(), List.of(), Map.of("workshop", of(2)), Map.of());
+        var cooling = new Upkeep.BuildingType("cooling", Map.of(WATER, of(2), IRON, ONE), List.of(), Map.of(), Map.of());
+        var competing = new Upkeep.BuildingType("mill", Map.of(), List.of(), Map.of("workshop", of(2)), Map.of());
         var stock = new Stock(Map.of(ICE, ONE, STEEL, ONE, IRON, ONE));
-        var all = new Upkeep.Proposal(Set.of("cooling", "mill"), List.of());
-        var keep = new Upkeep.Proposal(Set.of("cooling"), List.of());
+        var all = Proposal.all(Map.of(incumbent("cooling"), 1L, incumbent("mill"), 1L));
+        var keep = Proposal.all(Map.of(incumbent("cooling"), 1L));
         var service = new ColonySimulation(decision -> {
             var failed = decision.evaluate().apply(all);
             assertFalse(failed.supported());
@@ -172,7 +174,7 @@ class SharedInputTest {
         var supply = List.of(new Extraction(ENERGY, 1, of(2)));
         for (var order : List.of(List.of(pump, workshop), List.of(workshop, pump))) {
             var result = service.openOperating(START, stock, Storage.UNLIMITED, supply, order,
-                    CATALOG, Map.of(), new Residents(0), List.of(cooling, competing));
+                    CATALOG, Map.of(), new Residents(0), List.of(cooling.units(1), competing.units(1)));
             assertEquals(Map.of(STEEL, ONE), result.state().stock().balances());
             assertEquals(Map.of(IRON, ONE), result.upkeep().prepaid());
             assertEquals(Map.of(IRON, ONE), result.state().upkeep().paidCoverage());
@@ -188,7 +190,7 @@ class SharedInputTest {
         var alternate = new ColonySimulation(d -> fail(), Upkeep.Recovery.EVERY_EIGHT_HOURS,
                 w -> {}, (requests, budgets) -> Map.of("pump", ONE, "workshop", ZERO));
         var opened = alternate.openOperating(START, stock, Storage.UNLIMITED, supply, List.of(pump, workshop),
-                CATALOG, Map.of(), new Residents(0), List.of(cooling, competing));
+                CATALOG, Map.of(), new Residents(0), List.of(cooling.units(1), competing.units(1)));
         assertEquals(all.operating(), opened.state().upkeep().operating());
         assertTrue(opened.state().stock().balances().isEmpty());
         var elapsed = alternate.advance(opened.state(), Duration.ofMinutes(15), CATALOG, List.of());
@@ -199,9 +201,9 @@ class SharedInputTest {
     @Test
     void combinedDrawIncludesFixedUpkeepBeforeAndAfterExhaustion() {
         var pools = List.of(pool("a", Map.of(ENERGY, ONE), IRON), pool("b", Map.of(ENERGY, ONE), STEEL));
-        var fixed = new Upkeep.Facility("fixed", Map.of(ENERGY, of(2)), List.of(), Map.of(), Map.of());
+        var fixed = new Upkeep.BuildingType("fixed", Map.of(ENERGY, of(2)), List.of(), Map.of(), Map.of());
         var start = sim.openOperating(START, new Stock(Map.of(ENERGY, ONE)), Storage.UNLIMITED,
-                List.of(new Extraction(ENERGY, 1, of(4))), pools, CATALOG, Map.of(), new Residents(0), List.of(fixed));
+                List.of(new Extraction(ENERGY, 1, of(4))), pools, CATALOG, Map.of(), new Residents(0), List.of(fixed.units(1)));
         var depleted = sim.advance(start.state(), Duration.ofMinutes(30), CATALOG, List.of());
         assertEquals(ZERO, depleted.state().stock().available(ENERGY));
         assertEquals(Map.of(ENERGY, ONE), depleted.upkeep().continuousPaid());

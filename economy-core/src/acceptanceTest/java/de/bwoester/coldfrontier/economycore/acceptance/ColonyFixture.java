@@ -10,10 +10,9 @@ import de.bwoester.coldfrontier.economycore.production.RecipePool;
 import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
+import de.bwoester.coldfrontier.economycore.simulation.Upkeep;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
 import de.bwoester.coldfrontier.economycore.stock.Storage;
-
-import de.bwoester.coldfrontier.economycore.simulation.Upkeep;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -36,13 +35,14 @@ public final class ColonyFixture {
     Snapshot state;
     final List<AdvanceResult> results = new ArrayList<>();
     ColonySimulation simulation = new ColonySimulation();
-    List<Upkeep.Facility> facilities = List.of();
+    List<Upkeep.Batch> facilities = List.of();
 
     static ResourceId id(String name) { return new ResourceId(name); }
     static Instant minute(long value) { return Instant.EPOCH.plusSeconds(60 * value); }
 
     void open() {
-        record(simulation.openOperating(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits, residents, facilities));
+        record(simulation.openOperating(Instant.EPOCH, initial, storage, groups, pools, new ResourceCatalog(modes), deposits,
+                residents, facilities));
     }
 
     void advance(Instant time) {
