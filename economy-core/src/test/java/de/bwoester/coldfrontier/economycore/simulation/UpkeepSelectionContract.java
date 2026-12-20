@@ -145,6 +145,38 @@ abstract class UpkeepSelectionContract {
     }
 
     @Test
+    void partialQuantitiesAndOrderAreReproducibleWithSplitInventory() {
+        var type = demand("service", ENERGY, 1);
+        var results = new ArrayList<Proposal>();
+        var decisions = new ArrayList<AdvanceResult>();
+        for (var inventory : List.of(List.of(type.units(6)), List.of(type.units(2), type.units(4)))) {
+            var empty = new ColonySimulation(d -> Proposal.all(Map.of())).openOperating(START, new Stock(Map.of()),
+                    Storage.UNLIMITED, List.of(), List.of(), CATALOG, Map.of(), new Residents(0), inventory);
+            var policy = strategy();
+            var sim = new ColonySimulation(d -> {
+                assertEquals(Map.of(due("service"), 6L), d.candidates());
+                for (long n = 1; n <= 7; n++) {
+                    var proposed = Proposal.all(Map.of(due("service"), n));
+                    assertEquals(n <= 3, d.feasible().test(proposed));
+                }
+                var answer = policy.select(d);
+                assertTrue(d.feasible().test(answer));
+                assertTrue(answer.operating().getOrDefault("service", 0L) <= 3);
+                results.add(answer);
+                return answer;
+            });
+            var at = RecoveryFixture.DUE;
+            var result = sim.advance(empty.state(), at, CATALOG, List.of(new Activation(at, new Extraction(ENERGY, 1, of(3)))));
+            assertEquals(results.getLast().operating(), result.state().upkeep().operating());
+            assertEquals(6, result.upkeep().transitions().stream().mapToLong(Transition::count).sum());
+            decisions.add(result);
+        }
+        assertEquals(2, results.size());
+        assertEquals(results.getFirst(), results.getLast());
+        assertEquals(decisions.getFirst(), decisions.getLast());
+    }
+
+    @Test
     void plantOutputRequiresItsSurvivingSupportedRecipe() {
         var plant = new BuildingType("plant", Map.of(ENERGY, of(5)), List.of(), Map.of("generator", of(1)), Map.of());
         var recipe = new Recipe("generator", Map.of(WATER, of(1)), Map.of(ENERGY, of(20)));
