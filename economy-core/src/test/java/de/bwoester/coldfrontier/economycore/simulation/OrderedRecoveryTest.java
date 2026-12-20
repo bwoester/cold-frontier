@@ -240,7 +240,7 @@ class OrderedRecoveryTest {
         List<EffectiveInput> inputs = List.of(new Completion(bOff, b), new Activation(bDue, new Extraction(WATER, 1, of(1))),
                 new Supply(second, ENERGY, of(1, 60)));
         var direct = sim.advance(opening, next, CATALOG, inputs);
-        assertEquals(List.of(event(bOff, "B", Outcome.DISABLED), event(DUE, "A", Outcome.RETRY_FAILED),
+        assertEquals(List.of(event(bOff, "B", Outcome.COMPLETED_DISABLED), event(DUE, "A", Outcome.RETRY_FAILED),
                 event(bDue, "B", Outcome.RECOVERED), event(second, "A", Outcome.RECOVERED),
                 event(exhausted, "A", Outcome.DISABLED), event(next, "A", Outcome.RETRY_FAILED)), direct.upkeep().transitions());
         assertEquals(of(1, 60), direct.upkeep().continuousPaid().get(ENERGY));

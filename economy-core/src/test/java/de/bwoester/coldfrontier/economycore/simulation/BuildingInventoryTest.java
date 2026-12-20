@@ -67,6 +67,17 @@ class BuildingInventoryTest {
     }
 
     @Test
+    void lossOfServiceAndRejectedConstructionRemainDistinctInTheAudit() {
+        var opening = checkpoint(Map.of("light", LIGHT), Map.of(running("light"), 3L), 3);
+        var sim = new ColonySimulation(d -> Proposal.all(Map.of(incumbent("light"), 1L)));
+        var result = sim.advance(opening, AT, CATALOG, List.of(new Completion(AT, LIGHT),
+                new Shutdown(AT, new Extraction(ENERGY, 1, of(3))), new Activation(AT, new Extraction(ENERGY, 1, of(1)))));
+        assertEquals(Map.of(running("light"), 1L, waiting("light", B), 3L), result.state().upkeep().groups());
+        assertEquals(List.of(new Transition(A, "light", DISABLED, 2),
+                new Transition(A, "light", COMPLETED_DISABLED, 1)), result.upkeep().transitions());
+    }
+
+    @Test
     void interleavedBatchesPreserveOrderAndExactFractionalDeadlinesAcrossRestore() {
         var first = new Time(AT, of(1, 3));
         var later = new Time(AT, of(2, 3));

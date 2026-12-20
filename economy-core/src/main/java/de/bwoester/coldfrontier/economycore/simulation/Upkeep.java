@@ -240,9 +240,14 @@ public final class Upkeep {
         Optional<Quantity> nextDelay(BuildingType definition, Time time);
     }
 
-    public enum Outcome { ACTIVATED, DISABLED, RECOVERED, RETRY_FAILED }
+    /** Distinguish rejected construction from lost service even when both join one waiting group. */
+    public enum Outcome { ACTIVATED, COMPLETED_DISABLED, DISABLED, RECOVERED, RETRY_FAILED }
+
     public record Transition(Time time, String type, Outcome outcome, long count) {
         public Transition {
+            Objects.requireNonNull(time);
+            Objects.requireNonNull(outcome);
+            if (type.isBlank()) throw new IllegalArgumentException("Expected a building type");
             positive(count);
         }
     }

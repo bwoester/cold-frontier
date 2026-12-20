@@ -13,7 +13,6 @@ import java.util.TreeMap;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Candidate.*;
 import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Eligibility.COMPLETED;
-import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Eligibility.RECOVERY_DUE;
 
 /** Private to one advance. Index waiting groups by exact time so intervening events never age the queue. */
 final class BuildingInventory {
@@ -121,7 +120,11 @@ final class BuildingInventory {
                 var delay = recovery.nextDelay(definition(type), time);
                 if (delay.filter(ZERO::equals).isPresent()) throw new IllegalArgumentException("Retry delay must be positive");
                 addDisabled(new Group(type, false, delay.map(time::plusHours)), stopped);
-                var outcome = candidate.eligibility() == RECOVERY_DUE ? Outcome.RETRY_FAILED : Outcome.DISABLED;
+                var outcome = switch (candidate.eligibility()) {
+                    case OPERATING -> Outcome.DISABLED;
+                    case COMPLETED -> Outcome.COMPLETED_DISABLED;
+                    case RECOVERY_DUE -> Outcome.RETRY_FAILED;
+                };
                 audit.add(new Transition(time, type, outcome, stopped));
             }
         });
