@@ -108,19 +108,24 @@ final class AllocationBenchmark {
     }
 
     private void trials() {
-        var facilities = new ArrayList<Upkeep.Facility>();
-        var keep = new HashSet<String>();
-        for (int i = 0; i < FACILITIES; i++) {
-            var id = "f" + i;
-            var recipe = pools.get(i % pools.size()).recipe().id();
-            var costs = i == 0 ? Map.of(new ResourceId("input0"), of(10000)) : Map.<ResourceId, Quantity>of();
-            facilities.add(new Upkeep.Facility(id, costs, List.of(), Map.of(recipe, of(pools.size(), FACILITIES)), Map.of()));
-            if (i != 0) keep.add(id);
+        var facilities = new ArrayList<Upkeep.Batch>();
+        var keep = new HashMap<Upkeep.Candidate, Long>();
+        for (int i = 0; i < pools.size(); i++) {
+            var recipe = pools.get(i).recipe().id();
+            var capacity = Map.of(recipe, of(pools.size(), FACILITIES));
+            long count = FACILITIES / pools.size();
+            if (i == 0) {
+                var costs = Map.of(new ResourceId("input0"), of(10000));
+                facilities.add(new Upkeep.BuildingType("blocked", costs, List.of(), capacity, Map.of()).units(1));
+                count--;
+            }
+            facilities.add(new Upkeep.BuildingType(recipe, Map.of(), List.of(), capacity, Map.of()).units(count));
+            keep.put(Upkeep.Candidate.incumbent(recipe), count);
         }
         var base = pools.stream().map(p -> new RecipePool(p.recipe(), ZERO)).toList();
         var proposal = new Upkeep.Proposal(keep, List.of());
         Upkeep.Selection selection = decision -> {
-            var all = new Upkeep.Proposal(decision.candidates().keySet(), List.of());
+            var all = Upkeep.Proposal.all(decision.candidates());
             if (decision.feasible().test(all) || !decision.feasible().test(proposal)) throw new AssertionError();
             return proposal;
         };
@@ -134,22 +139,23 @@ final class AllocationBenchmark {
     }
 
     private void recovery(int due, boolean stagger) {
-        var facilities = new HashMap<String, Upkeep.Facility>();
-        var active = new HashSet<String>();
-        var retries = new HashMap<String, Quantity>();
-        for (int i = 0; i < FACILITIES; i++) {
-            var id = "f" + i;
-            var costs = i < due ? Map.of(WATER, of(1, 60000)) : Map.<ResourceId, Quantity>of();
-            facilities.put(id, new Upkeep.Facility(id, costs, List.of(), Map.of(), Map.of()));
-            if (i < due) retries.put(id, stagger ? of(i + 1, due + 1) : of(1, 2));
-            else active.add(id);
+        var types = new HashMap<String, Upkeep.BuildingType>();
+        var counts = new HashMap<Upkeep.Group, Long>();
+        types.put("service", new Upkeep.BuildingType("service", Map.of(WATER, of(1, 60000)), List.of(), Map.of(), Map.of()));
+        if (due < FACILITIES) {
+            types.put("other", new Upkeep.BuildingType("other", Map.of(), List.of(), Map.of(), Map.of()));
+            counts.put(Upkeep.Group.running("other"), (long) FACILITIES - due);
         }
+        var start = new Upkeep.Time(Instant.EPOCH);
+        if (stagger) {
+            for (int i = 1; i <= due; i++) counts.put(Upkeep.Group.waiting("service", start.plusHours(of(i, due + 1))), 1L);
+        } else counts.put(Upkeep.Group.waiting("service", start.plusHours(of(1, 2))), (long) due);
         // All pools and due facilities draw from the same water supply after residents.
         var residents = new Residents(100);
         var supply = new ArrayList<>(groups);
         supply.add(new Extraction(WATER, 1, residents.hourlyDemand()));
         var opening = new Snapshot(Instant.EPOCH, new Stock(Map.of()), supply, Map.of(), pools, Storage.UNLIMITED,
-                Map.of(), residents, new Upkeep.State(facilities, active, Map.of(), retries));
+                Map.of(), residents, new Upkeep.State(types, counts, Map.of()));
         Upkeep.Selection unexpected = d -> { throw new AssertionError(); };
         var sim = simulation(false, unexpected);
         var observed = simulation(true, unexpected);
@@ -158,7 +164,7 @@ final class AllocationBenchmark {
                 () -> {
                     var result = observed.advance(opening, Duration.ofHours(1), catalog, List.of());
                     if (!result.drinkingWater().served().equals(residents.hourlyDemand())
-                            || result.state().upkeep().operating().size() != FACILITIES) throw new AssertionError();
+                            || result.state().upkeep().operating().values().stream().mapToLong(Long::longValue).sum() != FACILITIES) throw new AssertionError();
                 });
     }
 

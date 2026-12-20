@@ -5,7 +5,6 @@ import de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.ResourceId;
 import de.bwoester.coldfrontier.economycore.production.Extraction;
 import de.bwoester.coldfrontier.economycore.production.Recipe;
 import de.bwoester.coldfrontier.economycore.production.RecipePool;
-import de.bwoester.coldfrontier.economycore.quantity.Quantity;
 import de.bwoester.coldfrontier.economycore.simulation.ColonySimulation.*;
 import de.bwoester.coldfrontier.economycore.simulation.Upkeep.*;
 import de.bwoester.coldfrontier.economycore.stock.Stock;
@@ -14,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,6 +25,7 @@ import java.util.function.Predicate;
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.of;
+import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Candidate.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Extend in #123 and supply the policy under test. The legal sets below are independent fixture oracles. */
@@ -33,38 +34,39 @@ abstract class UpkeepSelectionContract {
 
     private static final ResourceCatalog CATALOG = ResourceCatalog.coldFrontier();
     private static final Instant START = Instant.EPOCH, AT = START.plusSeconds(60);
-    private static Facility demand(String id, ResourceId resource, long rate) {
-        return new Facility(id, Map.of(resource, of(rate)), List.of(), Map.of(), Map.of());
+    private static BuildingType demand(String id, ResourceId resource, long rate) {
+        return new BuildingType(id, Map.of(resource, of(rate)), List.of(), Map.of(), Map.of());
     }
 
     private record Fixture(Stock stock, Storage storage, List<Extraction> groups, List<RecipePool> pools,
-                           Residents residents, List<Facility> facilities, Predicate<Set<String>> legal) {}
+                           Residents residents, List<BuildingType> facilities, Predicate<Set<String>> legal) {}
 
     private AdvanceResult exercise(Fixture fixture, boolean reverse) {
         var invocations = new ArrayList<Set<String>>();
         var policy = strategy();
         var sim = new ColonySimulation(decision -> {
             var ids = decision.candidates().keySet().stream().sorted().toList();
-            var ordered = new LinkedHashMap<String, Candidate>();
-            for (String id : reverse ? ids.reversed() : ids) ordered.put(id, decision.candidates().get(id));
-            var input = new Upkeep.Decision(decision.time(), ordered, decision.stock(), decision.paidCoverage(),
+            var ordered = new LinkedHashMap<Candidate, Long>();
+            for (var id : reverse ? ids.reversed() : ids) ordered.put(id, decision.candidates().get(id));
+            var input = new Upkeep.Decision(decision.time(), ordered, decision.definitions(), decision.stock(), decision.paidCoverage(),
                     decision.residentWaterPerHour(), decision.catalog(), decision.independentExtraction(),
                     decision.independentStorage(), decision.independentPools(), decision.evaluate());
 
             // Exercising every trial before calling the policy must have no observable effect.
             for (int mask = 0; mask < (1 << ids.size()); mask++) {
-                var trial = new HashSet<String>();
+                var trial = new HashMap<Candidate, Long>();
                 for (int i = 0; i < ids.size(); i++) {
-                    if ((mask & (1 << i)) != 0) trial.add(ids.get(i));
+                    if ((mask & (1 << i)) != 0) trial.put(ids.get(i), 1L);
                 }
-                assertEquals(fixture.legal.test(trial), input.feasible().test(new Proposal(trial, List.of())), trial::toString);
+                var subset = Proposal.all(trial);
+                assertEquals(fixture.legal.test(subset.operating().keySet()), input.feasible().test(subset), trial::toString);
             }
             assertEquals(fixture.stock, input.stock());
             assertTrue(input.paidCoverage().isEmpty());
             var proposal = policy.select(input);
             assertTrue(proposal.restartOrder().isEmpty());
-            var selected = proposal.operating();
-            assertTrue(ordered.keySet().containsAll(selected));
+            var selected = proposal.operating().keySet();
+            assertTrue(ordered.keySet().containsAll(proposal.selected().keySet()));
             assertTrue(fixture.legal.test(selected), selected::toString);
             invocations.add(selected);
             return proposal;
@@ -72,8 +74,8 @@ abstract class UpkeepSelectionContract {
 
         var inventory = reverse ? fixture.facilities.reversed() : fixture.facilities;
         var result = sim.openOperating(AT, fixture.stock, fixture.storage, fixture.groups, fixture.pools,
-                CATALOG, Map.of(), fixture.residents, inventory);
-        assertEquals(List.of(result.state().upkeep().operating()), invocations);
+                CATALOG, Map.of(), fixture.residents, inventory.stream().map(type -> type.units(1)).toList());
+        assertEquals(List.of(result.state().upkeep().operating().keySet()), invocations);
         assertEquals(fixture.facilities.size() - result.state().upkeep().operating().size(), result.upkeep().transitions().size());
         assertTrue(result.upkeep().continuousPaid().isEmpty());
         assertTrue(result.recipes().isEmpty());
@@ -102,28 +104,30 @@ abstract class UpkeepSelectionContract {
             var policy = strategy();
             var sim = new ColonySimulation(d -> {
                 var ids = d.candidates().keySet().stream().sorted().toList();
-                var candidates = new LinkedHashMap<String, Candidate>();
-                for (String id : reverse ? ids.reversed() : ids) candidates.put(id, d.candidates().get(id));
-                var input = new Upkeep.Decision(d.time(), candidates, d.stock(), d.paidCoverage(), d.residentWaterPerHour(),
+                var candidates = new LinkedHashMap<Candidate, Long>();
+                for (var id : reverse ? ids.reversed() : ids) candidates.put(id, d.candidates().get(id));
+                var input = new Upkeep.Decision(d.time(), candidates, d.definitions(), d.stock(), d.paidCoverage(), d.residentWaterPerHour(),
                         d.catalog(), d.independentExtraction(), d.independentStorage(), d.independentPools(), d.evaluate());
-                var selectedPair = Set.of("incumbent", "A", "B");
+                var selectedPair = Map.of(incumbent("incumbent"), 1L, due("A"), 1L, due("B"), 1L);
                 for (var order : List.of(List.of("A", "B"), List.of("B", "A"))) {
-                    assertTrue(input.feasible().test(new Proposal(selectedPair, order)));
+                    assertTrue(input.feasible().test(new Proposal(selectedPair,
+                            order.stream().map(type -> new Restart(type, 1)).toList())));
                 }
                 for (var malformed : List.of(List.of("A"), List.of("A", "A", "B"), List.of("A", "B", "blocked"),
                         List.of("A", "later", "B"), List.of("A", "incumbent", "B"))) {
-                    assertFalse(input.feasible().test(new Proposal(selectedPair, malformed)));
+                    assertFalse(input.feasible().test(new Proposal(selectedPair,
+                            malformed.stream().map(type -> new Restart(type, 1)).toList())));
                 }
                 assertTrue(input.feasible().test(RecoveryFixture.KEEP));
                 assertEquals(Map.of(IRON, of(1)), input.stock().balances());
                 assertTrue(input.paidCoverage().isEmpty());
                 var result = policy.select(input);
                 // Only A and B have support. The incumbent is optional. Any permutation of selected retries is legal.
-                assertTrue(Set.of("incumbent", "A", "B").containsAll(result.operating()));
-                var due = new HashSet<>(result.operating());
+                assertTrue(Set.of("incumbent", "A", "B").containsAll(result.operating().keySet()));
+                var due = new HashSet<>(result.operating().keySet());
                 due.remove("incumbent");
                 assertEquals(due.size(), result.restartOrder().size());
-                assertEquals(due, Set.copyOf(result.restartOrder()));
+                assertEquals(due, Set.copyOf(result.restartOrder().stream().map(Restart::type).toList()));
                 assertTrue(input.feasible().test(result));
                 results.add(result);
                 return result;
@@ -142,7 +146,7 @@ abstract class UpkeepSelectionContract {
 
     @Test
     void plantOutputRequiresItsSurvivingSupportedRecipe() {
-        var plant = new Facility("plant", Map.of(ENERGY, of(5)), List.of(), Map.of("generator", of(1)), Map.of());
+        var plant = new BuildingType("plant", Map.of(ENERGY, of(5)), List.of(), Map.of("generator", of(1)), Map.of());
         var recipe = new Recipe("generator", Map.of(WATER, of(1)), Map.of(ENERGY, of(20)));
         // Independent startup energy pays the plant while its funded recipe uses stored water.
         verify(new Fixture(new Stock(Map.of(WATER, of(1))), Storage.UNLIMITED, List.of(new Extraction(ENERGY, 1, of(5))),
@@ -153,15 +157,15 @@ abstract class UpkeepSelectionContract {
 
     @Test
     void residentPriorityAndLossOfTheOnlyStoreLimitUpkeep() {
-        var store = new Facility("store", Map.of(), List.of(), Map.of(), Map.of(WATER, of(10)));
+        var store = new BuildingType("store", Map.of(), List.of(), Map.of(), Map.of(WATER, of(10)));
         var result = verify(new Fixture(new Stock(Map.of()), new Storage(Map.of(WATER, ZERO)),
                 List.of(new Extraction(WATER, 1, of(5))), List.of(), new Residents(200),
                 List.of(store, demand("small", WATER, 1), demand("large", WATER, 2)),
                 set -> set.isEmpty() || set.contains("store") && !set.contains("large")));
         var chosen = result.state().upkeep().operating();
         var hour = new ColonySimulation().advance(result.state(), AT.plusSeconds(3600), CATALOG, List.of());
-        assertEquals(chosen.contains("store") ? of(4) : ZERO, hour.drinkingWater().served());
-        assertEquals(chosen.contains("small") ? of(1) : ZERO, hour.upkeep().continuousPaid().getOrDefault(WATER, ZERO));
+        assertEquals(chosen.containsKey("store") ? of(4) : ZERO, hour.drinkingWater().served());
+        assertEquals(chosen.containsKey("small") ? of(1) : ZERO, hour.upkeep().continuousPaid().getOrDefault(WATER, ZERO));
     }
 
     @Test
@@ -169,7 +173,7 @@ abstract class UpkeepSelectionContract {
         var result = verify(new Fixture(new Stock(Map.of(IRON, of(1))), Storage.UNLIMITED, List.of(), List.of(),
                 new Residents(0), List.of(demand("iron", IRON, 1), demand("steel", STEEL, 1)),
                 set -> !set.contains("steel")));
-        boolean usesIron = result.state().upkeep().operating().contains("iron");
+        boolean usesIron = result.state().upkeep().operating().containsKey("iron");
         assertEquals(usesIron ? Map.of(IRON, of(1)) : Map.of(), result.upkeep().prepaid());
         assertEquals(result.upkeep().prepaid(), result.state().upkeep().paidCoverage());
         assertEquals(usesIron ? ZERO : of(1), result.state().stock().available(IRON));

@@ -13,18 +13,19 @@ import de.bwoester.coldfrontier.economycore.stock.Storage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.function.Consumer;
 
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
+import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Candidate.completion;
+import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Eligibility.RECOVERY_DUE;
 
 /** Immutable boundary inputs. Trials project the same funding, capacity and flows that a successful commit uses. */
-record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate> candidates,
-                           Upkeep.Facility completed, Stock stock, Map<ResourceId, Quantity> coverage, Quantity residentDemand,
+record OperatingAssessment(ResourceCatalog catalog, Map<Upkeep.Candidate, Long> candidates,
+                           Map<String, Upkeep.BuildingType> definitions,
+                           Upkeep.BuildingType completed, Stock stock, Map<ResourceId, Quantity> coverage, Quantity residentDemand,
                            List<Extraction> baseGroups, Storage baseStorage, List<RecipePool> basePools,
                            Map<String, RecipeWork> recipes, RecipeAllocation allocation) {
     record Plan(Stock stock, Storage storage, List<Extraction> groups, Map<ResourceId, Quantity> rates,
@@ -46,17 +47,23 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
 
     private Optional<Plan> project(Upkeep.Proposal proposal, Consumer<Work> observer) {
         observer.accept(Work.ASSESSMENT);
-        var selected = proposal.operating();
-        if (!candidates.keySet().containsAll(selected)) return Optional.empty();
-        var baseline = new HashSet<>(selected);
-        for (String id : proposal.restartOrder()) {
-            if (!baseline.remove(id) || candidates.get(id).eligibility() != Upkeep.Eligibility.RECOVERY_DUE) {
-                return Optional.empty();
-            }
+        var selected = proposal.selected();
+        var baseline = new HashMap<Upkeep.Candidate, Long>();
+        var due = new HashMap<String, Long>();
+        for (var entry : selected.entrySet()) {
+            var key = entry.getKey();
+            if (entry.getValue() > candidates.getOrDefault(key, 0L)) return Optional.empty();
+            if (key.eligibility() == RECOVERY_DUE) due.put(key.type(), entry.getValue());
+            else baseline.put(key, entry.getValue());
         }
-        if (baseline.stream().anyMatch(id -> candidates.get(id).eligibility() == Upkeep.Eligibility.RECOVERY_DUE)) {
-            return Optional.empty();
+        // Subtract instead of summing untrusted batches, so even an overflowing proposal is infeasible.
+        for (var batch : proposal.restartOrder()) {
+            long left = due.getOrDefault(batch.type(), 0L) - batch.count();
+            if (left < 0) return Optional.empty();
+            if (left == 0) due.remove(batch.type());
+            else due.put(batch.type(), left);
         }
+        if (!due.isEmpty()) return Optional.empty();
         var independent = new Contributions(baseGroups, Extraction.poolRates(catalog, baseGroups), baseStorage,
                 Map.of(), Map.of(), Map.of());
         var all = contributions(independent, selected);
@@ -86,12 +93,9 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
         }
         var supplying = proposal.restartOrder().isEmpty() ? all : contributions(independent, baseline);
         var admissionPools = proposal.restartOrder().isEmpty() ? pools : supplyingPools(supplying, pools);
-        if (completed != null && baseline.contains(completed.id())) {
-            var incumbents = new HashSet<>(baseline);
-            incumbents.remove(completed.id());
-            if (!canSupplyCompletion(incumbents, independent, supplying.continuous, balance, pools, observer)) {
-                return Optional.empty();
-            }
+        if (completed != null && baseline.remove(completion(completed.id())) != null
+                && !canSupplyCompletion(baseline, independent, supplying.continuous, balance, pools, observer)) {
+            return Optional.empty();
         }
         if (!admitsRestarts(proposal.restartOrder(), supplying, balance, admissionPools, observer)) return Optional.empty();
         var flows = flowRates(all, all.continuous, balance, pools);
@@ -101,7 +105,7 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
 
     /** Reserve the retained upkeep and test the starter before adding its effects. A shortfall
      * only on the receiving side of a handoff may be covered by the final operating proposal. */
-    private boolean canSupplyCompletion(Set<String> incumbents, Contributions independent,
+    private boolean canSupplyCompletion(Map<Upkeep.Candidate, Long> incumbents, Contributions independent,
                                         Map<ResourceId, Quantity> claims, Stock balance, List<RecipePool> funded,
                                         Consumer<Work> observer) {
         var required = continuousUpkeep(completed).keySet();
@@ -113,34 +117,62 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
             if (!Collections.disjoint(required, missing)) return false;
             // An incumbent losing its own supply cannot seed the replacement. Remove all affected
             // contributions together. Claims stay fixed and no alternative ordering is tried.
-            if (missing.isEmpty() || !incumbents.removeIf(id ->
-                    !Collections.disjoint(continuousUpkeep(candidates.get(id).facility()).keySet(), missing))) return true;
+            if (missing.isEmpty() || !incumbents.keySet().removeIf(key ->
+                    !Collections.disjoint(continuousUpkeep(definitions.get(key.type())).keySet(), missing))) return true;
         }
     }
 
     /** One boundary budget. Earlier retries add claims, never extraction or recipe capacity. */
-    private boolean admitsRestarts(List<String> order, Contributions baseline, Stock balance,
+    private boolean admitsRestarts(List<Upkeep.Restart> order, Contributions baseline, Stock balance,
                                    List<RecipePool> pools, Consumer<Work> observer) {
         if (order.isEmpty()) return true;
         var claims = new HashMap<>(baseline.continuous);
         var retained = balance.charge(baseline.storage.excess(balance, catalog)).orElseThrow();
-        for (String id : order) {
+        for (var batch : order) {
             observer.accept(Work.RECOVERY_CLAIM);
-            continuousUpkeep(candidates.get(id).facility()).forEach((resource, q) -> claims.merge(resource, q, Quantity::add));
-            // A sufficient check only. Direct claims precede recipe draws, including residents'
-            // first claim on water. Work can add supply but cannot invalidate covered upkeep.
-            // If any claim needs production, evaluate the actual admission pools below.
-            if (!pools.isEmpty() && FlowRates.calculate(retained, baseline.storage, baseline.rates, List.of(),
-                    recipes, claims, residentDemand, allocation).supported()) continue;
-            if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools, recipes, claims, residentDemand, allocation)
-                    .supported()) return false;
+            var demand = continuousUpkeep(definitions.get(batch.type()));
+            var after = new HashMap<>(claims);
+            addClaims(after, demand, batch.count());
+            // With fixed inflows and nonnegative claims the last prefix dominates every earlier one.
+            if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, List.of(),
+                    recipes, after, residentDemand, allocation).supported()) {
+                if (pools.isEmpty()) return false;
+                if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools,
+                        recipes, after, residentDemand, allocation).supported()) return false;
+                // When a retry competes for an empty recipe input, reallocating that input can
+                // change production non-monotonically. Preserve sequential admission in that case.
+                if (batch.count() > 1 && changesBudget(demand, retained, pools)) {
+                    for (long left = batch.count(); left > 1; left--) {
+                        observer.accept(Work.RECOVERY_CLAIM);
+                        addClaims(claims, demand, 1);
+                        if (!FlowRates.calculate(retained, baseline.storage, baseline.rates, pools,
+                                recipes, claims, residentDemand, allocation).supported()) return false;
+                    }
+                }
+            }
+            claims = after;
         }
         return true;
     }
 
-    private Map<ResourceId, Quantity> continuousUpkeep(Upkeep.Facility facility) {
+    private boolean changesBudget(Map<ResourceId, Quantity> demand, Stock stock, List<RecipePool> pools) {
+        for (var pool : pools) {
+            if (pool.fundedProgress().isEmpty() || pool.operationsPerHour().equals(ZERO)) continue;
+            for (var input : recipes.get(pool.recipe().id()).continuousInputs()) {
+                if (demand.containsKey(input) && stock.available(input).equals(ZERO)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static void addClaims(Map<ResourceId, Quantity> claims, Map<ResourceId, Quantity> demand, long count) {
+        var units = Quantity.of(count);
+        demand.forEach((resource, amount) -> claims.merge(resource, amount.multiply(units), Quantity::add));
+    }
+
+    private Map<ResourceId, Quantity> continuousUpkeep(Upkeep.BuildingType type) {
         var claim = new HashMap<ResourceId, Quantity>();
-        facility.hourlyUpkeep().forEach((id, amount) -> {
+        type.hourlyUpkeep().forEach((id, amount) -> {
             if (!amount.equals(ZERO) && catalog.settlementOf(id) == Settlement.CONTINUOUS) claim.put(id, amount);
         });
         return claim;
@@ -150,21 +182,23 @@ record OperatingAssessment(ResourceCatalog catalog, Map<String, Upkeep.Candidate
                                  Map<String, Quantity> recipeCapacity, Map<ResourceId, Quantity> continuous,
                                  Map<ResourceId, Quantity> discrete) {}
 
-    private Contributions contributions(Contributions base, Set<String> selected) {
+    private Contributions contributions(Contributions base, Map<Upkeep.Candidate, Long> selected) {
         if (selected.isEmpty()) return base;
         var groups = new ArrayList<>(base.groups);
         var extraStorage = new HashMap<ResourceId, Quantity>();
         var capacity = new HashMap<>(base.recipeCapacity);
         var continuous = new HashMap<>(base.continuous);
         var discrete = new HashMap<>(base.discrete);
-        for (String id : selected.stream().sorted().toList()) {
-            var facility = candidates.get(id).facility();
-            groups.addAll(facility.extraction());
-            facility.storage().forEach((resource, q) -> extraStorage.merge(resource, q, Quantity::add));
-            facility.recipeCapacity().forEach((recipe, q) -> capacity.merge(recipe, q, Quantity::add));
-            facility.hourlyUpkeep().forEach((resource, q) -> {
+        for (var key : selected.keySet().stream().sorted().toList()) {
+            var type = definitions.get(key.type());
+            long count = selected.get(key);
+            var units = Quantity.of(count);
+            type.addExtraction(groups, count);
+            type.storage().forEach((resource, q) -> extraStorage.merge(resource, q.multiply(units), Quantity::add));
+            type.recipeCapacity().forEach((recipe, q) -> capacity.merge(recipe, q.multiply(units), Quantity::add));
+            type.hourlyUpkeep().forEach((resource, q) -> {
                 var target = catalog.settlementOf(resource) == Settlement.DISCRETE ? discrete : continuous;
-                if (!q.equals(ZERO)) target.merge(resource, q, Quantity::add);
+                if (!q.equals(ZERO)) target.merge(resource, q.multiply(units), Quantity::add);
             });
         }
         var pooled = Extraction.coalesce(groups);

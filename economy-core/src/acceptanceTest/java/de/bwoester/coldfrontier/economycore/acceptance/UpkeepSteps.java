@@ -17,19 +17,20 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static de.bwoester.coldfrontier.economycore.acceptance.ColonyFixture.minute;
 import static de.bwoester.coldfrontier.economycore.catalog.ResourceCatalog.*;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.ZERO;
 import static de.bwoester.coldfrontier.economycore.quantity.Quantity.of;
+import static de.bwoester.coldfrontier.economycore.simulation.Upkeep.Candidate.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class UpkeepSteps {
     private final ColonyFixture colony;
-    private Proposal scripted = new Proposal(Set.of(), List.of());
+    private Proposal scripted = Proposal.all(Map.of());
     private final List<Decision> decisions = new ArrayList<>();
     private ColonyFixture idle;
     private Instant attempt;
@@ -44,8 +45,8 @@ public class UpkeepSteps {
         });
     }
 
-    private static Facility facility(String id, Map<ResourceId, Quantity> upkeep) {
-        return new Facility(id, upkeep, List.of(), Map.of(), Map.of());
+    private static BuildingType facility(String id, Map<ResourceId, Quantity> upkeep) {
+        return new BuildingType(id, upkeep, List.of(), Map.of(), Map.of());
     }
 
     private void stock(long iron, long energy) {
@@ -53,7 +54,9 @@ public class UpkeepSteps {
     }
 
     private void active(String... ids) {
-        assertEquals(Set.of(ids), colony.state.upkeep().operating());
+        var expected = new HashMap<String, Long>();
+        for (String type : ids) expected.merge(type, 1L, Long::sum);
+        assertEquals(expected, colony.state.upkeep().operating());
     }
 
     private void iron(Quantity coverage, long stock) {
@@ -87,7 +90,7 @@ public class UpkeepSteps {
 
     @Given("a facility needs 10 energy per hour and independent supply provides {long} energy per hour")
     public void continuous(long supply) {
-        colony.facilities = List.of(facility("A", Map.of(ENERGY, of(10))));
+        colony.facilities = List.of(facility("A", Map.of(ENERGY, of(10))).units(1));
         colony.groups = List.of(new Extraction(ENERGY, 1, of(supply)));
     }
 
@@ -100,7 +103,7 @@ public class UpkeepSteps {
 
     @Then("the facility is {word} and energy stock is {bigdecimal}")
     public void state(String state, BigDecimal balance) {
-        assertEquals(state.equals("active"), colony.state.upkeep().operating().contains("A"));
+        assertEquals(state.equals("active"), colony.state.upkeep().operating().containsKey("A"));
         assertEquals(exact(balance), colony.state.stock().available(ENERGY));
     }
 
@@ -132,7 +135,7 @@ public class UpkeepSteps {
 
     @Given("two eligible facilities each require 1 discrete iron per hour")
     public void twoIron() {
-        colony.facilities = List.of(facility("A", Map.of(IRON, of(1))), facility("B", Map.of(IRON, of(1))));
+        colony.facilities = List.of(facility("A", Map.of(IRON, of(1))).units(2));
     }
 
     @Given("opening iron stock is {long} with no paid coverage")
@@ -145,7 +148,7 @@ public class UpkeepSteps {
 
     @Then("both facilities operate with {long} spendable iron and {long} paid iron coverage")
     @Then("both operate with {long} spendable iron and {long} paid iron coverage")
-    public void both(long balance, long coverage) { active("A", "B"); iron(of(coverage), balance); }
+    public void both(long balance, long coverage) { active("A", "A"); iron(of(coverage), balance); }
 
     @Then("both facilities are disabled with 0 spendable iron and 0 paid iron coverage")
     public void neither() { active(); iron(ZERO, 0); }
@@ -169,7 +172,7 @@ public class UpkeepSteps {
     @When("one facility is destroyed at minute {long}")
     @When("the facility is destroyed at minute {long}")
     public void destroy(long time) {
-        colony.inputs.add(new Destruction(minute(time), "A"));
+        colony.inputs.add(new Destruction(minute(time), Group.running("A"), 1));
         advance(time);
         idle = colony.restore();
     }
@@ -179,10 +182,10 @@ public class UpkeepSteps {
     public void coverage(BigDecimal amount, long balance) { iron(exact(amount), balance); }
 
     @Then("the remaining facility operates with 1 paid iron coverage and 0 spendable iron")
-    public void remaining() { active("B"); iron(of(1), 0); }
+    public void remaining() { active("A"); iron(of(1), 0); }
 
     @Given("a facility requires 2 discrete iron per hour")
-    public void ironOnly() { colony.facilities = List.of(facility("A", Map.of(IRON, of(2)))); }
+    public void ironOnly() { colony.facilities = List.of(facility("A", Map.of(IRON, of(2))).units(1)); }
 
     @When("the colony reaches minute {long} with no applicable upkeep demand")
     public void idleUntil(long time) { advance(time); active(); }
@@ -210,7 +213,7 @@ public class UpkeepSteps {
     public void idleRestore() { idle.advance(minute(84)); equivalent(idle); }
 
     @Given("a facility needs 2 discrete iron and 10 continuous energy per hour")
-    public void mixed() { colony.facilities = List.of(facility("A", Map.of(IRON, of(2), ENERGY, of(10)))); }
+    public void mixed() { colony.facilities = List.of(facility("A", Map.of(IRON, of(2), ENERGY, of(10))).units(1)); }
 
     @Given("opening stock is 1 iron and {long} energy with no paid coverage or independent energy supply")
     @Given("opening stock is 1 iron and {long} energy with no paid coverage or other supply")
@@ -233,7 +236,7 @@ public class UpkeepSteps {
     public void stopped() {
         active(); iron(of(4, 5), 0);
         assertEquals(ZERO, colony.state.stock().available(ENERGY));
-        assertEquals(of(8), colony.state.upkeep().retryInHours().get("A"));
+        assertEquals(Map.of(Group.waiting("A", new Time(minute(486))), 1L), colony.state.upkeep().groups());
     }
 
     @When("independent energy supply of {long} per hour begins at minute {long}")
@@ -244,7 +247,7 @@ public class UpkeepSteps {
 
     @When("its scheduled automatic recovery is evaluated at that instant")
     public void retried() {
-        assertEquals(List.of(new Transition(new Time(minute(486), ZERO), "A", Outcome.RECOVERED)),
+        assertEquals(List.of(new Transition(new Time(minute(486), ZERO), "A", Outcome.RECOVERED, 1)),
                 colony.results.getLast().upkeep().transitions());
     }
 
@@ -265,21 +268,21 @@ public class UpkeepSteps {
     @Given("A requires positive discrete iron upkeep, B positive discrete steel upkeep, and C both")
     public void competingBills() {
         var output = List.of(new Extraction(ICE, 1, of(1)));
-        colony.facilities = List.of(facility("A", Map.of(IRON, of(1))),
-                new Facility("B", Map.of(STEEL, of(1)), output, Map.of(), Map.of()),
-                new Facility("C", Map.of(IRON, of(1), STEEL, of(1)), output, Map.of(), Map.of()));
+        colony.facilities = List.of(facility("A", Map.of(IRON, of(1))).units(1),
+                new BuildingType("B", Map.of(STEEL, of(1)), output, Map.of(), Map.of()).units(1),
+                new BuildingType("C", Map.of(IRON, of(1), STEEL, of(1)), output, Map.of(), Map.of()).units(1));
     }
 
     @Given("there is 1 spendable iron and 0 steel with neither pool having paid coverage")
     public void onlyIron() { stock(1, 0); }
 
     @Given("the selection strategy returns a complete feasible result disabling B and C")
-    public void chooseA() { scripted = new Proposal(Set.of("A"), List.of()); }
+    public void chooseA() { scripted = Proposal.all(Map.of(incumbent("A"), 1L)); }
 
     @Then("the initial request for one iron and one steel fails without any new debit")
     public void atomic() {
         var boundary = decisions.getFirst();
-        assertFalse(boundary.feasible().test(new Proposal(Set.of("A", "B", "C"), List.of())));
+        assertFalse(boundary.feasible().test(Proposal.all(Map.of(incumbent("A"), 1L, incumbent("B"), 1L, incumbent("C"), 1L))));
         assertEquals(of(1), boundary.stock().available(IRON));
         assertTrue(boundary.paidCoverage().isEmpty());
     }
@@ -298,7 +301,7 @@ public class UpkeepSteps {
     public void singleCommit() {
         assertEquals(Map.of(IRON, of(1)), colony.results.getLast().upkeep().prepaid());
         assertTrue(colony.results.getLast().recipes().isEmpty());
-        assertEquals(List.of("B", "C"), events(colony).stream().map(Transition::facility).toList());
+        assertEquals(List.of("B", "C"), events(colony).stream().map(Transition::type).toList());
         colony.checkRepeat();
     }
 
@@ -310,15 +313,15 @@ public class UpkeepSteps {
 
     @Given("two operating consumers each need 10 energy upkeep per hour and produce no energy")
     public void plantConsumers() {
-        colony.facilities = List.of(new Facility("plant", Map.of(ENERGY, of(5)), List.of(), Map.of("A", of(1)), Map.of()),
-                facility("B", Map.of(ENERGY, of(10))), facility("C", Map.of(ENERGY, of(10))));
+        colony.facilities = List.of(new BuildingType("plant", Map.of(ENERGY, of(5)), List.of(), Map.of("A", of(1)), Map.of()).units(1),
+                facility("B", Map.of(ENERGY, of(10))).units(1), facility("C", Map.of(ENERGY, of(10))).units(1));
         stock(0, 5);
         open();
         active("plant", "B", "C");
     }
 
     @Given("energy stock is exhausted")
-    public void exhaustPlant() { scripted = new Proposal(Set.of("plant", "B"), List.of()); attempt = minute(60); }
+    public void exhaustPlant() { scripted = Proposal.all(Map.of(incumbent("plant"), 1L, incumbent("B"), 1L)); attempt = minute(60); }
 
     @When("the strategy determines a complete feasible operating selection")
     public void assessPlant() { colony.advance(attempt); assertEquals(ZERO, colony.state.stock().available(ENERGY)); }
@@ -334,15 +337,15 @@ public class UpkeepSteps {
     }
 
     @Then("selecting only the plant for shutdown is not a valid result")
-    public void losingPlant() { assertFalse(decisions.getFirst().feasible().test(new Proposal(Set.of("B", "C"), List.of()))); }
+    public void losingPlant() { assertFalse(decisions.getFirst().feasible().test(Proposal.all(Map.of(incumbent("B"), 1L, incumbent("C"), 1L)))); }
 
     @Then("no trial changes affect stock or operating state")
     public void pureTrials() {
         var state = colony.state;
         var boundary = decisions.getFirst();
         for (int i = 0; i < 2; i++) {
-            assertTrue(boundary.feasible().test(new Proposal(Set.of("plant", "C"), List.of())));
-            assertFalse(boundary.feasible().test(new Proposal(Set.of("B", "C"), List.of())));
+            assertTrue(boundary.feasible().test(Proposal.all(Map.of(incumbent("plant"), 1L, incumbent("C"), 1L))));
+            assertFalse(boundary.feasible().test(Proposal.all(Map.of(incumbent("B"), 1L, incumbent("C"), 1L))));
         }
         colony.checkRepeat();
         assertEquals(state, colony.state);
@@ -360,11 +363,11 @@ public class UpkeepSteps {
         var newcomer = facility("N", Map.of(ENERGY, of(10)));
         var source = new Extraction(ENERGY, 1, of(10));
         if (recovering) {
-            colony.facilities = List.of(newcomer);
+            colony.facilities = List.of(newcomer.units(1));
             colony.inputs.add(new Completion(minute(1), incumbent));
             colony.inputs.add(new Activation(minute(1), source));
         } else {
-            colony.facilities = List.of(incumbent);
+            colony.facilities = List.of(incumbent.units(1));
             colony.groups = List.of(source);
             colony.inputs.add(new Completion(attempt, newcomer));
         }
@@ -373,7 +376,7 @@ public class UpkeepSteps {
     }
 
     @Given("the configured valid strategy chooses to retain only the candidate")
-    public void chooseNewcomer() { scripted = new Proposal(Set.of("N"), recovering ? List.of("N") : List.of()); }
+    public void chooseNewcomer() { scripted = Proposal.all(Map.of(recovering ? due("N") : completion("N"), 1L)); }
 
     @When("the colony settles the activation attempt")
     public void compete() { colony.advance(attempt); }
@@ -381,8 +384,8 @@ public class UpkeepSteps {
     @Then("the incumbent is disabled and the candidate becomes active at that effective time")
     public void swapped() {
         active("N");
-        assertEquals(List.of(new Transition(new Time(attempt, ZERO), "I", Outcome.DISABLED),
-                new Transition(new Time(attempt, ZERO), "N", recovering ? Outcome.RECOVERED : Outcome.ACTIVATED)),
+        assertEquals(List.of(new Transition(new Time(attempt, ZERO), "I", Outcome.DISABLED, 1),
+                new Transition(new Time(attempt, ZERO), "N", recovering ? Outcome.RECOVERED : Outcome.ACTIVATED, 1)),
                 colony.results.getLast().upkeep().transitions());
     }
 
@@ -395,20 +398,22 @@ public class UpkeepSteps {
 
     @Then("the incumbent cannot automatically retry at that same instant")
     public void noImmediateRetry() {
-        assertEquals(of(8), colony.state.upkeep().retryInHours().get("I"));
+        assertEquals(1L, colony.state.upkeep().groups().get(Group.waiting("I", new Time(attempt.plusSeconds(28800)))));
         colony.checkRepeat();
     }
 
     @Given("a disabled solar-powered pump and a disabled water-cooled generator are due at hour 8")
     public void disabledPair() {
-        var pump = new Facility("pump", Map.of(ENERGY, of(1)), List.of(new Extraction(WATER, 1, of(1))),
+        var pump = new BuildingType("pump", Map.of(ENERGY, of(1)), List.of(new Extraction(WATER, 1, of(1))),
                 Map.of(), Map.of());
-        var generator = new Facility("generator", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(1))),
+        var generator = new BuildingType("generator", Map.of(WATER, of(1)), List.of(new Extraction(ENERGY, 1, of(1))),
                 Map.of(), Map.of());
         colony.storage = new Storage(Map.of(ENERGY, ZERO));
-        colony.facilities = List.of(pump, generator);
+        colony.facilities = List.of(pump.units(1), generator.units(1));
         colony.open();
-        assertEquals(Map.of("pump", of(8), "generator", of(8)), colony.state.upkeep().retryInHours());
+        var due = new Time(minute(480));
+        assertEquals(Map.of(Group.waiting("pump", due), 1L, Group.waiting("generator", due), 1L),
+                colony.state.upkeep().groups());
     }
 
     @When("solar supplies the pump and {int} water is delivered at that exact hour")
@@ -417,7 +422,7 @@ public class UpkeepSteps {
         colony.inputs.add(new StorageChange(due, ENERGY, of(100), StoreTransition.ACTIVATION));
         colony.inputs.add(new Activation(due, new Extraction(ENERGY, 1, of(1))));
         if (water > 0) colony.inputs.add(new Delivery("water", due, Map.of(WATER, of(water))));
-        scripted = new Proposal(Set.of("pump"), List.of("pump"));
+        scripted = new Proposal(Map.of(due("pump"), 1L), List.of(new Restart("pump", 1)));
         colony.advance(due);
     }
 
@@ -426,10 +431,11 @@ public class UpkeepSteps {
         if (state.equals("operating")) {
             active("pump", "generator");
             assertEquals(of(1), colony.state.stock().available(WATER));
-            assertTrue(colony.state.upkeep().retryInHours().isEmpty());
+            assertTrue(colony.state.upkeep().groups().keySet().stream().allMatch(Group::operating));
         } else {
             active("pump");
-            assertEquals(Map.of("generator", of(8)), colony.state.upkeep().retryInHours());
+            assertEquals(Map.of(Group.waiting("generator", new Time(minute(960))), 1L,
+                Group.running("pump"), 1L), colony.state.upkeep().groups());
             assertEquals(ZERO, colony.state.stock().available(WATER));
         }
         colony.checkRepeat();
@@ -442,7 +448,7 @@ public class UpkeepSteps {
         colony.advance(minute(960));
         equivalent(restored);
         active("pump", "generator");
-        assertEquals(1, events(colony).stream().filter(e -> e.facility().equals("generator")
+        assertEquals(1, events(colony).stream().filter(e -> e.type().equals("generator")
                 && e.outcome() == Outcome.RECOVERED).count());
     }
 }
