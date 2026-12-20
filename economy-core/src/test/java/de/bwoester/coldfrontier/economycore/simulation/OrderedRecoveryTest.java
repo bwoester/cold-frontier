@@ -370,4 +370,30 @@ class OrderedRecoveryTest {
             assertEquals(Map.of(CHEMICAL_ELEMENTS, of(10)), empty.upkeep().continuousPaid());
         }
     }
+
+    @Test
+    void laterRecipeReallocationCannotRescueAnUnsupportedIntermediateClaim() {
+        var chemical = new Recipe("chemical", Map.of(WATER, of(1)), Map.of(CHEMICAL_ELEMENTS, of(3, 2)));
+        var mill = new Recipe("mill", Map.of(WATER, of(1), ENERGY, of(1)), Map.of(IRON, of(1)));
+        var pools = List.of(new RecipePool(chemical, of(4)), new RecipePool(mill, of(4)));
+        var users = new BuildingType("user", Map.of(ENERGY, of(1), CHEMICAL_ELEMENTS, of(1)),
+                List.of(), Map.of(), Map.of());
+        var base = new BuildingType("base", Map.of(CHEMICAL_ELEMENTS, of(3, 2)), List.of(), Map.of(), Map.of());
+        var opening = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
+                List.of(), pools, CATALOG, Map.of(), new Residents(0), List.of(users.units(4))).state();
+        // Both pools initially get 2 water/h each. At two restarts 3 chemicals/h cannot cover 3.5.
+        // Four restarts would starve the mill of energy, freeing all water for 6 chemicals/h against 5.5.
+        var supply = List.of(new Extraction(ENERGY, 1, of(4)), new Extraction(WATER, 1, of(4)));
+        var established = new ColonySimulation().openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
+                supply, pools, CATALOG, Map.of(), new Residents(0), List.of(users.units(4), base.units(1)));
+        assertEquals(4L, established.state().upkeep().operating().get("user"));
+        var sim = new ColonySimulation(d -> {
+            assertFalse(d.feasible().test(Proposal.all(d.candidates())));
+            assertFalse(d.feasible().test(Proposal.all(Map.of(completion("base"), 1L, due("user"), 2L))));
+            return Proposal.all(Map.of(completion("base"), 1L, due("user"), 1L));
+        });
+        var result = sim.advance(opening, DUE, CATALOG, List.of(new Activation(DUE, supply.getFirst()),
+                new Activation(DUE, supply.getLast()), new Completion(DUE, base)));
+        assertEquals(Map.of("base", 1L, "user", 1L), result.state().upkeep().operating());
+    }
 }

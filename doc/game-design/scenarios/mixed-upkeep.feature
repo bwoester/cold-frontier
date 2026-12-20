@@ -126,3 +126,19 @@ Feature: Mixed fixed upkeep funds supported colony operation
       | water | state     |
       | 0     | disabled  |
       | 1     | operating |
+
+  @issue-187
+  Scenario Outline: Destruction and partial recovery preserve separate retry times
+    Given 1000 identical mines each need 1 energy per hour and only 880 can operate at opening
+    And the supply falls to 800 per hour at hour 1
+    Then 800 mines operate, 120 retry at hour 8 and 80 retry at hour 9
+    When one <target> mine is destroyed at hour 2 and supply matches remaining operation
+    Then <active> mines operate, <due> retry at hour 8 and 80 retry at hour 9
+    When supply for 50 additional mines arrives at hour 8 and the strategy restarts that many
+    Then <running> mines operate, 80 retry at hour 9 and <failed> retry at hour 16
+    And restoring before the first retry gives the same payments and outcomes
+
+    Examples:
+      | target          | active | due | running | failed |
+      | operating       |    799 | 120 |     849 |     70 |
+      | due at hour 8   |    800 | 119 |     850 |     69 |
