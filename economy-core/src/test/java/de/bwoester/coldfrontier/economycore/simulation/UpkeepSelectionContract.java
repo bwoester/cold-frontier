@@ -42,7 +42,7 @@ abstract class UpkeepSelectionContract {
                            Residents residents, List<BuildingType> facilities, Predicate<Set<String>> legal) {}
 
     private AdvanceResult exercise(Fixture fixture, boolean reverse) {
-        var invocations = new ArrayList<Set<String>>();
+        var invocations = new ArrayList<Map<String, Long>>();
         var policy = strategy();
         var sim = new ColonySimulation(decision -> {
             var ids = decision.candidates().keySet().stream().sorted().toList();
@@ -68,14 +68,14 @@ abstract class UpkeepSelectionContract {
             var selected = proposal.operating().keySet();
             assertTrue(ordered.keySet().containsAll(proposal.selected().keySet()));
             assertTrue(fixture.legal.test(selected), selected::toString);
-            invocations.add(selected);
+            invocations.add(proposal.operating());
             return proposal;
         }, (facility, time) -> Optional.empty());
 
         var inventory = reverse ? fixture.facilities.reversed() : fixture.facilities;
         var result = sim.openOperating(AT, fixture.stock, fixture.storage, fixture.groups, fixture.pools,
                 CATALOG, Map.of(), fixture.residents, inventory.stream().map(type -> type.units(1)).toList());
-        assertEquals(List.of(result.state().upkeep().operating().keySet()), invocations);
+        assertEquals(List.of(result.state().upkeep().operating()), invocations);
         assertEquals(fixture.facilities.size() - result.state().upkeep().operating().size(), result.upkeep().transitions().size());
         assertTrue(result.upkeep().continuousPaid().isEmpty());
         assertTrue(result.recipes().isEmpty());
@@ -106,8 +106,9 @@ abstract class UpkeepSelectionContract {
                 var ids = d.candidates().keySet().stream().sorted().toList();
                 var candidates = new LinkedHashMap<Candidate, Long>();
                 for (var id : reverse ? ids.reversed() : ids) candidates.put(id, d.candidates().get(id));
-                var input = new Upkeep.Decision(d.time(), candidates, d.definitions(), d.stock(), d.paidCoverage(), d.residentWaterPerHour(),
-                        d.catalog(), d.independentExtraction(), d.independentStorage(), d.independentPools(), d.evaluate());
+                var input = new Upkeep.Decision(d.time(), candidates, d.definitions(), d.stock(), d.paidCoverage(),
+                        d.residentWaterPerHour(), d.catalog(), d.independentExtraction(), d.independentStorage(),
+                        d.independentPools(), d.evaluate());
                 var selectedPair = Map.of(incumbent("incumbent"), 1L, due("A"), 1L, due("B"), 1L);
                 for (var order : List.of(List.of("A", "B"), List.of("B", "A"))) {
                     assertTrue(input.feasible().test(new Proposal(selectedPair,

@@ -81,7 +81,8 @@ class OrderedRecoveryTest {
         var checkpoint = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
                 List.of(), pools, CATALOG, Map.of(), new Residents(0), List.of(generator.units(1), pump.units(1))).state();
         var attempts = new AtomicInteger();
-        var pumpFirst = new Proposal(Map.of(due("generator"), 1L, due("pump"), 1L), List.of(new Restart("pump", 1), new Restart("generator", 1)));
+        var pumpFirst = new Proposal(Map.of(due("generator"), 1L, due("pump"), 1L),
+                List.of(new Restart("pump", 1), new Restart("generator", 1)));
         var pumpOnly = new Proposal(Map.of(due("pump"), 1L), List.of(new Restart("pump", 1)));
         var invalid = new ColonySimulation(d -> {
             int before = attempts.get();
@@ -117,7 +118,8 @@ class OrderedRecoveryTest {
                 new BuildingType("b", Map.of(WATER, of(1)), List.of(), Map.of(), Map.of()));
         var residents = new Residents(100);
         var checkpoint = new ColonySimulation(d -> NONE).openOperating(START, new Stock(Map.of()), Storage.UNLIMITED,
-                List.of(new Extraction(WATER, 1, of(2))), List.of(industry), CATALOG, Map.of(), residents, facilities.stream().map(type -> type.units(1)).toList()).state();
+                List.of(new Extraction(WATER, 1, of(2))), List.of(industry), CATALOG, Map.of(), residents,
+                facilities.stream().map(type -> type.units(1)).toList()).state();
         var checks = new AtomicInteger();
         var allocations = new AtomicInteger();
         var sim = new ColonySimulation(d -> fail("Both retries have support"), Recovery.EVERY_EIGHT_HOURS, step -> {
@@ -166,7 +168,7 @@ class OrderedRecoveryTest {
         var keepA = new Proposal(Map.of(due("a"), 1L), List.of(new Restart("a", 1)));
         var sim = new ColonySimulation(d -> {
             // The pump can support one retry. A's extra water cannot support B in this round.
-            assertFalse(d.feasible().test(new Proposal(Map.of(due("a"), 1L, due("b"), 1L), List.of(new Restart("a", 1), new Restart("b", 1)))));
+            assertFalse(d.feasible().test(Proposal.all(Map.of(due("a"), 1L, due("b"), 1L))));
             assertTrue(d.feasible().test(keepA));
             return keepA;
         });
@@ -216,10 +218,13 @@ class OrderedRecoveryTest {
 
     @Test
     void eitherExplicitOrderOrKeepingOnlyTheIncumbentCanBeCommitted() {
-        for (var proposal : List.of(KEEP, new Proposal(Map.of(due("A"), 1L, due("B"), 1L), List.of(new Restart("B", 1), new Restart("A", 1))),
-                new Proposal(Map.of(due("A"), 1L, due("B"), 1L), List.of(new Restart("A", 1), new Restart("B", 1))))) {
+        var both = Map.of(due("A"), 1L, due("B"), 1L);
+        var reversed = new Proposal(both, List.of(new Restart("B", 1), new Restart("A", 1)));
+        for (var proposal : List.of(KEEP, reversed, Proposal.all(both))) {
             var result = new ColonySimulation(d -> proposal).advance(beforeRetry(), DUE, CATALOG, relief(2));
             assertEquals(proposal.operating(), result.state().upkeep().operating());
+            assertEquals(proposal.restartOrder(), result.upkeep().transitions().stream()
+                    .filter(t -> t.outcome() == Outcome.RECOVERED).map(t -> new Restart(t.type(), t.count())).toList());
             assertEquals(proposal.restartOrder().isEmpty() ? Map.of() : Map.of(IRON, of(1)), result.upkeep().prepaid());
         }
     }
@@ -284,7 +289,8 @@ class OrderedRecoveryTest {
         var cooling = new Extraction(WATER, 1, of(1));
         var plant = new BuildingType("plant", Map.of(WATER, of(1)), List.of(old), Map.of(), Map.of());
         var opening = new ColonySimulation(d -> Proposal.all(Map.of(incumbent("mine"), 1L))).openOperating(START, new Stock(Map.of()),
-                Storage.UNLIMITED, List.of(old), List.of(), CATALOG, Map.of(), new Residents(0), List.of(mine.units(1), retry.units(1))).state();
+                Storage.UNLIMITED, List.of(old), List.of(), CATALOG, Map.of(), new Residents(0),
+                List.of(mine.units(1), retry.units(1))).state();
         var handoff = Proposal.all(Map.of(incumbent("mine"), 1L, completion("plant"), 1L));
         var sim = new ColonySimulation(d -> {
             assertFalse(d.feasible().test(Proposal.all(d.candidates())));

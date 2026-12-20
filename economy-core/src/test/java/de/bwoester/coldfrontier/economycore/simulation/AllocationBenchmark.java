@@ -163,19 +163,20 @@ final class AllocationBenchmark {
                 () -> sim.advance(opening, Duration.ofHours(1), catalog, List.of()),
                 () -> {
                     var result = observed.advance(opening, Duration.ofHours(1), catalog, List.of());
-                    if (!result.drinkingWater().served().equals(residents.hourlyDemand())
-                            || result.state().upkeep().operating().values().stream().mapToLong(Long::longValue).sum() != FACILITIES) throw new AssertionError();
+                    long active = result.state().upkeep().operating().values().stream().mapToLong(Long::longValue).sum();
+                    if (!result.drinkingWater().served().equals(residents.hourlyDemand()) || active != FACILITIES) {
+                        throw new AssertionError();
+                    }
                 });
     }
 
     private void measure(String task, int boundaries, int repetitions, Supplier<?> run, Runnable diagnostics) {
         assessments = prefixes = solves = rounds = bits = 0;
         diagnostics.run();
-        boolean storm = prefixes == FACILITIES;
-        int samples = storm ? 1 : 5;
+        int samples = 5;
         var times = new long[samples];
         var bytes = new long[samples];
-        for (int sample = storm ? 0 : -3; sample < samples; sample++) {
+        for (int sample = -3; sample < samples; sample++) {
             long memory = MEMORY.getCurrentThreadAllocatedBytes();
             long start = System.nanoTime();
             for (int j = 0; j < repetitions; j++) sink = run.get();
