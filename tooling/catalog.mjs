@@ -92,10 +92,12 @@ function playerEntry({
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join(' ')
   const { description, story, comments, dialogue } = presentation
+  const { iron, energy } = construction.planetResources
   return {
     id,
     title,
-    construction,
+    // Preserve the established display order regardless of YAML mapping order.
+    construction: { ...construction, planetResources: { iron, energy } },
     productionPerGameHour,
     fixedUpkeepPerGameHour,
     storageCapacity,

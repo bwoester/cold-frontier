@@ -4,6 +4,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -15,6 +16,10 @@ import { compile, run } from './catalog.mjs'
 
 const fixtures = join(import.meta.dirname, 'fixtures')
 const read = (file) => readFileSync(file, 'utf8')
+
+function snapshot(dir) {
+  return Object.fromEntries(readdirSync(dir).map((name) => [name, readFileSync(join(dir, name))]))
+}
 
 function fixture(t) {
   const temp = mkdtempSync(join(tmpdir(), 'buildings-'))
@@ -93,8 +98,7 @@ test('slug, filename, stable identity and duplicate definitions', (t) => {
 test('rejected edits preserve both last good outputs, unlisted mistakes are advisory', (t) => {
   const f = fixture(t)
   f.run('generate')
-  const snapshot = () => ['players', 'playable'].map((name) => read(join(f.out, name + '.json')))
-  const before = snapshot()
+  const before = snapshot(f.out)
   for (const [from, to, reason] of [
     ['iron: 1', 'iron: -1', /planetResources\/iron.*>= 0/],
     ['iron: 1', 'iron: null', /iron.*integer/],
@@ -128,7 +132,7 @@ test('rejected edits preserve both last good outputs, unlisted mistakes are advi
         return true
       },
     )
-    assert.deepEqual(snapshot(), before)
+    assert.deepEqual(snapshot(f.out), before)
   }
   f.select('')
   assert.deepEqual(f.compile().players, [])
@@ -177,4 +181,16 @@ test('read-only dialogue review preserves comments, order and a one-line transla
   assert.equal(text.split('\n').filter((line, i) => line !== f.original.split('\n')[i]).length, 1)
   writeFileSync(f.file, f.original)
   assert.deepEqual(f.compile().playable, playable)
+})
+
+test('construction resource order is stable across YAML key permutations', (t) => {
+  const f = fixture(t)
+  f.run('generate')
+  const before = snapshot(f.out)
+  f.edit('    iron: 1\n    energy: 1', '    energy: 1\n    iron: 1')
+  f.run('check')
+  f.run('generate')
+  assert.deepEqual(snapshot(f.out), before)
+  const [entry] = f.compile().players
+  assert.deepEqual(Object.keys(entry.construction.planetResources), ['iron', 'energy'])
 })
