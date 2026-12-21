@@ -8,6 +8,10 @@ import { compile, run } from './catalog.mjs'
 const source = join(import.meta.dirname, '../doc/game-design')
 const read = (file) => readFileSync(file, 'utf8')
 
+// Target the two editable iron lines independently of their current quantities.
+const cost = /(?<=^    )iron: .+$/m
+const rate = /(?<=^  )iron: .+$/m
+
 function fixture(t) {
   const temp = mkdtempSync(join(tmpdir(), 'buildings-'))
   t.after(() => rmSync(temp, { recursive: true, force: true }))
@@ -35,7 +39,7 @@ function fixture(t) {
     warnings,
     select: (ids) => writeFileSync(join(root, 'catalog.yaml'), 'buildings: [' + ids + ']'),
     edit: (from, to) => {
-      assert(original.includes(from), from)
+      assert(from instanceof RegExp ? from.test(original) : original.includes(from), String(from))
       writeFileSync(file, original.replace(from, to))
     },
     compile: (id) => compile(root, id, (message) => warnings.push(message)),
@@ -88,13 +92,13 @@ test('rejected edits preserve both last good outputs, unlisted mistakes are advi
   const snapshot = () => ['players', 'playable'].map((name) => read(join(f.out, name + '.json')))
   const before = snapshot()
   for (const [from, to, reason] of [
-    ['iron: 1', 'iron: -1', /planetResources\/iron.*>= 0/],
-    ['iron: 1', 'iron: null', /iron.*integer/],
-    ['iron: 1', 'iron: 1.5', /iron.*integer/],
-    ['iron: 1', 'iron: 9007199254740992', /iron.*<=/],
-    ['iron: 1', 'unknown: 1', /unknown/],
-    ['iron: 1', 'iron: 1\n    iron: 2', /unique/],
-    ['iron: 3600', 'iron: [', /flow sequence/i],
+    [cost, 'iron: -1', /planetResources\/iron.*>= 0/],
+    [cost, 'iron: null', /iron.*integer/],
+    [cost, 'iron: 1.5', /iron.*integer/],
+    [cost, 'iron: 9007199254740992', /iron.*<=/],
+    [cost, 'unknown: 1', /unknown/],
+    [cost, 'iron: 1\n    iron: 2', /unique/],
+    [rate, 'iron: [', /flow sequence/i],
     ['baseGameSeconds: 2', 'baseGameSeconds: 0', /baseGameSeconds.*>= 1/],
     ['population: 1', '', /required property 'population'/],
     ['energy: 3600', 'credits: 1', /credits/],
@@ -130,7 +134,7 @@ test('rejected edits preserve both last good outputs, unlisted mistakes are advi
 
 test('edited rates reach both outputs, explicit zero and optional content are preserved', (t) => {
   const f = fixture(t)
-  f.edit('iron: 3600', 'iron: 4173')
+  f.edit(rate, 'iron: 4173')
   f.run('generate')
   const first = read(join(f.out, 'players.json'))
   f.run('generate')
@@ -141,7 +145,7 @@ test('edited rates reach both outputs, explicit zero and optional content are pr
       .amounts.IRON,
     4173,
   )
-  f.edit('iron: 1', 'iron: 0')
+  f.edit(cost, 'iron: 0')
   assert.equal(f.compile().playable.IRON_MINE.costs.planetResources.amounts.IRON, 0)
   writeFileSync(f.file, f.original.split('  comments:')[0])
   assert.equal(f.compile().players[0].comments, undefined)

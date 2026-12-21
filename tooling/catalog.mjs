@@ -14,6 +14,7 @@ import schema from './building.schema.json' with { type: 'json' }
 
 const ajv = new Ajv({ allErrors: true, ownProperties: true })
 const building = ajv.compile(schema)
+const slug = ajv.compile(schema.properties.id)
 const selection = ajv.compile({
   type: 'object',
   required: ['buildings'],
@@ -55,6 +56,7 @@ function validate(check, value, file) {
 }
 
 function concept(dir, id, warn) {
+  if (!slug(id)) fail(dir, '/id', 'use an English kebab-case directory name')
   const file = join(dir, id + '.md')
   const text = read(file)
   const front = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)
@@ -68,8 +70,67 @@ function concept(dir, id, warn) {
   }
   const art = join(dir, 'artwork.webp')
   if (existsSync(art)) {
-    const header = lstatSync(art).isFile() && readFileSync(art).subarray(0, 16).toString('latin1')
-    if (!header || !/^RIFF[\s\S]{4}WEBPVP8[ LX]/.test(header)) warn(`${art}: invalid WebP header`)
+    try {
+      const header = lstatSync(art).isFile() && readFileSync(art).subarray(0, 16).toString('latin1')
+      if (!header || !/^RIFF[\s\S]{4}WEBPVP8[ LX]/.test(header)) warn(`${art}: invalid WebP header`)
+    } catch (error) {
+      warn(`${art}: ${error.message}`)
+    }
+  }
+}
+
+function playerEntry({
+  id,
+  construction,
+  productionPerGameHour,
+  fixedUpkeepPerGameHour,
+  storageCapacity,
+  presentation,
+}) {
+  const title = id
+    .split('-')
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(' ')
+  const { description, story, comments, dialogue } = presentation
+  return {
+    id,
+    title,
+    construction,
+    productionPerGameHour,
+    fixedUpkeepPerGameHour,
+    storageCapacity,
+    description,
+    story,
+    comments,
+    dialogue,
+  }
+}
+
+// This is the record shape of BuildingMsg. The legacy planet account books population.
+function legacyMine({
+  construction,
+  productionPerGameHour,
+  fixedUpkeepPerGameHour,
+  storageCapacity,
+}) {
+  const { baseGameSeconds, planetResources, population, accountCredits } = construction
+  const amounts = {
+    IRON: planetResources.iron,
+    ENERGY: planetResources.energy,
+    POPULATION: population,
+  }
+  return {
+    id: 'IRON_MINE',
+    buildTimeSeconds: baseGameSeconds,
+    costs: { planetResources: { amounts }, credits: accountCredits },
+    productionPerHour: {
+      planetResources: { amounts: { IRON: productionPerGameHour.iron } },
+      credits: 0,
+    },
+    upkeepPerHour: { amounts: { ENERGY: fixedUpkeepPerGameHour.energy } },
+    storageCapacity: {
+      amounts: storageCapacity.energy === undefined ? {} : { ENERGY: storageCapacity.energy },
+    },
   }
 }
 
@@ -83,7 +144,9 @@ export function compile(root, inspect, warn = console.warn) {
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
     .sort()
-  for (const id of [...selected, ...(inspect ? [inspect] : [])]) {
+  const requiredIds = new Set(selected)
+  if (inspect) requiredIds.add(inspect)
+  for (const id of requiredIds) {
     if (!names.includes(id)) fail(catalog, '/buildings', `unknown building '${id}'`)
   }
 
@@ -94,7 +157,7 @@ export function compile(root, inspect, warn = console.warn) {
   for (const id of names) {
     const dir = join(folders, id)
     const file = join(dir, 'building.yaml')
-    const required = selected.has(id) || id === inspect
+    const required = requiredIds.has(id)
     try {
       concept(dir, id, warn)
       if (!required && !existsSync(file)) continue
@@ -119,49 +182,8 @@ export function compile(root, inspect, warn = console.warn) {
       if (id !== 'iron-mine') fail(file, '/id', 'only the legacy IRON_MINE has a supported mapping')
       if (!selected.has(id)) continue
 
-      const {
-        construction,
-        productionPerGameHour,
-        fixedUpkeepPerGameHour,
-        storageCapacity,
-        presentation,
-      } = value
-      const title = id
-        .split('-')
-        .map((word) => word[0].toUpperCase() + word.slice(1))
-        .join(' ')
-      players.push({
-        id,
-        title,
-        construction,
-        productionPerGameHour,
-        fixedUpkeepPerGameHour,
-        storageCapacity,
-        ...presentation,
-      })
-      const { baseGameSeconds, planetResources, population, accountCredits } = construction
-      playable.IRON_MINE = {
-        id: 'IRON_MINE',
-        buildTimeSeconds: baseGameSeconds,
-        costs: {
-          planetResources: {
-            amounts: {
-              IRON: planetResources.iron,
-              ENERGY: planetResources.energy,
-              POPULATION: population,
-            },
-          },
-          credits: accountCredits,
-        },
-        productionPerHour: {
-          planetResources: { amounts: { IRON: productionPerGameHour.iron } },
-          credits: 0,
-        },
-        upkeepPerHour: { amounts: { ENERGY: fixedUpkeepPerGameHour.energy } },
-        storageCapacity: {
-          amounts: storageCapacity.energy === undefined ? {} : { ENERGY: storageCapacity.energy },
-        },
-      }
+      players.push(playerEntry(value))
+      playable.IRON_MINE = legacyMine(value)
     } catch (error) {
       if (required) throw error
       warn('Unlisted: ' + error.message)
