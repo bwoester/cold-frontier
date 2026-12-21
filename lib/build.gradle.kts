@@ -128,3 +128,8 @@ tasks.processResources {
         into("de/bwoester/coldfrontier/buildings")
     }
 }
+
+// Cross-check edited terms against the player projection only in tests.
+tasks.processTestResources {
+    from(rootProject.file("tooling/generated/players.json"))
+}
