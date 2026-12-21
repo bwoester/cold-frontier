@@ -121,3 +121,10 @@ tasks.register<JavaExec>("pendingScenarioReport") {
         layout.buildDirectory.file("reports/pending-scenarios.md").get().asFile
     )
 }
+
+// Package only the generated gameplay projection. Java builds need no authoring tools.
+tasks.processResources {
+    from(rootProject.file("tooling/generated/playable.json")) {
+        into("de/bwoester/coldfrontier/buildings")
+    }
+}
