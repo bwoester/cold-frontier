@@ -1,13 +1,14 @@
-import {
+import fs, {
+  copyFileSync,
   existsSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
-  renameSync,
-  writeFileSync,
+  rmSync,
 } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import Ajv from 'ajv'
 import { parseDocument } from 'yaml'
 import schema from './building.schema.json' with { type: 'json' }
@@ -195,6 +196,35 @@ export function compile(root, inspect, warn = console.warn) {
   return { playable, players }
 }
 
+// Each rename is atomic. Keep the previous first file until the second rename succeeds.
+function publish(output, [first, second]) {
+  mkdirSync(output, { recursive: true })
+  const stage = mkdtempSync(join(output, '.catalog-'))
+  const backup = join(stage, 'previous.json')
+  let firstInstalled = false
+  let keepBackup = false
+  try {
+    fs.writeFileSync(join(stage, first.name), first.content)
+    fs.writeFileSync(join(stage, second.name), second.content)
+    if (existsSync(first.path)) copyFileSync(first.path, backup)
+    fs.renameSync(join(stage, first.name), first.path)
+    firstInstalled = true
+    fs.renameSync(join(stage, second.name), second.path)
+  } catch (error) {
+    if (!firstInstalled) throw error
+    try {
+      if (existsSync(backup)) fs.renameSync(backup, first.path)
+      else rmSync(first.path)
+    } catch (rollback) {
+      keepBackup = existsSync(backup)
+      throw new Error(`${error.message}. Rollback failed: ${rollback.message}`, { cause: error })
+    }
+    throw error
+  } finally {
+    if (!keepBackup) rmSync(stage, { recursive: true, force: true })
+  }
+}
+
 export function run(command, root, output, inspect) {
   if (!['validate', 'generate', 'check'].includes(command) || (inspect && command !== 'validate')) {
     throw new Error('Expected validate [id], generate or check')
@@ -202,18 +232,15 @@ export function run(command, root, output, inspect) {
   // Finish all validation before touching either previously successful handoff.
   const artifacts = compile(root, inspect)
   if (command === 'validate') return
-  for (const [name, data] of Object.entries(artifacts)) {
-    const file = join(output, name + '.json')
-    const content = JSON.stringify(data, null, 2) + '\n'
-    if (command === 'check') {
-      if (!existsSync(file) || read(file) !== content)
-        fail(file, '/', 'stale catalog, run npm run generate')
-    } else {
-      mkdirSync(dirname(file), { recursive: true })
-      const temp = file + '.' + process.pid
-      writeFileSync(temp, content)
-      renameSync(temp, file)
-    }
+  const files = Object.entries(artifacts).map(([name, data]) => ({
+    name: name + '.json',
+    path: join(output, name + '.json'),
+    content: JSON.stringify(data, null, 2) + '\n',
+  }))
+  if (command === 'generate') return publish(output, files)
+  for (const { path, content } of files) {
+    if (!existsSync(path) || read(path) !== content)
+      fail(path, '/', 'stale catalog, run npm run generate')
   }
 }
 

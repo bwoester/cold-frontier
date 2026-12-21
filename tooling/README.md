@@ -59,8 +59,11 @@ npm --prefix tooling run check
 git diff -- doc/game-design tooling/generated
 ```
 
-A failed validation leaves the last successful files intact. Consumers read
-those files until the next successful generation. The Pages workflow checks
+The generator validates and stages both files before replacing either.
+If the second replacement fails, it restores the first file or removes it
+on an initial run. This recovery covers handled I/O errors. Run one generator
+at a time and rerun after an interruption. Consumers read the last successful
+files until the next generation. The Pages workflow checks
 both byte for byte before building. The legacy JAR takes only `playable.json`.
 Storybook and the static encyclopedia use `players.json`. The latter also
 serves as a cross-check in Java tests. See [Proposed ADR 0008](../doc/architecture/adr/0008-building-catalog.md).

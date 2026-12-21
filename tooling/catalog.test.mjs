@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {
+import fs, {
   cpSync,
   mkdirSync,
   mkdtempSync,
@@ -10,15 +10,15 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import test from 'node:test'
 import { compile, run } from './catalog.mjs'
 
 const fixtures = join(import.meta.dirname, 'fixtures')
 const read = (file) => readFileSync(file, 'utf8')
 
-function snapshot(dir) {
-  return Object.fromEntries(readdirSync(dir).map((name) => [name, readFileSync(join(dir, name))]))
+function snapshot(dir, names = readdirSync(dir)) {
+  return Object.fromEntries(names.map((name) => [name, readFileSync(join(dir, name))]))
 }
 
 function fixture(t) {
@@ -194,3 +194,37 @@ test('construction resource order is stable across YAML key permutations', (t) =
   const [entry] = f.compile().players
   assert.deepEqual(Object.keys(entry.construction.planetResources), ['iron', 'energy'])
 })
+
+for (const operation of ['writeFileSync', 'renameSync']) {
+  for (const existing of [true, false]) {
+    const initial = existing ? 'previous pair' : 'empty directory'
+    test(`second file ${operation} failure restores ${initial} and allows retry`, (t) => {
+      const f = fixture(t)
+      mkdirSync(f.out)
+      if (existing) f.run('generate')
+      const before = snapshot(f.out)
+      f.edit('iron: 3600', 'iron: 4173')
+      const original = fs[operation]
+      const fault = t.mock.method(fs, operation, (path, ...args) => {
+        if (basename(path) === 'players.json') {
+          const live = snapshot(
+            f.out,
+            readdirSync(f.out).filter((name) => name.endsWith('.json')),
+          )
+          if (operation === 'writeFileSync') assert.deepEqual(live, before)
+          else assert.notDeepEqual(live['playable.json'], before['playable.json'])
+          throw new Error('injected failure on players.json')
+        }
+        return original(path, ...args)
+      })
+      assert.throws(() => f.run('generate'), /injected failure on players.json/)
+      fault.mock.restore()
+      assert.deepEqual(snapshot(f.out), before)
+      assert.throws(() => f.run('check'), /stale/)
+      f.run('generate')
+      f.run('check')
+      assert.deepEqual(readdirSync(f.out).sort(), ['playable.json', 'players.json'])
+      assert.notDeepEqual(snapshot(f.out), before)
+    })
+  }
+}
