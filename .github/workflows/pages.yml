@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: &inputs
       - doc/**
+      - tooling/**
       - frontend/site/**
       - frontend/.storybook/**
       - frontend/src/**
@@ -37,7 +38,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: |
+            frontend/package-lock.json
+            tooling/package-lock.json
+      - name: Validate building sources and both committed catalogs
+        working-directory: tooling
+        run: npm ci && npm test && npm run check
       - run: npm ci
       - run: npm run test:unit -- --run
       - name: Build documentation and Storybook
