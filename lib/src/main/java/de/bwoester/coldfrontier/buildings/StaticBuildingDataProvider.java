@@ -12,11 +12,11 @@ import java.util.Objects;
 /** Immutable legacy definitions packaged at build time, shared by all colonies. */
 public class StaticBuildingDataProvider implements BuildingDataProvider {
 
-    private static final Map<Building, BuildingMsg> DATA = load();
+    private static final Map<Building, BuildingMsg> DATA = load("playable.json");
 
-    private static Map<Building, BuildingMsg> load() {
-        try (var input = StaticBuildingDataProvider.class.getResourceAsStream("playable.json")) {
-            Objects.requireNonNull(input, "Missing generated playable.json");
+    static Map<Building, BuildingMsg> load(String resource) {
+        try (var input = StaticBuildingDataProvider.class.getResourceAsStream(resource)) {
+            Objects.requireNonNull(input, "Missing building catalog " + resource);
             var mapper = new ObjectMapper()
                     .enable(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
                     .enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES)
@@ -29,7 +29,7 @@ public class StaticBuildingDataProvider implements BuildingDataProvider {
             });
             return Map.copyOf(definitions);
         } catch (IOException e) {
-            throw new UncheckedIOException("Invalid generated playable.json", e);
+            throw new UncheckedIOException("Invalid building catalog " + resource, e);
         }
     }
 

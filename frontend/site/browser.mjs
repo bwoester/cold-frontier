@@ -36,6 +36,9 @@ try {
   await expect(plain.getByText(/density and the yield of each mine fall sooner/)).toBeVisible()
   const encyclopedia = 'docs/game-design/building-encyclopedia.html'
   await plain.goto(encyclopedia)
+  const entry = players.find((p) => p.id === 'iron-mine')
+  const mine = playable.IRON_MINE
+  expect(players.map((p) => p.id)).toEqual(mine ? ['iron-mine'] : [])
   await expect(plain.locator('.entry')).toHaveCount(players.length)
   await plain.close()
 
@@ -133,15 +136,19 @@ try {
       await expect(search.getByRole('link')).toHaveCount(0)
     }
     await capture('empty')
-    if (playable.IRON_MINE) {
-      const mine = playable.IRON_MINE
-      const entry = players.find((p) => p.id === 'iron-mine')
+    const storyUrl = 'storybook/?path=/story/encyclopedia-buildings--iron-mine'
+    if (!mine) {
+      await page.goto(storyUrl)
+      const empty = page.frameLocator('#storybook-preview-iframe')
+      await expect(empty.getByText('No building selected.')).toBeVisible()
+      await expect(empty.locator('.entry')).toHaveCount(0)
+    } else {
       const format = (amount) => amount.toLocaleString('en')
       const costs = mine.costs.planetResources.amounts
       const rate = mine.productionPerHour.planetResources.amounts.IRON
       const pages = {
         encyclopedia,
-        building: 'storybook/?path=/story/encyclopedia-buildings--iron-mine',
+        building: storyUrl,
         narrow: 'storybook/?path=/story/encyclopedia-buildings--narrow',
       }
       for (const [name, path] of Object.entries(pages)) {
@@ -152,17 +159,25 @@ try {
         await expect(card).toBeVisible()
         await expect(card.getByText(entry.description)).toBeVisible()
         await expect(card.locator('.monogram')).toBeVisible()
-        await expect(card.locator('dd')).toContainText([
-          format(mine.buildTimeSeconds) + ' game second',
+        const storage = mine.storageCapacity.amounts.ENERGY
+        await expect(card.locator('dd')).toHaveText([
+          format(mine.buildTimeSeconds) +
+            (mine.buildTimeSeconds === 1 ? ' game second' : ' game seconds'),
           format(costs.IRON) + ' iron · ' + format(costs.ENERGY) + ' energy',
           format(costs.POPULATION),
           format(mine.costs.credits),
           format(rate) + ' iron',
           format(mine.upkeepPerHour.amounts.ENERGY) + ' energy',
+          storage === undefined ? 'None' : format(storage) + ' energy',
         ])
-        await expect(card.locator('[aria-label="Dialogue"] li')).toContainText(
-          (entry.dialogue || []).map((turn) => turn.text),
-        )
+        for (const [label, lines] of [
+          ['Advisor comments', entry.comments],
+          ['Dialogue', entry.dialogue],
+        ]) {
+          const items = card.getByRole('list', { name: label }).getByRole('listitem')
+          await expect(items).toHaveCount(lines?.length ?? 0)
+          if (lines?.length) await expect(items).toContainText(lines.map((line) => line.text))
+        }
         expect(await card.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
         // A tall story scrolls inside its own frame. Capture each visible section in context.
         await capture(name)

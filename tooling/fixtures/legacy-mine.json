@@ -1,0 +1,32 @@
+{
+  "IRON_MINE": {
+    "id": "IRON_MINE",
+    "buildTimeSeconds": 2,
+    "costs": {
+      "planetResources": {
+        "amounts": {
+          "IRON": 1,
+          "ENERGY": 1,
+          "POPULATION": 1
+        }
+      },
+      "credits": 1
+    },
+    "productionPerHour": {
+      "planetResources": {
+        "amounts": {
+          "IRON": 3600
+        }
+      },
+      "credits": 0
+    },
+    "upkeepPerHour": {
+      "amounts": {
+        "ENERGY": 3600
+      }
+    },
+    "storageCapacity": {
+      "amounts": {}
+    }
+  }
+}

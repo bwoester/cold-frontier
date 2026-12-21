@@ -7,7 +7,7 @@ interface Line {
   text: string
 }
 
-interface Entry {
+export interface Entry {
   id: string
   title: string
   description: string

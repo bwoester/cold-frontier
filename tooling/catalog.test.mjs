@@ -1,34 +1,38 @@
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { compile, run } from './catalog.mjs'
 
-const source = join(import.meta.dirname, '../doc/game-design')
+const fixtures = join(import.meta.dirname, 'fixtures')
 const read = (file) => readFileSync(file, 'utf8')
-
-// Target the two editable iron lines independently of their current quantities.
-const cost = /(?<=^    )iron: .+$/m
-const rate = /(?<=^  )iron: .+$/m
 
 function fixture(t) {
   const temp = mkdtempSync(join(tmpdir(), 'buildings-'))
   t.after(() => rmSync(temp, { recursive: true, force: true }))
   const root = join(temp, 'game-design')
-  for (const name of [
-    'buildings',
-    'catalog.yaml',
-    'economy.md',
-    'icewars-references.md',
-    '../architecture/adr/0006-mining-energy.md',
-    '../sources/icewars-buildings.md',
-  ]) {
-    cpSync(join(source, name), join(root, name), { recursive: true })
-  }
   const dir = join(root, 'buildings/iron-mine')
+  const draft = join(root, 'buildings/founding-habitat')
+  mkdirSync(dir, { recursive: true })
+  mkdirSync(draft)
+  writeFileSync(join(root, 'catalog.yaml'), 'buildings: [iron-mine]')
+  writeFileSync(join(dir, 'iron-mine.md'), '---\ntype: building\n---\nPrivateBuildingNote')
+  writeFileSync(
+    join(draft, 'founding-habitat.md'),
+    '---\ntype: building\nstatus: draft\n---\nDraft',
+  )
   const file = join(dir, 'building.yaml')
-  const original = read(file)
+  const original = read(join(fixtures, 'mine.yaml'))
+  writeFileSync(file, original)
   const out = join(root, 'out')
   const warnings = []
   return {
@@ -39,7 +43,7 @@ function fixture(t) {
     warnings,
     select: (ids) => writeFileSync(join(root, 'catalog.yaml'), 'buildings: [' + ids + ']'),
     edit: (from, to) => {
-      assert(from instanceof RegExp ? from.test(original) : original.includes(from), String(from))
+      assert(original.includes(from), from)
       writeFileSync(file, original.replace(from, to))
     },
     compile: (id) => compile(root, id, (message) => warnings.push(message)),
@@ -52,12 +56,12 @@ test('explicit selection, independent review status and clean regeneration', (t)
   const concept = join(f.dir, 'iron-mine.md')
   writeFileSync(concept, read(concept).replace('type: building', 'type: building\nstatus: draft'))
   const { playable, players } = f.compile()
-  assert.deepEqual(Object.keys(playable), ['IRON_MINE'])
+  assert.deepEqual(playable, JSON.parse(read(join(fixtures, 'legacy-mine.json'))))
   assert.deepEqual(
     players.map((p) => p.id),
     ['iron-mine'],
   )
-  assert(!JSON.stringify(players).includes('historical inventory'))
+  assert(!JSON.stringify(players).includes('PrivateBuildingNote'))
   assert(!JSON.stringify(playable).includes('speaker'))
   f.run('generate')
   f.run('check')
@@ -92,13 +96,13 @@ test('rejected edits preserve both last good outputs, unlisted mistakes are advi
   const snapshot = () => ['players', 'playable'].map((name) => read(join(f.out, name + '.json')))
   const before = snapshot()
   for (const [from, to, reason] of [
-    [cost, 'iron: -1', /planetResources\/iron.*>= 0/],
-    [cost, 'iron: null', /iron.*integer/],
-    [cost, 'iron: 1.5', /iron.*integer/],
-    [cost, 'iron: 9007199254740992', /iron.*<=/],
-    [cost, 'unknown: 1', /unknown/],
-    [cost, 'iron: 1\n    iron: 2', /unique/],
-    [rate, 'iron: [', /flow sequence/i],
+    ['iron: 1', 'iron: -1', /planetResources\/iron.*>= 0/],
+    ['iron: 1', 'iron: null', /iron.*integer/],
+    ['iron: 1', 'iron: 1.5', /iron.*integer/],
+    ['iron: 1', 'iron: 9007199254740992', /iron.*<=/],
+    ['iron: 1', 'unknown: 1', /unknown/],
+    ['iron: 1', 'iron: 1\n    iron: 2', /unique/],
+    ['iron: 3600', 'iron: [', /flow sequence/i],
     ['baseGameSeconds: 2', 'baseGameSeconds: 0', /baseGameSeconds.*>= 1/],
     ['population: 1', '', /required property 'population'/],
     ['energy: 3600', 'credits: 1', /credits/],
@@ -134,7 +138,7 @@ test('rejected edits preserve both last good outputs, unlisted mistakes are advi
 
 test('edited rates reach both outputs, explicit zero and optional content are preserved', (t) => {
   const f = fixture(t)
-  f.edit(rate, 'iron: 4173')
+  f.edit('iron: 3600', 'iron: 4173')
   f.run('generate')
   const first = read(join(f.out, 'players.json'))
   f.run('generate')
@@ -145,10 +149,13 @@ test('edited rates reach both outputs, explicit zero and optional content are pr
       .amounts.IRON,
     4173,
   )
-  f.edit(cost, 'iron: 0')
+  f.edit('iron: 1', 'iron: 0')
   assert.equal(f.compile().playable.IRON_MINE.costs.planetResources.amounts.IRON, 0)
   writeFileSync(f.file, f.original.split('  comments:')[0])
-  assert.equal(f.compile().players[0].comments, undefined)
+  const minimal = f.compile().players[0]
+  assert.equal(minimal.comments, undefined)
+  assert.equal(minimal.dialogue, undefined)
+  assert.deepEqual(f.warnings, [])
   writeFileSync(join(f.dir, 'iron-mine.md'), '---\ntype: building\n---\n![art](missing.webp)')
   writeFileSync(join(f.dir, 'artwork.webp'), '')
   assert(f.compile().playable.IRON_MINE)

@@ -83,9 +83,10 @@ npm --prefix frontend run preview:site
 Choose **Docs → Building Encyclopedia** or **Storybook → Encyclopedia → Buildings**.
 For component development use `npm --prefix frontend run storybook`.
 Rebuild both surfaces after regeneration. The browser test checks the displayed
-costs and rates against the gameplay output at two widths. The full Java suite
-also pins the original fixture for parity. Restore experimental edits before
-running it. A deliberate balance change requires review of those expectations.
+costs and rates against the gameplay output at two widths. The Java integration
+test compares the provider and player entries by ID, including an empty selection.
+The [frozen test inputs](fixtures/) preserve the original prototype for parity
+and simulation tests. Leave them unchanged when editing content.
 
 ## Editing and schema reuse
 

@@ -1,0 +1,27 @@
+id: iron-mine
+construction:
+  baseGameSeconds: 2
+  planetResources:
+    iron: 1
+    energy: 1
+  population: 1
+  accountCredits: 1
+productionPerGameHour:
+  iron: 3600
+fixedUpkeepPerGameHour:
+  energy: 3600
+storageCapacity: {}
+presentation:
+  description: Test mine
+  comments:
+    - speaker: algernon-fiduciary
+      text: Opening entry.
+    - speaker: quentin-quibble
+      text: A footnote.
+  dialogue:
+    - speaker: arminius-von-bolt
+      text: Ready?
+    - speaker: elara-vex
+      text: Yes.
+    - speaker: arminius-von-bolt
+      text: Understood.

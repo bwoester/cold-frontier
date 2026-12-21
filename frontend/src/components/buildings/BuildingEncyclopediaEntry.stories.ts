@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import catalog from '../../../../tooling/generated/players.json'
-import BuildingEncyclopediaEntry from './BuildingEncyclopediaEntry.vue'
+import BuildingEncyclopediaEntry, { type Entry } from './BuildingEncyclopediaEntry.vue'
 
-const entry = catalog.find((building) => building.id === 'iron-mine')
+const entries: Entry[] = catalog
+const entry = entries.find((building) => building.id === 'iron-mine')
 const meta = {
   title: 'Encyclopedia/Buildings',
   component: BuildingEncyclopediaEntry,

@@ -132,4 +132,5 @@ tasks.processResources {
 // Cross-check edited terms against the player projection only in tests.
 tasks.processTestResources {
     from(rootProject.file("tooling/generated/players.json"))
+    from(rootProject.file("tooling/fixtures/legacy-mine.json"))
 }
