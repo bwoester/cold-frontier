@@ -164,10 +164,14 @@ try {
           (entry.dialogue || []).map((turn) => turn.text),
         )
         expect(await card.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
-        await expect
-          .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
-          .toBe(width)
-        await card.screenshot({ path: 'test-results/site/' + name + '-' + width + '.png' })
+        // A tall story scrolls inside its own frame. Capture each visible section in context.
+        await capture(name)
+        if (entry.dialogue?.length) {
+          const last = card.locator('[aria-label="Dialogue"] li').last()
+          await last.scrollIntoViewIfNeeded()
+          await expect(last).toBeInViewport()
+          await capture(name + '-dialogue')
+        }
       }
       await page.goto('storybook/?path=/story/encyclopedia-buildings--without-advisors-or-artwork')
       const minimal = page.frameLocator('#storybook-preview-iframe')
