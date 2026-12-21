@@ -21,6 +21,13 @@ test('build and validate the checked-out merge tree', (t) => {
   write('frontend/site/site.css', '')
   write('frontend/node_modules/mermaid/dist/mermaid.min.js', '')
   write('doc/README.md', '# Home')
+  mkdirSync(root + '/doc/game-design/buildings/unlisted', { recursive: true })
+  write('doc/game-design/buildings/README.md', '# PrivateBuildingIndex')
+  write(
+    'doc/game-design/buildings/unlisted/unlisted.md',
+    '# PrivateBuildingDraft\n![draft](artwork.webp)',
+  )
+  write('doc/game-design/buildings/unlisted/artwork.webp', 'PrivateBuildingArtwork')
   git('init', '-q')
   git('config', 'user.name', 'Fixture')
   git('config', 'user.email', 'fixture@example.org')
@@ -130,6 +137,16 @@ test('build and validate the checked-out merge tree', (t) => {
   run('build', [], local)
   assert.deepEqual(fragments(), original)
   run('check', [], local) // Storybook survived both rebuilds.
+
+  assert.deepEqual(readdirSync(out + '/docs').sort(), [
+    'index.html',
+    'mermaid.min.js',
+    'nested',
+    'pagefind',
+  ])
+  write('doc/leak.md', '![draft](game-design/buildings/unlisted/artwork.webp)')
+  run('build', [], local, /Private building source/)
+  rmSync(root + '/doc/leak.md')
 
   write('doc/draft.md', '[draft](draft.canvas)')
   write('doc/draft.canvas', '{}')

@@ -7,7 +7,15 @@ import MarkdownIt from 'markdown-it'
 import GithubSlugger, { slug } from 'github-slugger'
 import { katex } from '@mdit/plugin-katex'
 
-import { encodePath, isDirectory, markdownFiles, published, route, sourceURL } from './sources.mjs'
+import {
+  buildingSource,
+  encodePath,
+  isDirectory,
+  markdownFiles,
+  published,
+  route,
+  sourceURL,
+} from './sources.mjs'
 
 const preview = !process.argv.includes('--clean')
 const docs = '../doc'
@@ -48,6 +56,7 @@ function destination(url, dir, token) {
   if (/^(?:[a-z][\w+.-]*:|[?#]|\/\/)/i.test(url)) return url
 
   const target = join(dir, decodeURIComponent(path))
+  if (buildingSource(target)) throw new Error('Private building source: ' + target)
   const source = join('doc', target).replace(/\/$/, '')
   if (source.startsWith('doc/') && !isDirectory(source)) {
     if (target.endsWith('.md')) return encodePath(relative(dir, route(target))) + suffix
@@ -141,8 +150,30 @@ for (const page of entries) {
   }
   const ice = file === 'game-design/extraction-balancing-scenarios.md'
   let content = md.renderer.render(tokens, md.options, {})
+  const encyclopedia = file === 'game-design/building-encyclopedia.md'
+  if (encyclopedia) {
+    // Pre-render the same component as Storybook for Pagefind and readers without JS.
+    // Only its stylesheet goes into the public tree alongside the rendered HTML.
+    await build({
+      configFile: false,
+      publicDir: false,
+      plugins: [vue()],
+      build: {
+        ssr: 'site/buildings.js',
+        ssrEmitAssets: true,
+        outDir: 'dist/encyclopedia',
+        rollupOptions: { output: { assetFileNames: 'buildings[extname]' } },
+      },
+    })
+    const { renderBuildings } = await import('../dist/encyclopedia/buildings.js')
+    copyFileSync('dist/encyclopedia/buildings.css', out + '/docs/buildings.css')
+    for (const entry of await renderBuildings()) {
+      toc.push(`<a class="h2" href="#${entry.id}">${escape(entry.title)}</a>`)
+      content += entry.html
+    }
+  }
   if (ice) {
-    // Only the expansion article loads Vue. Keep the game entry, plugins and public assets out.
+    // Only the expansion article loads Vue in the browser. Keep the game entry, plugins and public assets out.
     await build({
       configFile: false,
       publicDir: false,
@@ -171,6 +202,7 @@ for (const page of entries) {
 <title>${escape(title)} · Cold Frontier</title><link rel="icon" href="data:,">
 <link rel="stylesheet" href="${root}/pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="${root}/../site.css">
+${encyclopedia ? `<link rel="stylesheet" href="${root}/buildings.css">` : ''}
 ${ice ? `<link rel="stylesheet" href="${root}/ice/ice.css"><script type="module" src="${root}/ice/ice.js"></script>` : ''}
 <script defer src="${root}/pagefind/pagefind-ui.js"></script>
 ${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>` : ''}

@@ -16,6 +16,7 @@ Open the repository (or the `doc/` directory) as an Obsidian vault. Start with [
 - [Game Mechanics](game-design/overview.md) – map of topics and current understanding.
 - [Resource-model study #95](resource-model-study.md) – measured comparisons and mathematical evidence for the accepted direction.
 - [Planetary Economy](game-design/economy.md) – accepted [resource settlement catalog](game-design/economy.md#resource-settlement-catalog), open decisions and [scenario coverage](game-design/scenarios/README.md).
+- [Building Encyclopedia](game-design/building-encyclopedia.md) – construction, operation and advisor comments for the selected prototype.
 - [Continuous Ice Extraction](game-design/continuous-ice-extraction.md) – formulas, parameters, examples, and charts for advancing the simulation between events.
 - [Extraction Over a Round](game-design/extraction-balancing-scenarios.md) – [explore ice mining](game-design/extraction-balancing-scenarios.md#stepwise-ice-mining), long-term scenarios and open balancing assumptions.
 - [Historical Sources](sources/README.md) – historical inventories, reconstructed data, source analysis, and archival boundaries.

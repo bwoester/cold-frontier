@@ -2,6 +2,8 @@ import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 import { mkdirSync } from 'node:fs'
 
+import players from '../../tooling/generated/players.json' with { type: 'json' }
+import playable from '../../tooling/generated/playable.json' with { type: 'json' }
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -32,6 +34,9 @@ try {
   await expect(plain.getByText('Why does each mine produce less ice over time?')).toBeVisible()
   await expect(plain.getByText(/All ice mines on a planet tap the same deposit/)).toBeVisible()
   await expect(plain.getByText(/density and the yield of each mine fall sooner/)).toBeVisible()
+  const encyclopedia = 'docs/game-design/building-encyclopedia.html'
+  await plain.goto(encyclopedia)
+  await expect(plain.locator('.entry')).toHaveCount(players.length)
   await plain.close()
 
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
@@ -68,7 +73,7 @@ try {
     page.setDefaultTimeout(12000)
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
-      if (m.type() === 'error') errors.push(m.text())
+      if (m.type() === 'error') errors.push(m.location().url + ' ' + m.text())
     })
     page.on('response', (r) => {
       if (!r.ok() && r.status() >= 400) errors.push(r.url())
@@ -95,6 +100,7 @@ try {
     page.on('request', localOnly)
     await page.goto(adr)
     for (const [query, title, path] of [
+      ['building encyclopedia', 'Building Encyclopedia', encyclopedia],
       ['waterworks', 'Planetary Economy', economy],
       ['quadratic density', 'ADR 0005 — Quadratic density for mineable deposits', adr],
     ]) {
@@ -127,6 +133,47 @@ try {
       await expect(search.getByRole('link')).toHaveCount(0)
     }
     await capture('empty')
+    if (playable.IRON_MINE) {
+      const mine = playable.IRON_MINE
+      const entry = players.find((p) => p.id === 'iron-mine')
+      const format = (amount) => amount.toLocaleString('en')
+      const costs = mine.costs.planetResources.amounts
+      const rate = mine.productionPerHour.planetResources.amounts.IRON
+      const pages = {
+        encyclopedia,
+        building: 'storybook/?path=/story/encyclopedia-buildings--iron-mine',
+        narrow: 'storybook/?path=/story/encyclopedia-buildings--narrow',
+      }
+      for (const [name, path] of Object.entries(pages)) {
+        await page.goto(path)
+        const surface =
+          name === 'encyclopedia' ? page : page.frameLocator('#storybook-preview-iframe')
+        const card = surface.getByRole('region', { name: entry.title })
+        await expect(card).toBeVisible()
+        await expect(card.getByText(entry.description)).toBeVisible()
+        await expect(card.locator('.monogram')).toBeVisible()
+        await expect(card.locator('dd')).toContainText([
+          format(mine.buildTimeSeconds) + ' game second',
+          format(costs.IRON) + ' iron · ' + format(costs.ENERGY) + ' energy',
+          format(costs.POPULATION),
+          format(mine.costs.credits),
+          format(rate) + ' iron',
+          format(mine.upkeepPerHour.amounts.ENERGY) + ' energy',
+        ])
+        await expect(card.locator('[aria-label="Dialogue"] li')).toContainText(
+          (entry.dialogue || []).map((turn) => turn.text),
+        )
+        expect(await card.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+          .toBe(width)
+        await card.screenshot({ path: 'test-results/site/' + name + '-' + width + '.png' })
+      }
+      await page.goto('storybook/?path=/story/encyclopedia-buildings--without-advisors-or-artwork')
+      const minimal = page.frameLocator('#storybook-preview-iframe')
+      await expect(minimal.locator('.entry .monogram')).toBeVisible()
+      await expect(minimal.locator('.entry ol')).toHaveCount(0)
+    }
     await page.goto(article + '#ice-expansion')
     await page.reload()
     const lab = page.getByRole('region', { name: 'Ice mining comparison' })
