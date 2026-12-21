@@ -33,6 +33,15 @@ Run `npm run test:site` or `npm run test:site -- /cold-frontier/pr/123/`.
 Each starts a temporary server on port 4190 and saves desktop and mobile captures
 in `test-results/site/`. The same output works at any directory prefix with a trailing slash.
 
+## Building encyclopedia
+
+[Regenerate the catalog](../../tooling/README.md) after editing building content.
+Open `docs/game-design/building-encyclopedia.html` under the preview prefix
+or **Encyclopedia → Buildings** in Storybook. The site pre-renders the same
+Vue component into the article before indexing. The raw concepts, drafts
+and candidate assets under the building source directory are excluded from
+discovery. Public pages must never link to those files for copying.
+
 ## Ice mining pilot
 
 Open `docs/game-design/extraction-balancing-scenarios.html#ice-expansion` under the

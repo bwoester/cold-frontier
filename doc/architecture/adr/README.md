@@ -9,3 +9,4 @@ Records of significant decisions, their context, alternatives and consequences. 
 - [ADR 0005 — Quadratic density for mineable deposits](0005-quadratic-deposit-density.md)
 - [ADR 0006 — Mining energy follows supported work](0006-mining-energy.md)
 - [ADR 0007 — Static documentation publishing](0007-static-documentation-publishing.md)
+- [ADR 0008 — Generate separate building catalogs at authoring time (Proposed)](0008-building-catalog.md)
