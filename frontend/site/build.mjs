@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path/posix'
 import { build } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -48,6 +48,15 @@ function wikiLinks(text, dir) {
   )
 }
 
+// Check the resolved file as well, including links through another directory.
+function publicFile(path) {
+  const file = join(docs, path)
+  if (buildingSource(relative(docs, realpathSync(file)))) {
+    throw new Error('Private building source: ' + path)
+  }
+  return file
+}
+
 function destination(url, dir, token) {
   const path = url.split(/[?#]/, 1)[0]
   const suffix = url.slice(path.length)
@@ -56,13 +65,13 @@ function destination(url, dir, token) {
   if (/^(?:[a-z][\w+.-]*:|[?#]|\/\/)/i.test(url)) return url
 
   const target = join(dir, decodeURIComponent(path))
-  if (buildingSource(target)) throw new Error('Private building source: ' + target)
   const source = join('doc', target).replace(/\/$/, '')
+  if (buildingSource(relative('doc', source))) throw new Error('Private building source: ' + target)
   if (source.startsWith('doc/') && !isDirectory(source)) {
     if (target.endsWith('.md')) return encodePath(relative(dir, route(target))) + suffix
     if (/\.(svg|png|jpe?g|webp|gif)$/i.test(target)) {
       mkdirSync(join(out, 'docs', dirname(target)), { recursive: true })
-      copyFileSync(join(docs, target), join(out, 'docs', target))
+      copyFileSync(publicFile(target), join(out, 'docs', target))
       return url
     }
   }
@@ -82,7 +91,7 @@ function directory(title, path) {
 const tree = directory('doc', '')
 const entries = markdownFiles.map((file) => {
   const dir = dirname(file)
-  const source = read(join(docs, file))
+  const source = read(publicFile(file))
   const front = source.match(/^---\n([\s\S]*?)\n---\n/)
   const body = source.slice(front?.[0].length || 0)
   const tokens = md.parse(wikiLinks(body, dir), {})

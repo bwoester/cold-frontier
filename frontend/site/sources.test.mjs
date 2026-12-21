@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { resolve } from 'node:path'
 import test from 'node:test'
 import { JSDOM } from 'jsdom'
@@ -147,6 +155,9 @@ test('build and validate the checked-out merge tree', (t) => {
   write('doc/leak.md', '![draft](game-design/buildings/unlisted/artwork.webp)')
   run('build', [], local, /Private building source/)
   rmSync(root + '/doc/leak.md')
+  symlinkSync('game-design/buildings/unlisted/unlisted.md', root + '/doc/alias.md')
+  run('build', [], local, /Private building source/)
+  rmSync(root + '/doc/alias.md')
 
   write('doc/draft.md', '[draft](draft.canvas)')
   write('doc/draft.canvas', '{}')
