@@ -5,7 +5,6 @@ import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
 import de.bwoester.coldfrontier.accounting.TransactionMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
-import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
 import de.bwoester.coldfrontier.prototype.testing.InMemoryPlanetSimulation;
 import de.bwoester.coldfrontier.resources.ResourceAmounts;
@@ -22,6 +21,7 @@ import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.Set;
 
+import static de.bwoester.coldfrontier.buildings.LegacyBuildings.ORIGINAL;
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
 import static de.bwoester.coldfrontier.resources.ResourceType.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -266,7 +266,7 @@ class ColonyGameTimeTest {
     @Test
     void migratedMineKeepsEarnedIronAndShutsDownOnUnpaidUpkeep() {
         var simulation = InMemoryPlanetSimulation.createGameTime(
-                new StaticBuildingDataProvider(), Map.of(Building.IRON_MINE, 1L),
+                ORIGINAL, Map.of(Building.IRON_MINE, 1L),
                 new PlanetResourceSetMsg(Map.of(ENERGY, 1L)), Map.of(), RecipeStartStrategy.stableIdOrder());
 
         simulation.coordinator().advanceTo(Duration.ofSeconds(3));
@@ -333,7 +333,7 @@ class ColonyGameTimeTest {
 
     @Test
     void recipeStartStrategyCanChooseWhichRecipeGetsTheLastInput() {
-        var simulation = InMemoryPlanetSimulation.createGameTime(new StaticBuildingDataProvider(), Map.of(),
+        var simulation = InMemoryPlanetSimulation.createGameTime(ORIGINAL, Map.of(),
                 new PlanetResourceSetMsg(Map.of(ICE, 1L)), Map.of(), (stock, candidates) ->
                         candidates.stream().map(RecipeStartStrategy.Candidate::id).sorted(Comparator.reverseOrder()).toList());
         var colony = simulation.planet().colony();
@@ -350,7 +350,7 @@ class ColonyGameTimeTest {
 
     @Test
     void recipeShortfallRecordsAllIngredientsAtThePrioritizedFailedAttempt() {
-        var simulation = InMemoryPlanetSimulation.createGameTime(new StaticBuildingDataProvider(), Map.of(),
+        var simulation = InMemoryPlanetSimulation.createGameTime(ORIGINAL, Map.of(),
                 new PlanetResourceSetMsg(Map.of(ICE, 1L, ENERGY, 2L)), Map.of(), RecipeStartStrategy.stableIdOrder());
         var colony = simulation.planet().colony();
         var output = new ResourceAmounts(Map.of(WATER, 1L));

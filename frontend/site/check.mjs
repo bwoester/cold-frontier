@@ -1,4 +1,5 @@
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { JSDOM } from 'jsdom'
 import { join, relative, resolve } from 'node:path'
 import assert from 'node:assert/strict'
@@ -128,12 +129,24 @@ for (const path of readdirSync(root, { recursive: true, withFileTypes: true })) 
   assert(!path.isSymbolicLink(), path.name)
   if (path.isFile()) {
     const file = relative(root, join(path.parentPath, path.name)).replaceAll('\\', '/')
+    // Pagefind stores searchable article bodies in gzip-compressed fragments.
+    const body = file.endsWith('.pf_fragment')
+      ? gunzipSync(readFileSync(root + file)).toString()
+      : read(file)
+    for (const marker of [
+      'PrivateBuilding',
+      'game-design/buildings/',
+      'Could a landed colony ship',
+      'Its name alone tells us nothing',
+    ]) {
+      assert(!body.includes(marker), 'Internal building content in ' + file)
+    }
     if (file.startsWith(search)) {
       assert(pagefindAsset(file.slice(search.length)), file)
       continue
     }
     if (file.startsWith('storybook/')) {
-      assert(!read(file).replaceAll('\\', '/').includes(workspace), 'Workspace path in ' + file)
+      assert(!body.replaceAll('\\', '/').includes(workspace), 'Workspace path in ' + file)
     }
     assert(
       /\.(html|css|js|svg|png|jpe?g|webp|gif|woff2)$/.test(path.name) ||

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Legacy iron mine pilot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "construction", "productionPerGameHour", "fixedUpkeepPerGameHour", "storageCapacity", "presentation"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "construction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseGameSeconds", "planetResources", "population", "accountCredits"],
+      "properties": {
+        "baseGameSeconds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "planetResources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["iron", "energy"],
+          "properties": {
+            "iron": { "$ref": "#/definitions/amount" },
+            "energy": { "$ref": "#/definitions/amount" }
+          }
+        },
+        "population": { "$ref": "#/definitions/amount" },
+        "accountCredits": { "$ref": "#/definitions/amount" }
+      }
+    },
+    "productionPerGameHour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iron"],
+      "properties": { "iron": { "$ref": "#/definitions/amount" } }
+    },
+    "fixedUpkeepPerGameHour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["energy"],
+      "properties": { "energy": { "$ref": "#/definitions/amount" } }
+    },
+    "storageCapacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "energy": { "$ref": "#/definitions/amount" } }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "$ref": "#/definitions/text" },
+        "story": { "$ref": "#/definitions/text" },
+        "comments": { "type": "array", "items": { "$ref": "#/definitions/line" } },
+        "dialogue": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/line" } }
+      }
+    }
+  },
+  "definitions": {
+    "amount": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "text": { "type": "string", "pattern": "\\S" },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker", "text"],
+      "properties": {
+        "speaker": { "enum": ["algernon-fiduciary", "elara-vex", "quentin-quibble", "arminius-von-bolt"] },
+        "text": { "$ref": "#/definitions/text" }
+      }
+    }
+  }
+}

@@ -29,8 +29,11 @@ for (const entry of git('ls-tree', '-rtz', revision).split('\0')) {
 }
 
 export const isDirectory = (path) => kinds.get(path) === 'tree'
+// The catalog publishes an explicit projection. Raw notes and assets stay in Git.
+export const buildingSource = (file) =>
+  file === 'game-design/buildings' || file.startsWith('game-design/buildings/')
 export const markdownFiles = globSync('**/*.md', { cwd: '../doc' })
-  .filter((file) => !isDirectory('doc/' + file))
+  .filter((file) => !buildingSource(file) && !isDirectory('doc/' + file))
   .sort()
 
 export function sourceURL(path, preview = false) {

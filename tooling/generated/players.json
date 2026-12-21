@@ -1,0 +1,48 @@
+[
+  {
+    "id": "iron-mine",
+    "title": "Iron Mine",
+    "construction": {
+      "baseGameSeconds": 2,
+      "planetResources": {
+        "iron": 1,
+        "energy": 1
+      },
+      "population": 1,
+      "accountCredits": 1
+    },
+    "productionPerGameHour": {
+      "iron": 3600
+    },
+    "fixedUpkeepPerGameHour": {
+      "energy": 3600
+    },
+    "storageCapacity": {},
+    "description": "The mine supplies the colony with iron for construction. Its machinery draws energy while it runs.",
+    "story": "The first ingot went into a plaque marking the opening of the mine. The second went into a bracket to hold it up.",
+    "comments": [
+      {
+        "speaker": "algernon-fiduciary",
+        "text": "The opening ceremony has consumed our entire commemorative iron budget. I have closed the account."
+      },
+      {
+        "speaker": "quentin-quibble",
+        "text": "We have located iron beneath the plaque.¹ I withdraw my objection to its position. ¹ Also beneath most of the survey team."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "arminius-von-bolt",
+        "text": "Ambassador! Perimeter secure. One tree remains in sight. Request permission to engage."
+      },
+      {
+        "speaker": "elara-vex",
+        "text": "General, the crew planted that tree. They wanted something from home to look at when they came up."
+      },
+      {
+        "speaker": "arminius-von-bolt",
+        "text": "Understood. Tree under observation. I’ll take first watch."
+      }
+    ]
+  }
+]

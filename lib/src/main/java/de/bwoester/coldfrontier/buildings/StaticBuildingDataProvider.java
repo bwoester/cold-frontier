@@ -1,30 +1,40 @@
 package de.bwoester.coldfrontier.buildings;
 
-import de.bwoester.coldfrontier.resources.ResourceAmounts;
-import de.bwoester.coldfrontier.accounting.PlanetResourceSetMsg;
-import de.bwoester.coldfrontier.accounting.ResourceSetMsg;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.util.HashMap;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Map;
+import java.util.Objects;
 
-import static de.bwoester.coldfrontier.resources.ResourceType.ENERGY;
-import static de.bwoester.coldfrontier.resources.ResourceType.IRON;
-import static de.bwoester.coldfrontier.resources.ResourceType.POPULATION;
-
+/** Immutable legacy definitions packaged at build time, shared by all colonies. */
 public class StaticBuildingDataProvider implements BuildingDataProvider {
 
-    private final Map<Building, BuildingMsg> data = new HashMap<>();
+    private static final Map<Building, BuildingMsg> DATA = load("playable.json");
 
-    {
-        data.put(Building.IRON_MINE, new BuildingMsg(Building.IRON_MINE.toString(), 2L,
-                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 1L, ENERGY, 1L, POPULATION, 1L)), 1),
-                new ResourceSetMsg(new PlanetResourceSetMsg(Map.of(IRON, 3600L)), 0),
-                new ResourceAmounts(Map.of(ENERGY, 3600L))
-        ));
+    static Map<Building, BuildingMsg> load(String resource) {
+        try (var input = StaticBuildingDataProvider.class.getResourceAsStream(resource)) {
+            Objects.requireNonNull(input, "Missing building catalog " + resource);
+            var mapper = new ObjectMapper()
+                    .enable(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
+                    .enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES)
+                    .enable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES);
+            Map<Building, BuildingMsg> definitions = mapper.readValue(input, new TypeReference<>() {});
+            definitions.forEach((type, definition) -> {
+                if (!type.name().equals(definition.id())) {
+                    throw new IllegalStateException("Mismatched building identity for " + type);
+                }
+            });
+            return Map.copyOf(definitions);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Invalid building catalog " + resource, e);
+        }
     }
 
     @Override
     public BuildingMsg getData(Building building) {
-        return data.get(building);
+        return DATA.get(building);
     }
 }

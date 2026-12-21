@@ -6,7 +6,6 @@ import de.bwoester.coldfrontier.accounting.TransactionMsg;
 import de.bwoester.coldfrontier.buildings.Building;
 import de.bwoester.coldfrontier.buildings.BuildingDataProvider;
 import de.bwoester.coldfrontier.buildings.BuildingMsg;
-import de.bwoester.coldfrontier.buildings.StaticBuildingDataProvider;
 import de.bwoester.coldfrontier.data.memory.InMemoryValueRepository;
 import de.bwoester.coldfrontier.planet.ColonyEvent.Output;
 import de.bwoester.coldfrontier.production.recipe.Recipe;
@@ -22,6 +21,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
+import static de.bwoester.coldfrontier.buildings.LegacyBuildings.ORIGINAL;
 import static de.bwoester.coldfrontier.planet.ColonyEvent.Kind.*;
 import static de.bwoester.coldfrontier.resources.ResourceType.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -182,8 +182,7 @@ class ColonyStorageCreditTest {
     @ParameterizedTest
     @CsvSource({"0,1", "1,0"})
     void simultaneousEnergyProductionCanFundUpkeepOnlyIfItFits(long openingEnergy, long accepted) {
-        var catalog = new StaticBuildingDataProvider();
-        BuildingDataProvider definitions = building -> building == Building.IRON_MINE ? catalog.getData(building)
+        BuildingDataProvider definitions = building -> building == Building.IRON_MINE ? ORIGINAL.getData(building)
                 : facility(1, Map.of(ENERGY, 3600L), Map.of(), Map.of(ENERGY, 1L));
         var simulation = create(definitions, Map.of(Building.IRON_MINE, 1L, Building.SOLAR_POWER_PLANT, 1L),
                 Map.of(ENERGY, openingEnergy));
@@ -202,7 +201,7 @@ class ColonyStorageCreditTest {
 
     @Test
     void restoresLegacyEnergyCarryAsUpkeepWithoutChargingItTwice() {
-        var definitions = new StaticBuildingDataProvider();
+        var definitions = ORIGINAL;
         var simulation = create(definitions, Map.of(Building.IRON_MINE, 1L), Map.of(ENERGY, 2L));
         var checkpoint = Duration.ofMillis(500);
         simulation.coordinator().advanceTo(checkpoint);

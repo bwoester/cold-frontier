@@ -2,6 +2,8 @@ import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 import { mkdirSync } from 'node:fs'
 
+import players from '../../tooling/generated/players.json' with { type: 'json' }
+import playable from '../../tooling/generated/playable.json' with { type: 'json' }
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -32,6 +34,12 @@ try {
   await expect(plain.getByText('Why does each mine produce less ice over time?')).toBeVisible()
   await expect(plain.getByText(/All ice mines on a planet tap the same deposit/)).toBeVisible()
   await expect(plain.getByText(/density and the yield of each mine fall sooner/)).toBeVisible()
+  const encyclopedia = 'docs/game-design/building-encyclopedia.html'
+  await plain.goto(encyclopedia)
+  const entry = players.find((p) => p.id === 'iron-mine')
+  const mine = playable.IRON_MINE
+  expect(players.map((p) => p.id)).toEqual(mine ? ['iron-mine'] : [])
+  await expect(plain.locator('.entry')).toHaveCount(players.length)
   await plain.close()
 
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
@@ -68,7 +76,7 @@ try {
     page.setDefaultTimeout(12000)
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
-      if (m.type() === 'error') errors.push(m.text())
+      if (m.type() === 'error') errors.push(m.location().url + ' ' + m.text())
     })
     page.on('response', (r) => {
       if (!r.ok() && r.status() >= 400) errors.push(r.url())
@@ -95,6 +103,7 @@ try {
     page.on('request', localOnly)
     await page.goto(adr)
     for (const [query, title, path] of [
+      ['building encyclopedia', 'Building Encyclopedia', encyclopedia],
       ['waterworks', 'Planetary Economy', economy],
       ['quadratic density', 'ADR 0005 — Quadratic density for mineable deposits', adr],
     ]) {
@@ -127,6 +136,63 @@ try {
       await expect(search.getByRole('link')).toHaveCount(0)
     }
     await capture('empty')
+    const storyUrl = 'storybook/?path=/story/encyclopedia-buildings--iron-mine'
+    if (!mine) {
+      await page.goto(storyUrl)
+      const empty = page.frameLocator('#storybook-preview-iframe')
+      await expect(empty.getByText('No building selected.')).toBeVisible()
+      await expect(empty.locator('.entry')).toHaveCount(0)
+    } else {
+      const format = (amount) => amount.toLocaleString('en')
+      const costs = mine.costs.planetResources.amounts
+      const rate = mine.productionPerHour.planetResources.amounts.IRON
+      const pages = {
+        encyclopedia,
+        building: storyUrl,
+        narrow: 'storybook/?path=/story/encyclopedia-buildings--narrow',
+      }
+      for (const [name, path] of Object.entries(pages)) {
+        await page.goto(path)
+        const surface =
+          name === 'encyclopedia' ? page : page.frameLocator('#storybook-preview-iframe')
+        const card = surface.getByRole('region', { name: entry.title })
+        await expect(card).toBeVisible()
+        await expect(card.getByText(entry.description)).toBeVisible()
+        await expect(card.locator('.monogram')).toBeVisible()
+        const storage = mine.storageCapacity.amounts.ENERGY
+        await expect(card.locator('dd')).toHaveText([
+          format(mine.buildTimeSeconds) +
+            (mine.buildTimeSeconds === 1 ? ' game second' : ' game seconds'),
+          format(costs.IRON) + ' iron · ' + format(costs.ENERGY) + ' energy',
+          format(costs.POPULATION),
+          format(mine.costs.credits),
+          format(rate) + ' iron',
+          format(mine.upkeepPerHour.amounts.ENERGY) + ' energy',
+          storage === undefined ? 'None' : format(storage) + ' energy',
+        ])
+        for (const [label, lines] of [
+          ['Advisor comments', entry.comments],
+          ['Dialogue', entry.dialogue],
+        ]) {
+          const items = card.getByRole('list', { name: label }).getByRole('listitem')
+          await expect(items).toHaveCount(lines?.length ?? 0)
+          if (lines?.length) await expect(items).toContainText(lines.map((line) => line.text))
+        }
+        expect(await card.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+        // A tall story scrolls inside its own frame. Capture each visible section in context.
+        await capture(name)
+        if (entry.dialogue?.length) {
+          const last = card.locator('[aria-label="Dialogue"] li').last()
+          await last.scrollIntoViewIfNeeded()
+          await expect(last).toBeInViewport()
+          await capture(name + '-dialogue')
+        }
+      }
+      await page.goto('storybook/?path=/story/encyclopedia-buildings--without-advisors-or-artwork')
+      const minimal = page.frameLocator('#storybook-preview-iframe')
+      await expect(minimal.locator('.entry .monogram')).toBeVisible()
+      await expect(minimal.locator('.entry ol')).toHaveCount(0)
+    }
     await page.goto(article + '#ice-expansion')
     await page.reload()
     const lab = page.getByRole('region', { name: 'Ice mining comparison' })
