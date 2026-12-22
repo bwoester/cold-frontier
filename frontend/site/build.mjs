@@ -48,6 +48,20 @@ function wikiLinks(text, dir) {
   )
 }
 
+// Markdown-it has no footnotes by default. Show the pilot's validated locators
+// at each claim, retaining the normal commit-pinned link to the public register.
+function icewarsClaims(text) {
+  const notes = new Map()
+  const body = text.replace(/^\[\^(\w+)\]: \[\1\]\(sources\.csv\) (.+)$/gm, (_, id, location) => {
+    notes.set(id, location)
+    return ''
+  })
+  return body.replace(/\[\^(\w+)\]/g, (_, id) => {
+    if (!notes.has(id)) throw new Error('Missing IceWars evidence for ' + id)
+    return ' [' + id + ' ' + notes.get(id) + '](sources.csv)'
+  })
+}
+
 // Check the resolved file as well, including links through another directory.
 function publicFile(path) {
   const file = join(docs, path)
@@ -94,12 +108,15 @@ const entries = markdownFiles.map((file) => {
   const source = read(publicFile(file))
   const front = source.match(/^---\n([\s\S]*?)\n---\n/)
   const body = source.slice(front?.[0].length || 0)
-  const tokens = md.parse(wikiLinks(body, dir), {})
+  const history = dir === 'sources/icewars' && front
+  const article = history ? icewarsClaims(body) : body
+  const tokens = md.parse(wikiLinks(article, dir), {})
   const h1 = tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h1')
   const overview = basename(file) === 'README.md'
   const fallback = overview ? basename(join(docs, dir)) : basename(file)
   const title = h1 < 0 ? fallback : headingText(tokens[h1 + 1])
-  const page = { file, title, tokens, front }
+  // Source lists already appear next to the claims. Keep the full YAML in Git.
+  const page = { file, title, tokens, front: history ? null : front }
 
   let group = tree
   for (const name of file.split('/').slice(0, -1)) {

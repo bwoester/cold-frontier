@@ -1,0 +1,301 @@
+"""Public fixtures. No historic text, downloads or installed packages required."""
+
+from contextlib import redirect_stdout
+import csv
+from io import StringIO
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from icewars import run
+from register import alias_digest, key
+from review import ASPECTS, overall
+
+
+def capture(n, title="Example", status="article", **changes):
+    timestamp = f"2001010100{n:02d}00"
+    url = f"http://doku.icewars.de/index.php/{title}"
+    positive = status in ("article", "redirect-target")
+    missing = status == "index-only"
+    row = {
+        "Quelle": f"Q{n:04d}", "Anfrage": title, "Rohschlüssel": title,
+        "Seite": "" if missing else title, "Gruppe": title if positive else "",
+        "Status": status, "Archivzeit": timestamp, "Revision": "",
+        "Bearbeitet laut Fußzeile": "", "Weiterleitung von": "", "Original": url,
+        "Archiv": f"https://web.archive.org/web/{timestamp}id_/{url}",
+        "SHA256": "" if missing else f"{n:064x}",
+        "Text": "" if missing else "a"*64, "Struktur": "" if missing else "b"*64,
+        "Vorbehalt": "", "Datei": "SYNTHETIC_PRIVATE_PATH", "Leseprobe": "SYNTHETIC_PRIVATE_TEXT",
+    }
+    return row | changes
+
+
+CLAIM = """---
+type: historical-mechanic
+title: Example
+sources:
+  - id: Q0001
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Example
+
+The two statements conflict. The outcome remains unknown.[^Q0001]
+
+[^Q0001]: [Q0001](sources.csv) Z2-5, L7
+"""
+
+
+class Pilot(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.zip = Path(temp.name) / "input.zip"
+        self.initial = capture(1)
+        self.bootstrap("public", [self.initial])
+
+    def bootstrap(self, directory, rows):
+        # Pin the synthetic v1 identities from the initial fixture only.
+        aliases = {r["Quelle"]: key("S", r["Original"], r["Archivzeit"]) for r in rows}
+        pin = patch("register.V1_ALIASES_SHA256", alias_digest(aliases))
+        pin.start()
+        self.addCleanup(pin.stop)
+        self.root = self.zip.parent / directory
+        self.root.mkdir()
+        self.note = self.root / "example.md"
+        self.execute("init-v1", rows)
+
+    def execute(self, command, inputs=None, **args):
+        if inputs is not None:
+            stream = StringIO()
+            writer = csv.DictWriter(stream, fieldnames=inputs[0], delimiter=";")
+            writer.writeheader()
+            writer.writerows(inputs)
+            with ZipFile(self.zip, "w") as archive:
+                archive.writestr("daten/Quellen.csv", stream.getvalue().encode("utf-8-sig"))
+                archive.writestr("private.txt", "SYNTHETIC_PRIVATE_FILE")
+        result = StringIO()
+        with redirect_stdout(result):
+            run(self.root, command, self.zip, **args)
+        return result.getvalue()
+
+    def rows(self, file="review.csv"):
+        with (self.root / file).open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def edit(self, **changes):
+        rows = self.rows()
+        rows[0].update(changes)
+        with (self.root / "review.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def snapshot(self):
+        return {p.name: p.read_bytes() for p in self.root.iterdir()}
+
+    def test_import_idempotent_and_private_fields_do_not_escape(self):
+        before = self.snapshot()
+        self.execute("import", [self.initial])
+        self.assertEqual(self.snapshot(), before)
+        self.assertNotIn("SYNTHETIC_PRIVATE", str(before) + self.execute("report", captures=True))
+        self.assertEqual(self.rows("sources.csv")[0]["revision"], "")
+        with self.assertRaises(ValueError):
+            self.execute("init-v1", [self.initial])
+
+    def test_alias_shared_state_and_frozen_crosswalk_despite_reordering(self):
+        self.note.write_text(CLAIM)
+        self.edit(mechanics="done")
+        old = self.rows("sources.csv")[0]
+        alias = capture(2, "Andere", "redirect-target", Seite="Example", Gruppe="Example",
+                        **{"Weiterleitung von": "Andere", "Quelle": "Q0001"})
+        inputs = [alias, self.initial | {"Quelle": "Q0002"}, capture(3, Revision="7")]
+        self.execute("import", inputs)
+        sources = self.rows("sources.csv")
+        self.assertIn(old, sources)
+        self.assertEqual(sum(bool(r["q_v1"]) for r in sources), 1)
+        self.assertEqual(len(sources), 3)
+        self.assertEqual(len(self.rows()), 1)
+        self.assertEqual(self.rows()[0]["mechanics"], "done")
+        before = self.snapshot()
+        self.execute("import", inputs[::-1])
+        self.assertEqual(self.snapshot(), before)
+        self.note.write_text(CLAIM.replace("Q0001", old["source"]))
+        self.execute("validate")
+
+    def test_swapped_or_dropped_v1_aliases_block_validation_and_import(self):
+        inputs = [self.initial, capture(2, "Other")]
+        self.bootstrap("two-articles", inputs)
+        self.note.write_text(CLAIM)
+        path = self.root / "sources.csv"
+        original = path.read_bytes()
+        swapped = original.replace(b"Q0001", b"TEMP").replace(b"Q0002", b"Q0001").replace(b"TEMP", b"Q0002")
+        # Dropping the uncited alias must fail independently of Markdown checks.
+        for data in (swapped, original.replace(b"Q0002", b"")):
+            path.write_bytes(data)
+            before = self.snapshot()
+            for command in ("validate", "report", "import"):
+                with self.subTest(command=command, swapped=data == swapped):
+                    with self.assertRaisesRegex(ValueError, "frozen v1 alias mapping"):
+                        self.execute(command, inputs)
+                    self.assertEqual(self.snapshot(), before)
+
+    def test_init_rejects_wrong_v1_catalog_without_creating_tables(self):
+        self.root = self.zip.parent / "wrong-catalog"
+        self.root.mkdir()
+        with self.assertRaisesRegex(ValueError, "frozen v1 alias mapping"):
+            self.execute("init-v1", [self.initial | {"Quelle": "Q0002"}])
+        self.assertEqual(self.snapshot(), {})
+
+    def test_new_text_structure_or_group_never_inherits_completion(self):
+        self.edit(**dict.fromkeys(ASPECTS, "irrelevant"), irrelevant_reason="Unrelated to play")
+        old = self.rows()[0]
+        inputs = [self.initial, capture(2, Text="c"*64), capture(3, Struktur="d"*64),
+                  capture(1, "Other", Quelle="Q0004")]
+        self.execute("import", inputs)
+        self.assertEqual(len(self.rows()), 4)
+        self.assertIn(old, self.rows())
+        for row in self.rows():
+            self.assertEqual(overall(row, ASPECTS), "complete" if row == old else "pending")
+        self.assertIn("complete=1 partial=0 pending=3", self.execute("report"))
+
+    def test_extend_reopens_all_irrelevant_and_preserves_every_existing_cell(self):
+        self.edit(**dict.fromkeys(ASPECTS, "irrelevant"), irrelevant_reason="Pure decoration")
+        original = self.rows()[0]
+        extended = (*ASPECTS, "trade")
+        with self.assertRaises(ValueError):
+            self.execute("import", [self.initial], aspects=extended)
+        self.execute("extend", aspects=extended)
+        self.assertEqual(self.rows()[0], original | {"trade": "pending"})
+        self.assertEqual(overall(self.rows()[0], extended), "partial")
+        self.execute("import", [self.initial], aspects=extended)
+        with self.assertRaises(ValueError):
+            self.execute("extend", aspects=extended)
+
+    def test_invalid_aspect_names_never_rewrite_either_table(self):
+        before = self.snapshot()
+        for error, names in [
+            ("duplicate", ["mechanics"]),
+            ("reserved", ["content", "irrelevant_reason", "blocked_reason"]),
+            ("invalid", ["", "Trade", "trade2", "trade routes", "trade-routes", "ä", None]),
+        ]:
+            for name in names:
+                with self.subTest(name=name):
+                    with self.assertRaisesRegex(ValueError, error + " aspect name"):
+                        self.execute("extend", aspects=(*ASPECTS, name))
+                    self.assertEqual(self.snapshot(), before)
+
+    def test_extend_preserves_decisions_and_reasons_and_accepts_new_citations(self):
+        self.note.write_text(CLAIM)
+        self.edit(mechanics="done", combat="blocked", blocked_reason="Missing chart",
+                  narrative="irrelevant", irrelevant_reason="Only numeric rules")
+        self.execute("import", [self.initial, capture(2, Text="c" * 64)])
+        sources = (self.root / "sources.csv").read_bytes()
+        previous = self.rows()
+        extended = (*ASPECTS, "trade")
+        self.execute("extend", aspects=extended)
+        self.assertEqual((self.root / "sources.csv").read_bytes(), sources)
+        self.assertEqual(self.rows(), [row | {"trade": "pending"} for row in previous])
+        self.note.write_text(CLAIM.replace("[mechanics]", "[mechanics, trade]"))
+        self.execute("validate", aspects=extended)
+
+    def test_exclusions_and_recovery(self):
+        inputs = [self.initial, capture(2, status="index-only"), capture(3, status="error"),
+                  capture(4, Vorbehalt="sachfremd", Text="e" * 64)]
+        self.execute("import", inputs)
+        self.assertEqual(len(self.rows()), 1)
+        self.assertEqual({r["reason"] for r in self.rows("sources.csv")}, {"", "error", "missing", "unrelated"})
+        report = self.execute("report", captures=True)
+        for part in ["missing=1/4", "technical exclusions=1/4", "unrelated=1/2", "reviewable=1/4"]:
+            self.assertIn(part, report)
+        inputs[1] = capture(2, Text="c"*64)
+        self.execute("import", inputs)
+        self.assertEqual(len(self.rows()), 2)
+
+    def test_conflict_cited_is_still_pending_until_review_and_backlinks_are_derived(self):
+        self.note.write_text(CLAIM)
+        self.assertIn("pending=1", self.execute("report"))
+        self.edit(mechanics="done", combat="blocked", blocked_reason="Missing chart")
+        self.execute("import", [self.initial, capture(2, Text="c"*64)])
+        details = self.execute("report", captures=True)
+        self.assertIn("blocked=1", details)
+        self.assertIn("Missing chart", details)
+        self.assertIn("example.md\texample.md", details)
+        self.assertIn("\t\texample.md\thttps:", details)
+        self.assertIn("combat=blocked", details)
+        self.note.write_text(CLAIM.replace("[mechanics]", "[combat]"))
+        with self.assertRaisesRegex(ValueError, "no evidence"):
+            self.execute("validate")
+
+    def test_bad_reviews_or_missing_columns_are_never_repaired_by_import(self):
+        file = self.root / "review.csv"
+        original = file.read_text()
+        for change in (dict(mechanics="closed"), dict(ships="done"), dict(research="irrelevant"),
+                       dict(history="blocked"), dict(history="blocked", blocked_reason="=FORMULA()")):
+            file.write_text(original)
+            self.edit(**change)
+            with self.assertRaises(ValueError):
+                self.execute("import", [self.initial])
+        for bad in [original.replace("ships,", ""), original + original.splitlines(True)[1],
+                    original.splitlines(True)[0], original.replace("mechanics", "buildings")]:
+            file.write_text(bad)
+            with self.assertRaises(ValueError):
+                self.execute("import", [self.initial])
+            self.assertEqual(file.read_text(), bad)
+
+    def test_broken_evidence(self):
+        for old, new in [("Q0001", "Q0099"), ("sources.csv", "missing.csv"), ("Z2-5", "Z5-2"),
+                         ("Z2-5", "Z0"), ("[^Q0001]:", "[^X]:"), (".[^Q0001]", "."),
+                         ("Q0001", "Q0002"), ("mechanics", "fantasy"), ("Z2-5, L7", "")]:
+            with self.subTest(new=new), self.assertRaises(ValueError):
+                self.note.write_text(CLAIM.replace(old, new))
+                self.execute("validate")
+
+    def test_excluded_source_cannot_be_cited(self):
+        self.execute("import", [self.initial, capture(2, status="empty")])
+        source = next(r["source"] for r in self.rows("sources.csv") if r["reason"])
+        self.note.write_text(CLAIM.replace("Q0001", source))
+        with self.assertRaisesRegex(ValueError, "excluded source"):
+            self.execute("validate")
+
+    def test_ambiguous_missing_or_malformed_inputs_preserve_pair(self):
+        before = self.snapshot()
+        for inputs in [[capture(2)], [self.initial, self.initial], [self.initial, capture(2, Quelle="Q0001")],
+                       [self.initial, self.initial | {"Quelle": "Q0002"}],
+                       [self.initial | {"Text": "c"*64}], [self.initial | {"Gruppe": "Changed"}],
+                       [capture(1, status="index-only")], [self.initial | {"Revision": "0"}],
+                       [self.initial | {"Vorbehalt": "unchecked"}],
+                       [self.initial | {"Archiv": "https://example.invalid/private"}],
+                       [capture(1, status="redirect-target")],
+                       [self.initial, capture(2, Vorbehalt="sachfremd")],
+                       [self.initial | {"Seite": "https://example.invalid/private"}],
+                       [self.initial | {"Anfrage": "=formula()"}],
+                       [self.initial | {"SHA256": "secret"}], [{"Quelle": "Q0001"}]]:
+            with self.subTest(keys=inputs[0].keys()), self.assertRaises(ValueError):
+                self.execute("import", inputs)
+            self.assertEqual(before, self.snapshot())
+        self.zip.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.execute("import")
+        self.assertEqual(before, self.snapshot())
+
+    def test_failed_second_replace_restores_pair(self):
+        before = self.snapshot()
+        replace = Path.replace
+
+        def fail_second(path, dest):
+            if dest.name == "review.csv":
+                raise OSError("injected failure")
+            return replace(path, dest)
+
+        with patch.object(Path, "replace", fail_second), self.assertRaises(OSError):
+            self.execute("import", [self.initial, capture(2, Text="c"*64)])
+        self.assertEqual(before, self.snapshot())
+        self.execute("import", [self.initial, capture(2, Text="c"*64)])
+
+    def test_public_directory_boundary(self):
+        (self.root / "private.html").write_text("SYNTHETIC_PRIVATE_FILE")
+        with self.assertRaises(ValueError):
+            self.execute("validate")

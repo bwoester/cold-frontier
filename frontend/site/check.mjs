@@ -133,6 +133,12 @@ for (const path of readdirSync(root, { recursive: true, withFileTypes: true })) 
     const body = file.endsWith('.pf_fragment')
       ? gunzipSync(readFileSync(root + file)).toString()
       : read(file)
+    assert(
+      !/drive\.google\.com\/(?:file|drive|open)|docs\.google\.com\/\w+\/d\/|resourcekey=|SYNTHETIC_PRIVATE/i.test(
+        body,
+      ),
+      'Private source material in ' + file,
+    )
     for (const marker of [
       'PrivateBuilding',
       'game-design/buildings/',

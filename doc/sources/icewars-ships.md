@@ -10,8 +10,8 @@ type: source-analysis
 
 ## Sources and Evidence Limits
 
-- **IW-01:** [Resource Definitions XML](https://drive.google.com/file/d/0B_fvsE93Ci4daTh6cGsxanI1WkE/view) maps resource IDs to names.
-- **IW-03:** [Ship Costs XML](https://drive.google.com/file/d/0B_fvsE93Ci4dNXJwbzZhTzRZTkk/view) contains 64 entries in eleven categories, with an internal update timestamp of 2014-05-03 22:00:01 UTC.
+- **IW-01:** Resource Definitions XML maps resource IDs to names.
+- **IW-03:** Ship Costs XML contains 64 entries in eleven categories, with an internal update timestamp of 2014-05-03 22:00:01 UTC.
 - The project owner identifies these as official sources. The original export endpoint, round, and any account context remain unknown.
 - The list covers the available export. Units from other IceWars versions may be missing. Life forms retain their own category.
 - Names and categories are preserved verbatim, including “Vendeta”, carrier assignments, and names that differ from the Tech Trees.
@@ -204,7 +204,7 @@ XML category: `Spezielle Schiffe`.
 
 ### Cross-Check with Community Diagrams
 
-[IW-11, Evo 1](https://drive.google.com/file/d/1yt-JLQm8b-CSgF6wfcE693S_PHFz6i_q/view) shows Lionheart and [IW-13, Evo 3](https://drive.google.com/file/d/1S-C77ux_m7YuEm88GJ6I2x7VAx5zSrgV/view) shows Hunter. Matched by name to the XML, this weighs against the assumed unlock order by ID (Hunter 14, Lionheart 27). A common version has yet to be established, so diagram costs stay separate from the XML table.
+IW-11, Evo 1 shows Lionheart and IW-13, Evo 3 shows Hunter. Matched by name to the XML, this weighs against the assumed unlock order by ID (Hunter 14, Lionheart 27). A common version has yet to be established, so diagram costs stay separate from the XML table.
 
 ### Next Steps
 

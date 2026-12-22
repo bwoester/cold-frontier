@@ -16,7 +16,7 @@ The approach describes **one deposit and the quantity extracted from it**. Water
 
 ## Starting Point: Spreadsheet and Current Model Proposal
 
-The source is the project's earlier redesign, [RD-02 “Resource Extraction”](https://docs.google.com/spreadsheets/d/1Wng7Wi-kAfF1JS_VECUQVXRTWIYlHXlCo7YKTTP_vnA/edit). Cells A1:G12, reviewed on 2026-11-08, contain:
+The source is the project's earlier redesign, [RD-02 “Resource Extraction”](../sources/icewars-catalog.md#inventory). Cells A1:G12, reviewed on 2026-11-08, contain:
 
 - 50,000 units of initial deposit in A5;
 - 20 units of base extraction per mine and tick in A8;

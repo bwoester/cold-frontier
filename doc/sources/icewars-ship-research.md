@@ -12,15 +12,15 @@ The [unit list with XML costs](icewars-ships.md) covers all 64 entries in the av
 
 **Series B** refers to the five IceWars-Techtree-Evo1 through Evo5 files with similar designs. Their appearance supports grouping them. It does not establish a common version. Upload dates in 2025 do not date the game rules.
 
-| Page | Source | SHA-256 of the image reviewed |
-| --- | --- | --- |
-| B1 / Evo 1 | [IW-11](https://drive.google.com/file/d/1yt-JLQm8b-CSgF6wfcE693S_PHFz6i_q/view) | `147b5b4402889e385857b646f4426d909e20e620b6062366982c6177e62eaa5c` |
-| B2 / Evo 2 | [IW-12](https://drive.google.com/file/d/10j0oA_e1vozl-W2JMRedfr8BU6yID_Bh/view) | `14a6b5d754a741efc274d944bacb09b771cec29768b7ed21bf8227b1cbe5ac82` |
-| B3 / Evo 3 | [IW-13](https://drive.google.com/file/d/1S-C77ux_m7YuEm88GJ6I2x7VAx5zSrgV/view) | `b948eaf811d8c7d8061d090e057c4034ca6b02cdbe15d14fb481e3df75de2cf8` |
-| B4 / Evo 4 | [IW-14](https://drive.google.com/file/d/1Tzu_CmrF-Bi_YUVVNtj2ZATInYKacSHr/view) | `d637b798ca571e208d6ac6eb90b4f17b18c6758b7f0f47a35a71c02109cf368d` |
-| B5 / Evo 5 | [IW-15](https://drive.google.com/file/d/1tQWofJMO0Z-jJ2WgiDTjqYixuLYhlkeQ/view) | `018d80f12bbd4fd3f49af8a020a61afa4f24c2eea40ff3991842283135107da3` |
+| Page       | Source | SHA-256 of the image reviewed                                      |
+| ---------- | ------ | ------------------------------------------------------------------ |
+| B1 / Evo 1 | IW-11  | `147b5b4402889e385857b646f4426d909e20e620b6062366982c6177e62eaa5c` |
+| B2 / Evo 2 | IW-12  | `14a6b5d754a741efc274d944bacb09b771cec29768b7ed21bf8227b1cbe5ac82` |
+| B3 / Evo 3 | IW-13  | `b948eaf811d8c7d8061d090e057c4034ca6b02cdbe15d14fb481e3df75de2cf8` |
+| B4 / Evo 4 | IW-14  | `d637b798ca571e208d6ac6eb90b4f17b18c6758b7f0f47a35a71c02109cf368d` |
+| B5 / Evo 5 | IW-15  | `018d80f12bbd4fd3f49af8a020a61afa4f24c2eea40ff3991842283135107da3` |
 
-**Series A** refers to the older files evo1.png through evo5.png and evo7.png (IW-05 through IW-10). [A1 / IW-05](https://drive.google.com/file/d/0B_fvsE93Ci4dUmNOTkxwc29xSlE/view) and [A2 / IW-06](https://drive.google.com/file/d/0B_fvsE93Ci4dRzFsTm0xbWNEcDQ/view) are legible enough to read. A3–A5 and A7 have very low original resolution. Upscaling cannot recover missing text. Evo 6 is missing. The separately named Evo 0 image cannot be assigned with confidence.
+**Series A** refers to the older files evo1.png through evo5.png and evo7.png (IW-05 through IW-10). A1 / IW-05 and A2 / IW-06 are legible enough to read. A3–A5 and A7 have very low original resolution. Upscaling cannot recover missing text. Evo 6 is missing. The separately named Evo 0 image cannot be assigned with confidence.
 
 Checksums for the reviewed older images: A1 `96ad4dbe3865ee26962171e27545869d182691151bf968949eeab97429a91c97`, A2 `84359733bdbec42629fc07221a275cdeced313f1c2a924f37e74fd6dfb8df649`. See the [source catalog](icewars-catalog.md) for inventory and progress.
 
