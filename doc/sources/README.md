@@ -10,7 +10,7 @@ This directory contains source inventories, reconstructed historical data and an
 
 ## Index
 
-- [IceWars knowledge pilot](icewars/README.md) — claim-level evidence, historical variants, source register and aspect reviews.
+- [IceWars knowledge](icewars/README.md) — claim-level evidence, historical variants, source register and aspect reviews. Start with [full stores](icewars/storage.md) or [changing ice yields](icewars/ice-extraction.md).
 - [Source catalog and progress](icewars-catalog.md) — provenance, inventory, analysis and archival status.
 - [Wiki title inventory](icewars-wiki.md) — 699 title groups by topic and review priority, including unresolved spellings.
 - [Historical building inventory](icewars-buildings.md) — preliminary list of names and candidates.

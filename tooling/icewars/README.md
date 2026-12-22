@@ -65,8 +65,9 @@ The least common third-level predecessor governs the penalty.[^Q4103]
 5. Edit only the corresponding C row in `review.csv`. Leave unrelated
    cells alone. Run validation, inspect the report and diff, then commit
    findings and decisions together. For example Q3254 is a one-line
-   account of conversion. Its other captures with different markup stay
-   open. A blanket update by title, revision or text would overclaim.
+   account of conversion. Its other layouts needed separate checks of
+   the bonus qualification and links. A blanket update by title, revision
+   or text would overclaim.
 
 ### What each aspect asks
 

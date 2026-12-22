@@ -1,0 +1,240 @@
+---
+type: historical-mechanic
+title: Umwandlung from input to output
+sources:
+  - id: Q1880
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3810
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3492
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0006
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5193
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0148
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1424
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5252
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3996
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3187
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3994
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3423
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4008
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4003
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4112
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0691
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1125
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5179
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4126
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0083
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0231
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1315
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3468
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4149
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5131
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3114
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4105
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4449
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4455
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4971
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Umwandlung from input to output
+
+**A building gives capacity.** The FAQ answers a player still losing
+water or steel after construction. Set a quantity under *Umwandlung*
+in the building menu. The later text also points to the start page.
+Energy is required as well as material.[^Q0006][^Q5193] There is a separate
+sitter permission for changing quantities.[^Q0148] *Die ersten Stunden*
+advises leaving the setting alone at one early step, whereas *Ressourcen*
+usually recommends maximum steel. Neither establishes the default.[^Q1424][^Q5252]
+
+## Three chains and two water bills
+
+Read the second table of *Liste von Förderungsgebäuden* (11338) as
+hourly flows **including conversion costs**, distinct from construction
+duration. Its notes make input use depend on settings and assume no
+government or genetic adjustments. The older *Förderungsgebäude* table
+already gives the small and large recipes under a simpler cost header.[^Q3882][^Q2508]
+
+- **Eisen → Stahl.** At the stated rates, two iron and one energy
+  per steel. Small, large and complex outputs are 20, 80 and 160/h.
+  The complex article independently names the third tier and explicitly
+  excludes bonuses from its 160. See the [mine supply calculation](iron-and-steel.md).[^Q5252][^Q3882][^Q3996]
+- **Stahl → VV4A.** Both Walzwerk articles and the table give two
+  steel and one energy per VV4A, at 20 or 80/h. Both require a
+  Stahlwerk in the list, with research VV4A or Fusionstechnologie
+  respectively.[^Q3187][^Q3994][^Q3882] With no inventory draw or bonuses,
+  four iron and three conversion energy therefore cover one VV4A,
+  excluding extraction. Equal small tiers alone cannot run both at
+  full speed. One small mill draws 40 steel/h.[^Q5252][^Q3187]
+- **Eis → Wasser.** The Tauchsieder MkIV article gives 20 ice and
+  10 energy for 10 water per hour, the Wasserwerk 80 and 40 for 40.
+  The lists (Z25–26 and Z31–32) agree on ice and water but give **20 and 80 energy**.
+  Thus one versus two energy per water. The higher totals appear both
+  before and after the February 2008 building edits.[^Q3423][^Q4008][^Q2508][^Q3882]
+  The list adds Eisschmelzanlage AlphaEins at 240 ice and 240 energy
+  for 120 water/h. Both article layouts confirm the ingredients alone.[^Q3882][^Q4003][^Q4112]
+
+A separate fixed operating component could explain the water gap, as
+could stale figures or a mistake. Compare an idle, half-set and fully
+set building in the same round, keeping other consumers fixed. Check
+actual stock deltas as well as gross and expense columns.
+
+## Faster conversion or cheaper units?
+
+*Genetik* illustrates *Meister der Umwandlung* at +5% with a small
+works moving from 20 to 21 steel/h **and** from 40 to 42 iron/h.
+That raises maximum throughput at the same material ratio. The example
+does not price energy.[^Q0691][^Q5179] Revision 12916 lists *Meister des Buddelns*
+up to +20% and conversion up to +10%, with a +15% option for a Diktator.
+The May 2013 edit lies in the [last round window](research-penalty.md#how-strong-is-the-dating).
+The +15% option already appears in revision 7538. Its neighbouring
++30% extraction entry for the Diktator explicitly limits the then
+current 0.1337 version to +20%. Treat the larger figure as unconfirmed.[^Q1125][^Q5179]
+*Staatsform* separately assigns Diktatur +10% extraction and +5%
+conversion and describes the choice as permanent. The [competing mine
+formulas](ice-extraction.md) cannot resolve stacking here.[^Q4126]
+
+**Umwandler is a player role.** Both accounts describe an alliance
+specialist building conversion plants and laboratories, supplying mainly
+the Fleeter and depending on reliable partners. The authors recommend
+Monarchie because staffing can support tax income. The later version
+links the buildings to Förderungsgebäude. That link does not change
+the role into a recipe.[^Q1880][^Q3810] The alliance account singles out
+labour-intensive VV4A and shipyards. The monarchy's larger
+Handelslager belongs to trade, with no stated increase to colony storage.[^Q3492][^Q4126]
+
+## Which shortage?
+
+- *Ressourcen* specifies zero stored power **and** negative production
+  for local research and conversion failure. *Fallen* also warns of
+  apparent output without power. Neither fixes how long a shortfall
+  must last.[^Q5252][^Q3114]
+- Early *Energiemangel* describes lost research and an unspecified
+  degree of conversion trouble. Disable automatic maximum steel before
+  reducing it, or reduce water if reserves suffice. Add solar panels or
+  plants, raise conversion again and check supply. One version adds
+  expensive purchases, another adds reducing Stahl → VV4A.[^Q0083][^Q0231][^Q1315]
+- Revision 10910 retains that advice and explicitly halves output
+  from Eisenminen and Chemiewerke in all three renderings. It gives
+  no ice multiplier. Partial power, no power and a negative balance
+  may be different cases. The scope of conversion failure is unresolved.[^Q3468][^Q4149][^Q5131]
+- A strike account names iron, steel, chemicals and VV4A. It pairs
+  satisfaction levels 20, 10 and 5 with cuts of 10%, 15% and 40%
+  respectively, then describes population effects up to 90%. It warns
+  of subsequent unrest and suggests lowering taxes for recovery.
+  Do not attribute every drop to missing inputs.[^Q4105]
+
+**Unknown settlement.** With power available, withhold only iron, steel
+or ice. Does work wait, run proportionally or cancel? Restore one input
+mid-operation, then repeat against a full water store. The rates above
+cannot tell us when material is debited, whether energy still flows,
+whether progress survives, when output appears or whether restart is
+automatic. Compare the [last-slot probes](storage.md).
+
+## Water without ice
+
+*Natürliche Quelle* lists 5–50 water and *Ureinwohner* 10–40 without
+ice or energy expense. The latter adds 500 ice/water capacity. Both
+describe visible production before anything accrues, until completion
+of the Koloniezentrale. Neither passage states the time unit.[^Q4449][^Q4455]
+Both describe benefits even on a Kampfbasis despite its general
+extraction prohibition. The source article says removing that base
+permanently dries the spring. Treat this as a reported site effect,
+with its humorous explanation unverified.[^Q4971][^Q4449][^Q4455]
+
+[Production comparisons](production-buildings.md) · [Historical questions](README.md)
+
+[^Q1880]: [Q1880](sources.csv) Z1-8
+[^Q3810]: [Q3810](sources.csv) Z1-7
+[^Q3492]: [Q3492](sources.csv) Z20, Z42
+[^Q0006]: [Q0006](sources.csv) Z10-11
+[^Q5193]: [Q5193](sources.csv) Z20-21
+[^Q0148]: [Q0148](sources.csv) Z13-14
+[^Q1424]: [Q1424](sources.csv) Z12-16
+[^Q5252]: [Q5252](sources.csv) Z40-52, Z56-65, Z76-90
+[^Q3882]: [Q3882](sources.csv) Z2-4, Z25-37, L150-171
+[^Q2508]: [Q2508](sources.csv) Z20-28
+[^Q3996]: [Q3996](sources.csv) Z1
+[^Q3187]: [Q3187](sources.csv) Z1
+[^Q3994]: [Q3994](sources.csv) Z1
+[^Q3423]: [Q3423](sources.csv) Z1
+[^Q4008]: [Q4008](sources.csv) Z1
+[^Q4003]: [Q4003](sources.csv) Z1
+[^Q4112]: [Q4112](sources.csv) Z1
+[^Q0691]: [Q0691](sources.csv) Z59-66
+[^Q1125]: [Q1125](sources.csv) Z93-96
+[^Q5179]: [Q5179](sources.csv) Z132-139, Z202-204, Z212-214, Z222-237
+[^Q4126]: [Q4126](sources.csv) Z6, Z9-15
+[^Q0083]: [Q0083](sources.csv) Z1-5
+[^Q0231]: [Q0231](sources.csv) Z1-6
+[^Q1315]: [Q1315](sources.csv) Z1-6
+[^Q3468]: [Q3468](sources.csv) Z1-6
+[^Q4149]: [Q4149](sources.csv) Z1-6
+[^Q5131]: [Q5131](sources.csv) Z1-6
+[^Q3114]: [Q3114](sources.csv) Z2-5
+[^Q4105]: [Q4105](sources.csv) Z7-22
+[^Q4449]: [Q4449](sources.csv) Z9-17
+[^Q4455]: [Q4455](sources.csv) Z16-23
+[^Q4971]: [Q4971](sources.csv) Z62-65
