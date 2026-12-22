@@ -11,6 +11,10 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - How can a planet have less ice than the minimum? Compare [Eisabbau, Eisdichte and local bonuses](ice-extraction.md).
 - How much power did water cost? Follow [Umwandlung and shortages](conversion.md).
 - Which plants could supply their own inputs indirectly? Read the [production tables](production-buildings.md).
+- What failed when power ran out? Start with the [shortage matrix](shortages.md).
+- Why could a lab show points and earn nothing? Check [Produktionsübersicht and Fallen](production-display.md).
+- Did a water deficit immediately kill workers? Trace [Wassermangel](water-shortage.md).
+- Could a fallen shipyard still finish a ship? See [chemical raids and recovery](orbital-recovery.md).
 - Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
 - Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
 - Whose progress affected a technology's price? Separate [Forschungsmalus and Forschungsbonus](research-penalty.md).
@@ -18,7 +22,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Follow the evidence
 
-For the resource investigation see [the search and coverage record](https://github.com/bwoester/cold-frontier/issues/202).
+Search and coverage records cover [resource production](https://github.com/bwoester/cold-frontier/issues/202)
+and [supply failures](https://github.com/bwoester/cold-frontier/issues/204).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

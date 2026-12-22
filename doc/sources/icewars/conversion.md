@@ -167,6 +167,10 @@ Handelslager belongs to trade, with no stated increase to colony storage.[^Q3492
 
 ## Which shortage?
 
+The [shortage matrix](shortages.md) separates the power threshold,
+output penalties and possible restart conditions. Compare
+[water distribution](water-shortage.md) before cutting water production.
+
 - *Ressourcen* specifies zero stored power **and** negative production
   for local research and conversion failure. *Fallen* also warns of
   apparent output without power. Neither fixes how long a shortfall
@@ -175,7 +179,9 @@ Handelslager belongs to trade, with no stated increase to colony storage.[^Q3492
   degree of conversion trouble. Disable automatic maximum steel before
   reducing it, or reduce water if reserves suffice. Add solar panels or
   plants, raise conversion again and check supply. One version adds
-  expensive purchases, another adds reducing Stahl → VV4A.[^Q0083][^Q0231][^Q1315]
+  expensive purchases, another adds reducing Stahl → VV4A. The latter
+  uses *W4A* in the warning and *VV4A* in the instructions. This
+  suggests a spelling variant.[^Q0083][^Q0231][^Q1315]
 - Revision 10910 retains that advice and explicitly halves output
   from Eisenminen and Chemiewerke in all three renderings. It gives
   no ice multiplier. Partial power, no power and a negative balance
