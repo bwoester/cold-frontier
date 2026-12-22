@@ -41,6 +41,11 @@ jobs:
           cache-dependency-path: |
             frontend/package-lock.json
             tooling/package-lock.json
+      - name: Check public IceWars evidence and review coverage
+        working-directory: .
+        run: |
+          python3 -B -m unittest discover -s tooling/icewars
+          python3 -B tooling/icewars/icewars.py validate
       - name: Validate building sources and both committed catalogs
         working-directory: tooling
         run: npm ci && npm test && npm run check

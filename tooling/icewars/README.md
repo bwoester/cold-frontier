@@ -1,0 +1,174 @@
+# Review historical IceWars evidence
+
+The [pilot](../../doc/sources/icewars/README.md) is a small
+[OKF 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
+bundle. Markdown owns the findings. Git records decisions over time.
+The register owns capture metadata and the matrix owns coverage. Run
+from the repository root with Python 3.10+ and its standard library.
+
+```sh
+python3 -B -m unittest discover -s tooling/icewars
+python3 -B tooling/icewars/icewars.py validate
+python3 -B tooling/icewars/icewars.py report
+python3 -B tooling/icewars/icewars.py report --captures | grep -F 'Q4103'
+python3 -B tooling/icewars/icewars.py report --captures | grep -F 'Kleines Stahlwerk'
+```
+
+The report shows overall and per-group counts of **states**, then capture
+detail (tab separated). Each aspect has the same denominator. Its completed
+count is `done` plus `irrelevant`. The default lists cited captures after
+the totals. With `--captures`, include every index entry. `cited_by` means
+that exact witness. `group_documents` suggests what to reread if another
+version appears. It can miss relevant topics in unrelated groups.
+
+## Resume a review
+
+1. Filter capture detail by group, Q alias or S key. For *Forschung* compare
+   Q4103 and Q4922. Inspect `open`, the C key, revision and public replay.
+   Find all rows with that C key before counting independent witnesses.
+   For an uncited new state use the group's existing documents as leads.
+2. Open the corresponding private v1 Q record or match a new capture by
+   exact original URL and timestamp. Verify the raw digest. For a Z span
+   use the V2 text file named by `text_sha256`. Compare its structure JSON
+   by `structure_sha256` and inspect the HTML. Check the whole state for the
+   chosen aspect, including qualifiers, captions and footnotes. Record
+   what would resolve a contradiction. Never copy article text into Git.
+3. Edit the concept that owns the finding, linking related concepts with
+   ordinary relative links. Add a new concept only for a distinct question
+   and link it from the pilot README. Cite the exact capture. For example,
+   this abbreviated example uses a real observation from the research page.
+
+```markdown
+---
+type: historical-mechanic
+title: Forschungsmalus
+sources:
+  - id: Q4103
+    resource: sources.csv
+    x-cf-aspects: [research, balancing]
+---
+# Forschungsmalus
+
+The least common third-level predecessor governs the penalty.[^Q4103]
+
+[^Q4103]: [Q4103](sources.csv) Z19-22
+```
+
+4. Use the same ID in the source, claim and footnote (OKF §5.1). A new
+   capture without a v1 alias uses its full S key. Put each footnote on
+   its own line. List multiple ranges as `Z3-5, Z11, L58`. The extension
+   scopes a citation to aspects, with no review decision. Keep this exact
+   frontmatter layout and either `historical-mechanic` or
+   `historical-building`. The checker reads this restricted authoring
+   profile, not arbitrary YAML. Verify the meaning and bounds of locators
+   against private materials. Public checks cover syntax and resolution.
+5. Edit only the corresponding C row in `review.csv`. Leave unrelated
+   cells alone. Run validation, inspect the report and diff, then commit
+   findings and decisions together. For example Q3254 is a one-line
+   account of conversion. Its other captures with different markup stay
+   open. A blanket update by title, revision or text would overclaim.
+
+### What each aspect asks
+
+- `mechanics` covers rules, timing, interactions and exceptions.
+- `buildings` covers structures, requirements, attributes and unlocks.
+- `resources` covers quantities, flows, stores and conversion.
+- `research` covers technologies, dependencies, progress and effects.
+- `planets` covers location, colonization and planetary restrictions.
+- `ships` covers units, fleets and transport.
+- `combat` covers attacks, war rules and compensation.
+- `society` covers player roles, alliances, government and cooperation.
+- `balancing` covers relative advantages, scaling and incentives.
+- `narrative` covers voice, humour, attribution and fiction.
+- `history` covers chronology, revisions, round applicability and changes.
+
+### When work is complete
+
+- `pending` means no recorded assessment. A citation, atlas card, link
+  or search hit alone leaves it pending.
+- `partial` records work on part of the scope. Leave follow-up questions
+  in the concept or issue.
+- `done` requires a full review of this state for this aspect with findings
+  traced to a cited witness of the state. A documented conflict may stand.
+- `irrelevant` requires a reviewed negative finding. Give a concise public
+  `irrelevant_reason` covering those aspects. Name individual aspects in
+  the reason if their explanations differ.
+- `blocked` means an obstacle prevents progress. Record what is needed in
+  `blocked_reason`. Remove a reason when its last applicable cell changes.
+
+An all-pending row is pending. Any blocker takes precedence over partial
+work. All cells done or irrelevant means complete, including an entirely
+irrelevant article. Other combinations are partial. Open work includes
+pending, partial and blocked rows. Exclusions have no review row. To add
+an aspect, append its name to `ASPECTS` in [review.py](review.py), document
+its scope and run `python3 -B tooling/icewars/icewars.py extend` once.
+Only the new column starts pending. Ordinary import refuses missing columns.
+
+## Import a full snapshot
+
+Keep all four ZIPs outside the checkout. The private working catalog already
+includes the atlas register, redirect decisions, V2 hashes and factual
+exclusions. Set `CATALOG` to the local path of the **Arbeitskatalog** ZIP
+with exactly one `daten/Quellen.csv` (semicolon-delimited UTF-8 with optional
+BOM). Use a complete reviewed export of the same format for updates.
+
+```sh
+python3 -B tooling/icewars/icewars.py import "$CATALOG"
+python3 -B tooling/icewars/icewars.py validate
+git diff --stat -- doc/sources/icewars
+python3 -B tooling/icewars/icewars.py report --captures
+```
+
+The initial command `init-v1 "$CATALOG"` is only for a new empty pair with
+the frozen v1.0 catalog dated 2026-12-21. It assigns `q_v1` once. For a
+reproduction use a disposable checkout before adding the tables. The
+initial review has only pending cells. Keep the Git version for subsequent
+imports. Verify an unchanged import with
+`git diff --exit-code -- doc/sources/icewars` from a clean checkout.
+
+- [register.py](register.py) selects fields explicitly. `index_title`
+  preserves the raw index spelling, including damaged characters.
+  `title` is the catalog request, `page` the observed title, and `group`
+  the resolved name. Preserve the upstream spreadsheet protection apostrophe.
+  `captured` is the 14-digit Wayback time. `edited` is the footer display
+  without an inferred zone. Empty means unknown. The replay URL retains
+  the original request, including historical encoding quirks.
+- S and C use the first 20 lowercase hexadecimal digits of SHA-256 over
+  NUL-separated UTF-8 fields. S uses original URL then capture time.
+  C uses exact group then text and structure hashes. Duplicate S keys and
+  colliding C tuples fail closed. Sort rows by key and write UTF-8 with LF.
+  Later Q numbers can shift. Resolve a new private Q by URL and time.
+- `article` and `redirect-target` qualify unless marked unrelated.
+  `index-only` means missing. Other reasons preserve the technical
+  classification, including `redirect` for an unresolved redirect.
+  A recovered missing file can join a matching state. New combinations
+  start pending. Only an exact match reuses existing decisions.
+- The importer trusts the upstream technical extraction. Reconcile index
+  membership and file hashes privately before accepting an export. Review
+  new labels, URLs, reasons and prose for disclosure before committing.
+  The allowlist cannot detect every sensitive value inside an allowed field.
+- Work from a clean revision with one writer. A missing capture, changed
+  association or conflicting metadata stops the import. Compare old and
+  new manifests, restore incomplete input, and handle genuine corrections
+  in a reviewed change preserving the S/Q mapping and rechecking citations.
+  Stage both tables together. Handled replacement failures roll back the
+  first file. After interruption restore the last consistent pair from Git
+  before rerunning. There is no crash or concurrent writer guarantee.
+
+## What the format buys
+
+The private atlas remains better for full-text search, markup comparison
+and cross-article discovery. Ordinary project Markdown already supports
+links, diffs and Pages. OKF adds explicit concept kinds and a standard
+claim-to-source join. The aspect extension enables a check for unsupported
+completion. The report derives reverse navigation without a second list
+of edges. README owns the route. An OKF index would collide with it.
+
+The [#178 experiments](https://github.com/bwoester/cold-frontier/issues/178)
+found tool-specific lint rewrites and warnings. No optional `okf-schema`
+rewrite or generated backlinks are required here. Duplicate authoring
+of IDs and restrictive formatting cost effort. Before expanding, measure
+review time on structurally noisy revisions, check citations against
+private line ranges automatically and sample independent reviewers'
+agreement on negative results. Keep evidence independent of the
+[game catalog](../README.md).

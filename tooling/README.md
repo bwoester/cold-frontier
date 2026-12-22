@@ -1,4 +1,8 @@
-# Building catalog pilot
+# Content tooling
+
+The [historical IceWars tools](icewars/README.md) manage source evidence and review coverage independently of the building catalog.
+
+## Building catalog pilot
 
 Authors edit [game design](../doc/game-design/buildings/README.md).
 The [selection](../doc/game-design/catalog.yaml) requests inclusion.

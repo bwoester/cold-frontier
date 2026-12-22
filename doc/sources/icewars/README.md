@@ -1,0 +1,66 @@
+# Historical IceWars knowledge
+
+These reconstructions describe what people wrote about IceWars. They carry
+no authority over [Cold Frontier rules](../../game-design/overview.md),
+[building selection](../../../tooling/README.md) or advisor dialogue.
+
+## Start with a question
+
+- Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
+- Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
+- Whose progress affected a technology's price? Separate [Forschungsmalus and Forschungsbonus](research-penalty.md).
+- Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
+
+## Follow the evidence
+
+Each claim points to one or more captures in [sources.csv](sources.csv).
+Search the downloaded file as UTF-8 text by the full Q label in `q_v1`,
+or by the stable S key in `source`. GitHub may limit large CSV previews.
+The row identifies the original request, public Wayback replay, wiki
+revision when known and checksums. Replays may no longer be accessible.
+The owner retains the originals and both private v1 catalogs.
+
+**Z** counts one-based lines in the V2 reading text identified by
+`text_sha256`, after stripping surrounding newlines. **L** counts one-based
+lines in the original HTML. Ranges include both ends. In the private
+atlas open the Q number, compare the numbered text, then inspect table
+headings, links and emphasis in the matching structure or HTML. A locator
+identifies a passage, never an endorsement of everything in the article.
+
+Bookmark the row's C key in [review.csv](review.csv). The [offline report](../../../tooling/icewars/README.md)
+shows outstanding aspects, exact backlinks and other documents citing
+the same group. For example, Q4103 supports claims about prerequisites
+and prices in different documents. Q4922 has the same reading text
+but distinct markup. Check its review separately.
+
+## Interpreting a historical claim
+
+- **Observation** records what a specific witness states or shows.
+  A community report of observed play is still testimony. Record personal
+  recollections separately with speaker and context, as in the
+  [earlier references](../../game-design/icewars-references.md).
+- **Inference or calculation** explains a conclusion and its assumptions.
+  A link alone asserts no prerequisite. **Hypotheses** about intent need
+  alternatives and a way to distinguish them. Keep conflicts and unknown
+  values visible even after finishing an investigation.
+- All rounds count. Round XII is a preferred point of comparison. The
+  [chronology comparison](research-penalty.md#how-strong-is-the-dating)
+  explains why an archive time, page edit and effective game round
+  must stay separate. Check final-round edits for possible problems,
+  balance responses or commentary alone. Keep adoption discussions in
+  [#193](https://github.com/bwoester/cold-frontier/issues/193).
+
+## Scope of the first import
+
+The December 2026 v1 index contains 5,357 entries, of which 5,355 have HTML
+and two are missing. Of the HTML files, 4,728 are direct article captures,
+326 are resolved redirects and 301 are technical exclusions. Of the 5,054
+technical positives, three are unrelated. The 5,051 remaining captures
+map to 2,416 reviewable group/text/structure combinations across 577
+groups. These counts describe the snapshot. The report computes current
+coverage from the files. A cited capture can still be entirely pending.
+
+The [699 title keys](../icewars-wiki.md) classify requests before redirect
+resolution and technical exclusions. The [source catalog](../icewars-catalog.md)
+also covers other materials and earlier PDF reviews. Keep their review
+scopes separate. Return to [historical sources](../README.md).

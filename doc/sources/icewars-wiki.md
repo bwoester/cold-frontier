@@ -39,11 +39,11 @@
 
 ## Evidence and updates
 
-The private [index.csv](https://drive.google.com/file/d/1BaP8rDF8GlUEvxlqve7v5U8z3QXNRDd7/view?usp=drivesdk) contains 5,357 rows and 738 distinct title strings. Read the CSV title field, URL-decode once where valid, preserve underscores and group by lowercase spelling. Display the first spelling in file order. This yields 699 lookup keys, including 27 with replacement characters. Case variants can collide. Spelling variants, redirects, categories and singular/plural forms can still refer to the same subject. Assign one primary topic to each key to avoid double counting.
+The private index.csv contains 5,357 rows and 738 distinct title strings. Read the CSV title field, URL-decode once where valid, preserve underscores and group by lowercase spelling. Display the first spelling in file order. This yields 699 lookup keys, including 27 with replacement characters. Case variants can collide. Spelling variants, redirects, categories and singular/plural forms can still refer to the same subject. Assign one primary topic to each key to avoid double counting.
 
 **Rows** counts matching CSV records, including planned downloads. Different archive digests may represent the same MediaWiki revision. For each selected key, recover all original rows, follow the file column and check the HTML and metadata together. Compare revision IDs and article text before interpreting differences. Keep capture time, edit date and game round separate.
 
-A source ID points to a previously reviewed PDF in the [source catalog](icewars-catalog.md#archived-wiki-articles). Blank flags carry no review claim. For new evidence, record the original URL, capture date, revision if known, private location and review status there. Summarize findings in the relevant existing topic document and link conflicting versions explicitly. Keep original files private. Adoption requires a separate [game design](../game-design/overview.md) decision.
+A source ID points to a previously reviewed PDF in the [source catalog](icewars-catalog.md#archived-wiki-articles). Blank flags carry no review claim. For new wiki evidence use the [capture register and review matrix](icewars/README.md). Keep storage locations private. Summarize findings in the relevant existing topic document and link conflicting versions explicitly. Keep original files private. Adoption requires a separate [game design](../game-design/overview.md) decision.
 
 ## Resources and production
 

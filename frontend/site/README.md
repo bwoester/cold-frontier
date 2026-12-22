@@ -42,6 +42,14 @@ Vue component into the article before indexing. The raw concepts, drafts
 and candidate assets under the building source directory are excluded from
 discovery. Public pages must never link to those files for copying.
 
+## Historical evidence
+
+The [IceWars pilot](../../doc/sources/icewars/README.md) renders claim footnotes
+as inline register links with passage numbers. The source lists and CSV files stay in Git.
+Only authored summaries and inline references enter search. The site check
+scans output and decompressed Pagefind fragments for private link patterns.
+Keep private inputs outside the checkout even during local preview.
+
 ## Ice mining pilot
 
 Open `docs/game-design/extraction-balancing-scenarios.html#ice-expansion` under the
