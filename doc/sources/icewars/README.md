@@ -20,9 +20,10 @@ The row identifies the original request, public Wayback replay, wiki
 revision when known and checksums. Replays may no longer be accessible.
 The owner retains the originals and both private v1 catalogs.
 
-**Z** counts one-based lines in the V2 reading text identified by
-`text_sha256`, after stripping surrounding newlines. **L** counts one-based
-lines in the original HTML. Ranges include both ends. In the private
+For example, **Q4103 Z14** means line 14 in the V2 reading text identified
+by `text_sha256`, after stripping surrounding newlines. **Q3254 L58** means
+line 58 in the original HTML. Both counts start at one and ranges include
+both ends. In the private
 atlas open the Q number, compare the numbered text, then inspect table
 headings, links and emphasis in the matching structure or HTML. A locator
 identifies a passage, never an endorsement of everything in the article.
