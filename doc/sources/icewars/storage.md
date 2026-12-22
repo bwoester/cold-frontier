@@ -81,7 +81,8 @@ warning, possibly copied. The same list mentions misleading research and
 conversion displays without power. The early version names Stahl and VV4A,
 the later one adds Wasser.[^Q0060][^Q3114] *Produktionsübersicht* separates
 income from upkeep, conversion and resident expenses. A displayed positive
-income need not even mean positive net flow.[^Q3234]
+income need not even mean positive net flow. Compare the
+[display warnings across revisions](production-display.md).[^Q3234]
 
 ## Which limit?
 
