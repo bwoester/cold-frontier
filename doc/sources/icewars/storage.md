@@ -137,8 +137,9 @@ exclude extraction there. See the [water exceptions](conversion.md).[^Q3634][^Q4
 These are diagnostic comparisons. No matched play log accompanies the
 warnings.[^Q2392][^Q3114]
 
-- **Empty, with room.** The offline example credits 50 iron over five
-  minutes at 600/h. Iron is a useful time control with no binding cap.
+- **Empty, with room.** Z7 credits 50 iron over five minutes at 600/h,
+  starting at 1,000. From zero, the same 50 is an extrapolation.
+  Iron is a useful time control with no binding cap.
   It cannot test the last slot of an ice store.[^Q4881][^Q3333]
 - **Full and idle.** Take the author's stop claim seriously. Without
   withdrawals there is no evidence for additional spendable stock. Both
@@ -161,13 +162,13 @@ warnings.[^Q2392][^Q3114]
 
 *Ressourcenproduktionsberechnung* describes elapsed-time updates using
 the last rates and more precision than normally displayed. In its
-ten-hour example population caps midway, but water still gains 200
+ten-hour example (Z12) population caps midway, but water still gains 200
 at the old net 20/h. Applying the new 10/h after five hours would
 give 150 instead. A newly finished mine, however, earns from completion
-even during absence. A single blanket rule for all changes would miss
+even during absence (Z16). A single blanket rule for all changes would miss
 one of those examples.[^Q4881]
 
-The author includes logins, sitters, scans and raids as update triggers,
+In Z15 the author includes logins, sitters, scans and raids as update triggers,
 with the affected planet distinguished from the all-colony view. Two
 planets can even show their account credit changes at different times.
 A weekend comparison needs the intervening actions as well as both

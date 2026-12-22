@@ -130,7 +130,7 @@ already gives the small and large recipes under a simpler cost header.[^Q3882][^
   full speed. One small mill draws 40 steel/h.[^Q5252][^Q3187]
 - **Eis → Wasser.** The Tauchsieder MkIV article gives 20 ice and
   10 energy for 10 water per hour, the Wasserwerk 80 and 40 for 40.
-  The lists agree on ice and water but give **20 and 80 energy**.
+  The lists (Z25–26 and Z31–32) agree on ice and water but give **20 and 80 energy**.
   Thus one versus two energy per water. The higher totals appear both
   before and after the February 2008 building edits.[^Q3423][^Q4008][^Q2508][^Q3882]
   The list adds Eisschmelzanlage AlphaEins at 240 ice and 240 energy

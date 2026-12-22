@@ -70,24 +70,24 @@ Compare the [ordinary storage warning](storage.md).
   miner from research and a small yard.[^Q0041] A later *Robominer V1*
   entry names a medium yard and adds Hyperraumphotonenantrieb. The
   descriptions do not resolve whether both yards could build one.[^Q1899]
-- The later guide puts Robotermining and the prototype at Evo 3.
+- In Z28–37 the later guide puts Robotermining and the prototype at Evo 3.
   The former unlocks the centre and devices, the latter allows building
   the ship. The highest centre level (at most three) limits simultaneous
   bases across the player. A Robominer V1 with the Sammelbasis order
   establishes a base on free space. Scout for iron on asteroids, chemicals
   on gas giants and ice on Eisplaneten. A Steinklumpen may also pay.[^Q5204]
-- Ship materials in advance for **one** Abbaugerät. Iron and chemical
-  devices each list 5,000 apiece of Eisen, Stahl, Chemie and Energie
+- Ship materials in advance for **one** Abbaugerät (Z73–75). Iron and chemical
+  devices in Z40–58 each list 5,000 apiece of Eisen, Stahl, Chemie and Energie
   plus 1,000 VV4A. The ice device doubles the four amounts and takes
   2,500 VV4A. All show 12 hours, zero population, Eis, Wasser and Credits.
   The table exempts cost and duration from planetary modifiers. These
   are installation figures. Operating energy remains unknown.[^Q5204]
 - The ship page gives three hours of fleet scanner reach and expandable
   starting stores of 50,000 for each listed category (Chemie, Eis/Wasser,
-  Energie).[^Q3629] The guide recommends expansion for infrequent
+  Energie).[^Q3629] In Z76–80 the guide recommends expansion for infrequent
   pickups, using roughly twelve hours as a planning interval. Iron
-  needs no store. Leaving from the base rather than collecting from
-  outside requires chemical fuel. Dismantle through the colony list,
+  needs no store. Dispatching a fleet from the base itself
+  requires chemical fuel. Dismantle through the colony list,
   then recall the miner and escorts from stationed fleets with fuel
   available. Automatic evacuation of stock is unproven.[^Q5204]
 
@@ -101,7 +101,7 @@ A chemical device instead yields 1,680 chemicals, 55 iron and 39 ice.
 These are hourly rates before any further bonus. The author favours
 the chemical device here but prefers long-term settlement.[^Q5204]
 
-The guide discounts living conditions, gravity and research, ship and
+Z60–70 discounts living conditions, gravity and research, ship and
 construction modifiers for base output. It allows special features,
 Diktatur and Genetik, with no stacking formula. The similarly named
 [Roboterminenkomplex](ice-extraction.md) helps its colony alone.[^Q5204]
@@ -109,7 +109,7 @@ Diktatur and Genetik, with no stacking formula. The similarly named
 ## The daily example fails a units check
 
 The early attribution to Cirdan and the later guide give the same
-case. They are evidence of transmission, not independent measurements.[^Q0041][^Q5204]
+case (Z32 and Z101–105 respectively). Repetition suggests transmission.[^Q0041][^Q5204]
 
 1. Start at 380% chemical concentration and 3,800/h. For each 500/h
    the prose implies 1.5 **points** lost per day in this example.
@@ -124,7 +124,7 @@ or mixed rulesets would also fit. Seek dated paired scans for primary
 and secondary outputs with known pickup times. No witness here fixes
 a daily tick, a continuous curve, a lower bound, or how depletion
 responds to bonuses. At a constant 3,800/h an empty 50,000 store lasts
-about 13.2 hours. Twelve hours is advice, not a timer.[^Q5204]
+about 13.2 hours. The twelve-hour figure reads as planning advice.[^Q5204]
 
 ## What changed across the twelve states?
 
@@ -149,7 +149,7 @@ about 13.2 hours. Twelve hours is advice, not a timer.[^Q5204]
   report the same edit of 19 August 2012, within the reported Runde XII
   window. Neither capture proves a final-round change.[^Q4894][^Q5204][^Q4921][^Q5226]
 
-The tactical section recommends reserving attractive sites (especially
+The tactical section (Z107–115) recommends reserving attractive sites (especially
 above 250% with suitable gravity) with a Kampfbasis, or blocking enemy
 base slots with spare Ressbasen. It contrasts severe remote damage
 with stable iron and chemicals and slower colony ice decline.

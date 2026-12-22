@@ -78,7 +78,7 @@ second table. They show neither storage acceptance nor payment order.[^Q3882]
 
 ## Which inputs can change another production line?
 
-**Special sites.** At the stated benchmarks a Mondbergwerk gives 40
+**Special sites.** At the stated benchmarks (Z12–14, Z35) a Mondbergwerk gives 40
 Eisen, 40 Chemie and 23 Eis together for 20 Energie/h, up to ten
 with extraterrestrischer Bergbau. Asteroidenminen supply 160 Eisen
 for 50 Energie/h, up to 25 with Asteroidenmining. The individual
@@ -100,7 +100,7 @@ beginning *Das Loch* and *Ein Berg* as a building requirement. The
 expense dash leaves its power demand uncertain.[^Q3882]
 
 **Power can feed its own inputs.** Compare these hourly examples from
-the generation rows, with technology names as given in the list.[^Q4113]
+the generation rows (Z15–23), grouped by technology.[^Q4113]
 
 - Solarplatten, Kraftwerk (Solar) and its orbital variant give 20,
   50 and 1,200 Energie respectively. The two plants list improved

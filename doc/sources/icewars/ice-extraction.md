@@ -114,7 +114,7 @@ per point above that. Ice has a 30% reference value.[^Q5191]
   The planet article also mentions the research barrier.[^Q3467][^Q5112][^Q3386]
 - *Ressourcen* describes months of decline depending on extraction
   strength, from 30% to 5%, or to 15% on ice worlds.[^Q5252]
-  The [player recollection](../../game-design/icewars-references.md#player-recollection-ice-extraction-and-competing-construction-priorities)
+  The [player recollection](../../game-design/icewars-references.md#player-recollection--ice-extraction-and-competing-construction-priorities)
   agrees on the two floors. Neither the recollection nor a comparison
   at 30% establishes the starting value on every world in every round.
 
