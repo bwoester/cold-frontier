@@ -102,6 +102,10 @@ irrelevant article. Other combinations are partial. Open work includes
 pending, partial and blocked rows. Exclusions have no review row. To add
 an aspect, append its name to `ASPECTS` in [review.py](review.py), document
 its scope and run `python3 -B tooling/icewars/icewars.py extend` once.
+Choose a unique name using only lowercase ASCII letters, as in the
+citation list. The fields `content`, `irrelevant_reason` and
+`blocked_reason` are reserved. Invalid names stop the command before
+either CSV is opened.
 Only the new column starts pending. Ordinary import refuses missing columns.
 
 ## Import a full snapshot

@@ -11,6 +11,18 @@ ASPECTS = ("mechanics", "buildings", "resources", "research", "planets", "ships"
 CLOSED = {"done", "irrelevant"}
 STATES = ("pending", "partial", "done", "irrelevant", "blocked")
 REASONS = ("irrelevant_reason", "blocked_reason")
+ASPECT_NAME = r"[a-z]+"
+
+
+def check_aspects(aspects):
+    require(aspects, "at least one review aspect is required")
+    seen = set()
+    for name in aspects:
+        require(name not in ("content", *REASONS), f"reserved aspect name: {name!r}")
+        require(isinstance(name, str) and re.fullmatch(ASPECT_NAME, name),
+                f"invalid aspect name: {name!r} (expected lowercase ASCII letters)")
+        require(name not in seen, f"duplicate aspect name: {name}")
+        seen.add(name)
 
 
 def columns(aspects):
@@ -48,7 +60,7 @@ def update(sources, previous, aspects):
 
 # Narrow authoring profile, not a general YAML or Markdown parser.
 ENTRY = re.compile(r"  - id: (Q[0-9]+|S[0-9a-f]{20})\n    resource: sources\.csv\n"
-                   r"    x-cf-aspects: \[([a-z]+(?:, [a-z]+)*)\]")
+                   rf"    x-cf-aspects: \[({ASPECT_NAME}(?:, {ASPECT_NAME})*)\]")
 NOTE = re.compile(r"\[\^([^\]]+)\]: \[\1\]\(sources\.csv\) "
                   r"([ZL][1-9][0-9]*(?:-[1-9][0-9]*)?(?:, [ZL][1-9][0-9]*(?:-[1-9][0-9]*)?)*)")
 

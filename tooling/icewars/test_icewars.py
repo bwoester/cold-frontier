@@ -174,6 +174,33 @@ class Pilot(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.execute("extend", aspects=extended)
 
+    def test_invalid_aspect_names_never_rewrite_either_table(self):
+        before = self.snapshot()
+        for error, names in [
+            ("duplicate", ["mechanics"]),
+            ("reserved", ["content", "irrelevant_reason", "blocked_reason"]),
+            ("invalid", ["", "Trade", "trade2", "trade routes", "trade-routes", "ä", None]),
+        ]:
+            for name in names:
+                with self.subTest(name=name):
+                    with self.assertRaisesRegex(ValueError, error + " aspect name"):
+                        self.execute("extend", aspects=(*ASPECTS, name))
+                    self.assertEqual(self.snapshot(), before)
+
+    def test_extend_preserves_decisions_and_reasons_and_accepts_new_citations(self):
+        self.note.write_text(CLAIM)
+        self.edit(mechanics="done", combat="blocked", blocked_reason="Missing chart",
+                  narrative="irrelevant", irrelevant_reason="Only numeric rules")
+        self.execute("import", [self.initial, capture(2, Text="c" * 64)])
+        sources = (self.root / "sources.csv").read_bytes()
+        previous = self.rows()
+        extended = (*ASPECTS, "trade")
+        self.execute("extend", aspects=extended)
+        self.assertEqual((self.root / "sources.csv").read_bytes(), sources)
+        self.assertEqual(self.rows(), [row | {"trade": "pending"} for row in previous])
+        self.note.write_text(CLAIM.replace("[mechanics]", "[mechanics, trade]"))
+        self.execute("validate", aspects=extended)
+
     def test_exclusions_and_recovery(self):
         inputs = [self.initial, capture(2, status="index-only"), capture(3, status="error"),
                   capture(4, Vorbehalt="sachfremd", Text="e" * 64)]

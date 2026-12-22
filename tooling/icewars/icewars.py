@@ -7,7 +7,7 @@ import tempfile
 from zipfile import BadZipFile
 
 from register import FIELDS, import_register, index, require, table
-from review import ASPECTS, columns, read_reviews, report, update, validate
+from review import ASPECTS, check_aspects, columns, read_reviews, report, update, validate
 
 
 ROOT = Path(__file__).resolve().parents[2] / "doc/sources/icewars"
@@ -42,6 +42,7 @@ def publish(root, sources, reviews, aspects):
 
 
 def run(root, command, catalog=None, captures=False, aspects=ASPECTS):
+    check_aspects(aspects)
     first, second = root / "sources.csv", root / "review.csv"
     if command == "init-v1":
         require(not first.exists() and not second.exists(), "refusing to overwrite existing files")
