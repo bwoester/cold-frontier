@@ -10,6 +10,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from icewars import run
+from register import alias_digest, key
 from review import ASPECTS, overall
 
 
@@ -51,12 +52,20 @@ class Pilot(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / "public"
-        self.root.mkdir()
-        self.zip = self.root.parent / "input.zip"
-        self.note = self.root / "example.md"
+        self.zip = Path(temp.name) / "input.zip"
         self.initial = capture(1)
-        self.execute("init-v1", [self.initial])
+        self.bootstrap("public", [self.initial])
+
+    def bootstrap(self, directory, rows):
+        # Pin the synthetic v1 identities from the initial fixture only.
+        aliases = {r["Quelle"]: key("S", r["Original"], r["Archivzeit"]) for r in rows}
+        pin = patch("register.V1_ALIASES_SHA256", alias_digest(aliases))
+        pin.start()
+        self.addCleanup(pin.stop)
+        self.root = self.zip.parent / directory
+        self.root.mkdir()
+        self.note = self.root / "example.md"
+        self.execute("init-v1", rows)
 
     def execute(self, command, inputs=None, **args):
         if inputs is not None:
@@ -115,6 +124,30 @@ class Pilot(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
         self.note.write_text(CLAIM.replace("Q0001", old["source"]))
         self.execute("validate")
+
+    def test_swapped_or_dropped_v1_aliases_block_validation_and_import(self):
+        inputs = [self.initial, capture(2, "Other")]
+        self.bootstrap("two-articles", inputs)
+        self.note.write_text(CLAIM)
+        path = self.root / "sources.csv"
+        original = path.read_bytes()
+        swapped = original.replace(b"Q0001", b"TEMP").replace(b"Q0002", b"Q0001").replace(b"TEMP", b"Q0002")
+        # Dropping the uncited alias must fail independently of Markdown checks.
+        for data in (swapped, original.replace(b"Q0002", b"")):
+            path.write_bytes(data)
+            before = self.snapshot()
+            for command in ("validate", "report", "import"):
+                with self.subTest(command=command, swapped=data == swapped):
+                    with self.assertRaisesRegex(ValueError, "frozen v1 alias mapping"):
+                        self.execute(command, inputs)
+                    self.assertEqual(self.snapshot(), before)
+
+    def test_init_rejects_wrong_v1_catalog_without_creating_tables(self):
+        self.root = self.zip.parent / "wrong-catalog"
+        self.root.mkdir()
+        with self.assertRaisesRegex(ValueError, "frozen v1 alias mapping"):
+            self.execute("init-v1", [self.initial | {"Quelle": "Q0002"}])
+        self.assertEqual(self.snapshot(), {})
 
     def test_new_text_structure_or_group_never_inherits_completion(self):
         self.edit(**dict.fromkeys(ASPECTS, "irrelevant"), irrelevant_reason="Unrelated to play")

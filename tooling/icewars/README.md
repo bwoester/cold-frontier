@@ -126,6 +126,14 @@ initial review has only pending cells. Keep the Git version for subsequent
 imports. Verify an unchanged import with
 `git diff --exit-code -- doc/sources/icewars` from a clean checkout.
 
+Every register read checks the original Q-to-S mapping before resolving
+claims or merging an update. The SHA-256 in [register.py](register.py)
+pins the v1 pairs verified against both private catalogs. Sort nonempty
+`q_v1` values lexically and hash UTF-8 lines of `q_v1<TAB>source<LF>`.
+New captures have no v1 alias and do not enter this check. On a mismatch,
+compare with the frozen catalog and recover the original assignments.
+Never recompute the pin from an edited register or a later catalog.
+
 - [register.py](register.py) selects fields explicitly. `index_title`
   preserves the raw index spelling, including damaged characters.
   `title` is the catalog request, `page` the observed title, and `group`

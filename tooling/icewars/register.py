@@ -8,6 +8,10 @@ import re
 from zipfile import ZipFile
 
 
+# Frozen from the 2026-12-21 atlas and working catalog, independent of sources.csv.
+V1_ALIASES_SHA256 = "ace090bfe9f2c9929f39771be01497b92cec015ff34305c0234421e42509b333"
+
+
 # Only these fields cross the import boundary. Keep technical failures distinct.
 PUBLIC = {
     "index_title": "Rohschlüssel", "title": "Anfrage", "page": "Seite", "group": "Gruppe",
@@ -107,8 +111,13 @@ def check_row(row, where):
     check(not row["q_v1"] or re.fullmatch("Q[0-9]+", row["q_v1"]), "v1 alias")
 
 
+def alias_digest(aliases):
+    pairs = "".join(f"{alias}\t{source}\n" for alias, source in sorted(aliases.items()))
+    return hashlib.sha256(pairs.encode("utf-8")).hexdigest()
+
+
 def index(rows):
-    sources, aliases, states, scope = {}, set(), {}, {}
+    sources, aliases, states, scope = {}, {}, {}, {}
     for number, row in enumerate(rows, 2):
         check_row(row, f"sources row {number}")
         source, alias, state = row["source"], row["q_v1"], row["content"]
@@ -116,7 +125,7 @@ def index(rows):
         sources[source] = row
         if alias:
             require(alias not in aliases, f"duplicate alias {alias}")
-            aliases.add(alias)
+            aliases[alias] = source
         triple = (row["group"], row["text_sha256"], row["structure_sha256"])
         if row["group"]:
             require(scope.setdefault(triple, row["reason"]) == row["reason"],
@@ -124,6 +133,8 @@ def index(rows):
         if state:
             require(states.setdefault(state, triple) == triple, f"collision {state}")
     require(sources and states, "empty register or no reviewable states")
+    require(alias_digest(aliases) == V1_ALIASES_SHA256,
+            "frozen v1 alias mapping changed: check q_v1 and source against the original v1 catalog")
     return sources
 
 
