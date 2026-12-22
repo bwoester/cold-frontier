@@ -6,12 +6,22 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Did a full store stop mining even when the display kept counting? Start with [Lager and colony updates](storage.md).
+- Could an unattended remote base damage a planet? Check [Robotermining and the daily calculation](robot-mining.md).
+- How can a planet have less ice than the minimum? Compare [Eisabbau, Eisdichte and local bonuses](ice-extraction.md).
+- How much power did water cost? Follow [Umwandlung and shortages](conversion.md).
+- Which plants could supply their own inputs indirectly? Read the [production tables](production-buildings.md).
 - Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
 - Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
 - Whose progress affected a technology's price? Separate [Forschungsmalus and Forschungsbonus](research-penalty.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
 ## Follow the evidence
+
+For the resource investigation see [the search and coverage record](https://github.com/bwoester/cold-frontier/issues/202).
+To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
+The scope of a review is one aspect of a whole content state. A page
+about several systems can remain open after a particular question is settled.
 
 Each claim points to one or more captures in [sources.csv](sources.csv).
 Search the downloaded file as UTF-8 text by the full Q label in `q_v1`,
