@@ -9,6 +9,7 @@
 
 # Documentation, Obsidian, configuration and source files should use LF
 *.md            text eol=lf
+doc/sources/icewars/*.csv text eol=lf
 *.canvas        text eol=lf
 *.json          text eol=lf
 *.java          text eol=lf

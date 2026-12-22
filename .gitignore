@@ -41,3 +41,4 @@ nb-configuration.xml
 .certs/
 
 /doc/.obsidian/
+/tooling/icewars/__pycache__/
