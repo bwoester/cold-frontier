@@ -106,9 +106,9 @@ descriptions differ.
 - Revision 8819 keeps price doubling and says storage construction earns
   no Highscore points. Read literally as an **increment** at level n, its
   rule for chemicals and power gives `5,000 × (n(n−2)+2)`, half for ice
-  and water. That yields 5,000, 5,000 and 10,000 for the first three
-  chemical upgrades. These are calculations. The text does not establish
-  level numbering relative to the starting allowance.[^Q2392]
+  and water. For n = 1, 2 and 3, the calculated capacity increases for
+  chemicals and power are 5,000, 10,000 and 25,000 respectively. The text
+  does not establish level numbering relative to the starting allowance.[^Q2392]
 - The more heavily linked 9401 and an undated witness retain that rule.[^Q2584][^Q2797]
   The three 10396 layouts change redirect marking, link paths or the
   page wrapper without adding an operational qualification.[^Q3496][^Q4131][^Q4801]
