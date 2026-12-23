@@ -254,6 +254,9 @@ interception order follows from that agreement.[^Q1890][^Q2576][^Q3203]
 
 ## A different presence at the site
 
+For the full sequence see [deployment and site control](base-deployment.md),
+[services by type](base-services.md) and [usable fuel](base-transfer.md).
+
 A *Kampfbasis* can be deployed on a free planet or even an object
 such as *Nichts*. On arrival it becomes accessible like a colony
 and appears on the map. Players describe occupying future colony
@@ -281,7 +284,7 @@ and fuel storage. The slots do not describe fleet parking.[^Q2101][^Q3904][^Q416
 
 ## Can they leave?
 
-1. **Abandonment.** Local fleets move to orbit alongside any already
+1. **Colony abandonment.** Local fleets move to orbit alongside any already
    there. The accounts direct resources to an orbital fleet if
    present, otherwise describe loss. They also warn about missing
    passenger space. A dismantled base returns as a parked ship with

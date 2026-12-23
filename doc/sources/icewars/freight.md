@@ -370,7 +370,7 @@ with no presumption of free propulsion or automatic fuel refunds. See [manifests
 2. **Two deliveries, one space.** With two such ships, no demand and
    an enforced cap, at most one water becomes usable now. One or both
    units still need a disposition. Neither confirmation order nor ETA
-   display picks a winner. Contrast *Kampfbasis*. The earlier delay
+   display picks a winner. Contrast [Kampfbasis transfers](base-transfer.md). The earlier delay
    covers storage-bound goods, the later wording specifically names
    chemicals. At the listed Alpha rate, 50,000 ÷ 200,000 per hour
    gives 15 minutes from empty. No proof of a queue for two ships or

@@ -328,7 +328,8 @@ Later lists explicitly exclude *Nichts*, *Elektrosturm*, *Ionensturm*,
   eventual eligibility. The *Gasriesenwohndingens* entry explicitly
   restricts a population building to gas giants.[^Q3387][^Q0088][^Q0354][^Q1324][^Q3342][^Q4188][^Q5055][^Q5245][^Q5001]
 - **Asteroid.** The iron-rich object can carry a colony as well as being
-  a common base target. Reported resident limits change from the
+  a common base target. See [survey by Kampfbasis](base-deployment.md).
+  Reported resident limits change from the
   ambiguous “10-20000” to 10,000–50,000. Extra platforms are hearsay.
   The *Asteroidengürtel* feature is distinct.[^Q2520][^Q2735][^Q2868][^Q3341][^Q4184][^Q5083][^Q5243]
 - **Nichts.** The dedicated account denies colonisation even in its
