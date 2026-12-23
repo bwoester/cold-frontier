@@ -282,6 +282,9 @@ each event. The sequence leaves the actual commitment time open. For payments an
 
 ### How much did each player know?
 
+Compare [orders, permissions and reports](fleet-control.md) and
+[stationed fleets at a new host](stationing.md).
+
 - *Kleine Kommunikationsanlage* 1 shows friendly arrivals on that
   planet, including transports, handovers and stationing. Later lists
   say *Stationieren&Verteidigen*. Level 2 reveals what **foreign**
