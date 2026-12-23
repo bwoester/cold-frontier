@@ -16,19 +16,22 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Did a water deficit immediately kill workers? Trace [Wassermangel](water-shortage.md).
 - Who could still take a job? Distinguish [housing, residents and crews](population.md).
 - Could one new resident slow growth? Compare the [FAQ formulas and other ways to gain people](population-growth.md).
+- Could several colonies work on one topic? Trace [research progress and unlocks](research.md).
+- Was it cheaper to wait? Compare [catch-up prices](research-penalty.md) with [outside supply and late entry](research-support.md).
+- Which lab took longer to build? Check [account-wide cost steps](research-laboratories.md) and [local output modifiers](research-output.md).
 - Could a second colony pay the first colony's bills? Follow [Steuern, Credits and unemployment](taxes.md).
 - Did strikes begin only below zero? Check the [satisfaction and crisis matrix](strikes.md).
 - Could a fallen shipyard still finish a ship? See [chemical raids and recovery](orbital-recovery.md).
 - Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
 - Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
-- Whose progress affected a technology's price? Separate [Forschungsmalus and Forschungsbonus](research-penalty.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
 ## Follow the evidence
 
 Search and coverage records cover [resource production](https://github.com/bwoester/cold-frontier/issues/202),
-[supply failures](https://github.com/bwoester/cold-frontier/issues/204)
-and [population and unrest](https://github.com/bwoester/cold-frontier/issues/206).
+[supply failures](https://github.com/bwoester/cold-frontier/issues/204),
+[population and unrest](https://github.com/bwoester/cold-frontier/issues/206)
+and [research and catch-up](https://github.com/bwoester/cold-frontier/issues/208).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

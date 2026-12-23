@@ -95,7 +95,7 @@ healthy looking display.[^Q0060][^Q0223]
 1. Can the colony pay unemployment support? Satisfaction can fall
    despite a positive modifier.
 2. Is there power? Laboratories and other research buildings can show
-   FP and produce none. The same warning covers Stahl and VV4A.
+   [FP and produce none](research.md#when-a-rate-misleads). The same warning covers Stahl and VV4A.
 3. Is there space? The displayed rate survives a
    [full store](storage.md) where the author says extraction stops.
 4. Was a ship type selected? Even with only one option production

@@ -4,13 +4,19 @@ title: Planetarer Supercomputer
 sources:
   - id: Q1934
     resource: sources.csv
-    x-cf-aspects: [buildings, research, resources, narrative, history]
+    x-cf-aspects: [mechanics, buildings, research, resources, narrative, history]
   - id: Q1412
     resource: sources.csv
-    x-cf-aspects: [buildings, research, narrative, history]
+    x-cf-aspects: [mechanics, buildings, research, narrative, history]
+  - id: Q3288
+    resource: sources.csv
+    x-cf-aspects: [mechanics, research, buildings]
+  - id: Q4287
+    resource: sources.csv
+    x-cf-aspects: [mechanics, research, buildings]
   - id: Q3947
     resource: sources.csv
-    x-cf-aspects: [buildings, research, narrative, history]
+    x-cf-aspects: [mechanics, buildings, research, narrative, history]
   - id: Q5143
     resource: sources.csv
     x-cf-aspects: [buildings]
@@ -32,7 +38,7 @@ the story, then puts its most prominent number inside the punchline.
 The article identifies *Internet* as required research and *Universität*
 as the required building. It associates 500 people with simultaneous use
 and gives an energy expense of 200 per hour. It emphasizes a **13% research
-bonus** in bold. These statements occur in all three readings.[^Q1412][^Q1934][^Q3947]
+bonus** in bold. These statements occur in all three readings, including all three layouts of 10240.[^Q1412][^Q1934][^Q3288][^Q3947][^Q4287]
 
 The research-building overview treats the computer as a *Spezialgebäude*
 outside the repeatable set, supporting a once-per-planet reading.[^Q5143]
@@ -68,10 +74,12 @@ identifies no speaker or original author. Seek a dated interface capture
 or an attributed export before treating any version as game copy. The
 rumour is part of the joke. It supplies no technical mechanism or round.
 
-Return to the [historical pilot](README.md).
+Compare [research modifiers and other gates](research-output.md) or return to the [historical questions](README.md).
 
 [^Q1934]: [Q1934](sources.csv) Z1-6
 [^Q1412]: [Q1412](sources.csv) Z1-5
+[^Q3288]: [Q3288](sources.csv) Z1-6
+[^Q4287]: [Q4287](sources.csv) Z1-6
 [^Q3947]: [Q3947](sources.csv) Z1-6
 [^Q5143]: [Q5143](sources.csv) Z1
 [^Q3206]: [Q3206](sources.csv) Z1-2, Z28
