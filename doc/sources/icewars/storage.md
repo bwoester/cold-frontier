@@ -145,6 +145,8 @@ alone cannot settle what happens underground.[^Q2941]
 
 ## Delivery is a separate event
 
+For an example with a simultaneous attack, see [raid losses and delivery](raid-stock.md).
+
 *Kampfbasis* 10966 requires transfer from orbit for storage-bound
 resources. Revision 11802 explicitly names chemical elements and contrasts
 colony access. Alpha, Beta and Gamma start at 50,000, 500,000 and

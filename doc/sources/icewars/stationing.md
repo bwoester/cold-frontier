@@ -222,6 +222,8 @@ arrival and [blockades](blockades.md) before assuming safe access.
 
 ## Who can bring a parked fleet into a fight?
 
+Compare the risks to [cargo in orbit and goods in storage](raid-stock.md).
+
 An attacker can select *Auch stationierte Flotten angreifen*. The
 *Angriff* pages list the choice alongside joint attack. Q0100 and
 Q0342 lack revision IDs. Q1393 gives revision 5312. All three preserve

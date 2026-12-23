@@ -505,6 +505,9 @@ in space.[^Q0133][^Q0188][^Q0283][^Q1041][^Q1157][^Q1199][^Q3180][^Q3533][^Q4692
 
 ## Who sees an update?
 
+Compare [simulated and reported losses](defence.md) and check the
+[limits of a joint attack order](raids.md).
+
 - *Schiffübersicht* separates counts on planets, in flight, stationed
   and total. *Flottenübersicht* later includes both parked and
   defending fleets. *Startseite* lists own movements and **visible**
