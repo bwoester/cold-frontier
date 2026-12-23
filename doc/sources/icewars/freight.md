@@ -203,6 +203,9 @@ sources:
   - id: Q5204
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q5226
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
   - id: Q5096
     resource: sources.csv
     x-cf-aspects: [mechanics]
@@ -308,6 +311,14 @@ each event. The sequence leaves the actual commitment time open. For payments an
   counterpart, coordinates, success or previous command on return.
   A matching report need never have been read.[^Q0325][^Q2758]
 
+**Refusal test.** Ask a foreign partner for goods and vary only the
+reply. Without confirmation the described condition for foreign pickup
+is unmet. The articles do not say whether a fleet can already be
+outbound, whether the partner can still refuse its outward cargo or
+whether a hold is released on silence. To distinguish these outcomes
+one would need both players' spendable balances and the ship's load
+before confirmation, at refusal and after return.[^Q0299][^Q5041][^Q2866]
+
 ## A return load from a Ressourcenbasis
 
 The early [Robotermining guide](robot-mining.md) tells the player to
@@ -329,14 +340,22 @@ also requires enough fuel to withdraw the mining fleet after
 dismantling. A full base store can still waste new output while the
 ships are away.[^Q1054][^Q1127][^Q1359][^Q2284][^Q3336][^Q3628][^Q4116][^Q4548][^Q4894][^Q5204]
 
+**Round XII comparison.** Revision 12904 was edited on 19 August
+2012, within the dates given for XII. The two captures here are from
+August 2013 and March 2014 during *Runde 666*. The departure advice
+already appears in the November 2005 edit. The same wording surviving
+across those dates supports continuity of the advice, without proving
+unchanged behaviour. The extra separator in Q4894 moves the fuel
+passage from Z77 to Z78.[^Q5226][^Q4894][^Q5204][^Q1054]
+
 ## Seven attempts to break the chain
 
 These thought experiments test the limits of the accounts. Unless varied below,
 take one *Lurch* with one Wasser occupying two slots, no
 additional passengers, no price, direct travel and sufficient fuel.
 Count the load only once, whether held, delivered, returned or lost.
-The hull travels separately from the cargo. For these tests assume no purchase fee. Neither free fuel nor an automatic
-fuel refund follows. See [manifests](transporters.md) and
+Track the hull even when its hold empties. Assume no purchase fee,
+with no presumption of free propulsion or automatic fuel refunds. See [manifests](transporters.md) and
 [leg costs](flight.md).[^Q3250][^Q5096]
 
 1. **Full colony store.** A sender has committed one water. A full
@@ -358,11 +377,11 @@ fuel refund follows. See [manifests](transporters.md) and
    *Nur an eigene Planeten übergeben* checks ownership before settling.
    A protection guide counts on return and warns of losing ships
    otherwise. Advice supports a failure path, leaving exact check time,
-   redirected cargo, passengers and fuel unclear.[^Q0084][^Q0232][^Q3245][^Q5032][^Q2547][^Q2730][^Q3459][^Q5100]
+   redirected cargo, any passengers and fuel unclear.[^Q0084][^Q0232][^Q3245][^Q5032][^Q2547][^Q2730][^Q3459][^Q5100]
    Abandonment can move existing stock to an orbital fleet or lose it
    and leave people without enough ships behind. That rule says nothing
    decisive about a transport still approaching.[^Q0403][^Q1104][^Q1989]
-4. **Gate boundary.** Substitute a gate-capable ship. Immediately before
+4. **Gate boundary.** Substitute a gate-capable class 2 ship with the same load. Immediately before
    reaching gate one the owner can still turn it back. At entry,
    during passage and at the exact exit instant the tie is untested.
    After passage recall is barred. Track the hull and water on the
@@ -460,6 +479,7 @@ fuel refund follows. See [manifests](transporters.md) and
 [^Q4548]: [Q4548](sources.csv) Z74-81
 [^Q4894]: [Q4894](sources.csv) Z74-81
 [^Q5204]: [Q5204](sources.csv) Z73-80
+[^Q5226]: [Q5226](sources.csv) Z6-8
 [^Q5096]: [Q5096](sources.csv) Z6-18
 [^Q2392]: [Q2392](sources.csv) Z1
 [^Q5207]: [Q5207](sources.csv) Z25-32
