@@ -103,7 +103,9 @@ supplied. This could mean an uncovered deficit. It could also imply
 loss while reserves remain, in tension with the zero warning. There is
 no death rate, grace period or rule for partial distribution.[^Q5252][^Q0101][^Q5067]
 
-Most buildings need workers. The population account describes training
+See [housing and recruitment](population.md) for the differences between
+settlers, workers and ship crews. Most buildings need workers.
+The population account describes training
 unemployed people for new mines or ships. Miners keep their housing,
 crews free space. Workers pay taxes and unemployed people cost Credits.
 With no free population few buildings and no ships can be built.
@@ -120,6 +122,8 @@ falls.[^Q2461][^Q4105] A separate warning says negative satisfaction can
 eventually leave only water and ice production. Different severity
 or scope might explain the discrepancy. No account demonstrates
 this sequence after a single missed ration.[^Q2957]
+
+Compare the [strike tiers and damage reports](strikes.md).
 
 ## Can production keep the colony alive?
 

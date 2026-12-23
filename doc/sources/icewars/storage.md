@@ -171,7 +171,8 @@ one of those examples.[^Q4881]
 
 In Z15 the author includes logins, sitters, scans and raids as update triggers,
 with the affected planet distinguished from the all-colony view. Two
-planets can even show their account credit changes at different times.
+planets can even show their [account credit changes](taxes.md#which-balance-pays)
+at different times.
 A weekend comparison needs the intervening actions as well as both
 balances. Whether mining depletion or [input shortages](conversion.md)
 were recalculated this way remains open.[^Q4881]

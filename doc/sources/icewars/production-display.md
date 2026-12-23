@@ -81,6 +81,10 @@ through a complete stoppage.[^Q1691][^Q3234][^Q3114]
   problem list without repeating the 500-worker bands. Their omission
   does not date a rule change.[^Q3234][^Q3316][^Q4288]
 
+The [tax comparison](taxes.md#what-changes-at-worker-501) tests whether the
+bands count employees or residents. For the distinction between mood
+level and hourly change, see [strike thresholds](strikes.md).
+
 ## When the display misleads
 
 The early *Fallen* checklist describes potential extraction, qualifies
