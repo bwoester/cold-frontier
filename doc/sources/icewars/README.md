@@ -49,6 +49,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Who could give an order or see a report? Start with [Flotten and command authority](fleet-control.md).
 - Could a defender see an attack in time? Check [Flottenscanner, gates and cloaking](fleet-warning.md).
 - Who could move or attack parked ships? Follow [Stationieren and relief](stationing.md).
+- Could a player reserve a world? Trace [Kampfbasis deployment and withdrawal](base-deployment.md).
+- Which functions were ready on arrival? Compare [base services and upgrades](base-services.md).
+- When could a fleet spend a delivery? Test [orbital transfer and interrupted refuelling](base-transfer.md).
 - Could transports leave an occupied site? Compare [Unbekannte Flotten and blockades](blockades.md).
 - Could goods arrive without ships? Check [Massdriver launch and loss](massdriver.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
@@ -65,8 +68,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [trade and transport](https://github.com/bwoester/cold-frontier/issues/216),
 [fleet control and warning](https://github.com/bwoester/cold-frontier/issues/217),
 [raids and defence](https://github.com/bwoester/cold-frontier/issues/220),
-[bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222)
-and [shipbuilding](https://github.com/bwoester/cold-frontier/issues/224).
+[bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222),
+[shipbuilding](https://github.com/bwoester/cold-frontier/issues/224)
+and [bases and resupply](https://github.com/bwoester/cold-frontier/issues/226).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.
