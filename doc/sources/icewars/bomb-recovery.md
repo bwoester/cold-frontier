@@ -260,7 +260,7 @@ Start with [the selected target](bombing.md) and [effective damage](bomb-damage.
   does not extend the completion promise to direct destruction.
   Bombing the genetic yard complex affects **all** its yards together.
   Rebuilding is possible. Its price, duration and treatment of work
-  in progress after that hit remain open.[^Q2465][^Q4081][^Q4944][^Q2580][^Q4123][^Q5179]
+  in progress after that hit remain open. Compare [alternative timings after a yard failure](orbital-recovery.md#what-if-a-yard-fails-at-40-percent).[^Q2465][^Q4081][^Q4944][^Q2580][^Q4123][^Q5179]
 - **Weapons.** The brief orbital list says probe defence can be fitted.
   The longer accounts say it survives destruction of the positions.
   See [defence](defence.md) for conditional rebuilding under *Der

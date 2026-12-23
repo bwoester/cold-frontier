@@ -423,6 +423,8 @@ all the combinations.
 
 ## From dispatch to return
 
+Before counting newly built ships, check [whether the entire batch has been released](ship-orders.md#could-the-ships-leave).
+
 | Stage       | Owner or operator                                                           | Other player                                                                       | Checks, costs and missing evidence                                                                                                                 |
 | ----------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Dispatch    | Select hulls, route, speed and an action offered for that mix.              | A foreign pickup needs the other ruler's confirmation.                             | Fuel depends on the trip. The order of payment, permission checks and acceptance is open.[^Q5221][^Q3937][^Q5096]                                  |

@@ -292,6 +292,9 @@ losses. It gives no cancellation schedule.[^Q5225][^Q0286][^Q0997][^Q1370][^Q257
 
 ## Visibility and authority
 
+For the separate ship confirmation screen and cancellation permissions,
+see [ship orders](ship-orders.md#can-a-sitter-cancel).
+
 *Gebäudeübersicht* counts buildings across colonies. Later layouts put
 the overview under *Wirtschaft*. *Gebäudeanzeige* can hide entries locally
 or across planets. A profile can hide capped buildings or flag unused

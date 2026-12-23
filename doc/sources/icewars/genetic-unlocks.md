@@ -205,7 +205,8 @@ gravity itself is described.[^Q0091][^Q0691][^Q1045][^Q2544][^Q3256][^Q2611][^Q5
 **Ship queue (Q5179 Z114–124 and Z156–173).** Read each row after the previous ones. The sources give
 increments but no observed final sum. *Schifflebauen Quick and Dirty*
 (4, Genetik) reduces the queue penalty by 75%. This alone leaves one
-quarter of the penalty. The first extension also appears as +1.5 hours
+quarter of the penalty. Compare [queue admission and actual time](ship-queue.md#what-changed-with-genetik).
+The first extension also appears as +1.5 hours
 before the +2 account.[^Q0691][^Q1951][^Q2289][^Q5179]
 
 | Schifflebauen option           | Research   | Points | Hours shown |
