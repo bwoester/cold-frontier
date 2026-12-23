@@ -195,7 +195,7 @@ tables are separate from cargo capacity. Both short *Crux* accounts
 and the early *Kolpor* text already give the capacities and recommend
 these ships for repopulation after bombing.[^Q1891][^Q1892][^Q0106][^Q0386][^Q0381]
 
-Colony ships also distinguish places from costs. KISS-01 and INS-03A
+[Colony ships](colony-ships.md) also distinguish places from costs. KISS-01 and INS-03A
 list 150 and 500 passenger places respectively, yet both list 50
 people among their costs. *Settlers Delight* has 200 places and is
 marked unavailable for player construction. When giving up a planet,

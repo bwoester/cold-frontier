@@ -137,7 +137,7 @@ Compare a last unit offered to both consumers with a colony supplied
 from a [natural source](conversion.md#water-without-ice). Record the
 industrial debit, household issue, first mood change, growth, deaths
 and staffed buildings separately. The special water sources can show
-output before the centre is ready. Conversely, two *Kolonisation*
+output before the [centre is ready](colonisation.md#the-first-water-boundary). Conversely, two *Kolonisation*
 accounts say deductions wait during construction of the Kolozentrale,
 explicitly giving the player time to address water shortages.[^Q4449][^Q4455][^Q0189][^Q3333]
 
