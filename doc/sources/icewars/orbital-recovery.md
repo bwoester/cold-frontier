@@ -47,6 +47,33 @@ sources:
   - id: Q4884
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0009
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0028
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0195
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0549
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1013
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1350
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3378
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4261
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4995
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Chemische Kriegsführung and recovery of orbital yards
 
@@ -98,6 +125,14 @@ to other users of orbital yards unclear.[^Q2465][^Q4081][^Q4944]
 
 ## Other ways to change the starting conditions
 
+Early *Deklarationen* offered free resources in an hour or paid
+transporters in three hours. Saving the opportunity for emergencies
+competed with using it early, when the quantities mattered more.[^Q0009][^Q0028]
+Subsequent versions specify one use each, add the Scout and gate ships
+on *chemische Reaktionen*. The standard interface put the feature under
+*Wirtschaft*. The later warning in 7341 dates its replacement and recalls
+an older temporary growth boost from paid beer.[^Q0195][^Q0549][^Q1013][^Q1350][^Q3378][^Q4261][^Q4995]
+
 *Imperiale Hilfsgüter* attributes one-use building menu aid to Alpha
 0.1337, replacing *Deklarationen*. Free crates take 30 minutes apiece.
 The listed crates give 500 Eisen, 250 Stahl, 250 Eis, 500 Wasser
@@ -105,7 +140,8 @@ or 1,000 Energie. After *chemische Reaktionen* the list adds 100 chemical
 elements and ships (one Systrans, Lurch or Scout, 60 minutes for ships).
 The guide to the first hours counts normal production too. At 30 iron/h,
 half an hour adds 15 to the 500 in the crate, explaining its 515.
-Availability to a mature, completely stalled colony is unproven.[^Q3379][^Q1424]
+Whether these jobs occupied the ordinary [building queue](construction-orders.md),
+accepted minutes or remained available in a stalled mature colony is unclear.[^Q3379][^Q1424]
 
 Keep ordinary absence separate from *Urlaubsmodus*. That account
 describes production stopping, restrictions on ships in flight and
@@ -129,3 +165,12 @@ an automatic restart after an input shortage.[^Q4884]
 [^Q3379]: [Q3379](sources.csv) Z1-16
 [^Q1424]: [Q1424](sources.csv) Z21-24
 [^Q4884]: [Q4884](sources.csv) Z3, Z8-9
+[^Q0009]: [Q0009](sources.csv) Z1-7
+[^Q0028]: [Q0028](sources.csv) Z1-8
+[^Q0195]: [Q0195](sources.csv) Z1-18
+[^Q0549]: [Q0549](sources.csv) Z1-18
+[^Q1013]: [Q1013](sources.csv) Z1-19
+[^Q1350]: [Q1350](sources.csv) Z1-20
+[^Q3378]: [Q3378](sources.csv) Z1-20
+[^Q4261]: [Q4261](sources.csv) Z1-20
+[^Q4995]: [Q4995](sources.csv) Z1-20

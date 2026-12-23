@@ -23,6 +23,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Did strikes begin only below zero? Check the [satisfaction and crisis matrix](strikes.md).
 - Could a fallen shipyard still finish a ship? See [chemical raids and recovery](orbital-recovery.md).
 - Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
+- Which order could a player cancel? Follow [Bauen from quote to operation](construction-orders.md).
+- Did the queue hold two, three, four or even five jobs? Compare [camps, genetics and construction modifiers](construction-modifiers.md).
+- What did the double asterisk mean? Check [building gates, quantity limits and two competing colonies](building-unlocks.md).
 - Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
@@ -30,8 +33,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 Search and coverage records cover [resource production](https://github.com/bwoester/cold-frontier/issues/202),
 [supply failures](https://github.com/bwoester/cold-frontier/issues/204),
-[population and unrest](https://github.com/bwoester/cold-frontier/issues/206)
-and [research and catch-up](https://github.com/bwoester/cold-frontier/issues/208).
+[population and unrest](https://github.com/bwoester/cold-frontier/issues/206),
+[research and catch-up](https://github.com/bwoester/cold-frontier/issues/208)
+and [construction orders](https://github.com/bwoester/cold-frontier/issues/210).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.
