@@ -182,7 +182,7 @@ the *Bautechnik* grant.[^Q1424]
   for the master. Even 9669 combines that wording with planet-bound
   spending. A local balance alone cannot prove a local trigger.[^Q1333][^Q1490][^Q2580][^Q2611]
 
-Two *Genetik* accounts (11868 and 12916) describe mutually exclusive
+Two [Genetik accounts](genetic-unlocks.md#genetik) (11868 and 12916) describe mutually exclusive
 choices. Their editorial note reports an observation of accrual per idle
 planet and disputes an earlier account-wide reading. Other planets could
 still be building. This is community testimony, with no server trace.[^Q4123][^Q5179]

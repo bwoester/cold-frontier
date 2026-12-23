@@ -142,7 +142,7 @@ accounts or editions.[^Q5225][^Q2611][^Q3343][^Q5179]
 
 ## Which number does a modifier change?
 
-**Genetics.** The 12916 HTML puts percentages and point prices in the
+**Genetics.** The [12916 price table](genetics.md#buying-from-neutral) puts percentages and point prices in the
 same cells. Flattened lines can pair a price with the following percentage
 by mistake. *Bau auf Bau auf Bau auf Bau auf* ranges from +10% to −10%
 duration. The −10% option costs 10 points. *Ich steh auf billig* ranges

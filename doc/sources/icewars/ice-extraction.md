@@ -35,6 +35,9 @@ sources:
   - id: Q4491
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4424
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
   - id: Q5171
     resource: sources.csv
     x-cf-aspects: [mechanics]
@@ -120,8 +123,9 @@ per point above that. Ice has a 30% reference value.[^Q5191]
 
 **Why a scan can show less.** *Violetter Nebel* and the later *Nebel*
 compilation explicitly allow 0% and advise ongoing water supply.[^Q0516][^Q4491]
-An *Artefakt* edit of August 2013 even describes raising a sub-5% world
-to 5%. That dates the report, not the introduction of the effect.[^Q5171]
+The June 2011 [artifact report](artifacts.md#what-changes-on-the-planet)
+already describes raising a sub-5% world to 5%. The August 2013 edit
+retains that example. The start of the effect remains undated.[^Q4424][^Q5171]
 A floor on losses need not raise a poor initial deposit. Whether further
 extraction changes a positive value already below the floor is unknown.
 
@@ -187,6 +191,7 @@ the ice normalisation or [conversion bonuses](conversion.md).
 [^Q3386]: [Q3386](sources.csv) Z4-5
 [^Q0516]: [Q0516](sources.csv) Z4-10
 [^Q4491]: [Q4491](sources.csv) Z42-50
+[^Q4424]: [Q4424](sources.csv) Z84-88
 [^Q5171]: [Q5171](sources.csv) Z82-87
 [^Q3569]: [Q3569](sources.csv) Z1, Z20-26, Z33-34
 [^Q2915]: [Q2915](sources.csv) Z6-10
