@@ -39,6 +39,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Could a recipient take goods back? Follow [dispatch, handover, pickup and delivery](freight.md).
 - What fits on each leg? Check [transport classes and passengers](transporters.md).
 - Could a pilot turn back after a gate? Compare [flight time, fuel and recall](flight.md).
+- Could a defender intercept the bombers? Follow [orders, targets and successive waves](bombing.md).
+- How much damage gets through? Check [armour, shields and base survival](bomb-damage.md).
+- What survives the strike? Trace [lost storage, war settings and rebuilding credit](bomb-recovery.md).
 - Why might a victorious fleet return empty? Check [raid orders, transporters and joint attacks](raids.md).
 - What could fire? Compare [defence places, weapons and forecasts](defence.md).
 - Who actually kept the goods? Trace [protected stock, losses and unloading](raid-stock.md).
@@ -59,8 +62,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212),
 [scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214),
 [trade and transport](https://github.com/bwoester/cold-frontier/issues/216),
-[fleet control and warning](https://github.com/bwoester/cold-frontier/issues/217)
-and [raids and defence](https://github.com/bwoester/cold-frontier/issues/220).
+[fleet control and warning](https://github.com/bwoester/cold-frontier/issues/217),
+[raids and defence](https://github.com/bwoester/cold-frontier/issues/220)
+and [bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.
