@@ -266,7 +266,7 @@ leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q199
   a 12-hour build and
   240 people among costs. Treat the geographic scope of that limit
   and the fate of those people as unknown.[^Q1374][^Q2003][^Q2951]
-- **Monarchie** improves positive mood buildings by 50% and permits
+- [Monarchie](government.md) improves positive mood buildings by 50% and permits
   the *Kommerztempel*. The temple article explicitly attaches the
   +100% tax modifier to the monarch-only building across early
   readings and all 10236 layouts. Counting a further automatic

@@ -143,7 +143,7 @@ actual stock deltas as well as gross and expense columns.
 
 ## Faster conversion or cheaper units?
 
-*Genetik* illustrates *Meister der Umwandlung* at +5% with a small
+[Genetik](genetics.md#compare-like-quantities) illustrates *Meister der Umwandlung* at +5% with a small
 works moving from 20 to 21 steel/h **and** from 40 to 42 iron/h.
 That raises maximum throughput at the same material ratio. The example
 does not price energy.[^Q0691][^Q5179] Revision 12916 lists *Meister des Buddelns*

@@ -27,6 +27,10 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Did the queue hold two, three, four or even five jobs? Compare [camps, genetics and construction modifiers](construction-modifiers.md).
 - What did the double asterisk mean? Check [building gates, quantity limits and two competing colonies](building-unlocks.md).
 - Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
+- Who could specialise in cheap ships or faster research? Compare [Staatsform and alliance roles](government.md).
+- Which points could a player earn back? Check [variable Genetik prices](genetics.md) and [permanent choices](genetic-unlocks.md).
+- Why might a larger market let you sell more without adding storage? Follow the [Handelsgesellschaft](trade-storage.md).
+- Could a find change an ice-poor planet? Trace [artifact discovery, installation and removal](artifacts.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
 ## Follow the evidence
@@ -34,8 +38,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 Search and coverage records cover [resource production](https://github.com/bwoester/cold-frontier/issues/202),
 [supply failures](https://github.com/bwoester/cold-frontier/issues/204),
 [population and unrest](https://github.com/bwoester/cold-frontier/issues/206),
-[research and catch-up](https://github.com/bwoester/cold-frontier/issues/208)
-and [construction orders](https://github.com/bwoester/cold-frontier/issues/210).
+[research and catch-up](https://github.com/bwoester/cold-frontier/issues/208),
+[construction orders](https://github.com/bwoester/cold-frontier/issues/210)
+and [genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

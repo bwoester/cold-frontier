@@ -258,7 +258,7 @@ by the prerequisite and cancellation passages.[^Q3288][^Q4103][^Q5225]
   complex once globally, raising that planet's small and medium maxima
   to 35 and 11. A hit affects the complex together and rebuilding is
   explicitly allowed. That permits more than one construction over a lifetime.[^Q5179][^Q4020]
-- *Artefaktsammelbasencenter* enables a collection base. The dedicated
+- [Artefaktsammelbasencenter](artifacts.md#before-a-find) enables a collection base. The dedicated
   page and *Artefakte sind mein Leben* describe a 95% cost cut. The
   *Artefakt* versions list two levels or three with genetics, one day
   and 125 people each. Listed iron jumps from 10,000 to 20,010,000
