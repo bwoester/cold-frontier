@@ -197,7 +197,7 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
   mine. Both concern starting play. Neither specifies a second
   colony's inventory.[^Q1424][^Q5054]
 
-[Founding and first debits](colonisation.md) · [Reading a planet](planet-survey.md) · [Conversion](conversion.md)
+[Ordinary transporters](transporters.md) · [Founding and first debits](colonisation.md) · [Reading a planet](planet-survey.md) · [Conversion](conversion.md)
 
 [^Q5085]: [Q5085](sources.csv) Z2-18, Z22-29, L67-107, L111-159
 [^Q4934]: [Q4934](sources.csv) Z2-24, L67-109, L113-161

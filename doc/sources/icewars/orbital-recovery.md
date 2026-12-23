@@ -148,7 +148,7 @@ describes production stopping, restrictions on ships in flight and
 a 72-hour condition for extending leave. That interval cannot date
 an automatic restart after an input shortage.[^Q4884]
 
-[Shortage matrix](shortages.md) · [Storage and transfers](storage.md) · [Historical questions](README.md)
+[Shortage matrix](shortages.md) · [Storage and transfers](storage.md) · [Flight and recall](flight.md) · [Historical questions](README.md)
 
 [^Q0044]: [Q0044](sources.csv) Z13-16
 [^Q1008]: [Q1008](sources.csv) Z1-3

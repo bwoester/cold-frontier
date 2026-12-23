@@ -35,6 +35,11 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - What did the ship bring and when could the settlers drink? Check the [KISS and INS inventory](colony-ships.md).
 - How reliable was a report about an empty planet? Compare [Sondieren and sight](scouting.md) with [planet values and eligibility](planet-survey.md).
 - Could a rival take the world you improved? Check [travel, hazards and terraforming](site-changes.md).
+- Who could reserve goods and where did ship sale proceeds go? Compare [Handel, Bank and station orders](trade-orders.md).
+- Could a recipient take goods back? Follow [dispatch, handover, pickup and delivery](freight.md).
+- What fits on each leg? Check [transport classes and passengers](transporters.md).
+- Could a pilot turn back after a gate? Compare [flight time, fuel and recall](flight.md).
+- Could goods arrive without ships? Check [Massdriver launch and loss](massdriver.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
 ## Follow the evidence
@@ -44,8 +49,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [population and unrest](https://github.com/bwoester/cold-frontier/issues/206),
 [research and catch-up](https://github.com/bwoester/cold-frontier/issues/208),
 [construction orders](https://github.com/bwoester/cold-frontier/issues/210),
-[genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212)
-and [scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214).
+[genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212),
+[scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214)
+and [trade and transport](https://github.com/bwoester/cold-frontier/issues/216).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

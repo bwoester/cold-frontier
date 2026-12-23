@@ -207,7 +207,7 @@ A weekend comparison needs the intervening actions as well as both
 balances. Whether mining depletion or [input shortages](conversion.md)
 were recalculated this way remains open.[^Q4881]
 
-[Historical questions](README.md)
+[Delivery and retrieval](freight.md) · [Historical questions](README.md)
 
 [^Q0079]: [Q0079](sources.csv) Z1
 [^Q0206]: [Q0206](sources.csv) Z1
