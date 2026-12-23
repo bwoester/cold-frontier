@@ -14,6 +14,10 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - What failed when power ran out? Start with the [shortage matrix](shortages.md).
 - Why could a lab show points and earn nothing? Check [Produktionsübersicht and Fallen](production-display.md).
 - Did a water deficit immediately kill workers? Trace [Wassermangel](water-shortage.md).
+- Who could still take a job? Distinguish [housing, residents and crews](population.md).
+- Could one new resident slow growth? Compare the [FAQ formulas and other ways to gain people](population-growth.md).
+- Could a second colony pay the first colony's bills? Follow [Steuern, Credits and unemployment](taxes.md).
+- Did strikes begin only below zero? Check the [satisfaction and crisis matrix](strikes.md).
 - Could a fallen shipyard still finish a ship? See [chemical raids and recovery](orbital-recovery.md).
 - Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
 - Could a genetics choice restrict minutes already earned in war? Trace [Baufreiminuten](construction-minutes.md).
@@ -22,8 +26,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Follow the evidence
 
-Search and coverage records cover [resource production](https://github.com/bwoester/cold-frontier/issues/202)
-and [supply failures](https://github.com/bwoester/cold-frontier/issues/204).
+Search and coverage records cover [resource production](https://github.com/bwoester/cold-frontier/issues/202),
+[supply failures](https://github.com/bwoester/cold-frontier/issues/204)
+and [population and unrest](https://github.com/bwoester/cold-frontier/issues/206).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.
