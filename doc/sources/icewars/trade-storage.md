@@ -88,7 +88,7 @@ is specified. No extra [colony storage](storage.md) follows.[^Q4126][^Q0005][^Q5
   choosing between a sum error, a different increment and an
   undocumented limit.[^Q3787][^Q4154][^Q4330][^Q5057]
 
-[Historical questions](README.md)
+[Orders and fees](trade-orders.md) · [Historical questions](README.md)
 
 [^Q0005]: [Q0005](sources.csv) Z1-7
 [^Q1014]: [Q1014](sources.csv) Z1-6, Z8-14
