@@ -226,7 +226,7 @@ the player leaves at noon. A small mine finishes at 14:00. At 17:00
 the mine has earned 3 × 20 = 60 iron. This is stronger evidence for
 attribution from completion than the rate alone. It leaves settlement
 frequency open. Two water accounts even show a rate before anything
-accumulates, pending completion of the automatic *Koloniezentrale*.
+accumulates, pending completion of the automatic [Koloniezentrale](colonisation.md#the-first-water-boundary).
 Compare [updates on other planets](storage.md#why-even-a-scan-matters).[^Q4881][^Q4449][^Q4455]
 
 ## One night, two orders

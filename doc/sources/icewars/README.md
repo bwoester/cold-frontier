@@ -31,6 +31,10 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Which points could a player earn back? Check [variable Genetik prices](genetics.md) and [permanent choices](genetic-unlocks.md).
 - Why might a larger market let you sell more without adding storage? Follow the [Handelsgesellschaft](trade-storage.md).
 - Could a find change an ice-poor planet? Trace [artifact discovery, installation and removal](artifacts.md).
+- Who got the last free world? Trace [Kolonisation from dispatch to resettlement](colonisation.md).
+- What did the ship bring and when could the settlers drink? Check the [KISS and INS inventory](colony-ships.md).
+- How reliable was a report about an empty planet? Compare [Sondieren and sight](scouting.md) with [planet values and eligibility](planet-survey.md).
+- Could a rival take the world you improved? Check [travel, hazards and terraforming](site-changes.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
 ## Follow the evidence
@@ -39,8 +43,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [supply failures](https://github.com/bwoester/cold-frontier/issues/204),
 [population and unrest](https://github.com/bwoester/cold-frontier/issues/206),
 [research and catch-up](https://github.com/bwoester/cold-frontier/issues/208),
-[construction orders](https://github.com/bwoester/cold-frontier/issues/210)
-and [genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212).
+[construction orders](https://github.com/bwoester/cold-frontier/issues/210),
+[genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212)
+and [scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

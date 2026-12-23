@@ -107,7 +107,7 @@ income need not even mean positive net flow. Compare the
 
 ## Which limit?
 
-*Kolonisation* assigns a new colony **5,000 each** for Wasser, Eis,
+[Kolonisation](colony-ships.md#what-could-the-colony-use) assigns a new colony **5,000 each** for Wasser, Eis,
 chemische Elemente and Energie, and unlimited Eisen, Stahl and VV4A.
 It recommends bringing water and expansion materials first and staging
 the rest. A normal colony ship supplies a Kolozentrale with some iron,
