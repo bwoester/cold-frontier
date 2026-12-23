@@ -365,6 +365,9 @@ a separate purpose.[^Q4103]
 
 ## Who could bind the account?
 
+For the possible levy on sale proceeds and the distinction between
+payment and debt, see [Allianzkasse](alliance-treasury.md).
+
 *Allgemeines Profil* identifies an option to prevent spending reserved
 resources, then specific to *User2User Handel*. Its existence leaves
 the default, whose stock is reserved, lock time and release on refusal

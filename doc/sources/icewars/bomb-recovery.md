@@ -329,6 +329,9 @@ ends empty. The attacker's later receipt is unverified.
 
 ## Which terms did the alliances accept?
 
+Compare [membership and Wing authority](alliance-rights.md) before
+inferring who could agree to terms.
+
 The short *Krieg* summary lists switches. The longer entries distinguish
 proposal, acceptance, active effects and peace. In Q3193, Q4946 and
 Q4930 the authors explicitly mark their own additions in italics.

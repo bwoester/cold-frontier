@@ -309,7 +309,7 @@ From 9018 the sender also pays 100 Credits plus 5% of the transfer.
 A payment of 1,000 therefore costs 1,150 and delivers 1,000. The
 undated witness and three 10226 layouts agree.[^Q2776][^Q3264][^Q3323][^Q4213][^Q5078]
 
-*Allianzen* separately describes a levy on taxes, goods and ship
+[Allianzen](alliance-treasury.md) separately describes a levy on taxes, goods and ship
 sales, listing debtors and paying members. *Streik* suggests a member
 with a bank and also mentions an HC payout via *Allykasse* without
 one. Check the transfer channel before applying bank fees. Alliance

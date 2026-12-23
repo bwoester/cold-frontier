@@ -206,7 +206,7 @@ second account.[^Q3785][^Q3492][^Q2686][^Q4059]
   trade and a chemical and power colony as insurance for fleet
   mobility if a supplier is away.[^Q5037]
 
-The alliance account recommends basic self-supply even with fixed
+The [alliance account](alliance-support.md) recommends basic self-supply even with fixed
 routes. Narrow roles can skip research but losing one supplier can
 stall production. Needs change over the round. A *Monarch* can
 supply Credits, while a *Zeusokrat* uses democracy, raids and
