@@ -454,6 +454,9 @@ reported destruction, with no transfer of goods established.[^Q2870]
 
 ## How durable were the losses?
 
+For infrastructure attacks, follow [the bomber waves](bombing.md)
+and [protection against bombing](bomb-damage.md).
+
 *Der Einmauerer* complicates counting durable losses. The early
 +30% armour and up to 25% rebuilding entry explicitly warns of no
 function yet. Later accounts give +50% armour and up to 50% rebuilding.

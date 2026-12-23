@@ -208,6 +208,9 @@ would help distinguish an unposted interval from stored credit.
 
 ## Bomb damage and round limits
 
+Follow the [war terms and a replacement order](bomb-recovery.md#which-terms-did-the-alliances-accept)
+to distinguish eligibility at peace from spending later.
+
 *Krieg V2* explicitly warns that its description concerns **0.696**
 and was already out of date. It describes an optional 0–100% conversion
 after war, based on destroyed buildings' construction time including genetic

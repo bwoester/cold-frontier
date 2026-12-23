@@ -227,6 +227,9 @@ entries says the buildings arrive already built.[^Q5179]
 
 ## Which shield?
 
+[Worked shield examples](bomb-damage.md#armour-and-a-shield-under-load)
+separate incoming damage, absorption, recharge and payment.
+
 *SchildeSchildeSchilde* (4, V2) equips **new** bases (Q5179 Z182–189). The rows below
 pair equal entries. The table gives no values for artifact bases.
 Nebulae disable these shields. A hit consumes chemicals and energy.[^Q2289][^Q5179]

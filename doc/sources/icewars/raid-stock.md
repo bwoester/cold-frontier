@@ -382,6 +382,8 @@ matched sequence was found here.[^Q2884][^Q4987][^Q5201]
 
 ## When the effect is larger than the haul
 
+For a strike before a raid, compare [losing capacity with losing protection](bomb-recovery.md#did-losing-storage-destroy-the-stock).
+
 - *Chemische Kriegsführung* describes targeted raids without bombs.
   At zero Chemie with a local deficit, orbital yards can fall even
   though ships already in production reportedly finish. Suggested
