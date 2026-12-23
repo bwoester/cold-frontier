@@ -74,6 +74,36 @@ sources:
   - id: Q4995
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1996
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3886
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5219
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0091
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1045
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2580
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5179
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4989
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0607
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5221
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Chemische Kriegsführung and recovery of orbital yards
 
@@ -83,8 +113,9 @@ balance can bring down the orbital yards. Ships already being built
 before the attack reportedly **finish**. The yards then require a
 player action, additional resources and time to return to service.
 This is the account in *Chemische Kriegsführung* across revisions
-8749, 11264 and 12170. It gives no rule for waiting orders or for
-how the finishing ships are paid for.[^Q2465][^Q4081][^Q4944]
+8749, 11264 and 12170. It leaves waiting orders and the timing
+of release open. Compare the earlier account of an
+[order paid in advance](ship-queue.md) before assuming a second charge.[^Q2465][^Q4081][^Q4944]
 
 ## What exactly runs out?
 
@@ -123,6 +154,91 @@ to other users of orbital yards unclear.[^Q2465][^Q4081][^Q4944]
   both groups, stationing them with the fleet and recalling the combined
   force. This is a manual rescue of ships.[^Q0620][^Q3717]
 
+## What did the lift move?
+
+*Orbitaler Lift* appears in a directory of special buildings.
+Its own story changes the payload three times. Revisions 7490 and
+10241 preserve the same account, including its correction.[^Q5219][^Q1996][^Q3886][^Q4285]
+
+1. **Workers.** A weekend commute for orbital workers turns into a
+   union dispute. The fictional first lift takes eight people in a
+   45-minute round trip, with power use of four per hour. Clearing
+   the yard in 56 h 15 min implies 75 trips and 600 places if full.
+   A rejected second model doubles both seats and power. The story
+   then offers 4,000 workers in 25 minutes at 4,800 energy per hour.
+   These jokes cannot establish staffing, research requirements or
+   a production delay.[^Q1996]
+2. **Ships.** Free onward transport of new ships is advertised,
+   immediately questioned by a writer who believes there is no
+   such fee at all. Compare the [early launch charge](ship-orders.md#what-did-a-quoted-ship-cost).
+   Moving ships to the planet and launching them from the surface
+   need not even describe the same journey.[^Q1996][^Q0044]
+3. **Yards.** The correction points out that orbital ships are
+   already in orbit. The lift would raise grounded yards. An increase
+   of 10,000 over 4,800 would imply **14,800** energy per hour, plus
+   a stated 1,275 Chemie per hour. This is a reading of the story.
+   *Schiffbau* also describes savings on returning yards to
+   service, without quantifying them. No verified operating interval
+   converts these figures into a price per ascent.[^Q1996][^Q3886][^Q4285][^Q1154][^Q1698]
+
+## What if a yard fails at 40 percent?
+
+**First identify what happened.** The chemical raid account covers
+ships already under construction. It does not identify which members
+of a prepaid batch were considered started. Direct targeting of
+yards appears separately in strategic advice. Neither an unstarted
+order nor a bombed ship in production has a documented outcome here.[^Q2465][^Q4081][^Q4944][^Q4989][^Q0607]
+
+**Count the loss.** Early *Schifflebauen* puts the complex on the
+home planet. One version mentions a larger complex but warns that
+it does not yet exist. Later versions allow a single small complex
+across the account, on a planet of choice. It adds five small and
+one medium orbital yard, with site limits given as 35 and 11.
+A bombing hit affects all its yards together. It can be rebuilt.
+Separate [genetic allowances](genetic-unlocks.md#chains-crossing-into-genetik-v2)
+for extra yards do not establish which individual jobs survive,
+or whether all six fall together on fuel shortage.[^Q0091][^Q1045][^Q2580][^Q5179]
+
+**Diagnostic calculation.** Suppose a paid batch needs 200
+yard-minutes, with two identical eligible yards contributing one
+each per minute. At minute 40 it has earned 80, leaving 120 and
+an original release at minute 100. Assume no setup cost and immediate
+release on completion. The following predictions distinguish
+hypotheses. No historical timing trace is available.
+
+- If all active work keeps its original rate, release stays at 100.
+  Finishing eventually, as reported after a raid, is a weaker claim.
+- With transferable progress and one survivor, release moves to
+  160 if the other never returns. With neither, work pauses at 40%.
+- With two local jobs of 100 each and equal progress, the survivor
+  can finish its own job at 100. The other has 60 minutes left
+  after recovery. A common release could hide that first completion.
+- If destruction erases one local job, the record must also explain
+  the missing 40 earned on it, its price and its crew. Losing both
+  would leave no job. No refund, automatic replacement or treatment
+  of waiting orders can be inferred from the raid.[^Q2465][^Q5179]
+
+For the **transferable** case restore all missing capacity just
+before, at or just after the old deadline. Restoration here means
+usable yards again, including any time to lift them. A delivery of
+Chemie alone does not demonstrate that state.[^Q4944]
+
+| Usable again at minute | Release if one kept working | Release if both stopped |
+| ---------------------- | --------------------------- | ----------------------- |
+| 99                     | 129.5                       | 159                     |
+| 100                    | 130                         | 160                     |
+| 101                    | 130.5                       | 161                     |
+
+For example, one survivor earns 59 more by minute 99. The remaining
+61 take 30.5 minutes at two per minute. A dispatch attempt at 100
+therefore finds no released batch in any row. At 130, only the
+first case with one survivor is already past its release time. The
+second is exactly on the boundary and the third still has work left. Even in the original-rate
+case a command at exactly 100 tests whether release precedes selection.
+Check [both inventories and the accepted command](ship-orders.md#could-the-ships-leave)
+immediately before and after the actual release. The shared-release
+and fleet guides supply no tie rule.[^Q0607][^Q5221]
+
 ## Other ways to change the starting conditions
 
 Early *Deklarationen* offered free resources in an hour or paid
@@ -159,7 +275,17 @@ an automatic restart after an input shortage.[^Q4884]
 [^Q2465]: [Q2465](sources.csv) Z1-23
 [^Q4081]: [Q4081](sources.csv) Z1-23
 [^Q4944]: [Q4944](sources.csv) Z1-23
-[^Q4285]: [Q4285](sources.csv) Z11-12
+[^Q4285]: [Q4285](sources.csv) Z1-12
+[^Q1996]: [Q1996](sources.csv) Z1-12, L48-53
+[^Q3886]: [Q3886](sources.csv) Z1-12
+[^Q5219]: [Q5219](sources.csv) Z1, Z27
+[^Q0091]: [Q0091](sources.csv) Z13-14
+[^Q1045]: [Q1045](sources.csv) Z27-32
+[^Q2580]: [Q2580](sources.csv) Z35-42
+[^Q5179]: [Q5179](sources.csv) Z39-46, Z174-179, L141-142
+[^Q4989]: [Q4989](sources.csv) Z25-27
+[^Q0607]: [Q0607](sources.csv) Z5-14
+[^Q5221]: [Q5221](sources.csv) Z1-12
 [^Q0620]: [Q0620](sources.csv) Z8
 [^Q3717]: [Q3717](sources.csv) Z11
 [^Q3379]: [Q3379](sources.csv) Z1-16

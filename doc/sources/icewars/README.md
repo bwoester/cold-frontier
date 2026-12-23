@@ -21,6 +21,7 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Which lab took longer to build? Check [account-wide cost steps](research-laboratories.md) and [local output modifiers](research-output.md).
 - Could a second colony pay the first colony's bills? Follow [Steuern, Credits and unemployment](taxes.md).
 - Did strikes begin only below zero? Check the [satisfaction and crisis matrix](strikes.md).
+- When can a paid ship fly? Follow [Schiffbau, crews and release](ship-orders.md) and test the [Schiffsbauschleife](ship-queue.md).
 - Could a fallen shipyard still finish a ship? See [chemical raids and recovery](orbital-recovery.md).
 - Could a large mine alone unlock a steelworks? Compare [Kleine Eisenmine and Kleines Stahlwerk](iron-and-steel.md).
 - Which order could a player cancel? Follow [Bauen from quote to operation](construction-orders.md).
@@ -63,8 +64,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214),
 [trade and transport](https://github.com/bwoester/cold-frontier/issues/216),
 [fleet control and warning](https://github.com/bwoester/cold-frontier/issues/217),
-[raids and defence](https://github.com/bwoester/cold-frontier/issues/220)
-and [bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222).
+[raids and defence](https://github.com/bwoester/cold-frontier/issues/220),
+[bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222)
+and [shipbuilding](https://github.com/bwoester/cold-frontier/issues/224).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.
