@@ -39,6 +39,10 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Could a recipient take goods back? Follow [dispatch, handover, pickup and delivery](freight.md).
 - What fits on each leg? Check [transport classes and passengers](transporters.md).
 - Could a pilot turn back after a gate? Compare [flight time, fuel and recall](flight.md).
+- Who could give an order or see a report? Start with [Flotten and command authority](fleet-control.md).
+- Could a defender see an attack in time? Check [Flottenscanner, gates and cloaking](fleet-warning.md).
+- Who could move or attack parked ships? Follow [Stationieren and relief](stationing.md).
+- Could transports leave an occupied site? Compare [Unbekannte Flotten and blockades](blockades.md).
 - Could goods arrive without ships? Check [Massdriver launch and loss](massdriver.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
@@ -50,8 +54,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [research and catch-up](https://github.com/bwoester/cold-frontier/issues/208),
 [construction orders](https://github.com/bwoester/cold-frontier/issues/210),
 [genetics, government and artifacts](https://github.com/bwoester/cold-frontier/issues/212),
-[scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214)
-and [trade and transport](https://github.com/bwoester/cold-frontier/issues/216).
+[scouting and colonisation](https://github.com/bwoester/cold-frontier/issues/214),
+[trade and transport](https://github.com/bwoester/cold-frontier/issues/216)
+and [fleet control and warning](https://github.com/bwoester/cold-frontier/issues/217).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

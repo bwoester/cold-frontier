@@ -168,6 +168,9 @@ establish an automatic launch centre or a larger founding bonus.
 The building's own summary confirms access to orbital construction
 without quantifying sight.[^Q2381][^Q5056][^Q4279]
 
+For warning in hours, see [Flottenscanner and cloaking](fleet-warning.md).
+For what a ship scan might miss, see [parked cargo](stationing.md).
+
 ## Which report?
 
 *Sondieren* lists *Geologische Analyse*, *Spionage Gebäude & Ress*

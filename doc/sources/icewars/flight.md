@@ -261,6 +261,9 @@ handle a zero-length order.[^Q4079][^Q5004]
 
 ## Recall has three different meanings
 
+Compare [the last chance to recall with the first warning](fleet-warning.md)
+and [command rights before and after arrival](fleet-control.md).
+
 1. **Turn around.** *Große Kommunikationsanlage* enables recall.
    Revisions 7158 and 10228 give the set **Rückfluggeschwindigkeit**
    and at least 15 minutes even after one second.[^Q2016][^Q3915]
