@@ -65,6 +65,27 @@ sources:
   - id: Q3234
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2505
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2651
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3529
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3688
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4229
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4345
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5192
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Lager and the last free slot
 
@@ -169,6 +190,15 @@ give 150 instead. A newly finished mine, however, earns from completion
 even during absence (Z16). A single blanket rule for all changes would miss
 one of those examples.[^Q4881]
 
+Both readings, including all checked layouts of revisions 9461
+and 11971, also contrast the mine with an orbital habitat. The display
+can still show full satisfaction alongside a negative change after
+construction. In the two-colony example one hour of −100 Credits takes
+1,000 to 900 in the building view. Updating the other colony adds 300,
+giving 1,200. A single-colony figure need not reflect all earnings.
+The example gives no rule for deciding whether to accept a new
+[building order](construction-orders.md) in between.[^Q2505][^Q2651][^Q3529][^Q3688][^Q4229][^Q4345][^Q4881][^Q5192]
+
 In Z15 the author includes logins, sitters, scans and raids as update triggers,
 with the affected planet distinguished from the all-colony view. Two
 planets can even show their [account credit changes](taxes.md#which-balance-pays)
@@ -200,3 +230,10 @@ were recalculated this way remains open.[^Q4881]
 [^Q4971]: [Q4971](sources.csv) Z56-65
 [^Q4881]: [Q4881](sources.csv) Z6-9, Z12-16
 [^Q3234]: [Q3234](sources.csv) Z10
+[^Q2505]: [Q2505](sources.csv) Z1-9, Z12-16
+[^Q2651]: [Q2651](sources.csv) Z1-9, Z12-16
+[^Q3529]: [Q3529](sources.csv) Z1-9, Z12-16
+[^Q3688]: [Q3688](sources.csv) Z1-9, Z12-16
+[^Q4229]: [Q4229](sources.csv) Z1-9, Z12-16
+[^Q4345]: [Q4345](sources.csv) Z1-9, Z12-16
+[^Q5192]: [Q5192](sources.csv) Z1-9, Z12-16

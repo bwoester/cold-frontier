@@ -171,7 +171,7 @@ both hypotheses.[^Q0508][^Q4126][^Q2936]
 
 ## A bonus need not open a branch
 
-The two special-building lists mark *Imperiale Steuerbehörde*,
+The [two special-building lists](building-unlocks.md) mark *Imperiale Steuerbehörde*,
 *Kontrollzentrum mit Startrampe*, *planetarer Supercomputer*,
 *Quantencomputer* and *Universität* as gates. They include
 *interstellarer Bibokomplex* without that mark. The tax authority

@@ -220,7 +220,7 @@ people without transport reportedly disappear too.[^Q3156][^Q3225][^Q3736][^Q040
 
 ## Could the player free workers by demolishing a building?
 
-Both spellings of *Gebäude abreissen* deny ordinary demolition after
+Both spellings of [*Gebäude abreissen*](construction-orders.md#which-cancellation-account-applies) deny ordinary demolition after
 completion. The 2005 account allows cancellation before completion
 with confirmation, but a second queued building blocks it. Its example
 shows 10% extra cost and time at one order and 20% at two. The later
@@ -304,7 +304,8 @@ take 6 h 18 min with a 10% time penalty on the second and six hours
 without it, leaving another queue place. The example excludes prices.
 Here the benefit ends at **Staatsform**. Delaying that research until
 after genetics unless active or covered by sitters is advice. Neither
-spelling establishes an influx of workers.[^Q5119]
+spelling establishes an influx of workers. Compare the [change of queue
+benefits](construction-modifiers.md).[^Q5119]
 
 [Other sources of residents](population-growth.md) · [Taxes and support](taxes.md) · [Historical questions](README.md)
 

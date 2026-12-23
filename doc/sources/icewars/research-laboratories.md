@@ -199,8 +199,8 @@ multiplier preserves ratios' ordering. This alone proves no optimum
 with different planets, competing resources, parallel queues or a
 deadline. Compare [local output modifiers](research-output.md).[^Q4540][^Q5143]
 
-**Unsettled cases.** With 19 small labs and simultaneous orders on two
-colonies, a completed-only count could quote both as number 20.
+**Unsettled cases.** With 19 small labs and [simultaneous orders on two
+colonies](building-unlocks.md#two-colonies-competing-for-number-20), a completed-only count could quote both as number 20.
 Reservation could separate 20 and 21. Compare the quotes, debits and
 durations again at start, after cancelling either order, after reversed
 completion order and after losing or disabling one lab. The general
