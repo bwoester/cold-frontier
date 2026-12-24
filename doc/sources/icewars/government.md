@@ -271,7 +271,7 @@ The short profiles offer **advice**, including judgements on popularity.
   excluding residents. Low gravity, good conditions and gold are
   selection advice.[^Q1077][^Q1349][^Q2861][^Q3780][^Q3857][^Q4161][^Q3261][^Q3457]
 
-A team guide even describes a *Zeusokrat*, a democratic fleet producer
+A [team guide](alliance-support.md) even describes a *Zeusokrat*, a democratic fleet producer
 with little outside supply. Research can help open another account's
 yards for advanced types. The monarch supplies credits from employment.
 The benefit to partners depends on cooperation.[^Q3492][^Q3776][^Q3790][^Q5132]
