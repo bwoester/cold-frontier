@@ -55,6 +55,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Who could authorise a payout? Check [alliance membership and rights](alliance-rights.md).
 - Was a debt money in the bank? Reconcile [Allianzkasse and contributions](alliance-treasury.md).
 - How could allies accelerate research? Follow [funding and specialist supply](alliance-support.md).
+- Did an agreement prevent an attack? Compare [NAP, VB and Wing authority](diplomacy.md).
+- Did a declaration disappear? Check [alliance news, ongoing wars and filtered actions](diplomatic-reports.md).
+- When could silence bind an alliance? Trace [Krieg, terms and peace](war-declarations.md).
 - Could transports leave an occupied site? Compare [Unbekannte Flotten and blockades](blockades.md).
 - Could goods arrive without ships? Check [Massdriver launch and loss](massdriver.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
@@ -73,8 +76,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [raids and defence](https://github.com/bwoester/cold-frontier/issues/220),
 [bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222),
 [shipbuilding](https://github.com/bwoester/cold-frontier/issues/224),
-[bases and resupply](https://github.com/bwoester/cold-frontier/issues/226)
-and [alliance contributions](https://github.com/bwoester/cold-frontier/issues/228).
+[bases and resupply](https://github.com/bwoester/cold-frontier/issues/226),
+[alliance contributions](https://github.com/bwoester/cold-frontier/issues/228)
+and [diplomacy and war](https://github.com/bwoester/cold-frontier/issues/230).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

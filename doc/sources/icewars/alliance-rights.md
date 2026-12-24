@@ -229,7 +229,10 @@ entry and blue high-score marking as their only in-game effects.
 An announced intention to avoid attacks or provide defence cannot
 demonstrate an enforced transfer or permission.[^Q0199][^Q1161][^Q2879][^Q3486][^Q4850][^Q5167][^Q3199][^Q4964][^Q3203]
 
-In contrast, *Krieg* names HP, HC or iHC for the political command,
+See [pact enforcement](diplomacy.md) and the [scan shortcut](diplomatic-reports.md)
+for a separate use of these relationships.
+
+[Krieg](war-declarations.md) names HP, HC or iHC for the political command,
 includes joining as a Wing and describes an opponent accepting or
 rejecting *WingFrieden*. Acceptance excludes Wings from that war,
 rejection removes the request. The proposer can withdraw it.
