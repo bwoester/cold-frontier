@@ -425,6 +425,54 @@ sources:
   - id: Q5342
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1111
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1204
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2402
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2564
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2605
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3503
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4445
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4752
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4811
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4916
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5157
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1215
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2449
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3751
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4461
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4861
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -732,6 +780,22 @@ A 543-article reading recurs in 2013 and survives in a different
 layout through March 2017. Even that last capture cannot confirm
 the [projected end of round 13](round-history.md#which-clock).[^Q4784][^Q4808][^Q4813][^Q4649][^Q4921][^Q4898][^Q5155][^Q5342][^Q5226]
 
+## Can a picture link establish a player role?
+
+The four-line account at Q1111 uses a mock title, an imagined
+sighting and a joke about withholding the details. Z3 stands for
+an embedded image. The alternative text gives only a filename.
+The next layout presents the same reference as a link. A later
+edit numbers a different link and adds a mock legal citation.
+No image content can be established from those references.[^Q1111][^Q1204][^Q2402][^Q2564]
+
+The internal link switches from the universe article to community
+wordplay referring back to that universe. The claim of special
+powers is part of the joke. There is no evidence here of a player
+rank, an access check or an executable action. The same text and
+structure span two revision numbers in Q4445 and Q4752. Q4811 is
+a Runde XII capture of an earlier edit.[^Q1215][^Q2449][^Q3751][^Q4461][^Q4861][^Q2605][^Q3503][^Q4445][^Q4752][^Q4811][^Q4916][^Q5157][^Q5226]
+
 [^Q0007]: [Q0007](sources.csv) Z1-4, Z11-21, Z32-40, L56, L63-65, L84, L115
 [^Q0061]: [Q0061](sources.csv) Z2-8
 [^Q1085]: [Q1085](sources.csv) Z7-12, Z21-30, Z33-40, Z47, Z62-77, L43-46, L79, L111, L120-122, L197
@@ -873,3 +937,19 @@ the [projected end of round 13](round-history.md#which-clock).[^Q4784][^Q4808][^
 [^Q4898]: [Q4898](sources.csv) Z49-55, Z72-83, L44, L55-56, L140-146, L153, L171
 [^Q5155]: [Q5155](sources.csv) Z49-55, Z72-83, L40, L124-130, L137, L158, L243
 [^Q5342]: [Q5342](sources.csv) Z49-55, Z72-83, L40, L124-130, L137, L158, L243
+[^Q1111]: [Q1111](sources.csv) Z1-4, L31-34
+[^Q1204]: [Q1204](sources.csv) Z1-4, L36-39
+[^Q2402]: [Q2402](sources.csv) Z1-4, L60, L63-66
+[^Q2564]: [Q2564](sources.csv) Z1-4, L58-61
+[^Q2605]: [Q2605](sources.csv) Z1-4, L58-61
+[^Q3503]: [Q3503](sources.csv) Z1-4, L74-77
+[^Q4445]: [Q4445](sources.csv) Z1-4, L76-79
+[^Q4752]: [Q4752](sources.csv) Z1-4, L77-80
+[^Q4811]: [Q4811](sources.csv) Z1-4, L54-57
+[^Q4916]: [Q4916](sources.csv) Z1-4, L46-48, L58-61
+[^Q5157]: [Q5157](sources.csv) Z1-4, L43-46
+[^Q1215]: [Q1215](sources.csv) Z1-2
+[^Q2449]: [Q2449](sources.csv) Z1
+[^Q3751]: [Q3751](sources.csv) Z1
+[^Q4461]: [Q4461](sources.csv) Z1
+[^Q4861]: [Q4861](sources.csv) Z1

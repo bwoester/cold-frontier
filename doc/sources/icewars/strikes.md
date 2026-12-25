@@ -92,6 +92,21 @@ sources:
   - id: Q4787
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3277
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3877
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4275
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5097
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3206
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Zufriedenheit, Streik and Aufstände
 
@@ -166,9 +181,8 @@ inventory or damage record.[^Q4787]
   The centre is limited to one and the other examples to ten each.
   The tavern also requires the centre. Technology opens further
   choices, generally at higher construction and running costs.
-  Revision 8494 includes the Villenkomplex and the +3
-  *Katzeundmausabwehrstockproduktionsfabrik*. It names gravity
-  alongside living conditions and monarchy.[^Q0239][^Q1849]
+  Revision 8494 includes the Villenkomplex and a
+  [factory with a larger bonus](#what-did-the-factory-contribute).[^Q0239][^Q1849]
 - The expanded 10023 tables, reached via *Zufriedenheitsgebäude*,
   separate positive and negative effects. At 100% conditions without
   monarchy the listed +0.1 Park costs 5 Energie/h. A Waffelstand
@@ -197,6 +211,33 @@ inventory or damage record.[^Q4787]
   eight points and adds five buildings per kind, naming parks, taverns
   and waffle stands. Check limits separately from the value per
   building. Applicability to unique monuments is unresolved.[^Q4126][^Q5179]
+
+## What did the factory contribute?
+
+The single sentence about the *Katzeundmausabwehrstockproduktionsfabrik*
+calls it a *Zufriedenheitsgebäude* and points to *Zufriedenheit*.
+All seven captures carry revision 10233. There is no instruction to
+activate it or produce an item. The name alone cannot establish
+a defensive action.[^Q3277][^Q3877][^Q4275][^Q5097]
+
+**Follow the older tables.** Revision 8494 splits the name across
+a hyphen. The row gives a base +3, a maximum of one and the research
+*Katze und Maus Test*. Revision 10023 links the joined name and
+lists 250 Energie per hour. Its baseline is 100% living conditions
+without monarchy. The earlier account also mentions gravity.
+The hours label belongs to the expense column. These rows do not
+specify when the benefit starts, how it accumulates or what happens
+if the power runs out.[^Q1849][^Q2790]
+
+**What was left at the destination?** By the first surviving factory
+capture in October 2008, the shorter *Zufriedenheit* revision 10182
+had already been captured in August. It directs readers to *Liste
+von Zufriedenheitsgebäuden*. No matching target survives in the
+register. The separately titled leisure list has no factory row.
+The special-building list includes the factory without the double
+asterisk used for buildings required for further research. This
+distinguishes a prerequisite for construction from an unlock granted
+by construction. Neither omission dates a removal.[^Q2957][^Q3277][^Q4394][^Q3206]
 
 ## How could players recover?
 
@@ -230,9 +271,9 @@ unless the source distinguishes thirst, mood and uprising.
 [^Q4105]: [Q4105](sources.csv) Z1-12, Z13-18, Z19-28, Z29-44, L97, L105-108
 [^Q4172]: [Q4172](sources.csv) Z1-18, Z19-44
 [^Q0239]: [Q0239](sources.csv) Z1-12
-[^Q1849]: [Q1849](sources.csv) Z1-8, Z10-23
-[^Q2790]: [Q2790](sources.csv) Z1-8, Z10-24, Z25-35
-[^Q2957]: [Q2957](sources.csv) Z1-8
+[^Q1849]: [Q1849](sources.csv) Z1-8, Z10-23, L72
+[^Q2790]: [Q2790](sources.csv) Z1-8, Z10-24, Z25-35, L109
+[^Q2957]: [Q2957](sources.csv) Z1-8, L65
 [^Q3358]: [Q3358](sources.csv) Z1-8
 [^Q4178]: [Q4178](sources.csv) Z1-8
 [^Q5081]: [Q5081](sources.csv) Z1-8
@@ -251,3 +292,8 @@ unless the source distinguishes thirst, mood and uprising.
 [^Q3556]: [Q3556](sources.csv) Z2-3
 [^Q1691]: [Q1691](sources.csv) Z6
 [^Q4787]: [Q4787](sources.csv) Z108
+[^Q3277]: [Q3277](sources.csv) Z1, L58
+[^Q3877]: [Q3877](sources.csv) Z1, L76
+[^Q4275]: [Q4275](sources.csv) Z1, L76
+[^Q5097]: [Q5097](sources.csv) Z1, L53
+[^Q3206]: [Q3206](sources.csv) Z1-2, Z17, L75

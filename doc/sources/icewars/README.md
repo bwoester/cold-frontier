@@ -6,6 +6,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Could a player delete a full folder or keep a report indefinitely? Check [Ordnermanagement and retention](message-folders.md).
+- Did [32 category entries](production-buildings.md#did-the-category-list-32-working-plants) mean 32 production lines? Where is the [factory satisfaction bonus](strikes.md#what-did-the-factory-contribute) documented?
 - Can a wiki link date a rule change? Compare [Hauptseite and its targets](wiki-navigation.md).
 - Did [Story/Quests replace IW-News](wiki-navigation.md#when-did-the-menu-change)? Could a [war be fought in writing](round-history.md#what-did-later-editors-add)?
 - When did the [production guide and round table](wiki-navigation.md#what-did-the-may-links-add) appear in the wiki? Compare [Restart and Reset](round-history.md#did-restart-mean-a-different-event).
