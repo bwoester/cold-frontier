@@ -236,6 +236,12 @@ sources:
   - id: Q5135
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4138
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5179
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Flottenscanner, Tarnen and the first warning
 
@@ -272,9 +278,8 @@ each. An [Artefakt](artifacts.md) can extend range by an unspecified
 amount. No stacking order or universal time ceiling follows.[^Q2124][^Q2713][^Q4391][^Q4424]
 
 *Nebel* affect all planets in the system. The overview says at least a
-halving except in red. The individual pages resolve the factors. The
-combined article reached via *Violetter Nebel* also mentions the loss
-of shields in battle, a separate question.[^Q0490][^Q0803][^Q1745][^Q2929][^Q3985][^Q4250][^Q4491]
+halving except in red. The separate pages and the compilation reached
+through three colour redirects agree on the range factors.[^Q0490][^Q0803][^Q1745][^Q2929][^Q3985][^Q4250][^Q4491]
 
 | System          | Fleet range | Other observations relevant to choosing a site                                                                                                                                 |
 | --------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -283,6 +288,20 @@ of shields in battle, a separate question.[^Q0490][^Q0803][^Q1745][^Q2929][^Q398
 | Grüner Nebel    | ×0.5        | Toxic. The reported ice increase of 0–50% leaves the reference quantity unclear.[^Q0502][^Q0820][^Q1788][^Q2889][^Q3988][^Q4226][^Q4317]                                       |
 | Violetter Nebel | ×0.5        | Poor iron and chemical yields. Ice can reach zero, prompting continuous water imports.[^Q0516][^Q0923][^Q1796][^Q2919][^Q3990][^Q4018][^Q4219]                                 |
 | Roter Nebel     | ×2          | The story credits visions and jokes about failed research applications. Only scanner range gets a multiplier.[^Q0511][^Q0888][^Q1736][^Q3989]                                  |
+
+**Warning and protection can diverge.** The exception for red
+qualifies the scanner statement. The passage about shields
+gives no colour exception. Read alongside the
+[shield options](genetic-unlocks.md#which-shield), the blanket loss
+claim needs qualification. *HardSchilds* (three points) allows
+planetary shields such as *Planetares Alpha Schild* to work in
+nebulae. The same genetics account says the shields added to new
+bases by *SchildeSchildeSchilde* fail there. It gives no extension
+of the planetary exception to those bases. More warning alone tells
+us nothing about absorption in the ensuing battle.[^Q0490][^Q4491][^Q4138][^Q5179]
+
+For the difference between seeing a colour and paying a construction
+penalty see the [green system scan](planet-survey.md#did-the-nebula-count-twice).
 
 ## When does a fleet become visible?
 
@@ -374,7 +393,7 @@ hours.[^Q4296][^Q2381][^Q3753][^Q4252][^Q5056]
 [^Q2929]: [Q2929](sources.csv) Z1-8
 [^Q3985]: [Q3985](sources.csv) Z1-8
 [^Q4250]: [Q4250](sources.csv) Z1-8
-[^Q4491]: [Q4491](sources.csv) Z1-7, Z16-51
+[^Q4491]: [Q4491](sources.csv) Z1-7, Z16-51, L82
 [^Q0496]: [Q0496](sources.csv) Z1-9
 [^Q0818]: [Q0818](sources.csv) Z1-9
 [^Q1675]: [Q1675](sources.csv) Z1-9
@@ -433,3 +452,5 @@ hours.[^Q4296][^Q2381][^Q3753][^Q4252][^Q5056]
 [^Q3953]: [Q3953](sources.csv) Z1-2
 [^Q4297]: [Q4297](sources.csv) Z1-2
 [^Q5135]: [Q5135](sources.csv) Z1-2
+[^Q4138]: [Q4138](sources.csv) Z11
+[^Q5179]: [Q5179](sources.csv) Z182-191

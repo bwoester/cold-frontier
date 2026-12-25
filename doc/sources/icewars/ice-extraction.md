@@ -89,6 +89,12 @@ sources:
   - id: Q2936
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4449
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4455
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Eisabbau and changing Eisdichte
 
@@ -129,12 +135,22 @@ retains that example. The start of the effect remains undated.[^Q4424][^Q5171]
 A floor on losses need not raise a poor initial deposit. Whether further
 extraction changes a positive value already below the floor is unknown.
 
+**Could the colony survive without an ice shipment?** The violet
+account calls for continuous water supply at zero ice. Imported water
+bypasses melting. Imported ice still needs [conversion](conversion.md#three-chains-and-two-water-bills).
+*Natürliche Quelle* and *Ureinwohner* offer
+[water without ice](conversion.md#water-without-ice), but the colony
+can display production before the centre finishes and water accrues.
+None of these descriptions demonstrates either feature together with
+zero ice in violet. Compare [what happens when water runs out](water-shortage.md).[^Q4491][^Q4449][^Q4455]
+
 **Other interventions.** *Techteams* describes an immediately active
 building after colonisation. Pick one of iron, chemicals or ice using the
 final scan values. Eligibility is described once each with the first KISS
 and first INS. Abandoning the colony removes the improvement.[^Q3569]
 *Toxisch* says its chemical factor of 1.3–1.6 is already in the scan.
-Applying it twice would inflate a forecast.[^Q2915]
+The [worked scan](planet-survey.md#did-the-nebula-count-twice)
+shows the risk of applying it twice.[^Q2915]
 
 ## What is the rate measured against?
 
@@ -148,8 +164,8 @@ a different ruleset. A dated unmodified production panel would help.[^Q2508][^Q3
 
 For example, assuming proportionality and fixed work, the second list's
 21 at 30% becomes 3.5 at 5%. Neither rounding nor energy at reduced
-yield follows. A *Mondbergwerk* supplies three resources directly to
-its planet without pickup. Both later accounts explicitly charge its ice
+yield follows. A [Mondbergwerk](production-buildings.md#what-did-a-moon-unlock)
+supplies three resources directly to its planet without pickup. Both later accounts explicitly charge its ice
 against **planetary** density. Neither explains the effect of just one
 full [store](storage.md) on the other two outputs.[^Q2535][^Q4283]
 
@@ -209,3 +225,5 @@ the ice normalisation or [conversion bonuses](conversion.md).
 [^Q4290]: [Q4290](sources.csv) Z1-2, Z10-24
 [^Q5077]: [Q5077](sources.csv) Z1-2, Z10-24
 [^Q2936]: [Q2936](sources.csv) Z18-21
+[^Q4449]: [Q4449](sources.csv) Z9-18
+[^Q4455]: [Q4455](sources.csv) Z15-24
