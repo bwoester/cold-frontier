@@ -94,6 +94,9 @@ The [tax comparison](taxes.md#what-changes-at-worker-501) tests whether the
 bands count employees or residents. For the distinction between mood
 level and hourly change, see [strike thresholds](strikes.md).
 
+For missing alerts, delayed detection and protection timers, see
+[what the Startseite could tell a player](colony-overview.md).
+
 ## When the display misleads
 
 The early *Fallen* checklist describes potential extraction, qualifies
