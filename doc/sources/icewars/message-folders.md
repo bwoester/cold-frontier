@@ -41,6 +41,54 @@ sources:
   - id: Q4891
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1129
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1942
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2760
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3502
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4056
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4682
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5201
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1691
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5123
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5116
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5020
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3102
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0047
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0190
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1131
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5189
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Ordnermanagement and message retention
 
@@ -50,6 +98,74 @@ folder. The instructions say to delete the messages first. The
 folder must be empty. This rules out using that button to delete a
 whole batch in the described interface. Whether a player could
 empty it by moving existing messages elsewhere is unclear.[^Q0138][^Q2759]
+
+## Did the Outbox keep every sent message?
+
+The July 2004 *Nachrichten* account describes selected outgoing
+messages. The sender enters the recipient, subject and text under
+*Neue Nachricht verfassen*. It recommends ticking a box to preserve
+the wording. Sending is described as irreversible. No acknowledgment
+of reading is promised.[^Q0070]
+
+The November edit says **all** messages sent to other players go into
+the Outbox for two weeks. Yet the checkbox advice survives, even as
+the writing instructions move below the categories. The text never
+says what an unticked box does under the newer description. Possible
+explanations include obsolete advice or an additional copy. A dated
+comparison of the two settings and what the sender could retrieve
+after two weeks would distinguish these possibilities.[^Q0202][^Q1035][^Q1129][^Q5201]
+
+**What could the recipient do?** The *Petzen-Button* forwards the
+received message to an administrator. The guide warns against insults
+and names loss of the sender's account as a possible extreme outcome.
+It describes neither an automatic penalty nor a deletion of the
+reported message by the button.[^Q0070][^Q1035][^Q5201]
+
+**Could a player see every message?** The colony overview can flag
+new messages, alliance notices and diary entries for retrieval in
+*Nachrichten*. A *Sitter-Login* excludes reading messages and the
+sitter guide also excludes sending. *MsgBlock* suppresses contact
+and notices from a named person. Where blocked mail is stored, if
+anywhere, is unclear. Compare [delegated access](account-access.md)
+and [filters and expiry](#why-might-a-report-be-missing).[^Q1691][^Q2725][^Q5123][^Q5116]
+
+## Who received which report?
+
+| Category               | Whose information and when?                                                                                                                | What remains uncertain?                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Nachrichten            | A recipient sees mail from another player.[^Q0070][^Q5201]                                                                                 | A saved outgoing copy cannot prove delivery.                                           |
+| Transportberichte      | Reports concern ships arriving or returning. A return filter can select the previous order.[^Q1035][^Q2758]                                | The description leaves the full recipient list and successful unloading open.          |
+| Sondierungsberichte    | Own and foreign espionage activity.[^Q1129]                                                                                                | No guarantee that both parties see identical fields.                                   |
+| Geosondierungsberichte | Own successful geoscans of uninhabited worlds by scouts or probes.[^Q1942]                                                                 | A failed scan can also produce a message. The failure category is unspecified.[^Q5020] |
+| Kampfberichte          | Attacker sees successes and failures. Defender gets an account of the attack. Both receive a summary after combat.[^Q2339][^Q2760][^Q3102] | Loot reported after battle does not confirm delivery at home.                          |
+| Allimessages           | The guide reserves authorship to alliance HCs. Recipients can be all members, HCs, individuals or groups.[^Q0070][^Q5201][^Q0047][^Q0190]  | A choice of audience gives no additional sending rights.                               |
+
+A failed scan and an incomplete scan are also different. The latter
+can leave question marks in individual fields. See [scan results](scouting.md#which-report)
+and [what a returning fleet can establish](freight.md).[^Q5020]
+
+**Other categories.** *Events* has a menu entry without a trigger
+rule. *Tagebuch* is described as continually updated. *News* includes
+official announcements, *Onlinehilfe* help texts and *Adminnews*
+details of changes. The later wording only suggests that an explanation
+might be found there. The permanent retention statement names diary,
+news and help. It does not separately settle *Adminnews* or *Events*.
+See [event evidence](events.md).[^Q0070][^Q1129][^Q5201]
+
+## Could a message be there but unreadable?
+
+The May 2006 writing guide illustrates bold, italic, underlined,
+small and coloured text. Its example uses `s` for small type.
+It allows nested tags, calls the examples potentially incomplete
+and warns that black text disappears against a black background.
+White is the stated default. The November edit corrects its spelling.
+The alliance guide also directs writers to the formatting instructions.[^Q1129][^Q1942][^Q2339][^Q2760][^Q1131][^Q5189]
+
+The April 2008 edit names VGA colours and adds hexadecimal codes.
+Five layouts preserve this explanation. The rendered examples show
+how the wiki explains the tags. They give no exhaustive list of inputs
+accepted by the game. Poor contrast is a different problem from losing
+a message to a filter.[^Q3502][^Q4056][^Q4682][^Q4891][^Q5201]
 
 ## Which actions belonged to the player?
 
@@ -110,8 +226,24 @@ expiry clocks.[^Q0070][^Q2758][^Q4891]
 [^Q2725]: [Q2725](sources.csv) Z1-4
 [^Q0325]: [Q0325](sources.csv) Z3-5, Z6-13, Z14-17, L39
 [^Q2758]: [Q2758](sources.csv) Z3-5, Z6-13, Z14-18, L62
-[^Q0070]: [Q0070](sources.csv) Z1, Z9-16, L34
-[^Q0202]: [Q0202](sources.csv) Z1, Z16
-[^Q1035]: [Q1035](sources.csv) Z1-4, Z24, L32-34
-[^Q2339]: [Q2339](sources.csv) Z2-5, Z16, L60-62
-[^Q4891]: [Q4891](sources.csv) Z2-5, Z16, L55-57
+[^Q0070]: [Q0070](sources.csv) Z1-5, Z7-16, Z18-22, L34, L37, L70
+[^Q0202]: [Q0202](sources.csv) Z1-2, Z14-16, L36, L49-51
+[^Q1035]: [Q1035](sources.csv) Z1-13, Z17-24, L32-34, L53-55
+[^Q2339]: [Q2339](sources.csv) Z2-5, Z9-16, Z32-41, L60-62, L99-100
+[^Q4891]: [Q4891](sources.csv) Z2-5, Z16, Z32-42, L55-57, L94-99
+[^Q1129]: [Q1129](sources.csv) Z1-5, Z8-16, Z18-22, Z23-31, Z32-41, L74-83
+[^Q1942]: [Q1942](sources.csv) Z9-16, Z32-41, L77-78
+[^Q2760]: [Q2760](sources.csv) Z9-16, Z32-41, L58, L104-105
+[^Q3502]: [Q3502](sources.csv) Z21, Z32-42, L115-120
+[^Q4056]: [Q4056](sources.csv) Z21, Z32-42, L117-122
+[^Q4682]: [Q4682](sources.csv) Z21, Z32-42, L117-122
+[^Q5201]: [Q5201](sources.csv) Z1-5, Z7-16, Z18-22, Z23-31, Z32-42, L83-90
+[^Q1691]: [Q1691](sources.csv) Z4
+[^Q5123]: [Q5123](sources.csv) Z22-27
+[^Q5116]: [Q5116](sources.csv) Z17-18
+[^Q5020]: [Q5020](sources.csv) Z22
+[^Q3102]: [Q3102](sources.csv) Z1
+[^Q0047]: [Q0047](sources.csv) Z26-27
+[^Q0190]: [Q0190](sources.csv) Z45-47
+[^Q1131]: [Q1131](sources.csv) Z63-66
+[^Q5189]: [Q5189](sources.csv) Z62-65

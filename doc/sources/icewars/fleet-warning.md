@@ -324,6 +324,8 @@ for a mixed force and interactions with gate exit remain open.[^Q1735][^Q2131][^
   The later text explicitly dates loss of cloaking to the Runde 9
   restart. Applying the old card to XII would need fresh evidence.[^Q3668][^Q2684][^Q3676][^Q4413][^Q5040][^Q5226]
 
+Compare [the Widowmaker card and the two observers](ship-roles.md#could-a-defender-see-a-widowmaker).
+
 ## Losing sight of the target
 
 The same warning page describes a distant enemy destroying

@@ -6,6 +6,9 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Did [Spielkonzepte](wiki-navigation.md#could-the-player-act-from-spielkonzepte) describe commands or point to articles?
+- When could a defender see a [Widowmaker](ship-roles.md#could-a-defender-see-a-widowmaker)? [Who received a report](message-folders.md#who-received-which-report) afterwards?
+- Did the [Outbox](message-folders.md#did-the-outbox-keep-every-sent-message) retain every sent message?
 - Could a player delete a full folder or keep a report indefinitely? Check [Ordnermanagement and retention](message-folders.md).
 - Did [32 category entries](production-buildings.md#did-the-category-list-32-working-plants) mean 32 production lines? Where is the [factory satisfaction bonus](strikes.md#what-did-the-factory-contribute) documented?
 - Can a wiki link date a rule change? Compare [Hauptseite and its targets](wiki-navigation.md).

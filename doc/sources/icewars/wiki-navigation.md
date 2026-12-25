@@ -473,6 +473,75 @@ sources:
   - id: Q4861
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0056
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0176
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0575
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0937
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1061
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1216
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2464
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3318
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4125
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4910
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5217
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0145
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0280
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0081
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0208
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1672
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0935
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4168
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0104
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1197
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5252
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0729
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2392
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -481,6 +550,41 @@ sources:
 The wiki invites contributions, explains search and points to articles.
 To date a **game action**, check the target and its own witnesses.
 A counterexample survives across a round boundary.[^Q0007][^Q0061][^Q1085]
+
+## Could the player act from Spielkonzepte?
+
+*Planeten umbenennen* looks like a command. In **Spielkonzepte** it
+opens another wiki article. That article tells the player to click
+the planet name on *Startseite*, then choose names and colours for
+owned planets. It even places the separate *Abbauen* action there.
+The directory itself lists topics without conditions, instructions
+or consequences. The order of the links gives no sequence of play.[^Q0056][^Q0176][^Q0145][^Q0280]
+
+**Check the destination even when the words look familiar.**
+
+- *Lebensbedinungen* becomes *Lebensbedingungen*. An old spelling
+  already redirects to the corrected title before the corrected
+  directory capture. Both early targets warn of deaths under negative
+  conditions. A later account instead gives a minimum of zero and
+  no growth there. The correction alone cannot date that discrepancy.
+  See [population growth](population-growth.md).[^Q0056][^Q0176][^Q0575][^Q0081][^Q0208][^Q1672]
+- The March 2005 edit moves *Planeten umbenennen* and adds
+  *Ressourcen Sichern*. The two layouts encode the umlaut in
+  *Bevölkerung* differently. The securing guide offers several
+  strategies. The later forum reference supplies no new protection
+  rule in the directory.[^Q0937][^Q1061][^Q0935][^Q4168]
+- The April 2006 edit adds *Spielablauf* and sends the unchanged
+  *Credits* caption to a section of *Ressourcen*. The separate article
+  already describes taxes, sales and spending. The linked section
+  explicitly excludes raid theft of Credits. That is evidence about
+  [loot](raid-stock.md) from the destination, with no change date
+  established by the link.[^Q1216][^Q2464][^Q0104][^Q1197][^Q5252]
+
+The twelve links survive changes in spacing, address prefix and
+page wrapper. The *Lager* link already appears in the earliest
+directory. One target gives a single capacity expression. A later
+one distinguishes increments by resource. Compare [storage](storage.md).
+A stable index can outlast the rules it points to.[^Q3318][^Q4125][^Q4910][^Q5217][^Q0729][^Q2392]
 
 ## Could a player still request Deklarationen?
 
@@ -953,3 +1057,26 @@ a Runde XII capture of an earlier edit.[^Q1215][^Q2449][^Q3751][^Q4461][^Q4861][
 [^Q3751]: [Q3751](sources.csv) Z1
 [^Q4461]: [Q4461](sources.csv) Z1
 [^Q4861]: [Q4861](sources.csv) Z1
+[^Q0056]: [Q0056](sources.csv) Z1-10, L34-43
+[^Q0176]: [Q0176](sources.csv) Z1-10, L35-44
+[^Q0575]: [Q0575](sources.csv) Z1-10, L35-44
+[^Q0937]: [Q0937](sources.csv) Z1-11, L35-45
+[^Q1061]: [Q1061](sources.csv) Z1-11, L31-41
+[^Q1216]: [Q1216](sources.csv) Z1-12, L36-47
+[^Q2464]: [Q2464](sources.csv) Z1-12, L58, L63-74
+[^Q3318]: [Q3318](sources.csv) Z1-12, L74-85
+[^Q4125]: [Q4125](sources.csv) Z1-12, L76-87
+[^Q4910]: [Q4910](sources.csv) Z1-12, L53-64
+[^Q5217]: [Q5217](sources.csv) Z1-12, L42-53
+[^Q0145]: [Q0145](sources.csv) Z1-2
+[^Q0280]: [Q0280](sources.csv) Z1-2
+[^Q0081]: [Q0081](sources.csv) Z1-3
+[^Q0208]: [Q0208](sources.csv) Z1-3
+[^Q1672]: [Q1672](sources.csv) Z1-7
+[^Q0935]: [Q0935](sources.csv) Z26-29
+[^Q4168]: [Q4168](sources.csv) Z26-31
+[^Q0104]: [Q0104](sources.csv) Z1-2
+[^Q1197]: [Q1197](sources.csv) Z99-101
+[^Q5252]: [Q5252](sources.csv) Z103-105
+[^Q0729]: [Q0729](sources.csv) Z1
+[^Q2392]: [Q2392](sources.csv) Z1
