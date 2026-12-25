@@ -314,6 +314,117 @@ sources:
   - id: Q4881
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3101
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3302
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3103
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3147
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3207
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3305
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3537
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3639
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3655
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3700
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3798
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3965
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4668
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4903
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5212
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3319
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4980
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4689
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4091
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4040
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4033
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4097
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4102
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4109
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4128
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4470
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4487
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4614
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4696
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4784
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4808
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4813
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4649
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4921
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4898
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5155
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5342
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -564,6 +675,63 @@ updates on the planet in use from an overview covering all planets.
 The same distinction survives in the 2011 edit. A stable link alone
 cannot establish how the game behaved in Runde XII.[^Q2505][^Q2651][^Q4881][^Q5226]
 
+## When did the menu change?
+
+The 11 and 12 September 2008 captures show 513 and 525 articles.
+The same six chronicle links still end with Alpha 0.1337. Before
+another copy of the 525 state on 26 October, the archive
+gains an expanded account of that round, a round table and even a
+[chronicle of 0.696](round-history.md#one-outbreak-several-retellings)
+outside the list. The table leaves round 8 open. The home page gives
+no date for its end.[^Q3100][^Q3101][^Q3302][^Q3103][^Q3120][^Q3147]
+
+On 28 September *Spezialgebäude* already redirects to *Liste von
+Spezialgebäuden*. The home page captured five seconds later lacks
+the redirect marker on that link. Its register revision is blank,
+but the request and permanent link identify revision 10985.
+December copies mark the redirect. In April 2009 a literal comma
+replaces an encoded comma in the registration link. All keep
+the same 525-article reading.[^Q3206][^Q3207][^Q3305][^Q3537][^Q3639]
+
+**Two menus show 526 articles.** The 13 May 2009 capture and a
+historical view on 16 May still list *IW-News*. The
+[round table](round-history.md#which-clock)
+places the start of Runde 9 on 9 May. The 23 May home edit, captured
+on 19 June, lists *Story/Quests* instead. *Einstellung* and *IW-Forum*
+still point to *Einstellungen* and *Forum*. A new *IW-Doku* link leads
+to a joke about the wiki. *Startseite* still points to the colony
+view.[^Q3655][^Q3700][^Q3798][^Q3965][^Q4668][^Q4903][^Q5212][^Q3319]
+
+The old menu article explicitly assigns the move to Runde 9.
+The new one describes stories and speaks of quests in the future
+tense. Both edits date from May 2009, but the surviving direct
+captures come much later. Neither gives a completed quest, its
+conditions or its reward. Compare the [alliance news and war views](diplomatic-reports.md#what-could-an-observer-establish).[^Q4980][^Q4689]
+
+## Did a new link mean a new feature?
+
+The January 2010 edit rearranges *Spezialitäten* and puts
+*Artefakte* first. The link leads to *Artefakt*. Its July 2009
+article already describes finds. A separate account in *Alte Ruinen*
+associates them with round 8. The home page supplies no launch
+date for [artifact searches](artifacts.md#before-a-find).[^Q3965][^Q4091][^Q4040][^Q4033]
+
+The directory keeps all 70 links in order under revision 11716.
+The count goes from 529 to 541, 542 and 543. Between the August
+and September 2010 captures, internal paths lose the leading
+`/doku`. In 2011 the displayed count reaches 545 and 546, then
+falls to 541 and 540. The archive gives no reason for the fall.
+On 1 October the archive gains *Doku* and *Story/Quests* just
+before another copy showing 540.[^Q4091][^Q4097][^Q4102][^Q4109][^Q4128][^Q4470][^Q4487][^Q4614][^Q4696][^Q4668][^Q4689]
+
+Two June 2012 captures fall within **Runde XII**. Both show the
+541-article directory from the January 2010 edit. The latest
+archived round table then still ends at round 11. The entry for
+XII appears in an edit dated the day after its reported end.
+A 543-article reading recurs in 2013 and survives in a different
+layout through March 2017. Even that last capture cannot confirm
+the [projected end of round 13](round-history.md#which-clock).[^Q4784][^Q4808][^Q4813][^Q4649][^Q4921][^Q4898][^Q5155][^Q5342][^Q5226]
+
 [^Q0007]: [Q0007](sources.csv) Z1-4, Z11-21, Z32-40, L56, L63-65, L84, L115
 [^Q0061]: [Q0061](sources.csv) Z2-8
 [^Q1085]: [Q1085](sources.csv) Z7-12, Z21-30, Z33-40, Z47, Z62-77, L43-46, L79, L111, L120-122, L197
@@ -596,7 +764,7 @@ cannot establish how the game behaved in Runde XII.[^Q2505][^Q2651][^Q4881][^Q52
 [^Q1065]: [Q1065](sources.csv) Z7-13, Z41-48, Z70-77, L44-47, L113, L122, L199
 [^Q0052]: [Q0052](sources.csv) Z1-4
 [^Q0988]: [Q0988](sources.csv) Z1-4
-[^Q3206]: [Q3206](sources.csv) Z1-4
+[^Q3206]: [Q3206](sources.csv) Z1-4, L53-56
 [^Q1087]: [Q1087](sources.csv) Z2-5, Z14-22, Z38-40, Z62-78, L35, L78-79, L106-113, L120-121, L198
 [^Q1088]: [Q1088](sources.csv) Z3, Z38-40, Z66-78, L35, L78-79, L112, L120-121, L198
 [^Q1226]: [Q1226](sources.csv) Z1-5
@@ -668,3 +836,40 @@ cannot establish how the game behaved in Runde XII.[^Q2505][^Q2651][^Q4881][^Q52
 [^Q3100]: [Q3100](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137-143, L150, L218, L226
 [^Q2651]: [Q2651](sources.csv) Z6-9, Z12-16, L161, L169
 [^Q4881]: [Q4881](sources.csv) Z6-9, Z12-16
+[^Q3101]: [Q3101](sources.csv) Z1-13, Z14-32, Z34-54, Z56-81, L86-88, L114, L137-143, L150
+[^Q3302]: [Q3302](sources.csv) Z70-81, L137-143, L150
+[^Q3103]: [Q3103](sources.csv) Z1-3, Z9-15, Z16-24
+[^Q3147]: [Q3147](sources.csv) Z1-2, Z9-10
+[^Q3207]: [Q3207](sources.csv) Z21-23, Z70-81, L58-62, L91-93, L155, L221
+[^Q3305]: [Q3305](sources.csv) Z21-23, Z70-81, L102-104, L166
+[^Q3537]: [Q3537](sources.csv) Z21-23, Z70-81, L74-78, L107-109, L171
+[^Q3639]: [Q3639](sources.csv) Z21-23, Z70-81, L12, L69, L102-104, L166
+[^Q3655]: [Q3655](sources.csv) Z46-54, Z70-81, L130-136, L166
+[^Q3700]: [Q3700](sources.csv) Z46-54, Z70-81, L74-78, L135-141, L171
+[^Q3798]: [Q3798](sources.csv) Z1-5
+[^Q3965]: [Q3965](sources.csv) Z22-32, Z34-55, Z71-82, L104-113, L130-137, L154-160, L167
+[^Q4668]: [Q4668](sources.csv) Z1-7
+[^Q4903]: [Q4903](sources.csv) Z1-7
+[^Q5212]: [Q5212](sources.csv) Z1-7
+[^Q3319]: [Q3319](sources.csv) Z1-9
+[^Q4980]: [Q4980](sources.csv) Z1
+[^Q4689]: [Q4689](sources.csv) Z9-17
+[^Q4091]: [Q4091](sources.csv) Z22-33, Z35-56, Z65, Z72-83, L104-114, L131-138, L155-161, L168, L251
+[^Q4040]: [Q4040](sources.csv) Z1-2
+[^Q4033]: [Q4033](sources.csv) Z9-10
+[^Q4097]: [Q4097](sources.csv) Z23-33, Z72-83, L104-114, L155-161, L168
+[^Q4102]: [Q4102](sources.csv) Z23-33, Z49-55, Z72-83, L78, L137, L168
+[^Q4109]: [Q4109](sources.csv) Z23-33, Z49-55, Z72-83, L78, L137, L168
+[^Q4128]: [Q4128](sources.csv) Z49-55, Z72-83, L155-161, L168
+[^Q4470]: [Q4470](sources.csv) Z49-55, Z72-83, L155-161, L168
+[^Q4487]: [Q4487](sources.csv) Z49-55, Z72-83, L155-161, L168
+[^Q4614]: [Q4614](sources.csv) Z49-55, Z72-83, L155-161, L168
+[^Q4696]: [Q4696](sources.csv) Z49-55, Z72-83, L72, L159-165, L172
+[^Q4784]: [Q4784](sources.csv) Z49-55, Z72-83, L50-51, L135-141, L148, L166, L301
+[^Q4808]: [Q4808](sources.csv) Z72-83, L135-141, L148, L166, L301
+[^Q4813]: [Q4813](sources.csv) Z72-83, L135-141, L148, L166, L303
+[^Q4649]: [Q4649](sources.csv) Z3-9
+[^Q4921]: [Q4921](sources.csv) Z5-8
+[^Q4898]: [Q4898](sources.csv) Z49-55, Z72-83, L44, L55-56, L140-146, L153, L171
+[^Q5155]: [Q5155](sources.csv) Z49-55, Z72-83, L40, L124-130, L137, L158, L243
+[^Q5342]: [Q5342](sources.csv) Z49-55, Z72-83, L40, L124-130, L137, L158, L243
