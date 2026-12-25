@@ -84,6 +84,7 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Could a fighter reveal a whole fleet? Follow [Nightcrawler and its carrier](nightcrawler.md).
 - Could a fleet still arrive during [Urlaubsmodus](account-access.md#what-continued-during-urlaubsmodus)? Compare [Logout and account switching](account-access.md#what-did-logout-change).
 - Was the [Kleiner Eisenminenkomplex](production-buildings.md#was-the-kleiner-eisenminenkomplex-a-separate-building) another name for the large mine?
+- Could a sitter [start but not cancel](account-access.md#which-rights-could-change-independently) work? Trace [a queued order after a change of rights](construction-orders.md#could-the-sitter-undo-the-second-order).
 - Could a sitter prevent deletion? Compare [access, inactivity and reset](account-access.md).
 - Could someone move up the ranking without building? Trace [Highscore-Spieler and the display](highscore.md).
 - Did Gold increase sales income? Check [Goldmine and local taxes](production-buildings.md#what-did-a-goldmine-pay).

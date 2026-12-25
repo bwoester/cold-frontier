@@ -413,6 +413,12 @@ sources:
   - id: Q4267
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1890
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0160
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Flotten and the limits of command
 
@@ -500,6 +506,13 @@ and bases. A separate guide also excludes attacks and reading or
 sending messages. A grant to recall does not establish access to every
 flight, a right to withdraw guests or the fate of a pending request
 after permission changes.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109][^Q5123]
+
+**Who sent the interceptors?** *Deffen* describes sitter teams ideally
+checking all accounts hourly in wartime and an interception when a
+fleet appears. It does not identify the dispatcher. Watching for
+attacks cannot resolve the conflict between early raid advice and
+the [sitter restrictions](account-access.md#what-could-a-sitter-do-with-a-request)
+or establish a one-hour game timer.[^Q1890][^Q0148][^Q0160][^Q5123]
 
 **Absence.** [Urlaubsmodus](account-access.md#what-continued-during-urlaubsmodus) describes ships already travelling
 continuing to their targets. Later texts expressly preserve incoming
@@ -704,3 +717,5 @@ before impact. See [flight calculations](flight.md).[^Q2016][^Q3915][^Q4051][^Q4
 [^Q4051]: [Q4051](sources.csv) Z41-47
 [^Q4052]: [Q4052](sources.csv) Z41-47
 [^Q4267]: [Q4267](sources.csv) Z41-47
+[^Q1890]: [Q1890](sources.csv) Z7-9
+[^Q0160]: [Q0160](sources.csv) Z8-19

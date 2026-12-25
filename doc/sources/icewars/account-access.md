@@ -509,6 +509,63 @@ sources:
   - id: Q2482
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0297
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2025
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2908
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0331
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3182
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0417
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3181
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0012
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0314
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0758
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4143
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5029
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2414
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2865
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0006
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1988
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2866
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4808
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4813
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Account access, sitter activity and disappearance
 
@@ -647,6 +704,76 @@ and disallows login during leave. Neither an exception for substitutes
 nor the fate of an accepted order after permission is withdrawn is
 documented here.[^Q2644][^Q4059][^Q1199][^Q5109]
 
+## Which rights could change independently?
+
+The owner could temporarily block sitter entry. Once inside, a sitter
+might see an unfamiliar display of resources, lack access to instructions
+or have permission for only one step of an operation. Neither a visible
+control nor the author's advice to enable it establishes the initial
+setting or a successful command.[^Q1962][^Q4913][^Q0158][^Q0148][^Q0297][^Q2025][^Q2908][^Q5109]
+
+**Reading the permission lists.** Compare the June 2004 edit with
+revision 8542 (October 2006) and 9094 (May 2007). The latter adds a
+parent menu and changes spelling. The two layouts of 9094 preserve
+the same controls.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109]
+
+- **Building.** Starting and cancelling active work were separate
+  permissions. The early writer could not explain *Abreissen*. The
+  later list calls it ineffective and distinguishes multiple queue
+  entries, building on all planets and toggling *Baufreiminuten*.
+  Changing minute use differs from the profile option to turn it off
+  automatically. Trace [two accepted orders](construction-orders.md#could-the-sitter-undo-the-second-order).[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109][^Q2866]
+- **Research.** The early writer recommends similar settings for
+  starting and stopping research. The later writer considers permission
+  to interrupt it unusual. The sitter guide warns against tying up
+  research for four days when an eleven-hour topic was available. These
+  are judgments about trust and choice. Neither duration is a limit.[^Q0148][^Q2025][^Q5109][^Q0158][^Q0331][^Q3182]
+- **Ships and defence.** One early heading groups starts and stops,
+  with defence demolition listed separately. Later lists separate ship
+  starts and cancellations and specify guns for defence orders. Under
+  *Verteidigung abbrechen* the explanation describes dismantling. It
+  remains unclear whether this allowed cancelling unfinished work,
+  removing guns already in place or both.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109]
+- **Movement and trade.** The early author would match recall to
+  dispatch. The later one warns of wartime risk. The FAQ lists resource
+  transport. Buying and selling resources through the *Handelsgesellschaft*
+  appear together in the permissions text. Ship purchases have their own
+  early entry. Its later omission cannot date a prohibition. The later
+  list also gives the owner a separate veto on *Massdriver* use.[^Q0006][^Q5193][^Q0148][^Q2025][^Q5109]
+- **Managing shortages.** Adjusting taxes could affect mood. A separate
+  control covers conversion amounts. The guide's warning about losing
+  25 chemical elements per hour illustrates a budget to watch. It
+  specifies no automatic stop or required rate.[^Q0148][^Q5109][^Q0158][^Q0331][^Q3182]
+
+**Who was actually signed in?** *Was ist ein Sitterpasswort?* reports
+complaints about suspension after forgetting sitter mode. Yet the same
+source restricts a dedicated sitter credential to that mode. The report
+does not identify which credential was used or show a failed attempt
+causing a sanction. The earlier label for *Mailoptionen & Passwörter*
+leads to *Passwörter*. The later target has no reviewable article
+under that exact title here.[^Q0417][^Q3181][^Q0314]
+
+The March 2004 *Passwörter* variants and February 2005 edit describe
+immediate replacement of the ordinary password after verification and
+confirmation. They report unrestricted choice, offer security advice
+and mention an initial value for sitter access. Creating or updating
+a wiki account required a separate action. The wiki name could follow
+the game name or be chosen separately, with later changes limited to
+letters and digits.
+The text describes an update on each press. Continuous synchronisation
+and the fate of open sessions remain unknown.[^Q0012][^Q0314][^Q0708]
+
+**Changing access mid-session.** The guide adds a chat tool for managing
+multiple sign-ins in November 2004. Revision 5263 retains it. That is
+no evidence of automatic play. Switching accounts by direct login and
+the automatic logout reported on a network address change are separate
+cases. The profile could disable that address check. Neither case
+describes a revocation. The sources leave open when a changed grant
+reached an active sitter, whether a pending command was checked again
+or whether an accepted job survived.
+Two captures of the same index during [XII](round-history.md) in
+June 2012 merely link to *Accountsitter*.[^Q0158][^Q0331][^Q3182][^Q2644][^Q1988][^Q2866][^Q4808][^Q4813][^Q5226]
+
 ## What did a bookmark change?
 
 A player could enter through a saved link. The short *Kleine Hilfen*
@@ -694,6 +821,16 @@ It also uses *Pushen* for supply in general. Receiving resources
 or ships alone cannot demonstrate that the recipient runs both
 accounts. A logout alone cannot establish a lasting switch.[^Q3173][^Q3454][^Q4256][^Q5068][^Q2686][^Q2482]
 
+**Which limit applied to whom?** The January 2005 *Multi* definition
+concerns one player running several accounts, often to support one.
+The later examples also impose one full account per computer. Two
+people sharing only that account pass the example. Two separate full
+accounts on the same machine fail even on different days in a public
+computer room. Two computers sharing a network are allowed. Revision
+11603 explicitly permits using two computers for the same sole account.
+The quoted limit leaves the number of sitter-mode accounts unrestricted.
+The author advises asking about doubtful cases in advance.[^Q0758][^Q2482][^Q3354][^Q4059]
+
 **Could the player switch back?** The November 2006 *Multi* edit
 allows a complete switch on condition that the player never returns.
 The January 2008 edit and revision 11603 allow a return after 14 days
@@ -713,6 +850,34 @@ construction have separate permissions. This example of active
 play by a substitute says nothing about a build already running
 in *Urlaubsmodus*.[^Q2724][^Q3845][^Q4361][^Q2725][^Q0046][^Q0185][^Q0305][^Q1025][^Q1962][^Q3183][^Q3538][^Q4661][^Q4913][^Q5220][^Q5109]
 
+## Which loss of access?
+
+- **Owner request.** Both *Account löschen* edits require following
+  the instructions for deletion to take effect. The August 2007 edit
+  retains the settings wording and adds *Administration* as parent.
+  The older menu and the revised menus support that distinction. The
+  later captured administration index cannot confirm the exact screen
+  on the edit date. No grace period or rule for pending work is
+  stated.[^Q2414][^Q2865][^Q2627][^Q4908][^Q5105]
+- **Suspension.** In revision 5876 of *Aaaargh! Ich wurde gesperrt!
+  Wieso nur?* the player sees a reason instead of the start page.
+  Insults can mean one or two weeks through to permanent suspension,
+  generally shorter for forum offences. For an in-game insult the
+  writer requires a forum apology accepted by the injured party to
+  lift the ban. Severe cases can lead directly to deletion.[^Q3125][^Q4143][^Q5029]
+- **Different consequences.** That guide expects suspension followed
+  by deletion for *Multi*, prolonged sitting or substituting via normal
+  login, with little prospect of reversal. It describes immediate
+  suspension for automatic game actions or attempted database reading
+  without stating deletion in those cases. *Multi* warns that all
+  affected accounts can be deleted without warning. These accounts
+  supply no reliable interval between sanction and removal.[^Q3125][^Q4143][^Q5029][^Q0758][^Q2482][^Q3354][^Q4059]
+
+All three copies of 5876 show the same text despite the displayed
+edit crossing midnight on 5–6 June 2005. Revision 11603 of *Multi*
+was captured in July 2009 without an edit date. None of these dates
+establishes which version applied during XII.[^Q3125][^Q4143][^Q5029][^Q4059][^Q5226]
+
 ## Did a sitter keep an account alive?
 
 **The answer changes in the text.** Hold the owner's last full login
@@ -729,13 +894,18 @@ time. These are predictions from the wording.[^Q2635][^Q3171]
 | March 2005 and June 2007       | Described as always active. Explicit absence of a *Full-Login*.[^Q1001][^Q1144][^Q2635]                                                     | A sitter login is a different mode.                                                                                            |
 | August 2008 and September 2011 | Absence of login. Explicitly drops the full-login requirement and points to *Urlaubsmodus*.[^Q3171][^Q3184][^Q3523][^Q4677][^Q4915][^Q5222] | Supports a sitter login counting. The 2014 capture Q5222 still carries the 2011 edit. No precise change date or proof for XII. |
 
-**Two independent limits.** The 2005 sanctions guide lists prolonged
+**Three different clocks.** The later return rule applies to the
+player changing full accounts. Inactivity concerns the account's
+qualifying logins. A third limit concerns the owner's absence.
+The 2005 sanctions guide lists prolonged
 sitting beyond two to three weeks and using ordinary login for someone
 else as risks of suspension followed by deletion. Later *Multi* accounts
 describe a maximum 14-day tolerated owner absence with a sitter, longer
 absences requiring vacation mode. Predominantly sitter-run accounts
-risk suspension. Avoiding inactivity would not establish permission
-to continue indefinitely.[^Q3125][^Q3354][^Q4059]
+risk suspension. The short absence needs no special registration.
+The earlier two-to-three-week warning persists in the November 2006
+*Multi* edit. No fraction defines predominant use and no passage says
+that one visit resets all three clocks.[^Q0758][^Q2482][^Q3125][^Q3354][^Q4059]
 
 For the separate exception during leave, see [Urlaubsmodus](#what-continued-during-urlaubsmodus).
 
@@ -842,12 +1012,12 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q4058]: [Q4058](sources.csv) Z1-4
 [^Q4360]: [Q4360](sources.csv) Z1-4
 [^Q5076]: [Q5076](sources.csv) Z1-4
-[^Q4059]: [Q4059](sources.csv) Z8-11, Z19-21
+[^Q4059]: [Q4059](sources.csv) Z1-6, Z7-16, Z17-21
 [^Q2725]: [Q2725](sources.csv) Z1-4
 [^Q4054]: [Q4054](sources.csv) Z1-4
 [^Q4347]: [Q4347](sources.csv) Z1-4
 [^Q5075]: [Q5075](sources.csv) Z1-4
-[^Q5109]: [Q5109](sources.csv) Z1-10, Z13-24, Z33-43
+[^Q5109]: [Q5109](sources.csv) Z1-6, Z7-20, Z21-32, Z33-43, L84, L124-125
 [^Q2635]: [Q2635](sources.csv) Z1-17, L63
 [^Q3171]: [Q3171](sources.csv) Z1-17, L63
 [^Q0183]: [Q0183](sources.csv) Z1-9, L39
@@ -859,8 +1029,8 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q4677]: [Q4677](sources.csv) Z1-17
 [^Q4915]: [Q4915](sources.csv) Z1-17
 [^Q5222]: [Q5222](sources.csv) Z1-17, L47
-[^Q3125]: [Q3125](sources.csv) Z15-20
-[^Q3354]: [Q3354](sources.csv) Z8-11, Z18-20
+[^Q3125]: [Q3125](sources.csv) Z1-6, Z7-14, Z15-22, Z23-27
+[^Q3354]: [Q3354](sources.csv) Z1-6, Z7-15, Z16-20
 [^Q3180]: [Q3180](sources.csv) Z1-10, L58-69
 [^Q5195]: [Q5195](sources.csv) Z1-11, L42-54
 [^Q0055]: [Q0055](sources.csv) Z1-7
@@ -946,9 +1116,28 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q0160]: [Q0160](sources.csv) Z1-7, Z8-19, Z20-33, Z34-41, L34-97
 [^Q0332]: [Q0332](sources.csv) Z1-7, Z8-19, Z20-33, Z34-41, L35-76
 [^Q5123]: [Q5123](sources.csv) Z1-8, Z9-15, Z16-28, Z29-39, Z40-46, L53-62, L71-108
-[^Q0708]: [Q0708](sources.csv) Z1, Z4-5
-[^Q0158]: [Q0158](sources.csv) Z5-9, Z13-18, Z23-27
+[^Q0708]: [Q0708](sources.csv) Z1-8
+[^Q0158]: [Q0158](sources.csv) Z1-9, Z10-18, Z19-27
 [^Q5193]: [Q5193](sources.csv) Z27-28
-[^Q0148]: [Q0148](sources.csv) Z3-10, Z13-18, Z23-30
+[^Q0148]: [Q0148](sources.csv) Z1-6, Z7-14, Z15-22, Z23-30, L102
 [^Q2675]: [Q2675](sources.csv) Z1-3
-[^Q2482]: [Q2482](sources.csv) Z1-8, Z16
+[^Q2482]: [Q2482](sources.csv) Z1-8, Z9-13, Z14-16
+[^Q0297]: [Q0297](sources.csv) Z1-6, Z7-14, Z15-22, Z23-30
+[^Q2025]: [Q2025](sources.csv) Z1-6, Z7-20, Z21-32, Z33-42
+[^Q2908]: [Q2908](sources.csv) Z1-6, Z7-20, Z21-32, Z33-43
+[^Q0331]: [Q0331](sources.csv) Z1-9, Z10-18, Z19-27, Z28
+[^Q3182]: [Q3182](sources.csv) Z1-9, Z10-18, Z19-27, Z28
+[^Q0417]: [Q0417](sources.csv) Z1-10
+[^Q3181]: [Q3181](sources.csv) Z1-7
+[^Q0012]: [Q0012](sources.csv) Z1-5
+[^Q0314]: [Q0314](sources.csv) Z1-8
+[^Q0758]: [Q0758](sources.csv) Z1-5
+[^Q4143]: [Q4143](sources.csv) Z1-6, Z7-14, Z15-22, Z23-27
+[^Q5029]: [Q5029](sources.csv) Z1-6, Z7-14, Z15-22, Z23-27
+[^Q2414]: [Q2414](sources.csv) Z1
+[^Q2865]: [Q2865](sources.csv) Z1-2
+[^Q0006]: [Q0006](sources.csv) Z14-15
+[^Q1988]: [Q1988](sources.csv) Z52-53
+[^Q2866]: [Q2866](sources.csv) Z32-33, Z88-89
+[^Q4808]: [Q4808](sources.csv) Z61
+[^Q4813]: [Q4813](sources.csv) Z61
