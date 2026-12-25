@@ -158,6 +158,63 @@ sources:
   - id: Q4008
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0969
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5083
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0426
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1982
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3896
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4041
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4257
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0306
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0438
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0745
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0987
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1056
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1362
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2775
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3267
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3474
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3926
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4342
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5191
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -184,14 +241,50 @@ second table. They show neither storage acceptance nor payment order.[^Q3882]
   including the disputed water power cost. A redirect supplies another
   path to the claim.[^Q4113][^Q5141][^Q4026]
 
+## Which asteroid supplied iron?
+
+**A colony on an Asteroid.** The unfinished *Ressourcen* rewrite
+recommends an asteroid colony and suggests a mine there could easily
+yield four times as much as on a Steinklumpen. The late text retains
+the advice. Neither fixes the mine, deposit or bonuses on either
+world. *Asteroid* explicitly distinguishes that [colonisable
+world](planet-survey.md) from an Asteroidengürtel.[^Q0969][^Q5252][^Q5083]
+
+**A planet with an Asteroidengürtel.** The belt account points the
+reader from a former resource bonus to a building. It also gives
+ships on **both** sides 75% of normal manoeuvrability, suggesting an
+advantage for fixed defences. That is a quarter lost. No hit rate,
+travel-time penalty or ban on large ships follows. All four longer
+layouts retain this passage and add a return link.[^Q0426][^Q1982][^Q3896][^Q4041][^Q4257]
+
+- The October 2004 *Asteroidenmine* edit describes a move from
+  automatic extraction to building mines. It gives eight hours,
+  up to 25 per belt planet and +160 Eisen. It hints at automated
+  workers but leaves costs open. The December edit names
+  *Asteroidenmining*, lists 2,500 Eisen, 4,200 Stahl, 200 VV4A,
+  1,250 Energie and 35 people, and gives upkeep of 50 Energie.[^Q0306][^Q0438]
+- The asterisk in the next reading makes the host's iron concentration
+  matter just as for other iron mines. The plural article keeps the
+  condition.[^Q0745][^Q0987][^Q1056][^Q1362][^Q2775] It gives a second
+  +160 line until revision 11631 drops that repetition.[^Q3267][^Q3474][^Q3926][^Q4221][^Q4342]
+  The production list supports **one** output of
+  160 Eisen/h and one expense of 50 Energie/h. Q3882 omits the belt
+  condition that the individual accounts and Q4113 specify.[^Q3882][^Q4113]
+
+**Check at the table's reference conditions.** One belt mine produces
+twice the large mine's 80 and eight times the small mine's 20. At
+25 operating belt mines that is 4,000 Eisen/h for 1,250 Energie/h,
+before other users. The energy number happens to match the build
+bill for one mine. Neither ratio tests the fourfold site comparison.
+For that, hold mine type and modifiers fixed and compare both scans
+and actual yield with room in storage. The sources leave the changeover
+date and any treatment of existing colonies open.[^Q0438][^Q4113][^Q5191]
+
 ## Which inputs can change another production line?
 
 **Special sites.** At the stated benchmarks (Z12–14, Z35) a Mondbergwerk gives 40
 Eisen, 40 Chemie and 23 Eis together for 20 Energie/h, up to ten
-with extraterrestrischer Bergbau. Asteroidenminen supply 160 Eisen
-for 50 Energie/h, up to 25 with Asteroidenmining. The individual
-entry ties this output to the host's iron concentration. These are
-features of the host, distinct from settling an asteroid.[^Q4113][^Q4221]
+with extraterrestrischer Bergbau.[^Q4113]
 
 **Staff and scale.** At 100% and without bonuses the chemical tiers
 give 20, 80 and 160 Chemie for 5, 25 and 50 Energie/h. The first two
@@ -342,7 +435,7 @@ for a blocked co-product follows from these balances.
 [^Q4205]: [Q4205](sources.csv) Z25-27
 [^Q3147]: [Q3147](sources.csv) Z11-12
 [^Q0992]: [Q0992](sources.csv) Z1-4, Z15-30, L62
-[^Q4221]: [Q4221](sources.csv) Z14-23
+[^Q4221]: [Q4221](sources.csv) Z10-23
 [^Q4006]: [Q4006](sources.csv) Z1
 [^Q3974]: [Q3974](sources.csv) Z1
 [^Q3999]: [Q3999](sources.csv) Z1
@@ -361,7 +454,7 @@ for a blocked co-product follows from these balances.
 [^Q1045]: [Q1045](sources.csv) Z53-54
 [^Q5179]: [Q5179](sources.csv) Z125-126, Z132-139
 [^Q4126]: [Q4126](sources.csv) Z9-14
-[^Q5252]: [Q5252](sources.csv) Z84-88, Z103-105
+[^Q5252]: [Q5252](sources.csv) Z35-37, Z84-88, Z103-105
 [^Q0504]: [Q0504](sources.csv) Z2-7
 [^Q1978]: [Q1978](sources.csv) Z2-7
 [^Q2530]: [Q2530](sources.csv) Z2-9
@@ -371,3 +464,22 @@ for a blocked co-product follows from these balances.
 [^Q4214]: [Q4214](sources.csv) Z2-9
 [^Q4318]: [Q4318](sources.csv) Z2-9
 [^Q4008]: [Q4008](sources.csv) Z1
+[^Q0969]: [Q0969](sources.csv) Z1-2, Z29-30
+[^Q5083]: [Q5083](sources.csv) Z2-8, Z14
+[^Q0426]: [Q0426](sources.csv) Z1-17
+[^Q1982]: [Q1982](sources.csv) Z1-2, Z5-18
+[^Q3896]: [Q3896](sources.csv) Z1-2, Z5-18
+[^Q4041]: [Q4041](sources.csv) Z1-2, Z5-18
+[^Q4257]: [Q4257](sources.csv) Z1-2, Z5-18
+[^Q0306]: [Q0306](sources.csv) Z1-7, Z10-20
+[^Q0438]: [Q0438](sources.csv) Z10-22
+[^Q0745]: [Q0745](sources.csv) Z10-23
+[^Q0987]: [Q0987](sources.csv) Z10-23
+[^Q1056]: [Q1056](sources.csv) Z10-23
+[^Q1362]: [Q1362](sources.csv) Z10-23
+[^Q2775]: [Q2775](sources.csv) Z10-24
+[^Q3267]: [Q3267](sources.csv) Z10-24
+[^Q3474]: [Q3474](sources.csv) Z10-24
+[^Q3926]: [Q3926](sources.csv) Z10-24
+[^Q4342]: [Q4342](sources.csv) Z10-23
+[^Q5191]: [Q5191](sources.csv) Z29-32

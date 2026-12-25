@@ -331,7 +331,7 @@ Later lists explicitly exclude *Nichts*, *Elektrosturm*, *Ionensturm*,
   a common base target. See [survey by Kampfbasis](base-deployment.md).
   Reported resident limits change from the
   ambiguous “10-20000” to 10,000–50,000. Extra platforms are hearsay.
-  The *Asteroidengürtel* feature is distinct.[^Q2520][^Q2735][^Q2868][^Q3341][^Q4184][^Q5083][^Q5243]
+  The [Asteroidengürtel and its mines](production-buildings.md#which-asteroid-supplied-iron) are a separate feature.[^Q2520][^Q2735][^Q2868][^Q3341][^Q4184][^Q5083][^Q5243]
 - **Nichts.** The dedicated account denies colonisation even in its
   short form. Later text allows stationing a *Kampfbasis* there.
   Base access is insufficient evidence for colony access.[^Q0116][^Q0371][^Q1351][^Q2563][^Q3344][^Q5007][^Q5241]

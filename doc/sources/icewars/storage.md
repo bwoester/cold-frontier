@@ -105,6 +105,9 @@ income from upkeep, conversion and resident expenses. A displayed positive
 income need not even mean positive net flow. Compare the
 [display warnings across revisions](production-display.md).[^Q3234]
 
+See [what counted as a resource](resource-quantities.md) for the difference
+between available, reserved and protected goods.
+
 ## Which limit?
 
 [Kolonisation](colony-ships.md#what-could-the-colony-use) assigns a new colony **5,000 each** for Wasser, Eis,

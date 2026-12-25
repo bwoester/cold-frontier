@@ -11,6 +11,9 @@ sources:
   - id: Q3882
     resource: sources.csv
     x-cf-aspects: [buildings, mechanics, resources, research]
+  - id: Q3936
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
   - id: Q2999
     resource: sources.csv
     x-cf-aspects: [buildings, mechanics]
@@ -121,7 +124,7 @@ make steel a poor test of overflow.[^Q3333]
   lists no research for the small works. A dash alone cannot establish
   unrestricted availability in every round.[^Q3882] *Eisenmine* and
   *Stahlwerk* have generic definitions by function, extracting iron
-  and converting iron to steel respectively.[^Q2999][^Q3263]
+  and converting iron to steel respectively.[^Q2999][^Q3936][^Q3263]
   *Forschung* also describes a generic chain from mine to works to
   Forschungslabor.[^Q4103]
 
@@ -140,6 +143,7 @@ For the separate question of shortening the three hours see
 [^Q2894]: [Q2894](sources.csv) Z1-17
 [^Q3254]: [Q3254](sources.csv) Z1
 [^Q3882]: [Q3882](sources.csv) Z2-4, Z25-27, Z34-35
+[^Q3936]: [Q3936](sources.csv) Z1
 [^Q2999]: [Q2999](sources.csv) Z1
 [^Q3263]: [Q3263](sources.csv) Z1
 [^Q3978]: [Q3978](sources.csv) Z1-8

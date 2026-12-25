@@ -6,6 +6,7 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Could you keep it for later? Compare [Ressourcen, cargo, money, research and time](resource-quantities.md).
 - Did a full store stop mining even when the display kept counting? Start with [Lager and colony updates](storage.md).
 - Could an unattended remote base damage a planet? Check [Robotermining and the daily calculation](robot-mining.md).
 - How can a planet have less ice than the minimum? Compare [Eisabbau, Eisdichte and local bonuses](ice-extraction.md).
@@ -86,7 +87,8 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [alliance contributions](https://github.com/bwoester/cold-frontier/issues/228),
 [diplomacy and war](https://github.com/bwoester/cold-frontier/issues/230),
 [NPCs and blockades](https://github.com/bwoester/cold-frontier/issues/232)
-and the [first review by outstanding source identity](https://github.com/bwoester/cold-frontier/issues/234).
+[the first eight outstanding groups](https://github.com/bwoester/cold-frontier/issues/234)
+and [all Ressourcen variants](https://github.com/bwoester/cold-frontier/issues/236).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

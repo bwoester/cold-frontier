@@ -56,6 +56,9 @@ sources:
   - id: Q5197
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3089
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Produktionsübersicht and Fallen
 
@@ -66,6 +69,12 @@ expenses for buildings, conversion and residents. Its population section
 calls attention to housing limits and planet size. A positive income
 line can coexist with a deficit and a displayed rate can persist
 through a complete stoppage.[^Q1691][^Q3234][^Q3114]
+
+*Statistiken/Ressourcen* describes account statistics for iron made
+and water used. A running total of water consumed could increase even
+with unchanged holdings if production replaces every unit. The entry
+gives no reset window or way to distinguish potential output from
+[goods actually stored](resource-quantities.md).[^Q3089]
 
 ## Warnings a player could see
 
@@ -134,3 +143,4 @@ or delay until recovery.[^Q3114][^Q3163][^Q3520][^Q4122][^Q4886][^Q5197]
 [^Q4122]: [Q4122](sources.csv) Z2-7
 [^Q4886]: [Q4886](sources.csv) Z2-7
 [^Q5197]: [Q5197](sources.csv) Z2-7
+[^Q3089]: [Q3089](sources.csv) Z1-3
