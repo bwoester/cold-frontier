@@ -6,6 +6,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Did [HP name a planet or a person](player-shorthand.md)? Could [Def](player-shorthand.md#was-the-planet-defended) mean an empty position?
+- Where did a [community nickname](wiki-navigation.md#where-did-the-player-action-appear) lead? Did [indirect ties](diplomacy.md#did-an-ally-of-an-ally-owe-military-aid) bind an alliance?
 - What did [Timeline](events.md#what-did-timeline-record) record? Could a [sitter](account-access.md#what-could-a-sitter-do-with-a-request) see it or act on a request?
 - Did [sixty pages](ship-roles.md#did-sixty-pages-mean-sixty-playable-ships) mean sixty playable ships?
 - Did [Spielkonzepte](wiki-navigation.md#could-the-player-act-from-spielkonzepte) describe commands or point to articles?

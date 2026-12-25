@@ -542,6 +542,9 @@ sources:
   - id: Q2392
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3370
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -898,7 +901,26 @@ wordplay referring back to that universe. The claim of special
 powers is part of the joke. There is no evidence here of a player
 rank, an access check or an executable action. The same text and
 structure span two revision numbers in Q4445 and Q4752. Q4811 is
-a Runde XII capture of an earlier edit.[^Q1215][^Q2449][^Q3751][^Q4461][^Q4861][^Q2605][^Q3503][^Q4445][^Q4752][^Q4811][^Q4916][^Q5157][^Q5226]
+a Runde XII capture of an earlier edit.[^Q1215][^Q2605][^Q3503][^Q4445][^Q4752][^Q4811][^Q4916][^Q5157][^Q5226]
+
+## Where did the player action appear?
+
+The one-line definition in Q2449 explains a community nickname.
+It links once to the personal reference and twice to *Universum*.
+Q3751 preserves that reading across a revision change. The shorter
+article paths in Q4461 and the language wrapper in Q4861 preserve
+both target titles. The personal reference can link back to the
+definition. Following that circle adds no independent support for
+a special power.[^Q2449][^Q3751][^Q4461][^Q4861][^Q3503]
+
+Follow *Universum* instead. Q1215 describes opening the local system,
+seeing planet types and owners and moving the view one system at a
+time. It gives five systems of initial sight each way. Q3370 still
+describes the controls but gives only a qualitative starting range
+and mentions research as well as buildings. The later article also
+describes a barrier to travel. Seeing a system and reaching it are
+separate questions. Compare [scouting](scouting.md), [travel](site-changes.md#looking-across-galaxies)
+and [other ambiguous terms](player-shorthand.md).[^Q1215][^Q3370]
 
 [^Q0007]: [Q0007](sources.csv) Z1-4, Z11-21, Z32-40, L56, L63-65, L84, L115
 [^Q0061]: [Q0061](sources.csv) Z2-8
@@ -1052,11 +1074,11 @@ a Runde XII capture of an earlier edit.[^Q1215][^Q2449][^Q3751][^Q4461][^Q4861][
 [^Q4811]: [Q4811](sources.csv) Z1-4, L54-57
 [^Q4916]: [Q4916](sources.csv) Z1-4, L46-48, L58-61
 [^Q5157]: [Q5157](sources.csv) Z1-4, L43-46
-[^Q1215]: [Q1215](sources.csv) Z1-2
-[^Q2449]: [Q2449](sources.csv) Z1
-[^Q3751]: [Q3751](sources.csv) Z1
-[^Q4461]: [Q4461](sources.csv) Z1
-[^Q4861]: [Q4861](sources.csv) Z1
+[^Q1215]: [Q1215](sources.csv) Z1-16
+[^Q2449]: [Q2449](sources.csv) Z1, L58
+[^Q3751]: [Q3751](sources.csv) Z1, L76
+[^Q4461]: [Q4461](sources.csv) Z1, L76
+[^Q4861]: [Q4861](sources.csv) Z1, L53
 [^Q0056]: [Q0056](sources.csv) Z1-10, L34-43
 [^Q0176]: [Q0176](sources.csv) Z1-10, L35-44
 [^Q0575]: [Q0575](sources.csv) Z1-10, L35-44
@@ -1080,3 +1102,4 @@ a Runde XII capture of an earlier edit.[^Q1215][^Q2449][^Q3751][^Q4461][^Q4861][
 [^Q5252]: [Q5252](sources.csv) Z103-105
 [^Q0729]: [Q0729](sources.csv) Z1
 [^Q2392]: [Q2392](sources.csv) Z1
+[^Q3370]: [Q3370](sources.csv) Z1-12, Z21-32

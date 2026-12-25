@@ -1,0 +1,188 @@
+---
+type: historical-mechanic
+title: Abkürzungsfimmel and the meaning of player reports
+sources:
+  - id: Q2372
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2686
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2407
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2709
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1995
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3286
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4312
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1131
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3147
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2204
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3102
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1188
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2631
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1890
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2098
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3223
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2611
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1957
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2670
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3785
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3492
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2482
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2339
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Abkürzungsfimmel and the meaning of player reports
+
+**Where did the proceeds of a ship sale go?** Two reports put them
+on the seller's *HP*, even when the offer came from another planet.
+The glossary gives *HP* two meanings. The comparison between planets
+favours *Hauptplanet*. There is no indication here that the alliance
+founder received the money. Whether payment follows a move of the
+headquarters between offer and sale remains open.[^Q3286][^Q4312][^Q2686]
+
+## What could the reader look up?
+
+The December 2006 *Abkürzungsfimmel* page is an index. It links
+*HP* without expanding it, gives two spellings for a colony centre
+and pairs a plural caption with the singular lab link. The December
+2007 edit groups expressions by topic and cautions that capitalisation
+varies. Its search tip concerns the browser. Names under buildings,
+ships and resources give no construction costs, availability dates or
+storage rules.[^Q2372][^Q2686]
+
+The *HP* destination illustrates why the version matters. The first
+capture on 24 April 2007 identifies the first planet, shown at
+login. A colony can take its place through *Hauptquartier*. The
+building article adds a research condition. The *HP* edit of
+19 November 2007 adds *Hasenpriester*, but its first surviving
+capture is 31 December. The glossary already names both in the
+15 December capture. A lookup limited to captures on hand then
+would miss one meaning.[^Q2407][^Q1995][^Q2709][^Q2686]
+
+For a planet, check [colonisation](colonisation.md#who-can-found-another-world)
+and [sale proceeds](alliance-treasury.md#which-credits-might-be-assessed).
+For an actor, check [alliance authority](alliance-rights.md#who-could-do-what).
+The glossary calls an *HC* a member of the leadership. The alliance
+article distinguishes HP, HC and iHC and describes an internal
+leader whose status is hidden in the universe view. *FC* names
+someone handling a wartime fleet. A chronicle also uses that label.
+Neither the term nor the anecdote grants an alliance rank or command
+over someone else's fleet.[^Q2686][^Q1131][^Q3147]
+
+## Was the planet defended?
+
+Consider a player reporting *Def*. The glossary allows the position,
+its equipment or a successful defence. The verb *deffen* describes
+defending a planet. Those claims require different evidence.[^Q2686]
+
+1. **Space.** One planetary or orbital expansion level is reported to
+   provide ten places of the corresponding kind. Empty places establish
+   no firepower. Check the [systems installed](defence.md#where-could-weapons-go)
+   and the research needed for them.[^Q2631][^Q1188]
+2. **Intervention.** *Deffen* describes intercepting a hostile fleet by
+   stationing a defending force. The writer suggests timing the arrival
+   close to the attack. This is tactical advice. It establishes neither
+   an exact acceptance window nor automatic aid through a
+   [defence pact](diplomacy.md#did-an-ally-of-an-ally-owe-military-aid).[^Q1890]
+3. **Outcome.** The glossary gives *KB* as both *Kampfbasis* and
+   *Kampfbericht*, reversing the order in its second occurrence.
+   The archived base link reaches a ship list via a redirect. A battle
+   report goes to both sides and summarises the result. A reference to
+   a base or a [message folder](message-folders.md) cannot identify
+   the winner.[^Q2686][^Q2204][^Q3102][^Q2339]
+
+## Which other distinctions change the reading?
+
+- **Message or context.** *IGM* can mean an in-game message, but it can
+  also qualify a name as the one used in play. The letters alone do
+  not establish that anyone sent or received a message.[^Q2686]
+- **Route or destination.** *SG* can refer to *Stargate* or
+  *Sondergalaxie*. The route account charges Credits and excludes
+  probes even among ships capable of intersystem travel. It warns
+  that its coordinate list is stale. The galaxy article discusses
+  where players can start. Compare [routes and starting areas](site-changes.md#looking-across-galaxies).[^Q2686][^Q2098][^Q3223]
+- **Stored time or queue terms.** *IKEA* usually means the apprentice
+  in this glossary, occasionally the master. In the linked genetics
+  account the apprentice restricts spending to extraction facilities,
+  the master permits all buildings and the choices exclude each other.
+  A separate option removes queue penalties. Check [the actual choice](construction-minutes.md#how-the-two-ikea-choices-changed)
+  before estimating a finish time.[^Q2686][^Q2611]
+- **Name or quantity.** The glossary identifies X12 as a carrier.
+  Its card distinguishes embarked fighters or bombers from probes.
+  Similarly the entry for *W4A* points to *VV4A*. Alternate spellings
+  alone give no new resource. The glossary distinguishes research
+  points from free research points and lists population under resources.
+  Consult [the relevant quantities](resource-quantities.md) separately.[^Q2686][^Q1957][^Q2670]
+- **Conduct or nickname.** *Pushen* can describe help for a late
+  entrant or continuing supply to a specialist. *Biobot* describes
+  a deliberately short-lived feeder account and is expressly censured.
+  Follow [account control](account-access.md#what-did-logout-change)
+  before inferring a violation from a shipment. The [ranking insult](highscore.md),
+  greetings and informal play styles do not assign permissions. The
+  [pact nickname](diplomacy.md#did-an-ally-of-an-ally-owe-military-aid)
+  also changed meaning.[^Q2686][^Q3785][^Q3492][^Q2482]
+
+[^Q2372]: [Q2372](sources.csv) Z1-24, L58-81
+[^Q2686]: [Q2686](sources.csv) Z1-4, Z13-32, Z42, Z64, Z72-78, Z80, Z88-92, Z98-110, Z114-119, Z125, Z128-129, Z132-133, L64-74, L104-105, L135-141, L168-175, L180, L191-199
+[^Q2407]: [Q2407](sources.csv) Z1
+[^Q2709]: [Q2709](sources.csv) Z1-2
+[^Q1995]: [Q1995](sources.csv) Z1-4
+[^Q3286]: [Q3286](sources.csv) Z4
+[^Q4312]: [Q4312](sources.csv) Z8
+[^Q1131]: [Q1131](sources.csv) Z50-58
+[^Q3147]: [Q3147](sources.csv) Z24
+[^Q2204]: [Q2204](sources.csv) Z54-58
+[^Q3102]: [Q3102](sources.csv) Z1
+[^Q1188]: [Q1188](sources.csv) Z1-8
+[^Q2631]: [Q2631](sources.csv) Z1-9
+[^Q1890]: [Q1890](sources.csv) Z1-9
+[^Q2098]: [Q2098](sources.csv) Z66-72
+[^Q3223]: [Q3223](sources.csv) Z1-3
+[^Q2611]: [Q2611](sources.csv) Z26-35
+[^Q1957]: [Q1957](sources.csv) Z2-3, Z15
+[^Q2670]: [Q2670](sources.csv) Z50-56, Z96-97, Z109-112
+[^Q3785]: [Q3785](sources.csv) Z1
+[^Q3492]: [Q3492](sources.csv) Z15
+[^Q2482]: [Q2482](sources.csv) Z1-8
+[^Q2339]: [Q2339](sources.csv) Z12-13

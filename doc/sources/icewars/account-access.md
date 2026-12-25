@@ -506,6 +506,9 @@ sources:
   - id: Q2675
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2482
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Account access, sitter activity and disappearance
 
@@ -582,7 +585,7 @@ The menus neither document the defaults nor grant access.[^Q0002][^Q0053][^Q0201
 | Test                                            | Reported observation                                                                                                                                  | Limit                                                                                                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Inspect *5 letzte Logins* or *15 letzte Logins* | Both describe times with sitter entries marked separately.[^Q2367][^Q5108]                                                                            | Labels differ. Neither proves retention duration, a unique human identity or what the user did.                                              |
-| Use *Full-Login*                                | The ordinary login has full rights. The rule limits a player to one such account.[^Q3177][^Q3861][^Q4058][^Q4360][^Q5076]                             | The *Multi* examples distinguish a switch from continuing both accounts. A switch back has its own 14-day rule.[^Q4059]                      |
+| Use *Full-Login*                                | The ordinary login has full rights. The rule limits a player to one such account.[^Q3177][^Q3861][^Q4058][^Q4360][^Q5076]                             | *Multi* rules out a return in one edit and allows it after 14 days in later ones.[^Q2482][^Q3354][^Q4059]                                    |
 | Use *Sitter-Login*                              | The dedicated mode can be used across many accounts. Examples exclude reading messages and selecting *Herrscherinfo*.[^Q2725][^Q4054][^Q4347][^Q5075] | The owner can restrict even entry. A login does not confer every action.[^Q5109]                                                             |
 | Permit fleet dispatch                           | The guide allows sending to the owner's other planets or bases and bars foreign destinations. Recall is a separate permission.[^Q5109]                | Compare [fleet delegation](fleet-control.md). Trade permissions also appear. A universal ban on all economic interaction would be too broad. |
 
@@ -684,14 +687,20 @@ for the game. Both *IceWars* and *Icewars* lead there. In Q3686
 distinguish sitter entry. Shorter paths and later layouts preserve
 the same switch.[^Q3527][^Q2769][^Q3155][^Q3464][^Q3362][^Q4269][^Q4887][^Q3686][^Q1380][^Q3643][^Q4110][^Q4900][^Q5210]
 
-**Who may switch?** The *Account* definition ties a player's round
-identity to registration and activation. Its warning about multiple
-accounts needs the distinction in *Multi*. Continuing to use both
-with full login is prohibited. Switching away from one entirely is
-allowed according to Q4059, with a 14-day wait to switch
-back and a risk of suspension for repeated switches. This concerns
-which accounts one plays. Logging out alone cannot satisfy that
-condition.[^Q3173][^Q3454][^Q4256][^Q5068][^Q4059]
+**Whose accounts?** *Account* ties a player's round identity to
+registration and activation. The [glossary](player-shorthand.md)
+calls a disposable account created to help another a violation.
+It also uses *Pushen* for supply in general. Receiving resources
+or ships alone cannot demonstrate that the recipient runs both
+accounts. A logout alone cannot establish a lasting switch.[^Q3173][^Q3454][^Q4256][^Q5068][^Q2686][^Q2482]
+
+**Could the player switch back?** The November 2006 *Multi* edit
+allows a complete switch on condition that the player never returns.
+The January 2008 edit and revision 11603 allow a return after 14 days
+if play on the intervening account stops. Repeated switches risk
+suspension. These are different accounts of the rule. The dates do
+not establish when enforcement changed. All three distinguish a
+*Sitter-Login* from continuing to play two accounts in full.[^Q2482][^Q3354][^Q4059]
 
 **Delegation.** *Sitter* describes taking turns by time of day and
 alliance members checking on one another. The separate entry mode
@@ -811,7 +820,7 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q4082]: [Q4082](sources.csv) Z1-3
 [^Q4088]: [Q4088](sources.csv) Z1-3
 [^Q2693]: [Q2693](sources.csv) Z1-6
-[^Q2686]: [Q2686](sources.csv) Z115
+[^Q2686]: [Q2686](sources.csv) Z114-115, Z128-129
 [^Q4787]: [Q4787](sources.csv) Z255
 [^Q0002]: [Q0002](sources.csv) Z1-8
 [^Q0053]: [Q0053](sources.csv) Z1-11
@@ -851,7 +860,7 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q4915]: [Q4915](sources.csv) Z1-17
 [^Q5222]: [Q5222](sources.csv) Z1-17, L47
 [^Q3125]: [Q3125](sources.csv) Z15-20
-[^Q3354]: [Q3354](sources.csv) Z18-20
+[^Q3354]: [Q3354](sources.csv) Z8-11, Z18-20
 [^Q3180]: [Q3180](sources.csv) Z1-10, L58-69
 [^Q5195]: [Q5195](sources.csv) Z1-11, L42-54
 [^Q0055]: [Q0055](sources.csv) Z1-7
@@ -942,3 +951,4 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q5193]: [Q5193](sources.csv) Z27-28
 [^Q0148]: [Q0148](sources.csv) Z3-10, Z13-18, Z23-30
 [^Q2675]: [Q2675](sources.csv) Z1-3
+[^Q2482]: [Q2482](sources.csv) Z1-8, Z16

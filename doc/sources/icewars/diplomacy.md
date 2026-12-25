@@ -146,6 +146,9 @@ sources:
   - id: Q3147
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2686
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Diplomatie, Nichtangriffspakt and Verteidigungsbündnis
 
@@ -156,6 +159,24 @@ The two short articles call these the only in-game effects. That
 is strong evidence about the displays. A separate [scan shortcut](diplomatic-reports.md)
 could also use the relationship. No attempted attack under a named
 NAP or compulsory dispatch under a VB is recorded here.[^Q3199][^Q4964][^Q3203][^Q2387][^Q2953]
+
+## Did an ally of an ally owe military aid?
+
+The December 2007 *Abkürzungsfimmel* entry recalls *Suppe* or
+*Linsensuppe* as a description of indirect ties linking almost all
+alliances in **Alpha 0.4**, including the strongest. The writer also
+reports a later, often disparaging use for smaller and mid-sized
+alliances, especially those with many VBs. This is testimony about
+language. The linked chronicle has no reviewable reading here. We
+cannot reconstruct the network or date the change of usage.[^Q2686]
+
+Suppose A has a VB with B, and B has one with C. The pact article
+describes an alliance entry and a colour. The beginner guide advises
+looking for partners close enough to help. The [defence example](player-shorthand.md#was-the-planet-defended)
+illustrates a player stationing a fleet. None establishes a pact between
+A and C, protection inherited through B or an automatic response.
+Look for a third alliance's status display and orders before and
+after a second agreement.[^Q3203][^Q0199][^Q1890][^Q2686]
 
 ## From contact to a proposal
 
@@ -288,3 +309,4 @@ or Wing.[^Q3103][^Q3147]
 [^Q4311]: [Q4311](sources.csv) Z18-24
 [^Q3103]: [Q3103](sources.csv) Z15
 [^Q3147]: [Q3147](sources.csv) Z27-30
+[^Q2686]: [Q2686](sources.csv) Z133, L199
