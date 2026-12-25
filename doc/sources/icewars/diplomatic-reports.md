@@ -89,6 +89,18 @@ sources:
   - id: Q3868
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2947
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1019
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2344
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2455
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Kriegsübersicht, news and diplomatic visibility
 
@@ -135,6 +147,32 @@ assigns treaty notices to a specific filter or retention class. The
 fleet overview lists one's own flights and stationed forces. The
 combat report reaches both sides after battle. Neither supplies a
 timestamp for an agreement.[^Q5201][^Q2758][^Q5080][^Q4987]
+
+## Who could publish a newspaper?
+
+The April 2007 *Zeitung* entry lists PILZ (Faust), *heul! tob!
+fuchtel!* (Phoenix) and Prawda (KGB) as active. Its author describes
+an entertaining alternative to following politics in the forum and
+warns that allegiance can colour each issue. The three publication
+links point outside the collection. *Eine Zeitung erstellen* has no
+matching register entry. No creation procedure, cost, publishing right
+or distribution guarantee follows from this directory.[^Q2947]
+
+Attributions vary with the account. The Alpha 0.385 chronicle links
+PILZ to Smurf propaganda. The Alpha 0.42 retrospective names PILZ,
+Dunwyn Post and UnFassBar and reports that **some** papers reached
+*IW-News*. It also comments on alliances, fighting and role-play
+even in replies to probes. No automatic reply or publication rule
+is described. The Alpha 0.1337 chronicle associates PILZ with TsN
+and describes Phoenix activity. A paper's name alone cannot identify
+its backers across rounds.[^Q1019][^Q2344][^Q2455]
+
+The reader action belongs to *IW-News*. A player subscribes and the
+writer describes delivery on publication. Compare the later report
+of an absent menu when no papers were active. An old directory could
+therefore coexist with no current option to subscribe. Neither the
+eight-day alliance history nor the delivery story gives a retention
+period for newspapers or a transport time.[^Q1064][^Q1172][^Q2960][^Q4980][^Q4689]
 
 ## What did a missing command mean?
 
@@ -206,3 +244,7 @@ see [war declarations and peace](war-declarations.md).
 [^Q4945]: [Q4945](sources.csv) Z28
 [^Q5020]: [Q5020](sources.csv) Z20-32
 [^Q3868]: [Q3868](sources.csv) Z19-31
+[^Q2947]: [Q2947](sources.csv) Z1-10
+[^Q1019]: [Q1019](sources.csv) Z4-5
+[^Q2344]: [Q2344](sources.csv) Z1-7, Z8-15
+[^Q2455]: [Q2455](sources.csv) Z10

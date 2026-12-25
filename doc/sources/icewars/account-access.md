@@ -242,6 +242,39 @@ sources:
   - id: Q5195
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0055
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0187
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1026
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0318
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0435
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0632
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1380
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2703
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2729
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3366
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3643
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Account access, sitter activity and disappearance
 
@@ -304,6 +337,27 @@ The menus neither document the defaults nor grant access.[^Q0002][^Q0053][^Q0201
 | Use *Full-Login*                                | The ordinary login has full rights. The rule limits a player to one such account.[^Q3177][^Q3861][^Q4058][^Q4360][^Q5076]                             | The *Multi* examples distinguish a switch from continuing both accounts. A switch back has its own 14-day rule.[^Q4059]                      |
 | Use *Sitter-Login*                              | The dedicated mode can be used across many accounts. Examples exclude reading messages and selecting *Herrscherinfo*.[^Q2725][^Q4054][^Q4347][^Q5075] | The owner can restrict even entry. A login does not confer every action.[^Q5109]                                                             |
 | Permit fleet dispatch                           | The guide allows sending to the owner's other planets or bases and bars foreign destinations. Recall is a separate permission.[^Q5109]                | Compare [fleet delegation](fleet-control.md). Trade permissions also appear. A universal ban on all economic interaction would be too broad. |
+
+## What did a bookmark change?
+
+A player could enter through a saved link. The short *Kleine Hilfen*
+description distinguishes server skin, sitter entry and four language
+or rendering choices (*denglisch*, *Moep* and two leetspeak variants).
+Two subsequent lists reduce this to a pointer. The December 2004 and
+January 2005 target articles add skin versions and text-only display,
+with later notes about changing network addresses. They distinguish
+a sitter-specific credential format and describe a mismatch as a failed
+login. A failed attempt supplies no evidence of activity inside the
+account.[^Q0055][^Q0187][^Q1026][^Q0318][^Q0435][^Q0632]
+
+The 2006 text makes skin selection conditional on server styling.
+It describes a fallback when a distinct sitter password is unset.
+The later layouts and *Direktlogin* keep that claim, list text-only
+and standard skins and leave a fragment where language choices used
+to appear. Their omission cannot date removal. Address workarounds
+and link shortening are historical advice. None establishes a new
+permission. A player using the [generator under Tools](player-help.md)
+would still need the right mode and the owner's permission.[^Q1380][^Q2703][^Q2729][^Q3366][^Q3643][^Q5075][^Q5109]
 
 ## Did a sitter keep an account alive?
 
@@ -424,3 +478,14 @@ already dispatched fleets.[^Q0183][^Q0562][^Q1001][^Q1144][^Q2635][^Q3171][^Q318
 [^Q3354]: [Q3354](sources.csv) Z18-20
 [^Q3180]: [Q3180](sources.csv) Z4-10, L63
 [^Q5195]: [Q5195](sources.csv) Z4-11
+[^Q0055]: [Q0055](sources.csv) Z1-7
+[^Q0187]: [Q0187](sources.csv) Z1
+[^Q1026]: [Q1026](sources.csv) Z1
+[^Q0318]: [Q0318](sources.csv) Z1-10, Z13-22
+[^Q0435]: [Q0435](sources.csv) Z1-12, Z15-25
+[^Q0632]: [Q0632](sources.csv) Z1-12, Z15-25
+[^Q1380]: [Q1380](sources.csv) Z1-20, Z23-39
+[^Q2703]: [Q2703](sources.csv) Z1-20, Z23-39
+[^Q2729]: [Q2729](sources.csv) Z1-20, Z23-39
+[^Q3366]: [Q3366](sources.csv) Z1-20, Z23-39
+[^Q3643]: [Q3643](sources.csv) Z1-20, Z23-39

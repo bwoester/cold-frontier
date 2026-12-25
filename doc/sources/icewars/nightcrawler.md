@@ -89,6 +89,9 @@ intergalactic journey time. *Verbrauch* lists 10 Chemie and 5 Energie.
 The linked [fuel discussion](flight.md) varies consumption with travel
 conditions. No per-trip debit follows from the two entries alone.[^Q3661][^Q3722][^Q3422][^Q3638][^Q3426]
 
+For the contrasting fighter, compare [Manta research, paint and carrier
+limits](manta.md) with the dated ship cards.
+
 ## What did a player build?
 
 The June 2007 edit leaves *Evolutionsstufe* as a dash. The February
