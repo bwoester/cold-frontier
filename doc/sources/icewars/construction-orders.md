@@ -188,6 +188,15 @@ sources:
   - id: Q4455
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q5037
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2505
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2651
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Bauen and the Bauschleife
 
@@ -307,6 +316,32 @@ An initially unexplained demolition permission is later called inert.
 The later list separates multiple entries, all-planet orders and changing
 minute use. Permission to act cannot settle which orders qualify.[^Q2687][^Q0148][^Q2908]
 
+## Could the sitter undo the second order?
+
+A *Fleeter* guide describes hiding resource buildings once outside
+supplies arrive to keep sitters from building them. Hiding entries
+could shape a sitter's choices. The report gives no evidence that
+this withdrew permission or removed existing work.[^Q5037][^Q0090]
+
+Suppose A is running and a sitter has already added B. Now the owner
+withdraws the right to start buildings. Separate three questions.
+
+1. **Another request.** The [permission lists](account-access.md#which-rights-could-change-independently)
+   give the owner control over starts and, later, multiple entries.
+   They leave open when an existing session began enforcing a change.[^Q0148][^Q2908]
+2. **Advancing B.** The queue describes successive work. A production
+   guide even accounts for a mine finishing while nobody is present.
+   A sitter login can trigger a resource update, generally local to
+   the planet, with an overview covering all colonies. Neither example
+   says whether promotion required a fresh check. Survival, removal and repayment
+   after revocation remain unknown.[^Q5225][^Q2505][^Q2651]
+3. **Explicit cancellation.** Permission to cancel active construction
+   is separate. Its coverage of a waiting job is unclear. Even for a
+   player allowed to cancel, the [older and later accounts](#which-cancellation-account-applies)
+   disagree on removing B while A runs. Loss and possible recycling
+   concern a successful cancellation. They supply no settlement rule
+   for a change of rights.[^Q0148][^Q2908][^Q1080][^Q5225]
+
 [Building prerequisites](building-unlocks.md) · [Queue upgrades](construction-modifiers.md) · [Historical questions](README.md)
 
 [^Q1022]: [Q1022](sources.csv) Z2-11, Z14-24, Z27-45, L34-40
@@ -371,3 +406,6 @@ minute use. Permission to act cannot settle which orders qualify.[^Q2687][^Q0148
 [^Q4881]: [Q4881](sources.csv) Z16
 [^Q4449]: [Q4449](sources.csv) Z17
 [^Q4455]: [Q4455](sources.csv) Z23
+[^Q5037]: [Q5037](sources.csv) Z10-14
+[^Q2505]: [Q2505](sources.csv) Z15-16
+[^Q2651]: [Q2651](sources.csv) Z15-16
