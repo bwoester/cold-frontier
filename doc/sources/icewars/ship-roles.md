@@ -275,6 +275,51 @@ sources:
   - id: Q4788
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1764
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2167
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2262
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2747
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2811
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3420
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3632
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4951
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0243
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3635
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3712
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3736
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1806
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3665
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3402
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Raumschiffsdaten and ship roles
 
@@ -447,6 +492,81 @@ still targets an upper-case initial. In both cases the destination
 article survives. Check the cost cells directly before treating a
 missing section match as missing data.[^Q2451][^Q3969][^Q4929][^Q2379][^Q3708][^Q4788]
 
+## Did sixty pages mean sixty playable ships?
+
+**No.** *Kategorie:Raumschifftypen* introduces a selection of types
+present in the game. Its last capture counts 14 subcategories and
+60 pages. The latter include *Raumschiffsdaten* itself and
+*Schiffübersicht*, which counts ships at home, flying and stationed.
+The two tables arrange links alphabetically. No row assigns a type
+to a particular yard, player or round.[^Q4951][^Q0243]
+
+### How did membership change?
+
+All eleven captures carry revision 5843 with a May 2005 edit.
+The displayed memberships vary even within January 2007. Read the
+following as changes in the archived directory. The numbers count
+subcategories and pages separately.
+
+| Capture               | Subcategories | Pages | What changed in the directory                                                              |
+| --------------------- | ------------- | ----- | ------------------------------------------------------------------------------------------ |
+| Jan 2007              | 12            | 42    | Includes Downbringer, KlS-01 and Raumschiffsdaten.[^Q1764]                                 |
+| Jan 2007              | 12            | 44    | Adds Nepomuk and Nova.[^Q2167]                                                             |
+| Jan 2007              | 12            | 46    | Adds Flughund and Seepferdchen.[^Q2262]                                                    |
+| Jan 2008              | 12            | 51    | Eight titles in and three out. Zerstörer now occurs as both subcategory and page.[^Q2747]  |
+| Mar 2008              | 13            | 53    | Adds Adminschiffe, Rosa-Plüschhasen-Spezialschiff and TAG Vario Kreuzer.[^Q2811]           |
+| Dec 2008 and Apr 2009 | 14            | 59    | Adds Tarnschiffe and seven pages. Zerstörer remains only as a subcategory.[^Q3420][^Q3632] |
+| Nov 2013              | 14            | 60    | Adds Settlers Delight.[^Q4951]                                                             |
+
+In the January 2008 change, *Gorgol 9*, *Kamel Z-98* and *KISS-01*
+appear where earlier lists had *Gorgol*, *Kamel* and *KlS-01*.[^Q2262][^Q2747][^Q2420]
+Only the colony ship has the later redirect evidence discussed
+[below](#why-look-outside-the-transport-lists). The direct KISS-01
+card and a capture via KlSS-01 share revision 10909.[^Q3402][^Q3806]
+
+Crawler, Gargoil, Gatling and Kampfbasis Gamma also enter. Counting
+eight new ships would turn changed labels and a class name into new
+units.[^Q2262][^Q2747]
+
+The two 59-page layouts differ in the encoding of parentheses in
+the two colony ship links. Both add the two *Artefaktsammelbasen*,
+Nimbus BP-1729, Quasal, Robominer V1, Schiffübersicht and Tempest
+relative to March 2008. *Kategorie:Spezialschiffe* also groups the bases
+with Robominer V1. The miner is a ship that sets up a base. The
+grouping alone says nothing about deployment.[^Q2811][^Q3420][^Q3632][^Q3635][^Q1899]
+
+The January 2007 *Dreadnoughts* category contains Zeus alone.
+The May 2009 *Kriegsschiffe* capture includes Nimbus BP-1729, Quasal
+and Tempest, all three also in the broader directory. These pages
+answer different questions at different dates. The [speed rows](#what-survives-without-a-ship-card)
+survive independently of the missing ship articles.[^Q1806][^Q3665][^Q3420][^Q3632][^Q3422]
+
+### Which evidence would change the answer?
+
+- **An ability.** The *Tarnschiffe* category captured on 16 May 2009
+  lists Crawler, Mule, Nepomuk and Nightcrawler. That is a week after
+  the reported start of Runde 9. The July 2009 *Tarnen* edit explicitly
+  dates Crawler's loss of cloak to that restart and lists six ships,
+  including Widowmaker, Eraser and Silent Sorrow, all absent from the
+  four. The roster therefore gives neither a complete test for cloak
+  nor a date when it worked. Compare [reported use and the restart](#did-crawler-lose-its-cloak).[^Q3712][^Q5226][^Q5040][^Q4929]
+- **Implementation.** Downbringer persists through the last capture
+  despite its card saying it was unimplemented. Sirius XPi appears
+  in *Raumschiffsdaten* and has a similar disclaimer. It is absent
+  across the category captures. Neither presence nor absence settles
+  [player construction](#can-a-listed-ship-be-built).[^Q1764][^Q4951][^Q3759][^Q4855][^Q2907]
+- **Access.** The final addition has a card captured in May 2009.
+  *Settlers Delight* reportedly permits a single request through
+  *Imperiale Hilfe*, prohibits self-construction, lending and sale,
+  and still has a duration row. November 2013 is much too late to
+  date its first mention. See [transport and acquisition](transporters.md).[^Q3736][^Q4951]
+- **A round.** The Gatling stub questions continuity from Alpha 0.1337
+  to 0.696. The 0.696 chronicle reports combat use. These are different
+  questions. Neither establishes unchanged stats or availability in
+  Runde XII. The category captures jump from April 2009 to November
+  2013. A dated order, delivery or battle record identifying the actor
+  and craft would narrow that gap.[^Q2751][^Q3147][^Q3632][^Q4951][^Q5226]
+
 ## Can a listed ship be built?
 
 Downbringer enters the fighter list alongside Sirius X300 and disappears
@@ -541,7 +661,7 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q3359]: [Q3359](sources.csv) Z2-6, Z64, L74-82, L165
 [^Q3840]: [Q3840](sources.csv) Z2-6, Z64, L76-84, L167
 [^Q4375]: [Q4375](sources.csv) Z44-48, L84
-[^Q4855]: [Q4855](sources.csv) Z2-6, Z44-48, L53-61
+[^Q4855]: [Q4855](sources.csv) Z2-6, Z44-48, Z52, L53-61
 [^Q5172]: [Q5172](sources.csv) Z1-5, Z20-24, Z43-47, Z48-62, Z63-70, L42-51, L187
 [^Q0110]: [Q0110](sources.csv) Z2-5
 [^Q0128]: [Q0128](sources.csv) Z1-4
@@ -598,9 +718,9 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q4934]: [Q4934](sources.csv) Z8-11, Z20-23
 [^Q4972]: [Q4972](sources.csv) Z22
 [^Q4990]: [Q4990](sources.csv) Z8, Z27-36
-[^Q5040]: [Q5040](sources.csv) Z12-13
+[^Q5040]: [Q5040](sources.csv) Z12-20
 [^Q5117]: [Q5117](sources.csv) Z3, Z6, Z15
-[^Q5226]: [Q5226](sources.csv) Z6-8
+[^Q5226]: [Q5226](sources.csv) Z6-8, Z10
 [^Q3432]: [Q3432](sources.csv) Z3, Z8
 [^Q2527]: [Q2527](sources.csv) Z2-7, Z9-16, L58-61, L70-71, L87-121
 [^Q3969]: [Q3969](sources.csv) Z2-7, Z9-16, L76-79, L88-89, L105-139
@@ -613,3 +733,18 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q2379]: [Q2379](sources.csv) Z55, Z92, L120, L160
 [^Q3708]: [Q3708](sources.csv) Z57, Z96, L142, L185
 [^Q4788]: [Q4788](sources.csv) Z57, Z96, L115, L158
+[^Q1764]: [Q1764](sources.csv) Z1-4, Z26-28, Z37, Z52, Z68, L40-116
+[^Q2167]: [Q2167](sources.csv) Z1-3, Z27-28, Z64-66, L40-116
+[^Q2262]: [Q2262](sources.csv) Z1-3, Z27-28, Z42-44, Z51-54, Z75, L40-118
+[^Q2747]: [Q2747](sources.csv) Z1-3, Z26-28, Z35-38, Z45-47, Z54-60, Z104, L63-143
+[^Q2811]: [Q2811](sources.csv) Z1-6, Z28-30, Z79, Z96, Z108, L63-145
+[^Q3420]: [Q3420](sources.csv) Z1-3, Z25-35, Z59, Z77, Z82-88, Z105, L86-170
+[^Q3632]: [Q3632](sources.csv) Z1-3, Z25-35, Z59, Z77, Z82-88, Z105, L88-172
+[^Q4951]: [Q4951](sources.csv) Z1-6, Z25-32, Z41-47, Z52, Z78, Z83-92, Z107, Z115, L65-151
+[^Q0243]: [Q0243](sources.csv) Z1-2
+[^Q3635]: [Q3635](sources.csv) Z1-6, Z13-17
+[^Q3712]: [Q3712](sources.csv) Z1-9
+[^Q3736]: [Q3736](sources.csv) Z19-20
+[^Q1806]: [Q1806](sources.csv) Z1-4
+[^Q3665]: [Q3665](sources.csv) Z22-23, Z51, Z54, Z69
+[^Q3402]: [Q3402](sources.csv) Z2-3, Z8, Z22

@@ -110,6 +110,8 @@ The [Raumschiffsdaten review](https://github.com/bwoester/cold-frontier/issues/2
 
 The [menu, ship and message review](https://github.com/bwoester/cold-frontier/issues/254) follows [Spielkonzepte links](icewars/wiki-navigation.md#could-the-player-act-from-spielkonzepte), checks [Widowmaker and fleet visibility](icewars/ship-roles.md#could-a-defender-see-a-widowmaker) and compares [Outbox retention](icewars/message-folders.md#did-the-outbox-keep-every-sent-message) with [incoming reports](icewars/message-folders.md#who-received-which-report).
 
+The [history, delegation and ship category review](https://github.com/bwoester/cold-frontier/issues/256) distinguishes [Timeline milestones](icewars/events.md#what-did-timeline-record) from alerts, [sitter instructions](icewars/account-access.md#what-could-a-sitter-do-with-a-request) from permissions and [category membership](icewars/ship-roles.md#did-sixty-pages-mean-sixty-playable-ships) from player access.
+
 Use the [wiki title inventory](icewars-wiki.md) to select further articles from the private archive index. Its 699 title groups include the five titles below. Review status here applies only to the cited versions.
 
 Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The initial PDF review preceded HTML reconciliation. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.
