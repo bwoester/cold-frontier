@@ -59,6 +59,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Did a declaration disappear? Check [alliance news, ongoing wars and filtered actions](diplomatic-reports.md).
 - When could silence bind an alliance? Trace [Krieg, terms and peace](war-declarations.md).
 - Could transports leave an occupied site? Compare [Unbekannte Flotten and blockades](blockades.md).
+- Did pirates run neighbouring worlds? Test [Piraten and other non-player actors](non-player-actors.md).
+- Which reset separates the sightings from later reports? Read [Rundenlänge and the chronicles](round-history.md).
 - Could goods arrive without ships? Check [Massdriver launch and loss](massdriver.md).
 - Was a reported 13% bonus part of a joke? Read [Planetarer Supercomputer](planetary-supercomputer.md).
 
@@ -77,8 +79,9 @@ Search and coverage records cover [resource production](https://github.com/bwoes
 [bombing and recovery](https://github.com/bwoester/cold-frontier/issues/222),
 [shipbuilding](https://github.com/bwoester/cold-frontier/issues/224),
 [bases and resupply](https://github.com/bwoester/cold-frontier/issues/226),
-[alliance contributions](https://github.com/bwoester/cold-frontier/issues/228)
-and [diplomacy and war](https://github.com/bwoester/cold-frontier/issues/230).
+[alliance contributions](https://github.com/bwoester/cold-frontier/issues/228),
+[diplomacy and war](https://github.com/bwoester/cold-frontier/issues/230)
+and [NPCs and blockades](https://github.com/bwoester/cold-frontier/issues/232).
 To resume a different topic, use [the mechanics queue](https://github.com/bwoester/cold-frontier/issues/201).
 The scope of a review is one aspect of a whole content state. A page
 about several systems can remain open after a particular question is settled.

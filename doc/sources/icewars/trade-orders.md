@@ -363,6 +363,9 @@ a separate purpose.[^Q4103]
    The HP destination is explicitly described as observed. The carrier's
    route back and the fate of an unsold lot are unclear.[^Q4312][^Q3884][^Q4284]
 
+[Change only the seller](non-player-actors.md) to compare a Sirius offer
+with a player's listing at the same station.
+
 ## Who could bind the account?
 
 For the possible levy on sale proceeds and the distinction between
