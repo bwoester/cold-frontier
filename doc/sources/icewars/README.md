@@ -6,6 +6,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Can a wiki link date a rule change? Compare [Hauptseite and its targets](wiki-navigation.md).
+- Could a player trigger an event? Check [Events, Adventskalender and seasonal rewards](events.md).
 - Did an empty incoming list mean safety? Check [Startseite and its warnings](colony-overview.md).
 - What could a player actually do? Follow [FAQ shortcuts and Kleine Hilfen](player-help.md) or [newspaper subscriptions](diplomatic-reports.md#who-could-publish-a-newspaper).
 - Could a Manta stay hidden or leave its system? Compare [fighters and carriers](manta.md).

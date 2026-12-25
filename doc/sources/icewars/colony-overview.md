@@ -99,6 +99,9 @@ only **visible** arrivals. The separate [scanner](fleet-warning.md)
 and [cloaking](nightcrawler.md) accounts explain why a player might
 miss one.[^Q0061][^Q1691][^Q3153][^Q3668]
 
+For the community documentation page that linked to this topic,
+see [Hauptseite](wiki-navigation.md).
+
 ## What was on screen?
 
 The April and December 2004 texts describe current and produced goods,
