@@ -125,6 +125,39 @@ sources:
   - id: Q2344
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1769
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2904
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0892
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1835
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2426
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3562
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4239
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4983
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3145
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3561
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4979
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Rundenlänge and the two alien chronicles
 
@@ -134,6 +167,34 @@ players risking fleets for fun. Its black-and-white angels are part of
 the joke. Later *Rundenlänge* edits expect roughly a year, with timing
 partly dependent on play and about two to four weeks' notice. No
 operational formula follows from the joke about version numbers.[^Q1329][^Q3166][^Q3800][^Q4167][^Q4921][^Q5226]
+
+## Did Restart mean a different event?
+
+The alphabetical index lists *Restart* and *Reset* separately.
+The February 2005 *Restart* story moves from collapsing planets to
+a tale about the whole universe. Even its lucky survivors must start
+over. The April 2006 *Reset* guide explicitly links the new start to
+the end of a round. These accounts support a common consequence.
+They give no separate planet reset command, survival odds or list
+of possessions a player could keep.[^Q1769][^Q2904][^Q0892][^Q1329]
+
+## How many independent accounts survive?
+
+The [home page](wiki-navigation.md#when-did-the-chronicle-open)
+offers a way into the accounts. Category pages can change even
+when their own revision number stays fixed.
+
+- Under *Stubs* revision 7400, January 2007 lists only *Chronik
+  Alpha 0.42*. April adds *Chronik Alpha 0.1337*. Later layouts
+  also list *Verteidigung*. These are invitations to improve short
+  articles. The May 2006 category edit cannot date the later
+  additions.[^Q1835][^Q2426][^Q3562][^Q4239][^Q4983]
+- The *Icewars-Runden* category shows ten entries under revision
+  11101. The count wording and column breaks vary. Two entries
+  are *Reset* and *Rundenlänge*. Another two name 0.696 with and
+  without *Alpha*. The version with *Alpha* sends readers to the
+  other one. Counting all ten links as independent round histories
+  would count the same account twice and include non-chronicles.[^Q3145][^Q3561][^Q4979][^Q2877]
 
 ## Which clock?
 
@@ -312,3 +373,14 @@ the chronicler's account.[^Q3147][^Q3833]
 [^Q1019]: [Q1019](sources.csv) Z1-7, Z8-14, Z15-21
 [^Q1173]: [Q1173](sources.csv) Z1-3
 [^Q2344]: [Q2344](sources.csv) Z1-7, Z8-15
+[^Q1769]: [Q1769](sources.csv) Z16-20, L59-63
+[^Q2904]: [Q2904](sources.csv) Z16-20, L81-85
+[^Q0892]: [Q0892](sources.csv) Z1-3, L34-38, L109
+[^Q1835]: [Q1835](sources.csv) Z1-5, L103, L111
+[^Q2426]: [Q2426](sources.csv) Z1-6, L129, L137
+[^Q3562]: [Q3562](sources.csv) Z1-8, L152, L160
+[^Q4239]: [Q4239](sources.csv) Z1-8, L154, L162
+[^Q4983]: [Q4983](sources.csv) Z1-8, L52-70
+[^Q3145]: [Q3145](sources.csv) Z1-20, L57-79
+[^Q3561]: [Q3561](sources.csv) Z1-20, L73-102
+[^Q4979]: [Q4979](sources.csv) Z1-20, L52-81
