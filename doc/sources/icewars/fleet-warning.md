@@ -316,7 +316,7 @@ and suggests single ships for reconnaissance. The exact warning time
 for a mixed force and interactions with gate exit remain open.[^Q1735][^Q2131][^Q2757][^Q3668][^Q4413][^Q5040]
 
 - The roster includes Nightcrawler, Eraser, Widowmaker, Silent Sorrow
-  and Mule. Nightcrawler's card specifically hides approach time.
+  and Mule. The [Nightcrawler card](nightcrawler.md) specifically hides approach time.
   The earliest account also denies cloaked bombers. Q2131 retains that
   denial **and** adds Nepomuk at Evo 7. Q2757 drops the denial and
   the bomber card supports the addition.[^Q1735][^Q2131][^Q2757][^Q2738][^Q2756][^Q2762][^Q3661][^Q3722]

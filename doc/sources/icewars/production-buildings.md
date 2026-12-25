@@ -26,6 +26,48 @@ sources:
   - id: Q3997
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0501
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1034
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1330
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4045
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4304
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1340
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3914
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4225
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5122
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0104
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5253
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3261
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4205
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3147
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
   - id: Q0992
     resource: sources.csv
     x-cf-aspects: [mechanics]
@@ -150,9 +192,6 @@ with extraterrestrischer Bergbau. Asteroidenminen supply 160 Eisen
 for 50 Energie/h, up to 25 with Asteroidenmining. The individual
 entry ties this output to the host's iron concentration. These are
 features of the host, distinct from settling an asteroid.[^Q4113][^Q4221]
-A Goldmine requires Gold and Robotik, is limited to one and gives a
-50% tax benefit. The individual account calls it local credit income.
-There is no gold inventory in that comparison.[^Q3882][^Q0992]
 
 **Staff and scale.** At 100% and without bonuses the chemical tiers
 give 20, 80 and 160 Chemie for 5, 25 and 50 Energie/h. The first two
@@ -182,6 +221,37 @@ the generation rows (Z15–23), grouped by technology.[^Q4113]
 - Under *Heißer öhm \*hust\* Rauch*, district heating gives 20,000
   Energie for 200 Wasser. The complex needs an *instabiler Kern*,
   allows five and lists 75,000 for 500 Wasser plus 200 Chemie.[^Q4113]
+
+## What did a Goldmine pay?
+
+*Gold* is a site feature. The short accounts tell the player to build
+a *Goldmine* before claiming a 50% increase in *Crediteinnahmen*.
+The same wording survives a link change from *Credits* to the
+*Ressourcen* section. Finding the site alone does not demonstrate a
+payment.[^Q0501][^Q1034][^Q1330][^Q4045][^Q4304]
+
+The mine article limits construction to worlds with Gold and locates
+the gain on that planet. Its two-week story jump, nuggets and ruined
+habitat supply no build timer, cargo or pollution rule. The tables
+instead list **12 hours**, *Robotik*, Gold, a maximum of one and
+**+50% Steuereinkommen**. Neither an account-wide build cap nor
+an extraction rate follows.[^Q0992][^Q1340][^Q3914][^Q4225][^Q5122][^Q3882][^Q4113]
+
+**A discriminating example.** Suppose a planet would yield 100 Credits
+in taxes and a player also receives 40 from a sale. With no other
+modifiers or outgoings, the tax reading gives 150 + 40 = 190. Applying
+the same bonus to both receipts would give 210. The tables support
+the narrower reading. A sale with taxes held fixed or a second planet
+without a mine would test the scope. Sales are a separate source of
+Credits. The general stacking example multiplies building modifiers,
+but no paired sale receipts are given.[^Q0104][^Q5252][^Q5253][^Q3882][^Q4113]
+
+A monarch guide recommends Gold and suggests a world without it
+would need at least 100% more *Lebensbedingungen* to compete.
+This is advice without an established conversion between living
+conditions and [tax yield](taxes.md). A solo guide recommends it
+for research or shipyard worlds. Neither requires that use.
+*GnomeWars* gold buys equipment in a separate game.[^Q3261][^Q4205][^Q3147]
 
 ## Which plant can run here?
 
@@ -257,7 +327,21 @@ for a blocked co-product follows from these balances.
 [^Q3973]: [Q3973](sources.csv) Z1
 [^Q3977]: [Q3977](sources.csv) Z1
 [^Q3997]: [Q3997](sources.csv) Z1
-[^Q0992]: [Q0992](sources.csv) Z28-30
+[^Q0501]: [Q0501](sources.csv) Z1-9, L43
+[^Q1034]: [Q1034](sources.csv) Z1-10, L39
+[^Q1330]: [Q1330](sources.csv) Z1-10, L44
+[^Q4045]: [Q4045](sources.csv) Z1-10, L84
+[^Q4304]: [Q4304](sources.csv) Z1-10, L84
+[^Q1340]: [Q1340](sources.csv) Z1-4, Z15-30
+[^Q3914]: [Q3914](sources.csv) Z1-4, Z15-30
+[^Q4225]: [Q4225](sources.csv) Z1-4, Z15-30
+[^Q5122]: [Q5122](sources.csv) Z1-4, Z15-30, L84
+[^Q0104]: [Q0104](sources.csv) Z1-2
+[^Q5253]: [Q5253](sources.csv) Z1-3
+[^Q3261]: [Q3261](sources.csv) Z14-15
+[^Q4205]: [Q4205](sources.csv) Z25-27
+[^Q3147]: [Q3147](sources.csv) Z11-12
+[^Q0992]: [Q0992](sources.csv) Z1-4, Z15-30, L62
 [^Q4221]: [Q4221](sources.csv) Z14-23
 [^Q4006]: [Q4006](sources.csv) Z1
 [^Q3974]: [Q3974](sources.csv) Z1
@@ -277,7 +361,7 @@ for a blocked co-product follows from these balances.
 [^Q1045]: [Q1045](sources.csv) Z53-54
 [^Q5179]: [Q5179](sources.csv) Z125-126, Z132-139
 [^Q4126]: [Q4126](sources.csv) Z9-14
-[^Q5252]: [Q5252](sources.csv) Z84-88
+[^Q5252]: [Q5252](sources.csv) Z84-88, Z103-105
 [^Q0504]: [Q0504](sources.csv) Z2-7
 [^Q1978]: [Q1978](sources.csv) Z2-7
 [^Q2530]: [Q2530](sources.csv) Z2-9

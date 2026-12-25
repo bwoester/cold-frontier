@@ -343,7 +343,7 @@ rankings remain. This is a change in reported visibility. Neither
 the eligible pricing population nor the abandonment of a particular
 internal scoring formula follows from it.[^Q3839][^Q4676][^Q4877][^Q5045][^Q5188]
 
-[Research prices](research-penalty.md) · [Power and supply](shortages.md) · [Historical questions](README.md)
+[Highscore and scoring incentives](highscore.md) · [Research prices](research-penalty.md) · [Power and supply](shortages.md) · [Historical questions](README.md)
 
 [^Q0352]: [Q0352](sources.csv) Z1-9
 [^Q0668]: [Q0668](sources.csv) Z1-9

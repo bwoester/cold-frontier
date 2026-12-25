@@ -279,6 +279,8 @@ leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q199
   indirect link. A direct mood multiplier at fixed employment, site
   and tax setting remains unverified.[^Q1095][^Q2915][^Q1368][^Q1077][^Q3261][^Q3492][^Q2544]
 
+Compare [Gold and the Goldmine](production-buildings.md#what-did-a-goldmine-pay) to distinguish a local tax bonus from proceeds of a sale.
+
 **Imperiale Steuerbehörde.** Four early witnesses describe opening
 research. *Forschung* corroborates the gate. The three 10819 layouts
 add that advancement to the next *Evolutionsstufe* requires the

@@ -88,6 +88,8 @@ The [diplomacy investigation](https://github.com/bwoester/cold-frontier/issues/2
 
 The [NPC investigation](https://github.com/bwoester/cold-frontier/issues/232) separates [pirate claims and Sirius offers](icewars/non-player-actors.md) from [blocked voyages](icewars/blockades.md). Check [round boundaries and retrospective reports](icewars/round-history.md) before dating an encounter.
 
+The [first sweep by content identity](https://github.com/bwoester/cold-frontier/issues/234) connects [registration, sitter access and inactivity](icewars/account-access.md) to [Highscore](icewars/highscore.md). It also checks [Nightcrawler](icewars/nightcrawler.md) and the [Goldmine bonus](icewars/production-buildings.md#what-did-a-goldmine-pay).
+
 Use the [wiki title inventory](icewars-wiki.md) to select further articles from the private archive index. Its 699 title groups include the five titles below. Review status here applies only to the cited versions.
 
 Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The initial PDF review preceded HTML reconciliation. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.
