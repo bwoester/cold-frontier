@@ -251,6 +251,42 @@ sources:
   - id: Q4112
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0428
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1948
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3946
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4282
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5240
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5094
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2430
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2535
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4025
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4283
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5107
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2473
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -376,11 +412,50 @@ requires the research beginning *Das Loch* and the building *Ein Berg*.
 The dash in the expense column leaves power use uncertain. There
 is no basis here for scaling the five workers with output.[^Q2511][^Q3882][^Q4113]
 
-## Which inputs can change another production line?
+## What did a moon unlock?
 
-**Special sites.** At the stated benchmarks (Z12–14, Z35) a Mondbergwerk gives 40
-Eisen, 40 Chemie and 23 Eis together for 20 Energie/h, up to ten
-with extraterrestrischer Bergbau.[^Q4113]
+*Mond* puts a moon on each starting world. The October 2004 edit
+looks back one unnamed round for mining and presents the lunar defence
+station as new. Later versions retain the claim of newness even in a
+2015 capture. A repeated “now” cannot date an unlock. The
+[station](defence.md#where-could-weapons-go) has its own limit of one
+per moon and provides 100 planetary and 100 orbital places. Those
+places are separate from mine capacity.[^Q0428][^Q1948][^Q3946][^Q4282][^Q5240][^Q5094]
+
+**Access.** The player needs a moon of their own, prerequisite
+research and buildings, then must build the mine there. A foreign
+moon is explicitly excluded. Output depends on the planet's
+extraction values.[^Q0428][^Q1948] Up to ten mines fit on a moon. No
+pickup flight or separate lunar power plant is required. The joke
+about cables specifies no transmission loss. The guide writer went
+from a launch pad to mining research and found the mines expensive
+in steel. That sequence cannot identify the mandatory buildings
+or a bill of materials.[^Q2430][^Q2535][^Q4025][^Q2941]
+
+**What to budget.** The tables name *extraterrestrischer Bergbau*
+and give three hours to build. The early row lacks a limit, the
+next specifies ten and the later list explicitly requires *Mond*.
+At the stated benchmarks of 100% iron and chemicals, 30% ice and
+no genetic or government adjustment, one mine supplies **40 Eisen,
+40 Chemie and 23 Eis together per hour** for 20 Energie/h.
+Omitting a gate in a table does not establish unrestricted access.[^Q2473][^Q2508][^Q3882][^Q4113][^Q5141]
+
+**Cross-check.** *Mond* compares the output with two small iron
+mines, two small chemical factories and a little over one crusher.
+Both lists support 40 ÷ 20 = 2 for each of the first two resources.
+Using the smallest listed ice device gives 23 ÷ 20 = 1.15 in one
+list and 23 ÷ 21 ≈ 1.10 in the other. The comparison fits either.
+It cannot settle which crusher the writer meant.[^Q1948][^Q2508][^Q4113]
+
+**Where the ice comes from.** The 2006 *Mondbergwerk* edit describes
+continuing production. The 2007 reading explicitly charges extracted
+ice to the planet's [ice density](ice-extraction.md#a-floor-on-decline).
+The 2011 edit adds uncertainty about why, while retaining the effect.
+Automatic delivery can still coincide with declining yield. What happens
+to energy or the other two outputs when one store fills remains
+open.[^Q2430][^Q2535][^Q4025][^Q4283][^Q5107]
+
+## Which inputs can change another production line?
 
 **Staff and scale.** At 100% and without bonuses the chemical tiers
 give 20, 80 and 160 Chemie for 5, 25 and 50 Energie/h. The first two
@@ -543,7 +618,7 @@ for a blocked co-product follows from these balances.
 [^Q4022]: [Q4022](sources.csv) Z1
 [^Q4007]: [Q4007](sources.csv) Z1
 [^Q2790]: [Q2790](sources.csv) Z27-28
-[^Q2941]: [Q2941](sources.csv) Z10-11, Z19
+[^Q2941]: [Q2941](sources.csv) Z10-11, Z15, Z19
 [^Q1045]: [Q1045](sources.csv) Z53-54
 [^Q5179]: [Q5179](sources.csv) Z125-126, Z132-139
 [^Q4126]: [Q4126](sources.csv) Z9-14
@@ -588,3 +663,15 @@ for a blocked co-product follows from these balances.
 [^Q3048]: [Q3048](sources.csv) Z1, L58
 [^Q4029]: [Q4029](sources.csv) Z1, L76
 [^Q4112]: [Q4112](sources.csv) Z1, L76
+[^Q0428]: [Q0428](sources.csv) Z11-18
+[^Q1948]: [Q1948](sources.csv) Z11-20
+[^Q3946]: [Q3946](sources.csv) Z11-20
+[^Q4282]: [Q4282](sources.csv) Z11-20
+[^Q5240]: [Q5240](sources.csv) Z11-20
+[^Q5094]: [Q5094](sources.csv) Z13-16
+[^Q2430]: [Q2430](sources.csv) Z3-12
+[^Q2535]: [Q2535](sources.csv) Z3-13, L71
+[^Q4025]: [Q4025](sources.csv) Z3-13
+[^Q4283]: [Q4283](sources.csv) Z3-13
+[^Q5107]: [Q5107](sources.csv) Z3-13, L66
+[^Q2473]: [Q2473](sources.csv) Z2-10, Z27

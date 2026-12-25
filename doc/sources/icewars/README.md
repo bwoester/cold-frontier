@@ -27,6 +27,7 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Could you keep it for later? Compare [Ressourcen, cargo, money, research and time](resource-quantities.md).
 - Did a full store stop mining even when the display kept counting? Start with [Lager and colony updates](storage.md).
 - Could an unattended remote base damage a planet? Check [Robotermining and the daily calculation](robot-mining.md).
+- Did a [green nebula and a toxic planet](planet-survey.md#did-the-nebula-count-twice) count twice? Compare [lunar mining](production-buildings.md#what-did-a-moon-unlock) and the [Feuchtbiotop tax bonus](taxes.md#was-feuchtbiotop-a-natural-feature).
 - How can a planet have less ice than the minimum? Compare [Eisabbau, Eisdichte and local bonuses](ice-extraction.md).
 - How much power did water cost? Follow [Umwandlung and shortages](conversion.md).
 - Which plants could supply their own inputs indirectly? Read the [production tables](production-buildings.md).

@@ -182,6 +182,18 @@ sources:
   - id: Q4193
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4066
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4787
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0887
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2816
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reaching and changing a potential colony site
 
@@ -232,6 +244,15 @@ worlds. A separate account raises building cost factors from 1.5 to
 2.0 for asteroids, ice worlds and gas giants there, and asteroid build
 time from 1.0 to 1.2. Compare time as well as density with an ordinary
 [planet](planet-survey.md).[^Q3223][^Q3408][^Q4198][^Q5088][^Q2858][^Q4443]
+
+**Should a fleet detour?** *Schwarzes Loch* explains astronomy,
+links an illustration and ends with a housekeeping joke. A story
+advises steering clear. Neither describes a course change, loss of a
+fleet or a source of usable energy. *Treibstoffverbrauch* explicitly
+reports no effect **yet** on flight time or fuel. The 2005 edit
+survives in later captures. A later rule would need its own evidence.
+The account of gate restrictions concerns the galaxy as a whole.
+Compare [flight costs](flight.md).[^Q4066][^Q4787][^Q0887][^Q2816][^Q3223]
 
 The dedicated *Elektrosturm* and *Ionensturm* accounts explicitly
 describe decoration. Neither the imagined scanner damage nor similar
@@ -348,3 +369,7 @@ alternative in these passages.[^Q0182][^Q0579][^Q1006][^Q1159][^Q2376][^Q3532][^
 [^Q4866]: [Q4866](sources.csv) Z3-14
 [^Q5178]: [Q5178](sources.csv) Z3-14
 [^Q4193]: [Q4193](sources.csv) Z4
+[^Q4066]: [Q4066](sources.csv) Z1-9, L77-84
+[^Q4787]: [Q4787](sources.csv) Z83-92
+[^Q0887]: [Q0887](sources.csv) Z18-19
+[^Q2816]: [Q2816](sources.csv) Z18-19

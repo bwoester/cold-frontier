@@ -203,6 +203,9 @@ sources:
   - id: Q4105
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3257
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Steuern, Credits and unemployment support
 
@@ -262,10 +265,8 @@ leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q199
   and any housing gain open.[^Q2008][^Q3268][^Q3350][^Q3970][^Q4258][^Q5125]
 - *5 Sterne Pizzalokal* links *Warum kostet das soviel?* to a business
   using water and chemicals for +100% tax income. The
-  *Feuchtbiotop* entry lists a maximum of one, +50% tax income,
-  a 12-hour build and
-  240 people among costs. Treat the geographic scope of that limit
-  and the fate of those people as unknown.[^Q1374][^Q2003][^Q2951]
+  [Feuchtbiotop card](#was-feuchtbiotop-a-natural-feature) lists
+  a smaller income bonus.[^Q1374][^Q2003][^Q2951]
 - [Monarchie](government.md) improves positive mood buildings by 50% and permits
   the *Kommerztempel*. The temple article explicitly attaches the
   +100% tax modifier to the monarch-only building across early
@@ -285,6 +286,24 @@ Compare [Gold and the Goldmine](production-buildings.md#what-did-a-goldmine-pay)
 research. *Forschung* corroborates the gate. The three 10819 layouts
 add that advancement to the next *Evolutionsstufe* requires the
 building. They name no stage number or tax bonus.[^Q0103][^Q0303][^Q0461][^Q1936][^Q0174][^Q3274][^Q3875][^Q4270]
+
+### Was Feuchtbiotop a natural feature?
+
+The cost card and the *Gebäude:Wirtschaft & Verwaltung* category
+indicate a building. The card gives **+50% tax income**, 12 hours,
+a maximum of one and 1,349 points. The listed costs are 60,000 Eisen,
+20,000 Stahl, 1,000 VV4A, 75,000 chemische Elemente, 10,000 Eis,
+10,000 Wasser, 75,000 Energie, 75,000 Credits and 240 Bevölkerung.
+It leaves open the scope of the cap, what happens to those people
+and whether the building needs a particular site. The entry gives
+no water production rate or running costs.[^Q2951][^Q3257]
+
+A 50% **modifier** on a [toxic site](planet-survey.md#what-changed-between-the-planet-accounts)
+and a **+50%** building entry are different statements. Even if both
+applied, adding 50 percentage points to 50% yields 100% of the
+reference, while increasing 50% by half yields 75%. These are
+alternative calculations. A before-and-after income report at fixed
+employment and tax setting is missing.[^Q2915][^Q2951]
 
 ## Which balance pays?
 
@@ -350,7 +369,7 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q5125]: [Q5125](sources.csv) Z2-4
 [^Q1374]: [Q1374](sources.csv) Z8
 [^Q2003]: [Q2003](sources.csv) Z9
-[^Q2951]: [Q2951](sources.csv) Z1-5
+[^Q2951]: [Q2951](sources.csv) Z1-5, L58-62
 [^Q0205]: [Q0205](sources.csv) Z1-2
 [^Q1016]: [Q1016](sources.csv) Z1-2
 [^Q1358]: [Q1358](sources.csv) Z1-2
@@ -386,3 +405,4 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q4881]: [Q4881](sources.csv) Z13, L80
 [^Q3114]: [Q3114](sources.csv) Z3
 [^Q4105]: [Q4105](sources.csv) Z23-42
+[^Q3257]: [Q3257](sources.csv) Z1-2, Z9-11

@@ -296,6 +296,99 @@ sources:
   - id: Q5087
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4491
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1054
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4548
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4894
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5204
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5226
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0164
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0410
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0416
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1093
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1750
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1986
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2915
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4012
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4218
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1095
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1847
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2944
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4013
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4077
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4228
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4159
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4866
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1925
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0517
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1985
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2924
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4050
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4220
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4310
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0514
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading a planet before committing a ship
 
@@ -392,9 +485,9 @@ Applying them twice would distort a comparison. An unnamed new round
 flags changes to Asteroidengürtel, Mond, radioaktiv, toxisch, viele
 Rohstoffe, Ureinwohner, mystische Quelle, instabiler Kern and planetarer
 Ring. It lists alte Ruinen, Gold and wenig Rohstoffe as unchanged.
-Later lists use *natürliche Quelle* and omit *viele Rohstoffe*. An
-omission cannot establish removal. A blocked spring may still appear
-promising in a scan.[^Q0163][^Q0464][^Q1786][^Q2930][^Q3425][^Q4234][^Q4046]
+Later lists use *natürliche Quelle* and omit *viele Rohstoffe*. A
+[separate article reports its removal](#did-fewer-resources-mean-a-smaller-reserve).
+A blocked spring may still appear promising in a scan.[^Q0163][^Q0464][^Q1786][^Q2930][^Q3425][^Q4234][^Q4046]
 
 Keep the scope of each effect. *Besonderheiten* apply to one planet,
 *Temporäre Besonderheiten* to one for a limited time, *Nebel* to a
@@ -416,6 +509,97 @@ Its lower section has research points, credits, population and
 satisfaction. Parentheses here can mean a planet's research modifier
 or a change in population or mood. An aggregate display alone cannot
 show a shared resource pool or the first usable water on one world.[^Q3233][^Q3314][^Q4277][^Q4954]
+
+## Did the nebula count twice?
+
+Take a green system. *Nebel* calls its worlds *toxisch*. In yellow it
+says all planets become *radioaktiv* and living conditions fall. The
+August 2011 compilation links those words to the two planet articles.
+It specifies the [scanner effects](fleet-warning.md#how-many-hours)
+separately. The green entry describes unusually high ice density but
+labels its 0–50% increase *Vorkommen*. Neither the starting quantity
+nor the unit of that increase is clear.[^Q4491]
+
+**A worked scan.** The *Robotermining* example actually shows both
+*grüner Nebel* and *toxisch* on one Steinklumpen. The earlier reading
+uses 168.19% chemicals, 78% ice and 24% living conditions. It gives
+1.20 for building cost and time but 1.00 for ship cost and time.
+The 2011 example shows 168% chemicals and the construction factors as
+percentages. Neither the low living value nor the high ice value isolates
+a cause. These are versions of one example.[^Q1054][^Q4548]
+
+The 19 August 2012 edit falls within **Runde XII**. Both later captures
+retain the example. For a chemical device the author's rule gives
+10 × 168 = **1,680** per hour. Applying even the lower chemical factor
+again would predict 2,184. The worked result is 1,680. Likewise the
+display shows 120% for buildings. Multiplying two assumed 1.20 factors
+would give 144%. The example supports reading the final fields once.
+It cannot reveal how the original roll was generated, or whether the
+planet could have acquired the same trait independently.[^Q4894][^Q5204][^Q5226]
+
+### What changed between the planet accounts?
+
+- **Toxisch, May 2004.** The narrative at least doubles building cost
+  and time. A note for new planets after an unspecified update instead
+  triples cost and gives no time modifier. The soil cleanup explains
+  the penalty in the story. No separate cleanup order is shown.[^Q0164]
+- **December 2004.** Both traits give 120% building cost and time
+  and multiply original chemical density by 1.3–1.6. Both lower
+  living conditions in this account, with *Radioaktiv* worse.
+  The latter halves tax income. The toxic worker story alone gives
+  no rate.[^Q0410][^Q0416]
+- **May 2006.** Both *Toxisch* layouts expressly deny a reduction in
+  living conditions. Both count the chemical increase in the scan.
+  The January 2007 reading keeps the numbers but drops the denial.
+  Silence leaves the disagreement open.[^Q1093][^Q1750][^Q1986]
+- **June and September 2008.** The later toxic readings retain the
+  construction and scanned chemical factors and list a 50% tax
+  modifier. No explicit living penalty returns. Compare
+  [tax income and the chosen rate](taxes.md#what-can-be-calculated).[^Q2915][^Q4012][^Q4218]
+- **Radioaktiv** explicitly includes both chemical enhancement and
+  poorer living conditions in the scan in the May 2006 text.
+  Revision 11315 spells out the chemical interval. Both readings
+  preserve 120% cost and duration and half tax income. They give no
+  numeric living penalty.[^Q1095][^Q1847][^Q2944][^Q4013][^Q4077][^Q4228]
+
+A low living value can weaken positive
+[mood buildings](population-growth.md#planet-and-genetics). At 60%
+the example gives 80% of their usual effect. Improving
+[living conditions](site-changes.md#could-someone-else-take-an-improved-site)
+is a different question from removing the trait or changing a direct
+tax modifier. The blue nebula already doubles the rolled living value
+**before** display. Neither this nor a recommended tax setting
+establishes an income multiplier.[^Q4159][^Q4491][^Q4866]
+
+The solo guide contemplates both *toxisch* and *radioaktiv* and suggests
+ignoring green or yellow skies for a good chemical site. That is advice.
+A *Monokulturen* example accepts the 20% construction penalties on
+a radioactive world with 218% chemicals and builds for that resource
+alone. It does not impose a prohibition on labs or yards. Look for a
+scan with both planet traits, comparable unmodified values and an
+actual construction bill before combining them.[^Q4205][^Q1925]
+
+## Did fewer resources mean a smaller reserve?
+
+*Wenig Rohstoffe* says only that the planet has much less than an
+ordinary world. The next reading adds a way back. Later layouts also
+link *Planeten* and *Rohstoffe*, including redirect routes. None
+identifies a finite stock, a density factor, an hourly rate or
+a faster decline. Compare [what extraction changes](ice-extraction.md).[^Q0517][^Q1985][^Q2924][^Q4050][^Q4220][^Q4310]
+
+*Viele Rohstoffe* has stronger evidence than an omission. The writer
+reports its removal “this round” and thinks the bonus was too generous.
+That assessment does not establish developer intent. The 2 October
+2004 edit coincides with the reported boundary between Alpha 0.385 and
+Alpha 0.4. The overview edited that day also flags a change. **Alpha 0.4
+is a candidate**, but neither entry names the round. The four captures
+from December 2004 to February 2005 preserve one reading. A dated change notice
+naming the round and affected worlds would settle the scope. A rich
+world need not have carried the removed label.[^Q0514][^Q0464][^Q5226]
+
+A moon instead opens [specific construction options](production-buildings.md#what-did-a-moon-unlock).
+For the difference between a hazard and a map label see
+[Schwarzes Loch](site-changes.md#a-hazardous-destination).
 
 ## Strategy can disagree with eligibility
 
@@ -534,3 +718,34 @@ through 105% establishes a universal settlement threshold.[^Q1017][^Q3556][^Q419
 [^Q3556]: [Q3556](sources.csv) Z1-8
 [^Q4193]: [Q4193](sources.csv) Z1-8
 [^Q5087]: [Q5087](sources.csv) Z1-8
+[^Q4491]: [Q4491](sources.csv) Z1-7, Z16-35, L97
+[^Q1054]: [Q1054](sources.csv) Z88-98
+[^Q4548]: [Q4548](sources.csv) Z88-100
+[^Q4894]: [Q4894](sources.csv) Z88-100
+[^Q5204]: [Q5204](sources.csv) Z87-99
+[^Q5226]: [Q5226](sources.csv) Z6-8, Z14-16
+[^Q0164]: [Q0164](sources.csv) Z3-11
+[^Q0410]: [Q0410](sources.csv) Z3-15
+[^Q0416]: [Q0416](sources.csv) Z5-12, Z16-21
+[^Q1093]: [Q1093](sources.csv) Z3-14
+[^Q1750]: [Q1750](sources.csv) Z3-14
+[^Q1986]: [Q1986](sources.csv) Z3-10
+[^Q2915]: [Q2915](sources.csv) Z3-11
+[^Q4012]: [Q4012](sources.csv) Z3-11
+[^Q4218]: [Q4218](sources.csv) Z3-11, L84-87
+[^Q1095]: [Q1095](sources.csv) Z7-10, Z17-23
+[^Q1847]: [Q1847](sources.csv) Z7-10, Z17-23
+[^Q2944]: [Q2944](sources.csv) Z7-10, Z17-23
+[^Q4013]: [Q4013](sources.csv) Z7-10, Z17-23
+[^Q4077]: [Q4077](sources.csv) Z7-10, Z17-23
+[^Q4228]: [Q4228](sources.csv) Z7-10, Z17-23, L93-97
+[^Q4159]: [Q4159](sources.csv) Z4-11
+[^Q4866]: [Q4866](sources.csv) Z3-14
+[^Q1925]: [Q1925](sources.csv) Z5-17
+[^Q0517]: [Q0517](sources.csv) Z1-3
+[^Q1985]: [Q1985](sources.csv) Z1-4
+[^Q2924]: [Q2924](sources.csv) Z1-4
+[^Q4050]: [Q4050](sources.csv) Z1-4
+[^Q4220]: [Q4220](sources.csv) Z1-4
+[^Q4310]: [Q4310](sources.csv) Z1-4
+[^Q0514]: [Q0514](sources.csv) Z1-4
