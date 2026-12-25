@@ -6,6 +6,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- What did [Timeline](events.md#what-did-timeline-record) record? Could a [sitter](account-access.md#what-could-a-sitter-do-with-a-request) see it or act on a request?
+- Did [sixty pages](ship-roles.md#did-sixty-pages-mean-sixty-playable-ships) mean sixty playable ships?
 - Did [Spielkonzepte](wiki-navigation.md#could-the-player-act-from-spielkonzepte) describe commands or point to articles?
 - When could a defender see a [Widowmaker](ship-roles.md#could-a-defender-see-a-widowmaker)? [Who received a report](message-folders.md#who-received-which-report) afterwards?
 - Did the [Outbox](message-folders.md#did-the-outbox-keep-every-sent-message) retain every sent message?

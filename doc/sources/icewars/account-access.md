@@ -482,6 +482,30 @@ sources:
   - id: Q3147
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0160
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0332
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5123
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0708
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0158
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5193
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0148
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2675
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Account access, sitter activity and disappearance
 
@@ -561,6 +585,64 @@ The menus neither document the defaults nor grant access.[^Q0002][^Q0053][^Q0201
 | Use *Full-Login*                                | The ordinary login has full rights. The rule limits a player to one such account.[^Q3177][^Q3861][^Q4058][^Q4360][^Q5076]                             | The *Multi* examples distinguish a switch from continuing both accounts. A switch back has its own 14-day rule.[^Q4059]                      |
 | Use *Sitter-Login*                              | The dedicated mode can be used across many accounts. Examples exclude reading messages and selecting *Herrscherinfo*.[^Q2725][^Q4054][^Q4347][^Q5075] | The owner can restrict even entry. A login does not confer every action.[^Q5109]                                                             |
 | Permit fleet dispatch                           | The guide allows sending to the owner's other planets or bases and bars foreign destinations. Recall is a separate permission.[^Q5109]                | Compare [fleet delegation](fleet-control.md). Trade permissions also appear. A universal ban on all economic interaction would be too broad. |
+
+## What could a sitter do with a request?
+
+Suppose the owner wants a building started while away. The May 2004
+guide *Wann brauche ich einen Accountsitter?* suggests finding help
+in the alliance forum for an absence of a day or more **or** for
+missed afternoons and evenings. Falling in the *Highscore* is the
+writer's concern. The guide sets no minimum absence and promises
+neither an automatic penalty nor a volunteer.[^Q0160][^Q0332]
+
+**Who receives the instructions?** The owner sets a distinct
+*Sitterpasswort*, contacts the chosen player by in-game message,
+leaves construction wishes and is advised to change the sitter
+password afterwards. The early route goes through *Einstellungen*
+and *Passwörter*. Revision 10924 goes via *Administration* and
+*Mailoptionen & Passwörter*. The linked title is still *Passwörter*.
+The sitter's guide describes a separate login option. This is a
+historical account of the handover.[^Q0160][^Q0332][^Q0708][^Q5123][^Q4908][^Q5105][^Q0158]
+
+Receiving the owner's message as a player is different from opening
+the owner's inbox. Both guide readings exclude **sending and reading**
+messages as the sitter, changing settings or passwords and launching
+attacks. The FAQ also excludes the alliance menu. The login history
+marks sitter visits. It cannot verify that a request was read or
+completed.[^Q0160][^Q0332][^Q5123][^Q2725][^Q5193][^Q5108]
+
+**A possible action still needs permission.** Both readings mention
+starting buildings and research, setting taxes and adjusting conversion
+of *Eis* to *Wasser*, *Eisen* to *Stahl* and *Stahl* to what the first
+calls *W4A*. The later link reads *VV4A*. The spelling alone gives
+no evidence of a fourth conversion. The later guide explicitly points
+to *Sitterberechtigungen*.[^Q0160][^Q0332][^Q5123]
+
+- The permissions articles distinguish entry, building starts and
+  cancellations, taxes, conversion and research. Starting research
+  and cancelling it are separately listed. In the later account,
+  queueing multiple buildings and building on all planets have
+  their own controls. Recommendations do not establish defaults.[^Q0148][^Q5109]
+- The companion advice assumes the sitter checks *Notizblock* and
+  records what was built if the owner left it blank. A later permission
+  can withhold notebook access. An inaccessible request and an empty
+  notebook could therefore require different explanations. Revision
+  10924 also suggests *PostIts*. *Stickit* describes saving a note and
+  its position. Whether the same permission covers both is open.[^Q0158][^Q5123][^Q5109][^Q2675]
+- A June 2004 permissions author recommends enabling dispatch for
+  raids despite the May guide excluding attacks. The later guide
+  explicitly bars dispatch to foreign planets. The separate controls
+  allow supplies to the owner's other planets or bases and distinguish
+  recall and resource trading. A change of rules, different meanings
+  of attack and mistaken advice remain possible. Compare
+  [fleet delegation](fleet-control.md) and [ship orders](ship-orders.md#can-a-sitter-cancel).[^Q0148][^Q0160][^Q0332][^Q5123][^Q5109][^Q5193]
+
+A sitter visit, a [switch of full accounts](#what-did-logout-change)
+and [Urlaubsmodus](#what-continued-during-urlaubsmodus) have different
+conditions. The vacation guide recommends a sitter as an alternative
+and disallows login during leave. Neither an exception for substitutes
+nor the fate of an accepted order after permission is withdrawn is
+documented here.[^Q2644][^Q4059][^Q1199][^Q5109]
 
 ## What did a bookmark change?
 
@@ -756,7 +838,7 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q4054]: [Q4054](sources.csv) Z1-4
 [^Q4347]: [Q4347](sources.csv) Z1-4
 [^Q5075]: [Q5075](sources.csv) Z1-4
-[^Q5109]: [Q5109](sources.csv) Z1-10, Z33-43
+[^Q5109]: [Q5109](sources.csv) Z1-10, Z13-24, Z33-43
 [^Q2635]: [Q2635](sources.csv) Z1-17, L63
 [^Q3171]: [Q3171](sources.csv) Z1-17, L63
 [^Q0183]: [Q0183](sources.csv) Z1-9, L39
@@ -852,3 +934,11 @@ supplies no deployment date.[^Q2916][^Q3147][^Q4884][^Q5195][^Q5226]
 [^Q3497]: [Q3497](sources.csv) Z32-34
 [^Q2916]: [Q2916](sources.csv) Z11, Z18
 [^Q3147]: [Q3147](sources.csv) Z24, Z32
+[^Q0160]: [Q0160](sources.csv) Z1-7, Z8-19, Z20-33, Z34-41, L34-97
+[^Q0332]: [Q0332](sources.csv) Z1-7, Z8-19, Z20-33, Z34-41, L35-76
+[^Q5123]: [Q5123](sources.csv) Z1-8, Z9-15, Z16-28, Z29-39, Z40-46, L53-62, L71-108
+[^Q0708]: [Q0708](sources.csv) Z1, Z4-5
+[^Q0158]: [Q0158](sources.csv) Z5-9, Z13-18, Z23-27
+[^Q5193]: [Q5193](sources.csv) Z27-28
+[^Q0148]: [Q0148](sources.csv) Z3-10, Z13-18, Z23-30
+[^Q2675]: [Q2675](sources.csv) Z1-3
