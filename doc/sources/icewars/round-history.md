@@ -98,6 +98,33 @@ sources:
   - id: Q3208
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0990
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1065
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1068
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1085
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1147
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1308
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1019
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1173
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2344
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Rundenlänge and the two alien chronicles
 
@@ -139,6 +166,48 @@ of the restart it belongs to.[^Q5226]
   4, 4, 7 and 12 months for rounds 1, 2, 3 and 7 (120, 110, 203 and
   378 days). The displayed approximations are 3, 3, 6 and 13.
   Use dates for comparisons.[^Q5226]
+
+## What survives of the first rounds?
+
+The [wiki entrance](wiki-navigation.md) grouped four chronicles under
+a trial heading. Three of the earliest surviving targets have edits
+**after** the April 2006 capture. *Chronik Alpha 0.3* even changes from
+an edit link to an article path between November and March. We cannot
+reconstruct what the first visitor read from those later texts.[^Q0990][^Q1065][^Q1068][^Q1085][^Q1147][^Q1308][^Q1173]
+
+- **Closed Alpha.** A May 2006 sketch recalls a failed first probe,
+  a missing combat system and a proposed name change to *SimIce*.
+  Its invitation requirement concerns the chat channel. One failed
+  flight cannot establish the probability of success or why it
+  failed.[^Q1147]
+- **Alpha 0.3.** The October 2006 retrospective recalls an early
+  reset announcement, a small technologically advanced alliance
+  prevailing against larger fleets and shielded *Hitman* ships. It
+  credits player tests with the start of direct resource trade and
+  recalls a first successful [Supergala settlement](site-changes.md)
+  and bombs destroying buildings. No numeric shield effect, trading
+  protocol or precisely dated first success survives here.[^Q1308]
+- **Alpha 0.385.** The October 2005 account associates the Smurfs'
+  division of labour with five *Fleeter* and roughly forty *Buddler*,
+  describes accusations despite team denials and reports adoption
+  by others. It recalls partisan [newspapers](diplomatic-reports.md),
+  the [Manta research window](manta.md) and changes to bombing.
+  The author also describes alliances dissolving and persisting across
+  rounds. These histories cannot establish automatic treaty renewal.[^Q1019]
+- In that account one war ended in surrender and successor alliances,
+  another settled after bomber changes. Two opponents agreed to forgo
+  bombers. This voluntary restraint differs from a game restriction.
+  A raid loss preceded a declaration. In the later coalition conflict
+  the writer describes replaced losses, joint fleets, defence and a war
+  lasting to reset. The eight external references supply no independent
+  battle records in this collection. See [bombing](bombing.md).[^Q1019]
+- **Alpha 0.42.** The May 2006 stub invites contributions and points
+  readers to Alpha 0.4 as a model. A March 2007 account adds alliance
+  outcomes, role-play and press history. Neither the stub nor the
+  directory establishes when any rule changed.[^Q1173][^Q2344]
+
+Compare [seasonal events](events.md) and [player strategies](highscore.md)
+before attributing an outcome to a round-wide rule.
 
 ## One outbreak, several retellings
 
@@ -234,3 +303,12 @@ the chronicler's account.[^Q3147][^Q3833]
 [^Q2743]: [Q2743](sources.csv) Z1
 [^Q2751]: [Q2751](sources.csv) Z1
 [^Q3208]: [Q3208](sources.csv) Z1-3
+[^Q0990]: [Q0990](sources.csv) Z70-74, L113
+[^Q1065]: [Q1065](sources.csv) Z70-74, L113
+[^Q1068]: [Q1068](sources.csv) Z69-73, L111
+[^Q1085]: [Q1085](sources.csv) Z69-73, L111
+[^Q1147]: [Q1147](sources.csv) Z1-5
+[^Q1308]: [Q1308](sources.csv) Z1-2
+[^Q1019]: [Q1019](sources.csv) Z1-7, Z8-14, Z15-21
+[^Q1173]: [Q1173](sources.csv) Z1-3
+[^Q2344]: [Q2344](sources.csv) Z1-7, Z8-15

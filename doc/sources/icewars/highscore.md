@@ -50,6 +50,30 @@ sources:
   - id: Q5226
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1024
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2380
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4170
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5130
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0689
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2901
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1004
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0183
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Highscore-Spieler and what counted
 
@@ -60,6 +84,33 @@ earn no points. Even the polemic allows exceptions. *Fritte* is a
 derogatory label, with no membership restriction or player class
 established. The 2006 closing aside moves to the introduction in 2008.
 Q3874 and Q3907 share revision 11044.[^Q2087][^Q2891][^Q3874][^Q3907][^Q2686]
+
+## Was the opening a race for rank?
+
+*Spielablauf* calls the first 21 days a planning phase for research
+and fleet development. Its prediction of a top-500 place for fast
+research is encouragement. The contemporary *Noobschutz* guide starts
+the protection clock at first login, allows an attack or a second
+settlement to end it early and describes a vacation extension. A later
+version adds ship probing. Compare [what the timer promises](colony-overview.md).
+Neither the phase length nor placement is guaranteed.[^Q1024][^Q0689][^Q2901]
+
+The June 2005 guide contrasts self-sufficient, defensive *SimIce*
+play with raiding for supplies and the *Buddler-Fleeter-System*.
+It favours the last for fleets and rankings. A contemporary alliance
+guide also prefers specialisation and mentions a Wing variant.
+The two later layouts of revision 10399 retain the same account.
+These are portraits of strategies, with no evidence of a binding
+choice at the end of protection.[^Q1024][^Q2380][^Q4170][^Q5130][^Q1004]
+
+The closing catalogue ranges from researching ships, scouting worlds,
+finding ice, construction and settlement to founding alliances, war,
+bombing, ship sales, papers and [events](events.md). The claimed loss
+of a hundred or more **places** after bombing gives no points tariff.
+A different account even reports that deleting inactive players can
+move others up or temporarily put another name at their rank. A useful
+test would hold other accounts fixed and compare building points,
+total score and placement separately.[^Q1024][^Q5130][^Q0183][^Q2087]
 
 ## Which number moves first?
 
@@ -111,3 +162,11 @@ Compare [research progress](research.md) and [the prices paid by late entrants](
 [^Q3839]: [Q3839](sources.csv) Z1-6
 [^Q5188]: [Q5188](sources.csv) Z1-6
 [^Q5226]: [Q5226](sources.csv) Z6-13
+[^Q1024]: [Q1024](sources.csv) Z1-16, Z17-27, Z28-44
+[^Q2380]: [Q2380](sources.csv) Z1-16, Z17-27, Z28-44
+[^Q4170]: [Q4170](sources.csv) Z1-16, Z17-27, Z28-44
+[^Q5130]: [Q5130](sources.csv) Z1-16, Z17-27, Z28-44
+[^Q0689]: [Q0689](sources.csv) Z1-5, Z11-23
+[^Q2901]: [Q2901](sources.csv) Z18-34
+[^Q1004]: [Q1004](sources.csv) Z1-7, Z13-18
+[^Q0183]: [Q0183](sources.csv) Z1-9

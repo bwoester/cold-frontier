@@ -207,6 +207,9 @@ the missing type selection. *Fallen* explicitly includes a single option.
 confirmation. Check the [order and queue](ship-orders.md) before
 concluding that the hull was unavailable.[^Q1030][^Q5193][^Q3114][^Q5205]
 
+To check when the wiki pointed readers to these guides, see
+[Hauptseite and the limits of link evidence](wiki-navigation.md).
+
 ## What did the short answers leave out?
 
 **Naming and conversion.** In March 2004 the owner clicks *Kolonie von…*
