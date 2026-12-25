@@ -527,7 +527,7 @@ Compare [simulated and reported losses](defence.md) and check the
   success or failure for attackers and a defender's account. Filters
   distinguish command, other party, initiator, coordinates, success
   and previous command on return. A missing new-message flag is weak
-  evidence given filing and read settings. No update rate, report at
+  evidence given [folder and read settings](message-folders.md). No update rate, report at
   first sight or reciprocal view of all fields is established.[^Q0070][^Q0202][^Q1035][^Q1129][^Q1942][^Q2339][^Q2760][^Q3502][^Q4056][^Q4682][^Q4891][^Q5201][^Q0325][^Q2758]
 
 Both sides receive a *Kampfbericht* after fighting. Its summary includes

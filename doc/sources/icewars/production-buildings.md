@@ -224,6 +224,33 @@ sources:
   - id: Q2511
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3190
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3361
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3992
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4273
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2999
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3936
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3048
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4029
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4112
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -233,6 +260,45 @@ The second describes conversion. In revision 11338 check the two HTML
 headers at lines 80 and 150. A duration is a build time. Rate columns
 describe benefits and expenses per hour, including conversion in the
 second table. They show neither storage acceptance nor payment order.[^Q3882]
+
+## Did the category list 32 working plants?
+
+**What the counter counts.** *Kategorie:Gebäude:Förderungsanlagen*
+lists pages. In the first four captures there are 31 links arranged
+in three columns. The continuation labels change. The comma in the
+*Glace la mine* address changes encoding. The targets remain the
+same. In Q4273 the first column gains *Eisenmine* and the fourth
+cell is empty. All five captures carry category revision 10180.
+The membership visible in a capture cannot be dated by the category
+edit alone.[^Q3190][^Q3361][^Q3992][^Q4273]
+
+**Reconcile the 31.** In both Q3882 and Q4113, the first table has
+21 named rows (Z3–23) and the conversion table eight (Z26–33).
+Match by name, capitalising the first letter and setting aside
+parenthetical quantity limits. All 29 have category links. The
+other two links point to the production list itself and *Liste von
+Zufriedenheitsgebäuden*. The latter target is missing here. See
+[the factory example](strikes.md#what-did-the-factory-contribute).
+The older Q2508 has 22 rows. Only 20 names match directly. It
+uses the singular *Asteroidenmine* and *Kraftwerk (Brennstoffzelle)*.
+Do not infer a new tier from a plural.[^Q3190][^Q2508][^Q3882][^Q4113]
+
+**Test the extra entry.** The *Eisenmine* article already existed
+in the archive before the first of these category captures. Both
+copies call it a generic name for a building that extracts iron.
+In the production list it also occurs as a prerequisite for the
+small steelworks (Z26). There is no separate output row for it.
+Whether another mine could replace the small one remains open.
+See the [conflicting prerequisites](iron-and-steel.md#which-prerequisite-counts).[^Q2999][^Q3936][^Q4273][^Q4113]
+
+**Shared category, different behaviour.** *Glace la mine* is an
+extractor whose rate depends on *Eisdichte*. *Eisschmelzanlage
+AlphaEins* uses ice and energy to produce water. Membership cannot
+supply an input bill, build permission or planet condition. Even
+the unchanged *Asteroidenminen* link needs a separate check. One
+edit spaces out a repeated iron value and another drops the repeat.
+The later production list explicitly adds the belt condition. See
+[ice extraction](ice-extraction.md) and [conversion](conversion.md).[^Q3048][^Q4029][^Q4112][^Q2775][^Q3267][^Q3474][^Q4221][^Q3882][^Q4113]
 
 ## Which differences survived the redirect?
 
@@ -441,9 +507,9 @@ for a blocked co-product follows from these balances.
 
 [^Q3882]: [Q3882](sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
 [^Q4026]: [Q4026](sources.csv) Z2-6, Z12-17, Z25-37, L89
-[^Q4113]: [Q4113](sources.csv) Z2-14, Z15-23, Z25-36, L89
+[^Q4113]: [Q4113](sources.csv) Z2-14, Z15-23, Z24-36, L89
 [^Q5141]: [Q5141](sources.csv) Z2-14, Z15-23, Z25-36
-[^Q2508]: [Q2508](sources.csv) Z2-11, Z20-28
+[^Q2508]: [Q2508](sources.csv) Z2-18, Z19-28
 [^Q3973]: [Q3973](sources.csv) Z1
 [^Q3977]: [Q3977](sources.csv) Z1
 [^Q3997]: [Q3997](sources.csv) Z1
@@ -513,3 +579,12 @@ for a blocked co-product follows from these balances.
 [^Q2895]: [Q2895](sources.csv) Z1, L58
 [^Q3995]: [Q3995](sources.csv) Z1, L76
 [^Q2511]: [Q2511](sources.csv) Z1-8
+[^Q3190]: [Q3190](sources.csv) Z1-19, Z20-34, Z35-52, L62-102
+[^Q3361]: [Q3361](sources.csv) Z1-19, Z20-34, Z35-52, L85-125
+[^Q3992]: [Q3992](sources.csv) Z1-19, Z20-34, Z35-52, L87-127
+[^Q4273]: [Q4273](sources.csv) Z1-20, Z21-35, Z36-54, L87-124
+[^Q2999]: [Q2999](sources.csv) Z1, L58
+[^Q3936]: [Q3936](sources.csv) Z1, L76
+[^Q3048]: [Q3048](sources.csv) Z1, L58
+[^Q4029]: [Q4029](sources.csv) Z1, L76
+[^Q4112]: [Q4112](sources.csv) Z1, L76
