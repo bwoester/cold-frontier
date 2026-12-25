@@ -320,6 +320,51 @@ sources:
   - id: Q3402
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2808
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2810
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3664
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1931
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1344
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2411
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4312
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4620
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1738
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2955
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3691
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4937
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1766
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2746
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2812
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Raumschiffsdaten and ship roles
 
@@ -387,15 +432,64 @@ rename, upgrade or introduction.[^Q2496][^Q2513][^Q2434][^Q2272][^Q3250][^Q3435]
   which mixed loads a particular round accepted.[^Q0211][^Q2412][^Q0617][^Q1957]
 - **Compatibility.** Gargoil has separate entries for 300 ships and
   300 probes. Its Evo 7 list names Nova, Sirius X300 and Downbringer.
-  Nova also requires Gargoil. Yet the Pflaumenmus list includes
-  Nepomuk, itself an Evo 7 bomber. The general division by evolution
-  stage fails to explain both accounts. See [bomber transport](bomb-damage.md)
+  Check the [Nepomuk exception](#could-the-first-carrier-take-a-late-bomber)
+  below. See [bomber transport](bomb-damage.md)
   for the conflicting travel terminology as well.[^Q3711][^Q4972][^Q4990][^Q2738][^Q0214]
 - **Mission.** A Sonde can spy or survey and is described as disposable.
   The Bomber article reserves destruction of enemy buildings for
   bombers. Keep that ordinary class description separate from special
   privileges below. No manifest here shows how a carrier loss affected
   embarked craft.[^Q3923][^Q3674][^Q3066]
+
+### Could the first carrier take a late bomber?
+
+**Test one Nepomuk.** Even an empty carrier can fail the compatibility
+test. The August 2007 *Nepomuk* card calls it a cloakable Evo 7 bomber.
+The April 2008 *Gargoil* text limits other carriers to fighters and
+bombers through Evo 5, restricts Gargoil to high-end Evo 7 and lists
+three types, omitting Nepomuk. Yet the September 2008 *Pflaumenmus*
+edit expressly includes it. The link matches that Evo 7 card at the
+archive cutoff. Nepomuk's absence from the Gargoil list alone
+would settle nothing. The positive entry conflicts with the general
+cutoff.[^Q2738][^Q3711][^Q4990]
+
+That edit order permits a correction, a rule change or a missed
+exception. No dated manifest resolves the conflict. The 2013
+capture of *Pflaumenmus* does not settle Runde XII. In contrast,
+*Nova* and *Sirius X300* each specify Gargoil alone. The older Nova
+card gives the stage and damage without the restriction. Silence
+there gives no earlier permission.[^Q4990][^Q5226][^Q2406][^Q4972][^Q3664]
+
+**Which carrier to research?**
+
+- *Pflaumenmus* is described as the only option from Evo 2 until
+  X12 at Evo 4. Both use a *mittlere Werft*. X12's own card gives
+  3–4. The [research mapping](../icewars-ship-research.md) places
+  it on B4. This agreement on 4 leaves stage 3 unconfirmed. Both
+  Atombomber and Stormbringer name the two carriers for transport.
+  X12 being the successor cannot extend the whole later load list
+  to X12.[^Q0211][^Q0617][^Q1957][^Q2412][^Q4990][^Q1931][^Q1344]
+- Check the bill separately. X12 changes from 4,645 to 4,565 VV4A.
+  The early Pflaumenmus list omits Eis, the intermediate tables
+  charge 5,000 and the later one shows a dash. The
+  [XML export](../icewars-ships.md) agrees with 4,565 for ID 53 and
+  lists no positive ice cost for ID 20. The dash by itself gives
+  no date of removal.[^Q0617][^Q1957][^Q0211][^Q2412][^Q2808][^Q2810][^Q4990]
+- The shielded *Mule* trades capacity and speed for concealment and
+  reported durability. Its card puts it in a *große Werft* at Evo 5.
+  Its 350 Sol and 4,000 Gal both trail X12's 600 and 4,900, but
+  it beats Pflaumenmus's 3,500 Gal despite trailing its 520 Sol.
+  Compare [flight legs](flight.md#which-speed-applies). The same
+  reading survives under two revisions.[^Q1888][^Q2411][^Q3422]
+
+**Why bring a carrier for a fast probe?** A probe's own speed,
+carriage and use are different questions. *Pflaumenmus* mentions
+probe transfer. Selling probes, fighters or bombers at a station
+requires sending a carrier, which can be retained. On recall too
+few carriers reportedly cost the owner stationed probes. Neither
+passage gives a loss order or the fate of a mixed load. Compare
+[station sales](trade-orders.md#station-access-and-price-discovery)
+and [stationed fleets](stationing.md#can-they-leave).[^Q2412][^Q4312][^Q4620][^Q3422]
 
 ## Did Crawler lose its cloak?
 
@@ -432,6 +526,38 @@ Revision 11973 spans captures before and after Runde XII
 (28 April 2012 to 27 April 2013). Its Crawler entry remains plain.
 There is no list capture within that interval here. A later capture
 of an older card cannot establish restoration of the cloak.[^Q4375][^Q4855][^Q5172][^Q5226]
+
+### Is the card current?
+
+**A stale positive.** The September 2008 Crawler card was captured
+on 16 May 2009, a week after the reported loss on 9 May. Its cloak
+link then leads to a January text still listing Crawler. The July
+edit dates the removal. The capture, category and linked January
+description can therefore agree while missing the change. The card
+also recommends rapid defence, credits shields and warns against
+large numbers of Succubus. Its claim of superiority over smaller
+targets supplies no targeting rule.[^Q3676][^Q3712][^Q3668][^Q4413][^Q5226]
+
+**A different bill.** Both Crawler cards say Evo 7 and medium yard.
+Steel rises from 3,200 to 6,200, duration from 6 h 30 to 8 h 30.
+The later card includes 50 Eis and 500 Credits. [IW-03](../icewars-ships.md)
+ID 42 agrees with the later bill. That correspondence cannot validate
+cloaking for the export's round.[^Q2684][^Q3676]
+
+**Whose view?** Losing concealment makes the approach eligible for
+detection by the defender. A scanner without supplies or still
+restarting can fail to warn. The owner has a separate overview
+including arrival time, cargo and ship counts. An owner sighting
+cannot establish that the defender saw the fleet.[^Q4413][^Q5128][^Q2884]
+
+**An incomplete roster.** *Eraser* is a small-yard Evo 5 corvette.
+*Silent Sorrow* is a medium-yard cruiser with a dash for its stage.
+Both cards support concealment, as does the revised *Tarnen* list.
+The early *Kindergarten* data-sheet captions on Silent Sorrow and
+Crawler are misleading. The linked unit identifiers stay 45 and 42
+respectively as the labels change. Neither the caption nor Silent
+Sorrow's superlative establishes a research gate or a guaranteed
+combat outcome.[^Q5117][^Q1738][^Q2955][^Q3968][^Q2684][^Q3676][^Q4413]
 
 ## Could a defender see a Widowmaker?
 
@@ -541,6 +667,13 @@ and Tempest, all three also in the broader directory. These pages
 answer different questions at different dates. The [speed rows](#what-survives-without-a-ship-card)
 survive independently of the missing ship articles.[^Q1806][^Q3665][^Q3420][^Q3632][^Q3422]
 
+The narrower *Kriegsschiffe* directory grows from 22 pages to 27,
+29 and 32 under one revision. It includes a tactic (*Basen ploppen*),
+adds the ordinary Zerstörer article alongside the category, then gains
+*Adminschiffe* and two administrative vessels. These counts cannot
+measure fleet variety available to a player. Compare the
+[class descriptions](combat-roles.md) with the actual orders.[^Q1766][^Q2746][^Q2812][^Q3665]
+
 ### Which evidence would change the answer?
 
 - **An ability.** The *Tarnschiffe* category captured on 16 May 2009
@@ -574,16 +707,26 @@ by January 2007. A later card calls Downbringer unimplemented, even
 though Gargoil names it as cargo. Likewise Sirius XPi joins the cruisers
 but its own page denies implementation. Both have speed rows.[^Q1059][^Q1174][^Q1990][^Q3759][^Q3711][^Q3211][^Q2907][^Q3422]
 
+**A proposed successor.** All three Sirius XPi layouts retain the
+April 2008 account. It names Succubus as predecessor and quotes a
+medium yard, 20 hours and 890 Sol / 8,000 Gal. It also explicitly
+denies player construction and says the ship had yet to enter the
+game. The 2013 copy adds no later deployment evidence. Reading its
+speed as proof of use would even distort comparisons with Crawler
+at 800 / 8,000.[^Q2907][^Q3691][^Q4937][^Q3676][^Q3422]
+
 **Two administrative vessels** appear without a cloak label in the
 list. Both cards specify cloaking.
 
-- *TAG Vario Kreuzer* has construction figures yet its account rules
-  out player construction and use.[^Q3211][^Q4063]
+- *TAG Vario Kreuzer* quotes a medium yard in parentheses and 18 hours
+  of construction. Its account rules out player construction and use.[^Q3211][^Q4063]
 - *Rosa-Plüschhasen-Spezialschiff* sits under *Dreadnoughts*. Its card
   describes an administrative vessel with attack, raid and bombing
   abilities, 10,000 class 1 spaces, 5,000 class 2 spaces and 500
-  passenger places. Ordinary players cannot acquire it. Its name
-  alone would have put it in the wrong section.[^Q5172][^Q3066]
+  passenger places. Ordinary players cannot acquire it. The writer
+  associates sightings with sanctions. This is an exception to ordinary
+  [bombing](bombing.md) and [transport](transporters.md) roles. Listing
+  both cloak and raid on one card does not show a concealed raid.[^Q5172][^Q3066]
 
 ### What survives without a ship card?
 
@@ -667,26 +810,26 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q0128]: [Q0128](sources.csv) Z1-4
 [^Q0085]: [Q0085](sources.csv) Z1-4
 [^Q0106]: [Q0106](sources.csv) Z1-5
-[^Q0211]: [Q0211](sources.csv) Z5
+[^Q0211]: [Q0211](sources.csv) Z1-5
 [^Q0214]: [Q0214](sources.csv) Z1
 [^Q0278]: [Q0278](sources.csv) Z2-5
 [^Q0284]: [Q0284](sources.csv) Z3
 [^Q0395]: [Q0395](sources.csv) Z1-4
 [^Q0362]: [Q0362](sources.csv) Z1-4
-[^Q0617]: [Q0617](sources.csv) Z5
+[^Q0617]: [Q0617](sources.csv) Z1-5
 [^Q1354]: [Q1354](sources.csv) Z1-4
 [^Q3759]: [Q3759](sources.csv) Z3, Z17
-[^Q1888]: [Q1888](sources.csv) Z3, Z6, Z15-18
-[^Q1957]: [Q1957](sources.csv) Z15
+[^Q1888]: [Q1888](sources.csv) Z3-6, Z15-18
+[^Q1957]: [Q1957](sources.csv) Z3-6, Z10-15, L82-83
 [^Q2271]: [Q2271](sources.csv) Z3, Z15
 [^Q2272]: [Q2272](sources.csv) Z17-19
-[^Q2406]: [Q2406](sources.csv) Z3-7
-[^Q2412]: [Q2412](sources.csv) Z15
+[^Q2406]: [Q2406](sources.csv) Z3-7, Z15-17
+[^Q2412]: [Q2412](sources.csv) Z3-6, Z10-15, L94-95
 [^Q2420]: [Q2420](sources.csv) Z2-3, Z20-23
 [^Q2434]: [Q2434](sources.csv) Z17-19
 [^Q2446]: [Q2446](sources.csv) Z2-3, Z16-18
 [^Q2451]: [Q2451](sources.csv) Z2-7, Z9-16, L58-61, L70-71, L87-121
-[^Q2684]: [Q2684](sources.csv) Z3, Z6, Z15
+[^Q2684]: [Q2684](sources.csv) Z3-7, Z10-16, L82
 [^Q2751]: [Q2751](sources.csv) Z1
 [^Q2573]: [Q2573](sources.csv) Z2-7, Z9-16, L58, L63-66, L75-76, L92-126
 [^Q2670]: [Q2670](sources.csv) Z39, Z48, Z55, Z67, Z75, Z82, Z92
@@ -700,34 +843,34 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q3674]: [Q3674](sources.csv) Z1
 [^Q3745]: [Q3745](sources.csv) Z1
 [^Q3923]: [Q3923](sources.csv) Z1
-[^Q3968]: [Q3968](sources.csv) Z3, Z6, Z15
+[^Q3968]: [Q3968](sources.csv) Z3-7, Z15, L100
 [^Q4402]: [Q4402](sources.csv) Z3
 [^Q4403]: [Q4403](sources.csv) Z3
 [^Q1899]: [Q1899](sources.csv) Z18, Z22-23
 [^Q1775]: [Q1775](sources.csv) Z34-35, Z72, L34
-[^Q2907]: [Q2907](sources.csv) Z3, Z9, Z18-19
+[^Q2907]: [Q2907](sources.csv) Z3-10, Z13-19
 [^Q2949]: [Q2949](sources.csv) Z1-8
-[^Q3066]: [Q3066](sources.csv) Z3, Z8-13, Z22-24
+[^Q3066]: [Q3066](sources.csv) Z3-13, Z17-25
 [^Q3147]: [Q3147](sources.csv) Z37
-[^Q3422]: [Q3422](sources.csv) Z1, Z8, Z31, Z34, Z42-43, Z51, Z57, Z60-62
+[^Q3422]: [Q3422](sources.csv) Z1, Z6-8, Z12, Z28, Z31, Z33-34, Z42-43, Z45-46, Z51-52, Z57-58, Z60-62
 [^Q3634]: [Q3634](sources.csv) Z1
-[^Q3676]: [Q3676](sources.csv) Z3, Z8, Z18-20
+[^Q3676]: [Q3676](sources.csv) Z3-10, Z13-20, L116
 [^Q3703]: [Q3703](sources.csv) Z18-22
-[^Q3711]: [Q3711](sources.csv) Z8, Z18-23
-[^Q4063]: [Q4063](sources.csv) Z8-9, Z13-18
+[^Q3711]: [Q3711](sources.csv) Z4-9, Z18-23
+[^Q4063]: [Q4063](sources.csv) Z3-10, Z13-18
 [^Q4934]: [Q4934](sources.csv) Z8-11, Z20-23
-[^Q4972]: [Q4972](sources.csv) Z22
-[^Q4990]: [Q4990](sources.csv) Z8, Z27-36
+[^Q4972]: [Q4972](sources.csv) Z3-7, Z18-22
+[^Q4990]: [Q4990](sources.csv) Z3-9, Z13-17, Z27-36, L113-114, L178
 [^Q5040]: [Q5040](sources.csv) Z12-20
-[^Q5117]: [Q5117](sources.csv) Z3, Z6, Z15
+[^Q5117]: [Q5117](sources.csv) Z3-7, Z15-16
 [^Q5226]: [Q5226](sources.csv) Z6-8, Z10
 [^Q3432]: [Q3432](sources.csv) Z3, Z8
 [^Q2527]: [Q2527](sources.csv) Z2-7, Z9-16, L58-61, L70-71, L87-121
 [^Q3969]: [Q3969](sources.csv) Z2-7, Z9-16, L76-79, L88-89, L105-139
 [^Q4929]: [Q4929](sources.csv) Z2-7, Z9-16, L53-56, L66-67, L86-135
 [^Q2131]: [Q2131](sources.csv) Z10-12, Z17
-[^Q3668]: [Q3668](sources.csv) Z10-12, Z16
-[^Q4413]: [Q4413](sources.csv) Z10-13, Z17
+[^Q3668]: [Q3668](sources.csv) Z10-12, Z14-20
+[^Q4413]: [Q4413](sources.csv) Z10-20
 [^Q5128]: [Q5128](sources.csv) Z5-7
 [^Q2884]: [Q2884](sources.csv) Z1-3
 [^Q2379]: [Q2379](sources.csv) Z55, Z92, L120, L160
@@ -746,5 +889,20 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q3712]: [Q3712](sources.csv) Z1-9
 [^Q3736]: [Q3736](sources.csv) Z19-20
 [^Q1806]: [Q1806](sources.csv) Z1-4
-[^Q3665]: [Q3665](sources.csv) Z22-23, Z51, Z54, Z69
+[^Q3665]: [Q3665](sources.csv) Z1-5, Z22-23, Z51, Z54, Z69
 [^Q3402]: [Q3402](sources.csv) Z2-3, Z8, Z22
+[^Q2808]: [Q2808](sources.csv) Z3-6, Z10-15, L94-95
+[^Q2810]: [Q2810](sources.csv) Z3-6, Z10-15, L99-100
+[^Q3664]: [Q3664](sources.csv) Z4-7, Z18-22
+[^Q1931]: [Q1931](sources.csv) Z17
+[^Q1344]: [Q1344](sources.csv) Z17
+[^Q2411]: [Q2411](sources.csv) Z3-6, Z15-18
+[^Q4312]: [Q4312](sources.csv) Z7
+[^Q4620]: [Q4620](sources.csv) Z1-3
+[^Q1738]: [Q1738](sources.csv) Z3-7, Z15, L60
+[^Q2955]: [Q2955](sources.csv) Z3-7, Z15, L82
+[^Q3691]: [Q3691](sources.csv) Z3-10, Z13-19
+[^Q4937]: [Q4937](sources.csv) Z3-10, Z13-19
+[^Q1766]: [Q1766](sources.csv) Z1-20, Z23-28
+[^Q2746]: [Q2746](sources.csv) Z1-20, Z25-28, Z34, Z46-48, Z65
+[^Q2812]: [Q2812](sources.csv) Z1-5, Z22-23, Z53, Z65

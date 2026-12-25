@@ -22,6 +22,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 - Could a player trigger an event? Check [Events, Adventskalender and seasonal rewards](events.md).
 - Did an empty incoming list mean safety? Check [Startseite and its warnings](colony-overview.md).
 - What could a player actually do? Follow [FAQ shortcuts and Kleine Hilfen](player-help.md) or [newspaper subscriptions](diplomatic-reports.md#who-could-publish-a-newspaper).
+- Could players [skip Vendeta](combat-roles.md) and still research Victim? Did [beating five Slayers](combat-roles.md#does-defeating-five-ships-mean-destroying-five) destroy all five?
+- Could [Pflaumenmus carry an Evo 7 bomber](ship-roles.md#could-the-first-carrier-take-a-late-bomber)? Compare [Sol and Gal speeds](flight.md#which-speed-applies).
 - Could a carrier hide every fighter? Check [Raumschiffsdaten, ship roles and access](ship-roles.md).
 - Could a Manta stay hidden or leave its system? Compare [fighters and carriers](manta.md).
 - Could you keep it for later? Compare [Ressourcen, cargo, money, research and time](resource-quantities.md).
