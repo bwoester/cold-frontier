@@ -242,6 +242,39 @@ sources:
   - id: Q3432
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2527
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3969
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4929
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2131
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3668
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4413
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5128
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2884
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2379
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3708
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4788
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Raumschiffsdaten and ship roles
 
@@ -354,6 +387,65 @@ Revision 11973 spans captures before and after Runde XII
 (28 April 2012 to 27 April 2013). Its Crawler entry remains plain.
 There is no list capture within that interval here. A later capture
 of an older card cannot establish restoration of the cloak.[^Q4375][^Q4855][^Q5172][^Q5226]
+
+## Could a defender see a Widowmaker?
+
+**The ship.** *Tarnzerstörer* means a destroyer that can cloak.
+The card jokes about hiding the ship from its own captain and
+stealing refreshments. The story gives no evidence of a manual
+cloak command, a way to detect other cloaked ships, a loot order
+or a guaranteed combat outcome.[^Q2451][^Q2527][^Q2573]
+
+**The formation.** *Tarnen* describes a defending player who cannot
+see an entirely cloaked force during approach. On reaching the planet
+it is revealed for combat. Add a normal Systrans and the formation
+loses concealment, even if the destroyer is unchanged. The article
+also mentions sending single cloaked craft to scout. That tactical
+use gives no scan mode or success rate for Widowmaker.[^Q2131][^Q3668][^Q4413]
+
+**The observer.** Losing concealment alone cannot guarantee a sighting.
+The defender's [scanners](fleet-warning.md#when-does-a-fleet-become-visible)
+can be out of service. The owner's *Flottenübersicht* describes
+missions, endpoints, arrival time, cargo and ship counts for their own
+flights. The two descriptions concern different viewers. A subsequent
+[combat report](message-folders.md#who-received-which-report) does
+not prove advance warning.[^Q5128][^Q2884]
+
+### What did the yard require?
+
+The cards agree on *Werfttyp mittlere*. The September 2006 and April
+2007 edits show a dash under *Evolutionsstufe*. The August 2007 edit
+specifies **5**. The earlier dash leaves the stage unknown. Nothing
+here dates a change in access or identifies the exact research path.
+The [research mapping](../icewars-ship-research.md) also leaves ID 43
+open.[^Q2451][^Q2527][^Q2573][^Q3969][^Q4929]
+
+The two inner tables separate ship properties from *Kosten*. Each cost
+row pairs two labels with their values. All five cards give the same
+figures.[^Q2451][^Q2527][^Q2573][^Q3969][^Q4929]
+
+| Cost field | Value      | Paired field | Value |
+| ---------- | ---------- | ------------ | ----- |
+| Eisen      | 0          | Eis          | 0     |
+| Stahl      | 3,600      | Wasser       | 0     |
+| VV4A       | 1,000      | Energie      | 3,350 |
+| Chemie     | 3,000      | Credits      | 0     |
+| Dauer      | 8 h 00 min | Bevölkerung  | 80    |
+
+These are construction entries. They do not measure flight fuel,
+passengers or when the yard debits the population. Compare the
+[IW-03 destroyer row](../icewars-ships.md#destroyers-5). Its nonzero
+costs agree. Eight hours equal 28,800 seconds, consistent with the raw
+duration if expressed in seconds. A separate speed list gives 360 Sol
+and 6,700 Gal. Neither set of numbers determines the time of detection
+or proves availability in Runde XII.[^Q3969][^Q4929][^Q3422][^Q5226]
+
+**Reading the links.** The *Bevölkerung* link uses an older encoding
+of the umlaut than the archived *Ressourcen* section. For *Chemie*
+the later section starts with a lower-case letter while the link
+still targets an upper-case initial. In both cases the destination
+article survives. Check the cost cells directly before treating a
+missing section match as missing data.[^Q2451][^Q3969][^Q4929][^Q2379][^Q3708][^Q4788]
 
 ## Can a listed ship be built?
 
@@ -473,10 +565,10 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q2420]: [Q2420](sources.csv) Z2-3, Z20-23
 [^Q2434]: [Q2434](sources.csv) Z17-19
 [^Q2446]: [Q2446](sources.csv) Z2-3, Z16-18
-[^Q2451]: [Q2451](sources.csv) Z3, Z6, Z15
+[^Q2451]: [Q2451](sources.csv) Z2-7, Z9-16, L58-61, L70-71, L87-121
 [^Q2684]: [Q2684](sources.csv) Z3, Z6, Z15
 [^Q2751]: [Q2751](sources.csv) Z1
-[^Q2573]: [Q2573](sources.csv) Z3, Z6, Z15
+[^Q2573]: [Q2573](sources.csv) Z2-7, Z9-16, L58, L63-66, L75-76, L92-126
 [^Q2670]: [Q2670](sources.csv) Z39, Z48, Z55, Z67, Z75, Z82, Z92
 [^Q2738]: [Q2738](sources.csv) Z3-7, Z16
 [^Q2762]: [Q2762](sources.csv) Z3, Z6, Z15-18
@@ -497,7 +589,7 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q2949]: [Q2949](sources.csv) Z1-8
 [^Q3066]: [Q3066](sources.csv) Z3, Z8-13, Z22-24
 [^Q3147]: [Q3147](sources.csv) Z37
-[^Q3422]: [Q3422](sources.csv) Z1, Z8, Z31, Z34, Z42-43, Z51, Z60-62
+[^Q3422]: [Q3422](sources.csv) Z1, Z8, Z31, Z34, Z42-43, Z51, Z57, Z60-62
 [^Q3634]: [Q3634](sources.csv) Z1
 [^Q3676]: [Q3676](sources.csv) Z3, Z8, Z18-20
 [^Q3703]: [Q3703](sources.csv) Z18-22
@@ -510,3 +602,14 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q5117]: [Q5117](sources.csv) Z3, Z6, Z15
 [^Q5226]: [Q5226](sources.csv) Z6-8
 [^Q3432]: [Q3432](sources.csv) Z3, Z8
+[^Q2527]: [Q2527](sources.csv) Z2-7, Z9-16, L58-61, L70-71, L87-121
+[^Q3969]: [Q3969](sources.csv) Z2-7, Z9-16, L76-79, L88-89, L105-139
+[^Q4929]: [Q4929](sources.csv) Z2-7, Z9-16, L53-56, L66-67, L86-135
+[^Q2131]: [Q2131](sources.csv) Z10-12, Z17
+[^Q3668]: [Q3668](sources.csv) Z10-12, Z16
+[^Q4413]: [Q4413](sources.csv) Z10-13, Z17
+[^Q5128]: [Q5128](sources.csv) Z5-7
+[^Q2884]: [Q2884](sources.csv) Z1-3
+[^Q2379]: [Q2379](sources.csv) Z55, Z92, L120, L160
+[^Q3708]: [Q3708](sources.csv) Z57, Z96, L142, L185
+[^Q4788]: [Q4788](sources.csv) Z57, Z96, L115, L158
