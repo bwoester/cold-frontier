@@ -215,6 +215,15 @@ sources:
   - id: Q5191
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2895
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3995
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2511
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -280,6 +289,23 @@ For that, hold mine type and modifiers fixed and compare both scans
 and actual yield with room in storage. The sources leave the changeover
 date and any treatment of existing colonies open.[^Q0438][^Q4113][^Q5191]
 
+## Was the Kleiner Eisenminenkomplex a separate building?
+
+**Yes in the wiki catalogue.** Both captures of revision 10327 call
+it a much larger extraction building than the *Große Eisenmine*.
+Only the later copy marks *Förderungsgebäude* as a redirect. That
+link leads to the list. The comparison supplies no rate and gives
+no upgrade path.[^Q2895][^Q3995][^Q4026]
+
+Read the two rows separately at 100% density without genetic or
+government modifiers (Z2, Z4–5, Z35). The large mine takes eight
+hours and yields 80 Eisen for 5 Energie per hour with *Robotik*.
+Its own article lists five workers. See [iron and steel](iron-and-steel.md).
+The complex takes ten hours and yields 200 Eisen per hour. Its row
+requires the research beginning *Das Loch* and the building *Ein Berg*.
+The dash in the expense column leaves power use uncertain. There
+is no basis here for scaling the five workers with output.[^Q2511][^Q3882][^Q4113]
+
 ## Which inputs can change another production line?
 
 **Special sites.** At the stated benchmarks (Z12–14, Z35) a Mondbergwerk gives 40
@@ -293,9 +319,6 @@ the complex *wir brauchen Extra-Käse*. Individual descriptions put
 10, 5 and 25 people respectively on those lines. The larger factory
 therefore claims four times the small output with half the staff.
 No part-staffed yield follows.[^Q4113][^Q3973][^Q3977][^Q3997]
-The ten-hour *kleiner Eisenminenkomplex* lists 200 Eisen/h, research
-beginning *Das Loch* and *Ein Berg* as a building requirement. The
-expense dash leaves its power demand uncertain.[^Q3882]
 
 **Power can feed its own inputs.** Compare these hourly examples from
 the generation rows (Z15–23), grouped by technology.[^Q4113]
@@ -412,9 +435,9 @@ for a blocked co-product follows from these balances.
 
 [Storage and timing](storage.md) · [Historical questions](README.md)
 
-[^Q3882]: [Q3882](sources.csv) Z1-14, Z15-23, Z24-37, L80, L150
+[^Q3882]: [Q3882](sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
 [^Q4026]: [Q4026](sources.csv) Z2-4, Z12-17, Z25-37
-[^Q4113]: [Q4113](sources.csv) Z2-14, Z15-23, Z25-36
+[^Q4113]: [Q4113](sources.csv) Z2-14, Z15-23, Z25-36, L89
 [^Q5141]: [Q5141](sources.csv) Z2-14, Z15-23, Z25-36
 [^Q2508]: [Q2508](sources.csv) Z2-11, Z20-28
 [^Q3973]: [Q3973](sources.csv) Z1
@@ -483,3 +506,6 @@ for a blocked co-product follows from these balances.
 [^Q3926]: [Q3926](sources.csv) Z10-24
 [^Q4342]: [Q4342](sources.csv) Z10-23
 [^Q5191]: [Q5191](sources.csv) Z29-32
+[^Q2895]: [Q2895](sources.csv) Z1, L58
+[^Q3995]: [Q3995](sources.csv) Z1, L76
+[^Q2511]: [Q2511](sources.csv) Z1-8

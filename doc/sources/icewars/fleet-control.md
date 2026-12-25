@@ -501,7 +501,7 @@ sending messages. A grant to recall does not establish access to every
 flight, a right to withdraw guests or the fate of a pending request
 after permission changes.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109][^Q5123]
 
-**Absence.** *Urlaubsmodus* describes ships already travelling
+**Absence.** [Urlaubsmodus](account-access.md#what-continued-during-urlaubsmodus) describes ships already travelling
 continuing to their targets. Later texts expressly preserve incoming
 attacks but require one's own ships to be home or stationed before
 activation. Even one transport in flight blocks entry under that
