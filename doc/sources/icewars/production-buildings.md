@@ -293,9 +293,13 @@ date and any treatment of existing colonies open.[^Q0438][^Q4113][^Q5191]
 
 **Yes in the wiki catalogue.** Both captures of revision 10327 call
 it a much larger extraction building than the *Große Eisenmine*.
-Only the later copy marks *Förderungsgebäude* as a redirect. That
-link leads to the list. The comparison supplies no rate and gives
-no upgrade path.[^Q2895][^Q3995][^Q4026]
+The comparison supplies no rate and gives no upgrade path.
+Only the later copy (20 June 2009) marks *Förderungsgebäude* as a
+redirect. The earlier separate table goes straight from the large
+mine to the small chemical plant. A capture through the redirect
+on 30 June reaches a list with the complex between them. The list
+was already captured directly on 18 June. This sequence cannot date
+the building's introduction.[^Q2895][^Q3995][^Q2508][^Q4026][^Q3882]
 
 Read the two rows separately at 100% density without genetic or
 government modifiers (Z2, Z4–5, Z35). The large mine takes eight
@@ -436,7 +440,7 @@ for a blocked co-product follows from these balances.
 [Storage and timing](storage.md) · [Historical questions](README.md)
 
 [^Q3882]: [Q3882](sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
-[^Q4026]: [Q4026](sources.csv) Z2-4, Z12-17, Z25-37
+[^Q4026]: [Q4026](sources.csv) Z2-6, Z12-17, Z25-37, L89
 [^Q4113]: [Q4113](sources.csv) Z2-14, Z15-23, Z25-36, L89
 [^Q5141]: [Q5141](sources.csv) Z2-14, Z15-23, Z25-36
 [^Q2508]: [Q2508](sources.csv) Z2-11, Z20-28
