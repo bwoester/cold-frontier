@@ -96,6 +96,8 @@ The [Manta through Zeitung review](https://github.com/bwoester/cold-frontier/iss
 
 The [first Hauptseite review](https://github.com/bwoester/cold-frontier/issues/240) compares [the community index and its targets](icewars/wiki-navigation.md), [Events and seasonal gifts](icewars/events.md), [early play styles](icewars/highscore.md#was-the-opening-a-race-for-rank) and [round recollections](icewars/round-history.md#what-survives-of-the-first-rounds).
 
+The [second Hauptseite review](https://github.com/bwoester/cold-frontier/issues/241) follows [the April reset](icewars/wiki-navigation.md#what-changed-after-the-april-reset), [strategy links](icewars/wiki-navigation.md#what-changed-behind-the-strategy-links) and [late entry advice](icewars/wiki-navigation.md#what-could-a-late-entrant-learn) across changes in the wiki article count.
+
 Use the [wiki title inventory](icewars-wiki.md) to select further articles from the private archive index. Its 699 title groups include the five titles below. Review status here applies only to the cited versions.
 
 Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The initial PDF review preceded HTML reconciliation. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.
