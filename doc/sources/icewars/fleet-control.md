@@ -482,6 +482,9 @@ warnings, later fleet sorting and persistent cargo, route and attack
 options. A shortcut selects ships. None demonstrates that hiding a
 control revokes the underlying right.[^Q2409][^Q5116][^Q0008][^Q0094][^Q0320][^Q1988][^Q2410][^Q2866][^Q3725][^Q2953]
 
+See also [diplomatic filters on scan shortcuts](diplomatic-reports.md)
+and [an attack crossing peace](war-declarations.md).
+
 **A warning can matter.** *Noobschutz* bars attacks by other players
 for a stated 21 days from first login unless ended early. An early
 account names launching attacks on players. Later ones include an
