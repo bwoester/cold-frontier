@@ -219,6 +219,8 @@ against a matched solo player.[^Q3492][^Q1078][^Q1342][^Q2878][^Q3493][^Q4145]
 
 ## A player arriving later
 
+For the date and scope of the four guides, see [Tipps für Späteinsteiger](wiki-navigation.md#what-could-a-late-entrant-learn).
+
 The alliance guide says early military weakness makes acceptance
 as a *Buddler* easier than as a *Fleeter*. It recommends seeking
 local protection. A new alliance of peers may have no advanced

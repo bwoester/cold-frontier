@@ -101,6 +101,132 @@ sources:
   - id: Q3206
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1087
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1088
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1226
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3109
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1173
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1091
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1094
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1024
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1121
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2616
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3217
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4655
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5022
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1424
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5008
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5037
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1100
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1102
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1107
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1113
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1422
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1549
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1671
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1716
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2056
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1148
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1377
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1975
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3329
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4656
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4909
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5216
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3259
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3456
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2545
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3243
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5121
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3455
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2547
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5100
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3107
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3458
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -185,6 +311,98 @@ name to *Liste von Spezialgebäuden*. Compare the earlier direct entries
 before using a [building list](building-unlocks.md) for a specific
 period. None of these home pages establishes rules for Runde XII.[^Q0990][^Q1060][^Q1065][^Q1068][^Q1085][^Q0052][^Q0988][^Q3206][^Q5226]
 
+## What changed after the April reset?
+
+**14 April 2006 edit.** Both captures on 21 April omit *Deklarationen*
+between *Wirtschaft* and *Flotten*. There is no replacement link there.
+Compare the [older menu and the dated aid accounts](#could-a-player-still-request-deklarationen).
+The page now links *Doku-Bauplan* twice, once for new contributors
+and once under a question about the purpose of the wiki. The trial
+chronology adds *Chronik Alpha 0.4* between 0.385 and 0.42.[^Q1085][^Q1087][^Q1088]
+
+The earliest surviving *Doku-Bauplan* cites a discussion on 14 April.
+It asks writers to hold back little-known changes in the current round,
+include material from previous rounds, omit building research paths
+and select only important research. Later guidance retains those limits.
+An old feature can therefore remain visible while a new one goes
+undocumented. This is an editorial policy. Its application in any one
+case needs evidence. See [dating research rules](research-penalty.md#how-strong-is-the-dating).[^Q1226][^Q3109]
+
+Even the May *Alpha 0.42* stub points to *Alpha 0.4* as an example.
+The [source register](sources.csv) contains 15 *Chronik Alpha 0.4* captures,
+all flagged for encoding review. We have evidence for a reference,
+but the text is excluded from this review. See [the earliest chronicles](round-history.md#what-survives-of-the-first-rounds).[^Q1087][^Q1173]
+
+**25 April edit.** In the tips column the link above *Schutz gegen
+Bomben* (*Spielablauf*) disappears. *Startstrategien* appears below it. The two
+May captures give 266 and 268 articles. The old guide compares
+[playing styles](highscore.md#was-the-opening-a-race-for-rank).
+The earliest surviving strategy index has a 10 May edit and covers
+only the first few days. Its scope on 25 April remains unknown.[^Q1087][^Q1091][^Q1094][^Q1024][^Q1121]
+
+## What changed behind the strategy links?
+
+Even **one revision** can lead readers to different places. In
+*Startstrategien* revision 7298, *Die ersten Stunden* already has an
+article path in September 2006. Five other entries invite editing.
+By August 2007 *Schaufensterbummel* has an article path. By September
+2008 so does *Der Weg des Buddlers*. The captions stay the same.
+The surviving *Schaufensterbummel* jokes about clicking everything.
+It supplies no discount or reliable action sequence.[^Q1121][^Q2616][^Q3217][^Q5022]
+
+Revision 11765 drops *Wandern mit Punktefritten*. The *Buddler* and
+*Fleeter* labels now lead to two *Was bau ich …?* articles. The
+first recommends different buildings by planet and the second asks
+whether suppliers are near enough to deliver. These are player choices.
+The surviving *Die ersten Stunden* guide limits its third opening
+to the start of a round. A reader joining late cannot assume every
+opening applies. Compare [supplier roles](research-support.md#two-players-starting-together).[^Q4655][^Q5008][^Q5037][^Q1424]
+
+## What could a late entrant learn?
+
+**3 July edit.** *Tipps für Späteinsteiger* joins *Spielstart*.
+*Verteidigungsanlagen* moves from there to *Spezialitäten* in the
+same table cell. The February and September defence accounts both
+give ten planetary defence slots per level. The move supplies no
+evidence of a new [defence requirement](defence.md#where-could-weapons-go).[^Q1094][^Q1100][^Q1102][^Q1148][^Q1377]
+
+The new directory introduces four topics. Its first usable capture is
+16 January 2007, between two captures of the same home page with
+309 articles. All five layouts of revision 7468 link to the same
+topics. Two versions of the later category list those four titles
+alphabetically. The directory cannot tell us what answers readers
+saw in July 2006.[^Q1716][^Q2056][^Q1975][^Q3329][^Q4656][^Q4909][^Q5216][^Q3259][^Q3456]
+
+- **Finding a site.** A 2007 guide suggests sharing scans.
+  A later version mentions *Techteams*. A September 2009 edit
+  retains the advice below a new claim that from round 9 a world
+  left uncolonized for some time could be rerolled. The interval
+  and validity of an earlier scan remain unclear. See [late entry
+  and site changes](research-support.md#a-player-arriving-later).[^Q2545][^Q3243][^Q5121]
+- **Finding allies.** The writer recommends contacting nearby
+  alliances and expects better prospects for a *Buddler* than a
+  *Fleeter*. Compare [who could admit a player](alliance-rights.md#from-applicant-to-member).[^Q3455]
+- **Protecting stock.** The guide recommends bunkers, defences or
+  sending goods away overnight and recalling the transports. See
+  [what a raid could reach](raid-stock.md#how-could-a-scan-become-misleading).[^Q2547][^Q5100]
+- **Raiding.** The guide suggests trying inactive targets and
+  warns about retaliation. It offers no guarantee of safety or
+  [successful loading](raids.md#three-views-of-one-attempt).[^Q3107][^Q3458]
+
+## Did a larger wiki change the advice?
+
+The July and August captures display **288, 288, 289 and 290**
+articles. The second 288 has extra whitespace around a parser cache
+comment after the last table. All four show the same edit time.
+None gives a revision number.[^Q1100][^Q1102][^Q1107][^Q1113]
+
+From November into January the counts reach **300, 301, 308 and
+309** under revision **7467**. The four forum links change HTML
+quotation style between August and November. Across both series
+all 65 links retain their destinations, labels and positions. The only
+change in the reading text is the counter. This dates neither a new
+player benefit nor a rule in Runde XII.[^Q1113][^Q1422][^Q1549][^Q1671][^Q1716][^Q2056][^Q5226]
+
 [^Q0007]: [Q0007](sources.csv) Z1-4, Z11-21, Z32-40, L56, L63-65, L84, L115
 [^Q0061]: [Q0061](sources.csv) Z2-8
 [^Q1085]: [Q1085](sources.csv) Z7-12, Z21-30, Z33-40, Z47, Z62-77, L43-46, L79, L111, L120-122, L197
@@ -218,3 +436,45 @@ period. None of these home pages establishes rules for Runde XII.[^Q0990][^Q1060
 [^Q0052]: [Q0052](sources.csv) Z1-4
 [^Q0988]: [Q0988](sources.csv) Z1-4
 [^Q3206]: [Q3206](sources.csv) Z1-4
+[^Q1087]: [Q1087](sources.csv) Z2-5, Z14-22, Z38-40, Z62-78, L35, L78-79, L106-113, L120-121, L198
+[^Q1088]: [Q1088](sources.csv) Z3, Z38-40, Z66-78, L35, L78-79, L112, L120-121, L198
+[^Q1226]: [Q1226](sources.csv) Z1-5
+[^Q3109]: [Q3109](sources.csv) Z1-7
+[^Q1173]: [Q1173](sources.csv) Z1-3
+[^Q1091]: [Q1091](sources.csv) Z14-22, Z62-78, L57, L106-113, L120-121, L198
+[^Q1094]: [Q1094](sources.csv) Z14-22, Z62-78, L57, L106-113, L120-121, L198
+[^Q1024]: [Q1024](sources.csv) Z1-16, Z17-27
+[^Q1121]: [Q1121](sources.csv) Z10-24, L48-59
+[^Q2616]: [Q2616](sources.csv) Z11-24, L70-81
+[^Q3217]: [Q3217](sources.csv) Z11-24, L70-81
+[^Q4655]: [Q4655](sources.csv) Z11-22, L87-96
+[^Q5022]: [Q5022](sources.csv) Z1-3
+[^Q1424]: [Q1424](sources.csv) Z1-7, Z32-36
+[^Q5008]: [Q5008](sources.csv) Z10-12
+[^Q5037]: [Q5037](sources.csv) Z7-12
+[^Q1100]: [Q1100](sources.csv) Z1-13, Z14-31, Z33-53, Z55-79, L35, L43-46, L58, L64, L108-114, L121-125, L197
+[^Q1102]: [Q1102](sources.csv) Z14-31, Z68-79, L58, L64, L121-127, L199
+[^Q1107]: [Q1107](sources.csv) Z14-31, Z68-79, L58, L108, L121-127, L199
+[^Q1113]: [Q1113](sources.csv) Z14-31, Z68-79, L30, L43-46, L58, L121-127, L199
+[^Q1422]: [Q1422](sources.csv) Z14-31, Z68-79, L35, L48-51, L63, L113-119, L126, L192, L200
+[^Q1549]: [Q1549](sources.csv) Z14-31, Z68-79, L63, L113-119, L126, L192, L200
+[^Q1671]: [Q1671](sources.csv) Z14-31, Z68-79, L63, L113-119, L126, L192, L200
+[^Q1716]: [Q1716](sources.csv) Z14-31, Z68-79, L63, L113-119, L126, L192, L200
+[^Q2056]: [Q2056](sources.csv) Z14-31, Z68-79, L63, L113-119, L126, L192, L200
+[^Q1148]: [Q1148](sources.csv) Z1-7
+[^Q1377]: [Q1377](sources.csv) Z1-7
+[^Q1975]: [Q1975](sources.csv) Z1-9, L37-44, L107, L115
+[^Q3329]: [Q3329](sources.csv) Z1-9, L75-82, L154, L162
+[^Q4656]: [Q4656](sources.csv) Z1-9, L77-84, L156, L164
+[^Q4909]: [Q4909](sources.csv) Z1-9, L53-61, L197, L212
+[^Q5216]: [Q5216](sources.csv) Z1-9, L42-50, L143, L152
+[^Q3259]: [Q3259](sources.csv) Z1-10, L62-68
+[^Q3456]: [Q3456](sources.csv) Z1-10, L85-91
+[^Q2545]: [Q2545](sources.csv) Z1-3
+[^Q3243]: [Q3243](sources.csv) Z1-3
+[^Q5121]: [Q5121](sources.csv) Z1-5
+[^Q3455]: [Q3455](sources.csv) Z1-3
+[^Q2547]: [Q2547](sources.csv) Z5-10
+[^Q5100]: [Q5100](sources.csv) Z5-10
+[^Q3107]: [Q3107](sources.csv) Z3-5, Z7-11
+[^Q3458]: [Q3458](sources.csv) Z3-5, Z7-11
