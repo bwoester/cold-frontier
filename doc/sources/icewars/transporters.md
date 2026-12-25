@@ -290,6 +290,9 @@ the right class for a requested return load.[^Q4957][^Q3250][^Q5041]
 
 Compare [cargo space and colony storage](resource-quantities.md#what-could-a-ship-carry).
 
+See [Raumschiffsdaten and ship roles](ship-roles.md) for carriers,
+ships with several holds and vessels unavailable to ordinary players.
+
 ## Two holds and a passenger count
 
 *Transportieren* moves from left and right columns to explicit weights.

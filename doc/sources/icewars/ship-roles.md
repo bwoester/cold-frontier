@@ -1,0 +1,512 @@
+---
+type: historical-mechanic
+title: Raumschiffsdaten and ship roles
+sources:
+  - id: Q0221
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0387
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0570
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0644
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1059
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1174
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1990
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2115
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2204
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2267
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2294
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2423
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2496
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2513
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2771
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3211
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3359
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3840
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4375
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4855
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5172
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0110
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0128
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0085
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0106
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0211
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0214
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0278
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0284
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0395
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0362
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0617
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1354
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3759
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1888
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1957
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2271
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2272
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2406
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2412
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2420
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2434
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2446
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2451
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2684
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2751
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2573
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2670
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2738
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2762
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3250
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3558
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3806
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3435
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3439
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3674
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3745
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3923
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3968
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4402
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4403
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1899
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1775
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2907
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2949
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3066
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3147
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3422
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3634
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3676
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3703
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3711
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4063
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4934
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4972
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4990
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5040
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5117
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5226
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3432
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Raumschiffsdaten and ship roles
+
+**Can a Mule carry a fighter that cannot cloak?** Yes, according to
+its card. It allows 80 fighters or bombers plus 100 probes. The
+formation then loses concealment if even one embarked fighter cannot
+cloak. Looking up *Jäger* under *Trägerschiffe* in
+**Raumschiffsdaten** answers neither the
+compatibility question for a particular fighter nor the visibility
+question for the loaded fleet.[^Q2513][^Q1888][^Q5040]
+
+## What fits in a hold?
+
+The earliest surviving list separates goods, people and embarked craft within
+*Zivile Schiffe*. The later link to *Chem. Elemente* replaces
+*Chemie* without changing the division of goods. The linked words in parentheses
+describe cargo. The names below them identify vessels.[^Q0221][^Q2771]
+
+| List heading           | Meaning of the list        | Independent check                                                                                                          |
+| ---------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Klasse 1 Transporter   | Eisen, Stahl, VV4A, Chemie | Transportieren explicitly restricts Systrans, Gorgol and Kamel to these goods.[^Q0110][^Q0278]                             |
+| Klasse 2 Transporter   | Eis, Wasser, Energie       | Lurch, Eisbär and Waschbär take the other set. The return order also distinguishes sets A and B.[^Q0278][^Q0284]           |
+| Kolonisten Transporter | Crux and Kolpor            | Crux specifies room for 500 people. This says nothing about a resource hold.[^Q0106]                                       |
+| Trägerschiffe          | Sonden, Jäger, Bomber      | Check the carrier and its load together. Some fighters need a carrier even for a flight within one system.[^Q1354][^Q3703] |
+
+**Can the holds mix goods?** The early Systrans and Lurch texts each
+explicitly allow a mixture within their respective lists. Later versions
+name the numbered classes. The maxima are alternatives. The lists alone
+give neither weights nor a rule for transferring spare capacity between
+classes.[^Q0128][^Q0085][^Q0395][^Q0362]
+
+**Calculated check.** The freight guide and *Ressourcen* give one
+space per Energie and two per Wasser or Eis. With the stated Lurch
+maxima, 600 Wasser and 800 Energie would use 1,200 + 800 = 2,000
+spaces. This is a calculation from the written rules. No dispatch
+record accompanies the example. See [weights and alternative loads](transporters.md)
+and [outward and return orders](freight.md).[^Q0085][^Q3250][^Q2670]
+
+**When did the larger ships appear in the list?** The edit of
+21 January 2007 adds Flughund to class 1. Its link changes from
+editing to reading under revision 8728. Seepferdchen then joins
+class 2. The early Flughund card claims superlatives. A later one
+supplies 400,000 spaces. The Seepferdchen account gives 250,000. These values come
+from the ships, independently of their order in the lists.[^Q1990][^Q2115][^Q2204][^Q2267][^Q2271][^Q3432][^Q2446]
+
+In the June 2007 edit the names Gorgol 9 and Kamel Z-98 replace Gorgol and
+Kamel. The older iron maxima of 20,000 and 75,000 agree with the
+respective class capacities on cards captured in December 2008.
+This supports matching the names for comparison. It cannot date a
+rename, upgrade or introduction.[^Q2496][^Q2513][^Q2434][^Q2272][^Q3250][^Q3435][^Q3439]
+
+## Which craft can make the trip?
+
+- **Leaving the system.** The Jäger article describes escort duty
+  and a carrier requirement beyond the solar system. For *Sirius X300*
+  the restriction is stronger. An early account requires a carrier
+  even to leave the planet. The later one specifies Gargoil alone.
+  The speed table gives zero in both columns. Zero in just one
+  column would leave local movement a separate question.[^Q3745][^Q1354][^Q3703][^Q3422]
+- **Sharing space.** Early Pflaumenmus wording offers 40 fighters
+  and bombers **or** 50 probes. A later account groups 40 fighters
+  or bombers **with** 50 probes. X12 moves from an ambiguous 100
+  to an explicit additional 100 probes alongside 100 fighters or
+  bombers. Neither list punctuation nor the shipyard bill resolves
+  which mixed loads a particular round accepted.[^Q0211][^Q2412][^Q0617][^Q1957]
+- **Compatibility.** Gargoil has separate entries for 300 ships and
+  300 probes. Its Evo 7 list names Nova, Sirius X300 and Downbringer.
+  Nova also requires Gargoil. Yet the Pflaumenmus list includes
+  Nepomuk, itself an Evo 7 bomber. The general division by evolution
+  stage fails to explain both accounts. See [bomber transport](bomb-damage.md)
+  for the conflicting travel terminology as well.[^Q3711][^Q4972][^Q4990][^Q2738][^Q0214]
+- **Mission.** A Sonde can spy or survey and is described as disposable.
+  The Bomber article reserves destruction of enemy buildings for
+  bombers. Keep that ordinary class description separate from special
+  privileges below. No manifest here shows how a carrier loss affected
+  embarked craft.[^Q3923][^Q3674][^Q3066]
+
+## Did Crawler lose its cloak?
+
+The January 2007 list adds Nova and Nepomuk under *Bomber*, Gatling
+under *Korvetten*, Widowmaker and Crawler under *Zerstörer* and
+Silent Sorrow under *Kreuzer*. The basic Nova card confirms its type.
+Gatling and Crawler still lead to editing in three layouts of the
+expanded list. Ordinary links replace both in Q2496. None of these
+link changes establishes operational availability.[^Q1990][^Q2406][^Q2267][^Q2294][^Q2423][^Q2496]
+
+1. **List labels.** The June 2007 edit adds [Nightcrawler](nightcrawler.md)
+   and Eraser, marking them and Mule, Nepomuk, Widowmaker and Silent
+   Sorrow as cloakable. Crawler is plain. The December 2007 edit
+   reverses the two destroyers' order and labels **both**. The July 2008 edit
+   restores their order with both labels intact. The June 2011 edit
+   keeps the label on Widowmaker alone.[^Q2513][^Q2771][^Q3211][^Q4375]
+2. **Card evidence.** The Widowmaker accounts explicitly describe
+   a destroyer that can cloak. Crawler also has affirmative cards,
+   one even ruling out bombing. The other class labels have support
+   in individual cards. For Nightcrawler the hidden information
+   includes approach time.[^Q2451][^Q2573][^Q2684][^Q3676][^Q2762][^Q5117][^Q3968][^Q2738][^Q1888]
+3. **Reported use.** The *Chronik 0.696* author credits Crawler's
+   speed and cloaked attacks with a wartime advantage and reports
+   Gatling success against fighters. This is testimony about play,
+   stronger for use than the Gatling stub, which questions continuity
+   after Alpha 0.1337. Neither supplies combat probabilities.[^Q3147][^Q2751]
+4. **Dated change.** *Tarnen* explicitly assigns the loss to the
+   restart in Runde 9. That claim explains the later omission better
+   than list order does. It also says an uncloaked fighter or bomber
+   reveals the formation even aboard a cloaked carrier. Compare
+   [approach visibility](fleet-warning.md).[^Q5040]
+
+Revision 11973 spans captures before and after Runde XII
+(28 April 2012 to 27 April 2013). Its Crawler entry remains plain.
+There is no list capture within that interval here. A later capture
+of an older card cannot establish restoration of the cloak.[^Q4375][^Q4855][^Q5172][^Q5226]
+
+## Can a listed ship be built?
+
+Downbringer enters the fighter list alongside Sirius X300 and disappears
+by January 2007. A later card calls Downbringer unimplemented, even
+though Gargoil names it as cargo. Likewise Sirius XPi joins the cruisers
+but its own page denies implementation. Both have speed rows.[^Q1059][^Q1174][^Q1990][^Q3759][^Q3711][^Q3211][^Q2907][^Q3422]
+
+**Two administrative vessels** appear without a cloak label in the
+list. Both cards specify cloaking.
+
+- *TAG Vario Kreuzer* has construction figures yet its account rules
+  out player construction and use.[^Q3211][^Q4063]
+- *Rosa-Plüschhasen-Spezialschiff* sits under *Dreadnoughts*. Its card
+  describes an administrative vessel with attack, raid and bombing
+  abilities, 10,000 class 1 spaces, 5,000 class 2 spaces and 500
+  passenger places. Ordinary players cannot acquire it. Its name
+  alone would have put it in the wrong section.[^Q5172][^Q3066]
+
+### What survives without a ship card?
+
+Three other names have list and speed evidence but no matching article
+or redirect in the reviewed register. The speed table has separate Sol
+and Gal columns. The last column below comes from [IW-03](../icewars-ships.md),
+an export dated May 2014 whose round is uncertain.[^Q3211][^Q5172][^Q3422]
+
+| Name           | List section            | Sol / Gal      | XML ID and baubar |
+| -------------- | ----------------------- | -------------- | ----------------- |
+| Quasal         | Schlachtschiffe[^Q2949] | 380 / 6,000    | 50 · 1            |
+| Tempest        | Dreadnoughts            | 180 / 5,450    | 52 · 1            |
+| Nimbus BP-1729 | Dreadnoughts            | 4,800 / 85,000 | 29 · 0            |
+
+The [same export](../icewars-ships.md) marks Downbringer (32), Sirius XPi (47) and TAG Vario
+Kreuzer (58) with 1. That flag cannot settle historical access by
+itself. In particular, 0 alone gives Nimbus no confirmed owner or
+special powers. The [research mapping](../icewars-ship-research.md)
+leaves the three prerequisites unresolved. A dated order or combat
+report with the named craft would help test actual use.
+
+## Why look outside the transport lists?
+
+- **Founding.** Follow the spelling from *KlS-01* to *KlSS-01*.
+  Both spellings later redirect to *KISS-01*. The cards agree on
+  10,000 class 1 spaces, 1,000 class 2 spaces and 150 people. The
+  later account explicitly permits ordinary transport. INS-03A has
+  the same two cargo figures, 500 passenger places and permission
+  to leave the galaxy. Separate entries do not demonstrate a
+  simultaneous full load. See [colony ships](colony-ships.md).[^Q2420][^Q2513][^Q3558][^Q3806][^Q4934]
+- **Deployment.** Kampfbasis Alpha and Beta move from *Spezialschiffe*
+  into their own section with Gamma and Sammelbasis. The article on
+  [mobile bases](base-deployment.md) denies freight and combat to
+  the base ship itself. The expanded list puts Robominer V1 in
+  the section where Sammelbasis appeared. The latter survives as
+  a heading link. The ship deploys the [collection base](robot-mining.md).
+  The two names describe stages of deployment.[^Q0387][^Q0570][^Q1059][^Q1174][^Q3211][^Q3634][^Q1899][^Q1775]
+- **Classification.** Artefaktsammelbasis Alpha and Beta join the
+  base section even though their cards say *Spezialschiff*. Likewise
+  the civil carrier role coexists with four different [IW-03 categories](../icewars-ships.md)
+  for Pflaumenmus (destroyer), X12 (cruiser), Mule (battleship) and
+  Gargoil (Dreadnought).[^Q2771][^Q4402][^Q4403][^Q5172]
+
+## How to read another capture
+
+Start at the section heading. The contents table points to four
+sections from Q1174 onward. The last layout replaces the table with
+a block containing the same four jumps. The links *Kampf-* and
+*Sammelbasen* in the heading point to articles, unlike the jump
+to that section.[^Q1174][^Q3211][^Q3359][^Q3840][^Q4855][^Q5172]
+
+Check the destination separately. The December 2004 and February
+2005 copies share a reading, but X12, Victim and two bases change
+from edit links to ordinary links. Even the second layout predates
+the first archived X12 card. Its next capture already has that
+card available for comparison. A link can change while the list
+editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
+
+[^Q0221]: [Q0221](sources.csv) Z1-16
+[^Q0387]: [Q0387](sources.csv) Z36-44, L50, L64, L81-82
+[^Q0570]: [Q0570](sources.csv) Z36-44, L50, L64, L81-82
+[^Q0644]: [Q0644](sources.csv) L50
+[^Q1059]: [Q1059](sources.csv) Z17-22, Z40-49
+[^Q1174]: [Q1174](sources.csv) Z2-6, Z19-22, Z24-29, Z48-53, L36-44
+[^Q1990]: [Q1990](sources.csv) Z8-18, Z24-47
+[^Q2115]: [Q2115](sources.csv) Z8-12, L50
+[^Q2204]: [Q2204](sources.csv) Z8-12, L50
+[^Q2267]: [Q2267](sources.csv) Z13-17, Z36-45, L90, L97
+[^Q2294]: [Q2294](sources.csv) Z36-45, L66, L112, L119
+[^Q2423]: [Q2423](sources.csv) Z36-45, L58, L117, L124
+[^Q2496]: [Q2496](sources.csv) Z8-12, Z36-45, L112, L119
+[^Q2513]: [Q2513](sources.csv) Z8-12, Z21-24, Z26-36, Z37-47, Z48-51, Z62-65
+[^Q2771]: [Q2771](sources.csv) Z8-17, Z21-24, Z43-47, Z57-63
+[^Q3211]: [Q3211](sources.csv) Z21-25, Z44-54, Z55-70, L149
+[^Q3359]: [Q3359](sources.csv) Z2-6, Z64, L74-82, L165
+[^Q3840]: [Q3840](sources.csv) Z2-6, Z64, L76-84, L167
+[^Q4375]: [Q4375](sources.csv) Z44-48, L84
+[^Q4855]: [Q4855](sources.csv) Z2-6, Z44-48, L53-61
+[^Q5172]: [Q5172](sources.csv) Z1-5, Z20-24, Z43-47, Z48-62, Z63-70, L42-51, L187
+[^Q0110]: [Q0110](sources.csv) Z2-5
+[^Q0128]: [Q0128](sources.csv) Z1-4
+[^Q0085]: [Q0085](sources.csv) Z1-4
+[^Q0106]: [Q0106](sources.csv) Z1-5
+[^Q0211]: [Q0211](sources.csv) Z5
+[^Q0214]: [Q0214](sources.csv) Z1
+[^Q0278]: [Q0278](sources.csv) Z2-5
+[^Q0284]: [Q0284](sources.csv) Z3
+[^Q0395]: [Q0395](sources.csv) Z1-4
+[^Q0362]: [Q0362](sources.csv) Z1-4
+[^Q0617]: [Q0617](sources.csv) Z5
+[^Q1354]: [Q1354](sources.csv) Z1-4
+[^Q3759]: [Q3759](sources.csv) Z3, Z17
+[^Q1888]: [Q1888](sources.csv) Z3, Z6, Z15-18
+[^Q1957]: [Q1957](sources.csv) Z15
+[^Q2271]: [Q2271](sources.csv) Z3, Z15
+[^Q2272]: [Q2272](sources.csv) Z17-19
+[^Q2406]: [Q2406](sources.csv) Z3-7
+[^Q2412]: [Q2412](sources.csv) Z15
+[^Q2420]: [Q2420](sources.csv) Z2-3, Z20-23
+[^Q2434]: [Q2434](sources.csv) Z17-19
+[^Q2446]: [Q2446](sources.csv) Z2-3, Z16-18
+[^Q2451]: [Q2451](sources.csv) Z3, Z6, Z15
+[^Q2684]: [Q2684](sources.csv) Z3, Z6, Z15
+[^Q2751]: [Q2751](sources.csv) Z1
+[^Q2573]: [Q2573](sources.csv) Z3, Z6, Z15
+[^Q2670]: [Q2670](sources.csv) Z39, Z48, Z55, Z67, Z75, Z82, Z92
+[^Q2738]: [Q2738](sources.csv) Z3-7, Z16
+[^Q2762]: [Q2762](sources.csv) Z3, Z6, Z15-18
+[^Q3250]: [Q3250](sources.csv) Z7-19
+[^Q3558]: [Q3558](sources.csv) Z8-10, L72
+[^Q3806]: [Q3806](sources.csv) Z8-10, Z22-28, L74
+[^Q3435]: [Q3435](sources.csv) Z3, Z8
+[^Q3439]: [Q3439](sources.csv) Z3, Z8
+[^Q3674]: [Q3674](sources.csv) Z1
+[^Q3745]: [Q3745](sources.csv) Z1
+[^Q3923]: [Q3923](sources.csv) Z1
+[^Q3968]: [Q3968](sources.csv) Z3, Z6, Z15
+[^Q4402]: [Q4402](sources.csv) Z3
+[^Q4403]: [Q4403](sources.csv) Z3
+[^Q1899]: [Q1899](sources.csv) Z18, Z22-23
+[^Q1775]: [Q1775](sources.csv) Z34-35, Z72, L34
+[^Q2907]: [Q2907](sources.csv) Z3, Z9, Z18-19
+[^Q2949]: [Q2949](sources.csv) Z1-8
+[^Q3066]: [Q3066](sources.csv) Z3, Z8-13, Z22-24
+[^Q3147]: [Q3147](sources.csv) Z37
+[^Q3422]: [Q3422](sources.csv) Z1, Z8, Z31, Z34, Z42-43, Z51, Z60-62
+[^Q3634]: [Q3634](sources.csv) Z1
+[^Q3676]: [Q3676](sources.csv) Z3, Z8, Z18-20
+[^Q3703]: [Q3703](sources.csv) Z18-22
+[^Q3711]: [Q3711](sources.csv) Z8, Z18-23
+[^Q4063]: [Q4063](sources.csv) Z8-9, Z13-18
+[^Q4934]: [Q4934](sources.csv) Z8-11, Z20-23
+[^Q4972]: [Q4972](sources.csv) Z22
+[^Q4990]: [Q4990](sources.csv) Z8, Z27-36
+[^Q5040]: [Q5040](sources.csv) Z12-13
+[^Q5117]: [Q5117](sources.csv) Z3, Z6, Z15
+[^Q5226]: [Q5226](sources.csv) Z6-8
+[^Q3432]: [Q3432](sources.csv) Z3, Z8

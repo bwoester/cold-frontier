@@ -106,6 +106,8 @@ The [access and absence review](https://github.com/bwoester/cold-frontier/issues
 
 The [folder and building review](https://github.com/bwoester/cold-frontier/issues/250) distinguishes [filing from retention](icewars/message-folders.md), compares [category membership and production rows](icewars/production-buildings.md#did-the-category-list-32-working-plants) and traces [a factory bonus](icewars/strikes.md#what-did-the-factory-contribute). It also checks [what a picture link can establish](icewars/wiki-navigation.md#can-a-picture-link-establish-a-player-role).
 
+The [Raumschiffsdaten review](https://github.com/bwoester/cold-frontier/issues/252) checks [ship roles and cargo](icewars/ship-roles.md) against ship cards, reported use and the XML catalog. It separates [carrier compatibility](icewars/ship-roles.md#which-craft-can-make-the-trip) from [player access](icewars/ship-roles.md#can-a-listed-ship-be-built).
+
 Use the [wiki title inventory](icewars-wiki.md) to select further articles from the private archive index. Its 699 title groups include the five titles below. Review status here applies only to the cited versions.
 
 Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The initial PDF review preceded HTML reconciliation. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.
