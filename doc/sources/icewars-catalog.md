@@ -100,6 +100,8 @@ The [second Hauptseite review](https://github.com/bwoester/cold-frontier/issues/
 
 The [third Hauptseite review](https://github.com/bwoester/cold-frontier/issues/244) dates [the Alpha 0.1337 chronicle link](icewars/wiki-navigation.md#when-did-the-chronicle-open), checks [the index and production guide](icewars/wiki-navigation.md#what-did-the-may-links-add) and compares [round categories](icewars/round-history.md#how-many-independent-accounts-survive).
 
+The [final Hauptseite review](https://github.com/bwoester/cold-frontier/issues/246) compares [the changed menu](icewars/wiki-navigation.md#when-did-the-menu-change) with [later chronicle edits](icewars/round-history.md#what-did-later-editors-add) and the [route to the press](icewars/diplomatic-reports.md#who-could-publish-a-newspaper).
+
 Use the [wiki title inventory](icewars-wiki.md) to select further articles from the private archive index. Its 699 title groups include the five titles below. Review status here applies only to the cited versions.
 
 Source: project-owner-supplied PDF prints of Wayback Machine captures, reviewed 2026-12-02. Capture date is not article revision date or game round. The initial PDF review preceded HTML reconciliation. The [CDX discovery query](https://web.archive.org/cdx/search/cdx?url=doku.icewars.de/*&from=2012&to=2014&output=json&filter=statuscode:200&collapse=urlkey) was supplied as a PDF index; it establishes candidate captures, not article contents or all revisions. Further capture dates and older wiki URL paths remain to be explored.

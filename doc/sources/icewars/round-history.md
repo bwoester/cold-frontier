@@ -158,6 +158,84 @@ sources:
   - id: Q4979
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3543
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4666
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4905
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5213
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3540
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4633
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4869
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5180
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1175
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2630
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3541
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3706
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4664
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4862
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5053
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5175
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2421
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2588
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2876
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3542
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3869
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4634
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4906
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5214
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4973
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5166
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Rundenlänge and the two alien chronicles
 
@@ -266,6 +344,44 @@ reconstruct what the first visitor read from those later texts.[^Q0990][^Q1065][
   readers to Alpha 0.4 as a model. A March 2007 account adds alliance
   outcomes, role-play and press history. Neither the stub nor the
   directory establishes when any rule changed.[^Q1173][^Q2344]
+
+## What did later editors add?
+
+The [home page](wiki-navigation.md#when-did-the-menu-change)
+discussion traces the unchanged list of six chronicles.
+The September 2008 edits of **Closed Alpha** and **Alpha 0.3**
+preserve the same reading texts. The latter attributes
+an early reset announcement to many players starting late. It gives
+no threshold or announcement date. Later layouts repeat that
+recollection.[^Q1147][^Q3543][^Q4666][^Q4905][^Q5213][^Q1308][^Q3540][^Q4633][^Q4869][^Q5180]
+
+**Alpha 0.385.** The May 2007 edit adds dates matching the later
+round table. It also changes the defence of the Smurfs. Where the
+earlier author reported team denials, the new wording judges most
+suspicions unfounded. Neither supplies a ruling on a particular
+player. The 2013 edit changes the spelling of a newspaper attribution.
+The tactical account remains the same. The writer says players
+favoured *Jäger* for their low fuel use, calls *Hittis* too strong
+and links the introduction of the *Pfefferminzrauchwert* to high
+bomb damage.
+These are player assessments without measured effects.[^Q1175][^Q2630][^Q3541][^Q3706][^Q4664][^Q4862][^Q5053][^Q5175][^Q3120]
+
+**Alpha 0.42.** An April 2007 copy still says *PAA*. In June,
+*PAAA* appears in the same account of replies to probes. The edit
+expands the alliance history, describes a shared chat channel with
+GONE and recalls the launch of IceWars radio on 1 February 2006
+after a wartime broadcast. Despite the author's impression of few
+visible innovations, the account explicitly invites additions.
+By April 2008 *Force Magazine* joins the incomplete newspaper list.[^Q2421][^Q2588][^Q2876][^Q3542][^Q3869][^Q4634]
+
+**Could a war consist entirely of writing?** Only the April 2013
+edit adds a reported conflict between PAAA and DTH fought entirely
+in written role-play. This concerns the older round. The *RPG*
+article describes player writing in war forums. The *Krieg* guide
+separately describes a [formal declaration](war-declarations.md#one-conflict-from-both-sides)
+with a reason and a notification. We have no declaration or
+[war record](diplomatic-reports.md#what-could-an-observer-establish)
+for this encounter. Its official status remains unknown.[^Q4906][^Q5214][^Q4973][^Q5166]
 
 Compare [seasonal events](events.md) and [player strategies](highscore.md)
 before attributing an outcome to a round-wide rule.
@@ -384,3 +500,29 @@ the chronicler's account.[^Q3147][^Q3833]
 [^Q3145]: [Q3145](sources.csv) Z1-20, L57-79
 [^Q3561]: [Q3561](sources.csv) Z1-20, L73-102
 [^Q4979]: [Q4979](sources.csv) Z1-20, L52-81
+[^Q3543]: [Q3543](sources.csv) Z1-5
+[^Q4666]: [Q4666](sources.csv) Z1-5
+[^Q4905]: [Q4905](sources.csv) Z1-5
+[^Q5213]: [Q5213](sources.csv) Z1-5
+[^Q3540]: [Q3540](sources.csv) Z1-2
+[^Q4633]: [Q4633](sources.csv) Z1-2
+[^Q4869]: [Q4869](sources.csv) Z1-2
+[^Q5180]: [Q5180](sources.csv) Z1-2
+[^Q1175]: [Q1175](sources.csv) Z1-7, Z8-15, Z16-21
+[^Q2630]: [Q2630](sources.csv) Z1-8, Z9-16, Z17-22, L63, L67
+[^Q3541]: [Q3541](sources.csv) Z1-8, Z9-16, Z17-22
+[^Q3706]: [Q3706](sources.csv) Z1-8, Z9-16, Z17-22
+[^Q4664]: [Q4664](sources.csv) Z1-8, Z9-16, Z17-22
+[^Q4862]: [Q4862](sources.csv) Z1-8, Z9-16, Z17-22, L58, L62
+[^Q5053]: [Q5053](sources.csv) Z1-8, Z9-16, Z17-22, L46-48
+[^Q5175]: [Q5175](sources.csv) Z1-8, Z9-16, Z17-22
+[^Q2421]: [Q2421](sources.csv) Z1-7, Z8-15, L58-60, L151
+[^Q2588]: [Q2588](sources.csv) Z1-7, Z8-17
+[^Q2876]: [Q2876](sources.csv) Z1-7, Z8-18
+[^Q3542]: [Q3542](sources.csv) Z1-7, Z8-18, L93
+[^Q3869]: [Q3869](sources.csv) Z1-7, Z8-18, L95
+[^Q4634]: [Q4634](sources.csv) Z1-7, Z8-18, L95
+[^Q4906]: [Q4906](sources.csv) Z1-7, Z8-18, L60, L72
+[^Q5214]: [Q5214](sources.csv) Z1-7, Z8-18, L49, L65
+[^Q4973]: [Q4973](sources.csv) Z9-11
+[^Q5166]: [Q5166](sources.csv) Z38-45
