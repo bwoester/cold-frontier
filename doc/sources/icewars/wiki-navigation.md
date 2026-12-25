@@ -227,6 +227,93 @@ sources:
   - id: Q3458
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2176
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2253
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2285
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2288
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2331
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2358
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2426
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2455
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2488
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1149
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2505
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3120
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0578
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1021
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1146
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2626
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0698
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0676
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1769
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2904
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2528
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2646
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2647
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2682
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2685
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2926
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3100
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2651
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4881
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -403,6 +490,80 @@ all 65 links retain their destinations, labels and positions. The only
 change in the reading text is the counter. This dates neither a new
 player benefit nor a rule in Runde XII.[^Q1113][^Q1422][^Q1549][^Q1671][^Q1716][^Q2056][^Q5226]
 
+## When did the chronicle open?
+
+The home page still calls *IW-Chronik* a trial in January 2007.
+With the same five chronicle links and the same late entry guide,
+revision 7467 shows 309 articles in December and January, then 311
+and 313. The last of those captures is on 7 March.[^Q1716][^Q2056][^Q2176][^Q2253][^Q2285]
+
+The [round table](round-history.md#which-clock) puts the end of
+Alpha 0.1337 on **10 March**. The **13 March** home page edit adds
+a sixth link, *Chronik Alpha 0.1337*, below 0.42. The trial label
+remains. The 16 March capture shows 314 articles and the 15 and
+22 April captures show 315. This is a retrospective directory.
+None announces a reset or describes what happened in the round.[^Q2288][^Q2331][^Q2358][^Q5226]
+
+The earliest surviving target asks players for memories. Its edit
+is dated **16 April**, between those two April captures. It was
+archived on **26 April**. The day before, the wiki already listed
+it among articles needing work. We cannot recover the text a visitor
+would have seen in March from these observations. For the alien
+blockade compare the [report written during the round](round-history.md#one-outbreak-several-retellings)
+with the later stories.[^Q2426][^Q2455]
+
+## What did the May links add?
+
+The **19 May 2007** edit, captured on 23 May, makes three changes
+that matter when looking for rules.[^Q2331][^Q2488]
+
+- **Finding a page.** The help cell still says *Stichwortverzeichnis*.
+  Its destination changes from the article of that name to
+  *Spezial:Alle Seiten*. An earlier *Wunschliste* distinguishes the
+  editable index from an alphabetical listing at *Spezial:Allpages*.
+  We have no captured listing for either special path. Their names
+  suggest a similar purpose. A redirect between them is unverified.[^Q2331][^Q2488][^Q1149]
+- **Production.** Under *Spezialitäten* the wiki inserts
+  *Ressourcenproduktionsberechnung* between *Flottenbefehle* and
+  *Robotermining*. Its earliest surviving edit is **22 May**, three
+  days after the home page edit and one day before the capture.
+  The article itself was captured on 26 June. Its account of updates
+  during absence cannot date a change in production. Compare the
+  [worked examples](storage.md#why-even-a-scan-matters).[^Q2488][^Q2505]
+- **Round dates.** In the chronicle heading *Rundenlänge* replaces
+  the trial qualifier with a link. The six chronicle titles remain.
+  The earliest surviving round table was edited on **11 September
+  2008** and captured on 23 September. Its estimate of a year and
+  two to four weeks of notice cannot establish the date or terms
+  of a particular announcement in 2007.[^Q2488][^Q3120]
+
+The old index also survived. Its January 2005 edit admits large
+gaps. The June edit changes the introduction. Both still lead to six
+alphabetical ranges. A capture of the old article in August 2007
+retains them after the home page switched destinations.[^Q0578][^Q1021][^Q1146][^Q2626]
+
+The surviving *A - D* list includes *Deklarationen* and no chronicle
+under C. The early *Q - T* page has only headings and navigation.
+Two later lists include *Reset* and *Restart* but neither the round
+table nor the production article. The June 2008 edit revises the
+robot mine name and drops *Türme*. Absence from a hand-maintained
+index is weak evidence about the game.[^Q0698][^Q0676][^Q1769][^Q2904]
+
+## Did the links keep up with their targets?
+
+The 347-article directory reappears with counts of 387, 464, 470
+and 471 under revision 9114. In July 2008 revision 10985 shows
+513. The article loses a tab after *Genetik*. All 68 links keep
+their destinations, captions and order. The same page survives
+through 11 September.[^Q2488][^Q2528][^Q2646][^Q2647][^Q2682][^Q2685][^Q2926][^Q3100]
+
+A player reading the production guide could still encounter a
+different revision. The July 2007 edit first survives in October,
+between the 470 and 471 captures. Both early readings distinguish
+updates on the planet in use from an overview covering all planets.
+The same distinction survives in the 2011 edit. A stable link alone
+cannot establish how the game behaved in Runde XII.[^Q2505][^Q2651][^Q4881][^Q5226]
+
 [^Q0007]: [Q0007](sources.csv) Z1-4, Z11-21, Z32-40, L56, L63-65, L84, L115
 [^Q0061]: [Q0061](sources.csv) Z2-8
 [^Q1085]: [Q1085](sources.csv) Z7-12, Z21-30, Z33-40, Z47, Z62-77, L43-46, L79, L111, L120-122, L197
@@ -478,3 +639,32 @@ player benefit nor a rule in Runde XII.[^Q1113][^Q1422][^Q1549][^Q1671][^Q1716][
 [^Q5100]: [Q5100](sources.csv) Z5-10
 [^Q3107]: [Q3107](sources.csv) Z3-5, Z7-11
 [^Q3458]: [Q3458](sources.csv) Z3-5, Z7-11
+[^Q2176]: [Q2176](sources.csv) Z7, Z20, Z68-79, L46, L114-120, L126, L192, L200
+[^Q2253]: [Q2253](sources.csv) Z7, Z20, Z68-79, L46, L114-120, L126, L192, L200
+[^Q2285]: [Q2285](sources.csv) Z7, Z20, Z68-79, L68, L136-141, L148, L216, L224
+[^Q2288]: [Q2288](sources.csv) Z7, Z68-80, L68, L136-142, L149, L217, L225
+[^Q2331]: [Q2331](sources.csv) Z7, Z26-31, Z68-80, L68, L136-142, L149, L217, L225
+[^Q2358]: [Q2358](sources.csv) Z7, Z68-80, L68, L136-142, L149, L217, L225
+[^Q2426]: [Q2426](sources.csv) Z1-6, L57-66
+[^Q2455]: [Q2455](sources.csv) Z1-5, Z11, L141, L149
+[^Q2488]: [Q2488](sources.csv) Z1-13, Z14-32, Z34-54, Z56-81, L68, L93-97, L137-143, L150, L218, L226
+[^Q1149]: [Q1149](sources.csv) Z40, L104
+[^Q2505]: [Q2505](sources.csv) Z1-4, Z6-9, Z12-16, L161, L169
+[^Q3120]: [Q3120](sources.csv) Z1-6
+[^Q0578]: [Q0578](sources.csv) Z1-8, L35-42
+[^Q1021]: [Q1021](sources.csv) Z1-7, L31-37
+[^Q1146]: [Q1146](sources.csv) Z1-7, L36-44
+[^Q2626]: [Q2626](sources.csv) Z1-7
+[^Q0698]: [Q0698](sources.csv) Z1-8, Z9-28, Z29-45, L85, L89
+[^Q0676]: [Q0676](sources.csv) Z1-11
+[^Q1769]: [Q1769](sources.csv) Z1-23, Z24-61, Z62-76, L59-64
+[^Q2904]: [Q2904](sources.csv) Z1-23, Z24-61, Z62-75, L81-86
+[^Q2528]: [Q2528](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137, L150, L218, L226
+[^Q2646]: [Q2646](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137, L150, L218, L226
+[^Q2647]: [Q2647](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137, L150, L218, L226
+[^Q2682]: [Q2682](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137, L150, L218, L226
+[^Q2685]: [Q2685](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137, L150, L218, L226
+[^Q2926]: [Q2926](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137-143, L150, L218, L226
+[^Q3100]: [Q3100](sources.csv) Z7, Z28-32, Z69-81, L68, L94-97, L137-143, L150, L218, L226
+[^Q2651]: [Q2651](sources.csv) Z6-9, Z12-16, L161, L169
+[^Q4881]: [Q4881](sources.csv) Z6-9, Z12-16

@@ -187,6 +187,9 @@ warnings.[^Q2392][^Q3114]
 
 ## Why even a scan matters
 
+For the dates of the guide and the earlier link to it, see
+[the May 2007 directory](wiki-navigation.md#what-did-the-may-links-add).
+
 *Ressourcenproduktionsberechnung* describes elapsed-time updates using
 the last rates and more precision than normally displayed. In its
 ten-hour example (Z12) population caps midway, but water still gains 200

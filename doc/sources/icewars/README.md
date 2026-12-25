@@ -7,6 +7,7 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 ## Start with a question
 
 - Can a wiki link date a rule change? Compare [Hauptseite and its targets](wiki-navigation.md).
+- When did the [production guide and round table](wiki-navigation.md#what-did-the-may-links-add) appear in the wiki? Compare [Restart and Reset](round-history.md#did-restart-mean-a-different-event).
 - How old were the tips for [joining a round late](wiki-navigation.md#what-could-a-late-entrant-learn)?
 - Could a player trigger an event? Check [Events, Adventskalender and seasonal rewards](events.md).
 - Did an empty incoming list mean safety? Check [Startseite and its warnings](colony-overview.md).
