@@ -288,6 +288,8 @@ One *Systrans* carries 5,000 Eisen or 1,250 VV4A. It cannot solve a
 water shortage. Even an empty ship on the outward journey must be of
 the right class for a requested return load.[^Q4957][^Q3250][^Q5041]
 
+Compare [cargo space and colony storage](resource-quantities.md#what-could-a-ship-carry).
+
 ## Two holds and a passenger count
 
 *Transportieren* moves from left and right columns to explicit weights.
