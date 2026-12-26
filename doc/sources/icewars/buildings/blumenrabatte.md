@@ -8,7 +8,9 @@ sources:
 ---
 # Kleine wirre Blumenrabatte zum Quälen von Mitmenschen
 
-The recorded spelling begins *kleine wirre Blumenrabatte*. A fixed penalty of 0.5 [Zufriedenheit](../resources/zufriedenheit.md) accompanies [water](../resources/wasser.md) use. Outage behaviour remains open.[^Q2790]
+The recorded spelling begins *kleine wirre Blumenrabatte*. Up to two after [Blumen sind böse](../research/blumen-sind-boese.md).
+Each carries a fixed penalty of 0.5 [Zufriedenheit](../resources/zufriedenheit.md)
+and costs 450 [Wasser](../resources/wasser.md) and 200 [Energie](../resources/energie.md) per hour. Outage behaviour remains open.[^Q2790]
 
 **Context** · [Zufriedenheit, Streik and Aufstände](../mechanics/strikes.md)
 
@@ -18,6 +20,7 @@ The recorded spelling begins *kleine wirre Blumenrabatte*. A fixed penalty of 0.
 
 **Referenced by**
 
+- [Blumen sind böse](../research/blumen-sind-boese.md)
 - [Zufriedenheit, Streik and Aufstände](../mechanics/strikes.md)
 
 <!-- /icewars:links -->

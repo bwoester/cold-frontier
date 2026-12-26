@@ -43,6 +43,13 @@ sources:
 
 Evo 2, medium yard. Sol 520, Gal 3,500. Early wording offers 40 fighters or bombers **or** 50 probes. A later account lists both groups together. Actual mixed loads remain open. The build bill changes from omitted [Eis](../resources/eis.md) to 5,000 then a dash. Compare [X12](x12.md) and the [Nepomuk](nepomuk.md) exception before assigning a round.[^Q0211][^Q2412][^Q0617][^Q1957][^Q4990][^Q1931][^Q1344][^Q2808][^Q2810][^Q1888][^Q2411][^Q3422]
 
+**Construction** · 18 h, 50 people. The common charges are 10,000 [Eisen](../resources/eisen.md),
+5,000 [Stahl](../resources/stahl.md), 5,000 [Chemie](../resources/chemische-elemente.md), 15,000 [Energie](../resources/energie.md) and 1,000 [Credits](../resources/credits.md).
+For [VV4A](../resources/vv4a.md) and [Wasser](../resources/wasser.md) compare omission in Q0211, zeros in Q2412,
+*nix* in Q2808 and Q2810, and dashes in Q4990. The comparison cards
+list no cloaking. Q4990 separately lists consumption of 230 Chemie
+and leaves Energie blank.[^Q0211][^Q2412][^Q2808][^Q2810][^Q4990]
+
 **Context** · [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- icewars:links -->

@@ -457,6 +457,7 @@ the chronicler's account.[^Q3147][^Q3833]
 - [Accountsitter and delegated permissions](../mechanics/sitters.md)
 - [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
 - [Events, seasonal rewards and player control](../mechanics/events.md)
+- [Gatling (Korvette)](../ships/gatling.md)
 - [IW-News and newspaper subscriptions](../mechanics/newspapers.md)
 - [Ordnermanagement and message retention](../mechanics/message-folders.md)
 - [Registration, logins and switching accounts](../mechanics/account-access.md)

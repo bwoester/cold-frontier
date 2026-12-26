@@ -18,6 +18,7 @@ Under [Human Gnome Projekt](../research/human-gnome-projekt.md) in revision 1291
 
 **Referenced by**
 
+- [Galaxiescanner](../buildings/galaxiescanner.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 
 <!-- /icewars:links -->

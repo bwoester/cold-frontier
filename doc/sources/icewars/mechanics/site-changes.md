@@ -182,7 +182,7 @@ The [Chaosgalaxie](../features/chaos.md) account contrasts ordinary travel with 
 A warning story about a [Schwarzes Loch](../features/schwarzes-loch.md) conflicts with treating decorative scenery as a flight penalty. Check the dated fuel account.
 
 The dedicated *[Elektrosturm](../features/elektrosturm.md)* and *[Ionensturm](../features/ionensturm.md)* accounts explicitly
-describe decoration. Neither the imagined scanner damage nor similar
+describe decoration. Neither the imagined scanner damage in the Ionensturm story nor similar
 imagined effects of *[Raumverzerrung](../features/raumverzerrung.md)* and *[Grav. Anomalie](../features/anomalie.md)* provide a
 reason for losing an incoming ship.[^Q1321][^Q5010][^Q5247][^Q1307][^Q5232][^Q1364][^Q4999][^Q5251][^Q1363][^Q4935][^Q5249]
 
@@ -217,6 +217,7 @@ date establishes when the rules applied.[^Q3223][^Q3408][^Q4198][^Q5088][^Q5121]
 - [Elektrosturm](../features/elektrosturm.md)
 - [Galaxiescanner](../buildings/galaxiescanner.md)
 - [Ionensturm](../features/ionensturm.md)
+- [Orbitaler Galaxienscanner](../buildings/orbitaler-galaxienscanner.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
 - [Schwarzes Loch](../features/schwarzes-loch.md)

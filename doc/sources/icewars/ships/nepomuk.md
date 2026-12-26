@@ -41,6 +41,10 @@ The bomber comparison names a small yard. A Gal speed of zero in the list does n
 
 Cloakable in the 2007 card. The 2008 [Pflaumenmus](pflaumenmus.md) list includes it despite the limit suggested by [Gargoil](gargoil.md). No paired embarkation test resolves this.[^Q2738][^Q3711][^Q4990]
 
+The construction bill lists 4,000 [Eisen](../resources/eisen.md), 1,000 [Stahl](../resources/stahl.md), 3,250 [VV4A](../resources/vv4a.md),
+3,500 Chemie and 4,000 [Energie](../resources/energie.md). [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) are explicitly
+zero. The Chemie charge gives no flight rate.[^Q2738]
+
 **Context** · [From surviving bombers to effective damage](../scenarios/bomb-damage.md) · [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- icewars:links -->

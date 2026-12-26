@@ -35,6 +35,11 @@ The bomber comparison names a small yard. A Gal speed of zero in the list does n
 
 The two construction cards disagree on Chemie, 100 versus 1,000. Earlier Evo has a dash. The consumption field cannot resolve a price.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
 
+Both construction cards also give 2,000 [Eisen](../resources/eisen.md), 2,100 [Stahl](../resources/stahl.md), 1,200 [VV4A](../resources/vv4a.md)
+and 1,000 [Energie](../resources/energie.md). [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) change from explicit zeros
+to dashes. The later card shows dashes for Gal speed and Energie
+consumption too.[^Q1344][^Q4021]
+
 **Context** · [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 
 <!-- icewars:links -->

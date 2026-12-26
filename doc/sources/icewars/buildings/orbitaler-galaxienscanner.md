@@ -19,6 +19,11 @@ sources:
 
 The expanded table lists unlimited builds, +1 galaxy and +20 systems per level in foreign galaxies. Requires [Hyperraumscanner](../research/hyperraumscanner.md) and [Kontrollzentrum mit Startrampe](kontrollzentrum-mit-startrampe.md). Hourly cost 50 [Chemie](../resources/chemische-elemente.md).[^Q2124][^Q2713][^Q4391][^Q2715]
 
+The first level reaches the adjacent galaxy on **each** side, up to 20
+systems either way from the home coordinate. Local sight stays unchanged.
+See the [worked ranges](../mechanics/site-changes.md#looking-across-galaxies)
+and the [Galaxiescanner name and exception](galaxiescanner.md).[^Q2715]
+
 **Context** · [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
 
 <!-- icewars:links -->
@@ -29,6 +34,7 @@ The expanded table lists unlimited builds, +1 galaxy and +20 systems per level i
 
 - [Energiemangel and other supply failures](../mechanics/shortages.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
+- [Galaxiescanner](galaxiescanner.md)
 - [Galaxy access and the hazards of travel](../mechanics/site-changes.md)
 - [Hyperraumscanner](../research/hyperraumscanner.md)
 

@@ -262,6 +262,7 @@ They do not specify artifact behaviour there. The separate loss of a
 - [Artefaktsammelbasis Beta](../ships/artefaktsammelbasis-beta.md)
 - [Building prerequisites, unlocks and limits](building-unlocks.md)
 - [Eisabbau and changing Eisdichte](ice-extraction.md)
+- [Elektrosturm](../features/elektrosturm.md)
 - [Flottenscanner, Tarnen and the first warning](fleet-warning.md)
 - [Genetik prices, combinations and changes](genetics.md)
 - [Grav. Anomalie](../features/anomalie.md)

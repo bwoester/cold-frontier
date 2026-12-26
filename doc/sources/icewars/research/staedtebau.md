@@ -19,6 +19,7 @@ Listed as a requirement for [Mittleres Haus](../buildings/mittleres-haus.md). Th
 **Referenced by**
 
 - [Mittleres Haus](../buildings/mittleres-haus.md)
+- [Park](../buildings/park.md)
 
 <!-- /icewars:links -->
 
