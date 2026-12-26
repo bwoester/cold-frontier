@@ -215,7 +215,7 @@ sources:
 ---
 # From surviving bombers to effective damage
 
-Suppose 60 Atombomber reach a deployed Kampfbasis Alpha and all
+Suppose 60 Atombomber reach a deployed [Kampfbasis Alpha](../ships/kampfbasis-alpha.md) and all
 can release their payload. The tables give them 12,000 nominal
 damage, exactly the listed minimum. Does the base disappear?
 The heading, the accompanying advice and the base protection
@@ -227,21 +227,9 @@ These are *Bombenschaden* ratings and associated ship entries.
 The examples below condition on arrival, [interception](../mechanics/bombing.md)
 and release. They do not convert the number sent into a hit count.
 
-| Bomber             | Damage | Evo | Sol speed | Listed Chemie use | Build time and population                     |
-| ------------------ | ------ | --- | --------- | ----------------- | --------------------------------------------- |
-| Atombomber (*Abo*) | 200    | 2   | 350       | 15                | 2 h, 1 person.[^Q1931][^Q4933]                |
-| Stormbringer       | 325    | 4   | 400       | 17                | 3 h, 2 people.[^Q1344][^Q4021]                |
-| Nova               | 500    | 7   | 450       | 20                | 3 h 30 min, 3 people.[^Q2406][^Q4972][^Q2737] |
-| Nepomuk            | 150    | 7   | 250       | Unlisted here     | 4 h, 5 people.[^Q2738][^Q3422]                |
+Check the ratings before comparing waves · [Atombomber](../ships/atombomber.md) · [Stormbringer](../ships/stormbringer.md) · [Nova](../ships/nova.md) · [Nepomuk](../ships/nepomuk.md)
 
-All four ship entries name a small yard. For example, the Atombomber
-costs 1,000 Eisen, 1,750 Stahl, 650 VV4A, 750 Chemie and 500 Energie.
-Its early table gives zero Eis, Wasser and Credits, the later one
-dashes. Blank Gal speed and Energie consumption fields cannot settle
-fuel or range. *Schiffsgeschwindigkeiten* supplies Nepomuk's
-speed and prints Gal speed zero for all four. Earlier Evo fields for Atombomber and Stormbringer
-are dashes. The two Stormbringer cost tables disagree on construction
-Chemie (100 versus 1,000). Keep that separate from the use row.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
+All four ship entries name a small yard. Compare the explicit zeros and later dashes for Atombomber with the conflicting construction costs for Stormbringer. Blank Gal speed and [Energie](../resources/energie.md) consumption fields cannot settle fuel or range. *Schiffsgeschwindigkeiten* supplies Nepomuk’s speed and prints Gal speed zero for all four. Keep the use row separate from the construction bill.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
 
 The early Stormbringer comparison says 50% more explosive force.
 The ratings give (325 − 200) / 200 = **62.5%** more damage, agreeing
@@ -256,12 +244,12 @@ Later it says *Sonnensystem*, consistent with the carrier and
 Stormbringer accounts. It describes little use against ships or
 defence and explicitly mentions enemy bases.[^Q0214][^Q0645][^Q1931][^Q4933][^Q1344][^Q4021][^Q3737]
 
-- Pflaumenmus takes 40 fighters or bombers. Early wording offers
+- [Pflaumenmus](../ships/pflaumenmus.md) takes 40 fighters or bombers. Early wording offers
   50 probes as an alternative. Later wording suggests additional
-  probe space. X12 similarly changes from 100 of the listed types
+  probe space. [X12](../ships/x12.md) similarly changes from 100 of the listed types
   to 100 fighters or bombers plus 100 probes. A shared limit for
   every period would be unsafe.[^Q0211][^Q2412][^Q2808][^Q2810][^Q4990][^Q0617][^Q1957]
-- Nova names Gargoil as its sole carrier. Gargoil assigns earlier
+- Nova names [Gargoil](../ships/gargoil.md) as its sole carrier. Gargoil assigns earlier
   carriers up to Evo 5 and lists Evo 7 cargo including Nova. Yet
   Pflaumenmus lists Nepomuk, itself labelled Evo 7. The Gargoil
   list omits it. Compatibility of the cloaked bomber needs a dated
@@ -278,26 +266,26 @@ but the columns actually say minimum and **average damage required**.
 The *Kampfbasis* account repeats the combat-base numbers. Their close
 agreement in wording and layout suggests a common source.[^Q0346][^Q0759][^Q1378][^Q1636][^Q2196][^Q2737][^Q3634][^Q4971]
 
-| Deployed target               | Minimum | Average | Atombomber equivalents at 200 |
-| ----------------------------- | ------- | ------- | ----------------------------- |
-| Kampfbasis Alpha              | 12,000  | 17,000  | 60 and 85                     |
-| Kampfbasis Beta               | 32,000  | 46,000  | 160 and 230                   |
-| Kampfbasis Gamma              | 68,000  | 97,000  | 340 and 485                   |
-| Ressbasis V1 (*Robominer V1*) | 12,000  | 17,000  | 60 and 85                     |
+| Deployed target                                           | Minimum | Average | Atombomber equivalents at 200 |
+| --------------------------------------------------------- | ------- | ------- | ----------------------------- |
+| Kampfbasis Alpha                                          | 12,000  | 17,000  | 60 and 85                     |
+| [Kampfbasis Beta](../ships/kampfbasis-beta.md)            | 32,000  | 46,000  | 160 and 230                   |
+| [Kampfbasis Gamma](../ships/kampfbasis-gamma.md)          | 68,000  | 97,000  | 340 and 485                   |
+| Ressbasis V1 (*[Robominer V1](../ships/robominer-v1.md)*) | 12,000  | 17,000  | 60 and 85                     |
 
 **Scope conflict.** The accompanying list and *Basen ploppen* name
 Alpha, Beta and Robominer V1. Only the table includes Gamma among
 those targets in the first article. Gamma's own entry claims more
 hit points than Beta. The Alpha account describes clearing a site
 with bombers. None establishes the fate of an undeployed ship or
-a Robominer V2. The fourth bomber column changes from *Singu* with
+a [Robominer V2](../ships/robominer-v2.md). The fourth bomber column changes from *Singu* with
 no value to *Singu* with 150 and then *Nepomuk* with 150. The label
 change alone cannot identify the ships as identical.[^Q0346][^Q0759][^Q1378][^Q1636][^Q2196][^Q2737][^Q2870][^Q0630][^Q3773][^Q4408][^Q4998]
 
 **Independent checks.** Assuming full, additive ratings, losing one
 of 60 before release leaves 11,800, below Alpha's printed minimum.
 Even 85 only matches the average column. With the stated +25% from
-*Schöner bomben mit Napalmin*, an Atombomber would contribute 250,
+*[Schöner bomben mit Napalmin](../research/schoener-bomben-mit-napalmin.md)*, an Atombomber would contribute 250,
 so 48 and 68 reach those same reference amounts. For Stormbringer
 the result would be 406.25. Rounding per ship and rounding a fleet
 total need not agree. The guide's warning that even 100 Atombomber
@@ -305,13 +293,13 @@ may destroy nothing concerns a planet. It cannot supply a probability
 for a base.[^Q1636][^Q2196][^Q2737][^Q3634][^Q4971][^Q2872]
 
 **A successful attack can still leave the base.** The older
-*Strukturelle Intigritätsverstärkung mittels Phasenfluxdehydrierung*
+*[Strukturelle Intigritätsverstärkung mittels Phasenfluxdehydrierung](../buildings/simp.md)*
 and the corrected *Strukturelle Integritätsverstärkung mittels
 Phasenfluxdehydrierung* describe protection in terms of reduced
 damage. Later *SIMP* descriptions and Beta entries specify a reduction
 in the chance of **destruction given a successful bombing**. Up to
 five installations, 10% each, starting at 100%. The building costs
-10,000 Eisen, 2,500 Stahl, 500 VV4A, 10,000 Chemie, 25,000 Energie
+10,000 [Eisen](../resources/eisen.md), 2,500 [Stahl](../resources/stahl.md), 500 VV4A, 10,000 [Chemie](../resources/chemische-elemente.md), 25,000 Energie
 and a day to build.[^Q2125][^Q3132][^Q4329][^Q5044][^Q2104][^Q3772][^Q4975]
 
 Five reductions of ten percentage points give 50%. Five successive
@@ -323,18 +311,17 @@ or for assuming independent rolls across waves.[^Q3634][^Q4971][^Q2104][^Q4329]
 
 ## Armour and a shield under load
 
-- *Panzerungsupdate Planetar* gives +30% per level. Its explicitly
+- *[Panzerungsupdate Planetar](../buildings/panzerungsupdate-planetar.md)* gives +30% per level. Its explicitly
   fictional 100-hit-point example reaches 130, 160 and 190. Two
   compounded increases would give 169. The update protects even
-  itself and remains bombable. *Panzerungsupdate Orbital* gives
+  itself and remains bombable. *[Panzerungsupdate Orbital](../buildings/panzerungsupdate-orbital.md)* gives
   +25% per level to all orbital buildings, yet is itself a bombable
   **planetary** building. Losing it could matter to the next wave.
   Recalculation within one strike is unknown.[^Q1385][^Q3164][^Q4328][^Q1383][^Q4323]
 - The May 2005 Alpha shield example subtracts 100 per bomber. An
-  annotated copy flags it as obsolete. The account of *Duck and
-  Cover* multiplying armour also has a [retirement history](../analyses/genetic-unlocks.md#which-shield).
+  annotated copy flags it as obsolete. The account of *[Duck and Cover](../genetics/duck.md)* multiplying armour also has a [retirement history](../analyses/genetic-unlocks.md#which-shield).
   Neither belongs by default in the following calculation.[^Q1381][^Q2188][^Q1333][^Q3103]
-- Later *Planetares Alpha Schild* entries describe current and maximum
+- Later *[Planetares Alpha Schild](../buildings/planetares-alpha-schild.md)* entries describe current and maximum
   strength, a threshold, absorption and recharge per second up to the
   maximum. Below the threshold the rate falls linearly towards zero.
   Separate running costs from absorption costs. The nebula exception
@@ -377,12 +364,21 @@ on either side of a timed hit before inferring the [actual losses](../mechanics/
 
 **Referenced by**
 
+- [Atombomber](../ships/atombomber.md)
 - [Bomb losses and post-war recovery](../mechanics/bomb-recovery.md)
 - [Bombing orders, interception and successive waves](../mechanics/bombing.md)
 - [Deploying and dismantling a Kampfbasis](../mechanics/base-deployment.md)
 - [Kampfbasis services, upgrades and exceptions](../mechanics/base-services.md)
+- [Nepomuk](../ships/nepomuk.md)
+- [Nova](../ships/nova.md)
+- [Panzerungsupdate Orbital](../buildings/panzerungsupdate-orbital.md)
+- [Panzerungsupdate Planetar](../buildings/panzerungsupdate-planetar.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
+- [Planetares Alpha Schild](../buildings/planetares-alpha-schild.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
+- [Schöner bomben mit Napalmin](../research/schoener-bomben-mit-napalmin.md)
+- [Stormbringer](../ships/stormbringer.md)
+- [Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung](../buildings/simp.md)
 - [Verteidigungsstellungen and the limits of the Simulator](../mechanics/defence.md)
 
 <!-- /icewars:links -->

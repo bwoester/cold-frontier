@@ -22,8 +22,12 @@ and [the two rolling mills](../analyses/production-buildings.md#which-building-d
 
 **Referenced by**
 
+- [Design Eiscrusher der Sirius Corp](../buildings/design-eiscrusher.md)
+- [Eiscrusher der Sirius Corp, Typ Glace la mine](../buildings/glace.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [VV4A as a material](../resources/vv4a.md)
+- [VV4A-Walzwerk](../buildings/walzwerk.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->

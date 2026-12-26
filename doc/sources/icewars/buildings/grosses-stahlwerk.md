@@ -42,6 +42,7 @@ stops or restarts under [short supply](../mechanics/conversion.md#which-shortage
 
 - [Kleine Eisenmine](kleine-eisenmine.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
+- [Umwandlung from input to output](../mechanics/conversion.md)
 - [VV4A research](../research/vv4a.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 

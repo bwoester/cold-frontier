@@ -265,29 +265,29 @@ without confirming receipt at home.[^Q0102][^Q2903][^Q4987][^Q5201]
 
 ## What was within reach?
 
-| Location or asset    | What the wiki supports                                                                                                                               | Missing observation                                                                                                                         |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ordinary local stock | *Ressourcen Sichern* imagines losing everything saved for a Koloniezentrum after a scan.                                                             | No initial inventory, universal percentage or maximum haul follows from the story.[^Q0935][^Q4168]                                          |
-| *Bunker*             | Resource-specific cover over existing storage, hidden from enemy scans and protected against taking.                                                 | How cover is assigned as goods arrive or are spent, and whether it survives damage.[^Q0102][^Q0228][^Q1331][^Q4080][^Q4135][^Q4796]         |
-| Credits              | *Monarchie* says money cannot be raided. The cargo lists cover seven physical goods.                                                                 | No proof the exemption required monarchy or that every account asset behaved alike.[^Q1077][^Q1349][^Q2861][^Q3780][^Q3857][^Q4161][^Q3250] |
-| *Artefaktbunker*     | The article still questions protection against raids or bombs, even after the genetic modifier is mentioned.                                         | The name and the modifier do not prove immunity.[^Q4040][^Q4424][^Q5171]                                                                    |
-| Stationed cargo      | The *Außenlager* guide claims a ship scan shows parked ships but hides their load. A targeted attack can destroy both **without looting the cargo**. | No verified damage rate or guarantee for a defending rather than simply parked fleet.[^Q2903][^Q0100][^Q0342][^Q1393]                       |
-| Incoming load        | Base accounts require transfer out of orbit, particularly for Chemie.                                                                                | No evidence that every returning raid credited a colony or exposed an incoming hold immediately.[^Q3634][^Q4971]                            |
+| Location or asset                                  | What the wiki supports                                                                                                                               | Missing observation                                                                                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ordinary local stock                               | *Ressourcen Sichern* imagines losing everything saved for a Koloniezentrum after a scan.                                                             | No initial inventory, universal percentage or maximum haul follows from the story.[^Q0935][^Q4168]                                          |
+| *Bunker*                                           | Resource-specific cover over existing storage, hidden from enemy scans and protected against taking.                                                 | How cover is assigned as goods arrive or are spent, and whether it survives damage.[^Q0102][^Q0228][^Q1331][^Q4080][^Q4135][^Q4796]         |
+| Credits                                            | *[Monarchie](../governments/monarchie.md)* says money cannot be raided. The cargo lists cover seven physical goods.                                  | No proof the exemption required monarchy or that every account asset behaved alike.[^Q1077][^Q1349][^Q2861][^Q3780][^Q3857][^Q4161][^Q3250] |
+| *[Artefaktbunker](../buildings/artefaktbunker.md)* | The article still questions protection against raids or bombs, even after the genetic modifier is mentioned.                                         | The name and the modifier do not prove immunity.[^Q4040][^Q4424][^Q5171]                                                                    |
+| Stationed cargo                                    | The *Außenlager* guide claims a ship scan shows parked ships but hides their load. A targeted attack can destroy both **without looting the cargo**. | No verified damage rate or guarantee for a defending rather than simply parked fleet.[^Q2903][^Q0100][^Q0342][^Q1393]                       |
+| Incoming load                                      | Base accounts require transfer out of orbit, particularly for [Chemie](../resources/chemische-elemente.md).                                          | No evidence that every returning raid credited a colony or exposed an incoming hold immediately.[^Q3634][^Q4971]                            |
 
 The story also warns that abusive messages could get the victim
 banned. Its link to *Fortgeschrittenene Ressourcen-Sicherung* leaves
 a gap in the archive.[^Q0935][^Q4168]
 
-**How much cover?** Early *Bunker* entries require *Lagerbau* then
-*Bunkerbau*. Later ones name Eisen, Stahl, VV4A, chemische Elemente,
-Eis, Wasser and Energie, and separately shelter people against
+**How much cover?** Early *Bunker* entries require *[Lagerbau](../research/lagerbau.md)* then
+*[Bunkerbau](../research/bunkerbau.md)*. Later ones name [Eisen](../resources/eisen.md), [Stahl](../resources/stahl.md), VV4A, chemische Elemente,
+[Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Energie](../resources/energie.md), and separately shelter people against
 bombs. They stress steep costs. A guide calls capacity linear but
 writes +1,000, +2,000, +3,000 alongside iron costs of 2,000,
 4,000, 8,000. Whether those first figures are totals or increments
 is unclear. The suggested roughly 5,000 is advice, not a proven cap.
 Another guide would protect enough to restart construction.[^Q0102][^Q0228][^Q1331][^Q4796][^Q5100][^Q5008]
 
-*Meister der Bunker* gives one home-planet provision. Early accounts
+*[Meister der Bunker](../genetics/meister-der-bunker.md)* gives one home-planet provision. Early accounts
 charge three genetics points, later ones two. The list gives protection
 of 20,000 Eisen, 15,000 Stahl, 7,500 VV4A, 20,000 Chemie, 10,000
 each of Eis and Wasser and 25,000 Energie. No delivery of that stock
@@ -307,8 +307,7 @@ and [defensive rebuilding](../mechanics/defence.md).[^Q0091][^Q0234][^Q1045][^Q4
   losses exceeding prospective loot might deter another visit.[^Q2547][^Q2730][^Q3459][^Q5100]
 - **Avoid predictable stock.** The same advice includes a slow
   overnight flight at 50% reactor output, a longer route at 100%
-  with recall using *Große
-  Kommunikationsanlage*, or own-only handover timed for the player's
+  with recall using *[Große Kommunikationsanlage](../buildings/grosse-kommunikationsanlage.md)*, or own-only handover timed for the player's
   return. It also suggests asking politely and appealing to the
   community over repeated unprofitable attacks. These are tactics,
   with no guaranteed immunity. A simpler guide questions relying
@@ -406,8 +405,11 @@ For a strike before a raid, compare [losing capacity with losing protection](../
 
 **Referenced by**
 
+- [Bevölkerungsbunker](../buildings/bevoelkerungsbunker.md)
 - [Bomb losses and post-war recovery](../mechanics/bomb-recovery.md)
+- [Bunkerbau](../research/bunkerbau.md)
 - [Lager and the last free slot](../mechanics/storage.md)
+- [Lagerbau](../research/lagerbau.md)
 - [Raids and the empty return](../mechanics/raids.md)
 - [Stationieren, defence and getting home](../mechanics/stationing.md)
 - [Verteidigungsstellungen and the limits of the Simulator](../mechanics/defence.md)

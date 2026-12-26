@@ -38,118 +38,7 @@ sources:
   - id: Q5062
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0132
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0380
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1341
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3340
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4336
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5049
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5242
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0080
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0393
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1335
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2578
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3386
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4322
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4608
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5030
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5244
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3387
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0088
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0354
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1324
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3342
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4188
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5055
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5245
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q2520
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2735
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2868
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3341
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4184
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5083
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5243
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0116
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0371
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1351
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2563
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3344
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5007
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5241
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q0093
@@ -299,49 +188,10 @@ sources:
   - id: Q5226
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0164
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q0410
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q0416
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1093
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1750
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1986
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2915
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4012
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4218
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1095
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1847
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2944
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4013
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4077
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4228
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q4159
@@ -351,27 +201,6 @@ sources:
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q1925
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0517
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1985
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2924
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4050
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4220
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4310
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0514
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
 ---
@@ -393,29 +222,10 @@ reports occupancy. An empty marker (three dashes), *Kolonie* and
 *Kampfbasis* occur early, then *Sammelbasis*. A short *Planet* definition
 lists three types before including *Asteroid* as a fourth.[^Q2110][^Q3373][^Q3754][^Q4241][^Q5062] Early
 *Planetenmerkmale* already includes asteroids and even lists *Nichts*.
-Later lists explicitly exclude *Nichts*, *Elektrosturm*, *Ionensturm*,
-*Raumverzerrung* and *grav. Anomalie* from settlement.[^Q0074][^Q0218][^Q1002][^Q5191]
+Later lists explicitly exclude *Nichts*, *[Elektrosturm](../features/elektrosturm.md)*, *[Ionensturm](../features/ionensturm.md)*,
+*[Raumverzerrung](../features/raumverzerrung.md)* and *grav. Anomalie* from settlement.[^Q0074][^Q0218][^Q1002][^Q5191]
 
-- **Steinklumpen.** Early text says no further research. Later text
-  names *Kolonie auf felsigen Planeten*. Starting access to this type
-  and a prerequisite for the next colony could coexist. The grant
-  history is unclear.[^Q0132][^Q0380][^Q1341][^Q3340][^Q4336][^Q5049][^Q5242]
-- **Eisplanet.** Rich ice, unavailable to beginners, later explicitly
-  research-gated. The type article adds a 15% extraction floor.
-  Compare the [other ice accounts](../mechanics/ice-extraction.md).[^Q0080][^Q0393][^Q1335][^Q2578][^Q3386][^Q4322][^Q4608][^Q5030][^Q5244]
-- **Gasgigant.** Associated with chemicals, no iron and an *Abbaubasis*.
-  The added settlement story is framed as rumour and jokes about
-  castles in the air. The ruler screen provides better evidence of
-  eventual eligibility. The *Gasriesenwohndingens* entry explicitly
-  restricts a population building to gas giants.[^Q3387][^Q0088][^Q0354][^Q1324][^Q3342][^Q4188][^Q5055][^Q5245][^Q5001]
-- **Asteroid.** The iron-rich object can carry a colony as well as being
-  a common base target. See [survey by Kampfbasis](../mechanics/base-deployment.md).
-  Reported resident limits change from the
-  ambiguous “10-20000” to 10,000–50,000. Extra platforms are hearsay.
-  The [Asteroidengürtel and its mines](production-buildings.md#which-asteroid-supplied-iron) are a separate feature.[^Q2520][^Q2735][^Q2868][^Q3341][^Q4184][^Q5083][^Q5243]
-- **Nichts.** The dedicated account denies colonisation even in its
-  short form. Later text allows stationing a *Kampfbasis* there.
-  Base access is insufficient evidence for colony access.[^Q0116][^Q0371][^Q1351][^Q2563][^Q3344][^Q5007][^Q5241]
+Check settlement separately for each type · [Steinklumpen](../planet-types/steinklumpen.md) · [Eisplanet](../planet-types/eisplanet.md) · [Gasgigant](../planet-types/gasgigant.md) · [Asteroid](../planet-types/asteroid.md). The special destination [Nichts](../features/nichts.md) illustrates the difference between a base and a colony.
 
 **Ruler limits.** *Allgemeine Imformationen* and *Allgemeine Informationen*
 show evolution raised by research, separate used/maximum colony and
@@ -424,8 +234,8 @@ Only rocky worlds initially show yes. Research later opens other types.
 The displayed range is **0.50–2.00 G**, with 0.49 and 2.01 explicitly
 outside. The later text points to genetics.[^Q0093][^Q0312][^Q0662][^Q1850][^Q4030][^Q4133][^Q5001]
 
-*Dont jump around und ich bin platt* (2 points) gives **0–5 G**.
-*Ich bin Platt V2.0* (2 points, first choice required) extends the
+*[Dont jump around und ich bin platt](../genetics/kombi.md)* (2 points) gives **0–5 G**.
+*[Ich bin Platt V2.0](../genetics/platt.md)* (2 points, first choice required) extends the
 upper end to **12 G**. Thus 2.01 G passes the first extension and
 5.01 G needs the second, holding other gates fixed. Nothing here
 removes the growth penalty above 1 G. See [Genetik](genetic-unlocks.md).[^Q5179][^Q5191]
@@ -470,8 +280,8 @@ removes the growth penalty above 1 G. See [Genetik](genetic-unlocks.md).[^Q5179]
 
 *Besonderheiten* are **usually already included** in scan values.
 Applying them twice would distort a comparison. An unnamed new round
-flags changes to Asteroidengürtel, Mond, radioaktiv, toxisch, viele
-Rohstoffe, Ureinwohner, mystische Quelle, instabiler Kern and planetarer
+flags changes to [Asteroidengürtel](../features/asteroidenguertel.md), [Mond](../features/mond.md), [radioaktiv](../features/radioaktiv.md), [toxisch](../features/toxisch.md), viele
+Rohstoffe, [Ureinwohner](../features/ureinwohner.md), [mystische Quelle](../features/natuerliche-quelle.md), [instabiler Kern](../features/instabiler-kern.md) and planetarer
 Ring. It lists alte Ruinen, Gold and wenig Rohstoffe as unchanged.
 Later lists use *natürliche Quelle* and omit *viele Rohstoffe*. A
 [separate article reports its removal](#did-fewer-resources-mean-a-smaller-reserve).
@@ -527,28 +337,15 @@ planet could have acquired the same trait independently.[^Q4894][^Q5204][^Q5226]
 
 ### What changed between the planet accounts?
 
-- **Toxisch, May 2004.** The narrative at least doubles building cost
-  and time. A note for new planets after an unspecified update instead
-  triples cost and gives no time modifier. The soil cleanup explains
-  the penalty in the story. No separate cleanup order is shown.[^Q0164]
+- **Toxisch.** Compare the early story and update note before interpreting the later figures.
 - **December 2004.** Both traits give 120% building cost and time
   and multiply original chemical density by 1.3–1.6. Both lower
   living conditions in this account, with *Radioaktiv* worse.
   The latter halves tax income. The toxic worker story alone gives
   no rate.[^Q0410][^Q0416]
-- **May 2006.** Both *Toxisch* layouts expressly deny a reduction in
-  living conditions. Both count the chemical increase in the scan.
-  The January 2007 reading keeps the numbers but drops the denial.
-  Silence leaves the disagreement open.[^Q1093][^Q1750][^Q1986]
-- **June and September 2008.** The later toxic readings retain the
-  construction and scanned chemical factors and list a 50% tax
-  modifier. No explicit living penalty returns. Compare
-  [tax income and the chosen rate](../mechanics/taxes.md#what-can-be-calculated).[^Q2915][^Q4012][^Q4218]
-- **Radioaktiv** explicitly includes both chemical enhancement and
-  poorer living conditions in the scan in the May 2006 text.
-  Revision 11315 spells out the chemical interval. Both readings
-  preserve 120% cost and duration and half tax income. They give no
-  numeric living penalty.[^Q1095][^Q1847][^Q2944][^Q4013][^Q4077][^Q4228]
+- **May 2006.** The Toxisch denial of a living penalty conflicts with the earlier account.
+- **2008.** Separate the reported tax modifier from the living penalty.
+- **Radioaktiv.** Compare its persistent living penalty with the conflicting toxic accounts.
 
 A low living value can weaken positive
 [mood buildings](population-growth.md#planet-and-genetics). At 60%
@@ -569,21 +366,9 @@ actual construction bill before combining them.[^Q4205][^Q1925]
 
 ## Did fewer resources mean a smaller reserve?
 
-*Wenig Rohstoffe* says only that the planet has much less than an
-ordinary world. The next reading adds a way back. Later layouts also
-link *Planeten* and *Rohstoffe*, including redirect routes. None
-identifies a finite stock, a density factor, an hourly rate or
-a faster decline. Compare [what extraction changes](../mechanics/ice-extraction.md).[^Q0517][^Q1985][^Q2924][^Q4050][^Q4220][^Q4310]
+The wording of [Wenig Rohstoffe](../features/wenig-rohstoffe.md) cannot distinguish deposit size from density or yield.
 
-*Viele Rohstoffe* has stronger evidence than an omission. The writer
-reports its removal “this round” and thinks the bonus was too generous.
-That assessment does not establish developer intent. The 2 October
-2004 edit coincides with the reported boundary between Alpha 0.385 and
-Alpha 0.4. The overview edited that day also flags a change. **Alpha 0.4
-is a candidate**, but neither entry names the round. The four captures
-from December 2004 to February 2005 preserve one reading. A dated change notice
-naming the round and affected worlds would settle the scope. A rich
-world need not have carried the removed label.[^Q0514][^Q0464][^Q5226]
+Compare the explicit removal claim for [Viele Rohstoffe](../features/viele-rohstoffe.md). Its round remains uncertain.
 
 A moon instead opens [specific construction options](production-buildings.md#what-did-a-moon-unlock).
 For the difference between a hazard and a map label see
@@ -595,15 +380,25 @@ For the difference between a hazard and a map label see
 
 **Referenced by**
 
+- [Asteroid](../planet-types/asteroid.md)
+- [Chaosgalaxie](../features/chaos.md)
 - [Choosing a world for a specialist](../strategies/site-selection.md)
 - [Deploying and dismantling a Kampfbasis](../mechanics/base-deployment.md)
 - [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
+- [Eisplanet](../planet-types/eisplanet.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
 - [Galaxy access and the hazards of travel](../mechanics/site-changes.md)
+- [Gasgigant](../planet-types/gasgigant.md)
+- [Kolonie auf felsigen Planeten](../research/kolonie-auf-felsigen-planeten.md)
 - [Kolonisation from dispatch to resettlement](../mechanics/colonisation.md)
-- [Reading the Liste von Förderungsgebäuden](production-buildings.md)
+- [Nichts](../features/nichts.md)
+- [Radioaktiv](../features/radioaktiv.md)
 - [Sondieren and the limits of sight](../mechanics/scouting.md)
+- [Steinklumpen](../planet-types/steinklumpen.md)
 - [Steuern, Credits and unemployment support](../mechanics/taxes.md)
+- [Toxisch](../features/toxisch.md)
+- [Viele Rohstoffe](../features/viele-rohstoffe.md)
+- [Wenig Rohstoffe](../features/wenig-rohstoffe.md)
 - [What arrived with a colony ship?](colony-ships.md)
 
 <!-- /icewars:links -->
@@ -620,44 +415,7 @@ For the difference between a hazard and a map label see
 [^Q3754]: [Q3754](../sources.csv) Z1-2
 [^Q4241]: [Q4241](../sources.csv) Z1-2
 [^Q5062]: [Q5062](../sources.csv) Z1-2
-[^Q0132]: [Q0132](../sources.csv) Z5
-[^Q0380]: [Q0380](../sources.csv) Z5
-[^Q1341]: [Q1341](../sources.csv) Z5-6
-[^Q3340]: [Q3340](../sources.csv) Z5-6
-[^Q4336]: [Q4336](../sources.csv) Z5-6
-[^Q5049]: [Q5049](../sources.csv) Z5-6
-[^Q5242]: [Q5242](../sources.csv) Z5-6
-[^Q0080]: [Q0080](../sources.csv) Z5-6
-[^Q0393]: [Q0393](../sources.csv) Z5-8
-[^Q1335]: [Q1335](../sources.csv) Z5-9
-[^Q2578]: [Q2578](../sources.csv) Z5-9
-[^Q3386]: [Q3386](../sources.csv) Z4-5
-[^Q4322]: [Q4322](../sources.csv) Z4-5
-[^Q4608]: [Q4608](../sources.csv) Z4-5
-[^Q5030]: [Q5030](../sources.csv) Z4-5
-[^Q5244]: [Q5244](../sources.csv) Z4-5
-[^Q3387]: [Q3387](../sources.csv) Z1
-[^Q0088]: [Q0088](../sources.csv) Z2-7
-[^Q0354]: [Q0354](../sources.csv) Z2-13
-[^Q1324]: [Q1324](../sources.csv) Z2-13
-[^Q3342]: [Q3342](../sources.csv) Z2-13
-[^Q4188]: [Q4188](../sources.csv) Z2-13
-[^Q5055]: [Q5055](../sources.csv) Z2-13
-[^Q5245]: [Q5245](../sources.csv) Z2-13
 [^Q2520]: [Q2520](../sources.csv) Z5-14
-[^Q2735]: [Q2735](../sources.csv) Z5-14
-[^Q2868]: [Q2868](../sources.csv) Z5-14
-[^Q3341]: [Q3341](../sources.csv) Z5-14
-[^Q4184]: [Q4184](../sources.csv) Z5-14
-[^Q5083]: [Q5083](../sources.csv) Z5-14
-[^Q5243]: [Q5243](../sources.csv) Z5-14
-[^Q0116]: [Q0116](../sources.csv) Z7-9
-[^Q0371]: [Q0371](../sources.csv) Z7-9
-[^Q1351]: [Q1351](../sources.csv) Z7-13
-[^Q2563]: [Q2563](../sources.csv) Z7-13
-[^Q3344]: [Q3344](../sources.csv) Z7-13
-[^Q5007]: [Q5007](../sources.csv) Z7-13
-[^Q5241]: [Q5241](../sources.csv) Z7-13
 [^Q0093]: [Q0093](../sources.csv) Z3-23
 [^Q0312]: [Q0312](../sources.csv) Z3-25
 [^Q0662]: [Q0662](../sources.csv) Z3-25
@@ -707,28 +465,8 @@ For the difference between a hazard and a map label see
 [^Q4894]: [Q4894](../sources.csv) Z88-100
 [^Q5204]: [Q5204](../sources.csv) Z87-99
 [^Q5226]: [Q5226](../sources.csv) Z6-8, Z14-16
-[^Q0164]: [Q0164](../sources.csv) Z3-11
 [^Q0410]: [Q0410](../sources.csv) Z3-15
 [^Q0416]: [Q0416](../sources.csv) Z5-12, Z16-21
-[^Q1093]: [Q1093](../sources.csv) Z3-14
-[^Q1750]: [Q1750](../sources.csv) Z3-14
-[^Q1986]: [Q1986](../sources.csv) Z3-10
-[^Q2915]: [Q2915](../sources.csv) Z3-11
-[^Q4012]: [Q4012](../sources.csv) Z3-11
-[^Q4218]: [Q4218](../sources.csv) Z3-11, L84-87
-[^Q1095]: [Q1095](../sources.csv) Z7-10, Z17-23
-[^Q1847]: [Q1847](../sources.csv) Z7-10, Z17-23
-[^Q2944]: [Q2944](../sources.csv) Z7-10, Z17-23
-[^Q4013]: [Q4013](../sources.csv) Z7-10, Z17-23
-[^Q4077]: [Q4077](../sources.csv) Z7-10, Z17-23
-[^Q4228]: [Q4228](../sources.csv) Z7-10, Z17-23, L93-97
 [^Q4159]: [Q4159](../sources.csv) Z4-11
 [^Q4866]: [Q4866](../sources.csv) Z3-14
 [^Q1925]: [Q1925](../sources.csv) Z5-17
-[^Q0517]: [Q0517](../sources.csv) Z1-3
-[^Q1985]: [Q1985](../sources.csv) Z1-4
-[^Q2924]: [Q2924](../sources.csv) Z1-4
-[^Q4050]: [Q4050](../sources.csv) Z1-4
-[^Q4220]: [Q4220](../sources.csv) Z1-4
-[^Q4310]: [Q4310](../sources.csv) Z1-4
-[^Q0514]: [Q0514](../sources.csv) Z1-4

@@ -262,23 +262,23 @@ such as *Nichts*. On arrival it becomes accessible like a colony
 and appears on the map. Players describe occupying future colony
 sites, staging close to targets or surrounding their own worlds
 to deny nearby staging and gain [warning time](fleet-warning.md).
-Two built bases plus one per *Kampfbasenverwaltung* level is a
+Two built bases plus one per *[Kampfbasenverwaltung](../buildings/kampfbasenverwaltung.md)* level is a
 limit on deployed bases.[^Q0630][^Q1351][^Q3634][^Q4971]
 
 The later table distinguishes functions active even though their
 built-in buildings are absent from the building list and described
 as indestructible. Each of Alpha, Beta and Gamma starts with three
 hours of fleet scanning. Beta and Gamma add a small communications
-installation. Gamma adds *Flottenkontrollzentrum* 2. None of those
+installation. Gamma adds *[Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)* 2. None of those
 entries establishes the large installation for in-flight recall.
-The *Robominer V1* account separately gives its resource base three
+The *[Robominer V1](../ships/robominer-v1.md)* account separately gives its resource base three
 hours. The sample on *Planeten aufgeben* explicitly disclaims its
 numbers.[^Q4971][^Q3772][^Q4975][^Q3773][^Q4408][^Q4998][^Q3629][^Q1104]
 
-*Orbitale Basenverteidigungskontrolle* gives 50 defence positions per
+*[Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)* gives 50 defence positions per
 level for missiles, weapons satellites or probe defence. The expanded
-account caps construction at five and lists 10,000 Eisen, 5,000 Stahl,
-5,000 chemische Elemente, 10,000 Energie and six hours. The Beta
+account caps construction at five and lists 10,000 [Eisen](../resources/eisen.md), 5,000 [Stahl](../resources/stahl.md),
+5,000 [chemische Elemente](../resources/chemische-elemente.md), 10,000 [Energie](../resources/energie.md) and six hours. The Beta
 article distinguishes those positions from passive system sight
 and fuel storage. The slots do not describe fleet parking.[^Q2101][^Q3904][^Q4162][^Q2104][^Q3772]
 

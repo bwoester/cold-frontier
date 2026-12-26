@@ -77,12 +77,6 @@ sources:
   - id: Q5088
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q2858
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4443
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q1321
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -137,18 +131,6 @@ sources:
   - id: Q5020
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q4066
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4787
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0887
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2816
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
 ---
 # Galaxy access and the hazards of travel
 
@@ -162,7 +144,7 @@ and [what a Terraformer could change](terraforming.md).
 
 ## Looking across galaxies
 
-The *Galaxiescanner* and *Orbitaler Galaxienscanner* accounts give
+The *[Galaxiescanner](../buildings/galaxiescanner.md)* and *[Orbitaler Galaxienscanner](../buildings/orbitaler-galaxienscanner.md)* accounts give
 the same construction pattern. One scanner reveals the two adjacent
 galaxies out to 20 systems either side of the home coordinate, subject
 to extent. Each extra scanner **on that planet** adds 20 in each
@@ -184,7 +166,7 @@ from starts. Avoid applying one static map across rounds.[^Q0186][^Q0669][^Q1012
   *Noobschutzbarriere* and a paid way out for residents. It gives
   no tariff. This is separate from individual attack protection.[^Q3370][^Q3462]
 - **Routes.** Ships able to cross systems except probes can use
-  *Stargates* for credits. *Auto SG Route* looks for a time saving
+  *[Stargates](../features/stargate.md)* for credits. *Auto SG Route* looks for a time saving
   after entering the target. Manual entry and exit can differ by leg.
   The quote sits beside fuel in the loading and destination view.
   The older list flags its own coordinates as obsolete. Later accounts
@@ -195,26 +177,13 @@ from starts. Avoid applying one static map across rounds.[^Q0186][^Q0669][^Q1012
 
 ## A hazardous destination
 
-*Chaosgalaxie*, *Sondergalaxie* and *Supergalaxie* describe exceptional
-space with frequent black holes and nebulae, ordinary travel, extreme
-gravity and observed densities from zero to above 200% even on rocky
-worlds. A separate account raises building cost factors from 1.5 to
-2.0 for asteroids, ice worlds and gas giants there, and asteroid build
-time from 1.0 to 1.2. Compare time as well as density with an ordinary
-[planet](../analyses/planet-survey.md).[^Q3223][^Q3408][^Q4198][^Q5088][^Q2858][^Q4443]
+The [Chaosgalaxie](../features/chaos.md) account contrasts ordinary travel with exceptional site values.
 
-**Should a fleet detour?** *Schwarzes Loch* explains astronomy,
-links an illustration and ends with a housekeeping joke. A story
-advises steering clear. Neither describes a course change, loss of a
-fleet or a source of usable energy. *Treibstoffverbrauch* explicitly
-reports no effect **yet** on flight time or fuel. The 2005 edit
-survives in later captures. A later rule would need its own evidence.
-The account of gate restrictions concerns the galaxy as a whole.
-Compare [flight costs](flight.md).[^Q4066][^Q4787][^Q0887][^Q2816][^Q3223]
+A warning story about a [Schwarzes Loch](../features/schwarzes-loch.md) conflicts with treating decorative scenery as a flight penalty. Check the dated fuel account.
 
-The dedicated *Elektrosturm* and *Ionensturm* accounts explicitly
+The dedicated *[Elektrosturm](../features/elektrosturm.md)* and *[Ionensturm](../features/ionensturm.md)* accounts explicitly
 describe decoration. Neither the imagined scanner damage nor similar
-imagined effects of *Raumverzerrung* and *Grav. Anomalie* provide a
+imagined effects of *[Raumverzerrung](../features/raumverzerrung.md)* and *[Grav. Anomalie](../features/anomalie.md)* provide a
 reason for losing an incoming ship.[^Q1321][^Q5010][^Q5247][^Q1307][^Q5232][^Q1364][^Q4999][^Q5251][^Q1363][^Q4935][^Q5249]
 
 The Alpha 0.3 chronicle credits an early successful Supergala settlement.
@@ -244,8 +213,13 @@ date establishes when the rules applied.[^Q3223][^Q3408][^Q4198][^Q5088][^Q5121]
 **Referenced by**
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
+- [Chaosgalaxie](../features/chaos.md)
+- [Elektrosturm](../features/elektrosturm.md)
+- [Galaxiescanner](../buildings/galaxiescanner.md)
+- [Ionensturm](../features/ionensturm.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
+- [Schwarzes Loch](../features/schwarzes-loch.md)
 - [Sondieren and the limits of sight](scouting.md)
 - [Terraforming before and after settlement](terraforming.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
@@ -277,8 +251,6 @@ date establishes when the rules applied.[^Q3223][^Q3408][^Q4198][^Q5088][^Q5121]
 [^Q3408]: [Q3408](../sources.csv) Z1-4
 [^Q4198]: [Q4198](../sources.csv) Z1-4
 [^Q5088]: [Q5088](../sources.csv) Z1-4
-[^Q2858]: [Q2858](../sources.csv) Z1-10
-[^Q4443]: [Q4443](../sources.csv) Z1-10
 [^Q1321]: [Q1321](../sources.csv) Z1-3
 [^Q5010]: [Q5010](../sources.csv) Z1-3
 [^Q5247]: [Q5247](../sources.csv) Z1-3
@@ -297,7 +269,3 @@ date establishes when the rules applied.[^Q3223][^Q3408][^Q4198][^Q5088][^Q5121]
 [^Q5121]: [Q5121](../sources.csv) Z1-5
 [^Q5226]: [Q5226](../sources.csv) Z6-15
 [^Q5020]: [Q5020](../sources.csv) Z20-34
-[^Q4066]: [Q4066](../sources.csv) Z1-9, L77-84
-[^Q4787]: [Q4787](../sources.csv) Z83-92
-[^Q0887]: [Q0887](../sources.csv) Z18-19
-[^Q2816]: [Q2816](../sources.csv) Z18-19

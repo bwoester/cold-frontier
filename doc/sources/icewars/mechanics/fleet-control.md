@@ -448,7 +448,7 @@ action. The expanded version warns about combining probes and ships
 and estimates about 5% ship loss at 105% reactor output. Neither
 version counts concurrent orders.[^Q0030][^Q0226][^Q0555][^Q0602][^Q1005][^Q1171][^Q2615][^Q2817][^Q3546][^Q4399][^Q4914][^Q5221]
 
-- *Flottenkontrollzentrum* 1 and 2 enable own and foreign pickup.
+- *[Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)* 1 and 2 enable own and foreign pickup.
   The latter needs a small installation **there** and confirmation
   on the main page. The next documented unlock is a third loot
   priority. Level 4 adds a message. Blank headings for 5 and 6 give
@@ -531,7 +531,7 @@ Compare [simulated and reported losses](defence.md) and check the
   defending fleets. *Startseite* lists own movements and **visible**
   approaches to own worlds. It does not specify when stale entries
   clear.[^Q0123][^Q0243][^Q0353][^Q2884][^Q5080][^Q0061][^Q0180][^Q0577][^Q1027][^Q1691][^Q3319][^Q4654][^Q4918][^Q5224]
-- *Kleine Kommunikationsanlage* 1 shows incoming friendly transports,
+- *[Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)* 1 shows incoming friendly transports,
   handovers and stationing at the equipped planet. Later wording names
   *Stationieren&Verteidigen*, leaving ordinary parking uncertain.
   Level 2 shows materials on incoming foreign transports. Whether a
@@ -555,9 +555,9 @@ two displayed times alone cannot date a change in detection or recall.[^Q0060][^
 
 ## When is it too late?
 
-*Große Kommunikationsanlage* enables recall from fleet information.
+*[Große Kommunikationsanlage](../buildings/grosse-kommunikationsanlage.md)* enables recall from fleet information.
 Q3013 and Q2714 capture the same state. Before reaching the first
-*Stargate* recall is possible, after passage it is barred. See the
+*[Stargate](../features/stargate.md)* recall is possible, after passage it is barred. See the
 [entry and exit example](fleet-warning.md). Gates can reduce time
 and fuel at a Credit cost. Auto-routing and separate outward and
 return choices do not establish that the charge is reversible.[^Q2714][^Q3013][^Q2098][^Q2962][^Q4293][^Q0887][^Q2816][^Q3426][^Q4415][^Q5096]

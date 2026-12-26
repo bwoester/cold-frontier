@@ -194,9 +194,6 @@ sources:
   - id: Q2907
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q2949
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q3066
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -218,9 +215,6 @@ sources:
   - id: Q3711
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q4063
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q4934
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -240,9 +234,6 @@ sources:
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3432
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2527
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3969
@@ -350,12 +341,6 @@ sources:
   - id: Q2955
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q3691
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4937
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q1766
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -380,15 +365,15 @@ question for the loaded fleet.[^Q2513][^Q1888][^Q5040]
 
 The earliest surviving list separates goods, people and embarked craft within
 *Zivile Schiffe*. The later link to *Chem. Elemente* replaces
-*Chemie* without changing the division of goods. The linked words in parentheses
+*[Chemie](../resources/chemische-elemente.md)* without changing the division of goods. The linked words in parentheses
 describe cargo. The names below them identify vessels.[^Q0221][^Q2771]
 
-| List heading           | Meaning of the list        | Independent check                                                                                                          |
-| ---------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Klasse 1 Transporter   | Eisen, Stahl, VV4A, Chemie | Transportieren explicitly restricts Systrans, Gorgol and Kamel to these goods.[^Q0110][^Q0278]                             |
-| Klasse 2 Transporter   | Eis, Wasser, Energie       | Lurch, Eisbär and Waschbär take the other set. The return order also distinguishes sets A and B.[^Q0278][^Q0284]           |
-| Kolonisten Transporter | Crux and Kolpor            | Crux specifies room for 500 people. This says nothing about a resource hold.[^Q0106]                                       |
-| Trägerschiffe          | Sonden, Jäger, Bomber      | Check the carrier and its load together. Some fighters need a carrier even for a flight within one system.[^Q1354][^Q3703] |
+| List heading           | Meaning of the list                                                                              | Independent check                                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Klasse 1 Transporter   | [Eisen](../resources/eisen.md), [Stahl](../resources/stahl.md), VV4A, Chemie                     | Transportieren explicitly restricts [Systrans](../ships/systrans.md), Gorgol and Kamel to these goods.[^Q0110][^Q0278]                                                                |
+| Klasse 2 Transporter   | [Eis](../resources/eis.md), [Wasser](../resources/wasser.md), [Energie](../resources/energie.md) | [Lurch](../ships/lurch.md), [Eisbär](../ships/eisbaer.md) and [Waschbär](../ships/waschbaer.md) take the other set. The return order also distinguishes sets A and B.[^Q0278][^Q0284] |
+| Kolonisten Transporter | [Crux](../ships/crux.md) and [Kolpor](../ships/kolpor.md)                                        | Crux specifies room for 500 people. This says nothing about a resource hold.[^Q0106]                                                                                                  |
+| Trägerschiffe          | Sonden, Jäger, Bomber                                                                            | Check the carrier and its load together. Some fighters need a carrier even for a flight within one system.[^Q1354][^Q3703]                                                            |
 
 **Can the holds mix goods?** The early Systrans and Lurch texts each
 explicitly allow a mixture within their respective lists. Later versions
@@ -404,13 +389,13 @@ record accompanies the example. See [weights and alternative loads](transporters
 and [outward and return orders](../mechanics/freight.md).[^Q0085][^Q3250][^Q2670]
 
 **When did the larger ships appear in the list?** The edit of
-21 January 2007 adds Flughund to class 1. Its link changes from
-editing to reading under revision 8728. Seepferdchen then joins
+21 January 2007 adds [Flughund](../ships/flughund.md) to class 1. Its link changes from
+editing to reading under revision 8728. [Seepferdchen](../ships/seepferdchen.md) then joins
 class 2. The early Flughund card claims superlatives. A later one
 supplies 400,000 spaces. The Seepferdchen account gives 250,000. These values come
 from the ships, independently of their order in the lists.[^Q1990][^Q2115][^Q2204][^Q2267][^Q2271][^Q3432][^Q2446]
 
-In the June 2007 edit the names Gorgol 9 and Kamel Z-98 replace Gorgol and
+In the June 2007 edit the names [Gorgol 9](../ships/gorgol-9.md) and [Kamel Z-98](../ships/kamel-z-98.md) replace Gorgol and
 Kamel. The older iron maxima of 20,000 and 75,000 agree with the
 respective class capacities on cards captured in December 2008.
 This supports matching the names for comparison. It cannot date a
@@ -419,19 +404,19 @@ rename, upgrade or introduction.[^Q2496][^Q2513][^Q2434][^Q2272][^Q3250][^Q3435]
 ## Which craft can make the trip?
 
 - **Leaving the system.** The Jäger article describes escort duty
-  and a carrier requirement beyond the solar system. For *Sirius X300*
+  and a carrier requirement beyond the solar system. For *[Sirius X300](../ships/sirius-x300.md)*
   the restriction is stronger. An early account requires a carrier
-  even to leave the planet. The later one specifies Gargoil alone.
+  even to leave the planet. The later one specifies [Gargoil](../ships/gargoil.md) alone.
   The speed table gives zero in both columns. Zero in just one
   column would leave local movement a separate question.[^Q3745][^Q1354][^Q3703][^Q3422]
-- **Sharing space.** Early Pflaumenmus wording offers 40 fighters
+- **Sharing space.** Early [Pflaumenmus](../ships/pflaumenmus.md) wording offers 40 fighters
   and bombers **or** 50 probes. A later account groups 40 fighters
-  or bombers **with** 50 probes. X12 moves from an ambiguous 100
+  or bombers **with** 50 probes. [X12](../ships/x12.md) moves from an ambiguous 100
   to an explicit additional 100 probes alongside 100 fighters or
   bombers. Neither list punctuation nor the shipyard bill resolves
   which mixed loads a particular round accepted.[^Q0211][^Q2412][^Q0617][^Q1957]
 - **Compatibility.** Gargoil has separate entries for 300 ships and
-  300 probes. Its Evo 7 list names Nova, Sirius X300 and Downbringer.
+  300 probes. Its Evo 7 list names [Nova](../ships/nova.md), Sirius X300 and [Downbringer](../ships/downbringer.md).
   Check the [Nepomuk exception](#could-the-first-carrier-take-a-late-bomber)
   below. See [bomber transport](../scenarios/bomb-damage.md)
   for the conflicting travel terminology as well.[^Q3711][^Q4972][^Q4990][^Q2738][^Q0214]
@@ -443,7 +428,7 @@ rename, upgrade or introduction.[^Q2496][^Q2513][^Q2434][^Q2272][^Q3250][^Q3435]
 
 ### Could the first carrier take a late bomber?
 
-**Test one Nepomuk.** Even an empty carrier can fail the compatibility
+**Test one [Nepomuk](../ships/nepomuk.md).** Even an empty carrier can fail the compatibility
 test. The August 2007 *Nepomuk* card calls it a cloakable Evo 7 bomber.
 The April 2008 *Gargoil* text limits other carriers to fighters and
 bombers through Evo 5, restricts Gargoil to high-end Evo 7 and lists
@@ -466,7 +451,7 @@ there gives no earlier permission.[^Q4990][^Q5226][^Q2406][^Q4972][^Q3664]
   X12 at Evo 4. Both use a *mittlere Werft*. X12's own card gives
   3–4. The [research mapping](../../icewars-ship-research.md) places
   it on B4. This agreement on 4 leaves stage 3 unconfirmed. Both
-  Atombomber and Stormbringer name the two carriers for transport.
+  [Atombomber](../ships/atombomber.md) and [Stormbringer](../ships/stormbringer.md) name the two carriers for transport.
   X12 being the successor cannot extend the whole later load list
   to X12.[^Q0211][^Q0617][^Q1957][^Q2412][^Q4990][^Q1931][^Q1344]
 - Check the bill separately. X12 changes from 4,645 to 4,565 VV4A.
@@ -476,7 +461,7 @@ there gives no earlier permission.[^Q4990][^Q5226][^Q2406][^Q4972][^Q3664]
   lists no positive ice cost for ID 20. The dash by itself gives
   no date of removal.[^Q0617][^Q1957][^Q0211][^Q2412][^Q2808][^Q2810][^Q4990]
 - The shielded *Mule* trades capacity and speed for concealment and
-  reported durability. Its card puts it in a *große Werft* at Evo 5.
+  reported durability. Its card puts it in a *[große Werft](../buildings/grosse-werft.md)* at Evo 5.
   Its 350 Sol and 4,000 Gal both trail X12's 600 and 4,900, but
   it beats Pflaumenmus's 3,500 Gal despite trailing its 520 Sol.
   Compare [flight legs](../mechanics/flight.md#which-speed-applies). The same
@@ -494,14 +479,14 @@ and [stationed fleets](../mechanics/stationing.md#can-they-leave).[^Q2412][^Q431
 ## Did Crawler lose its cloak?
 
 The January 2007 list adds Nova and Nepomuk under *Bomber*, Gatling
-under *Korvetten*, Widowmaker and Crawler under *Zerstörer* and
-Silent Sorrow under *Kreuzer*. The basic Nova card confirms its type.
+under *Korvetten*, [Widowmaker](../ships/widowmaker.md) and [Crawler](../ships/crawler.md) under *Zerstörer* and
+[Silent Sorrow](../ships/silent-sorrow.md) under *Kreuzer*. The basic Nova card confirms its type.
 Gatling and Crawler still lead to editing in three layouts of the
 expanded list. Ordinary links replace both in Q2496. None of these
 link changes establishes operational availability.[^Q1990][^Q2406][^Q2267][^Q2294][^Q2423][^Q2496]
 
 1. **List labels.** The June 2007 edit adds [Nightcrawler](../ships/nightcrawler.md)
-   and Eraser, marking them and Mule, Nepomuk, Widowmaker and Silent
+   and [Eraser](../ships/eraser.md), marking them and Mule, Nepomuk, Widowmaker and Silent
    Sorrow as cloakable. Crawler is plain. The December 2007 edit
    reverses the two destroyers' order and labels **both**. The July 2008 edit
    restores their order with both labels intact. The June 2011 edit
@@ -535,14 +520,10 @@ link then leads to a January text still listing Crawler. The July
 edit dates the removal. The capture, category and linked January
 description can therefore agree while missing the change. The card
 also recommends rapid defence, credits shields and warns against
-large numbers of Succubus. Its claim of superiority over smaller
+large numbers of [Succubus](../ships/succubus.md). Its claim of superiority over smaller
 targets supplies no targeting rule.[^Q3676][^Q3712][^Q3668][^Q4413][^Q5226]
 
-**A different bill.** Both Crawler cards say Evo 7 and medium yard.
-Steel rises from 3,200 to 6,200, duration from 6 h 30 to 8 h 30.
-The later card includes 50 Eis and 500 Credits. [IW-03](../../icewars-ships.md)
-ID 42 agrees with the later bill. That correspondence cannot validate
-cloaking for the export's round.[^Q2684][^Q3676]
+Compare Crawler’s two construction bills. Agreement on price cannot date the cloak change.
 
 **Whose view?** Losing concealment makes the approach eligible for
 detection by the defender. A scanner without supplies or still
@@ -561,11 +542,7 @@ combat outcome.[^Q5117][^Q1738][^Q2955][^Q3968][^Q2684][^Q3676][^Q4413]
 
 ## Could a defender see a Widowmaker?
 
-**The ship.** *Tarnzerstörer* means a destroyer that can cloak.
-The card jokes about hiding the ship from its own captain and
-stealing refreshments. The story gives no evidence of a manual
-cloak command, a way to detect other cloaked ships, a loot order
-or a guaranteed combat outcome.[^Q2451][^Q2527][^Q2573]
+**The ship.** Widowmaker’s cloak account and its captain joke give no manual cloak command.
 
 **The formation.** *Tarnen* describes a defending player who cannot
 see an entirely cloaked force during approach. On reaching the planet
@@ -584,34 +561,13 @@ not prove advance warning.[^Q5128][^Q2884]
 
 ### What did the yard require?
 
-The cards agree on *Werfttyp mittlere*. The September 2006 and April
-2007 edits show a dash under *Evolutionsstufe*. The August 2007 edit
-specifies **5**. The earlier dash leaves the stage unknown. Nothing
-here dates a change in access or identifies the exact research path.
-The [research mapping](../../icewars-ship-research.md) also leaves ID 43
-open.[^Q2451][^Q2527][^Q2573][^Q3969][^Q4929]
+The Widowmaker cards agree on the yard. Earlier dashes leave the stage open.
 
-The two inner tables separate ship properties from *Kosten*. Each cost
-row pairs two labels with their values. All five cards give the same
-figures.[^Q2451][^Q2527][^Q2573][^Q3969][^Q4929]
+See the paired construction fields on Widowmaker. Compare the captions with the linked material descriptions.
 
-| Cost field | Value      | Paired field | Value |
-| ---------- | ---------- | ------------ | ----- |
-| Eisen      | 0          | Eis          | 0     |
-| Stahl      | 3,600      | Wasser       | 0     |
-| VV4A       | 1,000      | Energie      | 3,350 |
-| Chemie     | 3,000      | Credits      | 0     |
-| Dauer      | 8 h 00 min | Bevölkerung  | 80    |
+The export agrees on the positive construction costs. It cannot date access to Runde XII or determine detection.
 
-These are construction entries. They do not measure flight fuel,
-passengers or when the yard debits the population. Compare the
-[IW-03 destroyer row](../../icewars-ships.md#destroyers-5). Its nonzero
-costs agree. Eight hours equal 28,800 seconds, consistent with the raw
-duration if expressed in seconds. A separate speed list gives 360 Sol
-and 6,700 Gal. Neither set of numbers determines the time of detection
-or proves availability in Runde XII.[^Q3969][^Q4929][^Q3422][^Q5226]
-
-**Reading the links.** The *Bevölkerung* link uses an older encoding
+**Reading the links.** The *[Bevölkerung](../resources/bev.md)* link uses an older encoding
 of the umlaut than the archived *Ressourcen* section. For *Chemie*
 the later section starts with a lower-case letter while the link
 still targets an upper-case initial. In both cases the destination
@@ -634,15 +590,15 @@ The displayed memberships vary even within January 2007. Read the
 following as changes in the archived directory. The numbers count
 subcategories and pages separately.
 
-| Capture               | Subcategories | Pages | What changed in the directory                                                              |
-| --------------------- | ------------- | ----- | ------------------------------------------------------------------------------------------ |
-| Jan 2007              | 12            | 42    | Includes Downbringer, KlS-01 and Raumschiffsdaten.[^Q1764]                                 |
-| Jan 2007              | 12            | 44    | Adds Nepomuk and Nova.[^Q2167]                                                             |
-| Jan 2007              | 12            | 46    | Adds Flughund and Seepferdchen.[^Q2262]                                                    |
-| Jan 2008              | 12            | 51    | Eight titles in and three out. Zerstörer now occurs as both subcategory and page.[^Q2747]  |
-| Mar 2008              | 13            | 53    | Adds Adminschiffe, Rosa-Plüschhasen-Spezialschiff and TAG Vario Kreuzer.[^Q2811]           |
-| Dec 2008 and Apr 2009 | 14            | 59    | Adds Tarnschiffe and seven pages. Zerstörer remains only as a subcategory.[^Q3420][^Q3632] |
-| Nov 2013              | 14            | 60    | Adds Settlers Delight.[^Q4951]                                                             |
+| Capture               | Subcategories | Pages | What changed in the directory                                                                                                         |
+| --------------------- | ------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Jan 2007              | 12            | 42    | Includes Downbringer, [KlS-01](../ships/kiss-01.md) and Raumschiffsdaten.[^Q1764]                                                     |
+| Jan 2007              | 12            | 44    | Adds Nepomuk and Nova.[^Q2167]                                                                                                        |
+| Jan 2007              | 12            | 46    | Adds Flughund and Seepferdchen.[^Q2262]                                                                                               |
+| Jan 2008              | 12            | 51    | Eight titles in and three out. Zerstörer now occurs as both subcategory and page.[^Q2747]                                             |
+| Mar 2008              | 13            | 53    | Adds Adminschiffe, [Rosa-Plüschhasen-Spezialschiff](../ships/rosa.md) and [TAG Vario Kreuzer](../ships/tag-vario-kreuzer.md).[^Q2811] |
+| Dec 2008 and Apr 2009 | 14            | 59    | Adds Tarnschiffe and seven pages. Zerstörer remains only as a subcategory.[^Q3420][^Q3632]                                            |
+| Nov 2013              | 14            | 60    | Adds [Settlers Delight](../ships/settlers-delight.md).[^Q4951]                                                                        |
 
 In the January 2008 change, *Gorgol 9*, *Kamel Z-98* and *KISS-01*
 appear where earlier lists had *Gorgol*, *Kamel* and *KlS-01*.[^Q2262][^Q2747][^Q2420]
@@ -650,18 +606,18 @@ Only the colony ship has the later redirect evidence discussed
 [below](#why-look-outside-the-transport-lists). The direct KISS-01
 card and a capture via KlSS-01 share revision 10909.[^Q3402][^Q3806]
 
-Crawler, Gargoil, Gatling and Kampfbasis Gamma also enter. Counting
+Crawler, Gargoil, Gatling and [Kampfbasis Gamma](../ships/kampfbasis-gamma.md) also enter. Counting
 eight new ships would turn changed labels and a class name into new
 units.[^Q2262][^Q2747]
 
 The two 59-page layouts differ in the encoding of parentheses in
 the two colony ship links. Both add the two *Artefaktsammelbasen*,
-Nimbus BP-1729, Quasal, Robominer V1, Schiffübersicht and Tempest
+Nimbus BP-1729, Quasal, [Robominer V1](../ships/robominer-v1.md), Schiffübersicht and Tempest
 relative to March 2008. *Kategorie:Spezialschiffe* also groups the bases
 with Robominer V1. The miner is a ship that sets up a base. The
 grouping alone says nothing about deployment.[^Q2811][^Q3420][^Q3632][^Q3635][^Q1899]
 
-The January 2007 *Dreadnoughts* category contains Zeus alone.
+The January 2007 *Dreadnoughts* category contains [Zeus](../ships/zeus.md) alone.
 The May 2009 *Kriegsschiffe* capture includes Nimbus BP-1729, Quasal
 and Tempest, all three also in the broader directory. These pages
 answer different questions at different dates. The [speed rows](#what-survives-without-a-ship-card)
@@ -684,7 +640,7 @@ measure fleet variety available to a player. Compare the
   four. The roster therefore gives neither a complete test for cloak
   nor a date when it worked. Compare [reported use and the restart](#did-crawler-lose-its-cloak).[^Q3712][^Q5226][^Q5040][^Q4929]
 - **Implementation.** Downbringer persists through the last capture
-  despite its card saying it was unimplemented. Sirius XPi appears
+  despite its card saying it was unimplemented. [Sirius XPi](../ships/sirius-xpi.md) appears
   in *Raumschiffsdaten* and has a similar disclaimer. It is absent
   across the category captures. Neither presence nor absence settles
   [player construction](#can-a-listed-ship-be-built).[^Q1764][^Q4951][^Q3759][^Q4855][^Q2907]
@@ -707,39 +663,19 @@ by January 2007. A later card calls Downbringer unimplemented, even
 though Gargoil names it as cargo. Likewise Sirius XPi joins the cruisers
 but its own page denies implementation. Both have speed rows.[^Q1059][^Q1174][^Q1990][^Q3759][^Q3711][^Q3211][^Q2907][^Q3422]
 
-**A proposed successor.** All three Sirius XPi layouts retain the
-April 2008 account. It names Succubus as predecessor and quotes a
-medium yard, 20 hours and 890 Sol / 8,000 Gal. It also explicitly
-denies player construction and says the ship had yet to enter the
-game. The 2013 copy adds no later deployment evidence. Reading its
-speed as proof of use would even distort comparisons with Crawler
-at 800 / 8,000.[^Q2907][^Q3691][^Q4937][^Q3676][^Q3422]
+Compare proposed successor Sirius XPi with Crawler. Quoted speeds give no assurance of deployment.
 
 **Two administrative vessels** appear without a cloak label in the
 list. Both cards specify cloaking.
 
-- *TAG Vario Kreuzer* quotes a medium yard in parentheses and 18 hours
-  of construction. Its account rules out player construction and use.[^Q3211][^Q4063]
-- *Rosa-Plüschhasen-Spezialschiff* sits under *Dreadnoughts*. Its card
-  describes an administrative vessel with attack, raid and bombing
-  abilities, 10,000 class 1 spaces, 5,000 class 2 spaces and 500
-  passenger places. Ordinary players cannot acquire it. The writer
-  associates sightings with sanctions. This is an exception to ordinary
-  [bombing](../mechanics/bombing.md) and [transport](transporters.md) roles. Listing
-  both cloak and raid on one card does not show a concealed raid.[^Q5172][^Q3066]
+- TAG Vario Kreuzer rules out ordinary player use.
+- The Rosa-Plüschhasen-Spezialschiff account gives exceptional administrative abilities. It does not establish a concealed raid.
 
 ### What survives without a ship card?
 
-Three other names have list and speed evidence but no matching article
-or redirect in the reviewed register. The speed table has separate Sol
-and Gal columns. The last column below comes from [IW-03](../../icewars-ships.md),
-an export dated May 2014 whose round is uncertain.[^Q3211][^Q5172][^Q3422]
+These ships have list and speed evidence but no matching article or redirect in the reviewed register. Compare Sol and Gal with the *baubar* flags in IW-03, an export dated May 2014 whose round is uncertain.[^Q3211][^Q5172][^Q3422]
 
-| Name           | List section            | Sol / Gal      | XML ID and baubar |
-| -------------- | ----------------------- | -------------- | ----------------- |
-| Quasal         | Schlachtschiffe[^Q2949] | 380 / 6,000    | 50 · 1            |
-| Tempest        | Dreadnoughts            | 180 / 5,450    | 52 · 1            |
-| Nimbus BP-1729 | Dreadnoughts            | 4,800 / 85,000 | 29 · 0            |
+Compare [Quasal](../ships/quasal.md), [Tempest](../ships/tempest.md) and [Nimbus BP-1729](../ships/nimbus-bp-1729.md).
 
 The [same export](../../icewars-ships.md) marks Downbringer (32), Sirius XPi (47) and TAG Vario
 Kreuzer (58) with 1. That flag cannot settle historical access by
@@ -753,18 +689,18 @@ report with the named craft would help test actual use.
 - **Founding.** Follow the spelling from *KlS-01* to *KlSS-01*.
   Both spellings later redirect to *KISS-01*. The cards agree on
   10,000 class 1 spaces, 1,000 class 2 spaces and 150 people. The
-  later account explicitly permits ordinary transport. INS-03A has
+  later account explicitly permits ordinary transport. [INS-03A](../ships/ins-03a.md) has
   the same two cargo figures, 500 passenger places and permission
   to leave the galaxy. Separate entries do not demonstrate a
   simultaneous full load. See [colony ships](colony-ships.md).[^Q2420][^Q2513][^Q3558][^Q3806][^Q4934]
-- **Deployment.** Kampfbasis Alpha and Beta move from *Spezialschiffe*
+- **Deployment.** [Kampfbasis Alpha](../ships/kampfbasis-alpha.md) and Beta move from *Spezialschiffe*
   into their own section with Gamma and Sammelbasis. The article on
   [mobile bases](../mechanics/base-deployment.md) denies freight and combat to
   the base ship itself. The expanded list puts Robominer V1 in
   the section where Sammelbasis appeared. The latter survives as
   a heading link. The ship deploys the [collection base](../mechanics/robot-mining.md).
   The two names describe stages of deployment.[^Q0387][^Q0570][^Q1059][^Q1174][^Q3211][^Q3634][^Q1899][^Q1775]
-- **Classification.** Artefaktsammelbasis Alpha and Beta join the
+- **Classification.** [Artefaktsammelbasis Alpha](../ships/artefaktsammelbasis-alpha.md) and Beta join the
   base section even though their cards say *Spezialschiff*. Likewise
   the civil carrier role coexists with four different [IW-03 categories](../../icewars-ships.md)
   for Pflaumenmus (destroyer), X12 (cruiser), Mule (battleship) and
@@ -779,11 +715,13 @@ a block containing the same four jumps. The links *Kampf-* and
 to that section.[^Q1174][^Q3211][^Q3359][^Q3840][^Q4855][^Q5172]
 
 Check the destination separately. The December 2004 and February
-2005 copies share a reading, but X12, Victim and two bases change
+2005 copies share a reading, but X12, [Victim](../ships/victim.md) and two bases change
 from edit links to ordinary links. Even the second layout predates
 the first archived X12 card. Its next capture already has that
 card available for comparison. A link can change while the list
 editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
+
+**Related entries** · [Mule](../ships/mule.md)
 
 <!-- icewars:links -->
 
@@ -793,9 +731,27 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 
 - [Abkürzungsfimmel and the meaning of player reports](player-shorthand.md)
 - [Combat roles, ship research and the meaning of victory](combat-roles.md)
+- [Crawler](../ships/crawler.md)
+- [Eraser](../ships/eraser.md)
 - [Flight time, fuel and the last chance to turn back](../mechanics/flight.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
+- [Gargoil](../ships/gargoil.md)
+- [Gatling (Korvette)](../ships/gatling.md)
+- [Gorgol 9](../ships/gorgol-9.md)
+- [KISS-01](../ships/kiss-01.md)
+- [Mule](../ships/mule.md)
+- [Nepomuk](../ships/nepomuk.md)
+- [Nimbus BP-1729](../ships/nimbus-bp-1729.md)
+- [Pflaumenmus](../ships/pflaumenmus.md)
+- [Quasal](../ships/quasal.md)
+- [Rosa-Plüschhasen-Spezialschiff](../ships/rosa.md)
+- [Silent Sorrow](../ships/silent-sorrow.md)
+- [Sirius XPi](../ships/sirius-xpi.md)
+- [TAG Vario Kreuzer](../ships/tag-vario-kreuzer.md)
+- [Tempest](../ships/tempest.md)
 - [Transporters, payloads and passengers](transporters.md)
+- [Widowmaker](../ships/widowmaker.md)
+- [X12](../ships/x12.md)
 
 <!-- /icewars:links -->
 
@@ -863,7 +819,6 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q1899]: [Q1899](../sources.csv) Z18, Z22-23
 [^Q1775]: [Q1775](../sources.csv) Z34-35, Z72, L34
 [^Q2907]: [Q2907](../sources.csv) Z3-10, Z13-19
-[^Q2949]: [Q2949](../sources.csv) Z1-8
 [^Q3066]: [Q3066](../sources.csv) Z3-13, Z17-25
 [^Q3147]: [Q3147](../sources.csv) Z37
 [^Q3422]: [Q3422](../sources.csv) Z1, Z6-8, Z12, Z28, Z31, Z33-34, Z42-43, Z45-46, Z51-52, Z57-58, Z60-62
@@ -871,7 +826,6 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q3676]: [Q3676](../sources.csv) Z3-10, Z13-20, L116
 [^Q3703]: [Q3703](../sources.csv) Z18-22
 [^Q3711]: [Q3711](../sources.csv) Z4-9, Z18-23
-[^Q4063]: [Q4063](../sources.csv) Z3-10, Z13-18
 [^Q4934]: [Q4934](../sources.csv) Z8-11, Z20-23
 [^Q4972]: [Q4972](../sources.csv) Z3-7, Z18-22
 [^Q4990]: [Q4990](../sources.csv) Z3-9, Z13-17, Z27-36, L113-114, L178
@@ -879,7 +833,6 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q5117]: [Q5117](../sources.csv) Z3-7, Z15-16
 [^Q5226]: [Q5226](../sources.csv) Z6-8, Z10
 [^Q3432]: [Q3432](../sources.csv) Z3, Z8
-[^Q2527]: [Q2527](../sources.csv) Z2-7, Z9-16, L58-61, L70-71, L87-121
 [^Q3969]: [Q3969](../sources.csv) Z2-7, Z9-16, L76-79, L88-89, L105-139
 [^Q4929]: [Q4929](../sources.csv) Z2-7, Z9-16, L53-56, L66-67, L86-135
 [^Q2131]: [Q2131](../sources.csv) Z10-12, Z17
@@ -915,8 +868,6 @@ editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
 [^Q4620]: [Q4620](../sources.csv) Z1-3
 [^Q1738]: [Q1738](../sources.csv) Z3-7, Z15, L60
 [^Q2955]: [Q2955](../sources.csv) Z3-7, Z15, L82
-[^Q3691]: [Q3691](../sources.csv) Z3-10, Z13-19
-[^Q4937]: [Q4937](../sources.csv) Z3-10, Z13-19
 [^Q1766]: [Q1766](../sources.csv) Z1-20, Z23-28
 [^Q2746]: [Q2746](../sources.csv) Z1-20, Z25-28, Z34, Z46-48, Z65
 [^Q2812]: [Q2812](../sources.csv) Z1-5, Z22-23, Z53, Z65

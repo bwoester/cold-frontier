@@ -46,6 +46,7 @@ The mine's own prerequisite says nothing about [substitution at a steelworks](..
 - [Buddler and the race to 16,800 Eisen per hour](../scenarios/mining-race.md)
 - [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [Kleine Eisenmine](kleine-eisenmine.md)
+- [Kleiner Eisenminenkomplex](kleiner-eisenminenkomplex.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robotik](../research/robotik.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)

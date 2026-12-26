@@ -238,14 +238,14 @@ Start with [the selected target](bombing.md) and [effective damage](../scenarios
 ## What could disappear?
 
 - **People and buildings.** The guide calls population, ice, water and
-  power buildings immune. The *Bevölkerungszentrum* author recalls
+  power buildings immune. The *[Bevölkerungszentrum](../buildings/bevoelkerungszentrum.md)* author recalls
   losing one to bombs in a first round. This is a genuine tension if
   the category and period match. Neither match is established.
-  *Crux* and *Kolpor* describe repopulating bombed colonies. A
-  *Bevölkerungsbunker* offers shelter. Losses of people need not imply
+  *[Crux](../ships/crux.md)* and *[Kolpor](../ships/kolpor.md)* describe repopulating bombed colonies. A
+  *[Bevölkerungsbunker](../buildings/bevoelkerungsbunker.md)* offers shelter. Losses of people need not imply
   destruction of housing. No casualty rate follows. Even the
-  *Artefaktbunker* account leaves bomb protection open.[^Q1813][^Q2872][^Q4992][^Q2008][^Q0106][^Q0386][^Q1891][^Q3827][^Q4959][^Q0381][^Q1892][^Q3835][^Q4796][^Q4040][^Q5171]
-- **Reach and output.** Losing ordinary Galaxiescanner could cost the
+  *[Artefaktbunker](../buildings/artefaktbunker.md)* account leaves bomb protection open.[^Q1813][^Q2872][^Q4992][^Q2008][^Q0106][^Q0386][^Q1891][^Q3827][^Q4959][^Q0381][^Q1892][^Q3835][^Q4796][^Q4040][^Q5171]
+- **Reach and output.** Losing ordinary [Galaxiescanner](../buildings/galaxiescanner.md) could cost the
   range needed to respond. This differs from losing an incoming fleet
   warning and from the described indestructible genetic home scanner.
   A guide suggests keeping another robot control centre against
@@ -253,7 +253,7 @@ Start with [the selected target](bombing.md) and [effective damage](../scenarios
   could subtract more research points than construction had added.
   Do not assume that undoing a building reverses the original gain
   exactly.[^Q2002][^Q2715][^Q3270][^Q3913][^Q4187][^Q4802][^Q5128][^Q5179][^Q0041][^Q3147]
-- **An orbital yard.** A Chemie raid with local deficit can reportedly
+- **An orbital yard.** A [Chemie](../resources/chemische-elemente.md) raid with local deficit can reportedly
   ground yards when the last unit is taken. Existing builds finish,
   new work needs a return to service costing time and resources.
   Grounded yards still count as orbital bombing targets. The account
@@ -263,19 +263,18 @@ Start with [the selected target](bombing.md) and [effective damage](../scenarios
   in progress after that hit remain open. Compare [alternative timings after a yard failure](../scenarios/orbital-recovery.md#what-if-a-yard-fails-at-40-percent).[^Q2465][^Q4081][^Q4944][^Q2580][^Q4123][^Q5179]
 - **Weapons.** The brief orbital list says probe defence can be fitted.
   The longer accounts say it survives destruction of the positions.
-  See [defence](defence.md) for conditional rebuilding under *Der
-  Einmauerer*. Neither case promises general replacement of buildings.[^Q4163][^Q1188][^Q2701][^Q3885][^Q3932][^Q4422][^Q4467][^Q5179]
+  See [defence](defence.md) for conditional rebuilding under *[Der Einmauerer](../genetics/der-einmauerer.md)*. Neither case promises general replacement of buildings.[^Q4163][^Q1188][^Q2701][^Q3885][^Q3932][^Q4422][^Q4467][^Q5179]
 - **A deployed base.** Built-in functions can be described as
   indestructible while the whole base can still be removed. Taking
   down one's own base returns a ship and some recycled materials to
   orbit. The account of successful bombing leaves just the planet.
-  No equivalent refund is shown. Robominer V1 establishes a collecting
+  No equivalent refund is shown. [Robominer V1](../ships/robominer-v1.md) establishes a collecting
   base with storage. The sources do not settle the fate of stored goods
   or a transfer still in orbit when a base falls.[^Q4971][^Q2870][^Q1899][^Q3629][^Q3633][^Q4384]
 
-**Keep possible credits separate.** *Recyclinganlage* mentions 5%
+**Keep possible credits separate.** *[Recyclinganlage](../buildings/recyclinganlage.md)* mentions 5%
 material recovery in a broad account including building wreckage.
-*Orbitaler Recycler* discusses ship debris from either side. An exact
+*[Orbitaler Recycler](../buildings/orbitaler-recycler.md)* discusses ship debris from either side. An exact
 bomb-specific base amount, recipient, time, stacking rule or right to
 recover stored goods is missing. Compare [post-battle recovery](defence.md#how-durable-were-the-losses).[^Q4927][^Q4925][^Q4926]
 
@@ -385,7 +384,7 @@ describe a multiplier or an increment.[^Q4930]
 
 ## When might rebuilding become faster?
 
-**V2** describes optional post-war *Baufreiminuten* for the owner of
+**V2** describes optional post-war *[Baufreiminuten](../resources/baufreiminuten-balance.md)* for the owner of
 destroyed buildings. The author gives a selectable 0–100%. The basis
 is construction time including genetics and local building modifiers.
 An indented follow-up says the owner must still belong to the
@@ -413,7 +412,7 @@ whether a replacement built before peace changes the award.[^Q3193][^Q4946]
 
 An eligible new 200-minute job would need 185 minutes to reach the
 documented 15-minute floor with use enabled, leaving five from 190.
-An owner with *Der Lehrling von Ikea* faces an extra constraint.
+An owner with *[Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)* faces an extra constraint.
 The earlier wording limits even V2 minutes to *Ressourcengebäude*,
 later to *Förderungsanlagen*, with further genetic unlocks. A lost
 yard need not itself qualify for accelerated replacement. See
@@ -431,6 +430,7 @@ dated V2 description as the first use of the mechanic.[^Q0216][^Q0692][^Q1187][^
 
 - [Allianzen, membership and treasury authority](alliance-rights.md)
 - [Baufreiminuten](construction-minutes.md)
+- [Bevölkerungsbunker](../buildings/bevoelkerungsbunker.md)
 - [Bombing orders, interception and successive waves](bombing.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Krieg, declarations and peace terms](war-declarations.md)

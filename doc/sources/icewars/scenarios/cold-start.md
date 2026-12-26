@@ -32,21 +32,21 @@ Assume full staffing, sufficient space and no other consumers.
 The balances describe sustained operation once inputs are available.
 They give no ordering within the hour.[^Q4113]
 
-- **Power → chemicals → power.** Three small chemical factories draw 15 Energie
-  and make 60 Chemie. One combustion plant uses all 60, yielding 200
+- **Power → chemicals → power.** Three small chemical factories draw 15 [Energie](../resources/energie.md)
+  and make 60 [Chemie](../resources/chemische-elemente.md). One [combustion plant](../buildings/kraftwerk-verbrennung.md) uses all 60, yielding 200
   Energie. That leaves **185 Energie** before other uses, with the
   [satisfaction cost](../mechanics/power-generation.md#which-inputs-can-change-another-production-line). Starting with neither resource, this loop
   needs some way to make the first input. Whether half production in
   a [power shortage](../mechanics/shortages.md) can supply it is unknown.[^Q4113][^Q3999]
-- **Power → water → power.** Five Wasserwerke take 400 Eis and either
-  200 or 400 Energie to make the 200 Wasser used by one
-  Fernwärmekraftwerk. Its 20,000 Energie leaves **19,800 or 19,600**
+- **Power → water → power.** Five [Wasserwerke](../buildings/wasserwerk.md) take 400 [Eis](../resources/eis.md) and either
+  200 or 400 Energie to make the 200 [Wasser](../resources/wasser.md) used by one
+  [Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md). Its 20,000 Energie leaves **19,800 or 19,600**
   before ice extraction and drinking. Keep both
   [water bills](../mechanics/conversion.md#three-chains-and-two-water-bills).
   The first two Eiscrusher rows also draw power. The third has a dash.
   Empty ice storage can introduce another dependency.[^Q4008][^Q4113]
 - **Two outputs.** The second fuel cell layout also names both products.
-  The listed 5 Wasser would exactly meet one nuclear plant's hourly
+  The listed 5 Wasser would exactly meet one [nuclear plant](../buildings/kraftwerk-atom.md)'s hourly
   water bill while the cell also generates 950 Energie. Both plants
   still need chemicals. Fusion instead lists a chemical expense with
   power as the sole output. A full water store could matter even for
@@ -71,6 +71,8 @@ for a blocked co-product follows from these balances.
 - [Energiemangel and other supply failures](../mechanics/shortages.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
+- [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
+- [Wasserwerk](../buildings/wasserwerk.md)
 
 <!-- /icewars:links -->
 

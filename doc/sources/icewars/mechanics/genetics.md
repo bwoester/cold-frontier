@@ -95,9 +95,9 @@ sources:
 ---
 # Genetik prices, combinations and changes
 
-**Can I afford the next option?** The player spends *Genetikpunkte*
+**Can I afford the next option?** The player spends *[Genetikpunkte](../resources/genetikpunkte.md)*
 in *Herrscherinfo*. Research grants a finite budget that can be saved.
-*Human Gnome Projekt* gives 5, *Genetik* another 10 and *Genetik V2*
+*[Human Gnome Projekt](../research/human-gnome-projekt.md)* gives 5, *Genetik* another 10 and *[Genetik V2](../research/genetik-v2.md)*
 another 10. That makes 25 across these grants before penalties or
 spending. The guide's estimates of days to weeks and later weeks to
 months between grants depend on research progress. They are separate
@@ -120,20 +120,13 @@ cells. In particular L850–888 puts a 10% duration cut at **10** points
 and a 10% cost cut at **4**. Pairing numbers across flattened text
 lines would shift the prices.[^Q5179]
 
-| Setting                            | Ordinary effects / points                                            | Extra access                              | Q5179 HTML |
-| ---------------------------------- | -------------------------------------------------------------------- | ----------------------------------------- | ---------- |
-| Meister des Buddelns               | −20%/−3, −10%/−1, +10%/3, +20%/6                                     | None shown                                | L812–829   |
-| Meister der Umwandlung             | −10%/−3, −5%/−1, +5%/3, +10%/6                                       | Diktatur +15%/9                           | L830–849   |
-| Bau auf Bau auf Bau auf Bau auf    | +10%/−2, +5%/−1, −5%/5, −10%/10                                      | None shown                                | L850–867   |
-| Ich steh auf billig                | +25%/−4, +10%/−2, −10%/4, −20%/8, −30%/12, −40%/16, −50%/20          | None shown                                | L868–889   |
-| Ich bau gerne Schiffe              | +20%/−3, +10%/−1, −5%/2, −10%/5                                      | Kommunismus −20%/9, −35%/11               | L890–911   |
-| Jetzt neu, Jetzt BILLIG, Schiffe!! | +20%/−3, +10%/−1, −10%/3, −20%/6                                     | Kommunismus −30%/9                        | L912–931   |
-| Wissen ist Nacht                   | −20%/−4, −10%/−2, +5%/5                                              | Demokratie +10%/8, +20%/12                | L932–951   |
-| Research the Apokalypse NOW        | 1 FS/0, 2 FS/3                                                       | Human Gnome Projekt                       | L952–965   |
-| Schildpfuscherei                   | +25% strength and +10% recharge per step, 2/4/6 points for steps 1–3 | Bunte Farben for steps 4/5 at 8/10 points | L966–989   |
+- **Extraction and conversion** · [Meister des Buddelns](../genetics/meister-des-buddelns.md) · [Meister der Umwandlung](../genetics/meister-der-umwandlung.md)
+- **Construction** · [Bau auf Bau auf Bau auf Bau auf](../genetics/bau-auf-bau-auf-bau-auf-bau-auf.md) · [Ich steh auf billig](../genetics/ich-steh-auf-billig.md)
+- **Shipyards** · [Ich bau gerne Schiffe](../genetics/ich-bau-gerne-schiffe.md) · [Jetzt neu, Jetzt BILLIG, Schiffe!!](../genetics/jetzt-neu-jetzt-billig-schiffe.md)
+- **Research and shields** · [Wissen ist Nacht](../genetics/wissen-ist-nacht.md) · [Research the Apokalypse NOW](../genetics/research-the-apokalypse-now.md) · [Schildpfuscherei](../genetics/schildpfuscherei.md)
 
-The first seven are *Genetik* settings. The first pair changes extraction
-(iron, chemical elements, ice) and conversion (steel, VV4A, water).
+The first seven choices linked above are *Genetik* settings. The first pair changes extraction
+(iron, [chemical elements](../resources/chemische-elemente.md), ice) and conversion (steel, VV4A, water).
 The next two pairs change building then ship **duration** and **price**
 respectively. The research setting promises earlier results without
 identifying the progress formula. *Research the Apokalypse NOW* permits
@@ -154,14 +147,14 @@ and shows only two extra research steps. Italics restrict cells.
 For **both** ship settings the credits at +20% and +10% fall from
 4 and 2 to 3 and 2, then to 3 and 1. The shield row grows from three
 positive steps to five. By revision 9975 parentheses mark government
-gates and the note requires *Bunte Farben* for the last two shield
+gates and the note requires *[Bunte Farben](../research/bunte-farben.md)* for the last two shield
 steps.[^Q1045][^Q1125][^Q1951][^Q1955][^Q2236][^Q2289][^Q2580][^Q2611][^Q2702][^Q2728]
 
 ## Compare like quantities
 
 **Output versus efficiency.** The +5% example in Q5179 Z138–139 changes
 the maximum from 20 steel and 40 iron consumed per hour to 21 and 42.
-The ratio stays two iron per steel. With another +5% from *Diktatur*,
+The ratio stays two iron per steel. With another +5% from *[Diktatur](../governments/diktatur.md)*,
 addition would imply 22 and 44, multiplication 22.05 and 44.1.
 Both orders agree within either model before rounding. This is a
 hypothetical pair. There is no combined example here. See [conversion](conversion.md)
@@ -179,14 +172,14 @@ uses unequal factors and rounding. Neither resolves the
 
 1. **Start with a legal choice.** A democrat could spend 12 on
    *Wissen ist Nacht* +20%, 3 on the research queue and 2 on
-   *Änderfix* out of the three grants. Compare Q5179 Z195–199 with Z127–128.
+   *[Änderfix](../genetics/aenderfix.md)* out of the three grants. Compare Q5179 Z195–199 with Z127–128.
    The usual 168 hours between variable changes become 24. After a change at hour zero, hour 23
    is too early and hour 24 meets that condition. Without the exception
    even hour 167 is too early. The text leaves a shared versus per-option
    clock, changing an existing timer and the effective instant open.
    The timer does not make permanent purchases reversible.[^Q1333][^Q5179]
 2. **Try to change government.** The later rules reject that premise.
-   A hypothetical switch to *Kommunismus* would put +20% beyond
+   A hypothetical switch to *[Kommunismus](../governments/kommunismus.md)* would put +20% beyond
    its ordinary +5% limit. No evidence selects retention, forced
    reduction, point reimbursement or a new timer. A running research
    project and the second topic also lack progress and queue transition
@@ -200,7 +193,7 @@ uses unequal factors and rounding. Neither resolves the
    [fees and places](../analyses/construction-modifiers.md). No corresponding loss
    of a permanent yard cap is shown. Demolition, survival or suspension
    of buildings over a hypothetical new cap remain open.[^Q5225][^Q1421][^Q5119][^Q2611][^Q3343][^Q4123][^Q4794][^Q4799][^Q4868][^Q5179]
-4. **Check a balance acquired earlier.** Choosing *Der Lehrling von Ikea*
+4. **Check a balance acquired earlier.** Choosing *[Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)*
    restricts even existing war minutes to eligible projects. The historical
    *Krieg V2* account includes genetic and local duration modifiers in
    bomb credits. See [the round limits](construction-minutes.md#bomb-damage-and-round-limits).
@@ -223,15 +216,29 @@ evidence of developer intent.[^Q5226][^Q4794][^Q4799][^Q4868][^Q5179]
 
 **Referenced by**
 
+- [Bau auf Bau auf Bau auf Bau auf](../genetics/bau-auf-bau-auf-bau-auf-bau-auf.md)
+- [Bunte Farben](../research/bunte-farben.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
 - [From a ship order to first use](ship-orders.md)
+- [Genetik research](../research/genetik.md)
+- [Genetik V2](../research/genetik-v2.md)
+- [Genetikpunkte](../resources/genetikpunkte.md)
+- [Human Gnome Projekt](../research/human-gnome-projekt.md)
+- [Ich bau gerne Schiffe](../genetics/ich-bau-gerne-schiffe.md)
+- [Ich steh auf billig](../genetics/ich-steh-auf-billig.md)
+- [Jetzt neu, Jetzt BILLIG, Schiffe!!](../genetics/jetzt-neu-jetzt-billig-schiffe.md)
+- [Meister der Umwandlung](../genetics/meister-der-umwandlung.md)
+- [Meister des Buddelns](../genetics/meister-des-buddelns.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
+- [Research the Apokalypse NOW](../genetics/research-the-apokalypse-now.md)
 - [Schiffsbauschleife and the last ship in a batch](../scenarios/ship-queue.md)
+- [Schildpfuscherei](../genetics/schildpfuscherei.md)
 - [Staatsform and the limits of specialisation](government.md)
 - [Umwandlung from input to output](conversion.md)
 - [Verteidigungsstellungen and the limits of the Simulator](defence.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
+- [Wissen ist Nacht](../genetics/wissen-ist-nacht.md)
 
 <!-- /icewars:links -->
 

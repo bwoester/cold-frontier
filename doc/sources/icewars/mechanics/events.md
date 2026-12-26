@@ -108,7 +108,7 @@ The opening line could describe a skin-specific route or an outdated
 restriction. The writer promises a chance to win something and declines
 to say what. We lack a paired screen or award receipt.[^Q0212][^Q2557]
 
-*Forschungsfreipunkte* gives a specific example for **Alpha 0.42**.
+*[Forschungsfreipunkte](../resources/ffp.md)* gives a specific example for **Alpha 0.42**.
 Christmas calendar points reduce the research requirement by the
 number applied. They are distinct from a continuing lab rate. Both
 witnesses carry revision 7106. The earlier calendar description

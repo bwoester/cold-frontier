@@ -1,0 +1,39 @@
+---
+type: historical-building
+title: Eiscrusher der Sirius Corp, Typ Glace la mine
+sources:
+  - id: Q4029
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3048
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Eiscrusher der Sirius Corp, Typ Glace la mine
+
+*Eiscrusher der Sirius Corp, Typ "Glace la mine"* is the larger of the first two extractors. The row names [VV4A research](../research/vv4a.md). The comparison establishes no upgrade path.[^Q4029][^Q2508]
+
+At the unmodified 30% [ice](../resources/eis.md) benchmark the lists give 80 then 84 Eis/h, both for 5 [Energie](../resources/energie.md)/h. A correction and a rules change remain possible.[^Q3048][^Q2508][^Q3882]
+
+**Context** · [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md) · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+
+<!-- icewars:links -->
+
+[IceWars](../README.md) › [Buildings](README.md)
+
+**Referenced by**
+
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+
+<!-- /icewars:links -->
+
+[^Q4029]: [Q4029](../sources.csv) Z1, L76
+[^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28, Z7-9, Z27-29
+[^Q3048]: [Q3048](../sources.csv) Z1
+[^Q3882]: [Q3882](../sources.csv) Z2, Z8-11, Z35

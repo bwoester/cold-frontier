@@ -188,7 +188,7 @@ sources:
 ---
 # Flight time, fuel and the last chance to turn back
 
-A *Stargate* can save time and fuel. Passage costs Credits and
+A *[Stargate](../features/stargate.md)* can save time and fuel. Passage costs Credits and
 **cuts off recall**. First establish which journey is
 being timed. Reversing an outbound flight, skipping a stop and
 bringing home a stationed fleet have different instructions.[^Q4293][^Q5096][^Q2714][^Q5127][^Q5004]
@@ -207,7 +207,7 @@ An early protection guide recommends moving goods ahead of a raid.
 Another suggests slow overnight flights at 50% or sending farther
 at 100% to leave time to recall. These are tactics. Neither gives
 a speed curve.[^Q2941][^Q3169][^Q3484][^Q3500][^Q2547] *Tarnen* does give one mixed
-fleet effect. A Systrans or Lurch can expose the whole approach,
+fleet effect. A [Systrans](../ships/systrans.md) or [Lurch](../ships/lurch.md) can expose the whole approach,
 even with cloaked companions. That establishes no rule about the
 slowest ship or sharing fuel.[^Q1735][^Q2131][^Q2757][^Q3668][^Q4413][^Q5040]
 
@@ -215,29 +215,29 @@ slowest ship or sharing fuel.[^Q1735][^Q2131][^Q2757][^Q3668][^Q4413][^Q5040]
 
 Both captures of *Schiffsgeschwindigkeiten* come through the singular
 redirect and carry revision 10574. Of 58 rows, ten have **zero Gal**.
-Nine of those have positive Sol. The tenth, *Sirius X300*, has two
+Nine of those have positive Sol. The tenth, *[Sirius X300](../ships/sirius-x300.md)*, has two
 zeros. The accompanying explanation distinguishes system-only flight
 from no independent flight. Read eligibility before applying a time
 formula.[^Q3422][^Q3638]
 
-- **Local or carried.** Atombomber and Stormbringer show 350 and 400
+- **Local or carried.** [Atombomber](../ships/atombomber.md) and [Stormbringer](../ships/stormbringer.md) show 350 and 400
   Sol respectively. Their cards leave Gal blank or show a dash
   respectively. The table gives explicit zeros and the prose requires
   a carrier beyond the system. The X300 card uses dashes even for Sol
   and explicitly rules out any independent movement. No general
   conversion of missing fields to zero follows.[^Q4933][^Q4021][^Q3664][^Q3422][^Q3638]
 - **Route matters.** With the same endpoints and output, a lone
-  Pflaumenmus (520 Sol, 3,500 Gal) would beat a lone Mule (350 Sol,
+  [Pflaumenmus](../ships/pflaumenmus.md) (520 Sol, 3,500 Gal) would beat a lone Mule (350 Sol,
   4,000 Gal) locally but trail it to another system on the direct
   formulas. Neither their order in a list nor their relative speed
   locally selects the faster carrier on every leg.[^Q3422][^Q3638][^Q4079]
-- **Check the manifest.** A Nightcrawler has zero Gal, yet is named
+- **Check the manifest.** A [Nightcrawler](../ships/nightcrawler.md) has zero Gal, yet is named
   as a [Pflaumenmus load](../analyses/ship-roles.md#could-the-first-carrier-take-a-late-bomber).
   Taking the minimum Gal of every hull including cargo would forbid
   that trip. No timed mixed run here establishes how independent
   escorts set speed or how loading affects fuel. A non-cloaking fighter
   can still expose a Mule. A speed row can even exist for a ship
-  described as unimplemented, such as Downbringer.[^Q3422][^Q4990][^Q1888][^Q5040][^Q3759]
+  described as unimplemented, such as [Downbringer](../ships/downbringer.md).[^Q3422][^Q4990][^Q1888][^Q5040][^Q3759]
 
 ## Two time calculations
 
@@ -259,7 +259,7 @@ of the wiki formulas, without an assumed game rounding rule.[^Q3644][^Q4079]
   galaxies. Form `a = 3000 × g² / ln(g + 50)` and
   `b = m × s × max(s, 3) / ln(s + 2)`. Then
   `t = (15,000,000 / Gal) × (a + b + p)^(1/4)`.
-  In the *Terminus Sonde* example, g = 1, s = 2 and p = 6.
+  In the *[Terminus Sonde](../ships/terminus-sonde.md)* example, g = 1, s = 2 and p = 6.
   With Gal = 75,000, the fourth root is 5.887884 to six places,
   giving 1,177.577 seconds, consistent with the quoted 1,177.6.
   In this example s remains 2. Only its multiplier becomes 3.[^Q3644][^Q4079][^Q3422][^Q3638]
@@ -284,7 +284,7 @@ handle a zero-length order.[^Q4079][^Q5004]
   charge. Exact debit and refund points remain unclear.[^Q2098][^Q4293][^Q4787]
 - Add approach, **600 seconds** of passage and onward flight. Drop
   p on both gate approaches, even when a list displays planet 1.
-  As a calculated test, take a Gorgol 9 at Gal 3000 with same-galaxy
+  As a calculated test, take a [Gorgol 9](../ships/gorgol-9.md) at Gal 3000 with same-galaxy
   approach and exit distances of one and two systems. The two
   segments take 9,611.291 and 10,784.163 seconds. Sum before rounding
   to get 20,995.454 seconds including passage. Reverse the distances
@@ -292,8 +292,8 @@ handle a zero-length order.[^Q4079][^Q5004]
   departure system and automatic tie breaking need separate evidence.[^Q4079][^Q3435]
 - **Fuel remains qualitative.** The Systrans and Lurch cards link
   *Verbrauch* through *Flugkosten* to the fuel article. One leaves
-  Energie blank, the other prints a dash. Seepferdchen lists both
-  60 Chemie and 110 Energie. No common per-hour or per-distance
+  [Energie](../resources/energie.md) blank, the other prints a dash. [Seepferdchen](../ships/seepferdchen.md) lists both
+  60 [Chemie](../resources/chemische-elemente.md) and 110 Energie. No common per-hour or per-distance
   basis is given.[^Q4957][^Q4976][^Q2961][^Q3426]
   One reading associates higher use with speed, the other with
   reactor output. Longer routes generally cost more, yet an internal
@@ -310,7 +310,7 @@ handle a zero-length order.[^Q4079][^Q5004]
 Compare [the last chance to recall with the first warning](fleet-warning.md)
 and [command rights before and after arrival](fleet-control.md).
 
-1. **Turn around.** *Große Kommunikationsanlage* enables recall.
+1. **Turn around.** *[Große Kommunikationsanlage](../buildings/grosse-kommunikationsanlage.md)* enables recall.
    Revisions 7158 and 10228 give the set **Rückfluggeschwindigkeit**
    and at least 15 minutes even after one second.[^Q2016][^Q3915]
    Revisions 11641 and 11684 use **Hinfluggeschwindigkeit** and,
@@ -354,13 +354,14 @@ it to either round.[^Q3915][^Q4051][^Q4079][^Q5226]
 - [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
 - [Flotten and the limits of command](fleet-control.md)
-- [Galaxy access and the hazards of travel](site-changes.md)
 - [Handel, ship sales and the destination of payment](trade-orders.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
 - [Massdriver packages without a transport fleet](../buildings/massdriver.md)
 - [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Player shortcuts, warnings and order settings](player-controls.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
+- [Schwarzes Loch](../features/schwarzes-loch.md)
+- [Stargate](../features/stargate.md)
 - [Transporters, payloads and passengers](../analyses/transporters.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 - [Who could see, stop or retrieve a shipment?](freight.md)

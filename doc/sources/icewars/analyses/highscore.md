@@ -74,27 +74,6 @@ sources:
   - id: Q0183
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0120
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0309
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0985
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2453
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3293
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3952
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4294
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q4676
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -106,7 +85,7 @@ sources:
 
 The satirical *Highscore-Spieler* puts research and especially building
 points ahead of allied needs. The author mocks repeated
-*Koloniezentralen* and neglect of shipbuilding, explicitly saying ships
+*[Koloniezentralen](../buildings/koloniezentrale.md)* and neglect of shipbuilding, explicitly saying ships
 earn no points. Even the polemic allows exceptions. *Fritte* is a
 derogatory label, with no membership restriction or player class
 established. The 2006 closing aside moves to the introduction in 2008.
@@ -141,19 +120,16 @@ total score and placement separately.[^Q1024][^Q5130][^Q0183][^Q2087]
 
 ## Which number moves first?
 
-| Hold other activity fixed | What the sources support                                                                                                                     | What would distinguish a stronger claim                                                                                                                                                             |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Finish a ship             | The portrait denies a direct score reward. The earlier total has only building and research terms.[^Q2087][^Q2891][^Q0181]                   | Observe both terms around a build with prerequisites already met. A shipyard or prior research could have earned points separately.                                                                 |
-| Expand storage instead    | *Lager* expressly denies Highscore points for storage construction.[^Q2392]                                                                  | A blanket award for every building fails this example. The *Orbitaler Lift* aside mentions 4,831 points but supplies no pricing formula.[^Q1996]                                                    |
-| Add another centre        | The portrait implies a scoring motive. Only the highest *Kolonisationszentrum* level counts for expansion.[^Q3874][^Q3907][^Q4202]           | Two level-one centres give no more colony slots than one. Neither the score increment nor the identity of every similarly named building follows. See [colonisation](../mechanics/colonisation.md). |
-| Earn more FP              | Early research text gives one score point per 100 FP, retained in 9151. The corresponding passage in 11599 omits it.[^Q0020][^Q3310][^Q3820] | Check earned versus spent FP, rounding and the time of the award. Omission alone cannot date a change.                                                                                              |
+| Hold other activity fixed | What the sources support                                                                                                                                                   | What would distinguish a stronger claim                                                                                                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Finish a ship             | The portrait denies a direct score reward. The earlier total has only building and research terms.[^Q2087][^Q2891][^Q0181]                                                 | Observe both terms around a build with prerequisites already met. A shipyard or prior research could have earned points separately.                                                                 |
+| Expand storage instead    | *Lager* expressly denies Highscore points for storage construction.[^Q2392]                                                                                                | A blanket award for every building fails this example. The *[Orbitaler Lift](../buildings/orbitaler-lift.md)* aside mentions 4,831 points but supplies no pricing formula.[^Q1996]                  |
+| Add another centre        | The portrait implies a scoring motive. Only the highest *[Kolonisationszentrum](../buildings/kolonisationszentrum.md)* level counts for expansion.[^Q3874][^Q3907][^Q4202] | Two level-one centres give no more colony slots than one. Neither the score increment nor the identity of every similarly named building follows. See [colonisation](../mechanics/colonisation.md). |
+| Earn more FP              | Early research text gives one score point per 100 FP, retained in 9151. The corresponding passage in 11599 omits it.[^Q0020][^Q3310][^Q3820]                               | Check earned versus spent FP, rounding and the time of the award. Omission alone cannot date a change.                                                                                              |
 
 ## Did a Statue earn anything?
 
-The June 2004 *Statue* text lets players erect several, dismisses any
-practical use and jokes about tourism. By September 2005 it mentions
-a *Hasenstatue-Errichter-Highscore*. Revision 10867 retains it. The
-tourism line gives no rate for jobs, population or [taxes](../mechanics/taxes.md).[^Q0120][^Q0309][^Q0985][^Q2453][^Q3293][^Q3952][^Q4294]
+Compare the changing [Statue](../buildings/statue.md) account with the later symbolic ranking.
 
 The accounts of the Runde 9 change explicitly include statues among
 the surviving symbolic scores. A *Statuenforschung* timestamp in a
@@ -197,6 +173,7 @@ Compare [research progress](../mechanics/research.md) and [the prices paid by la
 - [Evolutionsstufe and Highscore](evolution-and-score.md)
 - [Inactivity and removal of accounts](../mechanics/inactivity.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
+- [Statue](../buildings/statue.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
 <!-- /icewars:links -->
@@ -225,12 +202,5 @@ Compare [research progress](../mechanics/research.md) and [the prices paid by la
 [^Q2901]: [Q2901](../sources.csv) Z18-34
 [^Q1004]: [Q1004](../sources.csv) Z1-7, Z13-18
 [^Q0183]: [Q0183](../sources.csv) Z1-9
-[^Q0120]: [Q0120](../sources.csv) Z1-2
-[^Q0309]: [Q0309](../sources.csv) Z1-2
-[^Q0985]: [Q0985](../sources.csv) Z1-2
-[^Q2453]: [Q2453](../sources.csv) Z1-2
-[^Q3293]: [Q3293](../sources.csv) Z1-2
-[^Q3952]: [Q3952](../sources.csv) Z1-2
-[^Q4294]: [Q4294](../sources.csv) Z1-2
 [^Q4676]: [Q4676](../sources.csv) Z2-4
 [^Q1104]: [Q1104](../sources.csv) Z14-16

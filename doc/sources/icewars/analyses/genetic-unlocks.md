@@ -101,12 +101,6 @@ sources:
   - id: Q2188
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q1333
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3103
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
 ---
 # Permanent Genetik choices and one-time grants
 
@@ -118,34 +112,20 @@ when an order already in progress sees the change.
 
 ## Human Gnome Projekt
 
-| Choice                | Points | Target and effect                                                                                      | Q5179  |
-| --------------------- | ------ | ------------------------------------------------------------------------------------------------------ | ------ |
-| Meister der Bunker    | 2      | One grant of bunker protection on the main world                                                       | Z21–24 |
-| Ich will es hübsch    | 2      | One increase to local living conditions, affecting growth and mood buildings                           | Z47–52 |
-| Meister der Neugier   | 3      | One indestructible Galaxiescanner there, +2 galaxies and +60 systems in the home galaxy                | Z53–55 |
-| Der Lehrling von Ikea | 5      | Local idle time initially converts at 100%, spending restricted to extraction                          | Z25–29 |
-| Meister des Ikea      | 9      | Local idle time converts at 80%, all building classes                                                  | Z30–31 |
-| Meister der Peitschen | 4      | Waive both waiting surcharges                                                                          | Z32–35 |
-| Ich will mehr Zeit    | 5      | One extra building place throughout the account                                                        | Z56–57 |
-| Der Einmauerer        | 5      | +50% defensive armour, 0–50% rebuilt after combat loss, half duration and price for stores and bunkers | Z36–38 |
-| Schifflebauen         | 1      | Permit one small orbital yard complex across the account                                               | Z39–46 |
+- **Local grants** · [Meister der Bunker](../genetics/meister-der-bunker.md) · [Ich will es hübsch](../genetics/ich-will-es-huebsch.md) · [Meister der Neugier](../genetics/meister-der-neugier.md)
+- **Building time and orders** · [Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md) · [Meister des Ikea](../genetics/meister-des-ikea.md) · [Meister der Peitschen](../genetics/meister-der-peitschen.md) · [Ich will mehr Zeit](../genetics/ich-will-mehr-zeit.md)
+- **Protection and shipyards** · [Der Einmauerer](../genetics/der-einmauerer.md) · [Schifflebauen](../genetics/schifflebauen.md)
 
 **Which home world?** At 200% *Lebensbedingungen* the example gives
 250%. That is **50 percentage points**. A relative increase of 50%
-would give 300%. The author moves the *Hauptquartier* before selecting
+would give 300%. The author moves the *[Hauptquartier](../buildings/hauptquartier.md)* before selecting
 the option and says a later move brings no benefit. The headquarters
-texts place relocation after *Interstellares Vordringen*. A later hint
+texts place relocation after *[Interstellares Vordringen](../research/vordringen.md)*. A later hint
 also suggests knowledge of alternatives to barbarism. They describe
 visible coordinates and possible deception, with no promise of moving
 buildings or repeating a grant.[^Q5179][^Q1995][^Q3940][^Q4268][^Q5126]
 
-**What was granted?** The bunker amounts are 20,000 iron, 15,000 steel,
-7,500 VV4A, 20,000 chemical elements, 10,000 ice, 10,000 water and
-25,000 energy. They protect existing stock. Ordinary bunkers require
-*Bunkerbau*, separately by resource, with rising prices. The early
-account names *Lagerbau* first and says hidden resources evade scans.
-Later copies confirm both genetics options and mention chemical warfare.
-No evidence shows whether the free grant itself requires that research.[^Q0102][^Q0228][^Q1331][^Q4080][^Q4135][^Q4796][^Q5179]
+**What was granted?** Meister der Bunker protects existing stock. Compare the one-time grant with the resource-specific Bunker and the separate [Bunkerbau](../research/bunkerbau.md) and [Lagerbau](../research/lagerbau.md) requirements. Later copies confirm both genetics options and mention chemical warfare.[^Q0102][^Q0228][^Q1331][^Q4080][^Q4135][^Q4796][^Q5179]
 
 Earlier grants cost 3 for bunkers and gave only +40 systems for the
 3-point scanner. By October 2005 the figures read 2 and +60. In
@@ -172,78 +152,47 @@ between the first and second research headings. Even under the first
 heading the initial 5 points alone cannot pay for it. Earlier roles
 and the taper after 72 idle hours are traced in [Baufreiminuten](../mechanics/construction-minutes.md).[^Q1490][^Q1602][^Q2580][^Q2611][^Q5179]
 
-- **With Der Lehrling von Ikea (Q5179 Z66–92).** Each *Baugruppe* opens a use for
-  existing local time. *Stroand* (3) recreation, *Loook* (4) economy,
-  *Resorasch* (5) research, *Guck* (3) observation, *Loager* (4)
-  storage and bunkers, *Bedfor* (3) population, *Skon* (4) spaceflight
-  and *Bumms* (5) defence. *Einführung von Montageanleitungen* (2)
-  postpones the taper by 48 hours to day five. Building resets the
-  idle clock.[^Q5179]
-- **With Meister des Ikea (Q5179 Z93–104).** The successive *IKEA Club Card* (1),
-  *IKEA Master Club Card* (1) and *IKEA Platin Goldkettchen Club Card*
-  (2) take 80% to 85%, 90% and 100%. The endpoints imply increases
-  of 5, 5 and 10 percentage points. Both the cards and the taper upgrade
-  warn of losing accrual on idle planets on activation.[^Q5179]
-- **Construction.** *Ich will noch mehr Zeit* (6), then *Und noch
-  viel mehr Zeit* (7), add one place each after the first increase.
-  See [the disputed waiver prerequisite](construction-modifiers.md).
-  *Sonnenschein ohh du mein Sonnenschein* (2) adds five orbital solar
-  plants to the allowance, ten per world.[^Q1045][^Q2289][^Q5179]
-- **Other choices.** *Änderfix* (2) cuts the [change interval](../mechanics/genetics.md#what-survives-a-change)
-  to one day. *Artefakte sind mein Leben* (3) reduces
-  [centre costs](../mechanics/artifacts.md) by 95% and unlocks another level.[^Q3343][^Q5179]
+- **With Der Lehrling von Ikea (Q5179 Z66–92).** Open uses for existing local time with [Stroand](../genetics/baugruppe-stroand.md), [Loook](../genetics/baugruppe-loook.md), [Resorasch](../genetics/baugruppe-resorasch.md), [Guck](../genetics/baugruppe-guck.md), [Loager](../genetics/baugruppe-loager.md), [Bedfor](../genetics/baugruppe-bedfor.md), [Skon](../genetics/baugruppe-skon.md) and [Bumms](../genetics/baugruppe-bumms.md). [Einführung von Montageanleitungen](../genetics/anleitungen.md) affects the idle clock.[^Q5179]
+- **With Meister des Ikea (Q5179 Z93–104).** [IKEA Club Card](../genetics/ikea-club-card.md) → [IKEA Master Club Card](../genetics/ikea-master-club-card.md) → [IKEA Platin Goldkettchen Club Card](../genetics/ikea-platin-goldkettchen-club-card.md). The endpoints imply increases of 5, 5 and 10 percentage points. Both the cards and the taper upgrade warn of losing accrual on idle planets on activation.[^Q5179]
+- **Construction.** [Ich will noch mehr Zeit](../genetics/mehr.md) and [Und noch viel mehr Zeit](../genetics/noch-mehr.md) follow the first queue increase. See the disputed waiver prerequisite. [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes an [orbital solar](../buildings/kraftwerk-solar-orbital.md) limit instead.[^Q1045][^Q2289][^Q5179]
+- **Other choices.** Compare the change interval under [Änderfix](../genetics/aenderfix.md) with the centre discount and additional level under [Artefakte sind mein Leben](../genetics/artefakte.md).[^Q3343][^Q5179]
 
 ## Chains crossing into Genetik V2
 
-**Settlement.** Earlier *Dont jump around* (2) and *Da bin ich platt*
-(7) address the low and high ends separately. The combined *Dont jump
-around und ich bin platt* (2, Genetik) opens 0–5 G. It gates *Ich bin
-Platt V2.0* (2, V2) up to 12 G. A settlement guide contrasts 0.5–2 G
+**Settlement.** Earlier *[Dont jump around](../genetics/unten.md)* (2) and *[Da bin ich platt](../genetics/oben.md)*
+(7) address the low and high ends separately. The combined *[Dont jump around und ich bin platt](../genetics/kombi.md)* (2, Genetik) opens 0–5 G. It gates *[Ich bin Platt V2.0](../genetics/platt.md)* (2, V2) up to 12 G. A settlement guide contrasts 0.5–2 G
 with the extended windows. Neither forced evacuation nor a change to
 gravity itself is described.[^Q0091][^Q0691][^Q1045][^Q2544][^Q3256][^Q2611][^Q5179]
 
 **Ship queue (Q5179 Z114–124 and Z156–173).** Read each row after the previous ones. The sources give
-increments but no observed final sum. *Schifflebauen Quick and Dirty*
+increments but no observed final sum. *[Schifflebauen Quick and Dirty](../genetics/dirty.md)*
 (4, Genetik) reduces the queue penalty by 75%. This alone leaves one
 quarter of the penalty. Compare [queue admission and actual time](../scenarios/ship-queue.md#what-changed-with-genetik).
 The first extension also appears as +1.5 hours
 before the +2 account.[^Q0691][^Q1951][^Q2289][^Q5179]
 
-| Schifflebauen option           | Research   | Points | Hours shown |
-| ------------------------------ | ---------- | ------ | ----------- |
-| The Next Gen                   | Genetik    | 4      | +2          |
-| V2                             | Genetik    | 3      | +3          |
-| (mist mir gehen die Namen aus) | Genetik    | 2      | +4          |
-| V43                            | Genetik V2 | 3      | +4          |
-| V44                            | Genetik V2 | 2      | +5          |
-| V45                            | Genetik V2 | 1      | +6          |
+[The Next Gen](../genetics/schifflebauen-the-next-gen.md) → [V2](../genetics/schifflebauen-v2.md) → [(mist mir gehen die Namen aus)](../genetics/schifflebauen-mist-mir-gehen-die-namen-aus.md) → [V43](../genetics/schifflebauen-v43.md) → [V44](../genetics/schifflebauen-v44.md) → [V45](../genetics/schifflebauen-v45.md)
 
-**V2 limits (Q5179 Z174–181).** *Meister der kleinen Werften*, *Meister der mittleren
-Werften* and *Meister der großen Werften* cost 5 each. The listed
-allowances are ten small each on the planet and in orbit, five medium
-each, or one large and one DN yard per planet. No combined cap with
-the complex is shown. *Ich will Spaß und geb Gas* (8) adds five
-[satisfaction buildings](../mechanics/strikes.md) of each type. None of these
-entries says the buildings arrive already built.[^Q5179]
+**V2 limits (Q5179 Z174–181).** Compare [Meister der kleinen Werften](../genetics/meister-der-kleinen-werften.md), [Meister der mittleren Werften](../genetics/meister-der-mittleren-werften.md) and [Meister der großen Werften](../genetics/meister-der-grossen-werften.md). No combined cap with the complex is shown. [Ich will Spaß und geb Gas](../genetics/spass.md) changes satisfaction building limits. None of these entries says the buildings arrive already built.[^Q5179]
 
 ## Which shield?
 
 [Worked shield examples](../scenarios/bomb-damage.md#armour-and-a-shield-under-load)
 separate incoming damage, absorption, recharge and payment.
 
-*SchildeSchildeSchilde* (4, V2) equips **new** bases (Q5179 Z182–189). The rows below
+*[SchildeSchildeSchilde](../genetics/schilde.md)* (4, V2) equips **new** bases (Q5179 Z182–189). The rows below
 pair equal entries. The table gives no values for artifact bases.
 Nebulae disable these shields. A hit consumes chemicals and energy.[^Q2289][^Q5179]
 
-| Base                           | Strength  | Full absorption threshold | Absorbed | Recharge/s |
-| ------------------------------ | --------- | ------------------------- | -------- | ---------- |
-| Kampfbasis Alpha, Robominer V1 | 500,000   | 250,000                   | 50%      | 20         |
-| Kampfbasis Beta, Robominer V2  | 1,000,000 | 500,000                   | 60%      | 25         |
-| Kampfbasis Gamma               | 1,500,000 | 750,000                   | 70%      | 30         |
+| Base                                                                                       | Strength  | Full absorption threshold | Absorbed | Recharge/s |
+| ------------------------------------------------------------------------------------------ | --------- | ------------------------- | -------- | ---------- |
+| [Kampfbasis Alpha](../ships/kampfbasis-alpha.md), [Robominer V1](../ships/robominer-v1.md) | 500,000   | 250,000                   | 50%      | 20         |
+| [Kampfbasis Beta](../ships/kampfbasis-beta.md), [Robominer V2](../ships/robominer-v2.md)   | 1,000,000 | 500,000                   | 60%      | 25         |
+| [Kampfbasis Gamma](../ships/kampfbasis-gamma.md)                                           | 1,500,000 | 750,000                   | 70%      | 30         |
 
-*HardSchilds* (3, V2) enables **planetary** shields in nebulae.
-Variable *Schildpfuscherei* speaks of all planetary shields yet names
-*planetares Alpha Schild* as required. Whether Alpha must remain present
+*[HardSchilds](../genetics/hardschilds.md)* (3, V2) enables **planetary** shields in nebulae.
+Variable *[Schildpfuscherei](../genetics/schildpfuscherei.md)* speaks of all planetary shields yet names
+*[planetares Alpha Schild](../buildings/planetares-alpha-schild.md)* as required. Whether Alpha must remain present
 or alone benefits is unclear. The later Alpha accounts describe full
 rated absorption above a threshold, linear decline below, recharge up
 to maximum and extra chemicals and energy on absorption alongside
@@ -252,12 +201,7 @@ subtracts a flat 100 damage (200 to 100 and 325 to 225), favouring
 defence against older bombers despite high upkeep. A later copy flags
 that account as obsolete.[^Q5179][^Q2710][^Q3165][^Q3335][^Q4138][^Q4797][^Q1381][^Q2188]
 
-**Retired option.** The V2 entries for *Duck and Cover* give 2–4 points
-for 120–360% bomb cover multiplied with armour upgrades. A retrospective
-on 0.1337 calls it variable, recalls nearly 1,500%, then a 360% cap and
-removal with the shield system. Such figures cannot simply be subtracted
-from incoming damage as percentages. The conversion and transition for
-existing purchases are unknown.[^Q1333][^Q1490][^Q1602][^Q3103]
+Check the retired [Duck and Cover](../genetics/duck.md) option separately from current shield claims.
 
 [Government](../mechanics/government.md)
 
@@ -267,16 +211,65 @@ existing purchases are unknown.[^Q1333][^Q1490][^Q1602][^Q3103]
 
 **Referenced by**
 
-- [Artefakt from discovery to removal](../mechanics/artifacts.md)
+- [Artefakte sind mein Leben](../genetics/artefakte.md)
+- [Artefaktsammelbasencenter](../buildings/artefaktsammelbasencenter.md)
 - [Baufreiminuten](../mechanics/construction-minutes.md)
-- [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
+- [Baugruppe Bedfor](../genetics/baugruppe-bedfor.md)
+- [Baugruppe Bumms](../genetics/baugruppe-bumms.md)
+- [Baugruppe Guck](../genetics/baugruppe-guck.md)
+- [Baugruppe Loager](../genetics/baugruppe-loager.md)
+- [Baugruppe Loook](../genetics/baugruppe-loook.md)
+- [Baugruppe Resorasch](../genetics/baugruppe-resorasch.md)
+- [Baugruppe Skon](../genetics/baugruppe-skon.md)
+- [Baugruppe Stroand](../genetics/baugruppe-stroand.md)
+- [Bunker](../buildings/bunker.md)
+- [Da bin ich platt](../genetics/oben.md)
+- [Der Einmauerer](../genetics/der-einmauerer.md)
+- [Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)
+- [Dont jump around](../genetics/unten.md)
+- [Dont jump around und ich bin platt](../genetics/kombi.md)
+- [Duck and Cover](../genetics/duck.md)
+- [Einführung von Montageanleitungen](../genetics/anleitungen.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [HardSchilds](../genetics/hardschilds.md)
+- [Hauptquartier](../buildings/hauptquartier.md)
+- [Ich bin Platt V2.0](../genetics/platt.md)
+- [Ich will es hübsch](../genetics/ich-will-es-huebsch.md)
+- [Ich will mehr Zeit](../genetics/ich-will-mehr-zeit.md)
+- [Ich will noch mehr Zeit](../genetics/mehr.md)
+- [IKEA Club Card](../genetics/ikea-club-card.md)
+- [IKEA Master Club Card](../genetics/ikea-master-club-card.md)
+- [IKEA Platin Goldkettchen Club Card](../genetics/ikea-platin-goldkettchen-club-card.md)
+- [Kampfbasis Alpha](../ships/kampfbasis-alpha.md)
+- [Kampfbasis Beta](../ships/kampfbasis-beta.md)
+- [Kampfbasis Gamma](../ships/kampfbasis-gamma.md)
+- [Kleiner orbitaler Werftkomplex](../buildings/werftkomplex.md)
+- [Meister der Bunker](../genetics/meister-der-bunker.md)
+- [Meister der großen Werften](../genetics/meister-der-grossen-werften.md)
+- [Meister der kleinen Werften](../genetics/meister-der-kleinen-werften.md)
+- [Meister der mittleren Werften](../genetics/meister-der-mittleren-werften.md)
+- [Meister der Neugier](../genetics/meister-der-neugier.md)
+- [Meister der Peitschen](../genetics/meister-der-peitschen.md)
+- [Meister des Ikea](../genetics/meister-des-ikea.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Reading a planet before committing a ship](planet-survey.md)
+- [Robominer V2](../ships/robominer-v2.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
+- [Schifflebauen](../genetics/schifflebauen.md)
+- [Schifflebauen (mist mir gehen die Namen aus)](../genetics/schifflebauen-mist-mir-gehen-die-namen-aus.md)
+- [Schifflebauen Quick and Dirty](../genetics/dirty.md)
+- [Schifflebauen The Next Gen](../genetics/schifflebauen-the-next-gen.md)
+- [Schifflebauen V2](../genetics/schifflebauen-v2.md)
+- [Schifflebauen V43](../genetics/schifflebauen-v43.md)
+- [Schifflebauen V44](../genetics/schifflebauen-v44.md)
+- [Schifflebauen V45](../genetics/schifflebauen-v45.md)
 - [Schiffsbauschleife and the last ship in a batch](../scenarios/ship-queue.md)
+- [SchildeSchildeSchilde](../genetics/schilde.md)
+- [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md)
+- [Und noch viel mehr Zeit](../genetics/noch-mehr.md)
+- [Änderfix](../genetics/aenderfix.md)
 
 <!-- /icewars:links -->
 
@@ -313,5 +306,3 @@ existing purchases are unknown.[^Q1333][^Q1490][^Q1602][^Q3103]
 [^Q4797]: [Q4797](../sources.csv) Z1-11
 [^Q1381]: [Q1381](../sources.csv) Z1-6
 [^Q2188]: [Q2188](../sources.csv) Z1-7
-[^Q1333]: [Q1333](../sources.csv) Z79-84
-[^Q3103]: [Q3103](../sources.csv) Z1, Z19-20

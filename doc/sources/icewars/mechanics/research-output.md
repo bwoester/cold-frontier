@@ -68,75 +68,6 @@ sources:
   - id: Q4334
     resource: ../sources.csv
     x-cf-aspects: [history, buildings]
-  - id: Q0304
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q0984
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q1932
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3369
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q4295
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q5137
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q2010
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3275
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3876
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3955
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q4271
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q1366
-    resource: ../sources.csv
-    x-cf-aspects: [history]
-  - id: Q1581
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q1879
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q2667
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q2678
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3887
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3960
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q4217
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q4343
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q1386
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1355
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3367
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
 ---
 # Forschungsmodifikator and research gates
 
@@ -150,9 +81,9 @@ the neighbouring breakdown for extraction onto research.[^Q0074][^Q1368][^Q0122]
 
 ## Which quantity changes?
 
-- **Local output.** *Instabiler Kern* gives a factor of 0.5. The
+- **Local output.** *[Instabiler Kern](../features/instabiler-kern.md)* gives a factor of 0.5. The
   later description also makes this feature a condition for one
-  district heating complex. The *Planetarer Ring* texts separately
+  district heating complex. The *[Planetarer Ring](../features/planetarer-ring.md)* texts separately
   halve the performance of research facilities on that planet.
   The story about distracted scientists supplies no random failure
   rate. Whether both features can coincide and how modifiers combine
@@ -161,12 +92,12 @@ the neighbouring breakdown for extraction onto research.[^Q0074][^Q1368][^Q0122]
   research bonus. It mentions enslaved people becoming residents
   there and specifically excludes their conversion to FP under
   dictatorship. This is a lead for an older mechanic with no
-  exchange rate here. Later texts give *Demokratie* +15% research,
+  exchange rate here. Later texts give *[Demokratie](../governments/demokratie.md)* +15% research,
   −10% construction time and −15% construction costs for research
   buildings. The later account calls the choice permanent. It does
   not say that a shorter build also discounts a topic.[^Q0118][^Q0252][^Q4126]
-- **Construction.** In *Genetik*, *Baugruppe Resorasch* costs five
-  points after *Der Lehrling von Ikea* and extends
+- **Construction.** In *Genetik*, *[Baugruppe Resorasch](../genetics/baugruppe-resorasch.md)* costs five
+  points after *[Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)* and extends
   [Baufreiminuten](construction-minutes.md) to research buildings.
   Compare [Forschungsfreipunkte](research.md#starting-and-finishing),
   which reduce required FP directly.[^Q5179]
@@ -180,45 +111,18 @@ both hypotheses.[^Q0508][^Q4126][^Q2936]
 
 ## A bonus need not open a branch
 
-The [two special-building lists](building-unlocks.md) mark *Imperiale Steuerbehörde*,
-*Kontrollzentrum mit Startrampe*, *planetarer Supercomputer*,
-*Quantencomputer* and *Universität* as gates. They include
+The [two special-building lists](building-unlocks.md) mark *[Imperiale Steuerbehörde](../buildings/imperiale-steuerbehoerde.md)*,
+*[Kontrollzentrum mit Startrampe](../buildings/kontrollzentrum-mit-startrampe.md)*, *planetarer Supercomputer*,
+*[Quantencomputer](../buildings/quantencomputer.md)* and *[Universität](../buildings/universitaet.md)* as gates. They include
 *interstellarer Bibokomplex* without that mark. The tax authority
 article requires it for the next stage but gives no stage number.
 Two category snapshots differ by the generic *Forschungslabor*
 entry. Category membership alone proves neither repeatability nor
 a prerequisite.[^Q1884][^Q3206][^Q3274][^Q3901][^Q4334]
 
-- **Universität.** The story assigns 500 people to construction.
-  The five counts sum to 15 + 400 + 60 + 20 + 5 = 500.
-  The later student breakdown still totals 400. The extended joke
-  urges construction for research. It gives no numerical FP rate
-  or continuing staff requirement. The [Planetarer Supercomputer](../buildings/planetary-supercomputer.md)
-  separately needs this building and *Internet* and claims +13%.[^Q0304][^Q0984][^Q1932][^Q3369][^Q4295][^Q5137]
-  *Was mache ich heute Abend* jokingly requires a university for
-  an evening of play. The captured target at that date ends with
-  the staffing list. Later texts ask that very question in a joke
-  about *Unifragen*. Neither the question cycle nor its mention of
-  round end identifies a research job, entry requirement or reward.[^Q1386][^Q0984][^Q1932][^Q3369][^Q1355][^Q3367]
-- **Interstellarer Bibokomplex.** Both versions put +11% inside a
-  wordplay about deciding between *Bi* and *Bo*. The references
-  to first small and large labs are part of the story. No dependable
-  build order, bonus scope or activation condition follows.[^Q2010][^Q3275][^Q3876][^Q3955][^Q4271]
-- **Quantencomputer.** The first stub promises a future description.
-  Revision 8676 gives +18%, tentatively local. Revision 8713 adds
-  mandatory research access. By 9453, the author explicitly says
-  reaching Evo 7 requires it. Later versions retain the claim.
-  The [separate B5 chart record](../../icewars-ship-research.md#research-chains-and-buildings)
-  names it for *Verstehen der Zusammenhänge*. That does not date
-  the stage gate or prove it is sufficient.[^Q1366][^Q1581][^Q1879][^Q2667][^Q2678][^Q3887][^Q3960][^Q4217][^Q4343]
-
-The latter cost blocks list 850,000 Eisen, 450,000 Stahl, 250,000
-VV4A, 1,000,000 chemische Elemente, 50,000 each Eis and Wasser,
-1,000,000 each Energie and Credits, 900 Bevölkerung and one day.
-After the bonus a separate negative line lists 1,600 chemicals,
-200 water and 8,900 energy. The line lacks a time unit. Keep it
-separate from the initial price and leave the operating interval
-and behaviour during an outage open.[^Q2667][^Q4217]
+- **Universität.** The staffing joke does not give a rate. Compare its role in the [Planetarer Supercomputer](../buildings/planetary-supercomputer.md) requirement.
+- **[Interstellarer Bibokomplex](../buildings/interstellarer-bibokomplex.md).** The wordplay leaves the scope of the bonus open.
+- **Quantencomputer.** Follow the change from a local bonus claim to an explicit Evo gate.
 
 [Lab construction](../analyses/research-laboratories.md) · [Technology costs](research-penalty.md)
 
@@ -230,8 +134,12 @@ and behaviour during an outage open.[^Q2667][^Q4217]
 
 - [Forschung, progress and unlocks](research.md)
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
+- [Interstellarer Bibokomplex](../buildings/interstellarer-bibokomplex.md)
+- [Planetarer Ring](../features/planetarer-ring.md)
 - [Planetarer Supercomputer](../buildings/planetary-supercomputer.md)
+- [Quantencomputer](../buildings/quantencomputer.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
+- [Universität](../buildings/universitaet.md)
 
 <!-- /icewars:links -->
 
@@ -257,26 +165,3 @@ and behaviour during an outage open.[^Q2667][^Q4217]
 [^Q3274]: [Q3274](../sources.csv) Z1-2
 [^Q3901]: [Q3901](../sources.csv) Z1-25
 [^Q4334]: [Q4334](../sources.csv) Z1-28
-[^Q0304]: [Q0304](../sources.csv) Z1-7
-[^Q0984]: [Q0984](../sources.csv) Z1-7
-[^Q1932]: [Q1932](../sources.csv) Z1-9
-[^Q3369]: [Q3369](../sources.csv) Z1-9
-[^Q4295]: [Q4295](../sources.csv) Z1-9
-[^Q5137]: [Q5137](../sources.csv) Z1-9
-[^Q2010]: [Q2010](../sources.csv) Z1-9
-[^Q3275]: [Q3275](../sources.csv) Z1-8
-[^Q3876]: [Q3876](../sources.csv) Z1-8
-[^Q3955]: [Q3955](../sources.csv) Z1-8
-[^Q4271]: [Q4271](../sources.csv) Z1-8
-[^Q1366]: [Q1366](../sources.csv) Z1
-[^Q1581]: [Q1581](../sources.csv) Z1-2
-[^Q1879]: [Q1879](../sources.csv) Z1-2
-[^Q2667]: [Q2667](../sources.csv) Z1, Z2-12, Z13-15
-[^Q2678]: [Q2678](../sources.csv) Z1, Z2-12, Z13-15
-[^Q3887]: [Q3887](../sources.csv) Z1, Z2-12, Z13-15
-[^Q3960]: [Q3960](../sources.csv) Z1, Z2-12, Z13-15
-[^Q4217]: [Q4217](../sources.csv) Z1, Z2-12, Z13-15
-[^Q4343]: [Q4343](../sources.csv) Z1, Z2-12, Z13-15
-[^Q1386]: [Q1386](../sources.csv) Z1-2
-[^Q1355]: [Q1355](../sources.csv) Z1-3
-[^Q3367]: [Q3367](../sources.csv) Z1-3

@@ -53,8 +53,8 @@ sources:
 ---
 # Handelsgesellschaft and the monarch's trade limit
 
-**What can I sell right now?** The *Handelsgesellschaft* (HG) trades
-resources for credits. Its *Handelslager* limits trades per resource.
+**What can I sell right now?** The *[Handelsgesellschaft](../buildings/handelsgesellschaft.md)* (HG) trades
+resources for credits. Its *[Handelslager](../buildings/handelslager.md)* limits trades per resource.
 The filled portion is available to **buy**, empty space to **sell**.
 Read *Ankauf* from the HG side. Supply and demand move prices, so the
 author cautions against reliance on one export. A trade costs 100 credits
@@ -97,6 +97,8 @@ is specified. No extra [colony storage](../mechanics/storage.md) follows.[^Q4126
 **Referenced by**
 
 - [Handel, ship sales and the destination of payment](../mechanics/trade-orders.md)
+- [Handelsgesellschaft](../buildings/handelsgesellschaft.md)
+- [Handelslager](../buildings/handelslager.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Staatsform and the limits of specialisation](../mechanics/government.md)
 - [What counted as a resource in IceWars?](resource-quantities.md)

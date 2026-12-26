@@ -85,6 +85,8 @@ Compare [research modifiers and other gates](../mechanics/research-output.md).
 - [Building prerequisites, unlocks and limits](../mechanics/building-unlocks.md)
 - [Forschungsmalus and Forschungsbonus](../mechanics/research-penalty.md)
 - [Forschungsmodifikator and research gates](../mechanics/research-output.md)
+- [Internet](../research/internet.md)
+- [Universität](universitaet.md)
 
 <!-- /icewars:links -->
 

@@ -1,0 +1,56 @@
+---
+type: historical-building
+title: Kleiner Eisenminenkomplex
+sources:
+  - id: Q2895
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3995
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4026
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Kleiner Eisenminenkomplex
+
+**Catalogue history.** Both captures of revision 10327 call
+it a much larger extraction building than the *[Große Eisenmine](grosse-eisenmine.md)*.
+The comparison supplies no rate and gives no upgrade path.
+Only the later copy (20 June 2009) marks *Förderungsgebäude* as a
+redirect. The earlier separate table goes straight from the large
+mine to the small chemical plant. A capture through the redirect
+on 30 June reaches a list with the complex between them. The list
+was already captured directly on 18 June. This sequence cannot date
+the building's introduction.[^Q2895][^Q3995][^Q2508][^Q4026][^Q3882]
+
+Ten hours to build. The list requires [Ein Berg](ein-berg.md) and the research beginning *Das Loch*. At 100% density without genetic or government modifiers it gives 200 [Eisen](../resources/eisen.md)/h. The expense dash leaves [Energie](../resources/energie.md) open. There is no staff figure here.[^Q3882][^Q4113]
+
+**Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+
+<!-- icewars:links -->
+
+[IceWars](../README.md) › [Buildings](README.md)
+
+**Referenced by**
+
+- [Ein Berg](ein-berg.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+
+<!-- /icewars:links -->
+
+[^Q2895]: [Q2895](../sources.csv) Z1, L58
+[^Q3995]: [Q3995](../sources.csv) Z1, L76
+[^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28
+[^Q4026]: [Q4026](../sources.csv) Z2-6, Z12-17, Z25-37, L89
+[^Q3882]: [Q3882](../sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
+[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89

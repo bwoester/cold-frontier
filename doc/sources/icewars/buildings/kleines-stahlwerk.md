@@ -62,8 +62,15 @@ nor a link settles the exact price or staffing.[^Q1424][^Q3882]
 
 **Referenced by**
 
+- [Bauen and the Bauschleife](../mechanics/construction-orders.md)
+- [Baufreiminuten](../mechanics/construction-minutes.md)
+- [Baufreiminuten balance](../resources/baufreiminuten-balance.md)
+- [Building prerequisites, unlocks and limits](../mechanics/building-unlocks.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
+- [Großes Forschungslabor](grosses-forschungslabor.md)
 - [Kleine Eisenmine](kleine-eisenmine.md)
+- [Kleines Forschungslabor](kleines-forschungslabor.md)
+- [Umwandlung from input to output](../mechanics/conversion.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->

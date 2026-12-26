@@ -69,7 +69,7 @@ sources:
 # Energiemangel and other supply failures
 
 **Empty storage alone is a poor test.** The most specific power warning
-requires both zero stored Energie and negative production on the affected
+requires both zero stored [Energie](../resources/energie.md) and negative production on the affected
 planet. It describes failure of research and conversion buildings there.
 The same wiki also reports half production for two other activities.
 It supplies no single factor for the colony.[^Q5252][^Q3468]
@@ -82,17 +82,17 @@ but no shortage response. A question mark leaves that detail unresolved,
 including whether staff stay assigned. No controlled outage trace
 accompanies these claims.
 
-| Trigger                         | Activity                 | Remaining output          | Ongoing cost           | Recovery             | Evidence                         |
-| ------------------------------- | ------------------------ | ------------------------- | ---------------------- | -------------------- | -------------------------------- |
-| Empty + negative power          | Local research           | None despite displayed FP | Lab bills?             | Power needed, delay? | Direct[^Q5252][^Q3114]           |
-| Energiemangel                   | Eisenminen, Chemiewerke  | Half                      | Power and crew?        | Automatic?           | Direct, threshold?[^Q3468]       |
-| Power short or absent           | Stahl, VV4A, Wasser      | Impaired or none          | Material and power?    | Check settings       | Conflict[^Q3468][^Q3114][^Q5252] |
-| Power short                     | Ice extraction           | ?                         | Work and crew?         | ?                    | Open[^Q4113][^Q3468]             |
-| No Eisen, Stahl or Eis          | Corresponding conversion | ?                         | Other inputs?          | Buffer or queue?     | Open[^Q4113]                     |
-| No Chemie or cooling water      | Dependent generators     | ?                         | Other inputs and mood? | Can they start cold? | Open[^Q4113]                     |
-| Chemie shortage                 | Scanner                  | Outage                    | Secondary draw?        | ?                    | Direct, type?[^Q1691][^Q4391]    |
-| Last Chemie lost during deficit | Orbital yards            | Current ships finish      | Lifting costs extra    | Player lifts yard    | Direct[^Q4944]                   |
-| No water distributed            | Residents                | Mood falls, lives at risk | Demand may fall        | Serve again          | Direct, rate unclear[^Q3817]     |
+| Trigger                                                                | Activity                                                               | Remaining output          | Ongoing cost           | Recovery             | Evidence                         |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------- | ---------------------- | -------------------- | -------------------------------- |
+| Empty + negative power                                                 | Local research                                                         | None despite displayed FP | Lab bills?             | Power needed, delay? | Direct[^Q5252][^Q3114]           |
+| Energiemangel                                                          | Eisenminen, Chemiewerke                                                | Half                      | Power and crew?        | Automatic?           | Direct, threshold?[^Q3468]       |
+| Power short or absent                                                  | [Stahl](../resources/stahl.md), VV4A, [Wasser](../resources/wasser.md) | Impaired or none          | Material and power?    | Check settings       | Conflict[^Q3468][^Q3114][^Q5252] |
+| Power short                                                            | Ice extraction                                                         | ?                         | Work and crew?         | ?                    | Open[^Q4113][^Q3468]             |
+| No [Eisen](../resources/eisen.md), Stahl or [Eis](../resources/eis.md) | Corresponding conversion                                               | ?                         | Other inputs?          | Buffer or queue?     | Open[^Q4113]                     |
+| No [Chemie](../resources/chemische-elemente.md) or cooling water       | Dependent generators                                                   | ?                         | Other inputs and mood? | Can they start cold? | Open[^Q4113]                     |
+| Chemie shortage                                                        | Scanner                                                                | Outage                    | Secondary draw?        | ?                    | Direct, type?[^Q1691][^Q4391]    |
+| Last Chemie lost during deficit                                        | Orbital yards                                                          | Current ships finish      | Lifting costs extra    | Player lifts yard    | Direct[^Q4944]                   |
+| No water distributed                                                   | Residents                                                              | Mood falls, lives at risk | Demand may fall        | Serve again          | Direct, rate unclear[^Q3817]     |
 
 See [production displays](production-display.md), [water and staffing](water-shortage.md)
 and [orbital recovery](../scenarios/orbital-recovery.md) for the witnesses behind the exceptions.
@@ -121,9 +121,9 @@ Whether an empty, balanced colony can start or continue work stays
 open.[^Q4103][^Q1030][^Q5193] Cancelling loses investment and idle FP lapse.
 Neither tells us whether an outage cancels an order, suppresses future
 points alone or affects other planets' contributions.[^Q4103][^Q5252]
-The building tables illustrate the exposure. The *kleines Forschungslabor*
-pairs 25 FP with 20 energy per hour. Area 42 pairs 185 with 380 energy
-and 50 Chemie. The later table also charges *Geheimes Vulkanlabor*
+The building tables illustrate the exposure. The *[kleines Forschungslabor](../buildings/kleines-forschungslabor.md)*
+pairs 25 FP with 20 energy per hour. [Area 42](../buildings/area-42-unterirdischer-forschungskomplex.md) pairs 185 with 380 energy
+and 50 Chemie. The later table also charges *[Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)*
 both inputs. No rule assigns priority or states which bill survives an
 interruption.[^Q3470][^Q5143]
 
@@ -131,8 +131,7 @@ The August 2013 edit lies in the [final round window](research-penalty.md#how-st
 It cannot date the outage rule to that round or to XII.[^Q5143]
 
 **Other consumers.** *Startseite* names scanner failure through lack of
-Chemie. The Flottenscanner lists 20 Chemie and 25 Energie, *orbitaler
-Galaxienscanner* lists 50 Chemie. The warning identifies neither model.
+Chemie. The [Flottenscanner](../buildings/flottenscanner.md) lists 20 Chemie and 25 Energie, *[orbitaler Galaxienscanner](../buildings/orbitaler-galaxienscanner.md)* lists 50 Chemie. The warning identifies neither model.
 A reservation option explicitly concerns User2User trade in one settings
 account. It cannot establish production reservations or debts.[^Q1691][^Q4391][^Q0008]
 

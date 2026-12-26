@@ -141,7 +141,7 @@ page also updated the planets.[^Q4139][^Q5006][^Q5324][^Q3089][^Q4078]
 
 ## Warnings a player could see
 
-- *Zufriedenheit (pro Stunde)* explains the change per hour. To know
+- *[Zufriedenheit](../resources/zufriedenheit.md) (pro Stunde)* explains the change per hour. To know
   the level one needs another reading. The early guide advises revisiting
   taxes as the population grows. It connects excessive taxation and lack
   of water with strikes visible here and on *Startseite*.[^Q0149]
@@ -170,7 +170,7 @@ healthy looking display.[^Q0060][^Q0223]
 1. Can the colony pay unemployment support? Satisfaction can fall
    despite a positive modifier.
 2. Is there power? Laboratories and other research buildings can show
-   [FP and produce none](research.md#when-a-rate-misleads). The same warning covers Stahl and VV4A.
+   [FP and produce none](research.md#when-a-rate-misleads). The same warning covers [Stahl](../resources/stahl.md) and VV4A.
 3. Is there space? The displayed rate survives a
    [full store](storage.md) where the author says extraction stops.
 4. Was a ship type selected? Even with only one option production
@@ -179,7 +179,7 @@ healthy looking display.[^Q0060][^Q0223]
 The intermediate texts retain these tests. Their clock warning
 distinguishes local countdowns from server messages, mentioning both
 MEZ and MESZ where the earliest accounts mention MESZ.[^Q0554][^Q1028][^Q1133][^Q0060]
-In 9393 the power warning includes **Wasser**. The author now describes
+In 9393 the power warning includes **[Wasser](../resources/wasser.md)**. The author now describes
 server countdowns (GMT+1) with two local exceptions, the start page
 clock and fleet dispatch. Check which display a player recorded before
 comparing times.[^Q2601]

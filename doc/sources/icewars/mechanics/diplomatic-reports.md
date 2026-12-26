@@ -157,7 +157,7 @@ scans of friends. This is an additional use of [diplomatic status](diplomacy.md)
 even if the pact authors counted only the public indicators.[^Q0292][^Q2387][^Q2953][^Q3199][^Q3203]
 
 - **Try the same scan twice.** Use the guide's *Scan20* example,
-  20 *Sonde X11*, an inhabited target and the same galaxy. Hold
+  20 *[Sonde X11](../ships/sonde-x11.md)*, an inhabited target and the same galaxy. Hold
   ships and destination fixed. Compare the relationship filter
   on and off, a link with confirmation versus immediate dispatch,
   then the normal command. Record link visibility, order acceptance
@@ -173,7 +173,7 @@ even if the pact authors counted only the public indicators.[^Q0292][^Q2387][^Q2
   describes *FlottenSendRes* links. Its example selects a fixed
   5,000 units, with display choices for resources, colony type,
   coordinates and line breaks. Other shortcuts help trade through
-  the HG or select a ship mix. None establishes a completed
+  the [HG](../buildings/handelsgesellschaft.md) or select a ship mix. None establishes a completed
   transport, market settlement or [fleet launch](fleet-control.md).[^Q2953]
 
 For the point at which a request could actually change a relationship,

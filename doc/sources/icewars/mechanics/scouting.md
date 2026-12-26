@@ -77,57 +77,6 @@ sources:
   - id: Q5106
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0127
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0397
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1332
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3346
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3923
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4463
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4997
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0117
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0365
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1789
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2909
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3950
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4440
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0358
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0621
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1797
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4452
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q4422
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -147,8 +96,8 @@ and [what a geoscan reveals](../analyses/planet-survey.md).[^Q0068][^Q0186][^Q06
 ## Could the new world reveal the next one?
 
 *Sichtweite* gives every planet its own two-sided Sol range of 5,
-+10 for *Kontrollzentrum mit Startrampe* and +4 per *Sternwarte*.
-Stronger observatories need research. *Galaxiescanner* and *Flottenscanner*
++10 for *[Kontrollzentrum mit Startrampe](../buildings/kontrollzentrum-mit-startrampe.md)* and +4 per *[Sternwarte](../buildings/sternwarte.md)*.
+Stronger observatories need research. *[Galaxiescanner](../buildings/galaxiescanner.md)* and *[Flottenscanner](../buildings/flottenscanner.md)*
 do other work. Excess at a galaxy edge is lost. Building near a frontier
 can extend sight more than adding a building inside an existing span.[^Q2381][^Q3753][^Q4252][^Q5056]
 
@@ -182,39 +131,14 @@ with question marks, and further processing as XML. The available
 modes need not all apply to every vessel. A ship scan can end
 [Noobschutz](colonisation.md#protection-can-end-before-settlement).[^Q1325][^Q2726][^Q3338][^Q4344][^Q5020][^Q3868]
 
-The **safe counts** below are the undefended minima reported in that edit.
-The other columns come from the individual later small-yard sheets.
-The final pair is listed consumption, Chemie / Energie.
+The **safe counts** on the linked pages are the undefended minima reported in that edit.
+The other figures come from the individual later small-yard sheets.
+The consumption pair is listed consumption, [Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md).
 A dash preserves the source notation.[^Q5020][^Q4985][^Q4945][^Q4414][^Q5106]
 
-| Craft          | Safe count | Evo | Sol / Gal       | Build      | Consumption |
-| -------------- | ---------- | --- | --------------- | ---------- | ----------- |
-| Scout          | 1          | 1   | 450 / 1,800     | 1 h 24 min | 15 / –      |
-| Sonde X11      | 20         | 1   | 10,000 / 60,000 | 6 min      | 2 / –       |
-| Terminus Sonde | 10         | 2   | 11,000 / 75,000 | 12 min     | 2 / 0       |
-| Sonde X13      | 8          | 5   | 13,000 / 85,000 | 15 min     | 1 / 1       |
+Compare the safe counts and the ship cards · [Scout](../ships/scout.md) · [Sonde X11](../ships/sonde-x11.md) · [Terminus Sonde](../ships/terminus-sonde.md) · [Sonde X13](../ships/sonde-x13.md).
 
-- The five-person *Scout* investigates uninhabited planets and turns
-  back from inhabited ones. The scan guide includes bases in the
-  exclusion. An older sheet has evolution **2** and no cloak. Both
-  versions charge 100 iron, 250 steel, 500 energy, 250 chemicals
-  and five people. The accounts leave successful reuse unclear.[^Q0127][^Q0397][^Q1332][^Q3346][^Q4985][^Q5020]
-- *Sonden* are single-use even for peaceful surveys. Early X11 lists
-  planet, buildings and towers/resources. Later lists include resources
-  with buildings too and restrict X11 to the home galaxy. Twenty
-  together normally suffice. Costs include 10 steel, 40 energy and
-  25 chemicals. The older sheet explicitly gives no cloak.[^Q3923][^Q4463][^Q4997][^Q0117][^Q0365][^Q1789][^Q2909][^Q3950][^Q4440][^Q4945]
-- *Terminus* can leave the galaxy. The narrative describes improved
-  resistance and espionage ability from 75% to 95%, without defining
-  the experiment. Later text stresses one use despite the pilot rescue
-  story. Its bill includes 16 steel, 10 ice, 40 energy, 50 chemicals
-  and one person.[^Q0358][^Q0621][^Q1797][^Q4414]
-- *X13* can also leave and costs 25 steel, 5 VV4A, 100 energy and
-  100 chemicals without ice or people. Its claimed improvement of
-  over 30% has no stated probability model. The claimed speed lead
-  over X11 of 15,000 *moeps* matches neither like-for-like difference,
-  3,000 Sol or 25,000 Gal. Neither prose percentage determines the
-  safe counts above.[^Q4452][^Q5106][^Q4945]
+A scout on an empty world and expendable probes sent to an inhabited one answer different questions. X13’s comparison with X11 illustrates the risks of mixing speed scales.
 
 ## Testing the defence arithmetic
 
@@ -224,10 +148,10 @@ and the following destroyed quantities per weapon. It recommends
 20–50 Gatlings against casual espionage. At 5 chemical elements per
 hour each, 100 cost **500 per hour**.[^Q4422][^Q4467]
 
-| Weapon         | X11 | Terminus | X13  |
-| -------------- | --- | -------- | ---- |
-| SD01 Gatling   | 1   | 0.83     | 0.5  |
-| SD02 Pulslaser | 2.5 | 2.08     | 1.25 |
+| Weapon                                | X11 | Terminus | X13  |
+| ------------------------------------- | --- | -------- | ---- |
+| [SD01 Gatling](../defences/sd01.md)   | 1   | 0.83     | 0.5  |
+| [SD02 Pulslaser](../defences/sd02.md) | 2.5 | 2.08     | 1.25 |
 
 Let D = SD01 count + 2.5 × SD02 count. The later guide gives
 ceil(D / 1.2 + 10) for Terminus, ceil(D / 2 + 8) for X13 and simply
@@ -252,6 +176,12 @@ mixed fleets and timing against changing defences remain open.[^Q1325][^Q5020][^
 - [Ordnermanagement and message retention](message-folders.md)
 - [Raids and the empty return](raids.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
+- [Scout](../ships/scout.md)
+- [SD01 Gatling](../defences/sd01.md)
+- [SD02 Pulslaser](../defences/sd02.md)
+- [Sonde X11](../ships/sonde-x11.md)
+- [Sonde X13](../ships/sonde-x13.md)
+- [Terminus Sonde](../ships/terminus-sonde.md)
 - [Verteidigungsstellungen and the limits of the Simulator](defence.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
@@ -282,22 +212,5 @@ mixed fleets and timing against changing defences remain open.[^Q1325][^Q5020][^
 [^Q4945]: [Q4945](../sources.csv) Z2-28
 [^Q4414]: [Q4414](../sources.csv) Z2-33
 [^Q5106]: [Q5106](../sources.csv) Z2-20, L78
-[^Q0127]: [Q0127](../sources.csv) Z1-10
-[^Q0397]: [Q0397](../sources.csv) Z1-10
-[^Q1332]: [Q1332](../sources.csv) Z2-25
-[^Q3346]: [Q3346](../sources.csv) Z2-20
-[^Q3923]: [Q3923](../sources.csv) Z1
-[^Q4463]: [Q4463](../sources.csv) Z1
-[^Q4997]: [Q4997](../sources.csv) Z1
-[^Q0117]: [Q0117](../sources.csv) Z1-9
-[^Q0365]: [Q0365](../sources.csv) Z1-9
-[^Q1789]: [Q1789](../sources.csv) Z2-26
-[^Q2909]: [Q2909](../sources.csv) Z2-27
-[^Q3950]: [Q3950](../sources.csv) Z2-27
-[^Q4440]: [Q4440](../sources.csv) Z2-27
-[^Q0358]: [Q0358](../sources.csv) Z1-5
-[^Q0621]: [Q0621](../sources.csv) Z1-5
-[^Q1797]: [Q1797](../sources.csv) Z1-17
-[^Q4452]: [Q4452](../sources.csv) Z2-19
 [^Q4422]: [Q4422](../sources.csv) Z1-16
 [^Q4467]: [Q4467](../sources.csv) Z1-16

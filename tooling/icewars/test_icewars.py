@@ -357,7 +357,10 @@ class Pilot(unittest.TestCase):
 
     def test_new_categories_require_matching_types_and_no_loose_articles(self):
         for folder, kind in (("ships", "ship"), ("strategies", "strategy"),
-                             ("history", "history"), ("lore", "lore")):
+                             ("history", "history"), ("lore", "lore"),
+                             ("defences", "defence"), ("planet-types", "planet"),
+                             ("features", "feature"), ("governments", "government"),
+                             ("genetics", "genetic"), ("artifacts", "artifact")):
             with self.subTest(folder=folder):
                 entry = self.add_entry(folder, kind)
                 self.execute("generate")
@@ -453,6 +456,46 @@ class Pilot(unittest.TestCase):
         mine = Path("buildings/kleine-eisenmine.md")
         pages[mine] += "\n[Again](../resources/energie.md#energie)\n"
         self.assertEqual(navigation(ROOT, pages)[energy], generated)
+
+    def test_water_producers_keep_both_bills_and_link_inputs_and_output(self):
+        pages = navigation(ROOT, read_pages(ROOT))
+        conversion = pages[Path("mechanics/conversion.md")].partition("<!-- icewars:links -->")[0]
+        for name, article, lower, higher in (("tauchsieder-mkiv", "Q3423", 10, 20),
+                                             ("wasserwerk", "Q4008", 40, 80)):
+            with self.subTest(producer=name):
+                self.assertIn(f"](../buildings/{name}.md)", conversion)
+                authored = pages[Path("buildings", name + ".md")].partition("<!-- icewars:links -->")[0]
+                individual, separator, lists = authored.partition("**Production lists.**")
+                self.assertTrue(separator)
+                self.assertIn(f"**{lower} [Energie](../resources/energie.md)**", individual)
+                self.assertIn(f"[^{article}]", individual)
+                self.assertIn(f"**{higher} Energie**", lists)
+                self.assertIn("[^Q2508][^Q3882]", lists)
+                for resource in ("eis", "wasser"):
+                    self.assertIn(f"](../resources/{resource}.md)", individual)
+                self.assertIn("](../scenarios/cold-start.md)", authored)
+        self.assertIn("**19,800 or 19,600**", pages[Path("scenarios/cold-start.md")])
+
+    def test_rolling_mill_distinguishes_research_from_output_after_regeneration(self):
+        pages = read_pages(ROOT)
+        mill = Path("buildings/walzwerk.md")
+        authored = pages[mill].partition("<!-- icewars:links -->")[0]
+        research = "[VV4A research](../research/vv4a.md)"
+        self.assertIn(research, authored)
+        self.assertIn("[VV4A](../resources/vv4a.md)", authored)
+
+        def references(generated, folder):
+            section = generated[Path(folder, "vv4a.md")].partition("<!-- icewars:links -->")[2]
+            return section.count("](../buildings/walzwerk.md)")
+
+        generated = navigation(ROOT, pages)
+        for folder in ("research", "resources"):
+            self.assertEqual(references(generated, folder), 1)
+        # A stale return link must not mask a missing prerequisite link.
+        pages[mill] = pages[mill].replace(research, "VV4A research")
+        regenerated = navigation(ROOT, pages)
+        self.assertEqual(references(regenerated, "research"), 0)
+        self.assertEqual(references(regenerated, "resources"), 1)
 
     def test_steel_example_tracks_the_canonical_flows(self):
         # Pin the reviewed results independently of the generator, not another input table.

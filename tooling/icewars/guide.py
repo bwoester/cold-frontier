@@ -12,6 +12,8 @@ from steel import example
 HOME = Path("README.md")
 TABLES = {Path("sources.csv"), Path("review.csv")}
 KINDS = {"buildings": "building", "resources": "resource", "research": "research",
+         "defences": "defence", "planet-types": "planet", "features": "feature",
+         "governments": "government", "genetics": "genetic", "artifacts": "artifact",
          "ships": "ship", "mechanics": "mechanic", "scenarios": "scenario",
          "analyses": "analysis", "strategies": "strategy", "history": "history", "lore": "lore"}
 # The only destinations outside the bundle. Never follow arbitrary ../ paths.

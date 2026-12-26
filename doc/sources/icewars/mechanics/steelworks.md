@@ -34,7 +34,7 @@ Could the player now order a [Kleines Stahlwerk](../buildings/kleines-stahlwerk.
 
 - **A specific tier.** The [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
   article (revision 10325) explicitly names itself as required for both
-  works. The large mine article requires Robotik for its own construction
+  works. The large mine article requires [Robotik](../research/robotik.md) for its own construction
   and gives no substitution rule.[^Q2894][^Q3978]
 - **A building class.** *Liste von Förderungsgebäuden* (11338) asks for
   *Eisenmine* on both rows. Only the [large works](../buildings/grosses-stahlwerk.md)
@@ -69,11 +69,13 @@ it would also leave the question of prior ownership open.
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md)
 - [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
 - [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robotik](../research/robotik.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
+- [VV4A-Walzwerk](../buildings/walzwerk.md)
 
 <!-- /icewars:links -->
 

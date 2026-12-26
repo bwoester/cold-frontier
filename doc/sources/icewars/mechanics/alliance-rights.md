@@ -136,7 +136,7 @@ member.** The intervening steps are much less clear. Compare
 ## From applicant to member
 
 The late-entry guide recommends finding nearby alliances via the
-universe view and contacting HCs. A *Buddler* with *Diktatur* may
+universe view and contacting HCs. A *Buddler* with *[Diktatur](../governments/diktatur.md)* may
 be easier to place than a technologically late *Fleeter*. Local
 protection is an attraction. Founding with other late starters
 may leave everyone without advanced technology. These are selection
@@ -203,7 +203,7 @@ and next due amount independently. Whether membership or player
 identity carries the old debt is unknown.[^Q1131][^Q5189][^Q1197][^Q5252]
 
 **A real membership condition elsewhere.** War terms can prevent
-admissions and condition compensation in *Baufreiminuten* on still
+admissions and condition compensation in *[Baufreiminuten](../resources/baufreiminuten-balance.md)* on still
 belonging at capitulation. V3 marks the latter as a suboption.
 An exit can therefore matter even where cash treatment is unknown.
 Rejoining before the check is unresolved. See

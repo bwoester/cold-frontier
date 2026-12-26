@@ -118,7 +118,7 @@ The *BFM* redirects lead to the same later wording. No starting amount
 or rounding rule is supplied.[^Q0216][^Q0692][^Q1187][^Q2401][^Q2572][^Q3334][^Q4134][^Q4795]
 
 *Bauen* shows a toggle. With use enabled and enough credit the build
-takes 15 minutes. In its *Kleines Stahlwerk* example the debit is
+takes 15 minutes. In its *[Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)* example the debit is
 180 − 15 = 165 and the balance falls from 800 to 635. The 800 is an
 example. The 15-minute floor is more specific than the
 [player's tentative recollection](../../../game-design/icewars-references.md#player-recollection--free-construction-minutes)
@@ -168,8 +168,8 @@ the *Bautechnik* grant.[^Q1424]
 
 ## How the two Ikea choices changed
 
-- In early versions *Meister des Ikea* (5 points) converts all idle
-  time but limits use to extraction. *Der Lehrling von Ikea* (4)
+- In early versions *[Meister des Ikea](../genetics/meister-des-ikea.md)* (5 points) converts all idle
+  time but limits use to extraction. *[Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)* (4)
   converts one sixth on the home planet for any building. This fraction
   concerns idle time, independently of the late entrant grant.[^Q0091][^Q0234][^Q0691]
 - The October 2005 account switches the restriction to the apprentice
@@ -196,7 +196,7 @@ still be building. This is community testimony, with no server trace.[^Q4123][^Q
   research, storage and defence.[^Q5179]
 - *Meister des Ikea* (9 points) gives 80% locally for any building.
   The Club Card sequence lists 85%, 90% and 100%. For the apprentice,
-  *Einführung von Montageanleitungen* delays tapering by 48 hours to day
+  *[Einführung von Montageanleitungen](../genetics/anleitungen.md)* delays tapering by 48 hours to day
   five. Activation warnings describe loss of accrued minutes on idle
   planets. Whether this reaches already booked balances is unclear.
   The master's base description does not specify the apprentice's taper.[^Q4123][^Q5179]
@@ -235,6 +235,7 @@ the 2010 passage supports continuity of wording only.[^Q4123][^Q5179]
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Bauen and the Bauschleife](construction-orders.md)
+- [Baufreiminuten balance](../resources/baufreiminuten-balance.md)
 - [Bomb losses and post-war recovery](bomb-recovery.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
 - [Forschungsmodifikator and research gates](research-output.md)

@@ -24,7 +24,9 @@ Researching the large mine does not resolve the [steelworks dispute](../mechanic
 
 **Referenced by**
 
+- [Goldmine](../buildings/goldmine.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
+- [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->
 

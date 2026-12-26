@@ -9,24 +9,30 @@ to a fleet at war. [Cold Frontier has its own rules](../../game-design/overview.
 > [Kleine Eisenmine](buildings/kleine-eisenmine.md), then
 > [compare the two layouts](analyses/steel-at-scale.md).
 
-| I want to…      | Start here                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Look up a name  | [Buildings](buildings/README.md) · [Resources](resources/README.md) · [Research](research/README.md) · [Ships](ships/README.md) |
-| Learn the rules | [Mechanics](mechanics/README.md) · [Browse by topic](#explore-by-topic)                                                         |
-| Try a decision  | [Scenarios](scenarios/README.md) · [Analyses](analyses/README.md) · [Strategies](strategies/README.md)                          |
-| Read stories    | [History](history/README.md) · [Lore](lore/README.md) · [Player language](analyses/player-shorthand.md)                         |
-| Check a claim   | [Evidence and progress](#follow-the-evidence)                                                                                   |
+| I want to…      | Start here                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------- |
+| Look up a name  | [Buildings](buildings/README.md) · [Resources](resources/README.md) · [Research](research/README.md)     |
+| Equip a fleet   | [Ships](ships/README.md) · [Defences](defences/README.md)                                                |
+| Pick a site     | [Planet types](planet-types/README.md) · [Features](features/README.md)                                  |
+| Shape a colony  | [Governments](governments/README.md) · [Genetics](genetics/README.md) · [Artifacts](artifacts/README.md) |
+| Learn the rules | [Mechanics](mechanics/README.md) · [Browse by topic](#explore-by-topic)                                  |
+| Try a decision  | [Scenarios](scenarios/README.md) · [Analyses](analyses/README.md) · [Strategies](strategies/README.md)   |
+| Read stories    | [History](history/README.md) · [Lore](lore/README.md) · [Player language](analyses/player-shorthand.md)  |
+| Check a claim   | [Evidence and progress](#follow-the-evidence)                                                            |
 
 ## Did you know?
 
+- Why do the power bills disagree? [Check the Wasserwerk](buildings/wasserwerk.md) and try both readings.
 - The large mine could supply enough iron. Could it [unlock a steelworks on its own](mechanics/steelworks.md#which-prerequisite-counts)?
 - How did strawberries become jam? [Decode the alternative resource names](resources/stahl.md#from-strawberries-to-jam).
 - The joke changed. The bonus stayed. [Meet the Planetarer Supercomputer](buildings/planetary-supercomputer.md#the-changing-joke).
 
 ## Explore by topic
 
-The indexes collect entries by purpose. Many more ships, technologies and
-buildings appear inside comparisons and worked examples.
+Names lead to the properties documented so far. Look for **Context** to see
+a rule or comparison in use. **Referenced by** lists mentions, including
+alternatives and disputed accounts. Only the cited text can establish a
+requirement. Coverage of the historical game is incomplete.
 
 ### Life on a planet
 

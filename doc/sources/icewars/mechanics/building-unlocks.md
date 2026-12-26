@@ -89,15 +89,6 @@ sources:
   - id: Q3274
     resource: ../sources.csv
     x-cf-aspects: [mechanics, buildings]
-  - id: Q2015
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, buildings]
-  - id: Q3399
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, buildings]
-  - id: Q4279
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, buildings]
   - id: Q1932
     resource: ../sources.csv
     x-cf-aspects: [mechanics, buildings]
@@ -173,7 +164,7 @@ sources:
 ---
 # Building prerequisites, unlocks and limits
 
-A *Planetarer Supercomputer* needs *Internet* and a *Universität*.
+A *Planetarer Supercomputer* needs *Internet* and a *[Universität](../buildings/universitaet.md)*.
 Building it is itself required for later research. The next technology
 is unnamed. Neither direction tells us whether an order survives losing
 the university.[^Q3288][^Q4103][^Q3206]
@@ -201,23 +192,20 @@ survive the intervening list expansion and the redirect from
 The variants of 10955, a version without a recovered revision and the two
 layouts of 12097 retain the set.[^Q1884][^Q2597][^Q3206][^Q3297][^Q3328][^Q3715][^Q3958][^Q4208][^Q4912][^Q5219]
 
-- *Imperiale Steuerbehörde* also gates advancement to the next
+- *[Imperiale Steuerbehörde](../buildings/imperiale-steuerbehoerde.md)* also gates advancement to the next
   *Evolutionsstufe* in its own account.[^Q3274]
-- *Kontrollzentrum mit Startrampe* explicitly enables orbital construction.
-  Its comic account describes iron, steel, energy, ice and one supervisor
-  plus 349 onlookers. The 350 people are a narrative clue. The star adds
-  a research role without naming a technology.[^Q2015][^Q3399][^Q4279][^Q3206]
+- The [Kontrollzentrum mit Startrampe](../buildings/kontrollzentrum-mit-startrampe.md) account distinguishes orbital access from an unnamed research role.
 - *Universität* and *Planetarer Supercomputer* also appear in *Forschung*.
   The university's staffing story and the computer's 500 users cannot
   establish when workers were committed. See [the computer](../buildings/planetary-supercomputer.md).[^Q1932][^Q3288][^Q4103]
-- *Quantencomputer* explicitly gates reaching Evo 7. Its research bonus
+- *[Quantencomputer](../buildings/quantencomputer.md)* explicitly gates reaching Evo 7. Its research bonus
   and that gate are distinct benefits.[^Q4217]
 
-**Functional unlocks can be immediate.** One *Kleine Kommunikationsanlage*
+**Functional unlocks can be immediate.** One *[Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)*
 account describes seeing friendly arrivals after construction and cargo
 details with level two. It also links the facility to buying ships.
-A *große Kommunikationsanlage* enables recall, but passing a first
-*Stargate* prevents it. Access and action-specific eligibility differ.[^Q1042][^Q2714]
+A *[große Kommunikationsanlage](../buildings/grosse-kommunikationsanlage.md)* enables recall, but passing a first
+*[Stargate](../features/stargate.md)* prevents it. Access and action-specific eligibility differ.[^Q1042][^Q2714]
 
 The wiki's editorial policy discouraged revealing building research
 paths. No complete dependency graph follows from these lists.[^Q3109]
@@ -230,10 +218,10 @@ include 870 iron and about 22 workers, short of the lab's 1,000 and 50.
 Having the unlock need not make the order affordable. The author uses an
 [iron crate](../scenarios/orbital-recovery.md#other-ways-to-change-the-starting-conditions) and two tents. Compare [the iron and steel conflict](steelworks.md).
 The overview says *Eisenmine* for the small works and the small lab row
-says *kleines Stahlwerk (Gruppe)*. Which substitutes counted is unclear.[^Q1424][^Q4113][^Q5143]
+says *[kleines Stahlwerk](../buildings/kleines-stahlwerk.md) (Gruppe)*. Which substitutes counted is unclear.[^Q1424][^Q4113][^Q5143]
 
 **Mixed price.** Both *Credits* layouts and *Ressourcen* include the
-*Handelsgesellschaft* itself among buildings needing Credits. The latter
+*[Handelsgesellschaft](../buildings/handelsgesellschaft.md)* itself among buildings needing Credits. The latter
 says raids cannot steal Credits. For a concrete order, the *Quantencomputer*
 lists 1,000,000 Credits alongside materials including 850,000 iron,
 water and energy, plus 900 population and one day. It separately lists
@@ -252,15 +240,15 @@ by the prerequisite and cancellation passages.[^Q3288][^Q4103][^Q5225]
 - The research list contrasts repeatable buildings with *Universität*
   and *Planetarer Supercomputer*, supporting once per planet for those
   examples. The star legend itself specifies no cap.[^Q5143][^Q3206]
-- *Sonnenschein ohh du mein Sonnenschein* adds five orbital solar plants
+- *[Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md)* adds five [orbital solar](../buildings/kraftwerk-solar-orbital.md) plants
   to the limit for ten per planet. The plant article only states its
   running-cost advantage. *Schifflebauen* allows a small orbital yard
   complex once globally, raising that planet's small and medium maxima
   to 35 and 11. A hit affects the complex together and rebuilding is
   explicitly allowed. That permits more than one construction over a lifetime.[^Q5179][^Q4020]
 - [Artefaktsammelbasencenter](artifacts.md#before-a-find) enables a collection base. The dedicated
-  page and *Artefakte sind mein Leben* describe a 95% cost cut. The
-  *Artefakt* versions list two levels or three with genetics, one day
+  page and *[Artefakte sind mein Leben](../genetics/artefakte.md)* describe a 95% cost cut. The
+  *[Artefakt](../artifacts/artefakt.md)* versions list two levels or three with genetics, one day
   and 125 people each. Listed iron jumps from 10,000 to 20,010,000
   at level two, a factor of **2,001** also present for steel, VV4A,
   chemicals and energy. These are listed prices. Discount scope, eligibility
@@ -307,6 +295,9 @@ debit and completion trace in both orders would discriminate among them.
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 - [Forschungsmodifikator and research gates](research-output.md)
+- [Große Kommunikationsanlage](../buildings/grosse-kommunikationsanlage.md)
+- [Internet](../research/internet.md)
+- [Kontrollzentrum mit Startrampe](../buildings/kontrollzentrum-mit-startrampe.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
@@ -341,9 +332,6 @@ debit and completion trace in both orders would discriminate among them.
 [^Q4912]: [Q4912](../sources.csv) Z1-2, Z14, Z22, Z28-29, Z36
 [^Q5219]: [Q5219](../sources.csv) Z1-2, Z14, Z22, Z28-29, Z36
 [^Q3274]: [Q3274](../sources.csv) Z1-2
-[^Q2015]: [Q2015](../sources.csv) Z5-17, Z23-24
-[^Q3399]: [Q3399](../sources.csv) Z5-17, Z23-24
-[^Q4279]: [Q4279](../sources.csv) Z5-17, Z23-24
 [^Q1932]: [Q1932](../sources.csv) Z2-9
 [^Q4217]: [Q4217](../sources.csv) Z2-15
 [^Q3109]: [Q3109](../sources.csv) Z3-6

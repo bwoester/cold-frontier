@@ -47,12 +47,6 @@ sources:
   - id: Q2025
     resource: ../sources.csv
     x-cf-aspects: [mechanics, research]
-  - id: Q2781
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
-  - id: Q3469
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics, research]
   - id: Q1036
     resource: ../sources.csv
     x-cf-aspects: [mechanics, research]
@@ -166,38 +160,32 @@ progress of a single research order.
 ## Starting and finishing
 
 The early route is *Eisenmine* → *Stahlwerk* → *Forschungslabor*
-with *Energie* in store. Choose a topic under *Forschung*. The
+with *[Energie](../resources/energie.md)* in store. Choose a topic under *Forschung*. The
 authors associate research with ships, improved extraction and the
 ability to found more than one additional colony. They describe a
 tree of distinct topics rather than repeated upgrades of one level.[^Q0020][^Q0174][^Q0557]
 
 The FAQ puts **both** mine and steelworks on the planet building a
 lab of any type. Compare the narrower rows in the
-[laboratory tables](../analyses/research-laboratories.md). It gives *Race into
-Space* as an example with multiple prior topics, mentions building
-gates such as *Universität* and requires the necessary resources.
+[laboratory tables](../analyses/research-laboratories.md). It gives *[Race into Space](../research/race.md)* as an example with multiple prior topics, mentions building
+gates such as *[Universität](../buildings/universitaet.md)* and requires the necessary resources.
 *Ressourcen* also names Credits for many topics. The order of payment,
 which colony supplies materials and eligibility after a prerequisite
 disappears are unresolved.[^Q1030][^Q5193][^Q5252]
 
 - **Generation.** The account of *Ressourcen* subtracts the sum of FP
-  (*Forschungspunkte*) from all of one's colonies from a selected
+  (*[Forschungspunkte](../resources/fp.md)*) from all of one's colonies from a selected
   topic's requirement. This wording survives from 2004 into revision
   11979. Unused production lapses when no project is active. There
   is no demonstrated general FP stockpile.[^Q0013][^Q0237][^Q5252]
 - **Slots.** The texts describe one project drawing the sum.
-  *Research the Apokalypse NOW* costs three genetics points and permits
+  *[Research the Apokalypse NOW](../genetics/research-the-apokalypse-now.md)* costs three genetics points and permits
   two topics **in succession**. The assessment excludes dependent
   pairs. A later author sees value for solo players without sitters.
   This supports one running topic by inference. Reservation, price
   checks and what happens if a queued topic becomes ineligible remain
   unclear. Sitter permissions distinguish starting and cancelling.[^Q1125][^Q1490][^Q5179][^Q0148][^Q2025]
-- **Exceptional credit.** Both layouts of revision 7106 describe
-  *Forschungsfreipunkte* reducing the FP still required by their
-  number. The example is an Alpha 0.42 Christmas calendar gift.
-  The author limits availability then to special events. Automatic
-  use, excess points, return on cancellation and order relative to
-  [price factors](research-penalty.md) are unknown.[^Q2781][^Q3469]
+- **Exceptional credit.** Check [Forschungsfreipunkte](../resources/ffp.md) before treating a holiday gift as continuing laboratory output.
 - **Cancellation.** The early instruction requires confirmation,
   forfeits FP and restarts the topic at zero. The 2005 and April
   2007 texts still name FP. From the May 2007 reading, invested
@@ -234,7 +222,7 @@ is a poor control for an outage.[^Q0237][^Q5252][^Q4103]
 The 2004 description limits forward visibility. Later texts describe
 previewing buildings and related topics, with declarations, defence
 or other effects sometimes discovered elsewhere. The FAQ gives a
-two-level preview. *Imperiale Steuerbehörde* can block the next
+two-level preview. *[Imperiale Steuerbehörde](../buildings/imperiale-steuerbehoerde.md)* can block the next
 *Evolutionsstufe*. See [research buildings and gates](research-output.md).
 The four late *Forschung* layouts include Q4185 via *Forschen*,
 formerly a separate article.
@@ -248,7 +236,7 @@ and 7. A linked chart alone cannot date a particular price.[^Q1343][^Q2357][^Q27
 
 **Ship example.** The early wording allows building after prototype
 research. By December 2004 the author also reports a model granted
-on the home planet. *Schiffbau* names *Raumschiffchassis*, delivery
+on the home planet. *Schiffbau* names *[Raumschiffchassis](../research/chassis.md)*, delivery
 at completion and the yard and prototype needed for production.
 The grant's costs, crew, storage and destination if the capital moves
 remain open. Compare the [independent diagram transcription](../../icewars-ship-research.md#research-chains-and-buildings).[^Q0020][^Q0174][^Q1698][^Q4922]
@@ -262,6 +250,7 @@ remain open. Compare the [independent diagram transcription](../../icewars-ship-
 - [Building prerequisites, unlocks and limits](building-unlocks.md)
 - [Events, seasonal rewards and player control](events.md)
 - [Evolutionsstufe and Highscore](../analyses/evolution-and-score.md)
+- [Forschungsfreipunkte](../resources/ffp.md)
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 - [Forschungsmalus and Forschungsbonus](research-penalty.md)
 - [Forschungsmodifikator and research gates](research-output.md)
@@ -289,8 +278,6 @@ remain open. Compare the [independent diagram transcription](../../icewars-ship-
 [^Q5179]: [Q5179](../sources.csv) Z58-61
 [^Q0148]: [Q0148](../sources.csv) Z15-18
 [^Q2025]: [Q2025](../sources.csv) Z21-24
-[^Q2781]: [Q2781](../sources.csv) Z1-2
-[^Q3469]: [Q3469](../sources.csv) Z1-2
 [^Q1036]: [Q1036](../sources.csv) Z1-12
 [^Q1153]: [Q1153](../sources.csv) Z1-12
 [^Q2346]: [Q2346](../sources.csv) Z1-12

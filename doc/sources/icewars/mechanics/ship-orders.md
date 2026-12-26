@@ -204,17 +204,17 @@ ship. After release the player still needs a valid fleet action.[^Q0174][^Q0607]
 
 ## What could the player order?
 
-*Schiffbau* starts with the *kleine planetare Werft*. The account
+*Schiffbau* starts with the *[kleine planetare Werft](../buildings/kleine-planetare-werft.md)*. The account
 requires a suitable yard, research on the type and enough resources.
 It explicitly excludes using a bigger yard for a small ship. It names
-*Raumschiffchassis* (earlier *Raumschifchassis*) before prototype
+*[Raumschiffchassis](../research/chassis.md)* (earlier *Raumschifchassis*) before prototype
 research. On completion the player gets a specimen. *Forschung*
 locates that grant on the home planet. There is no indication that
 each paid ship consumes a prototype.[^Q0015][^Q0044][^Q0227][^Q1008][^Q1154][^Q1698][^Q5205][^Q0174][^Q5227]
 
-- *Kamel Z-98* makes the distinction explicit.
+- *[Kamel Z-98](../ships/kamel-z-98.md)* makes the distinction explicit.
   It requires large yards to **build**, with no such requirement to
-  research it. *Settlers Delight* rules out player construction.
+  research it. *[Settlers Delight](../ships/settlers-delight.md)* rules out player construction.
   A deployed *Kampfbasis* can add other buildings but excludes
   shipbuilding. Count eligible capacity at the production site.
   Pooling across planets is undocumented.[^Q4723][^Q3736][^Q3634][^Q4971]
@@ -264,7 +264,7 @@ with defence. Later entries separate starting from cancelling and
 call the latter unusual. That supports the existence of a cancellation
 control. It gives no last permitted moment, amount refunded, fate of
 crews or ability to cancel one ship within an order. *Bauen* explicitly
-discusses the last **building** and recycling. *Orbitaler Recycler*
+discusses the last **building** and recycling. *[Orbitaler Recycler](../buildings/orbitaler-recycler.md)*
 concerns wreckage. Neither supplies a ship order refund formula.
 Sending a fleet has its own permission and the later sitter account
 excludes sending to foreign planets.[^Q0148][^Q2025][^Q5109][^Q5225][^Q4926]
@@ -276,14 +276,13 @@ excludes sending to foreign planets.[^Q0148][^Q2025][^Q5109][^Q5225][^Q4926]
    non-random and even described as irrelevant to a collecting base.
    Orbital yards are described as more expensive to build and cheaper
    to produce in. A numerical speed factor for orbital construction is
-   missing. *Kommunismus* lists 10% shorter shipbuilding and 5% lower
-   price. *Ich bau gerne Schiffe* concerns duration and *Jetzt neu,
-   Jetzt BILLIG, Schiffe!!* concerns price. The [genetic limits](genetics.md)
+   missing. *[Kommunismus](../governments/kommunismus.md)* lists 10% shorter shipbuilding and 5% lower
+   price. *[Ich bau gerne Schiffe](../genetics/ich-bau-gerne-schiffe.md)* concerns duration and *[Jetzt neu, Jetzt BILLIG, Schiffe!!](../genetics/jetzt-neu-jetzt-billig-schiffe.md)* concerns price. The [genetic limits](genetics.md)
    vary with government. The order of these modifiers relative to
    the queue penalty, and the stock affected by each, are open.[^Q5191][^Q1054][^Q5205][^Q2819][^Q0118][^Q4804][^Q1074][^Q4158][^Q5179]
-2. **Materials and movement.** *Ressourcen* dates the use of Eisen in
-   shipbuilding to Alpha 0.4 and stresses Stahl. The later Sheep
-   table gives 450 Chemie for construction. Its use row links to
+2. **Materials and movement.** *Ressourcen* dates the use of [Eisen](../resources/eisen.md) in
+   shipbuilding to Alpha 0.4 and stresses [Stahl](../resources/stahl.md). The later [Sheep](../ships/sheep.md)
+   table gives 450 [Chemie](../resources/chemische-elemente.md) for construction. Its use row links to
    flight costs. An early guide blames failed orders on a small
    extra Chemie charge to launch each ship into orbit. Q0572 still
    gives that warning. Q1008 omits it. Compare the
@@ -297,15 +296,15 @@ excludes sending to foreign planets.[^Q0148][^Q2025][^Q5109][^Q5225][^Q4926]
 
 ## Could the ships leave?
 
-*Terraformer Alpha* suggests departure as soon as construction
+*[Terraformer Alpha](../ships/terraformer-alpha.md)* suggests departure as soon as construction
 finishes. That is a useful clue to first use. It gives no rule for
 an action dated exactly at completion. Try three distinct actions
 after a [three-Sheep release](../scenarios/ship-queue.md).[^Q4306][^Q0607]
 
 - **Dispatch.** A Sheep can fly independently inside its system.
-  A longer journey needs a carrier. *Pflaumenmus* explicitly lists
-  Sheep and space for 40 fighters or bombers. X12 describes room for
-  100 and extra probes. Both name medium yards. The larger Gargoil
+  A longer journey needs a carrier. *[Pflaumenmus](../ships/pflaumenmus.md)* explicitly lists
+  Sheep and space for 40 fighters or bombers. [X12](../ships/x12.md) describes room for
+  100 and extra probes. Both name medium yards. The larger [Gargoil](../ships/gargoil.md)
   list restricts carriage to particular Evo 7 types. Owning a carrier
   alone does not establish a valid route. Check the ship-dependent
   [fleet controls](fleet-control.md) and fuel.[^Q0641][^Q3663][^Q3737][^Q4990][^Q1957][^Q3711][^Q5221]
@@ -332,9 +331,14 @@ after a [three-Sheep release](../scenarios/ship-queue.md).[^Q4306][^Q0607]
 - [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
 - [Flotten and the limits of command](fleet-control.md)
+- [Große Werft](../buildings/grosse-werft.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
+- [Kleine planetare Werft](../buildings/kleine-planetare-werft.md)
 - [Manta and the limits of a fighter comparison](../ships/manta.md)
+- [Orbitaler Lift](../buildings/orbitaler-lift.md)
+- [Raumschiffchassis](../research/chassis.md)
 - [Schiffsbauschleife and the last ship in a batch](../scenarios/ship-queue.md)
+- [Sheep](../ships/sheep.md)
 - [Steuern, Credits and unemployment support](taxes.md)
 
 <!-- /icewars:links -->

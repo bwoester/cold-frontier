@@ -152,25 +152,13 @@ sources:
   - id: Q5207
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q3736
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q3422
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3638
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q3479
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q3435
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3472
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3482
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q4723
@@ -182,9 +170,6 @@ sources:
   - id: Q3432
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q3448
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q4940
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -194,19 +179,7 @@ sources:
   - id: Q2961
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q3827
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4959
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3835
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q0092
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2271
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q1843
@@ -284,7 +257,7 @@ sources:
 ---
 # Transporters, payloads and passengers
 
-One *Systrans* carries 5,000 Eisen or 1,250 VV4A. It cannot solve a
+One *Systrans* carries 5,000 [Eisen](../resources/eisen.md) or 1,250 VV4A. It cannot solve a
 water shortage. Even an empty ship on the outward journey must be of
 the right class for a requested return load.[^Q4957][^Q3250][^Q5041]
 
@@ -299,13 +272,13 @@ ships with several holds and vessels unavailable to ordinary players.
 *Transportieren& Res. holen* calls the groups A and B, later 1 and 2.
 The commodity lists agree.[^Q0110][^Q0278][^Q3250][^Q0284][^Q3251][^Q5041]
 
-- **Klasse 1**. Each Eisen, Stahl, chemisches Element and VV4A takes
+- **Klasse 1**. Each Eisen, [Stahl](../resources/stahl.md), chemisches Element and VV4A takes
   1, 2, 3 and 4 *Frachteinheiten* respectively. Early *Systrans*
   spells the last item W4A. The 1,666 chemical maximum leaves two
   spaces, as 1,667 needs 5,001. For Gorgol, 6,666 consume 19,998.
   A Kamel holds 75,000 iron, 37,500 steel, 25,000 chemicals or
   18,750 VV4A. Mixing is explicit.[^Q0128][^Q0395][^Q1334][^Q0375][^Q0633][^Q2434][^Q0394][^Q2272]
-- **Klasse 2**. One Energie takes one space, Eis and Wasser two each.
+- **Klasse 2**. One [Energie](../resources/energie.md) takes one space, [Eis](../resources/eis.md) and [Wasser](../resources/wasser.md) two each.
   *Lurch* holds 2,000 energy or 1,000 water, *Eisbär* 10,000 or 5,000,
   *Waschbär* 50,000 or 25,000. Ice works like water. The *Kamel*
   water joke does not extend its class.[^Q0085][^Q0362][^Q1320][^Q4976][^Q0385][^Q0623][^Q4936][^Q0398][^Q3439]
@@ -322,7 +295,7 @@ Even the variants with playful commodity aliases keep the per-unit
 figures. Compare the final arrangement where the lines shift by one.[^Q3144][^Q3309][^Q3483][^Q3708][^Q3825][^Q4132][^Q4471][^Q4788][^Q5252]
 
 **Reverse check, calculated.** Send 2,000 Eisen, 1,000 Stahl, 200
-Chemie and 100 VV4A. That takes 2,000 + 2,000 + 600 + 400 = 5,000.
+[Chemie](../resources/chemische-elemente.md) and 100 VV4A. That takes 2,000 + 2,000 + 600 + 400 = 5,000.
 After complete unloading the same Systrans can return 1,250 VV4A.
 If 200 Eisen remain, at most 1,200 fit. An accompanying Lurch could
 carry 700 Wasser, 200 Eis and 200 Energie out, then 1,000 Eis back.
@@ -330,19 +303,14 @@ Each leg uses 2,000 class 2 spaces. This assumes separate holds,
 no deductions for fuel and a successful pickup. No proof of pooling
 or automatic substitution between hulls.[^Q3250][^Q4957][^Q4976][^Q5041]
 
-**Founding check.** KISS-01 and INS-03A both list 10,000 and 1,000
+**Founding check.** [KISS-01](../ships/kiss-01.md) and [INS-03A](../ships/ins-03a.md) both list 10,000 and 1,000
 class spaces plus 150 and 500 passenger places respectively. Applying
 ordinary weights conditionally gives 500 water only, or 200 water
 after 200 ice and 200 energy. In reverse, 400 + 400 + 200 fills
 class 2. A new 5,000 water store could hold ten such water-only loads.
 No demonstrated arrival stock follows. See the [founding inventory](colony-ships.md).[^Q5085][^Q4934][^Q5207]
 
-The one-request *Settlers Delight* lists 5,000 **each**, 200 passenger
-places, 400 / 4000 speed and 5 / blank consumption. Its cost box
-(500 iron, 200 energy, 200 chemicals, 1h, other listed costs dashed)
-coexists with explicit prohibitions on player construction, lending
-and sale. This is a counterexample to assuming every hull can be
-[offered at a station](../mechanics/trade-orders.md).[^Q3736]
+The [Settlers Delight](../ships/settlers-delight.md) bill illustrates why a listed ship need not be available for construction or sale.
 
 ## Which ship can make the trip?
 
@@ -353,18 +321,9 @@ unit is printed there. *Verbrauch* is Chemie / Energie as printed.
 “absent” a missing field. Capacities use the card or explicit cargo
 examples. Dots in the German tables separate thousands.[^Q3422][^Q3638]
 
-| Schiff       | Klasse and capacity | Sol / Gal  | Verbrauch  | Can leave galaxy?        | Evidence                         |
-| ------------ | ------------------- | ---------- | ---------- | ------------------------ | -------------------------------- |
-| Systrans     | 1 · 5000            | 370 / 3900 | 10 / blank | no                       | [^Q3479][^Q4957]                 |
-| Gorgol 9     | 1 · 20.000          | 400 / 3000 | 10 / blank | yes                      | [^Q3435][^Q3472]                 |
-| Kamel Z-98   | 1 · 75.000          | 500 / 4500 | 20 / blank | yes                      | [^Q3439][^Q3482][^Q4723][^Q4968] |
-| Flughund     | 1 · 400.000         | 550 / 4700 | 50 / 90    | yes                      | [^Q3432][^Q3448][^Q4940]         |
-| Lurch        | 2 · 2.000           | 400 / 3900 | 10 / -     | no                       | [^Q4976]                         |
-| Eisbär       | 2 · 10.000          | 400 / 3000 | 15 / blank | yes                      | [^Q4936]                         |
-| Waschbär     | 2 · 50.000          | 500 / 4300 | absent     | unclear in short account | [^Q0398][^Q3422]                 |
-| Seepferdchen | 2 · 250.000         | 500 / 4500 | 60 / 110   | yes                      | [^Q2446][^Q2961]                 |
-| Crux         | Kolonisten · 500    | 400 / 3000 | absent     | no                       | [^Q1891][^Q3827][^Q4959]         |
-| Kolpor       | Kolonisten · 1.000  | 400 / 2800 | absent     | yes                      | [^Q1892][^Q3835]                 |
+- **Klasse 1** · [Systrans](../ships/systrans.md) · [Gorgol 9](../ships/gorgol-9.md) · [Kamel Z-98](../ships/kamel-z-98.md) · [Flughund](../ships/flughund.md)
+- **Klasse 2** · [Lurch](../ships/lurch.md) · [Eisbär](../ships/eisbaer.md) · [Waschbär](../ships/waschbaer.md) · [Seepferdchen](../ships/seepferdchen.md)
+- **Passengers** · [Crux](../ships/crux.md) · [Kolpor](../ships/kolpor.md)
 
 A positive Gal value permits calculating a time between systems.
 It does not grant exit from a galaxy. Zero entries elsewhere in
@@ -377,29 +336,14 @@ See [how speed becomes time](../mechanics/flight.md).[^Q0092][^Q0375][^Q3435][^Q
 
 ### Check construction independently
 
-These are the paired *Kosten* cells, with *Evolutionsstufe* and
+The construction sections preserve the paired *Kosten* cells, with *Evolutionsstufe* and
 *Werfttyp*. Older cards explicitly show *Tarnung* as *keine*.
 A later omission gives no new cloak measurement. Keep population in
 the last pair separate from passengers. A cost in Chemie or Energie
 is distinct from *Verbrauch* above.
 
-| Schiff       | Evolution / Werfttyp | Eisen / Eis    | Stahl / Wasser | VV4A / Energie  | Chemie / Credits | Dauer / Bevölkerung  | Source   |
-| ------------ | -------------------- | -------------- | -------------- | --------------- | ---------------- | -------------------- | -------- |
-| Systrans     | 1 / Kleine           | 10'000 / 5'000 | 1'000 / 0      | 0 / 500         | 500 / 0          | 3 h 00 min / 15      | [^Q1334] |
-| Systrans     | 1 / kleine           | - / -          | 1.000 / -      | - / 500         | 500 / -          | 3h / 15              | [^Q4957] |
-| Gorgol       | 3 / mittlere         | 0 / 0          | 2'300 / 0      | 0 / 2000        | 750 / 0          | 10 h 00 min / 5      | [^Q2434] |
-| Gorgol 9     | 2 / mittlere         | - / -          | 2.300 / -      | - / 2.000       | 750 / -          | 10h / 5              | [^Q3435] |
-| Kamel        | 4 / Grosse Orbitale  | 0 / 0          | 6'500 / 0      | 1'200 / 5000    | 3'550 / 0        | 12 h 00 min / 25     | [^Q2272] |
-| Kamel z-98   | 4 / große            | - / -          | 6.500 / -      | 1.200 / 5.000   | 3.550 / -        | 12h / 25             | [^Q4723] |
-| Flughund     | 7 / DN-Werften       | 85'000 / 0     | 50'000 / 0     | 15'000 / 50'000 | 30'000 / 0       | 1 Tag / 120          | [^Q2271] |
-| Flughund     | 7 / Dreadnought      | 85.000 / -     | 50.000 / -     | 15.000 / 50.000 | 30.000 / -       | 1d / 120             | [^Q3432] |
-| Lurch        | 1 / Kleine           | 0 / 50         | 1250 / 50      | 0 / 800         | 300 / 75         | 6 h 00 min / 15      | [^Q1320] |
-| Lurch        | 1 / kleine           | - / 50         | 1.250 / 50     | - / 800         | 300 / 75         | 6h / 15              | [^Q4976] |
-| Eisbär       | 2 / mittlere         | - / 100        | 2.500 / 100    | - / 1.250       | 1.250 / -        | 8h / 5               | [^Q4936] |
-| Seepferdchen | ??? / Dreadnougt     | 75000 / 1500   | 50000 / 1500   | 7500 / 75000    | 50000 / 0        | 1 d 00 h 00 min / 50 | [^Q2446] |
-| Seepferdchen | 7 / Dreadnought      | 75.000 / 1.500 | 50.000 / 1.500 | 7.500 / 75.000  | 50.000 / -       | 1d / 50              | [^Q2961] |
-| Crux         | 1 / Kleine           | 0 / 0          | 1200 / 100     | 0 / 750         | 500 / 50         | 6 h 00 min / 15      | [^Q1891] |
-| Kolpor       | 3 / mittlere         | 0 / 0          | 2000 / 0       | 0 / 2000        | 500 / 0          | 8 h 00 min / 5       | [^Q1892] |
+Compare the successive bills for [Systrans](../ships/systrans.md) · [Gorgol 9](../ships/gorgol-9.md) · [Kamel Z-98](../ships/kamel-z-98.md) · [Flughund](../ships/flughund.md) · [Lurch](../ships/lurch.md) · [Seepferdchen](../ships/seepferdchen.md).
+The surviving cards for [Eisbär](../ships/eisbaer.md) · [Crux](../ships/crux.md) · [Kolpor](../ships/kolpor.md) give a single bill here. The short Waschbär account leaves this comparison open.
 
 Compare [IW-03 construction data](../../icewars-ships.md) IDs 9, 10 and
 60. The XML agrees on 1,000 Systrans steel while [research sheet B1](../../icewars-ship-research.md)
@@ -437,11 +381,23 @@ None of these comparisons establishes a common ruleset.[^Q4957][^Q1891][^Q0398]
 
 **Referenced by**
 
+- [Crux](../ships/crux.md)
+- [Eisbär](../ships/eisbaer.md)
 - [Flight time, fuel and the last chance to turn back](../mechanics/flight.md)
+- [Flughund](../ships/flughund.md)
+- [Gorgol 9](../ships/gorgol-9.md)
+- [Kamel Z-98](../ships/kamel-z-98.md)
+- [Kolpor](../ships/kolpor.md)
+- [Lurch](../ships/lurch.md)
 - [Massdriver packages without a transport fleet](../buildings/massdriver.md)
 - [Raids and the empty return](../mechanics/raids.md)
 - [Raumschiffsdaten and ship roles](ship-roles.md)
+- [Rosa-Plüschhasen-Spezialschiff](../ships/rosa.md)
+- [Seepferdchen](../ships/seepferdchen.md)
+- [Settlers Delight](../ships/settlers-delight.md)
+- [Systrans](../ships/systrans.md)
 - [Unbekannte Flotten and blocked transports](../mechanics/blockades.md)
+- [Waschbär](../ships/waschbaer.md)
 - [What arrived with a colony ship?](colony-ships.md)
 - [What counted as a resource in IceWars?](resource-quantities.md)
 - [Who could see, stop or retrieve a shipment?](../mechanics/freight.md)
@@ -498,25 +454,16 @@ None of these comparisons establishes a common ruleset.[^Q4957][^Q1891][^Q0398]
 [^Q5085]: [Q5085](../sources.csv) Z6-10, Z24-28
 [^Q4934]: [Q4934](../sources.csv) Z6-10, Z20-23
 [^Q5207]: [Q5207](../sources.csv) Z25-32
-[^Q3736]: [Q3736](../sources.csv) Z2-20
 [^Q3422]: [Q3422](../sources.csv) Z1, Z7, Z9, Z11, Z14, Z18, Z23, Z26, Z38, Z49, Z56, Z60-63
 [^Q3638]: [Q3638](../sources.csv) Z1, Z7, Z9, Z11, Z14, Z18, Z23, Z26, Z38, Z49, Z56, Z60-63
-[^Q3479]: [Q3479](../sources.csv) Z2-20
 [^Q3435]: [Q3435](../sources.csv) Z2-21
-[^Q3472]: [Q3472](../sources.csv) Z2-21
-[^Q3482]: [Q3482](../sources.csv) Z2-22
 [^Q4723]: [Q4723](../sources.csv) Z2-20
 [^Q4968]: [Q4968](../sources.csv) Z2-20
 [^Q3432]: [Q3432](../sources.csv) Z2-21
-[^Q3448]: [Q3448](../sources.csv) Z2-21
 [^Q4940]: [Q4940](../sources.csv) Z2-21
 [^Q2446]: [Q2446](../sources.csv) Z2-19
 [^Q2961]: [Q2961](../sources.csv) Z2-22
-[^Q3827]: [Q3827](../sources.csv) Z2-21
-[^Q4959]: [Q4959](../sources.csv) Z2-21
-[^Q3835]: [Q3835](../sources.csv) Z2-20
 [^Q0092]: [Q0092](../sources.csv) Z1-5
-[^Q2271]: [Q2271](../sources.csv) Z2-15
 [^Q1843]: [Q1843](../sources.csv) Z1-18, L58-63
 [^Q2269]: [Q2269](../sources.csv) Z1-25
 [^Q2291]: [Q2291](../sources.csv) Z1-25

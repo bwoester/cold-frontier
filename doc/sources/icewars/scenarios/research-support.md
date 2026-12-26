@@ -211,7 +211,7 @@ routes. Narrow roles can skip research but losing one supplier can
 stall production. Needs change over the round. A *Monarch* can
 supply Credits, while a *Zeusokrat* uses democracy, raids and
 few or no suppliers to reach advanced ships despite a yard limit
-per account. The *Demokratie* authors discuss both solo and fleet
+per account. The *[Demokratie](../governments/demokratie.md)* authors discuss both solo and fleet
 use, suggesting less aid for similar technology but costlier ships
 than under communism. They report reservations in specialized
 alliances without a membership ban. None measures time to an unlock
@@ -237,7 +237,7 @@ member. Compare four independent advantages or constraints.[^Q3455][^Q5103]
 3. **Sites.** The first guide advises sharing *Geoscanns*, looking in
    later accessible Chaos galaxies and watching for vacancies after
    account deletion. It cautions about security. Revision 11193
-   mentions *Techteams*. In the September 2009 edit the author
+   mentions *[Techteams](../buildings/techteams.md)*. In the September 2009 edit the author
    reports that from round 9 planets left uncolonized for some time
    are rerolled. The older advice remains underneath. Neither the
    interval, attributes redrawn nor fate of prior scans is specified.[^Q2545][^Q3243][^Q3266][^Q3327][^Q3465][^Q5121]
@@ -247,7 +247,7 @@ member. Compare four independent advantages or constraints.[^Q3455][^Q5103]
    KISS and another with the first INS. A dispatch message signals
    availability. After colonization, build the facility for immediate
    effect. The building overview shows use. The Geoscan previews
-   final values. Improve **one** of Eisen, Chemie or Eis. Abandonment
+   final values. Improve **one** of [Eisen](../resources/eisen.md), [Chemie](../resources/chemische-elemente.md) or [Eis](../resources/eis.md). Abandonment
    removes the improvement. The two readings agree, including the
    warning that the very best combinations still invite competition.
    Reuse after abandonment and whether the changed value affects
@@ -260,19 +260,19 @@ member. Compare four independent advantages or constraints.[^Q3455][^Q5103]
 only describes lowering the maximum by resource deliveries. It
 provides no connection to the tariffs or requirements below.[^Q4103]
 
-**Passage.** Both *Raumstation* layouts associate stations with
-Stargate billing. *Stargate* explicitly names a Credit charge and
+**Passage.** Both *[Raumstation](../buildings/raumstation.md)* layouts associate stations with
+[Stargate](../features/stargate.md) billing. *Stargate* explicitly names a Credit charge and
 a station at each gate. No research credit follows from passage.[^Q4211][^Q4302][^Q2962]
 
 **Ships.** *Sirius Corp* is described as an NPC with an evolving
 selection. Stations sell new, sometimes dated designs and broker
-used ships for a fee. *Kleine Kommunikationsanlage* is needed
+used ships for a fee. *[Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)* is needed
 for contact. *Schiffskauf* refers to visibility, Credits and
 even water. *Schiffhandel* specifies level one or higher within
 50 Sols and an extra 5% on purchase. Visibility and distance
 need not be identical checks.[^Q4068][^Q4231][^Q4211][^Q1042][^Q4276][^Q3859][^Q4312]
 
-The *Niederlassung der Sirius Corp* accounts allow setting one's
+The *[Niederlassung der Sirius Corp](../buildings/sirius.md)* accounts allow setting one's
 own sale price. Later versions warn about price gouging without
 giving a sanction, extend purchasing to all stations and report
 proceeds going to the home planet regardless of origin.

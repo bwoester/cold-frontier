@@ -139,6 +139,7 @@ confirmation for XII follows.[^Q3676][^Q3668][^Q3661][^Q3722][^Q4413][^Q5226]
 
 **Referenced by**
 
+- [Flight time, fuel and the last chance to turn back](../mechanics/flight.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
 - [Manta and the limits of a fighter comparison](manta.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)

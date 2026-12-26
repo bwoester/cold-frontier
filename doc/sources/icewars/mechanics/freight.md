@@ -285,7 +285,7 @@ each event. The sequence leaves the actual commitment time open. For payments an
 Compare [orders, permissions and reports](fleet-control.md) and
 [stationed fleets at a new host](stationing.md).
 
-- *Kleine Kommunikationsanlage* 1 shows friendly arrivals on that
+- *[Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)* 1 shows friendly arrivals on that
   planet, including transports, handovers and stationing. Later lists
   say *Stationieren&Verteidigen*. Level 2 reveals what **foreign**
   transports carry. It is also the smaller building that permits station
@@ -293,7 +293,7 @@ Compare [orders, permissions and reports](fleet-control.md) and
   checked. Whether that bypasses level 2 is unresolved. A confirmation
   screen before sending or a shortcut for 5,000 units establishes
   neither partner acceptance nor space for that load.[^Q2866][^Q2387][^Q2953]
-- *Flottenkontrollzentrum* 1 unlocks own pickup. Level 2 adds foreign
+- *[Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)* 1 unlocks own pickup. Level 2 adds foreign
   pickup with a small communications building **there** and confirmation
   by that world's ruler via *Hauptseite*. The brief trade guide gives
   the partner's conditions. The building article supplies the ordering
@@ -330,14 +330,14 @@ Keep freighters ready for the remainder at dismantling.[^Q0041][^Q0224]
 Applying the later weights to that suggested supply, 5,000 each of
 iron, steel and chemicals plus 1,000 VV4A require 5,000 + 10,000 +
 15,000 + 4,000 = **34,000** class 1 spaces. The 5,000 energy require
-**5,000** class 2. That would take at least seven Systrans and three
-Lurch if those are the only ships used for one departure, leaving
+**5,000** class 2. That would take at least seven [Systrans](../ships/systrans.md) and three
+[Lurch](../ships/lurch.md) if those are the only ships used for one departure, leaving
 1,000 spaces in each class before fuel. Ice sites and extra storage
 may require more. This checks compatibility across sources without
 assuming the same round.[^Q0041][^Q3250]
 
 Later accounts distinguish pickup from starting a fleet **at the
-base**, for instance without a control centre. Keep Chemie there for
+base**, for instance without a control centre. Keep [Chemie](../resources/chemische-elemente.md) there for
 departure. The guide treats a chemical base as self-supplying. It
 also requires enough fuel to withdraw the mining fleet after
 dismantling. A full base store can still waste new output while the
@@ -354,7 +354,7 @@ passage from Z77 to Z78.[^Q5226][^Q4894][^Q5204][^Q1054]
 ## Seven attempts to break the chain
 
 These thought experiments test the limits of the accounts. Unless varied below,
-take one *Lurch* with one Wasser occupying two slots, no
+take one *Lurch* with one [Wasser](../resources/wasser.md) occupying two slots, no
 additional passengers, no price, direct travel and sufficient fuel.
 Count the load only once, whether held, delivered, returned or lost.
 Track the hull even when its hold empties. Assume no purchase fee,

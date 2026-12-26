@@ -38,28 +38,10 @@ sources:
   - id: Q5226
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0376
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0641
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q1803
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3663
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3702
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3422
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0113
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0388
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q1953
@@ -179,7 +161,7 @@ sources:
 ---
 # Schiffsbauschleife and the last ship in a batch
 
-**Three Sheep, two yards.** The author reports that both yards stay
+**Three [Sheep](../ships/sheep.md), two yards.** The author reports that both yards stay
 occupied for **1 h 14 min 24 s**. All three ships become available
 together. The last ship's time is explicitly divided between the yards.
 That detail gives stronger evidence for shared work than the common
@@ -199,23 +181,8 @@ the date of a later capture confirms the timing in Runde XII
 
 ## Which figures belong together?
 
-- **Sheep** is the first fighter in these accounts. The early advice
-  gives 48 minutes, recommends it against Atombomber and suggests
-  waiting for Shark before producing many. Revision 8625 warns of
-  stale data and lists Evo 3 and no cloak. Revision 10638 lists Evo 2.
-  Both give a small yard, 48 minutes, one person, 100 Eisen, 400 Stahl,
-  50 VV4A, 450 Chemie and 600 Energie. Explicit zeroes for Eis, Wasser
-  and Credits become dashes. The later Chemie **use** of seven is a
-  separate row. Its Sol speed 350 matches the speed list, which gives
-  zero for Gal where the individual page shows a dash. See
-  [carrier restrictions](../mechanics/ship-orders.md#could-the-ships-leave).[^Q0376][^Q0641][^Q1803][^Q3663][^Q3702][^Q3422]
-- **Slayer** is described as slow and fuel-hungry, able to attack
-  defences and take a hit or two. The early prose gives no build
-  duration. The May 2006 table actually prints *KZerstörer*, Evo 1,
-  small yard, no cloak, five hours, 35 people, 2,000 Stahl,
-  2,000 Energie and 900 Chemie. The other resource entries are zero.
-  The speed list gives 300 Sol and 3,000 Gal. Neither the class spelling
-  nor the combat appraisal establishes any special scheduling rule.[^Q0113][^Q0388][^Q1953][^Q3422]
+- Use the unmodified Sheep duration in the queue calculation. Its build bill is separate from propulsion.
+- Contrast the longer [Slayer](../ships/slayer.md) order. Its class spelling supplies no special queue rule.
 
 ### Price and time by position
 
@@ -223,7 +190,7 @@ The queue account says to pay the whole order in advance. Its
 examples increase **both** cost and time at sequential position
 *n* by 0.1 × (*n* − 1) of the base. Probes and population use are
 excepted. In the calculations below one price unit represents the base cost
-of a material subject to the surcharge. Using 400 Stahl illustrates
+of a material subject to the surcharge. Using 400 [Stahl](../resources/stahl.md) illustrates
 the debit with a later table value. No corresponding January 2005
 invoice is available.[^Q0607][^Q1803][^Q3663]
 
@@ -274,11 +241,11 @@ Whether the second order can be entered immediately, can join an
 occupied yard or gains another yard later is unresolved.[^Q0607][^Q1953]
 
 **A counterexample to a universal four-hour maximum.** Slayer's later
-five hours already exceed it. *Big Daddy* compares its 20 hours
+five hours already exceed it. *[Big Daddy](../ships/big-daddy.md)* compares its 20 hours
 in a large yard with four Slayer, even in a February 2005 edit.
 Four independent five-hour builds would fit that comparison.
 Four penalized positions would take 23 hours and exceed the cap.
-*Terraformer Alpha* also names five hours in a small yard. A single
+*[Terraformer Alpha](../ships/terraformer-alpha.md)* also names five hours in a small yard. A single
 long build might bypass the queue limit, only the waiting portion
 might count, or the authors might be describing different rules.
 The numbers do not select a policy.[^Q0378][^Q0619][^Q1741][^Q2958][^Q3758][^Q4404][^Q1953][^Q0271][^Q4306][^Q0607]
@@ -294,7 +261,7 @@ open whether players could reserve two first positions in advance.[^Q0607][^Q366
 
 ## What changed with Genetik?
 
-- The first explicit *Schifflebauen The Next Gen* here gives
+- The first explicit *[Schifflebauen The Next Gen](../genetics/schifflebauen-the-next-gen.md)* here gives
   **+1.5 hours**. *Quick and Dirty* gives **75% off the penalty**.
   The latter persists. Versions 4.3–4.5 initially promise longer
   shifts without giving the full later ladder.[^Q0691][^Q1045][^Q1125][^Q1333][^Q1490][^Q1602]
@@ -303,7 +270,7 @@ open whether players could reserve two first positions in advance.[^Q0607][^Q366
   8768 and 9170. This brackets an edit, with no server change date.[^Q1951][^Q1955][^Q2236][^Q2289][^Q2580]
 - The [later prerequisite chain](../analyses/genetic-unlocks.md#chains-crossing-into-genetik-v2)
   lists +2, +3, +4, +4, +5 and +6 hours. The last three belong to
-  *Genetik V2*. The italic prerequisites distinguish earlier purchases
+  *[Genetik V2](../research/genetik-v2.md)*. The italic prerequisites distinguish earlier purchases
   from new options. Summing all six gives 24 extra hours **if**
   cumulative. No observed cap supports simply adding this to the
   January 2005 four hours. The May 2013 edit postdates XII.[^Q2611][^Q2702][^Q2728][^Q3343][^Q4123][^Q4794][^Q4799][^Q4868][^Q5179]
@@ -322,12 +289,12 @@ and from [variable price and duration options](../mechanics/genetics.md). No
 repricing or rescheduling of an existing order is established.[^Q0607][^Q3663][^Q0691][^Q5179][^Q2475][^Q5252]
 
 **Try probes.** A raid guide suggests one or more small yards.
-*Sonde X11* lists six minutes and zero population in one table,
+*[Sonde X11](../ships/sonde-x11.md)* lists six minutes and zero population in one table,
 a dash in another. Forty sequential units would reach exactly four
 hours if exempt from time penalties. The queue account does not
-say whether probes count towards the cap. *Terminus Sonde* lists
-12 minutes and one person. *Sonde X13* lists 15 minutes and
-explicitly needs neither Eis nor people. An exemption from a
+say whether probes count towards the cap. *[Terminus Sonde](../ships/terminus-sonde.md)* lists
+12 minutes and one person. *[Sonde X13](../ships/sonde-x13.md)* lists 15 minutes and
+explicitly needs neither [Eis](../resources/eis.md) nor people. An exemption from a
 surcharge does not make all probes crewless. The latter account
 also qualifies the broad claim that ships need unemployed recruits.
 The game might still check for available recruits before accepting
@@ -342,6 +309,8 @@ an order. No empty-population test is recorded.[^Q5181][^Q1789][^Q4945][^Q4414][
 - [Chemische Kriegsführung and recovery of orbital yards](orbital-recovery.md)
 - [From a ship order to first use](../mechanics/ship-orders.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
+- [Sheep](../ships/sheep.md)
+- [Slayer](../ships/slayer.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
 <!-- /icewars:links -->
@@ -358,14 +327,8 @@ an order. No empty-population test is recorded.[^Q5181][^Q1789][^Q4945][^Q4414][
 [^Q4649]: [Q4649](../sources.csv) Z3-4, Z11
 [^Q4921]: [Q4921](../sources.csv) Z5-8, Z15
 [^Q5226]: [Q5226](../sources.csv) Z5-8, Z15
-[^Q0376]: [Q0376](../sources.csv) Z1-2
-[^Q0641]: [Q0641](../sources.csv) Z1-2
 [^Q1803]: [Q1803](../sources.csv) Z3-6, Z10-18
 [^Q3663]: [Q3663](../sources.csv) Z3-8, Z10-19, L146
-[^Q3702]: [Q3702](../sources.csv) Z3-8, Z10-19, L151
-[^Q3422]: [Q3422](../sources.csv) Z1, Z40, Z44
-[^Q0113]: [Q0113](../sources.csv) Z1-4
-[^Q0388]: [Q0388](../sources.csv) Z1-4
 [^Q1953]: [Q1953](../sources.csv) Z2-18, L44-45, L95
 [^Q5067]: [Q5067](../sources.csv) Z6-8
 [^Q0378]: [Q0378](../sources.csv) Z1-7

@@ -284,7 +284,7 @@ V2 cannot date its rules to XII either.[^Q3188][^Q3204][^Q3525][^Q4679][^Q4849][
 **A separate lead.** *Krieg der Ressourcen* describes raiding
 *Bierflaschen* to raise the raider's resource production and lower
 the opponent's. The guide itself doubts whether a dedicated account
-exists. A bottle in *Ureinwohner* is no independent confirmation.
+exists. A bottle in *[Ureinwohner](../features/ureinwohner.md)* is no independent confirmation.
 Whether this variant operated, the affected resources, scale, duration,
 stacking and reversal at peace are unknown. Keep it separate from
 ordinary [loot](raids.md) and from the V2 and V3 option lists.[^Q3188][^Q5166][^Q0513][^Q4946][^Q4930]

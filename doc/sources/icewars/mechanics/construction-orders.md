@@ -179,7 +179,7 @@ Compare [updates on other planets](storage.md#why-even-a-scan-matters).[^Q4881][
 
 ## One night, two orders
 
-In the *Kleines Stahlwerk* and *Design Eiscrusher der Sirius Corp* example
+In the *[Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)* and *[Design Eiscrusher der Sirius Corp](../buildings/design-eiscrusher.md)* example
 A has 180 minutes left and ends at 14:00. B takes 240 × 1.10 = **264 minutes**
 of its own. The second countdown is **444 minutes**, including A, so B
 ends at 18:24. The production list gives the same base durations.[^Q4113]
@@ -232,7 +232,7 @@ the overview under *Wirtschaft*. *Gebäudeanzeige* can hide entries locally
 or across planets. A profile can hide capped buildings or flag unused
 queue space. A missing link alone proves no lost unlock.[^Q0089][^Q0321][^Q3224][^Q3444][^Q4266][^Q4978][^Q0090][^Q0293][^Q2866]
 
-*Bürokratischer Verwaltungskomplex* lets players order from one page on
+*[Bürokratischer Verwaltungskomplex](../buildings/verwaltung.md)* lets players order from one page on
 all planets simultaneously. Partial failure, shared funds and processing
 order are unspecified. Sitter permissions distinguish starting and cancelling.
 An initially unexplained demolition permission is later called inert.
@@ -277,8 +277,9 @@ withdraws the right to start buildings. Separate three questions.
 - [Baufreiminuten](construction-minutes.md)
 - [Bevölkerung, housing and crews](population.md)
 - [Building prerequisites, unlocks and limits](building-unlocks.md)
-- [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
+- [Bürokratischer Verwaltungskomplex](../buildings/verwaltung.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
+- [Imperiale Hilfsgüter](../resources/hilfsgueter.md)
 - [Lager and the last free slot](storage.md)
 - [Recycling after destruction](recycling.md)
 

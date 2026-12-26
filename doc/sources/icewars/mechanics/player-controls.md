@@ -75,7 +75,7 @@ confirmation.[^Q0008][^Q0094][^Q0320][^Q1988][^Q2410][^Q2866][^Q3725]
    are unspecified. Check [who could bind the account](trade-orders.md#who-could-bind-the-account)
    before inferring protection from a raid or a production cost.[^Q0008][^Q1988][^Q2866]
 2. **Spend the last minute.** With automatic deactivation selected,
-   a building order exhausting *Baufreiminuten* switches off their
+   a building order exhausting *[Baufreiminuten](../resources/baufreiminuten-balance.md)* switches off their
    use. New credit can then accumulate without being spent by
    accident. Changing the switch can be a [delegated action](sitters.md#which-rights-could-change-independently).
    A red warning about room in the queue is a separate option in the

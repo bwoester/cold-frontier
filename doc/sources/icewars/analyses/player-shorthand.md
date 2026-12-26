@@ -135,7 +135,7 @@ storage rules.[^Q2372][^Q2686]
 
 The *HP* destination illustrates why the version matters. The first
 capture on 24 April 2007 identifies the first planet, shown at
-login. A colony can take its place through *Hauptquartier*. The
+login. A colony can take its place through *[Hauptquartier](../buildings/hauptquartier.md)*. The
 building article adds a research condition. The *HP* edit of
 19 November 2007 adds *Hasenpriester*, but its first surviving
 capture is 31 December. The glossary already names both in the
@@ -157,11 +157,9 @@ over someone else's fleet.[^Q2686][^Q1131][^Q3147]
 Suppose a player attributes an idle *fkw* to a water shortage.
 Which building could they mean?
 
-- **December 2007 edit.** Both *fkw* and *fusi* mean *Kraftwerk
-  (Fusionsreaktor)*. Its own entry names chemical elements as fuel.[^Q2686][^Q4007]
+- **December 2007 edit.** Both *fkw* and *fusi* mean *[Kraftwerk (Fusionsreaktor)](../buildings/kraftwerk-fusionsreaktor.md)*. Its own entry names [chemical elements](../resources/chemische-elemente.md) as fuel.[^Q2686][^Q4007]
 - **December 2008 and May 2009 edits.** *fkw* now means
-  *Fernwärmekraftwerk*, which uses water. *fkwk* means *Kraftwerk
-  (Fernwärmekomplex)*, which needs both water and chemicals. Fusion
+  *[Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md)*, which uses water. *fkwk* means *[Kraftwerk (Fernwärmekomplex)](../buildings/kraftwerk-fernwaermekomplex.md)*, which needs both water and chemicals. Fusion
   is now *fukw* or *fusi*.[^Q3656][^Q3870][^Q3954][^Q3998]
 - **August 2010 edit.** Both the May 2011 and November 2013 captures
   retain these three distinctions. They share revision 11829. The
@@ -171,24 +169,24 @@ Which building could they mean?
 district heating plant of fuel. To explain a loss at the fusion plant
 we would need another link. All three have separate rows in the same
 [production table](../mechanics/power-generation.md#which-inputs-can-change-another-production-line).
-Only the complex lists an *instabiler Kern* as a [site requirement](../mechanics/power-generation.md#which-plant-can-run-here).
+Only the complex lists an *[instabiler Kern](../features/instabiler-kern.md)* as a [site requirement](../mechanics/power-generation.md#which-plant-can-run-here).
 The change in shorthand tells us neither when a plant became available
 nor how quickly it would [restart](../mechanics/shortages.md).[^Q4113][^Q4214]
 
 ### When does spelling change the answer?
 
 - **One letter, different function.** The later glossary calls
-  *Icecrusher V3a* both *ic(3)a* and *z8*. Its entry points to
+  *[Icecrusher V3a](../buildings/icecrusher-v3a.md)* both *ic(3)a* and *z8*. Its entry points to
   [satisfaction](../mechanics/strikes.md#what-did-the-centre-unlock). *ic(3)b*
-  names *Icecrusher V3b*, whose [ice yield](../mechanics/ice-extraction.md#what-is-the-rate-measured-against)
+  names *[Icecrusher V3b](../buildings/icecrusher-v3b.md)*, whose [ice yield](../mechanics/ice-extraction.md#what-is-the-rate-measured-against)
   depends on density. A report of an Icecrusher alone cannot identify
   a source of ice.[^Q3656][^Q3870][^Q4196][^Q5052][^Q3979][^Q3966]
 - **One letter, different lookup.** At *grvw* the May 2009 capture
   offers to edit *Großes VV4a-Walzwerk*. The June capture links to
-  *Großes VV4A-Walzwerk*. Its first surviving capture on 20 June
+  *[Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md)*. Its first surviving capture on 20 June
   postdates both glossary captures, though the mill entry was edited
   in February 2008. It agrees with the [large mill row](../mechanics/conversion.md#three-chains-and-two-water-bills)
-  on 160 Stahl and 80 Energie per hour for 80 VV4A. The spelling
+  on 160 [Stahl](../resources/stahl.md) and 80 [Energie](../resources/energie.md) per hour for 80 VV4A. The spelling
   change supplies no second recipe.[^Q3656][^Q3870][^Q3994][^Q4113]
 
 ## Was the planet defended?
@@ -219,7 +217,7 @@ defending a planet. Those claims require different evidence.[^Q2686]
 - **Message or context.** *IGM* can mean an in-game message, but it can
   also qualify a name as the one used in play. The letters alone do
   not establish that anyone sent or received a message.[^Q2686]
-- **Route or destination.** *SG* can refer to *Stargate* or
+- **Route or destination.** *SG* can refer to *[Stargate](../features/stargate.md)* or
   *Sondergalaxie*. The route account charges Credits and excludes
   probes even among ships capable of intersystem travel. It warns
   that its coordinate list is stale. The galaxy article discusses
@@ -230,7 +228,7 @@ defending a planet. Those claims require different evidence.[^Q2686]
   the master permits all buildings and the choices exclude each other.
   A separate option removes queue penalties. Check [the actual choice](../mechanics/construction-minutes.md#how-the-two-ikea-choices-changed)
   before estimating a finish time.[^Q2686][^Q2611]
-- **Name or quantity.** The glossary identifies X12 as a carrier.
+- **Name or quantity.** The glossary identifies [X12](../ships/x12.md) as a carrier.
   Its card distinguishes embarked fighters or bombers from probes.
   Similarly the entry for *W4A* points to *VV4A*. Alternate spellings
   alone give no new resource. The glossary distinguishes research

@@ -88,15 +88,15 @@ describes all four effects without specifying a general order of calculation.[^Q
 
 ## What did a Bauarbeitersiedlung buy?
 
-The *Bauarbeitersiedlung aus Containern und einem Plumsklo* account
+The *[Bauarbeitersiedlung aus Containern und einem Plumsklo](../buildings/bauarbeitersiedlung.md)* account
 (revision 6995, edited April 2006) grants its effects once built.
 One active plus **two waiting** replaces one plus one. It waives both
 price and time penalties. The settlement itself costs resources and time.
-Researching **Race Into Space** ends the advantages. The two layouts
+Researching **[Race Into Space](../research/race.md)** ends the advantages. The two layouts
 repeat one revision.[^Q1421][^Q3728]
 
 The *Plumpsklo* spelling (11782, edited March 2010) instead names
-**Staatsform** research. Choosing a particular government is a separate
+**[Staatsform](../research/staatsform.md)** research. Choosing a particular government is a separate
 question. The example uses two *Kleine Eisenminen*. Before the camp,
 180 + 198 = 378 minutes and no space remains. Afterwards, 180 + 180 = 360
 and a third order would fit. The author excludes resource prices from
@@ -117,18 +117,18 @@ date a rules change.[^Q1421][^Q5119]
 four in 9283 and 10799. Each number includes the job in progress.
 The separately edited *Genetik* lists complicate that history.[^Q1022][^Q2470][^Q2509][^Q5225]
 
-- *Meister der Peitschen* removes both surcharges. *Ich will mehr Zeit*
-  adds a place. A second increment, *Ich will noch mehr Zeit*, already
+- *[Meister der Peitschen](../genetics/meister-der-peitschen.md)* removes both surcharges. *[Ich will mehr Zeit](../genetics/ich-will-mehr-zeit.md)*
+  adds a place. A second increment, *[Ich will noch mehr Zeit](../genetics/mehr.md)*, already
   appears in the October 2005 genetics text. Later wording explicitly
   requires the first increment.[^Q0091][^Q1045][^Q1125][^Q1951]
 - In 9669 and 10904 the italic prerequisite labels and nested lists
   put *Meister der Peitschen* (4 points) **before** the first increase
   (5). They repeat that dependency for the second (6) and third
-  (*Und noch viel mehr Zeit*, 7). The marked rows repeat prerequisites,
+  (*[Und noch viel mehr Zeit](../genetics/noch-mehr.md)*, 7). The marked rows repeat prerequisites,
   not additional purchases.[^Q2611][^Q3343]
 - In 11868 and 12916 the first increase stands alone. The higher options
   retain the earlier place requirements without listing the waiver.
-  The first sits under *Human Gnome Projekt*, the others under *Genetik*.
+  The first sits under *[Human Gnome Projekt](../research/human-gnome-projekt.md)*, the others under *Genetik*.
   This makes an enlarged queue **with** penalties a live question.
   A waiver and an extension need separate evidence.[^Q4123][^Q4868][^Q5179]
 
@@ -144,15 +144,15 @@ accounts or editions.[^Q5225][^Q2611][^Q3343][^Q5179]
 
 **Genetics.** The [12916 price table](../mechanics/genetics.md#buying-from-neutral) puts percentages and point prices in the
 same cells. Flattened lines can pair a price with the following percentage
-by mistake. *Bau auf Bau auf Bau auf Bau auf* ranges from +10% to −10%
-duration. The −10% option costs 10 points. *Ich steh auf billig* ranges
+by mistake. *[Bau auf Bau auf Bau auf Bau auf](../genetics/bau-auf-bau-auf-bau-auf-bau-auf.md)* ranges from +10% to −10%
+duration. The −10% option costs 10 points. *[Ich steh auf billig](../genetics/ich-steh-auf-billig.md)* ranges
 from +25% to −50% cost. The −10% option costs 4 points and −50% costs 20.
 The text gives a 168-hour change interval for variable options and
-*Änderfix* shortens it to 24 hours. How a change reaches outstanding
-orders remains unknown. *Der Einmauerer* separately halves both cost
+*[Änderfix](../genetics/aenderfix.md)* shortens it to 24 hours. How a change reaches outstanding
+orders remains unknown. *[Der Einmauerer](../genetics/der-einmauerer.md)* separately halves both cost
 and duration for bunkers and stores.[^Q5179]
 
-**Government.** The early *Demokratie* entry lists a research bonus.
+**Government.** The early *[Demokratie](../governments/demokratie.md)* entry lists a research bonus.
 Later *Staatsform* versions also give research buildings −10% duration
 and −15% cost, alongside +15% research. A 10% shorter job would take
 0.9 times the duration. A 10% faster worker would take 1/1.1 times as
@@ -179,13 +179,14 @@ Neither is a measured acceleration of a paid building order.[^Q5171][^Q3103]
 
 **Referenced by**
 
+- [Bauarbeitersiedlung aus Containern und einem Plumpsklo](../buildings/bauarbeitersiedlung.md)
 - [Bauen and the Bauschleife](../mechanics/construction-orders.md)
 - [Baufreiminuten](../mechanics/construction-minutes.md)
-- [Bevölkerung, housing and crews](../mechanics/population.md)
 - [Building prerequisites, unlocks and limits](../mechanics/building-unlocks.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
-- [Permanent Genetik choices and one-time grants](genetic-unlocks.md)
+- [Race Into Space](../research/race.md)
 - [Staatsform and the limits of specialisation](../mechanics/government.md)
+- [Staatsform research](../research/staatsform.md)
 
 <!-- /icewars:links -->
 

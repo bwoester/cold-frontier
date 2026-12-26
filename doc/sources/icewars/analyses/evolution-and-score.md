@@ -86,7 +86,7 @@ confirms the same seven labels there, 0 through 5 and then 7.
 The story about questions annoying HSINC is community lore.
 *Chronik Alpha 0.1337* places the release of 7 in the last third,
 while *Chronik 0.696* says the stage was available from the outset
-and connects it to Crawler and Gatling in combat. Availability of a
+and connects it to [Crawler](../ships/crawler.md) and Gatling in combat. Availability of a
 stage does not grant every player its technologies.[^Q2673][^Q2749][^Q3834][^Q4332][^Q2741][^Q2750][^Q3419][^Q4397][^Q3103][^Q5169][^Q3147]
 
 Even strategic advice changes. *Robotermining* associates waiting
