@@ -96,7 +96,7 @@ which customer gets the last unit.
 
 *Ressourcen* specifies one unit per 50 **Arbeiter**, water for some
 construction and upkeep, and gradual deaths when underproduction empties
-the store. *Bevölkerung* uses 50 **Leute** instead. Neither passage
+the store. *[Bevölkerung](../resources/bev.md)* uses 50 **Leute** instead. Neither passage
 settles rounding or the interval. The latter says insufficient supply
 halts growth and water “im Minus” kills until the remainder can be
 supplied. This could mean an uncovered deficit. It could also imply
@@ -127,7 +127,7 @@ Compare the [strike tiers and damage reports](strikes.md).
 
 ## Can production keep the colony alive?
 
-Housing itself can draw energy. *Kraftwerk (Atom)* and district heating
+Housing itself can draw energy. *[Kraftwerk (Atom)](../buildings/kraftwerk-atom.md)* and district heating
 compete for water in a colony that also needs power to melt ice.
 A feedback path through housing, labour and water is plausible. Eviction
 on power loss and priority for either households or generators are
@@ -138,7 +138,7 @@ from a [natural source](conversion.md#water-without-ice). Record the
 industrial debit, household issue, first mood change, growth, deaths
 and staffed buildings separately. The special water sources can show
 output before the [centre is ready](colonisation.md#the-first-water-boundary). Conversely, two *Kolonisation*
-accounts say deductions wait during construction of the Kolozentrale,
+accounts say deductions wait during construction of the [Kolozentrale](../buildings/koloniezentrale.md),
 explicitly giving the player time to address water shortages.[^Q4449][^Q4455][^Q0189][^Q3333]
 
 A settlement guide advises regular water or ice imports for an ice-poor
@@ -161,6 +161,7 @@ satisfaction, jobs or population on delivery is unspecified.[^Q1017][^Q3556][^Q3
 - [Kolonisation from dispatch to resettlement](colonisation.md)
 - [Produktionsübersicht and Fallen](production-display.md)
 - [Umwandlung from input to output](conversion.md)
+- [Wasser](../resources/wasser.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 - [Zufriedenheit, Streik and Aufstände](strikes.md)
 

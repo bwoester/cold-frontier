@@ -126,7 +126,7 @@ structures preserve revision 10826.[^Q3763][^Q3774][^Q4971]
 ## What does one slot buy?
 
 The general article gives each player two deployed *Kampfbasen* plus
-one per level of *Kampfbasenverwaltung*. Both revisions give the
+one per level of *[Kampfbasenverwaltung](../buildings/kampfbasenverwaltung.md)*. Both revisions give the
 numbers. The administration article's *Klartext* confirms only that
 the limit rises. Its four structures preserve one reading. Pudding's
 story about keeping distant crews occupied with games and films
@@ -150,10 +150,10 @@ shows the moment of admission or release.[^Q0093][^Q4971][^Q0630]
 
 ## What could the players see and hold?
 
-- **Owner.** The 2004 *Kampfbasis Alpha* sends a ship to an empty
+- **Owner.** The 2004 *[Kampfbasis Alpha](../ships/kampfbasis-alpha.md)* sends a ship to an empty
   planet with *Basis aufbauen*. The later *Kampfbasis aufbauen*
   account includes a free planet or other object, explicitly
-  *Nichts* and *Elektrosturm*. The owner gets the planet selector,
+  *Nichts* and *[Elektrosturm](../features/elektrosturm.md)*. The owner gets the planet selector,
   home page and map. The optional construction overview can hide
   bases. The map key uses blue for own combat bases, red for colonies
   and green for resource bases. This gives no universal sight to
@@ -189,7 +189,7 @@ A reservation for future colonisation may therefore leave a gap
 for rivals. One cannot dispatch a colonising mission from the combat
 base itself. Even the warning about inability to occupy a world in
 the early terraforming account belongs to the context of using a
-*Terraformer Alpha*. A later account expressly excludes both kinds
+*[Terraformer Alpha](../ships/terraformer-alpha.md)*. A later account expressly excludes both kinds
 of occupied site from that work. See [site changes](terraforming.md#could-someone-else-take-an-improved-site)
 and [colony prerequisites](colonisation.md).[^Q0057][^Q0564][^Q5207][^Q0182][^Q1006][^Q4971]
 
@@ -233,10 +233,11 @@ before inferring loss, free space or a successful return.[^Q4620][^Q2886][^Q3763
 
 **Referenced by**
 
+- [Asteroid](../planet-types/asteroid.md)
 - [From orbital delivery to the first fuelled departure](../scenarios/base-transfer.md)
+- [Kampfbasenverwaltung](../buildings/kampfbasenverwaltung.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
-- [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Stationieren, defence and getting home](stationing.md)
 
 <!-- /icewars:links -->

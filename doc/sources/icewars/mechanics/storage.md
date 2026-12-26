@@ -89,7 +89,7 @@ sources:
 ---
 # Lager and the last free slot
 
-**What stopped?** In *Lager* the author says that no further extraction is
+**What stopped?** In [Lager](../buildings/lager.md) the author says that no further extraction is
 possible once the store is full, even though the rate stays on screen.
 The sentence in revision 8819 belongs to the general storage paragraph
 (edited 12 April 2007, captured 23 April, HTML line 58). It names no
@@ -99,8 +99,8 @@ remote base. Reading it as ordinary colony advice fits the separate
 *Fallen* also warns that the display can show potential production.
 Its full-store wording closely follows *Lager*. Treat this as a parallel
 warning, possibly copied. The same list mentions misleading research and
-conversion displays without power. The early version names Stahl and VV4A,
-the later one adds Wasser.[^Q0060][^Q3114] *Produktionsübersicht* separates
+conversion displays without power. The early version names [Stahl](../resources/stahl.md) and VV4A,
+the later one adds [Wasser](../resources/wasser.md).[^Q0060][^Q3114] *Produktionsübersicht* separates
 income from upkeep, conversion and resident expenses. A displayed positive
 income need not even mean positive net flow. Compare the
 [display warnings across revisions](production-display.md).[^Q3234]
@@ -110,11 +110,11 @@ between available, reserved and protected goods.
 
 ## Which limit?
 
-[Kolonisation](../analyses/colony-ships.md#what-could-the-colony-use) assigns a new colony **5,000 each** for Wasser, Eis,
-chemische Elemente and Energie, and unlimited Eisen, Stahl and VV4A.
+[Kolonisation](../analyses/colony-ships.md#what-could-the-colony-use) assigns a new colony **5,000 each** for Wasser, [Eis](../resources/eis.md),
+[chemische Elemente](../resources/chemische-elemente.md) and [Energie](../resources/energie.md), and unlimited [Eisen](../resources/eisen.md), Stahl and VV4A.
 It recommends bringing water and expansion materials first and staging
-the rest. A normal colony ship supplies a Kolozentrale with some iron,
-power and steel conversion plus an Eiscrusher and Tauchsieder. The
+the rest. A normal colony ship supplies a [Kolozentrale](../buildings/koloniezentrale.md) with some iron,
+power and steel conversion plus an Eiscrusher and [Tauchsieder](../buildings/tauchsieder-mkiv.md). The
 interstellar case lacks the latter pair. The later account suspends
 deductions during construction of the centre, without enumerating them.[^Q0057][^Q3333]
 A Bunker protects stock within storage. It adds no space.[^Q1331]
@@ -231,6 +231,8 @@ were recalculated this way remains open.[^Q4881]
 - [Energiemangel and other supply failures](shortages.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
 - [Handelsgesellschaft and the monarch's trade limit](../analyses/trade-storage.md)
+- [Koloniezentrale](../buildings/koloniezentrale.md)
+- [Lager](../buildings/lager.md)
 - [Produktionsübersicht and Fallen](production-display.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)

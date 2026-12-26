@@ -128,17 +128,16 @@ or special planets while investing less in labs.[^Q4103][^Q4185][^Q4922][^Q5227]
 
 The account dates the **Forschungsmalus** to round 9 and its onset
 to Evo 2. Look three predecessor levels back from the target.
-Use the **least widespread** research on that level. For *große
-Schiffsrümpfe* the author names *perfekte Waffeln dank Waffeleisen*
-and *Interstellares Vordringen*. Each must reach at least half the
+Use the **least widespread** research on that level. For *[große Schiffsrümpfe](../research/hulls.md)* the author names *[perfekte Waffeln dank Waffeleisen](../research/waffeln.md)*
+and *[Interstellares Vordringen](../research/vordringen.md)*. Each must reach at least half the
 players for a factor of 100% of normal. When only the researcher
 has reached that level the quoted maximum is 400% **of** normal,
 four times the base before discount.[^Q4103][^Q4922]
 
 The [ship diagram transcription](../../icewars-ship-research.md#research-chains-and-buildings)
 names *Ballistische Panzerung*, *chemischer Hyperraumantrieb*
-and *Raumschiffchassis* closer to the target in series B2.
-A *Waffelstand* needs the waffle technology and *Hauptquartier*
+and *[Raumschiffchassis](../research/chassis.md)* closer to the target in series B2.
+A *[Waffelstand](../buildings/waffelstand.md)* needs the waffle technology and *[Hauptquartier](../buildings/hauptquartier.md)*
 connects the other name to moving the capital. These independent
 uses cannot reconstruct all three edges of either path or confirm
 a common version. Missing levels, duplicate paths, optional branches
@@ -163,11 +162,11 @@ in-flight work remain unknown.[^Q4103][^Q4922]
 
 ## Deliveries and player incentives
 
-Deliveries of resources to a *Raumstation* can reduce the **maximum**
+Deliveries of resources to a *[Raumstation](../buildings/raumstation.md)* can reduce the **maximum**
 penalty. The predecessor calculation remains separate. Prices, eligible
 resources, exchange rate, beneficiary, payer, duration and the exact way
 a lower maximum enters the curve are unknown. The station article
-describes ship brokerage and Stargate billing. A station link cannot
+describes ship brokerage and [Stargate](../features/stargate.md) billing. A station link cannot
 establish that allies could pay directly.[^Q4103][^Q4922][^Q4211]
 
 *Pushen* can instead replace domestic extraction. A supplied
@@ -214,10 +213,13 @@ No historical measurement here establishes the size of that gap.[^Q4103]
 - [Buddler, Fleeter and the financing of research](../scenarios/alliance-support.md)
 - [Energiemangel and other supply failures](shortages.md)
 - [Evolutionsstufe and Highscore](../analyses/evolution-and-score.md)
-- [Forschung, progress and unlocks](research.md)
+- [Forschungsfreipunkte](../resources/ffp.md)
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 - [Forschungsmodifikator and research gates](research-output.md)
+- [Große Schiffsrümpfe](../research/hulls.md)
 - [Highscore-Spieler and what counted](../analyses/highscore.md)
+- [Interstellares Vordringen](../research/vordringen.md)
+- [perfekte Waffeln dank Waffeleisen](../research/waffeln.md)
 - [Planetarer Supercomputer](../buildings/planetary-supercomputer.md)
 - [Pushen, late entry and Raumstation deliveries](../scenarios/research-support.md)
 - [Stromerzeugung and the limits of each Kraftwerk](power-generation.md)

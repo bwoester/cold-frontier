@@ -65,7 +65,7 @@ sources:
 ---
 # From orbital delivery to the first fuelled departure
 
-**When could a fleet use a delivery?** For Chemie transported
+**When could a fleet use a delivery?** For [Chemie](../resources/chemische-elemente.md) transported
 to a built *Kampfbasis*, arrival was too early according to both
 general accounts. The fuel first had to enter storage from orbit.
 The wiki times the filling of an empty basic store. It leaves the
@@ -77,7 +77,7 @@ The June 2008 edit (Q3634, revision 10966, captured April 2009)
 covers *lagergebundene Ressourcen*. The June 2010 edit (Q4971,
 11802, captured November 2013) singles out *chemische Elemente*.
 Both contrast colonies. The narrower wording leaves the treatment
-of Energie and Eis/Wasser open. The ordinary storage account lists
+of [Energie](../resources/energie.md) and [Eis](../resources/eis.md)/[Wasser](../resources/wasser.md) open. The ordinary storage account lists
 all four resources but discusses production at capacity. Its
 wording cannot settle incoming [freight](../mechanics/freight.md). There is
 no matched round XII dispatch here.[^Q3634][^Q4971][^Q2392]

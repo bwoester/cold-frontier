@@ -217,7 +217,7 @@ completed.[^Q0160][^Q0332][^Q5123][^Q2725][^Q5193][^Q5108]
 
 **A possible action still needs permission.** Both readings mention
 starting buildings and research, setting taxes and adjusting conversion
-of *Eis* to *Wasser*, *Eisen* to *Stahl* and *Stahl* to what the first
+of *[Eis](../resources/eis.md)* to *[Wasser](../resources/wasser.md)*, *[Eisen](../resources/eisen.md)* to *[Stahl](../resources/stahl.md)* and *Stahl* to what the first
 calls *W4A*. The later link reads *VV4A*. The spelling alone gives
 no evidence of a fourth conversion. The later guide explicitly points
 to *Sitterberechtigungen*.[^Q0160][^Q0332][^Q5123]
@@ -264,7 +264,7 @@ the same controls.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109]
 - **Building.** Starting and cancelling active work were separate
   permissions. The early writer could not explain *Abreissen*. The
   later list calls it ineffective and distinguishes multiple queue
-  entries, building on all planets and toggling *Baufreiminuten*.
+  entries, building on all planets and toggling *[Baufreiminuten](../resources/baufreiminuten-balance.md)*.
   Changing minute use differs from the profile option to turn it off
   automatically. Trace [two accepted orders](construction-orders.md#could-the-sitter-undo-the-second-order).[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109][^Q2866]
 - **Research.** The early writer recommends similar settings for
@@ -280,13 +280,13 @@ the same controls.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109]
   removing guns already in place or both.[^Q0148][^Q0297][^Q2025][^Q2908][^Q5109]
 - **Movement and trade.** The early author would match recall to
   dispatch. The later one warns of wartime risk. The FAQ lists resource
-  transport. Buying and selling resources through the *Handelsgesellschaft*
+  transport. Buying and selling resources through the *[Handelsgesellschaft](../buildings/handelsgesellschaft.md)*
   appear together in the permissions text. Ship purchases have their own
   early entry. Its later omission cannot date a prohibition. The later
   list also gives the owner a separate veto on *Massdriver* use.[^Q0006][^Q5193][^Q0148][^Q2025][^Q5109]
 - **Managing shortages.** Adjusting taxes could affect mood. A separate
   control covers conversion amounts. The guide's warning about losing
-  25 chemical elements per hour illustrates a budget to watch. It
+  25 [chemical elements](../resources/chemische-elemente.md) per hour illustrates a budget to watch. It
   specifies no automatic stop or required rate.[^Q0148][^Q5109][^Q0158][^Q0331][^Q3182]
 
 **Who was actually signed in?** *Was ist ein Sitterpasswort?* reports

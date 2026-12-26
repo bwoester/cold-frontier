@@ -132,12 +132,12 @@ charges have their own evidence. The wiki supplies no alliance rate,
 rounding rule, common assessment time or explicit choice between
 gross and net proceeds.[^Q0047][^Q1131][^Q5189]
 
-| Event                                  | Receipt or expense before an alliance levy                                                                                                          | What needs testing                                                                                    |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Ordinary taxes                         | Higher local tax can raise income and reduce satisfaction. Support for unemployed residents draws on Credits.[^Q5253][^Q0229]                       | Actual tax earned, income after expenses or another assessment base?                                  |
-| Sell goods through Handelsgesellschaft | On 1,000 gross, the 100 fixed charge and 4% leave 860. A small sale can lose money.[^Q5057]                                                         | At an assumed 10%, compare 100 on gross with 86 on net. Can a loss still attract a charge?            |
-| Sell a ship                            | On a 1,000 quote the buyer pays 1,050. Anonym verkaufen costs the seller 20 or Top Angebot costs 30 when tested separately.[^Q4312][^Q0399][^Q0938] | Gross 1,000 or proceeds after the selected option? Is liability set on purchase, dispatch or receipt? |
-| Transfer through Bank                  | Sending 1,000 costs 1,150 in the explicit fee accounts. The recipient gets 1,000.[^Q2776][^Q5078]                                                   | Is this a donation, payment of arrears or a private transfer? No documented fourth tax base.          |
+| Event                                                                         | Receipt or expense before an alliance levy                                                                                                          | What needs testing                                                                                    |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Ordinary taxes                                                                | Higher local tax can raise income and reduce satisfaction. Support for unemployed residents draws on Credits.[^Q5253][^Q0229]                       | Actual tax earned, income after expenses or another assessment base?                                  |
+| Sell goods through [Handelsgesellschaft](../buildings/handelsgesellschaft.md) | On 1,000 gross, the 100 fixed charge and 4% leave 860. A small sale can lose money.[^Q5057]                                                         | At an assumed 10%, compare 100 on gross with 86 on net. Can a loss still attract a charge?            |
+| Sell a ship                                                                   | On a 1,000 quote the buyer pays 1,050. Anonym verkaufen costs the seller 20 or Top Angebot costs 30 when tested separately.[^Q4312][^Q0399][^Q0938] | Gross 1,000 or proceeds after the selected option? Is liability set on purchase, dispatch or receipt? |
+| Transfer through Bank                                                         | Sending 1,000 costs 1,150 in the explicit fee accounts. The recipient gets 1,000.[^Q2776][^Q5078]                                                   | Is this a donation, payment of arrears or a private transfer? No documented fourth tax base.          |
 
 The ship reports put proceeds on the seller's *HP* even when
 initiated elsewhere. The linked abbreviation has two meanings.
@@ -150,7 +150,7 @@ The buyer's fee is no evidence for seller income. See
 Likewise the *Bank* grants a local 10% [tax benefit](taxes.md)
 and permits transfers to another player or one's own treasury
 from elsewhere. The earlier account gives no transfer fee. The
-*Imperiale Steuerbehörde* concerns technology access. None of these
+*[Imperiale Steuerbehörde](../buildings/imperiale-steuerbehoerde.md)* concerns technology access. None of these
 entries sets an alliance percentage.[^Q0215][^Q5078][^Q4270]
 
 **Paying out.** The strike guide mentions help from an alliance

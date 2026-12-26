@@ -152,20 +152,11 @@ sources:
   - id: Q3385
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q1421
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3728
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5119
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
 ---
 # Bevölkerung, housing and crews
 
 **A place to live, a resident and an available recruit are three
-different things.** In *Bevölkerung* the display gives free people
+different things.** In *[Bevölkerung](../resources/bev.md)* the display gives free people
 without work, total residents and housing, in that order. A further
 number gives growth per hour. This reading goes back to the April
 2004 edit and survives the more heavily linked January 2005 text.[^Q0101][^Q0217][^Q0612]
@@ -189,15 +180,15 @@ disappear if there is no vacant housing at the destination. The
 partially fitting case is unspecified.[^Q2108][^Q2562] Revision 9766 calls
 the carriers *Kolonisten-Transporter* and keeps those warnings. The
 five layouts include a November 2013 capture of a July 2007 edit.[^Q2669][^Q3308][^Q3836][^Q4130][^Q5067]
-*Crux* carries 500 within the galaxy and *Kolpor* 1,000 with
+*[Crux](../ships/crux.md)* carries 500 within the galaxy and *[Kolpor](../ships/kolpor.md)* 1,000 with
 intergalactic reach. The 15 and 5 people in their respective **cost**
 tables are separate from cargo capacity. Both short *Crux* accounts
 and the early *Kolpor* text already give the capacities and recommend
 these ships for repopulation after bombing.[^Q1891][^Q1892][^Q0106][^Q0386][^Q0381]
 
-[Colony ships](../analyses/colony-ships.md) also distinguish places from costs. KISS-01 and INS-03A
+[Colony ships](../analyses/colony-ships.md) also distinguish places from costs. [KISS-01](../ships/kiss-01.md) and [INS-03A](../ships/ins-03a.md)
 list 150 and 500 passenger places respectively, yet both list 50
-people among their costs. *Settlers Delight* has 200 places and is
+people among their costs. *[Settlers Delight](../ships/settlers-delight.md)* has 200 places and is
 marked unavailable for player construction. When giving up a planet,
 people without transport reportedly disappear too.[^Q3156][^Q3225][^Q3736][^Q0403]
 
@@ -259,53 +250,19 @@ the figures. Their header separates capacity from hourly expense.
 A dash alone leaves the expense unresolved. The figures
 below follow 11806 with abbreviated prerequisites.[^Q2540][^Q3371][^Q3392][^Q4392]
 
-| Housing              | Places | Listed hourly draw     | Research or restriction         |
-| -------------------- | ------ | ---------------------- | ------------------------------- |
-| Zelt                 | 10     | —                      | Immediate occupants             |
-| kleines Haus         | 50     | 5 Energie              | —                               |
-| mittleres Haus       | 150    | 10 Energie             | Städtebau                       |
-| großes Haus          | 500    | 15 Energie             | Menschliches Zusammenleben      |
-| Villenkomplex        | 500    | 5 Chemie, 40 Energie   | verbesserte Bautechnik          |
-| Villenkomplex V2     | 2,500  | 10 Chemie, 100 Energie | Ein Berg plus research          |
-| Siedlungskomplex     | 2,000  | —                      | Moving research                 |
-| Orbitales Habitat    | 5,000  | —                      | Launch centre, restricted sites |
-| Asteroidenwohnanlage | 1,500  | 100 Energie            | Asteroids                       |
-| Gasriesenwohndingens | 3,000  | 500 Energie            | Gas giants                      |
-| Biosphären           | 2,500  | 350 Energie            | Ice planets                     |
+- **Initial shelter and houses** · [Zelt](../buildings/zelt.md) · [Kleines Haus](../buildings/kleines-haus.md) · [Mittleres Haus](../buildings/mittleres-haus.md) · [Großes Haus](../buildings/grosses-haus.md)
+- **Complexes** · [Villenkomplex](../buildings/villenkomplex.md) · [Villenkomplex V2](../buildings/villenkomplex-v2.md) · [Siedlungskomplex](../buildings/siedlungskomplex.md)
+- **Restricted sites** · [Orbitales Habitat](../buildings/orbitales-habitat.md) · [Asteroidenwohnanlage](../buildings/asteroidenwohnanlage.md) · [Gasriesenwohndingens](../buildings/gasriesenwohndingens.md) · [Biosphären](../buildings/biosphaeren.md)
 
-The tent, three houses and settlement complex have very short articles
-confirming classification alone. The complex's research name begins
-*Irgendwer sollte mal wieder aufräumen*. Both villa articles specify
-a second role. The list gives +0.05 and +0.1 Zufriedenheit, adding
-*Villenkomplex V2* with *Wir bauen da was tolles rein* and *Ein Berg*
-after the earlier list.[^Q3400][^Q3398][^Q3389][^Q3397][^Q3390][^Q3377][^Q3391][^Q2540][^Q4392]
+The tent, three houses and Siedlungskomplex have very short articles confirming classification alone. Both villa articles specify a second role. Compare the original Villenkomplex with the higher satisfaction benefit and additional conditions for Villenkomplex V2 in the later list.[^Q3400][^Q3398][^Q3389][^Q3397][^Q3390][^Q3377][^Q3391][^Q2540][^Q4392]
 
-*Wie benutze ich eine Toilette bei Schwerelosigkeit* underlies the
-orbital, asteroid and gas options. The orbital habitat also requires
-*Kontrollzentrum mit Startrampe* and excludes gas giants, asteroids
-and ice planets. The latter have the *Biosphären* research route.
-The gas and ice articles repeat the site limits.[^Q3376][^Q3387][^Q3385][^Q4392]
-Both *Asteroidenwohnanlage* layouts merely classify it. The separate
-*Asteroidenwohnplattform*, absent from the 2006 list, raises **planet
-size** on asteroids. The later table puts +500 under special effects,
-with a dash for housing. The continuation line belongs to that row.[^Q2845][^Q3393][^Q3394][^Q2540][^Q3371]
+*[Wie benutze ich eine Toilette bei Schwerelosigkeit](../research/wie-benutze-ich-eine-toilette-bei-schwerelosigkeit.md)* underlies the orbital, asteroid and gas options. Compare the [launch centre](../buildings/kontrollzentrum-mit-startrampe.md) restriction with [Biosphären research](../research/biosphaeren.md) on ice planets. The gas and ice articles repeat the site limits. Both Asteroidenwohnanlage layouts merely classify it. The separate [Asteroidenwohnplattform](../buildings/asteroidenwohnplattform.md), absent from the 2006 list, raises **planet size** on asteroids. Read the continuation line before counting housing.[^Q3376][^Q3387][^Q3385][^Q4392][^Q2845][^Q3393][^Q3394][^Q2540][^Q3371]
 
 ## A misleading settlement name
 
-*Bauarbeitersiedlung aus Containern und einem Plumsklo* belongs to
-*Wirtschaft & Verwaltung*. Revision 6995 describes three queue places
-instead of two and waives queue price and time penalties until
-*Race Into Space*. It compares the benefits to *Ich will mehr Zeit*
-and *Meister der Peitschen*. Construction itself still costs time and
-resources.[^Q1421][^Q3728]
+The [Bauarbeitersiedlung](../buildings/bauarbeitersiedlung.md) affects building orders. Compare the conflicting expiry accounts.
 
-The spelling *Plumpsklo* leads to 11782. Two three-hour small mines
-take 6 h 18 min with a 10% time penalty on the second and six hours
-without it, leaving another queue place. The example excludes prices.
-Here the benefit ends at **Staatsform**. Delaying that research until
-after genetics unless active or covered by sitters is advice. Neither
-spelling establishes an influx of workers. Compare the [change of queue
-benefits](../analyses/construction-modifiers.md).[^Q5119]
+A spelling change cannot establish growth or migration.
 
 [Other sources of residents](../analyses/population-growth.md) · [Taxes and support](taxes.md)
 
@@ -315,13 +272,33 @@ benefits](../analyses/construction-modifiers.md).[^Q5119]
 
 **Referenced by**
 
+- [Asteroidenwohnanlage](../buildings/asteroidenwohnanlage.md)
+- [Asteroidenwohnplattform](../buildings/asteroidenwohnplattform.md)
+- [Bauarbeitersiedlung aus Containern und einem Plumpsklo](../buildings/bauarbeitersiedlung.md)
+- [Bevölkerung](../resources/bev.md)
 - [Bevölkerungswachstum and the FAQ formulas](../analyses/population-growth.md)
+- [Biosphären](../buildings/biosphaeren.md)
+- [Biosphären research](../research/biosphaeren.md)
+- [Gasriesenwohndingens](../buildings/gasriesenwohndingens.md)
+- [Großes Haus](../buildings/grosses-haus.md)
+- [Kleines Haus](../buildings/kleines-haus.md)
+- [Menschliches Zusammenleben](../research/menschliches-zusammenleben.md)
+- [Mittleres Haus](../buildings/mittleres-haus.md)
+- [Orbitales Habitat](../buildings/orbitales-habitat.md)
 - [Recycling after destruction](recycling.md)
 - [Schiffsbauschleife and the last ship in a batch](../scenarios/ship-queue.md)
+- [Siedlungskomplex](../buildings/siedlungskomplex.md)
 - [Steuern, Credits and unemployment support](taxes.md)
+- [Städtebau](../research/staedtebau.md)
+- [verbesserte Bautechnik](../research/verbesserte-bautechnik.md)
+- [Villenkomplex](../buildings/villenkomplex.md)
+- [Villenkomplex V2](../buildings/villenkomplex-v2.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [What arrived with a colony ship?](../analyses/colony-ships.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
+- [Wie benutze ich eine Toilette bei Schwerelosigkeit](../research/wie-benutze-ich-eine-toilette-bei-schwerelosigkeit.md)
+- [Wir bauen da was tolles rein](../research/wir-bauen-da-was-tolles-rein.md)
+- [Zelt](../buildings/zelt.md)
 - [Zufriedenheit, Streik and Aufstände](strikes.md)
 
 <!-- /icewars:links -->
@@ -376,6 +353,3 @@ benefits](../analyses/construction-modifiers.md).[^Q5119]
 [^Q3394]: [Q3394](../sources.csv) Z1
 [^Q3387]: [Q3387](../sources.csv) Z1
 [^Q3385]: [Q3385](../sources.csv) Z1
-[^Q1421]: [Q1421](../sources.csv) Z1-3
-[^Q3728]: [Q3728](../sources.csv) Z1-3
-[^Q5119]: [Q5119](../sources.csv) Z1, Z9-25

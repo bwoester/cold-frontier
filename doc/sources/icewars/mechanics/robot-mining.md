@@ -65,26 +65,19 @@ Compare the [ordinary storage warning](storage.md).
 
 - The early forum-derived account includes its own corrections. A
   moderator disputes both the homeworld-only control centre and the
-  restricted target list. The highest Robominerzentrale level counts.
+  restricted target list. The highest [Robominerzentrale](../buildings/robominerzentrale.md) level counts.
   Multiple sites might protect against bombing. The author mentions a
-  miner from research and a small yard.[^Q0041] A later *Robominer V1*
-  entry names a medium yard and adds Hyperraumphotonenantrieb. The
+  miner from research and a small yard.[^Q0041] A later *[Robominer V1](../ships/robominer-v1.md)*
+  entry names a medium yard and adds [Hyperraumphotonenantrieb](../research/hyperraumphotonenantrieb.md). The
   descriptions do not resolve whether both yards could build one.[^Q1899]
-- In Z28–37 the later guide puts Robotermining and the prototype at Evo 3.
+- In Z28–37 the later guide puts [Robotermining](../research/robotermining.md) and the [prototype](../research/robominer-v1.md) at Evo 3.
   The former unlocks the centre and devices, the latter allows building
   the ship. The highest centre level (at most three) limits simultaneous
   bases across the player. A Robominer V1 with the Sammelbasis order
   establishes a base on free space. Scout for iron on asteroids, chemicals
-  on gas giants and ice on Eisplaneten. A Steinklumpen may also pay.[^Q5204]
-- Ship materials in advance for **one** Abbaugerät (Z73–75). Iron and chemical
-  devices in Z40–58 each list 5,000 apiece of Eisen, Stahl, Chemie and Energie
-  plus 1,000 VV4A. The ice device doubles the four amounts and takes
-  2,500 VV4A. All show 12 hours, zero population, Eis, Wasser and Credits.
-  The table exempts cost and duration from planetary modifiers. These
-  are installation figures. Operating energy remains unknown.[^Q5204]
-- The ship page gives three hours of fleet scanner reach and expandable
-  starting stores of 50,000 for each listed category (Chemie, Eis/Wasser,
-  Energie).[^Q3629] In Z76–80 the guide recommends expansion for infrequent
+  on gas giants and ice on Eisplaneten. A [Steinklumpen](../planet-types/steinklumpen.md) may also pay.[^Q5204]
+- Ship materials in advance for **one** device. Compare the [Abbaugerät (Eisen)](../buildings/abbau-eisen.md), [Abbaugerät (Chemie)](../buildings/abbau-chemie.md) and [Abbaugerät (Eis)](../buildings/abbau-eis.md) bills (Z40–58, Z73–75). The ice device doubles the four main inputs. These are installation figures.[^Q5204]
+- Check the starting stores and scanner reach of Robominer V1.[^Q3629] In Z76–80 the guide recommends expansion for infrequent
   pickups, using roughly twelve hours as a planning interval. Iron
   needs no store. Dispatching a fleet from the base itself
   requires chemical fuel. Dismantle through the colony list,
@@ -103,7 +96,7 @@ the chemical device here but prefers long-term settlement.[^Q5204]
 
 Z60–70 discounts living conditions, gravity and research, ship and
 construction modifiers for base output. It allows special features,
-Diktatur and Genetik, with no stacking formula. The similarly named
+[Diktatur](../governments/diktatur.md) and Genetik, with no stacking formula. The similarly named
 [Roboterminenkomplex](ice-extraction.md) helps its colony alone.[^Q5204]
 
 ## The daily example fails a units check
@@ -162,12 +155,21 @@ at the end are leads, with no independent play logs in the article.[^Q5204]
 
 **Referenced by**
 
+- [Abbaugerät (Chemie)](../buildings/abbau-chemie.md)
+- [Abbaugerät (Eis)](../buildings/abbau-eis.md)
+- [Abbaugerät (Eisen)](../buildings/abbau-eisen.md)
+- [chemische Elemente](../resources/chemische-elemente.md)
 - [Eisabbau and changing Eisdichte](ice-extraction.md)
+- [Eisen](../resources/eisen.md)
 - [Flotten and the limits of command](fleet-control.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
 - [Lager and the last free slot](storage.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Robominer V1](../ships/robominer-v1.md)
+- [Robominer V1 research](../research/robominer-v1.md)
+- [Robominerzentrale](../buildings/robominerzentrale.md)
+- [Robotermining research](../research/robotermining.md)
 - [Who could see, stop or retrieve a shipment?](freight.md)
 
 <!-- /icewars:links -->

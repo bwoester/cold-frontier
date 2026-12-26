@@ -94,7 +94,7 @@ survives here. The later numerical steps cannot be dated to that
 transition from this account.[^Q3147][^Q3833][^Q2877]
 
 By March 2007 *Forschungsgebäude* explicitly counts across colonies.
-The wording distinguishes repeatable buildings from *Universität*
+The wording distinguishes repeatable buildings from *[Universität](../buildings/universitaet.md)*
 and *planetarer Supercomputer*. Early rows supply neither steps
 nor precise Vulkanlabor figures. Revision 9135 adds the volcano
 prerequisite. Revision 9990 explains the missing figures as deliberate
@@ -109,13 +109,7 @@ no chemistry amount shown. Build hours come from the 2011 and 2013
 edits. The FAQ separately calls for a local iron mine and steelworks
 even for types whose table row names only research.[^Q3470][^Q4352][^Q4540][^Q5143][^Q5193]
 
-| Type                                       | FP   | Base hours | Chemie / Energie | Listed gate                                         |
-| ------------------------------------------ | ---- | ---------- | ---------------- | --------------------------------------------------- |
-| Kleines Forschungslabor                    | 25   | 4          | — / 20           | kleines Stahlwerk (Gruppe)                          |
-| Großes Forschungslabor                     | 50   | 6          | — / 75           | same group and semiintelligente KI-Technik          |
-| Orbitaler Forschungskomplex                | 100  | 6          | 15 / 150         | Zero G Forschung and Kontrollzentrum mit Startrampe |
-| Area 42 (unterirdischer Forschungskomplex) | 185  | 6          | 50 / 380         | Wir brauchen bessere Forscher                       |
-| Geheimes Vulkanlabor                       | 300  | 8          | 250 / 1,300      | Müllentsorgung in einem Vulkan                      |
+[Kleines Forschungslabor](../buildings/kleines-forschungslabor.md) · [Großes Forschungslabor](../buildings/grosses-forschungslabor.md) · [Orbitaler Forschungskomplex](../buildings/orbitaler-forschungskomplex.md) · [Area 42 (unterirdischer Forschungskomplex)](../buildings/area-42-unterirdischer-forschungskomplex.md) · [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
 
 The individual articles for the two conventional labs, the orbital
 complex and Area 42 confirm only their FP role. The volcano article
@@ -216,13 +210,22 @@ or whether existing orders are repriced.[^Q4881][^Q3147][^Q5143]
 
 **Referenced by**
 
+- [Area 42 (unterirdischer Forschungskomplex)](../buildings/area-42-unterirdischer-forschungskomplex.md)
 - [Buddler, Fleeter and the financing of research](../scenarios/alliance-support.md)
 - [Building prerequisites, unlocks and limits](../mechanics/building-unlocks.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](player-help.md)
 - [Forschung, progress and unlocks](../mechanics/research.md)
 - [Forschungsmodifikator and research gates](../mechanics/research-output.md)
+- [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
+- [Großes Forschungslabor](../buildings/grosses-forschungslabor.md)
+- [Kleines Forschungslabor](../buildings/kleines-forschungslabor.md)
+- [Müllentsorgung in einem Vulkan](../research/muellentsorgung-in-einem-vulkan.md)
+- [Orbitaler Forschungskomplex](../buildings/orbitaler-forschungskomplex.md)
 - [Pushen, late entry and Raumstation deliveries](../scenarios/research-support.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
+- [semiintelligente KI-Technik](../research/semiintelligente-ki-technik.md)
+- [Wir brauchen bessere Forscher](../research/wir-brauchen-bessere-forscher.md)
+- [Zero G Forschung](../research/zero-g-forschung.md)
 
 <!-- /icewars:links -->
 

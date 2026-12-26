@@ -156,7 +156,7 @@ Bank transfer of 300 would cost the sender 415 under the explicit
 fee version. Applying this same charge to an HC payout is unverified.
 For a quoted ship price of 340, the 5% buyer fee instead requires
 357. The same 340 balance falls short by 17. None of these amounts
-expresses a price in *Forschungspunkte* (FP).[^Q5078][^Q4312][^Q1131][^Q5252]
+expresses a price in *[Forschungspunkte](../resources/fp.md)* (FP).[^Q5078][^Q4312][^Q1131][^Q5252]
 
 **Research path.** The guide names an iron mine, steelworks, lab
 and stored energy. A funded topic still needs its prerequisites.
@@ -191,8 +191,8 @@ The five structures of 10542 offer one account of the comparison.[^Q1004][^Q1126
   specialisation. The expanded revision 11053 credits specialisation
   through [government](../mechanics/government.md), genetics and planet choice.
   Its four structures preserve the same argument. The separate
-  *Staatsformen in der Allianz* list names Diktatur, Kommunismus,
-  Monarchie and Demokratie without a collective election or an
+  *Staatsformen in der Allianz* list names [Diktatur](../governments/diktatur.md), [Kommunismus](../governments/kommunismus.md),
+  [Monarchie](../governments/monarchie.md) and [Demokratie](../governments/demokratie.md) without a collective election or an
   alliance-wide government effect.[^Q2848][^Q3492][^Q3776][^Q3790][^Q5132][^Q2829][^Q2842][^Q3842]
 - **Squad.** The organisational guide splits large alliances into
   smaller groups with *Squad Leader* (SQL) and suggests a coordinator
@@ -232,7 +232,7 @@ burden on Monarchs. These passages give no mandatory sweep of
 everyone's income into one wallet.[^Q5132][^Q1880][^Q1077][^Q3261][^Q5008]
 
 **Counterexample.** The *Zeusokrat* uses *Demokratie*, few or no
-suppliers and active raiding to reach *Zeus* or *Crawler*. The
+suppliers and active raiding to reach *[Zeus](../ships/zeus.md)* or *[Crawler](../ships/crawler.md)*. The
 author invokes an account limit on yards as the reason another
 producer helps. The government guide expects less outside help
 for similar research, but more expensive ships than under

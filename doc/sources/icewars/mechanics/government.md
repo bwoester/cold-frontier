@@ -192,7 +192,7 @@ sources:
 # Staatsform and the limits of specialisation
 
 **Research, then choose.** The FAQ puts the one-time decision under
-*Herrscherinfo* after research into *Staatsform*. The player can wait,
+*Herrscherinfo* after research into [Staatsform](../research/staatsform.md). The player can wait,
 delaying the benefits. The loss of a [construction camp](../analyses/construction-modifiers.md)
 on research in one account could therefore precede selection. The
 *Sitterberechtigungen* list lets a sitter start research with permission.
@@ -201,16 +201,9 @@ points.[^Q1030][^Q5119][^Q5109]
 
 ## What did the account gain?
 
-The table pairs the advantages in revision 11884 with the **extra choices**
-in the later [variable genetics table](genetics.md). Those choices still
-cost points. There is no combined character sheet here.[^Q4126][^Q4804][^Q5179]
+Compare the advantages in revision 11884 with the **extra choices** in the later [variable genetics table](genetics.md). Those choices still cost points. There is no combined character sheet here.[^Q4126][^Q4804][^Q5179]
 
-| Staatsform  | Direct effect or unlock                                                                               | Extra genetic range                  |
-| ----------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Demokratie  | +15% research. All research buildings take 10% less time and cost 15% less.                           | Research setting to +20%             |
-| Diktatur    | +10% extraction and +5% conversion                                                                    | Conversion to +15%                   |
-| Kommunismus | Ship duration −10%, ship price −5%                                                                    | Ship duration to −35%, price to −30% |
-| Monarchie   | +50% trade capacity and +50% effectiveness of positive satisfaction buildings. Unlocks Kommerztempel. | Ordinary limits                      |
+[Demokratie](../governments/demokratie.md) · [Diktatur](../governments/diktatur.md) · [Kommunismus](../governments/kommunismus.md) · [Monarchie](../governments/monarchie.md)
 
 **What changed in the texts?** In June 2004 *Demokratie* lists research
 alone and turns slaves into population. *Diktatur* rules out converting
@@ -229,21 +222,21 @@ of 11884. Silence in earlier copies provides no switch procedure.[^Q1067][^Q1202
   and conversion across planets. The displayed **research** factor omits
   government and research effects even though they count. Remote bases
   also get genetics and dictatorship bonuses. The colony's local
-  *Roboterminenkomplex* does not travel with them.[^Q2936][^Q3315][^Q4278][^Q4961][^Q5246][^Q4116]
+  *[Roboterminenkomplex](../buildings/roboterminenkomplex.md)* does not travel with them.[^Q2936][^Q3315][^Q4278][^Q4961][^Q5246][^Q4116]
 - The ship market's *Kosten-Nutzen-Verhältnis* compares asking price
   with own construction cost while ignoring government, genetics and
   location discounts. A profitable-looking offer can lose its advantage
   for a specialist.[^Q4249]
 - *Monarchie* leaves negative satisfaction entries fixed. Its
   [trade capacity](../analyses/trade-storage.md) is distinct from ordinary storage.
-  The +100% tax modifier belongs to the **built** *Kommerztempel*.
+  The +100% tax modifier belongs to the **built** *[Kommerztempel](../buildings/kommerztempel.md)*.
   The tax article explicitly multiplies building factors. Its example
   takes 100 to 400 with two doublings. This supports neither a second
   temple nor a universal stacking rule.[^Q2790][^Q0205][^Q5124][^Q2772]
 
 **Calculation.** For a research building normally costing 100 in one
 resource and taking 100 hours, democracy alone suggests 85 and 90.
-Add *Ich steh auf billig* at −10%. Multiplication gives 76.5 in either
+Add *[Ich steh auf billig](../genetics/ich-steh-auf-billig.md)* at −10%. Multiplication gives 76.5 in either
 order, adding discounts against the same base gives 75. A guide assumes
 multiplicative modifiers across research buildings in comparing build
 order. It gives no joint price or intermediate rounding for this pair.
@@ -286,9 +279,13 @@ The benefit to partners depends on cooperation.[^Q3492][^Q3776][^Q3790][^Q5132]
 
 - [Allgemeines Profil and what other players could see](player-settings.md)
 - [Buddler, Fleeter and the financing of research](../scenarios/alliance-support.md)
+- [Demokratie](../governments/demokratie.md)
+- [Diktatur](../governments/diktatur.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
 - [Genetik prices, combinations and changes](genetics.md)
 - [Handelsgesellschaft and the monarch's trade limit](../analyses/trade-storage.md)
+- [Kommunismus](../governments/kommunismus.md)
+- [Monarchie](../governments/monarchie.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)

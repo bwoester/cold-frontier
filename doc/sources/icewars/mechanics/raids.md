@@ -289,7 +289,7 @@ that choice free and purely for fun.[^Q0097][^Q0213][^Q1339][^Q3192][^Q4953][^Q0
 There are **two loot titles**. The guide names *Plündern, Morden,
 Brandschatzen und eine Lamafelldecke für zuhause kaufen*. That page
 and the Lollis page describe a first priority, then a second if
-space permits. The former points to *Flottenkontrollzentrum* for
+space permits. The former points to *[Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)* for
 more. Matching instructions support the same use. They do not prove
 a date for a rename or two different orders.[^Q0161][^Q3093][^Q5181]
 
@@ -349,27 +349,26 @@ Neither limit tells us when cargo is allocated. Compare
 ## Which ships can actually load?
 
 - **No transporter.** The guide explicitly requires one even with
-  warships. Calling Lionheart ideal for raids on undefended inactive
+  warships. Calling [Lionheart](../ships/lionheart.md) ideal for raids on undefended inactive
   targets does not give it a cargo hold. *Tarnen* denies ordinary
   cloaked transports. A contrary-looking example can attack, plunder,
-  cloak and carry all classes, but *Rosa-Plüschhasen-Spezialschiff*
+  cloak and carry all classes, but *[Rosa-Plüschhasen-Spezialschiff](../ships/rosa.md)*
   is expressly reserved for administrators.[^Q5181][^Q0082][^Q0390][^Q1802][^Q2899][^Q4984][^Q1735][^Q2131][^Q2757][^Q3668][^Q4413][^Q5040][^Q3066]
 - **Lost transporter.** The attack article has merchant ships wait
   outside the fight and flee on failure. It attributes losses to
   pursuit by defending warships. This is a claimed necessary condition,
   not certain destruction. Ship pages instead discuss vulnerability
-  in combat, favouring Gorgol 9 and Eisbär over faster or larger
+  in combat, favouring [Gorgol 9](../ships/gorgol-9.md) and [Eisbär](../ships/eisbaer.md) over faster or larger
   alternatives. A profile option preselects an order to spare civilian ships. Which side,
   phase and loss mechanism each account covers remains uncertain.
   Loss of the only suitable ship before loading would remove that
   capacity. Loss after loading would leave a different inventory
   question. Neither a refund nor transfer to a partner is established.[^Q1339][^Q3192][^Q4953][^Q3435][^Q4936][^Q3439][^Q3432][^Q2446][^Q2961][^Q2866][^Q3725]
 - **Surviving ship.** Apply [transport weights](../analyses/transporters.md)
-  as a conditional check. Class 1 takes Eisen, Stahl, chemische
-  Elemente and VV4A at 1, 2, 3 and 4 spaces. Class 2 takes Energie,
-  Eis and Wasser at 1, 2 and 2. A Systrans with 4,700 of 5,000 spaces
+  as a conditional check. Class 1 takes [Eisen](../resources/eisen.md), [Stahl](../resources/stahl.md), [chemische Elemente](../resources/chemische-elemente.md) and VV4A at 1, 2, 3 and 4 spaces. Class 2 takes [Energie](../resources/energie.md),
+  [Eis](../resources/eis.md) and [Wasser](../resources/wasser.md) at 1, 2 and 2. A [Systrans](../ships/systrans.md) with 4,700 of 5,000 spaces
   occupied could add at most 100 Chemie, or 75 VV4A, and no water.
-  A Lurch with all 2,000 spaces free could take 1,000 water and no
+  A [Lurch](../ships/lurch.md) with all 2,000 spaces free could take 1,000 water and no
   iron. No raid-specific exception or compulsory unloading of earlier
   cargo was found. Count usable space after any reservations, whose
   treatment is unknown.[^Q3250][^Q4957][^Q4976][^Q5252]

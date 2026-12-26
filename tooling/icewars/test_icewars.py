@@ -357,7 +357,10 @@ class Pilot(unittest.TestCase):
 
     def test_new_categories_require_matching_types_and_no_loose_articles(self):
         for folder, kind in (("ships", "ship"), ("strategies", "strategy"),
-                             ("history", "history"), ("lore", "lore")):
+                             ("history", "history"), ("lore", "lore"),
+                             ("defences", "defence"), ("planet-types", "planet"),
+                             ("features", "feature"), ("governments", "government"),
+                             ("genetics", "genetic"), ("artifacts", "artifact")):
             with self.subTest(folder=folder):
                 entry = self.add_entry(folder, kind)
                 self.execute("generate")
@@ -454,6 +457,46 @@ class Pilot(unittest.TestCase):
         pages[mine] += "\n[Again](../resources/energie.md#energie)\n"
         self.assertEqual(navigation(ROOT, pages)[energy], generated)
 
+    def test_water_producers_keep_both_bills_and_link_inputs_and_output(self):
+        pages = navigation(ROOT, read_pages(ROOT))
+        conversion = pages[Path("mechanics/conversion.md")].partition("<!-- icewars:links -->")[0]
+        for name, article, lower, higher in (("tauchsieder-mkiv", "Q3423", 10, 20),
+                                             ("wasserwerk", "Q4008", 40, 80)):
+            with self.subTest(producer=name):
+                self.assertIn(f"](../buildings/{name}.md)", conversion)
+                authored = pages[Path("buildings", name + ".md")].partition("<!-- icewars:links -->")[0]
+                individual, separator, lists = authored.partition("**Production lists.**")
+                self.assertTrue(separator)
+                self.assertIn(f"**{lower} [Energie](../resources/energie.md)**", individual)
+                self.assertIn(f"[^{article}]", individual)
+                self.assertIn(f"**{higher} Energie**", lists)
+                self.assertIn("[^Q2508][^Q3882]", lists)
+                for resource in ("eis", "wasser"):
+                    self.assertIn(f"](../resources/{resource}.md)", individual)
+                self.assertIn("](../scenarios/cold-start.md)", authored)
+        self.assertIn("**19,800 or 19,600**", pages[Path("scenarios/cold-start.md")])
+
+    def test_rolling_mill_distinguishes_research_from_output_after_regeneration(self):
+        pages = read_pages(ROOT)
+        mill = Path("buildings/walzwerk.md")
+        authored = pages[mill].partition("<!-- icewars:links -->")[0]
+        research = "[VV4A research](../research/vv4a.md)"
+        self.assertIn(research, authored)
+        self.assertIn("[VV4A](../resources/vv4a.md)", authored)
+
+        def references(generated, folder):
+            section = generated[Path(folder, "vv4a.md")].partition("<!-- icewars:links -->")[2]
+            return section.count("](../buildings/walzwerk.md)")
+
+        generated = navigation(ROOT, pages)
+        for folder in ("research", "resources"):
+            self.assertEqual(references(generated, folder), 1)
+        # A stale return link must not mask a missing prerequisite link.
+        pages[mill] = pages[mill].replace(research, "VV4A research")
+        regenerated = navigation(ROOT, pages)
+        self.assertEqual(references(regenerated, "research"), 0)
+        self.assertEqual(references(regenerated, "resources"), 1)
+
     def test_steel_example_tracks_the_canonical_flows(self):
         # Pin the reviewed results independently of the generator, not another input table.
         pages = read_pages(ROOT)
@@ -470,3 +513,89 @@ class Pilot(unittest.TestCase):
         pages[mine] = pages[mine].replace("80 Eisen for", "79 Eisen for")
         with self.assertRaisesRegex(ValueError, "no longer balances"):
             navigation(ROOT, pages)
+
+class ObjectEvidence(unittest.TestCase):
+    """Independently reviewed values on the owning pages, even after regenerating links."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = navigation(ROOT, read_pages(ROOT))
+
+    def authored(self, entry):
+        return self.pages[Path(entry + ".md")].partition("<!-- icewars:links -->")[0]
+
+    def assert_link(self, source, target, label=""):
+        def relative(start, end):
+            folder, name = end.split("/")
+            return (name if start.startswith(folder + "/") else "../" + end) + ".md"
+
+        link = f"]({relative(source, target)})"
+        self.assertIn(f"[{label}" + link if label else link, self.authored(source))
+        generated = self.pages[Path(target + ".md")].partition("<!-- icewars:links -->")[2]
+        backlinks = generated.partition("<!-- /icewars:links -->")[0]
+        self.assertEqual(backlinks.count(f"]({relative(target, source)})"), 1, source)
+
+    def test_research_names_and_building_prerequisites(self):
+        for building, slug, name in (
+            ("kleiner-eisenminenkomplex", "das-loch-die-pfadfinder",
+             "Das Loch, die Pfadfinder und eine neunschwänzige Lederpeitsche mit Stahlkugeln an den Spitzen"),
+            ("siedlungskomplex", "irgendwer-sollte-mal-wieder-aufraeumen",
+             "Irgendwer sollte mal wieder aufräumen. Ach, ich zieh einfach um. Wohin blos?"),
+            ("eisschmelzanlage-alphaeins", "werbung-fuer-quellgesundes-wasser",
+             "Werbung für quellgesundes Wasser aus quellgesundem Methaneis"),
+            ("wasserwerk", "vv4a", "VV4A research"),
+            ("kleiner-stahlkomplex", "groesse-macht-doch-was-aus", "Größe macht doch was aus"),
+        ):
+            with self.subTest(building=building):
+                target = "research/" + slug
+                self.assertIn("\n# " + name + "\n", self.authored(target))
+                self.assert_link("buildings/" + building, target, name)
+        self.assert_link("buildings/icecrusher-v3b", "research/crush-the-ice-baby",
+                         r"Crush the Ice, Baby \*hust\*")
+        self.assertIn("`Crush the Ice, Baby *hust*`", self.authored("research/crush-the-ice-baby"))
+        self.assert_link("buildings/kraftwerk-fernwaermekomplex", "research/heisser-oehm-hust-rauch")
+        mine = "buildings/kleiner-eisenminenkomplex"
+        self.assert_link(mine, "buildings/ein-berg", "Ein Berg")
+        self.assertNotIn("ein-loch.md", self.authored(mine))
+        self.assertNotIn("resources/vv4a.md", self.authored("buildings/wasserwerk"))
+
+    def test_construction_hours_and_revision_difference(self):
+        for hours, buildings in (
+            (1, ("solarplatten",)),
+            (3, ("kleine-chemiefabrik", "kraftwerk-solar", "walzwerk")),
+            (4, ("design-eiscrusher", "tauchsieder-mkiv")),
+            (6, ("kraftwerk-verbrennung",)),
+            (8, ("grosse-chemiefabrik", "glace", "grosses-vv4a-walzwerk", "wasserwerk")),
+            (10, ("kleiner-eisenminenkomplex", "kraftwerk-brennstoffzellen", "kleiner-stahlkomplex")),
+            (12, ("icecrusher-v3b", "kraftwerk-atom", "kraftwerk-fusionsreaktor", "eisschmelzanlage-alphaeins")),
+            (15, ("fernwaermekraftwerk",)),
+            (24, ("kraftwerk-solar-orbital",)),
+            (48, ("kraftwerk-fernwaermekomplex",)),
+        ):
+            for building in buildings:
+                with self.subTest(building=building):
+                    self.assertIn(f"**Construction** · {hours} h.", self.authored("buildings/" + building))
+        self.assertIn("8 h in revision 9425, 10 h in 11338 and 11652",
+                      self.authored("buildings/kleiner-chemischer-fabrikkomplex"))
+        self.assertIn("dash", self.authored("buildings/tauchsieder-mkiv"))
+
+    def test_charges_and_yards_keep_unknowns_distinct(self):
+        self.assert_link("buildings/massdriver", "resources/energie", "Energie")
+        self.assertIn("[Energie](../resources/energie.md) per 1,000", self.authored("buildings/massdriver"))
+        for yard, ships in (
+            ("grosse-werft", ("big-daddy", "kronk", "mule", "kamel-z-98")),
+            ("dn-werft", ("artefaktsammelbasis-beta", "flughund", "gargoil",
+                          "kampfbasis-gamma", "seepferdchen", "zeus")),
+        ):
+            for ship in ships:
+                with self.subTest(ship=ship):
+                    self.assert_link("ships/" + ship, "buildings/" + yard)
+        for ship in ("manta", "kampfbasis-beta"):
+            self.assertNotIn("-werft.md", self.authored("ships/" + ship))
+        flight, _, cards = self.authored("ships/kamel-z-98").partition("**Construction · Kamel · Q2272**")
+        early, _, late = cards.partition("**Construction · Kamel z-98 · Q4723**")
+        self.assertIn("20 / blank", flight)
+        self.assertIn("Grosse Orbitale", early)
+        self.assertIn("[Eis](../resources/eis.md) · 0 / 0", early)
+        self.assertIn("[Große Werften](../buildings/grosse-werft.md)", late)
+        self.assertIn("Eisen / Eis · - / -", late)

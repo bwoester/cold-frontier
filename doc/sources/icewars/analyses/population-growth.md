@@ -86,53 +86,14 @@ sources:
   - id: Q4455
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q1353
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1591
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2798
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2800
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3279
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3879
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3957
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4248
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3880
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3930
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4215
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4319
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4941
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
 ---
 # Bevölkerungswachstum and the FAQ formulas
 
 **One more resident could sharply reduce the displayed growth rate.**
-*Bevölkerung* says larger populations grow faster and directs readers
+*[Bevölkerung](../resources/bev.md)* says larger populations grow faster and directs readers
 to the FAQ. There the rate rises within bands and drops at boundaries.
 The population article also names satisfaction. None of the following
-expressions contains an explicit *Zufriedenheit* term.[^Q5067][^Q0222][^Q5193]
+expressions contains an explicit *[Zufriedenheit](../resources/zufriedenheit.md)* term.[^Q5067][^Q0222][^Q5193]
 
 ## Four readings of the growth rule
 
@@ -197,32 +158,24 @@ poor sites, leaving the timing of improvement ambiguous.[^Q1672][^Q3430][^Q4159]
 For mood buildings the same account gives one percent effect change
 per two percentage points away from 100. Its examples imply factors
 1.25 at 150% and 0.80 at 60%. This is a separate relationship from
-the growth rate. The late *Genetik* edit lists *Ich will es hübsch*
+the growth rate. The late *Genetik* edit lists *[Ich will es hübsch](../genetics/ich-will-es-huebsch.md)*
 for two points. The one-time home planet example goes from 200% to
 250%, consistent with adding 50 percentage points. Moving the capital
 after selection reportedly has no effect.[^Q5095][^Q5179]
 
 ## Sources of population outside ordinary growth
 
-- **Ureinwohner.** An early account describes 200 potential workers
+- **[Ureinwohner](../features/ureinwohner.md).** An early account describes 200 potential workers
   with their own housing, an unnamed special building and 10–40 water
   without ice or energy. Revision 8528 adds 500 ice and water capacity.
   A *Kampfbasis* gets the water and storage benefits while the people
   stay on the planet.[^Q0513][^Q1746] In 11639 the narrative still mentions
   a spring, yet the figures omit its yield and deny universal pairing
-  with *Natürliche Quelle*. Revision 11819 again lists the yield and
+  with *[Natürliche Quelle](../features/natuerliche-quelle.md)*. Revision 11819 again lists the yield and
   specifies that water only accrues after the colony centre finishes.
   No rule settles extra taxation, drinking or the planet cap for the
   200 people.[^Q4047][^Q4455]
-- **Klonzentrum.** Two early accounts speculate about penguins and
-  admit ignorance of the function. Revision 9771 and an undated
-  witness describe a player command under *Wirtschaft* requiring
-  the building. Spending more resources reportedly increases the
-  chance of success.[^Q1353][^Q1591][^Q2798][^Q2800] The separate building articles
-  recommend cloning for slow growth and link to the menu.[^Q3279][^Q3879][^Q3957][^Q4248]
-  The five menu layouts of 11299 retain the prerequisite and chance
-  claim. The wiki presents part as a quotation. Its in-game origin,
-  price schedule, failure cost, yield and housing check remain open.[^Q3880][^Q3930][^Q4215][^Q4319][^Q4941]
+- The [Klonzentrum](../buildings/klonzentrum.md) command requires a building. The player’s expenditure affects a reported chance, with no established yield.
 
 [Housing and transport](../mechanics/population.md) · [Water shortage](../mechanics/water-shortage.md) · [Satisfaction and strikes](../mechanics/strikes.md)
 
@@ -234,6 +187,7 @@ after selection reportedly has no effect.[^Q5095][^Q5179]
 
 - [Bevölkerung, housing and crews](../mechanics/population.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](player-help.md)
+- [Klonzentrum](../buildings/klonzentrum.md)
 - [Reading a planet before committing a ship](planet-survey.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 - [Zufriedenheit, Streik and Aufstände](../mechanics/strikes.md)
@@ -268,16 +222,3 @@ after selection reportedly has no effect.[^Q5095][^Q5179]
 [^Q1746]: [Q1746](../sources.csv) Z3-15
 [^Q4047]: [Q4047](../sources.csv) Z3-13
 [^Q4455]: [Q4455](../sources.csv) Z9-23
-[^Q1353]: [Q1353](../sources.csv) Z1
-[^Q1591]: [Q1591](../sources.csv) Z1
-[^Q2798]: [Q2798](../sources.csv) Z1-4
-[^Q2800]: [Q2800](../sources.csv) Z1-4
-[^Q3279]: [Q3279](../sources.csv) Z1
-[^Q3879]: [Q3879](../sources.csv) Z1
-[^Q3957]: [Q3957](../sources.csv) Z1
-[^Q4248]: [Q4248](../sources.csv) Z1
-[^Q3880]: [Q3880](../sources.csv) Z1-5
-[^Q3930]: [Q3930](../sources.csv) Z1-5
-[^Q4215]: [Q4215](../sources.csv) Z1-5
-[^Q4319]: [Q4319](../sources.csv) Z1-5
-[^Q4941]: [Q4941](../sources.csv) Z1-5

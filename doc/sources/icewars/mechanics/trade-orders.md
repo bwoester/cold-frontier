@@ -290,9 +290,9 @@ two different ways of getting paid.[^Q4312][^Q4284][^Q5078]
 ## Which transaction did the player initiate?
 
 The April 2004 *Handel* edit calls ship trading future work. June points
-buyers to a *Raumstation*. December also lists access to a built *Bank*.[^Q0001][^Q0075][^Q0178][^Q1000][^Q1217]
+buyers to a *[Raumstation](../buildings/raumstation.md)*. December also lists access to a built *Bank*.[^Q0001][^Q0075][^Q0178][^Q1000][^Q1217]
 Revision 8612 explicitly adds player transport and transfers as an
-alternative to the *Handelsgesellschaft* (HG). The six structures are
+alternative to the *[Handelsgesellschaft](../buildings/handelsgesellschaft.md)* (HG). The six structures are
 one textual witness. These edits date explanations, leaving rollout
 and coexistence open.[^Q5198][^Q1437][^Q3311][^Q4206][^Q4243][^Q4888]
 
@@ -337,12 +337,12 @@ a separate purpose.[^Q4103]
 1. **Find**. Early *Schiffskauf* requires a visible station. Select one
    to see types and counts, filter or sort by criteria including
    resource price, *Kosten-Nutzen-Verhältnis* and flight duration.[^Q0126][^Q0337]
-   Revision 9015 adds *Kleine Kommunikationsanlage* level 1 and
+   Revision 9015 adds *[Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)* level 1 and
    mentions Credits and a water rate. The comic guide even describes
    sellers asking for steel, iron or energy. This is testimony about
    barter, insufficient to reconstruct conversion or delivery.[^Q3859][^Q4207][^Q4254][^Q4787]
 2. **Qualify**. *Schiffhandel* gives a local limit of 50 Sols and
-   *Niederlassung der Sirius Corp* access to all stations. How distance
+   *[Niederlassung der Sirius Corp](../buildings/sirius.md)* access to all stations. How distance
    and visibility interact at the boundary, and whether contact hardware
    is still checked with a branch, remain open. Sirius supplies new,
    potentially dated ships as the game progresses. Stations also broker
@@ -350,7 +350,7 @@ a separate purpose.[^Q4103]
 3. **Price**. A branch allows offers at the seller's price. Later
    passages warn about usury without giving a ceiling or penalty and
    add remote buying.[^Q0209][^Q1033][^Q1390][^Q1646] KNV compares asking price to
-   self-build cost ignoring modifiers from *Kommunismus*, genetics and
+   self-build cost ignoring modifiers from *[Kommunismus](../governments/kommunismus.md)*, genetics and
    asteroids. A hidden KNV therefore conceals a comparison that already
    omits individual discounts.[^Q4249]
 4. **Send and wait**. Earlier *Schiffe verkaufen* calls the venue HG,
@@ -400,8 +400,11 @@ under a particular sitter login can be inferred from advice.[^Q1222][^Q2335][^Q2
 - [Buddler, Fleeter and the financing of research](../scenarios/alliance-support.md)
 - [From a ship order to first use](ship-orders.md)
 - [Handelsgesellschaft and the monarch's trade limit](../analyses/trade-storage.md)
+- [Niederlassung der Sirius Corp](../buildings/sirius.md)
 - [Player shortcuts, warnings and order settings](player-controls.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
+- [Raumstation](../buildings/raumstation.md)
+- [Settlers Delight](../ships/settlers-delight.md)
 - [Steuern, Credits and unemployment support](taxes.md)
 - [Transporters, payloads and passengers](../analyses/transporters.md)
 - [Who acted in IceWars? Aliens, Piraten and Sirius Corp](../analyses/non-player-actors.md)

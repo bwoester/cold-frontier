@@ -257,8 +257,8 @@ order for events sharing a timestamp.
 
 **One visible arrival.** A guide describes a mixed force with warships,
 transports and bombers facing a timely returning fleet. It recommends
-fighters or corvettes against bombers. Individual entries praise Sheep
-against Atombomber, Shark and Sirius X300 as interceptors, and Hunter's
+fighters or corvettes against bombers. Individual entries praise [Sheep](../ships/sheep.md)
+against [Atombomber](../ships/atombomber.md), [Shark](../ships/shark.md) and [Sirius X300](../ships/sirius-x300.md) as interceptors, and Hunter's
 accuracy. The orbital guide also suggests anti-bomber weapons. No kill
 counts follow from those recommendations.[^Q2802][^Q4337][^Q5025][^Q0376][^Q0641][^Q0364][^Q1747][^Q1354][^Q2001][^Q4991][^Q4163]
 
@@ -322,7 +322,7 @@ an unchanged rule through Runde XII.[^Q1308][^Q1019][^Q5226][^Q1378][^Q1813][^Q2
 - [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Ordnermanagement and message retention](message-folders.md)
-- [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
+- [Rosa-Plüschhasen-Spezialschiff](../ships/rosa.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
 - [Verteidigungsstellungen and the limits of the Simulator](defence.md)
 

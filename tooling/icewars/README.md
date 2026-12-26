@@ -32,6 +32,9 @@ a German name and a slug. Use the directory to distinguish them.
 
 1. Choose a folder. The supported pairs are `buildings` / `historical-building`,
    `resources` / `historical-resource`, `research` / `historical-research`,
+   `defences` / `historical-defence`, `planet-types` / `historical-planet`,
+   `features` / `historical-feature`, `governments` / `historical-government`,
+   `genetics` / `historical-genetic`, `artifacts` / `historical-artifact`,
    `ships` / `historical-ship`, `mechanics` / `historical-mechanic`,
    `scenarios` / `historical-scenario`, `analyses` / `historical-analysis`,
    `strategies` / `historical-strategy`, `history` / `historical-history`
@@ -79,9 +82,11 @@ new witness differs, record its period separately. Recheck the assumptions
 and unit ratios before changing the example.
 
 **Later migrations.** Add a category to `KINDS` in [guide.py](guide.py)
-with its first supported entry. Follow the same folder and singular type
-pattern for defences, planet types, planet features, governments,
-genetics and artifacts. Keep a combined account
+with its first supported entry. Extract an object when an existing claim
+establishes a property, function or prerequisite. Leave mere names in context.
+Keep the competing readings together as in the
+[Wasserwerk](../../doc/sources/icewars/buildings/wasserwerk.md). Link from
+the worked case and state which reading the calculation uses. Keep a combined account
 when the interaction itself needs explanation. Compare the union of
 (source, content, aspect, locator) before and after splitting, check each
 qualification and repair incoming links. One citation may support several

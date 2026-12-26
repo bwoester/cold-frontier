@@ -34,7 +34,7 @@ Could the player now order a [Kleines Stahlwerk](../buildings/kleines-stahlwerk.
 
 - **A specific tier.** The [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
   article (revision 10325) explicitly names itself as required for both
-  works. The large mine article requires Robotik for its own construction
+  works. The large mine article requires [Robotik](../research/robotik.md) for its own construction
   and gives no substitution rule.[^Q2894][^Q3978]
 - **A building class.** *Liste von Förderungsgebäuden* (11338) asks for
   *Eisenmine* on both rows. Only the [large works](../buildings/grosses-stahlwerk.md)
@@ -65,15 +65,25 @@ it would also leave the question of prior ownership open.
 
 **Referenced by**
 
+- [Area 42 (unterirdischer Forschungskomplex)](../buildings/area-42-unterirdischer-forschungskomplex.md)
 - [Building prerequisites, unlocks and limits](building-unlocks.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
+- [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
+- [Großes Forschungslabor](../buildings/grosses-forschungslabor.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md)
+- [Größe macht doch was aus](../research/groesse-macht-doch-was-aus.md)
 - [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
+- [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md)
+- [Kleines Forschungslabor](../buildings/kleines-forschungslabor.md)
 - [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
+- [Orbitaler Forschungskomplex](../buildings/orbitaler-forschungskomplex.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robotik](../research/robotik.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
+- [Stahl](../resources/stahl.md)
+- [VV4A-Walzwerk](../buildings/walzwerk.md)
 
 <!-- /icewars:links -->
 

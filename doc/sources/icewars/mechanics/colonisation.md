@@ -234,7 +234,7 @@ sources:
 # Kolonisation from dispatch to resettlement
 
 The strongest timing clue comes from a pair of exceptions. A spring
-or *Ureinwohner* can show water production while **no water accumulates
+or *[Ureinwohner](../features/ureinwohner.md)* can show water production while **no water accumulates
 until the automatic centre is complete**. The founding guide separately
 says deductions wait during construction. These accounts put a boundary
 inside the life of a colony. They leave the order of the first credit
@@ -243,31 +243,21 @@ and the first deduction open.[^Q4449][^Q4455][^Q5207]
 ## Who can found another world?
 
 The *Startplanet* is initially the *Hauptplanet*, shown on login.
-Building *Hauptquartier* on a colony can move this designation. The
-relocation article names *Interstellarem Vordringen* and hints at a
+Building *[Hauptquartier](../buildings/hauptquartier.md)* on a colony can move this designation. The
+relocation article names *[Interstellarem Vordringen](../research/vordringen.md)* and hints at a
 government gate. It warns that visible home coordinates can expose a
 cluster of valuable buildings and nearby colonies. Relocation offers
 no guaranteed protection. In this context HP means *Hauptplanet*,
 though it can also mean *Hasenpriester*.[^Q2107][^Q2407][^Q2709][^Q3900][^Q4074][^Q4136][^Q4798][^Q5126]
 
-From the beginning the player has room for **one more** colony.
-Further expansion uses the highest *Kolonisationszentrum* level across
-the player's holdings. Two level-one centres still permit only the
-main planet plus two colonies. Prices rise by level. At first only two
-levels can be built. Higher ones require research whose description
-may omit the unlock.[^Q0235][^Q0986][^Q2006][^Q3347][^Q4202]
+From the beginning the player has room for **one more** colony. Expansion uses the highest [Kolonisationszentrum](../buildings/kolonisationszentrum.md) level across the account. Two level-one centres still permit only the main planet plus two colonies.[^Q0235][^Q0986][^Q2006][^Q3347][^Q4202]
 
-The July 2004 edit calls the gate
-*Kolonisationszentrale*. The November edit calls it *Kolonisationszentrum*.
-The actual links in the 2005 and 2009 lists point to the latter. The
-automatic local installation is called *Kolozentrale* or *Koloniezentrale*
-in the founding and ship accounts. Building that installation on arrival does not
-demonstrate a new expansion right.[^Q0057][^Q0189][^Q0991][^Q5207][^Q5085][^Q4934]
+Watch the change from *Kolonisationszentrale* to *Kolonisationszentrum* in 2004. The automatic local installation called *[Kolozentrale](../buildings/koloniezentrale.md)* or *Koloniezentrale* serves another purpose.[^Q0057][^Q0189][^Q0991][^Q5207][^Q5085][^Q4934]
 
 The cap sentence uses *Koloniezentrale* even on the page about
 *Kolonisationszentrum*.[^Q4202] The May 2006 wording explicitly includes the
 main planet in **ten worlds**.[^Q1106][^Q1132][^Q2287] Revision 8804 adds the named technology
-*Kolonie auf felsigen Planeten* to the checklist. The free first slot
+*[Kolonie auf felsigen Planeten](../research/kolonie-auf-felsigen-planeten.md)* to the checklist. The free first slot
 does not by itself satisfy research, population, ship or site gates.[^Q2321][^Q2491]
 The later layouts retain both the check and the cap.[^Q3333][^Q3557][^Q4124][^Q4706][^Q4897][^Q5207]
 
@@ -347,8 +337,8 @@ the second-world trigger more precisely or renews protection per colony.[^Q2521]
   is water. They give no separate grace clock, exact start before
   construction, exhaustive list of charges or settlement of past dues.
   Waiver and delayed collection remain distinguishable possibilities.[^Q0057][^Q0189][^Q0564][^Q0991][^Q5207]
-- **Special sites.** *Mystische Quelle*, later *Natürliche Quelle*,
-  supplies 5–50 water without ice, power or a Tauchsieder.[^Q0507][^Q1947][^Q4449]
+- **Special sites.** *[Mystische Quelle](../features/natuerliche-quelle.md)*, later *Natürliche Quelle*,
+  supplies 5–50 water without ice, power or a [Tauchsieder](../buildings/tauchsieder-mkiv.md).[^Q0507][^Q1947][^Q4449]
   *Ureinwohner* bring 200 workers with homes and a special building.[^Q0513][^Q1746]
   Accounts report 10–40 water without ice or energy and later +500
   ice/water capacity. One version omits the range and warns the
@@ -416,6 +406,10 @@ up a colony or dismantle a base. The consequences differ.[^Q0145][^Q0280][^Q2361
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
 - [Galaxy access and the hazards of travel](site-changes.md)
 - [Highscore-Spieler and what counted](../analyses/highscore.md)
+- [Kolonie auf felsigen Planeten](../research/kolonie-auf-felsigen-planeten.md)
+- [Koloniezentrale](../buildings/koloniezentrale.md)
+- [Kolonisationszentrum](../buildings/kolonisationszentrum.md)
+- [Natürliche Quelle](../features/natuerliche-quelle.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Registration, logins and switching accounts](account-access.md)
@@ -423,6 +417,7 @@ up a colony or dismantle a base. The consequences differ.[^Q0145][^Q0280][^Q2361
 - [Stationieren, defence and getting home](stationing.md)
 - [Terraforming before and after settlement](terraforming.md)
 - [Unbekannte Flotten and blocked transports](blockades.md)
+- [Ureinwohner](../features/ureinwohner.md)
 - [Urlaubsmodus and incoming fleets](vacation.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [What arrived with a colony ship?](../analyses/colony-ships.md)

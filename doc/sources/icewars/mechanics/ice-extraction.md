@@ -86,9 +86,6 @@ sources:
   - id: Q5077
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q2936
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q4449
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -119,7 +116,7 @@ per point above that. Ice has a 30% reference value.[^Q5191]
   examples. They do not prove a separate threshold at 10%, a precise
   curve over time or a debit per unit.[^Q2778]
 - The other two layouts retain both examples, the ambiguous ending and
-  the alternative of a costly, slow-to-build Eisplanet with a 15% floor.
+  the alternative of a costly, slow-to-build [Eisplanet](../planet-types/eisplanet.md) with a 15% floor.
   The planet article also mentions the research barrier.[^Q3467][^Q5112][^Q3386]
 - *Ressourcen* describes months of decline depending on extraction
   strength, from 30% to 5%, or to 15% on ice worlds.[^Q5252]
@@ -127,7 +124,7 @@ per point above that. Ice has a 30% reference value.[^Q5191]
   agrees on the two floors. Neither the recollection nor a comparison
   at 30% establishes the starting value on every world in every round.
 
-**Why a scan can show less.** *Violetter Nebel* and the later *Nebel*
+**Why a scan can show less.** *[Violetter Nebel](../features/violetter-nebel.md)* and the later *Nebel*
 compilation explicitly allow 0% and advise ongoing water supply.[^Q0516][^Q4491]
 The June 2011 [artifact report](artifacts.md#what-changes-on-the-planet)
 already describes raising a sub-5% world to 5%. The August 2013 edit
@@ -138,13 +135,13 @@ extraction changes a positive value already below the floor is unknown.
 **Could the colony survive without an ice shipment?** The violet
 account calls for continuous water supply at zero ice. Imported water
 bypasses melting. Imported ice still needs [conversion](conversion.md#three-chains-and-two-water-bills).
-*Natürliche Quelle* and *Ureinwohner* offer
+*[Natürliche Quelle](../features/natuerliche-quelle.md)* and *[Ureinwohner](../features/ureinwohner.md)* offer
 [water without ice](conversion.md#water-without-ice), but the colony
 can display production before the centre finishes and water accrues.
 None of these descriptions demonstrates either feature together with
 zero ice in violet. Compare [what happens when water runs out](water-shortage.md).[^Q4491][^Q4449][^Q4455]
 
-**Other interventions.** *Techteams* describes an immediately active
+**Other interventions.** *[Techteams](../buildings/techteams.md)* describes an immediately active
 building after colonisation. Pick one of iron, chemicals or ice using the
 final scan values. Eligibility is described once each with the first KISS
 and first INS. Abandoning the colony removes the improvement.[^Q3569]
@@ -156,9 +153,9 @@ shows the risk of applying it twice.[^Q2915]
 
 All three Sirius tiers explicitly depend on density.[^Q3255][^Q3048][^Q3966]
 With the same stated 30% ice benchmark and no genetic or government
-adjustments, *Förderungsgebäude* 9425 gives 20 and 80 Eis/h for the
+adjustments, *Förderungsgebäude* 9425 gives 20 and 80 [Eis](../resources/eis.md)/h for the
 first two. *Liste von Förderungsgebäuden* 11338 gives 21, 84 and 252.
-The first two still cost 1 and 5 Energie/h. The third expense is a dash.
+The first two still cost 1 and 5 [Energie](../resources/energie.md)/h. The third expense is a dash.
 The shared 5% increase is arithmetic. It could reflect a correction or
 a different ruleset. A dated unmodified production panel would help.[^Q2508][^Q3882]
 
@@ -171,16 +168,10 @@ full [store](storage.md) on the other two outputs.[^Q2535][^Q4283]
 
 ## A colony bonus with two incompatible calculations
 
-*Kolonieinfo* distinguishes local buildings from global effects such as
-government.[^Q2936] *Roboter Minen Komplex* and *Roboterminenkomplex*
-describe a two-day local building boosting iron, chemicals and ice by
-40%. It requires the Robotermining research. Neither a miner ship for
-the complex nor the complex for remote operations is required. The
-authors favour the most productive colony first and advise covering
-the extra 500 Chemie and 1,000 Energie. The interval is unspecified.[^Q1309][^Q4290]
+Separate the 40% local effect of the [Roboterminenkomplex](../buildings/roboterminenkomplex.md) from remote Robotermining. The colony comparison tests the stacking order.
 
 Both examples use the [large iron mine](../buildings/grosse-eisenmine.md) at 213%
-with the complex, Diktatur and a 10% genetics advantage.
+with the complex, [Diktatur](../governments/diktatur.md) and a 10% genetics advantage.
 
 - Earlier text and all three layouts of 10947 combine the bonuses into a 1.2
   factor. Recalculation gives `80 × 2.13 × 1.4 × 1.2 = 286.272`.[^Q1309][^Q3290]
@@ -202,13 +193,21 @@ the ice normalisation or [conversion bonuses](conversion.md).
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Artefakt from discovery to removal](artifacts.md)
+- [Design Eiscrusher der Sirius Corp](../buildings/design-eiscrusher.md)
+- [Eis](../resources/eis.md)
+- [Eiscrusher der Sirius Corp, Typ Glace la mine](../buildings/glace.md)
+- [Eisplanet](../planet-types/eisplanet.md)
 - [Genetik prices, combinations and changes](genetics.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
+- [Icecrusher V3b](../buildings/icecrusher-v3b.md)
 - [Lager and the last free slot](storage.md)
-- [Reading a planet before committing a ship](../analyses/planet-survey.md)
+- [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Roboterminenkomplex](../buildings/roboterminenkomplex.md)
 - [Robotermining at a full Ressbasis](robot-mining.md)
+- [Techteams](../buildings/techteams.md)
 - [Umwandlung from input to output](conversion.md)
+- [Wenig Rohstoffe](../features/wenig-rohstoffe.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -242,6 +241,5 @@ the ice normalisation or [conversion bonuses](conversion.md).
 [^Q3962]: [Q3962](../sources.csv) Z1-7, Z9-15
 [^Q4290]: [Q4290](../sources.csv) Z1-2, Z10-24
 [^Q5077]: [Q5077](../sources.csv) Z1-2, Z10-24
-[^Q2936]: [Q2936](../sources.csv) Z18-21
 [^Q4449]: [Q4449](../sources.csv) Z9-18
 [^Q4455]: [Q4455](../sources.csv) Z15-24

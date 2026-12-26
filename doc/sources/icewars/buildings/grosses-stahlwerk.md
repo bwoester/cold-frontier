@@ -14,6 +14,12 @@ sources:
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics, resources, research]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Großes Stahlwerk
 
@@ -25,7 +31,7 @@ same output before conversion bonuses. Both carry revision 10308.[^Q3656][^Q2890
 
 **Construction** · Allow eight hours. The list requires [VV4A research](../research/vv4a.md)
 and an *Eisenmine*. The [eligible mine tier](../mechanics/steelworks.md#which-prerequisite-counts)
-is disputed. The row supplies no construction bill or workforce.[^Q3882]
+is disputed. The row supplies no construction bill or workforce.[^Q2508][^Q3882][^Q4113]
 
 **Per hour** 80 Stahl for 160 Eisen and 80 Energie.[^Q3882]
 
@@ -42,6 +48,7 @@ stops or restarts under [short supply](../mechanics/conversion.md#which-shortage
 
 - [Kleine Eisenmine](kleine-eisenmine.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
+- [Umwandlung from input to output](../mechanics/conversion.md)
 - [VV4A research](../research/vv4a.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
@@ -51,3 +58,5 @@ stops or restarts under [short supply](../mechanics/conversion.md#which-shortage
 [^Q2890]: [Q2890](../sources.csv) Z1
 [^Q4019]: [Q4019](../sources.csv) Z1
 [^Q3882]: [Q3882](../sources.csv) Z25-27, Z34-35
+[^Q2508]: [Q2508](../sources.csv) Z20, Z22, Z27-28
+[^Q4113]: [Q4113](../sources.csv) Z25, Z27, Z34-35

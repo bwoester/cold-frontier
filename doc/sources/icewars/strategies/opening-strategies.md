@@ -173,19 +173,19 @@ word “first” identifies a rule set.[^Q2836][^Q2945][^Q3485][^Q5024][^Q2941][
 
 ## Could surplus power buy the missing research?
 
-**Tax route.** The writer suggests a *Stadtzentrum* permits a rise of
+**Tax route.** The writer suggests a *[Stadtzentrum](../buildings/stadtzentrum.md)* permits a rise of
 ten **percentage points** in the tax setting. Its table gives +0.5
-base satisfaction, subject to living conditions and *Monarchie*.
+base satisfaction, subject to living conditions and *[Monarchie](../governments/monarchie.md)*.
 Working residents bring in taxes. Free residents cost support.
 Employment can change both sides and tax discontent can rise at a
 worker threshold. The guide's [Spaceport calculation](../mechanics/taxes.md#what-can-be-calculated)
 adds 75% to gross tax receipts before support. None of this fixes
 how much revenue a ten-point change buys.[^Q2941][^Q2790][^Q5067][^Q2772]
 
-**Market route.** Building a *Handelsgesellschaft* (HG) uses supplies
-also wanted for research. The player reports a price of zero for Energie
-despite surplus orbital generation, considers selling Eisen and hopes
-to recover Stahl. The HG account describes variable quotes from the
+**Market route.** Building a *[Handelsgesellschaft](../buildings/handelsgesellschaft.md)* (HG) uses supplies
+also wanted for research. The player reports a price of zero for [Energie](../resources/energie.md)
+despite surplus orbital generation, considers selling [Eisen](../resources/eisen.md) and hopes
+to recover [Stahl](../resources/stahl.md). The HG account describes variable quotes from the
 market's perspective, a separate trade limit, 100 Credits per trade
 and 4% of value. It explicitly warns of losses on power sales.[^Q2941][^Q2784]
 
@@ -222,7 +222,7 @@ and [outside help for a late entrant](../scenarios/research-support.md#a-player-
   transport sequence records spending order. *Forschung* confirms
   some building gates including the university, without establishing
   that whole chain. The +15% research bonus of
-  *Demokratie* matters because the cited [government](../mechanics/government.md) choice is permanent.[^Q2941][^Q2486][^Q2594]
+  *[Demokratie](../governments/demokratie.md)* matters because the cited [government](../mechanics/government.md) choice is permanent.[^Q2941][^Q2486][^Q2594]
 - **Exposure.** The writer considers moving excess power, questions
   keeping 45,000, and recommends transports, one or two scanners
   before expiry and three or four empty planetary positions to equip
@@ -230,11 +230,10 @@ and [outside help for a late entrant](../scenarios/research-support.md#a-player-
   can stay blind after resupply. Empty [defence places](../mechanics/defence.md)
   cannot establish a timely response.[^Q2941][^Q1999]
 - **Idle time or protection.** The guide hesitates over early
-  *Human Genom Projekt* because of *semiintelligente KI-Technik*.
-  The linked *Genetik* calls it *Human Gnome Projekt*. Its initial five points
-  could buy *Meister der Bunker* (two, one grant on the main world)
-  or *Der Lehrling von Ikea* (five), but cannot alone buy *Meister
-  des Ikea* (nine). The guide's shorthand of 100% restricted versus
+  *Human Genom Projekt* because of *[semiintelligente KI-Technik](../research/semiintelligente-ki-technik.md)*.
+  The linked *Genetik* calls it *[Human Gnome Projekt](../research/human-gnome-projekt.md)*. Its initial five points
+  could buy *[Meister der Bunker](../genetics/meister-der-bunker.md)* (two, one grant on the main world)
+  or *[Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)* (five), but cannot alone buy *[Meister des Ikea](../genetics/meister-des-ikea.md)* (nine). The guide's shorthand of 100% restricted versus
   80% general minutes omits the apprentice's decline after 72 idle
   hours. Waiving queue penalties costs four points. The first extra
   slot requires that choice and another five. Check
@@ -248,13 +247,13 @@ The *Monarchen* example shows 224% living conditions and gravity
 0.59, leaving deposits unspecified. The writer favours abundant labour,
 gravity below one and Gold, tolerates weaker deposits when converting
 for allies, and wants 100% research where labs matter. The final hint
-links to *Blauer Nebel*. Its separate description already includes the
+links to *[Blauer Nebel](../features/blauer-nebel.md)*. Its separate description already includes the
 doubling in the scan and cuts scanner range to a quarter. The link cannot
 locate the example or guarantee the suggested high tax settings.[^Q3261][^Q3457][^Q2871]
 
 The [Goldmine](../analyses/production-buildings.md#what-did-a-goldmine-pay)
 row gives +50% tax income. *Monarchie* separately improves positive
-mood buildings and trade capacity and opens *Kommerztempel*. The
+mood buildings and trade capacity and opens *[Kommerztempel](../buildings/kommerztempel.md)*. The
 author's suggested extra 100% living conditions to compensate for
 missing Gold is a preference with no demonstrated exchange rate.
 Compare a [specialist colony](#what-can-a-specialist-give-up).[^Q3261][^Q3882][^Q2594]
@@ -266,24 +265,24 @@ compare many unoccupied worlds for the desired deposit. With little
 labour and no tax ambition it welcomes slow population growth and
 discounts unrelated deposits, shipbuilding and research. That does
 not remove the need for water, staffing or access to the site.
-It recommends looking in a *Chaosgalaxie* once an *INS* makes
+It recommends looking in a *[Chaosgalaxie](../features/chaos.md)* once an *INS* makes
 [intergalactic settlement](../analyses/colony-ships.md) possible. Its 0.5–2 G range extends to 0–5 with genetics.
 The September 2008 edit adds 12 G. The later genetics list requires
 a second choice for that limit.[^Q2544][^Q3256][^Q3401][^Q3431][^Q3623][^Q4222][^Q4338][^Q5179]
 
 *Monokulturen* tolerates 20% higher building cost and time for a
-radioactive site showing 218% Chemie. The linked description already
+radioactive site showing 218% [Chemie](../resources/chemische-elemente.md). The linked description already
 includes the chemical enhancement in the scan. Even this “only Chemie”
 example adds extraction and processing to reduce imports, scanners
 and chemical storage. Omitting yards and labs here is a local choice.
 Compare [construction time at two sites](../scenarios/mining-race.md#which-site-reaches-the-target-first).[^Q1925][^Q3858][^Q4340][^Q1847]
 
 The March 2010 *Buddler* guide keeps labs and conversion on a
-*Steinklumpen*. A *Monobuddler* also mines there until special worlds
+*[Steinklumpen](../planet-types/steinklumpen.md)*. A *Monobuddler* also mines there until special worlds
 are researched and can supply the converters. It favours enough mood
 and tax buildings to avoid a deficit, little yard capacity, ships
 from a *Fleeter* and enough protected supplies to start another
-resource building. It questions the payback of *Kolonisationszentrum*
+resource building. It questions the payback of *[Kolonisationszentrum](../buildings/kolonisationszentrum.md)*
 levels 7 and 8 before round end. Neither that advice nor the suggested
 three quarters of a fleet player's FP defines an entitlement or cap.
 See [research support](../scenarios/research-support.md#two-players-starting-together).[^Q5008][^Q4986]

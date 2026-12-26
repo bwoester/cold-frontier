@@ -117,11 +117,11 @@ scan is documented.[^Q2917][^Q1410]
 
 ## At which point does movement fail?
 
-| Witness                | Claimed effect                                                                                                                                              | What remains unresolved                                                                 |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| *Unbekannte Flotten*   | Every ship reaching a planet with these visitors is attacked. Transports in **both** directions are described as intercepted and destroyed.[^Q1410][^Q2917] | Attack need not destroy every kind of ship. No dispatch or detection protocol.          |
-| *Chronik Alpha 0.1337* | Describes planets inaccessible in both directions and widespread transporter losses.[^Q2455][^Q3103][^Q3516][^Q4005][^Q4663][^Q4852][^Q5169]                | Retrospective shorthand cannot distinguish a rejected command from a failed voyage.     |
-| *Chaosgalaxie*         | Outgoing resource shipments prevented until the aliens were removed. The same account excludes local Stargates.[^Q3223][^Q3408][^Q4198][^Q5088]             | Clearance ends the stated obstacle. No replay of earlier orders or refund is described. |
+| Witness                                | Claimed effect                                                                                                                                                             | What remains unresolved                                                                 |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| *Unbekannte Flotten*                   | Every ship reaching a planet with these visitors is attacked. Transports in **both** directions are described as intercepted and destroyed.[^Q1410][^Q2917]                | Attack need not destroy every kind of ship. No dispatch or detection protocol.          |
+| *Chronik Alpha 0.1337*                 | Describes planets inaccessible in both directions and widespread transporter losses.[^Q2455][^Q3103][^Q3516][^Q4005][^Q4663][^Q4852][^Q5169]                               | Retrospective shorthand cannot distinguish a rejected command from a failed voyage.     |
+| *[Chaosgalaxie](../features/chaos.md)* | Outgoing resource shipments prevented until the aliens were removed. The same account excludes local [Stargates](../features/stargate.md).[^Q3223][^Q3408][^Q4198][^Q5088] | Clearance ends the stated obstacle. No replay of earlier orders or refund is described. |
 
 For a relief shipment to a [stranded fleet](stationing.md), the first
 account predicts danger even on approach. It supplies no exception
@@ -132,7 +132,7 @@ cannot simply be placed in these galaxies.
 
 ## Follow one shipment
 
-Send a [Systrans](../analyses/transporters.md) with 100 Eisen (100 freight units)
+Send a [Systrans](../analyses/transporters.md) with 100 [Eisen](../resources/eisen.md) (100 freight units)
 between two eligible colonies in the **same** system in galaxy 4.
 Only one site gets visitors. Reverse direction for the second trial.
 Keep reactor output at 100% to exclude overdrive losses. Hold ship,
@@ -163,7 +163,7 @@ and free of bases. Look for an attack before inferring why the colony
 failed. The introduction tells of lost colony ships. The practical
 section predicts attack on arrival but never makes every colony ship
 loss certain. Compare [settlement prerequisites](colonisation.md) and
-the explicitly decorative *Ionensturm*.[^Q5207][^Q1410][^Q2917][^Q1307][^Q5232]
+the explicitly decorative *[Ionensturm](../features/ionensturm.md)*.[^Q5207][^Q1410][^Q2917][^Q1307][^Q5232]
 
 ## Could the visitors be driven off?
 
@@ -176,9 +176,9 @@ replacement sequence, cost, base or guarantee of lasting clearance is
 given.[^Q1410][^Q2917]
 
 - The claimed **near-total resistance to electrical weapons** rests on
-  summaries of fights. Kronk and Shark allegedly did no damage.
-  Hunter, Victim and Vendeta are discouraged without equivalent damage
-  figures. First-generation ships such as Big Daddy reportedly succeeded.
+  summaries of fights. [Kronk](../ships/kronk.md) and [Shark](../ships/shark.md) allegedly did no damage.
+  Hunter, [Victim](../ships/victim.md) and [Vendeta](../ships/vendeta.md) are discouraged without equivalent damage
+  figures. First-generation ships such as [Big Daddy](../ships/big-daddy.md) reportedly succeeded.
   Neither revision links an encounter report with force sizes, hit counts,
   damage or losses. The two versions largely repeat one account.[^Q1410][^Q2917]
 - Those names identify opponents of the visitors. The ship tables call
@@ -208,7 +208,7 @@ given.[^Q1410][^Q2917]
 
 **Referenced by**
 
-- [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
+- [Kronk](../ships/kronk.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
 - [Stationieren, defence and getting home](stationing.md)

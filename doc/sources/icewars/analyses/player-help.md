@@ -298,11 +298,11 @@ To check when the wiki pointed readers to these guides, see
 
 **Naming and conversion.** In March 2004 the owner clicks *Kolonie von…*
 above the picture to rename a planet. The dedicated account opens a list
-of owned worlds. For a minus after building a *Tauchsieder* or *Stahlwerk*,
+of owned worlds. For a minus after building a *[Tauchsieder](../buildings/tauchsieder-mkiv.md)* or *Stahlwerk*,
 the owner must set [Umwandlung](../mechanics/conversion.md). The December FAQ adds
 a route beside *Notizblock* on the [Startseite](../mechanics/colony-overview.md).
-By June 2005 both quantities are explicit. Eis becomes Wasser and Eisen
-becomes Stahl, with energy required as well. A shortcut says nothing
+By June 2005 both quantities are explicit. [Eis](../resources/eis.md) becomes [Wasser](../resources/wasser.md) and [Eisen](../resources/eisen.md)
+becomes [Stahl](../resources/stahl.md), with energy required as well. A shortcut says nothing
 about available inputs, defaults or whether demand still exceeds supply.[^Q0006][^Q0145][^Q0222][^Q1030][^Q3114]
 
 **Starting and continuing research.** The player selects a topic under
@@ -312,7 +312,7 @@ on the lab planet and warns of energy failure. The [lab table](research-laborato
 names the works group directly for the small lab and adds AI research
 for the large one. It need not repeat every upstream dependency. More
 labs are advice. Different obstacles can still block a topic. The FAQ
-cites *Universität*, several predecessors for *Race into Space* and
+cites *[Universität](../buildings/universitaet.md)*, several predecessors for *[Race into Space](../research/race.md)* and
 resource requirements. It supplies neither that project's exact parent
 list nor a universal payment rule.[^Q0668][^Q1030][^Q3470][^Q0006][^Q0553][^Q5227]
 
@@ -341,7 +341,7 @@ December 2004 leaves the divisor above 10,000 open. February 2005 gives
 gravity and a band above 100,000. In 2011 gravity has a floor and research
 adds a displayed modifier. At zero living conditions a positive additive
 term would survive the printed expression despite the prose ruling out
-growth. Check water too. The longer *Bevölkerung* article also mentions
+growth. Check water too. The longer *[Bevölkerung](../resources/bev.md)* article also mentions
 satisfaction. Their order of application is unknown.[^Q0222][^Q0553][^Q1030][^Q2883][^Q4121][^Q5193][^Q5067]
 
 **Two referrals.** From February 2005 the FAQ points out of the article
@@ -361,7 +361,7 @@ A sitter able to research may still be unable to open that menu.[^Q1030][^Q5176]
 
 **Reading the question.** The twelfth topic, added at the top by
 July 2006, sends confused readers to the forum or *Aküfi*. A resolved
-glossary expands FKZ to *Flottenkontrollzentrum* and *Transe* to
+glossary expands FKZ to *[Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)* and *Transe* to
 *Transportschiff*. The unfinished example sentence establishes no
 building prerequisite.[^Q1222][^Q2335][^Q3656]
 
@@ -435,7 +435,7 @@ calculations and their maintenance outside the evidence.[^Q0065][^Q0184][^Q1058]
   [tax calculation](../mechanics/taxes.md) or anonymous access.[^Q1122][^Q1295][^Q2595][^Q3640][^Q5226]
 - **Flight.** From December 2006 the link leads to a manual
   [duration calculation](../mechanics/flight.md). The worked article explains the
-  *Kronk* example. A player without the attacker's ships may be unable
+  *[Kronk](../ships/kronk.md)* example. A player without the attacker's ships may be unable
   to ask the fleet menu for that calculation. An estimate gives no
   extra scan or order.[^Q1730][^Q4079]
 - **Reports.** From July 2007 *KBBot* is described as adding loot and

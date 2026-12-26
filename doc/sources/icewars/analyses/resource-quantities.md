@@ -122,9 +122,6 @@ sources:
   - id: Q4105
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q5078
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q5189
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -190,15 +187,8 @@ Spaces are per unit carried in a compatible hold. *Transportieren*
 calls the classes 1 and 2. One return-load account calls the same
 sets A and B. Q5252 Z28–92 follows the goods in the order below.[^Q3333][^Q3250][^Q3251]
 
-| Good               | Class · spaces | Initial limit | Source and use                                                                                                                                   |
-| ------------------ | -------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Eisen              | 1 · 1          | Unlimited     | Mines and remote extraction supply buildings, especially storage, and Stahl. The author dates iron in shipbuilding to Alpha 0.4.[^Q0969][^Q5252] |
-| Stahl              | 1 · 2          | Unlimited     | Set the Stahlwerk or complex to turn two Eisen and one Energie into one Stahl for ships, buildings or rolling.[^Q0237][^Q1071][^Q5252]           |
-| VV4A               | 1 · 4          | Unlimited     | Set the Walzwerk to convert two Stahl and one Energie per unit for later buildings, ships and defences.[^Q0969][^Q5252]                          |
-| chemische Elemente | 1 · 3          | 5,000         | Factories, complexes and remote extraction supply construction, upkeep and fleet movement. Gas giants are favoured sites.[^Q0969][^Q5252]        |
-| Eis                | 2 · 2          | 5,000         | Extraction supplies some construction and ships as well as water production. The limiting percentage measures the deposit.[^Q0013][^Q5252]       |
-| Wasser             | 2 · 2          | 5,000         | Melting and some power plants supply drinking, building and upkeep needs. One fuel cell row gives both Wasser and Energie.[^Q4113][^Q5252]       |
-| Energie            | 2 · 1          | 5,000         | Solar panels and power plants support buildings, conversion and research. The price warning after panel ten gives no maximum.[^Q0013][^Q5252]    |
+- **Class 1** · [Eisen](../resources/eisen.md) · [Stahl](../resources/stahl.md) · [VV4A as a material](../resources/vv4a.md) · [chemische Elemente](../resources/chemische-elemente.md)
+- **Class 2** · [Eis](../resources/eis.md) · [Wasser](../resources/wasser.md) · [Energie](../resources/energie.md)
 
 **Calculation.** Four Eisen, two Stahl and one VV4A each occupy
 four class 1 spaces. Processing the four Eisen all the way costs
@@ -225,7 +215,7 @@ and [competing water costs](../mechanics/conversion.md#three-chains-and-two-wate
   balance change at reservation and again at pickup.
   A Bunker protects existing goods without adding room.
   Stationed cargo can escape plunder and still be destroyed. Compare [freight](../mechanics/freight.md) and [raid exposure](../scenarios/raid-stock.md).[^Q1331][^Q2903]
-- **Different store.** A sale to the Handelsgesellschaft uses up
+- **Different store.** A sale to the [Handelsgesellschaft](../buildings/handelsgesellschaft.md) uses up
   selling room there. Its stock moves back towards the midpoint
   even without another sale. On a Kampfbasis, goods such as Chemie
   must first move from orbit. Arrival alone cannot establish
@@ -243,7 +233,7 @@ and [competing water costs](../mechanics/conversion.md#three-chains-and-two-wate
 
 ## What else could change?
 
-**Artefakte (Q5252 Z93–94).** The 2007 texts warn against spending Genetik points
+**[Artefakte](../artifacts/artefakt.md) (Q5252 Z93–94).** The 2007 texts warn against spending Genetik points
 on an unfinished feature.[^Q2475][^Q2670][^Q2791] All five layouts of
 revision 10968 say little was known. That edit cannot date activation.[^Q3144][^Q3309][^Q3483][^Q3708][^Q3825]
 
@@ -255,8 +245,8 @@ at the limit open, a later one asserts it. A one-off grant of roughly
 installed. No overflow or repeated grant on reinstallation follows.
 [^Q4040][^Q5171]
 
-**Bevölkerung (Q5252 Z95–96).** A Zelt adds ten places and ten people immediately.
-A kleines Haus has five times the room, initially without the new
+**[Bevölkerung](../resources/bev.md) (Q5252 Z95–96).** A [Zelt](../buildings/zelt.md) adds ten places and ten people immediately.
+A [kleines Haus](../buildings/kleines-haus.md) has five times the room, initially without the new
 residents. Growth depends on water, space and mood. A miner still
 uses housing. A crew member frees it. Early passenger advice gives
 one space per person on special transports and warns of disappearance
@@ -264,7 +254,7 @@ without empty housing at destination. The shopping-centre punchline
 leaves partial admission unresolved. Q1197 replaces the passage with
 a link. [Bevölkerung](../mechanics/population.md) preserves the warning.[^Q0013][^Q1046][^Q1071][^Q1197][^Q3371][^Q5067]
 
-**Zufriedenheit (Q5252 Z97–102).** A local level, capped at 100, responds to taxes
+**[Zufriedenheit](../resources/zufriedenheit.md) (Q5252 Z97–102).** A local level, capped at 100, responds to taxes
 and water scarcity and affects growth and [strikes](../mechanics/strikes.md).
 The summary reports a drop every 500 citizens. *Steuern* alternates between
 workers and people and puts the first increase at 501. Likewise the
@@ -276,20 +266,14 @@ store. It gives no death rate or priority over industry. A positive
 mood modifier can also mask unpaid unemployment support.
 [^Q0237][^Q5252][^Q5253][^Q5067][^Q3114][^Q4105]
 
-**Credits (Q5252 Z103–107).** Taxes and sales to the Handelsgesellschaft fund purchases,
-buildings (including the HG) and research. Earlier lists also name ship
-costs. Unemployment support draws on the balance. One planet can
-help pay another's bill.
-A Bank enables transfers to other players or one's alliance from
-anywhere, with the tax benefit confined to its own planet. Credits
-escape ordinary raids.[^Q1071][^Q1197][^Q5252][^Q4881][^Q5078]
+**Credits.** Follow the account balance separately from local stores.
 
 The alliance founder can set a levy and refusal can jeopardise membership.
 A debt on refusal does not demonstrate cash in the [treasury](../mechanics/alliance-treasury.md).
 No balance ceiling or ordering of simultaneous [payments](../mechanics/taxes.md#which-balance-pays)
 is specified.[^Q1197][^Q5189]
 
-**Forschungspunkte (Q5252 Z108–113).** The player sees a requirement. The colonies
+**[Forschungspunkte](../resources/fp.md) (Q5252 Z108–113).** The player sees a requirement. The colonies
 jointly reduce the work left on the chosen topic. Without a project
 the output lapses. Cancelling also loses invested resources.
 In a hypothetical hour with two working colonies contributing 20
@@ -306,7 +290,7 @@ Q1197 includes flight, construction and research times. Q2475 adds
 avoiding idle gaps. Shortening a job, reducing its price and having
 another job ready can all bring completion forward.[^Q1046][^Q1071][^Q1197][^Q2475]
 
-- *Forschungsfreipunkte* reduce the required FP. The example is an
+- *[Forschungsfreipunkte](../resources/ffp.md)* reduce the required FP. The example is an
   Alpha 0.42 holiday gift. The *FFM* joke points to FFP and supplies
   no other currency. A [popularity discount](../mechanics/research-penalty.md)
   also changes the requirement. Neither demonstrates saved lab
@@ -338,10 +322,10 @@ another job ready can all bring completion forward.[^Q1046][^Q1071][^Q1197][^Q24
   Iron and chemical concentrations are described as stable under
   extraction. A world starting below the stated floor is a separate
   question.[^Q0013][^Q1197][^Q5191][^Q5252]
-- Revision 8564 adds *chemische Reaktionen* for chemical production.
+- Revision 8564 adds *[chemische Reaktionen](../research/chemische-reaktionen.md)* for chemical production.
   The list attaches it to the small factory and names a different
   requirement for the large one. The early advice about needing
-  chemicals when leaving Solarplatten is a poor guide to *Kraftwerk (Solar)*, whose cost column contains a dash.[^Q0237][^Q1286][^Q2379][^Q4113]
+  chemicals when leaving [Solarplatten](../buildings/solarplatten.md) is a poor guide to *[Kraftwerk (Solar)](../buildings/kraftwerk-solar.md)*, whose cost column contains a dash.[^Q0237][^Q1286][^Q2379][^Q4113]
 - The VV4A price link changes under the same caption. The 116-line
   rendering then loses a contents-table marker compared with 117
   lines. Neither change supplies a new price. The 2015 capture still
@@ -355,9 +339,21 @@ another job ready can all bring completion forward.[^Q1046][^Q1071][^Q1197][^Q24
 **Referenced by**
 
 - [Abkürzungsfimmel and the meaning of player reports](player-shorthand.md)
+- [Baufreiminuten balance](../resources/baufreiminuten-balance.md)
+- [Bevölkerung](../resources/bev.md)
+- [chemische Elemente](../resources/chemische-elemente.md)
+- [Credits](../resources/credits.md)
+- [Eis](../resources/eis.md)
+- [Eisen](../resources/eisen.md)
+- [Energie](../resources/energie.md)
+- [Forschungspunkte](../resources/fp.md)
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Produktionsübersicht and Fallen](../mechanics/production-display.md)
+- [Stahl](../resources/stahl.md)
 - [Transporters, payloads and passengers](transporters.md)
+- [VV4A as a material](../resources/vv4a.md)
+- [Wasser](../resources/wasser.md)
+- [Zufriedenheit](../resources/zufriedenheit.md)
 
 <!-- /icewars:links -->
 
@@ -401,7 +397,6 @@ another job ready can all bring completion forward.[^Q1046][^Q1071][^Q1197][^Q24
 [^Q5067]: [Q5067](../sources.csv) Z2-12
 [^Q5253]: [Q5253](../sources.csv) Z1-7
 [^Q4105]: [Q4105](../sources.csv) Z23-29
-[^Q5078]: [Q5078](../sources.csv) Z1-4
 [^Q5189]: [Q5189](../sources.csv) Z20, Z40-43
 [^Q4103]: [Q4103](../sources.csv) Z9, Z14-16
 [^Q2781]: [Q2781](../sources.csv) Z1-2

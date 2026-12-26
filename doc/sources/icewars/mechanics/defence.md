@@ -47,34 +47,10 @@ sources:
   - id: Q5183
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0032
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0275
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0592
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1391
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q1647
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q2694
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3906
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4164
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q5072
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0036
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q0156
@@ -104,43 +80,10 @@ sources:
   - id: Q0011
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0072
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q1023
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q1148
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1948
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0294
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0743
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1052
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2478
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3883
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3931
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4160
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4301
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5094
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q2101
@@ -162,15 +105,6 @@ sources:
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3846
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2716
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3939
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4444
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q2161
@@ -353,31 +287,10 @@ room. Use the separate occupancy figure to check what is installed.[^Q4260][^Q16
 
 ## Where could weapons go?
 
-- **Planetary.** One level adds ten planetary places. Early texts
-  mention rockets. The more detailed entries list *militärische
-  Grundlagen*, 30 Energie per hour and a maximum of 100 structures.
-  If every level contributes ten, that gives 1,000 places from this
-  source. Retain the distinct archive groups *Planetare
-  Verteidigungstellung* and *Planetare Verteidigungsstellung*. Later
-  redirects connect them. They are not two capacity bonuses.[^Q0032][^Q0275][^Q0592][^Q1391][^Q1647][^Q2694][^Q3906][^Q4164][^Q5072]
-- **Orbital.** Q0036 and Q0156 say a **planetary** installation
-  gives ten **orbital** places. Q0210 and later entries name the
-  orbital installation. The separate lists and occupancy fields
-  favour a wording error in the earlier text. Do not double count
-  or infer that the rules changed at that edit.[^Q0036][^Q0156][^Q0210][^Q0591][^Q1188][^Q2701][^Q3885][^Q3932][^Q4163][^Q5224]
-- **Lunar.** The overview expands from two types to three, then
-  four including the base. The moon article supports the additional
-  site. The *Lunare Defensivstation* page claims one per moon,
-  including the home planet's moon, ten hours and **100 places of
-  each kind**. Research is hinted at through new materials. Neither
-  an exact unlock nor how extra places interact with limits follows
-  from that hint.[^Q0011][^Q0072][^Q1023][^Q1148][^Q1948][^Q0294][^Q0743][^Q1052][^Q2478][^Q3883][^Q3931][^Q4160][^Q4301][^Q5094]
-- **Costs of the lunar option.** Unknown in the early readings.
-  Q1052 gives 5,000 Eisen, 5,000 Stahl, 12,000 chemische Elemente,
-  5,000 Energie and a final field *Fab* of 130. The later text
-  labels 130 *Bevölkerung*. Both specify no upkeep for the building.
-  There is no waiver here for fitted weapons.[^Q0294][^Q0743][^Q1052][^Q2478][^Q5094]
-- **Kampfbasis.** *Orbitale Basenverteidigungskontrolle* gives 50
+- **Planetary.** Compare the two spellings of [Planetare Verteidigungsstellung](../buildings/planetare-verteidigungsstellung.md) before counting places.
+- **Orbital.** Early wording for [Orbitale Verteidigungsstellung](../buildings/orbitale-verteidigungsstellung.md) conflicts with later site descriptions.
+- **Lunar.** The [Lunare Defensivstation](../buildings/lunare-defensivstation.md) adds both kinds of positions. Check the building separately from fitted weapons.
+- **Kampfbasis.** *[Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)* gives 50
   orbital positions per level on the base, later capped at five
   installations. Keep those separate from a colony's positions.
   See [base functions](stationing.md).[^Q2101][^Q3904][^Q4162][^Q5202]
@@ -385,25 +298,18 @@ room. Use the separate occupancy figure to check what is installed.[^Q4260][^Q16
 ## Which equipment was available?
 
 These are the wiki tables' durations and hourly **costs** in units
-of Chemie and Energie. A dash preserves the source mark. Unknown
+of [Chemie](../resources/chemische-elemente.md) and [Energie](../resources/energie.md). A dash preserves the source mark. Unknown
 research and entries explicitly marked as future are kept separate
 from the current lists. These values cannot determine damage.
 
 ### Planetary entries
 
-| System               | Build | Chemie / Energie per hour | Research and qualification                                                                                                     |
-| -------------------- | ----- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| SDI Raketensystem    | 1 h   | –                         | Raketentechnik in the older tables, militärische Grundlagen in revision 11591.[^Q1391][^Q1647][^Q2694][^Q3906][^Q4164][^Q5072] |
-| SDI Atomraketen      | 1 h   | –                         | Atomraketen. The separate *Araks* page specifies one planetary place each and no running cost.[^Q1647][^Q5072][^Q2711]         |
-| SDI Plasmalaser      | 2 h   | 10 / 10                   | Plasmalaser.[^Q1391][^Q5072]                                                                                                   |
-| SDI Gravitonbeam     | 3 h   | 25 / 125                  | Gravitonenbeam.[^Q1647][^Q2694][^Q5072]                                                                                        |
-| Stopfentenwerfer     | 1 h   | –                         | militärische Grundlagen. Added to the later list.[^Q3906][^Q4164][^Q5072]                                                      |
-| SDI Stellarkonverter | 4 h   | 60 / 125                  | Unknown. Later Evo in early accounts, explicitly unimplemented in the later tables.[^Q1391][^Q1647][^Q2694][^Q5072]            |
+[SDI Raketensystem](../defences/sdi-raketensystem.md) · [SDI Atomraketen](../defences/sdi-atomraketen.md) · [SDI Plasmalaser](../defences/sdi-plasmalaser.md) · [SDI Gravitonbeam](../defences/sdi-gravitonbeam.md) · [Stopfentenwerfer](../defences/stopfentenwerfer.md) · [SDI Stellarkonverter](../defences/sdi-stellarkonverter.md)
 
 The overview says SDI rockets are available at the start. Read this
 alongside the changing prerequisites. Q1391 links equipment information. The ratings in the subsequent
 tables concern
-an advanced round with Kronk or Zeus already flying. Basic rockets
+an advanced round with [Kronk](../ships/kronk.md) or [Zeus](../ships/zeus.md) already flying. Basic rockets
 and nuclear missiles are rated poorly, plasma and graviton useful,
 the converter unknown. The later table rates *Stopfentenwerfer*
 highly. Its own page says all launched ducks select the same most
@@ -413,14 +319,7 @@ to target the largest cargo hold.[^Q0011][^Q1377][^Q1647][^Q5072][^Q2711][^Q3846
 
 ### Orbital entries
 
-| System                    | Build | Chemie / Energie per hour | Research and qualification                                                                                                                       |
-| ------------------------- | ----- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raketensatellit           | 1 h   | –                         | orbitale Verteidigung.[^Q1188][^Q4163]                                                                                                           |
-| Gausskanonensatellit      | 1 h   | –                         | Gausskanone. Separate page requires an orbital position, specifies no running cost and advises against late use.[^Q2701][^Q2716][^Q3939][^Q4444] |
-| LaserSat                  | 2 h   | –                         | Lasertechnik.[^Q3885][^Q3932][^Q4163]                                                                                                            |
-| PulslaserSat              | 2 h   | 10 / 10                   | Pulslasertechnik.[^Q1188][^Q4163]                                                                                                                |
-| Fusiontorpedowerfer (Sat) | 2 h   | 20 / 20                   | Unknown, explicitly unimplemented.[^Q1188][^Q2701][^Q4163]                                                                                       |
-| MassdriverSat             | 3 h   | 30 / 30                   | Unknown, explicitly unimplemented.[^Q3885][^Q3932][^Q4163]                                                                                       |
+[Raketensatellit](../defences/raketensatellit.md) · [Gausskanonensatellit](../defences/gausskanonensatellit.md) · [LaserSat](../defences/lasersat.md) · [PulslaserSat](../defences/pulslasersat.md) · [Fusiontorpedowerfer (Sat)](../defences/fusiontorpedowerfer-sat.md) · [MassdriverSat](../defences/massdriversat.md)
 
 The orbital account calls these systems more fragile than planetary
 ones and primarily useful against fighters and bombers. An hourly
@@ -435,16 +334,16 @@ to a **level** of the installation. The satellites appear as
 equipment. The list explicitly excludes the torpedo launcher. A priced entry
 alone cannot establish availability or extra capacity.[^Q3948][^Q4450][^Q3912][^Q4442][^Q3885][^Q3932][^Q4163]
 
-Keep *PulslaserSat* separate from the *SD02 Pulslaser* below. The
+Keep *PulslaserSat* separate from the *[SD02 Pulslaser](../defences/sd02.md)* below. The
 survival claim for probe defence leaves the fate of ordinary
 satellites after a loss of places open.[^Q3885][^Q3932]
 
 **A counterexample to inferring continuous dependence.**
 *Sondenverteidigung* is built in an orbital position, yet described
 as surviving destruction of those positions. Early advice mentions
-roughly 20 SD01, the *Gatlings* page 20–30, the detailed accounts
+roughly 20 [SD01](../defences/sd01.md), the *Gatlings* page 20–30, the detailed accounts
 20–50 against casual probing. SD01 consumes 5 Chemie per hour and
-is credited with one X11, SD02 with 2.5. The Gatling corvette is
+is credited with one [X11](../ships/sonde-x11.md), SD02 with 2.5. The [Gatling corvette](../ships/gatling.md) is
 distinct. These are counts or recommendations for probes, with no
 direct protection of stock. See [scan arithmetic](scouting.md).
 The short final orbital section alone would miss this qualification.[^Q0156][^Q0210][^Q0591][^Q1188][^Q2701][^Q3885][^Q3932][^Q4163][^Q2161][^Q2700][^Q3991][^Q4438][^Q4422][^Q4467]
@@ -477,7 +376,7 @@ The short final orbital section alone would miss this qualification.[^Q0156][^Q0
    a base destruction message. None provides paired before/after
    inventories for a raid. Compare [what each participant knows](raids.md).[^Q3102][^Q3104][^Q3654][^Q4987][^Q2595][^Q3215][^Q3313][^Q3640][^Q5168][^Q3147][^Q2870]
 
-The base example concerns *Robominer V1* or *Kampfbasis Alpha*
+The base example concerns *[Robominer V1](../ships/robominer-v1.md)* or *[Kampfbasis Alpha](../ships/kampfbasis-alpha.md)*
 or *Beta*. The author sends warships including nuclear bombers
 against a gathering base. Success leaves just the planet and risks
 retaliation against one's own staging base. This illustrates a
@@ -488,7 +387,7 @@ reported destruction, with no transfer of goods established.[^Q2870]
 For infrastructure attacks, follow [the bomber waves](bombing.md)
 and [protection against bombing](../scenarios/bomb-damage.md).
 
-*Der Einmauerer* complicates counting durable losses. The early
+*[Der Einmauerer](../genetics/der-einmauerer.md)* complicates counting durable losses. The early
 +30% armour and up to 25% rebuilding entry explicitly warns of no
 function yet. Later accounts give +50% armour and up to 50% rebuilding.
 One annotation suggests about a quarter. Still later entries say
@@ -499,7 +398,7 @@ The wording in a December 2010 edit persists in May 2013 edits
 after XII. Compare [genetics](genetics.md).[^Q0091][^Q0234][^Q0691][^Q1045][^Q1333][^Q4123][^Q4868][^Q5179][^Q5226]
 
 Recycling is another possible credit. The general descriptions discuss
-recovering materials and even a fallen LaserSat. *Orbitaler Recycler*
+recovering materials and even a fallen LaserSat. *[Orbitaler Recycler](../buildings/orbitaler-recycler.md)*
 specifically describes debris from ships on either side, up to 3%
 and 15% for five units. No denominator for cargo recovery, ordering
 against rebuilding or licence to add the two recycling effects is
@@ -513,13 +412,37 @@ credits separate from loot.[^Q4927][^Q4925][^Q4926]
 **Referenced by**
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
+- [Atomraketen](../research/atomraketen.md)
 - [Bomb losses and post-war recovery](bomb-recovery.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
 - [Flotten and the limits of command](fleet-control.md)
+- [Fusiontorpedowerfer (Sat)](../defences/fusiontorpedowerfer-sat.md)
+- [Gausskanone](../research/gausskanone.md)
+- [Gausskanonensatellit](../defences/gausskanonensatellit.md)
+- [Gravitonenbeam](../research/gravitonenbeam.md)
+- [LaserSat](../defences/lasersat.md)
+- [Lasertechnik](../research/lasertechnik.md)
+- [Lunare Defensivstation](../buildings/lunare-defensivstation.md)
+- [MassdriverSat](../defences/massdriversat.md)
+- [militärische Grundlagen](../research/militaerische-grundlagen.md)
+- [Mond](../features/mond.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
+- [orbitale Verteidigung](../research/orbitale-verteidigung.md)
+- [Orbitale Verteidigungsstellung](../buildings/orbitale-verteidigungsstellung.md)
+- [Planetare Verteidigungsstellung](../buildings/planetare-verteidigungsstellung.md)
+- [Plasmalaser](../research/plasmalaser.md)
+- [PulslaserSat](../defences/pulslasersat.md)
+- [Pulslasertechnik](../research/pulslasertechnik.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
 - [Raids and the empty return](raids.md)
-- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Raketensatellit](../defences/raketensatellit.md)
+- [Raketentechnik](../research/raketentechnik.md)
+- [SDI Atomraketen](../defences/sdi-atomraketen.md)
+- [SDI Gravitonbeam](../defences/sdi-gravitonbeam.md)
+- [SDI Plasmalaser](../defences/sdi-plasmalaser.md)
+- [SDI Raketensystem](../defences/sdi-raketensystem.md)
+- [SDI Stellarkonverter](../defences/sdi-stellarkonverter.md)
+- [Stopfentenwerfer](../defences/stopfentenwerfer.md)
 - [The captain's log and its tall tales](../lore/captains-log.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
@@ -540,16 +463,8 @@ credits separate from loot.[^Q4927][^Q4925][^Q4926]
 [^Q4872]: [Q4872](../sources.csv) Z1
 [^Q5009]: [Q5009](../sources.csv) Z1
 [^Q5183]: [Q5183](../sources.csv) Z1
-[^Q0032]: [Q0032](../sources.csv) Z1
-[^Q0275]: [Q0275](../sources.csv) Z1
-[^Q0592]: [Q0592](../sources.csv) Z1
-[^Q1391]: [Q1391](../sources.csv) Z1-10
 [^Q1647]: [Q1647](../sources.csv) Z1-11, L36-64
-[^Q2694]: [Q2694](../sources.csv) Z1-11, L58-86
-[^Q3906]: [Q3906](../sources.csv) Z1-12, L76-107
-[^Q4164]: [Q4164](../sources.csv) Z1-12, L76-107
 [^Q5072]: [Q5072](../sources.csv) Z1-12, L53-112
-[^Q0036]: [Q0036](../sources.csv) Z1
 [^Q0156]: [Q0156](../sources.csv) Z1-3
 [^Q0210]: [Q0210](../sources.csv) Z1-3
 [^Q0591]: [Q0591](../sources.csv) Z1-4
@@ -559,19 +474,8 @@ credits separate from loot.[^Q4927][^Q4925][^Q4926]
 [^Q3932]: [Q3932](../sources.csv) Z1-23
 [^Q4163]: [Q4163](../sources.csv) Z1-2, Z9-24, L76, L93-105
 [^Q0011]: [Q0011](../sources.csv) Z1-4
-[^Q0072]: [Q0072](../sources.csv) Z1-4
 [^Q1023]: [Q1023](../sources.csv) Z1-18
 [^Q1148]: [Q1148](../sources.csv) Z1-19
-[^Q1948]: [Q1948](../sources.csv) Z18-19
-[^Q0294]: [Q0294](../sources.csv) Z6-20
-[^Q0743]: [Q0743](../sources.csv) Z6-20
-[^Q1052]: [Q1052](../sources.csv) Z6-21
-[^Q2478]: [Q2478](../sources.csv) Z6-20
-[^Q3883]: [Q3883](../sources.csv) Z6-20
-[^Q3931]: [Q3931](../sources.csv) Z6-20
-[^Q4160]: [Q4160](../sources.csv) Z6-20
-[^Q4301]: [Q4301](../sources.csv) Z6-20
-[^Q5094]: [Q5094](../sources.csv) Z6-20
 [^Q2101]: [Q2101](../sources.csv) Z1-2
 [^Q3904]: [Q3904](../sources.csv) Z1-4
 [^Q4162]: [Q4162](../sources.csv) Z1-4
@@ -579,9 +483,6 @@ credits separate from loot.[^Q4927][^Q4925][^Q4926]
 [^Q2711]: [Q2711](../sources.csv) Z1-3
 [^Q1377]: [Q1377](../sources.csv) Z1-19
 [^Q3846]: [Q3846](../sources.csv) Z1-2
-[^Q2716]: [Q2716](../sources.csv) Z1-2
-[^Q3939]: [Q3939](../sources.csv) Z1-2
-[^Q4444]: [Q4444](../sources.csv) Z1-2
 [^Q2161]: [Q2161](../sources.csv) Z1-6
 [^Q2700]: [Q2700](../sources.csv) Z1-6
 [^Q3991]: [Q3991](../sources.csv) Z1-7

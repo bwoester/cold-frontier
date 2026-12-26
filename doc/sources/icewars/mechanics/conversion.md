@@ -117,24 +117,9 @@ duration. Its notes make input use depend on settings and assume no
 government or genetic adjustments. The older *Förderungsgebäude* table
 already gives the small and large recipes under a simpler cost header.[^Q3882][^Q2508]
 
-- **Eisen → Stahl.** At the stated rates, two iron and one energy
-  per steel. Small, large and complex outputs are 20, 80 and 160/h.
-  The complex article independently names the third tier and explicitly
-  excludes bonuses from its 160. See the [mine supply calculation](../scenarios/iron-and-steel.md).[^Q5252][^Q3882][^Q3996]
-- **Stahl → VV4A.** Both Walzwerk articles and the table give two
-  steel and one energy per VV4A, at 20 or 80/h. Both require a
-  Stahlwerk in the list, with research VV4A or Fusionstechnologie
-  respectively.[^Q3187][^Q3994][^Q3882] With no inventory draw or bonuses,
-  four iron and three conversion energy therefore cover one VV4A,
-  excluding extraction. Equal small tiers alone cannot run both at
-  full speed. One small mill draws 40 steel/h.[^Q5252][^Q3187]
-- **Eis → Wasser.** The Tauchsieder MkIV article gives 20 ice and
-  10 energy for 10 water per hour, the Wasserwerk 80 and 40 for 40.
-  The lists (Z25–26 and Z31–32) agree on ice and water but give **20 and 80 energy**.
-  Thus one versus two energy per water. The higher totals appear both
-  before and after the February 2008 building edits.[^Q3423][^Q4008][^Q2508][^Q3882]
-  The list adds Eisschmelzanlage AlphaEins at 240 ice and 240 energy
-  for 120 water/h. Both article layouts confirm the ingredients alone.[^Q3882][^Q4003][^Q4112]
+- **[Eisen](../resources/eisen.md) → [Stahl](../resources/stahl.md).** Two iron and one energy per steel. Compare [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md), [Großes Stahlwerk](../buildings/grosses-stahlwerk.md) and [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md) against the [mine supply calculation](../scenarios/iron-and-steel.md) and the third-tier account.[^Q5252][^Q3882][^Q3996]
+- **Stahl → VV4A.** Compare [VV4A-Walzwerk](../buildings/walzwerk.md) and [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md). With no inventory draw or bonuses, four iron and three conversion energy cover one unit excluding extraction. Equal small tiers alone cannot run both at full speed. One small mill draws 40 steel/h.[^Q3187][^Q3994][^Q3882][^Q5252]
+- **[Eis](../resources/eis.md) → [Wasser](../resources/wasser.md).** The [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md) and [Wasserwerk](../buildings/wasserwerk.md) accounts agree with the lists on material and output. Their energy bills imply **one versus two [Energie](../resources/energie.md) per Wasser**. Compare Z25–26 and Z31–32 before dating a change. The [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md) layouts confirm the ingredients alone.[^Q3423][^Q4008][^Q2508][^Q3882][^Q4003][^Q4112]
 
 A separate fixed operating component could explain the water gap, as
 could stale figures or a mistake. Compare an idle, half-set and fully
@@ -143,27 +128,27 @@ actual stock deltas as well as gross and expense columns.
 
 ## Faster conversion or cheaper units?
 
-[Genetik](genetics.md#compare-like-quantities) illustrates *Meister der Umwandlung* at +5% with a small
+[Genetik](genetics.md#compare-like-quantities) illustrates *[Meister der Umwandlung](../genetics/meister-der-umwandlung.md)* at +5% with a small
 works moving from 20 to 21 steel/h **and** from 40 to 42 iron/h.
 That raises maximum throughput at the same material ratio. The example
-does not price energy.[^Q0691][^Q5179] Revision 12916 lists *Meister des Buddelns*
+does not price energy.[^Q0691][^Q5179] Revision 12916 lists *[Meister des Buddelns](../genetics/meister-des-buddelns.md)*
 up to +20% and conversion up to +10%, with a +15% option for a Diktator.
 The May 2013 edit lies in the [last round window](research-penalty.md#how-strong-is-the-dating).
 The +15% option already appears in revision 7538. Its neighbouring
 +30% extraction entry for the Diktator explicitly limits the then
 current 0.1337 version to +20%. Treat the larger figure as unconfirmed.[^Q1125][^Q5179]
-*Staatsform* separately assigns Diktatur +10% extraction and +5%
+*Staatsform* separately assigns [Diktatur](../governments/diktatur.md) +10% extraction and +5%
 conversion and describes the choice as permanent. The [competing mine
 formulas](ice-extraction.md) cannot resolve stacking here.[^Q4126]
 
 **Umwandler is a player role.** Both accounts describe an alliance
 specialist building conversion plants and laboratories, supplying mainly
 the Fleeter and depending on reliable partners. The authors recommend
-Monarchie because staffing can support tax income. The later version
+[Monarchie](../governments/monarchie.md) because staffing can support tax income. The later version
 links the buildings to Förderungsgebäude. That link does not change
 the role into a recipe.[^Q1880][^Q3810] The alliance account singles out
 labour-intensive VV4A and shipyards. The monarchy's larger
-Handelslager belongs to trade, with no stated increase to colony storage.[^Q3492][^Q4126]
+[Handelslager](../buildings/handelslager.md) belongs to trade, with no stated increase to colony storage.[^Q3492][^Q4126]
 
 ## Which shortage?
 
@@ -177,7 +162,7 @@ output penalties and possible restart conditions. Compare
   must last.[^Q5252][^Q3114]
 - Early *Energiemangel* describes lost research and an unspecified
   degree of conversion trouble. Disable automatic maximum steel before
-  reducing it, or reduce water if reserves suffice. Add solar panels or
+  reducing it, or reduce water if reserves suffice. Add [solar panels](../buildings/solarplatten.md) or
   plants, raise conversion again and check supply. One version adds
   expensive purchases, another adds reducing Stahl → VV4A. The latter
   uses *W4A* in the warning and *VV4A* in the instructions. This
@@ -201,14 +186,7 @@ automatic. Compare the [last-slot probes](storage.md).
 
 ## Water without ice
 
-*Natürliche Quelle* lists 5–50 water and *Ureinwohner* 10–40 without
-ice or energy expense. The latter adds 500 ice/water capacity. Both
-describe visible production before anything accrues, until completion
-of the Koloniezentrale. Neither passage states the time unit.[^Q4449][^Q4455]
-Both describe benefits even on a Kampfbasis despite its general
-extraction prohibition. The source article says removing that base
-permanently dries the spring. Treat this as a reported site effect,
-with its humorous explanation unverified.[^Q4971][^Q4449][^Q4455]
+[Natürliche Quelle](../features/natuerliche-quelle.md) and [Ureinwohner](../features/ureinwohner.md) can supply water without melting Eis. Both distinguish visible production from the first credit after completion of the [Koloniezentrale](../buildings/koloniezentrale.md). Neither passage states the time unit. Both describe benefits even on a Kampfbasis despite its general extraction prohibition. The humorous explanation for the permanent loss of a spring on dismantling remains unverified.[^Q4449][^Q4455][^Q4971]
 
 [Production comparisons](../analyses/production-buildings.md)
 
@@ -220,18 +198,29 @@ with its humorous explanation unverified.[^Q4971][^Q4449][^Q4455]
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Eisabbau and changing Eisdichte](ice-extraction.md)
+- [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md)
 - [Energiemangel and other supply failures](shortages.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
+- [Fusionstechnologie](../research/fusionstechnologie.md)
 - [Genetik prices, combinations and changes](genetics.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md)
+- [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md)
 - [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
+- [Koloniezentrale](../buildings/koloniezentrale.md)
 - [Lager and the last free slot](storage.md)
+- [Natürliche Quelle](../features/natuerliche-quelle.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)
+- [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
 - [The captain's log and its tall tales](../lore/captains-log.md)
+- [Ureinwohner](../features/ureinwohner.md)
 - [VV4A as a material](../resources/vv4a.md)
+- [VV4A-Walzwerk](../buildings/walzwerk.md)
+- [Wasser](../resources/wasser.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
+- [Wasserwerk](../buildings/wasserwerk.md)
 - [What arrived with a colony ship?](../analyses/colony-ships.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 

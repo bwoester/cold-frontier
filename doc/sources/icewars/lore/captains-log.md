@@ -32,10 +32,10 @@ Check each consequence separately.
 - A drinkable spring on a newly settled world need not yield
   immediately. The [spring account](../mechanics/conversion.md#water-without-ice) places the
   start after completion of the colony centre. The account of
-  *Ureinwohner* lists workers, a building and a spring. The story
+  *[Ureinwohner](../features/ureinwohner.md)* lists workers, a building and a spring. The story
   gives no separate diplomacy action to obtain them.[^Q4787][^Q4449][^Q4455]
 - A story about lunar weapons stopping pirates cannot establish
-  automatic defence. The *Lunare Defensivstation* provides places
+  automatic defence. The *[Lunare Defensivstation](../buildings/lunare-defensivstation.md)* provides places
   for [weapons](../mechanics/defence.md), 100 planetary and 100 orbital. No
   pirate interception rule is given there.[^Q4787][^Q2478]
 - The log's gnomes win gold in fights. The 0.696 chronicle describes

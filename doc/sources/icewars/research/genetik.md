@@ -1,0 +1,43 @@
+---
+type: historical-research
+title: Genetik research
+sources:
+  - id: Q0234
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1045
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4123
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5179
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Genetik research
+
+After the [Human Gnome Projekt](human-gnome-projekt.md) grant, the next award adds ten [Genetikpunkte](../resources/genetikpunkte.md). The waiting estimates describe research progress, separate from the change timer.[^Q0234][^Q1045][^Q4123][^Q5179]
+
+**Context** · [Genetik prices, combinations and changes](../mechanics/genetics.md)
+
+<!-- icewars:links -->
+
+[IceWars](../README.md) › [Research](README.md)
+
+**Referenced by**
+
+- [Dont jump around und ich bin platt](../genetics/kombi.md)
+- [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Genetik V2](genetik-v2.md)
+- [Schifflebauen (mist mir gehen die Namen aus)](../genetics/schifflebauen-mist-mir-gehen-die-namen-aus.md)
+- [Schifflebauen Quick and Dirty](../genetics/dirty.md)
+- [Schifflebauen The Next Gen](../genetics/schifflebauen-the-next-gen.md)
+- [Schifflebauen V2](../genetics/schifflebauen-v2.md)
+
+<!-- /icewars:links -->
+
+[^Q0234]: [Q0234](../sources.csv) Z1-6, Z58-59
+[^Q1045]: [Q1045](../sources.csv) Z36-41, Z83-101
+[^Q4123]: [Q4123](../sources.csv) Z3, Z19-20, Z57-62, Z108-114, Z298-300
+[^Q5179]: [Q5179](../sources.csv) Z1-4, Z17-20, Z25-31, Z56-65, Z90-104, Z107-113, Z125-130, Z131-139, Z140-149, Z150-152, Z192-194, Z195-201, Z202-221, Z222-237, Z238-254, Z255-271, Z272-283, Z284-300, L165-169, L355-379, L812-849, L850-888, L890-989

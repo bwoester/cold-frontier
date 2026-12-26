@@ -118,19 +118,7 @@ The following pairs come from *Schiffsinfo* and *Kosten* in revisions
 11728 and 11181. Sol and Gal retain the sheet labels. The speed list
 agrees on both pairs. No distance, fuel basis or trip time is assumed.[^Q5085][^Q4934][^Q3422][^Q3638]
 
-| Field                                      | KISS-01                                          | INS-03A                   |
-| ------------------------------------------ | ------------------------------------------------ | ------------------------- |
-| Spezialschiff · Evolutionsstufe · Werfttyp | 1 · kleine                                       | 2 · mittlere              |
-| Reach                                      | Own galaxy                                       | Can leave galaxy          |
-| Geschwindigkeit · Sol / Gal                | 450 / 3,000                                      | 300 / 2,000               |
-| Verbrauch · Chemie / Energie               | 15 / blank                                       | 25 / dash                 |
-| Space · Klasse 1 / Klasse 2                | 10,000 / 1,000                                   | 10,000 / 1,000            |
-| Space · Bevölkerung                        | 150                                              | 500                       |
-| Cost · Eisen / Stahl / VV4A                | 30,000 / 15,000 / dash                           | 100,000 / 25,000 / 10,000 |
-| Cost · Chemie / Credits                    | 15,000 / 5,000                                   | 25,000 / 10,000           |
-| Cost · Eis / Wasser / Energie              | 1,000 / 1,000 / 25,000                           | 5,000 / 5,000 / 30,000    |
-| Cost · Dauer / Bevölkerung                 | 2 days / 50                                      | 2 days / 50               |
-| Automatic construction                     | Koloniezentrale, kleiner Eiscrusher, Tauchsieder | Koloniezentrale           |
+Compare the two ship sheets · [KISS-01](../ships/kiss-01.md) · [INS-03A](../ships/ins-03a.md)
 
 The two days belong to ship construction. Flight and colony construction
 are separate intervals. The repeated KISS-01 layouts (including redirects
@@ -149,11 +137,11 @@ with “KIS”. The earlier omissions cannot date a change in equipment.[^Q0109]
 
 ## What would fit?
 
-*Transportieren* starts with Systrans versus Lurch. The expanded list
-adds Gorgol and Kamel to the former, Eisbär and Waschbär to the latter.
+*Transportieren* starts with [Systrans](../ships/systrans.md) versus [Lurch](../ships/lurch.md). The expanded list
+adds Gorgol and Kamel to the former, [Eisbär](../ships/eisbaer.md) and [Waschbär](../ships/waschbaer.md) to the latter.
 The numerical schedule charges **1, 2, 3, 4** freight units respectively
-for Eisen, Stahl, chemisches Element and VV4A in category 1, and
-**1, 2, 2** for Energie, Wasser and Eis in category 2.[^Q0110][^Q0278][^Q3250]
+for [Eisen](../resources/eisen.md), [Stahl](../resources/stahl.md), chemisches Element and VV4A in category 1, and
+**1, 2, 2** for [Energie](../resources/energie.md), [Wasser](../resources/wasser.md) and [Eis](../resources/eis.md) in category 2.[^Q0110][^Q0278][^Q3250]
 
 *Transportieren & Res. holen* allows a return load through advanced
 fleet orders. The trade variant names the partner's small communication
@@ -172,7 +160,7 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
 ## What could the colony use?
 
 - **Space.** Both the July 2004 account and revision 11584 give
-  separate capacities of 5,000 each for Wasser, Eis, chemische Elemente
+  separate capacities of 5,000 each for Wasser, Eis, [chemische Elemente](../resources/chemische-elemente.md)
   and Energie, unlimited Eisen, Stahl and VV4A. The advice is to pack
   water, short-term support and expansion materials, then send the rest.
   Neither account specifies a starting stock or overflow handling during
@@ -181,15 +169,14 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
   vacates housing. Passengers have their own capacity. Neither column
   establishes a free workforce, a minimum manifest or initial beds.
   The loss warning for an ordinary settler transport to a world without
-  empty housing may have a different scope. *Ureinwohner* is a specific
+  empty housing may have a different scope. *[Ureinwohner](../features/ureinwohner.md)* is a specific
   source of residents with homes. See [population](../mechanics/population.md).[^Q5085][^Q4934][^Q5067][^Q4455]
-- **Work.** The ordinary *Kolozentrale* provides small iron and energy
+- **Work.** The ordinary *[Kolozentrale](../buildings/koloniezentrale.md)* provides small iron and energy
   output and minimal steel conversion. Automatic construction includes
   ice extraction and water conversion equipment. Rates, staffing,
   initial settings, first production and identical output of an INS
   centre remain unverified. The player has to build the missing pair
-  on an INS colony to use that chain. A missing *Kontrollzentrum mit
-  Startrampe* menu entry might just be hidden in settings. Check
+  on an INS colony to use that chain. A missing *[Kontrollzentrum mit Startrampe](../buildings/kontrollzentrum-mit-startrampe.md)* menu entry might just be hidden in settings. Check
   *alle Gebäude anzeigen*. This establishes no free launch facility.[^Q0057][^Q5207]
 - **Wrong starting point.** One opening guide starts with 1,000 each
   of iron, steel and energy, unspecified ice and water and 30 workers.
@@ -206,6 +193,9 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
 **Referenced by**
 
 - [Bevölkerung, housing and crews](../mechanics/population.md)
+- [INS-03A](../ships/ins-03a.md)
+- [KISS-01](../ships/kiss-01.md)
+- [Koloniezentrale](../buildings/koloniezentrale.md)
 - [Kolonisation from dispatch to resettlement](../mechanics/colonisation.md)
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)

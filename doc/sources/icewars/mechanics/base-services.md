@@ -50,37 +50,7 @@ sources:
   - id: Q5109
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q1042
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4276
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2714
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3269
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5041
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q0630
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4391
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2101
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3904
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4162
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3132
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q2289
@@ -131,32 +101,23 @@ condition for [the first fuel withdrawal](../scenarios/base-transfer.md).[^Q2104
 ## Bring the right ship
 
 **Article data, before deployment.** Sol and Gal are the two
-speed columns. The three detailed cards below allow leaving the
+speed columns. The three detailed cards linked below allow leaving the
 galaxy. Their consumption fields are distinct from the prices to
 build the ships and from an actual [flight quote](flight.md).
 The Alpha speed comes from the speed list, which also agrees on
 Beta and Gamma.[^Q3422][^Q3772][^Q4975][^Q3773][^Q4408][^Q4998][^Q3629][^Q3633][^Q4384]
 
-| Ship             | Evolution and yard | Sol / Gal   | Chemie / Energie | Duration and people |
-| ---------------- | ------------------ | ----------- | ---------------- | ------------------- |
-| Kampfbasis Alpha | Unspecified here   | 450 / 3,600 | Unspecified      | Unspecified         |
-| Kampfbasis Beta  | 4, mittlere        | 500 / 4,250 | 45 / blank       | 12 h, 300           |
-| Kampfbasis Gamma | 7, Dreadnought     | 430 / 3,600 | 120 / 45         | 16 h, 900           |
-| Robominer V1     | 3, mittlere        | 450 / 3,600 | 35 / dash        | 10 h, 150           |
+Compare speeds and gates · [Kampfbasis Alpha](../ships/kampfbasis-alpha.md) · [Kampfbasis Beta](../ships/kampfbasis-beta.md) · [Kampfbasis Gamma](../ships/kampfbasis-gamma.md) · [Robominer V1](../ships/robominer-v1.md)
 
 The same cards give these [yard inputs](ship-orders.md).
-Dashes for Eis, Wasser and Credits and the empty Beta energy
+Dashes for [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and Credits and the empty Beta energy
 consumption field are preserved as such. The earlier Robominer
 explicitly gives zero for the three costs.[^Q3772][^Q4975][^Q4998][^Q1899][^Q4384]
 
-| Ship         | Eisen   | Stahl   | VV4A   | Chemie  | Energie |
-| ------------ | ------- | ------- | ------ | ------- | ------- |
-| Beta         | 50,000  | 45,500  | 5,750  | 30,000  | 25,000  |
-| Gamma        | 190,000 | 176,000 | 65,000 | 210,000 | 200,000 |
-| Robominer V1 | 10,000  | 7,500   | 750    | 5,900   | 10,000  |
+Compare yard inputs · [Kampfbasis Beta](../ships/kampfbasis-beta.md) · [Kampfbasis Gamma](../ships/kampfbasis-gamma.md) · [Robominer V1](../ships/robominer-v1.md)
 
 The 2006 Robominer entry specifies no camouflage and names
-*Robotermining*, *Hyperraumphotonenantrieb* and *Robominer V1*
+*Robotermining*, *[Hyperraumphotonenantrieb](../research/hyperraumphotonenantrieb.md)* and *Robominer V1*
 research plus a medium yard. Revision 10694 labels it
 *Spezialschiff* and adds flight data. Its three structures do
 not independently confirm the older prerequisites. Likewise
@@ -166,8 +127,8 @@ cards have the same reading across 10562 and 11764.[^Q1899][^Q3629][^Q3633][^Q43
 ## What works on arrival?
 
 **Built in.** Each combat base has storage and three hours of
-*Flottenscanner* range. Beta adds *kleine Kommunikationsanlage*.
-Gamma also has *Flottenkontrollzentrum* level 2 and reportedly
+*[Flottenscanner](../buildings/flottenscanner.md)* range. Beta adds *[kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)*.
+Gamma also has *[Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)* level 2 and reportedly
 more hit points than Beta. The general article's HTML groups these
 lines in three cells. It says the functions are active, individually
 indestructible and absent from the building overview. The general
@@ -181,52 +142,22 @@ Their exact application at a base still needs a transaction record.
 - A permitted sitter can provision the owner's bases. Sending to
   foreign planets is excluded. Recall is a separate permission.
   No right to dismantle a base follows from either.[^Q2025][^Q5109]
-- The small installation at level 1 reveals incoming friendly
-  fleets. Level 2 shows resources on incoming foreign transports.
-  The list changes from stationing to *Stationieren&Verteidigen*.
-  The base table omits the level. It gives no promise of cargo
-  visibility, still less of a spendable balance. In-flight recall
-  calls for a **large** installation and has a gate restriction.[^Q1042][^Q4276][^Q4971][^Q2714]
-- The control centre allows pickups from own planets at level 1
-  and foreign planets at level 2 with a small installation there
-  and the ruler's confirmation. The transport article mentions
-  outposts. Gamma's equipment suggests a way to request a pickup.
-  It grants no documented right to take another player's fuel
-  unilaterally or to refuel visiting allies automatically.[^Q3269][^Q5041][^Q4998]
+- Check what Kleine Kommunikationsanlage reveals separately at each level.
+- Flottenkontrollzentrum distinguishes pickups on own and foreign worlds.
 
 ## What can be added?
 
 **Conflict.** In 2008 the selection depends on size, with more
 options on larger bases. In 2010 the general article allows all
 base buildings on each type. Alpha already describes storage, sight
-and defence. Beta also names special large Chemie and Energie
+and defence. Beta also names special large [Chemie](../resources/chemische-elemente.md) and [Energie](../resources/energie.md)
 stores. Neither unlimited storage expansion nor the newer wording
 removes individual construction limits. The following prices are
 from the short Beta account. Blank VV4A in the defence list means
 no amount specified. No staging fee can be inferred.[^Q3634][^Q4971][^Q0630][^Q2104][^Q4975]
 
-| Addition        | Eisen / Stahl / VV4A   | Chemie / Energie | Time  | Limit |
-| --------------- | ---------------------- | ---------------- | ----- | ----- |
-| Passive scanner | 15,000 / 5,000 / 1,500 | 5,000 / 15,000   | 10 h  | 1     |
-| Orbital control | 10,000 / 5,000 / —     | 5,000 / 10,000   | 6 h   | 5     |
-| SIMP            | 10,000 / 2,500 / 500   | 10,000 / 25,000  | 1 day | 5     |
-
-- *Passiver Basensonnensystemscanner* adds 15 systems of sight
-  within the galaxy. The list specifies *Kampfbasis Alpha*
-  research and combat bases only. Distinguish this from three
-  hours of [fleet warning](fleet-warning.md).[^Q4391][^Q2104][^Q4975]
-- *Orbitale Basenverteidigungskontrolle* gives 50 positions per
-  level for missiles, weapons satellites or probe defence. The
-  expanded account supplies the cap and cost. Five times 50 gives
-  250 potential positions before fitting weapons. These say
-  nothing about how many fleets can park.[^Q2101][^Q3904][^Q4162][^Q2104]
-- *Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung*
-  (SIMP) describes reducing damage. Beta gives a starting destruction
-  chance of 100% and a 10% reduction per level. Subtracting ten
-  percentage points five times matches the general 50% endpoint
-  independent of bomber count. See [the conflicting damage and
-  chance accounts](../scenarios/bomb-damage.md) before applying it.[^Q3132][^Q2104][^Q4975][^Q4971]
-- The four-point *SchildeSchildeSchilde* option applies at new
+Compare costs, functions and limits · [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md) · [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md) · [Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung](../buildings/simp.md)
+- The four-point *[SchildeSchildeSchilde](../genetics/schilde.md)* option applies at new
   construction. Its tables include all three combat bases and
   mining variants. These shields consume Chemie and Energie when
   hit and fail in nebulae. This adds a potential competitor for
@@ -240,11 +171,11 @@ Two location articles qualify a literal reading of the production
 ban. Passive site effects would reconcile them, but the authors
 give no common mechanism.[^Q0630][^Q3634][^Q4971]
 
-- *Ureinwohner* describes water and 500 extra Eis/Wasser capacity
+- *[Ureinwohner](../features/ureinwohner.md)* describes water and 500 extra Eis/Wasser capacity
   for a Kampfbasis. The 200 people remain on the planet. Do not
   add them to the crew or assume that a larger store increases
   transfer speed.[^Q1746][^Q4455]
-- *Natürliche Quelle* describes water while deployed, permanent
+- *[Natürliche Quelle](../features/natuerliche-quelle.md)* describes water while deployed, permanent
   loss of the spring on packing and, in one version, no geoscan
   indication of blockage. The pollution explanation is humorous.
   The later colony headquarters condition concerns colony
@@ -274,8 +205,19 @@ navigation path cannot establish identical services.[^Q4425][^Q4792][^Q4040][^Q4
 **Referenced by**
 
 - [Deploying and dismantling a Kampfbasis](base-deployment.md)
+- [Flottenkontrollzentrum](../buildings/flottenkontrollzentrum.md)
 - [From orbital delivery to the first fuelled departure](../scenarios/base-transfer.md)
+- [Hyperraumphotonenantrieb](../research/hyperraumphotonenantrieb.md)
+- [Kampfbasis Alpha](../ships/kampfbasis-alpha.md)
+- [Kampfbasis Alpha research](../research/kampfbasis-alpha.md)
+- [Kampfbasis Beta](../ships/kampfbasis-beta.md)
+- [Kampfbasis Gamma](../ships/kampfbasis-gamma.md)
+- [Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)
+- [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)
+- [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md)
+- [Robominer V1](../ships/robominer-v1.md)
 - [Stationieren, defence and getting home](stationing.md)
+- [Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung](../buildings/simp.md)
 
 <!-- /icewars:links -->
 
@@ -295,17 +237,7 @@ navigation path cannot establish identical services.[^Q4425][^Q4792][^Q4040][^Q4
 [^Q4247]: [Q4247](../sources.csv) Z5-8
 [^Q2025]: [Q2025](../sources.csv) Z33-36
 [^Q5109]: [Q5109](../sources.csv) Z33-36
-[^Q1042]: [Q1042](../sources.csv) Z26-33
-[^Q4276]: [Q4276](../sources.csv) Z26-33
-[^Q2714]: [Q2714](../sources.csv) Z1-2
-[^Q3269]: [Q3269](../sources.csv) Z54-60
-[^Q5041]: [Q5041](../sources.csv) Z1-5
 [^Q0630]: [Q0630](../sources.csv) Z35-45
-[^Q4391]: [Q4391](../sources.csv) Z24
-[^Q2101]: [Q2101](../sources.csv) Z1-2
-[^Q3904]: [Q3904](../sources.csv) Z1-4
-[^Q4162]: [Q4162](../sources.csv) Z1-4, L76-79
-[^Q3132]: [Q3132](../sources.csv) Z1-4
 [^Q2289]: [Q2289](../sources.csv) Z95-102
 [^Q5179]: [Q5179](../sources.csv) Z182-189
 [^Q1746]: [Q1746](../sources.csv) Z10-15

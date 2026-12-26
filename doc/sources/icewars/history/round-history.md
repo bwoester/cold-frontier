@@ -321,7 +321,7 @@ reconstruct what the first visitor read from those later texts.[^Q0990][^Q1065][
   failed.[^Q1147]
 - **Alpha 0.3.** The October 2006 retrospective recalls an early
   reset announcement, a small technologically advanced alliance
-  prevailing against larger fleets and shielded *Hitman* ships. It
+  prevailing against larger fleets and shielded *[Hitman](../ships/hitman.md)* ships. It
   credits player tests with the start of direct resource trade and
   recalls a first successful [Supergala settlement](../mechanics/site-changes.md)
   and bombs destroying buildings. No numeric shield effect, trading
@@ -397,7 +397,7 @@ recurrence in round seven.[^Q1410][^Q2917][^Q2455][^Q3103][^Q3147]
 
 *Chronik Alpha 0.696* calls this the first version without Alpha.
 Both entries link to *Chronik 0.696*. They supply no event evidence.
-Even a September 2008 *Chaosgalaxie* edit still speculates about
+Even a September 2008 *[Chaosgalaxie](../features/chaos.md)* edit still speculates about
 “Alpha 0.696”. August 2010 text shifts that question to round ten.
 Read [the transport accounts](../mechanics/blockades.md) separately from the
 [Runde 9 announcement](../analyses/non-player-actors.md).[^Q2877][^Q3616][^Q3223][^Q3408][^Q4198][^Q5088]
@@ -414,7 +414,7 @@ The press and the retraction of copied forum material concern community
 conduct.[^Q2455][^Q3103][^Q3516][^Q4005][^Q4663][^Q4852][^Q5169]
 
 In the expanded account, players asked for Evo 6 and got Evo 7 in the
-last third. Variable *Duck and Cover* in Genetik V2 reportedly cut bomb
+last third. Variable *[Duck and Cover](../genetics/duck.md)* in [Genetik V2](../research/genetik-v2.md) reportedly cut bomb
 damage sharply, was reduced and then removed with shields. Compare
 [research availability](../mechanics/research.md) and [the changing cover figures](../analyses/genetic-unlocks.md).
 The five longer copies and the shifted layout in Q5169 carry the same
@@ -424,7 +424,7 @@ revision 11096.[^Q3103][^Q3516][^Q4005][^Q4663][^Q4852][^Q5169]
 the chronicler's account.[^Q3147][^Q3833]
 
 - **Technology.** Evo 7 was available from the outset. Individual
-  unlocks still matter. The author credits Crawler speed with effective
+  unlocks still matter. The author credits [Crawler](../ships/crawler.md) speed with effective
   defence and describes cloaked flight with combat effectiveness.
   Gatling reportedly defeated fighters with few losses. Its May 2007
   ship entry confirms an earlier Evo 7 unlock but leaves continuity open.

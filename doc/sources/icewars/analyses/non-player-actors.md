@@ -131,13 +131,13 @@ against descriptions of settlement and defence.
 
 ## Actors and periods
 
-| Actor and period                    | Control, place and persistence                                         | Reported action                                                                                                                              | Limits                                                                                                                                        |
-| ----------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Aliens in Alpha 0.1337              | Called NPCs. Intermittent presence at special-galaxy sites.            | The chronicle calls this the first active NPC intervention. Players lost transporters.[^Q2455]                                               | The [blockade account](../mechanics/blockades.md) warns of changes. No sightings yet became a retrospective absence in 0.696.[^Q2917][^Q3147] |
-| Piraten in the story                | Unspecified control. Brief appearances in Chaosgalaxien.               | A narrator puts both names at sieges and jokes about raiders deterred by lunar defences.[^Q4787]                                             | The history section points to the alien chronicles. No identified pirate order or round for the siege.                                        |
-| Aliens and Piraten for Runde 9      | Team announcement names both as NPCs.                                  | Advertised together for the restart below.[^Q5226]                                                                                           | No individual location, frequency or rules for either.                                                                                        |
-| Sirius Corp, round unspecified      | NPC firm at stations. Selection tied to game progress.[^Q4068][^Q4231] | Supplies new, sometimes dated models. Stations also mediate used sales and bill gate passage.[^Q4211][^Q4302]                                | Scripted supply would fit. Stock, shipyards and replenishment remain unknown.                                                                 |
-| Sirius sanctions, round unspecified | The *Rosa-Plüschhasen-Spezialschiff* is explicitly an admin ship.      | Ordinary players reportedly encounter it mainly after rule violations. It can haul both cargo classes, attack, raid, bomb and cloak.[^Q3066] | Unavailable to ordinary players. No evidence here of automatic punishment or an independent Sirius commander.                                 |
+| Actor and period                    | Control, place and persistence                                                        | Reported action                                                                                                                              | Limits                                                                                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aliens in Alpha 0.1337              | Called NPCs. Intermittent presence at special-galaxy sites.                           | The chronicle calls this the first active NPC intervention. Players lost transporters.[^Q2455]                                               | The [blockade account](../mechanics/blockades.md) warns of changes. No sightings yet became a retrospective absence in 0.696.[^Q2917][^Q3147] |
+| Piraten in the story                | Unspecified control. Brief appearances in Chaosgalaxien.                              | A narrator puts both names at sieges and jokes about raiders deterred by lunar defences.[^Q4787]                                             | The history section points to the alien chronicles. No identified pirate order or round for the siege.                                        |
+| Aliens and Piraten for Runde 9      | Team announcement names both as NPCs.                                                 | Advertised together for the restart below.[^Q5226]                                                                                           | No individual location, frequency or rules for either.                                                                                        |
+| Sirius Corp, round unspecified      | NPC firm at stations. Selection tied to game progress.[^Q4068][^Q4231]                | Supplies new, sometimes dated models. Stations also mediate used sales and bill gate passage.[^Q4211][^Q4302]                                | Scripted supply would fit. Stock, shipyards and replenishment remain unknown.                                                                 |
+| Sirius sanctions, round unspecified | The *[Rosa-Plüschhasen-Spezialschiff](../ships/rosa.md)* is explicitly an admin ship. | Ordinary players reportedly encounter it mainly after rule violations. It can haul both cargo classes, attack, raid, bomb and cloak.[^Q3066] | Unavailable to ordinary players. No evidence here of automatic punishment or an independent Sirius commander.                                 |
 
 The IceWars team's [2 May 2009 announcement](https://gamessphere.de/games/icewars/news/2480_rundenneustart_mit_neuen_features)
 (second paragraph, also [carried by MMOFacts](https://mmofacts.com/magazin/icewars-rundenneustart-5212))
@@ -174,21 +174,21 @@ imagines messaging a Raider. A wing's *Piratenschätze* and the film
 title in the story carry even less information about control.[^Q1669][^Q2857][^Q3808][^Q5047][^Q0425][^Q2819][^Q0091][^Q3343][^Q0935][^Q2874][^Q4787]
 
 Compare *Systemblockade*, where players fill sites with bases to deny
-deployment, and *Ureinwohner*, where local water and storage benefits
+deployment, and *[Ureinwohner](../features/ureinwohner.md)*, where local water and storage benefits
 coexist with a joke about extraterrestrial animals. Neither passage
 identifies an autonomous fleet.[^Q1054][^Q4455]
 
 ## Change only the seller
 
 Assume a comparable ship offered for 1,000 Credits at the same station,
-40 Sols from the same buyer with *Kleine Kommunikationsanlage* level 1.
+40 Sols from the same buyer with *[Kleine Kommunikationsanlage](../buildings/kleine-kommunikationsanlage.md)* level 1.
 Keep the round, access, price and listing options fixed. This example
 tests identity, without assuming that both offers were always available
 together.[^Q1042][^Q3859][^Q4312]
 
 1. **The first documented difference precedes purchase.** Sirius supplies
    a selection described as new production. A player needs a branch
-   (*Niederlassung der Sirius Corp*) and sends the ship for sale. The
+   (*[Niederlassung der Sirius Corp](../buildings/sirius.md)*) and sends the ship for sale. The
    seller chooses and can revise the price. Even the comic account
    distinguishes another yard owner while describing a similar purchase.
    Its joke about surcharges supplies no usable tariff.[^Q4068][^Q4211][^Q0209][^Q1033][^Q0251][^Q0419][^Q3246][^Q4312][^Q4787]

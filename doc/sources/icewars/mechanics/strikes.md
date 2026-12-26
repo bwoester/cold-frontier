@@ -95,15 +95,6 @@ sources:
   - id: Q3277
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q3877
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4275
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5097
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q3206
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -171,8 +162,8 @@ No row establishes an independent probability or an exact time step.
 The May 2004 *Streik* text admits uncertainty about consequences
 and recommends reducing taxes until satisfaction rises strongly.
 The two layouts preserve the same conjecture.[^Q0125][^Q0272]
-The February 2005 edit gives the three tiers above for **Eisen,
-Stahl, chemische Elemente and VV4A**. Its labels are *mittlerer*,
+The February 2005 edit gives the three tiers above for **[Eisen](../resources/eisen.md),
+[Stahl](../resources/stahl.md), [chemische Elemente](../resources/chemische-elemente.md) and VV4A**. Its labels are *mittlerer*,
 *großer* and *planetenweiter Streik*. It says deeper falls hurt more
 and faster improvement resolves strikes sooner. It provides no
 instruction to add consecutive cuts together.[^Q0654]
@@ -194,7 +185,7 @@ size, exposure time or rounding details. The writer presents eventual
 unrest as inevitable and damage as possible. The figures establish
 neither a guaranteed loss nor a distribution.[^Q2788][^Q3478][^Q4105][^Q4172]
 
-The competing *Zufriedenheit* account already mentions negative mood
+The competing *[Zufriedenheit](../resources/zufriedenheit.md)* account already mentions negative mood
 and a possible stop of everything except ice and water in the 2004 text.
 The warning persists through the two intervening versions and all four
 10182 layouts. It does not say whether “negative” means the level or
@@ -206,82 +197,35 @@ inventory or damage record.[^Q4787]
 
 ## What could change the trend?
 
-- The first examples give a base +0.1 for a Park, +0.5 for a
-  Stadtzentrum, +0.2 for a Taverne and +0.3 for a Waffelstand.
-  The centre is limited to one and the other examples to ten each.
-  The tavern also requires the centre. Technology opens further
-  choices, generally at higher construction and running costs.
-  Revision 8494 includes the Villenkomplex and a
-  [factory with a larger bonus](#what-did-the-factory-contribute).[^Q0239][^Q1849]
-- The expanded 10023 tables, reached via *Zufriedenheitsgebäude*,
-  separate positive and negative effects. At 100% conditions without
-  monarchy the listed +0.1 Park costs 5 Energie/h. A Waffelstand
-  also needs 5 Chemie and 2 Wasser per hour. *Icecrusher V3a*
-  gives +0.1 for 10 Wasser/h. A *wirres Löffelmonument* gives
-  +5 for 400 Energie/h, limited to one. The author deliberately
-  withholds late values. A question mark is no evidence of free use.[^Q2790]
-- The same account treats negative entries as fixed. Combustion
-  and nuclear power cost 0.1 and 0.2 mood respectively, the
-  *Nebelmaschine* 1 and a *kleine wirre Blumenrabatte zum Quälen
-  von Mitmenschen* 0.5. The latter two also draw water. Neither
-  their behaviour during outages nor the order of bonus application
-  is given.[^Q2790]
-- The shorter 10182 text links to *Liste von Zufriedenheitsgebäuden*.
-  The separately titled *Liste von Freizeitgebäuden* supplies a value
-  for the previously unspecified *Pfadfindercamp*. It lists +0.7,
-  ten allowed, with hourly costs of 10 Chemie, 10 Wasser and 500
-  Energie. Other rows retain the ten-building limits and the +0.4,
-  +0.5 and +0.6 effects for the disco, pizza service and salon or
-  distillery respectively. The list treats these as base effects and negative
-  entries as fixed. *Gebäude* describes leisure buildings as improving
-  mood.[^Q2957][^Q4394][^Q5013]
+- The early [Park](../buildings/park.md), [Stadtzentrum](../buildings/stadtzentrum.md), [Taverne](../buildings/taverne.md) and [Waffelstand](../buildings/waffelstand.md) examples differentiate a unique centre from repeatable buildings. Technology opens further choices, generally at higher construction and running costs. Revision 8494 includes [Villenkomplex](../buildings/villenkomplex.md) and a [factory with a larger bonus](#what-did-the-factory-contribute).[^Q0239][^Q1849]
+- The expanded 10023 tables, reached via *Zufriedenheitsgebäude*, separate positive and negative effects. Compare [Icecrusher V3a](../buildings/icecrusher-v3a.md) with [Wirres Löffelmonument](../buildings/loeffel.md) at 100% conditions without monarchy. The author deliberately withholds late values. A question mark is no evidence of free use.[^Q2790]
+- The same account treats the penalties of [Kraftwerk (Verbrennung)](../buildings/kraftwerk-verbrennung.md), [Kraftwerk (Atom)](../buildings/kraftwerk-atom.md), [Nebelmaschine](../buildings/nebelmaschine.md) and [Kleine wirre Blumenrabatte zum Quälen von Mitmenschen](../buildings/blumenrabatte.md) as fixed. The latter two also draw water. Neither behaviour during outages nor the order of bonus application is given.[^Q2790]
+- The shorter 10182 text links to *Liste von Zufriedenheitsgebäuden*. The separately titled *Liste von Freizeitgebäuden* supplies a value for the previously unspecified [Pfadfindercamp](../buildings/pfadfindercamp.md). Compare [Teenie Disko](../buildings/teenie-disko.md), [24h Pizzadienst](../buildings/pizzadienst.md), [Schönheitssalon](../buildings/schoenheitssalon.md) and [Destillerie](../buildings/destillerie.md). The list treats these as base effects and negative entries as fixed. *Gebäude* describes leisure buildings as improving mood.[^Q2957][^Q4394][^Q5013]
 - [Living conditions](../analyses/population-growth.md#planet-and-genetics) can
-  change effectiveness. *Monarchie* adds 50% effectiveness.
-  In the May 2013 *Genetik* edit, *Ich will Spaß und geb Gas* costs
+  change effectiveness. *[Monarchie](../governments/monarchie.md)* adds 50% effectiveness.
+  In the May 2013 *Genetik* edit, *[Ich will Spaß und geb Gas](../genetics/spass.md)* costs
   eight points and adds five buildings per kind, naming parks, taverns
   and waffle stands. Check limits separately from the value per
   building. Applicability to unique monuments is unresolved.[^Q4126][^Q5179]
 
 ## What did the centre unlock?
 
-Adding the base entries for one *Stadtzentrum* and one *Taverne
-(zum volltrunkenen Raumfahrer)* gives +0.5 + 0.2 = **+0.7** before
-modifiers. The centre needs *Stadtzentren* research. The tavern needs the centre
-**and** *Raumfahrt*. Its hourly bill is 5 Chemie and 10 Energie.
-The centre has a dash. The short entries confirm their role.[^Q3292][^Q3411][^Q4292][^Q5134][^Q2911][^Q2790]
+Adding the base entries for one Stadtzentrum and one Taverne gives +0.5 + 0.2 = **+0.7** before modifiers. Building the pair requires both Stadtzentren and Raumfahrt. The short entries confirm their roles. Only the tavern has an explicit hourly expense here.[^Q3292][^Q3411][^Q4292][^Q5134][^Q2911][^Q2790]
 
 A single *Pfadfindercamp* matches that total in the May 2008 leisure
 list. Following the camp's mood link using the latest capture by
 August 4, 2008 instead finds the October 2007 table with question
 marks for benefit and cost. Both tables give
-the same limit of ten and *Erfindung der Spül"maschine"* as research.
+the same limit of ten and *[Erfindung der Spül"maschine"](../research/erfindung-der-spuelmaschine.md)* as research.
 The leisure list makes the running cost comparison possible.[^Q2954][^Q2790][^Q4394]
 
-Two other short entries lead back to mood. Players can build one
-*Wirres Löffelmonument* after researching *Löffel, überall Löffel*.
-*Icecrusher V3a* requires *Icecrusher* research and allows ten.
-Its bill is Wasser. Compare the similarly named
-[ice extractors](../analyses/production-buildings.md#which-building-does-a-prerequisite-name).
-The listed bonuses are base effects. The hourly column measures expense.
-The sources leave staffing, loss of a prerequisite after construction
-and the effect of unpaid upkeep on each bonus open.[^Q3296][^Q3894][^Q4299][^Q3979][^Q2790][^Q4394]
+Two other short entries lead back to mood. Compare Wirres Löffelmonument with Icecrusher V3a and distinguish the similarly named [ice extractors](../analyses/production-buildings.md#which-building-does-a-prerequisite-name). The listed bonuses are base effects. The hourly column measures expense. The sources leave staffing, loss of a prerequisite after construction and the effect of unpaid upkeep on each bonus open.[^Q3296][^Q3894][^Q4299][^Q3979][^Q2790][^Q4394]
 
 ## What did the factory contribute?
 
-The single sentence about the *Katzeundmausabwehrstockproduktionsfabrik*
-calls it a *Zufriedenheitsgebäude* and points to *Zufriedenheit*.
-All seven captures carry revision 10233. There is no instruction to
-activate it or produce an item. The name alone cannot establish
-a defensive action.[^Q3277][^Q3877][^Q4275][^Q5097]
+The [Katzeundmausabwehrstockproduktionsfabrik](../buildings/katzeundmaus.md) name suggests an action absent from the short article.
 
-**Follow the older tables.** Revision 8494 splits the name across
-a hyphen. The row gives a base +3, a maximum of one and the research
-*Katze und Maus Test*. Revision 10023 links the joined name and
-lists 250 Energie per hour. Its baseline is 100% living conditions
-without monarchy. The earlier account also mentions gravity.
-The hours label belongs to the expense column. These rows do not
-specify when the benefit starts, how it accumulates or what happens
-if the power runs out.[^Q1849][^Q2790]
+Compare the older tables before interpreting the missing link.
 
 **What was left at the destination?** By the first surviving factory
 capture in October 2008, the shorter *Zufriedenheit* revision 10182
@@ -298,7 +242,7 @@ by construction. Neither omission dates a removal.[^Q2957][^Q3277][^Q4394][^Q320
 **Advice depends on cause.** Lowering taxes can help a tax-driven
 decline while making [support harder to pay](taxes.md). For an
 employment crisis the author suggests alliance aid, sales through
-an existing Handelsgesellschaft, pausing housing and constructing
+an existing [Handelsgesellschaft](../buildings/handelsgesellschaft.md), pausing housing and constructing
 labour-intensive buildings, or raising tolerable tax through amenities.
 The suggested few days for hiring are an estimate. A site guide
 recommends zero taxes below 25% living conditions and keeping both
@@ -322,15 +266,37 @@ unless the source distinguishes thirst, mood and uprising.
 
 **Referenced by**
 
+- [24h Pizzadienst](../buildings/pizzadienst.md)
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Bevölkerung, housing and crews](population.md)
 - [Bevölkerungswachstum and the FAQ formulas](../analyses/population-growth.md)
+- [Destillerie](../buildings/destillerie.md)
+- [Erfindung der Spülmaschine](../research/erfindung-der-spuelmaschine.md)
+- [Icecrusher research](../research/icecrusher.md)
+- [Icecrusher V3a](../buildings/icecrusher-v3a.md)
+- [Ich will Spaß und geb Gas](../genetics/spass.md)
+- [Katze und Maus Test](../research/katze-und-maus-test.md)
+- [Katzeundmausabwehrstockproduktionsfabrik](../buildings/katzeundmaus.md)
+- [Kleine wirre Blumenrabatte zum Quälen von Mitmenschen](../buildings/blumenrabatte.md)
+- [Löffel, überall Löffel](../research/loeffel-ueberall-loeffel.md)
+- [Nebelmaschine](../buildings/nebelmaschine.md)
+- [Park](../buildings/park.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
+- [Pfadfindercamp](../buildings/pfadfindercamp.md)
 - [Produktionsübersicht and Fallen](production-display.md)
+- [Raumfahrt](../research/raumfahrt.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Schönheitssalon](../buildings/schoenheitssalon.md)
+- [Stadtzentren](../research/stadtzentren.md)
+- [Stadtzentrum](../buildings/stadtzentrum.md)
 - [Steuern, Credits and unemployment support](taxes.md)
+- [Taverne (zum volltrunkenen Raumfahrer)](../buildings/taverne.md)
+- [Teenie Disko](../buildings/teenie-disko.md)
+- [Waffelstand](../buildings/waffelstand.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
+- [Wirres Löffelmonument](../buildings/loeffel.md)
+- [Zufriedenheit](../resources/zufriedenheit.md)
 
 <!-- /icewars:links -->
 
@@ -365,9 +331,6 @@ unless the source distinguishes thirst, mood and uprising.
 [^Q1691]: [Q1691](../sources.csv) Z6
 [^Q4787]: [Q4787](../sources.csv) Z108
 [^Q3277]: [Q3277](../sources.csv) Z1, L58
-[^Q3877]: [Q3877](../sources.csv) Z1, L76
-[^Q4275]: [Q4275](../sources.csv) Z1, L76
-[^Q5097]: [Q5097](../sources.csv) Z1, L53
 [^Q3206]: [Q3206](../sources.csv) Z1-2, Z17, L75
 [^Q3292]: [Q3292](../sources.csv) Z1
 [^Q3411]: [Q3411](../sources.csv) Z1

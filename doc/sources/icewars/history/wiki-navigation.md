@@ -618,7 +618,7 @@ or consequences. The order of the links gives no sequence of play.[^Q0056][^Q017
   See [population growth](../analyses/population-growth.md).[^Q0056][^Q0176][^Q0575][^Q0081][^Q0208][^Q1672]
 - The March 2005 edit moves *Planeten umbenennen* and adds
   *Ressourcen Sichern*. The two layouts encode the umlaut in
-  *Bevölkerung* differently. The securing guide offers several
+  *[Bevölkerung](../resources/bev.md)* differently. The securing guide offers several
   strategies. The later forum reference supplies no new protection
   rule in the directory.[^Q0937][^Q1061][^Q0935][^Q4168]
 - The April 2006 edit adds *Spielablauf* and sends the unchanged
@@ -643,9 +643,9 @@ resources. The April 2004 entry is less categorical about reuse.[^Q0009][^Q1013]
 
 The link still appears in the January 2006 home page edit, captured
 both on 6 March and on **9 April 2006**. Yet a May 2006 warning calls
-that feature obsolete from Alpha 0.1337. A later *Imperiale Hilfsgüter*
+that feature obsolete from Alpha 0.1337. A later *[Imperiale Hilfsgüter](../resources/hilfsgueter.md)*
 article names 8 April as the start and puts one-use aid in the building
-menu. Its water crate gives 500 Wasser after 30 minutes. The round
+menu. Its water crate gives 500 [Wasser](../resources/wasser.md) after 30 minutes. The round
 table agrees on the boundary. The last capture preserves an older
 directory. We lack a successful request on either side of the change.
 See the [comparison of starting aid](../scenarios/orbital-recovery.md#other-ways-to-change-the-starting-conditions).[^Q1068][^Q1085][^Q1350][^Q3379][^Q5226]
@@ -772,7 +772,7 @@ alphabetically. The directory cannot tell us what answers readers
 saw in July 2006.[^Q1716][^Q2056][^Q1975][^Q3329][^Q4656][^Q4909][^Q5216][^Q3259][^Q3456]
 
 - **Finding a site.** A 2007 guide suggests sharing scans.
-  A later version mentions *Techteams*. A September 2009 edit
+  A later version mentions *[Techteams](../buildings/techteams.md)*. A September 2009 edit
   retains the advice below a new claim that from round 9 a world
   left uncolonized for some time could be rerolled. The interval
   and validity of an earlier scan remain unclear. See [late entry
@@ -846,7 +846,7 @@ help separate the request from the rule.
   choice or grant date follows.[^Q1149][^Q1205][^Q2340][^Q2602][^Q3214][^Q3536][^Q3699][^Q4695][^Q4902][^Q5211][^Q2611][^Q5179]
 - **An actual action.** A request for a *Techtree* and its later
   answer do not establish an in-game diagram. A request to explain
-  shields supplies no new immunity. For *Universumskontrolleinrichtung*
+  shields supplies no new immunity. For *[Universumskontrolleinrichtung](../buildings/universum.md)*
   the building entry itself describes a scan every 72 hours after
   completion and an energy cost depending on the galaxies selected.
   That is distinct from simply [opening an overview](../mechanics/production-display.md#did-opening-the-overview-update-every-planet).[^Q1205][^Q2602][^Q4695][^Q4902][^Q5211][^Q3295]
@@ -939,8 +939,8 @@ conditions or its reward. Compare the [alliance news and war views](../mechanics
 ## Did a new link mean a new feature?
 
 The January 2010 edit rearranges *Spezialitäten* and puts
-*Artefakte* first. The link leads to *Artefakt*. Its July 2009
-article already describes finds. A separate account in *Alte Ruinen*
+*[Artefakte](../artifacts/artefakt.md)* first. The link leads to *Artefakt*. Its July 2009
+article already describes finds. A separate account in *[Alte Ruinen](../features/alte-ruinen.md)*
 associates them with round 8. The home page supplies no launch
 date for [artifact searches](../mechanics/artifacts.md#before-a-find).[^Q3965][^Q4091][^Q4040][^Q4033]
 

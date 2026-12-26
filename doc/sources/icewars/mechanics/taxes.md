@@ -71,30 +71,6 @@ sources:
   - id: Q3291
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q2008
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3268
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3350
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3970
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4258
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5125
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1374
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2003
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q2951
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -140,57 +116,6 @@ sources:
   - id: Q2915
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q0103
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0303
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0461
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1936
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3274
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3875
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4270
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0174
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0215
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q0734
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1031
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q1319
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2776
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3264
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3323
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4213
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5078
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q1131
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -201,9 +126,6 @@ sources:
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q4105
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3257
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3807
@@ -236,32 +158,14 @@ sources:
   - id: Q2903
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
-  - id: Q2864
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3910
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4255
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q5136
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q2790
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4394
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
 ---
 # Steuern, Credits and unemployment support
 
-**Who costs the treasury money?** In *Bevölkerung*, working residents
+**Who costs the treasury money?** In *[Bevölkerung](../resources/bev.md)*, working residents
 bring in taxes and free people cost *Arbeitslosenhilfe*. The two early
 *Credits* layouts describe selling resources for money. Research, buildings and
 purchases cost Credits, including construction of the very
-*Handelsgesellschaft* needed for that market. The later resource
+*[Handelsgesellschaft](../buildings/handelsgesellschaft.md)* needed for that market. The later resource
 account adds protection from looting.[^Q5067][^Q0104][^Q0229][^Q5252]
 
 ## What changes at worker 501?
@@ -276,7 +180,7 @@ account adds protection from looting.[^Q5067][^Q0104][^Q0229][^Q5252]
   1,001–1,500 the second. Revision 9487 preserves these steps, including
   the mixed terminology, across four layouts.[^Q1739][^Q2772][^Q3320][^Q5002][^Q5253]
 - *Produktionsübersicht* also specifies workers. The later overview
-  drops the explicit bands. *Zufriedenheit* names people and
+  drops the explicit bands. *[Zufriedenheit](../resources/zufriedenheit.md)* names people and
   *Ressourcen* says *Bürger*. None supplies the size of each step,
   a wage or a benefit rate.[^Q0300][^Q3234][^Q1849][^Q5252]
 
@@ -300,19 +204,14 @@ from the links.[^Q1739][^Q2772][^Q1295][^Q2595][^Q3640]
 
 **Building multipliers.** Revision 9487 explicitly multiplies two
 hypothetical +100% bonuses. Starting at 100 gives 100 × 2 × 2 = 400.
-The Mantarrochen guide applies the Spaceport's +75% to base income
+The Mantarrochen guide applies the [Spaceport](../buildings/spaceport.md)'s +75% to base income
 before unemployment support. The two Spaceport accounts give the
 percentage. Hypothetically, 100 in taxes and 40 support would then
 leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q1998][^Q3291]
 
-- The *Bevölkerungszentrum* story describes a tax benefit.
-  The author mentions +50% tax income, recalls the building
-  being bombed and recommends Spaceports instead. The later five
-  layouts expand the abbreviated name. The author built it after *Stadtzentrum*
-  and *Menschliches Zusammenleben*. This sequence leaves prerequisites
-  and any housing gain open.[^Q2008][^Q3268][^Q3350][^Q3970][^Q4258][^Q5125]
+- The [Bevölkerungszentrum](../buildings/bevoelkerungszentrum.md) account reports an order of construction. The author prefers Spaceports.
 - [Monarchie](government.md) improves positive mood buildings by 50% and permits
-  the *Kommerztempel*. The temple article explicitly attaches the
+  the *[Kommerztempel](../buildings/kommerztempel.md)*. The temple article explicitly attaches the
   +100% tax modifier to the monarch-only building across early
   readings and all 10236 layouts. Counting a further automatic
   doubling from government would risk duplication.[^Q4126][^Q0205][^Q1016][^Q1358][^Q3783][^Q4157][^Q5124]
@@ -326,10 +225,7 @@ leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q199
 
 Compare [Gold and the Goldmine](../analyses/production-buildings.md#what-did-a-goldmine-pay) to distinguish a local tax bonus from proceeds of a sale.
 
-**Imperiale Steuerbehörde.** Four early witnesses describe opening
-research. *Forschung* corroborates the gate. The three 10819 layouts
-add that advancement to the next *Evolutionsstufe* requires the
-building. They name no stage number or tax bonus.[^Q0103][^Q0303][^Q0461][^Q1936][^Q0174][^Q3274][^Q3875][^Q4270]
+Read the [Imperiale Steuerbehörde](../buildings/imperiale-steuerbehoerde.md) name cautiously. Its documented gate does not supply a tax rate.
 
 ### What did the Spaceport enable?
 
@@ -342,8 +238,7 @@ scope, stacking limit and persistence of the bonus after damage.[^Q1998][^Q3291]
 **Look for a requirement at each end.** The *Handel* link in Q3291
 leads to a menu description. It separates HG exchange, player freight
 and [ship trading](trade-orders.md). Buyers need communication within
-range of a station. The selling instructions name the *Niederlassung
-der Sirius Corp.*[^Q3235][^Q4312]
+range of a station. The selling instructions name the *[Niederlassung der Sirius Corp.](../buildings/sirius.md)*[^Q3235][^Q4312]
 [Construction](ship-orders.md) calls for a yard and research.
 Dispatch depends on ships and action. After arrival at a *Kampfbasis*,
 [stored goods](freight.md) can still be in orbit. One guide even
@@ -353,29 +248,13 @@ exemption would need stronger evidence too.[^Q1698][^Q2615][^Q3250][^Q3634][^Q29
 
 ### Which pizza business pays taxes?
 
-*Warum kostet das soviel?* opens construction of the *5 Sterne
-Pizzalokal*. Its account names 200 bakers and 50 other staff, Wasser
-and chemische Elemente. The stated effect is +100% tax income.
-The story's 18 hours describe doubling receipts. The joke about a
-23 h 45 min working day supplies no reliable duty cycle. Build time,
-minimum staffing, hourly inputs and suspension of the bonus remain
-open.[^Q1374][^Q2003][^Q2864][^Q3910][^Q4255][^Q5136]
+The [5 Sterne Pizzalokal](../buildings/5-sterne-pizzalokal.md) story ties a tax bonus to a workforce. Its working-day joke cannot establish a production cycle.
 
-The *24h Pizza Service* in revision 10023 and *24h Pizzadienst* in
-10884 have a different bill and purpose. Both rows give ten allowed,
-+0.5 base [satisfaction](strikes.md) and 100 Chemie plus 165 Energie
-per hour. Keep these costs separate from the restaurant.[^Q2790][^Q4394]
+Compare the changing name and hourly bill of [24h Pizzadienst](../buildings/pizzadienst.md). The mood building serves a different purpose.
 
 ### Was Feuchtbiotop a natural feature?
 
-The cost card and the *Gebäude:Wirtschaft & Verwaltung* category
-indicate a building. The card gives **+50% tax income**, 12 hours,
-a maximum of one and 1,349 points. The listed costs are 60,000 Eisen,
-20,000 Stahl, 1,000 VV4A, 75,000 chemische Elemente, 10,000 Eis,
-10,000 Wasser, 75,000 Energie, 75,000 Credits and 240 Bevölkerung.
-It leaves open the scope of the cap, what happens to those people
-and whether the building needs a particular site. The entry gives
-no water production rate or running costs.[^Q2951][^Q3257]
+[Feuchtbiotop](../buildings/feuchtbiotop.md) is a building in the cost card and the category. Its tax bonus provides no evidence of water production.
 
 A 50% **modifier** on a [toxic site](../analyses/planet-survey.md#what-changed-between-the-planet-accounts)
 and a **+50%** building entry are different statements. Even if both
@@ -401,13 +280,7 @@ the payment interval, partial payouts, debt or the first affected
 household. A housing boom can create the problem as rooms fill.
 See [crisis responses](strikes.md).[^Q4105][^Q3114]
 
-**Incoming transfers.** A *Bank* enables transfers from anywhere to
-other players or one's alliance treasury. The 10% tax benefit is
-local to its planet. The interest joke promises no yield. Early
-accounts allow multiple builds, later ones clarify one per colony.[^Q0215][^Q0734][^Q1031][^Q1319]
-From 9018 the sender also pays 100 Credits plus 5% of the transfer.
-A payment of 1,000 therefore costs 1,150 and delivers 1,000. The
-undated witness and three 10226 layouts agree.[^Q2776][^Q3264][^Q3323][^Q4213][^Q5078]
+**Transfers.** Check Bank fees separately from the local tax benefit. A payment of 1,000 costs 1,150 in the later example.
 
 [Allianzen](alliance-treasury.md) separately describes a levy on taxes, goods and ship
 sales, listing debtors and paying members. *Streik* suggests a member
@@ -423,17 +296,27 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 
 **Referenced by**
 
+- [24h Pizzadienst](../buildings/pizzadienst.md)
+- [5 Sterne Pizzalokal](../buildings/5-sterne-pizzalokal.md)
 - [Allianzkasse, contributions and unpaid claims](alliance-treasury.md)
+- [Bank](../buildings/bank.md)
 - [Bevölkerung, housing and crews](population.md)
+- [Bevölkerungszentrum](../buildings/bevoelkerungszentrum.md)
 - [FAQ and Kleine Hilfen as evidence for player actions](../analyses/player-help.md)
+- [Feuchtbiotop](../buildings/feuchtbiotop.md)
+- [Handel](../research/handel.md)
 - [Handel, ship sales and the destination of payment](trade-orders.md)
-- [Highscore-Spieler and what counted](../analyses/highscore.md)
+- [Imperiale Steuerbehörde](../buildings/imperiale-steuerbehoerde.md)
+- [Kommerztempel](../buildings/kommerztempel.md)
 - [Lager and the last free slot](storage.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Produktionsübersicht and Fallen](production-display.md)
-- [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Spaceport](../buildings/spaceport.md)
 - [Staatsform and the limits of specialisation](government.md)
+- [Statue](../buildings/statue.md)
+- [Toxisch](../features/toxisch.md)
+- [Warum kostet das soviel?](../research/warum-kostet-das-soviel.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 - [Zufriedenheit, Streik and Aufstände](strikes.md)
 
@@ -462,14 +345,6 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q2941]: [Q2941](../sources.csv) Z16-17
 [^Q1998]: [Q1998](../sources.csv) Z1-5
 [^Q3291]: [Q3291](../sources.csv) Z1-4
-[^Q2008]: [Q2008](../sources.csv) Z2-4
-[^Q3268]: [Q3268](../sources.csv) Z2-4
-[^Q3350]: [Q3350](../sources.csv) Z2-4
-[^Q3970]: [Q3970](../sources.csv) Z2-4
-[^Q4258]: [Q4258](../sources.csv) Z2-4
-[^Q5125]: [Q5125](../sources.csv) Z2-4
-[^Q1374]: [Q1374](../sources.csv) Z6-8
-[^Q2003]: [Q2003](../sources.csv) Z6-9
 [^Q2951]: [Q2951](../sources.csv) Z1-5, L58-62
 [^Q0205]: [Q0205](../sources.csv) Z1-2
 [^Q1016]: [Q1016](../sources.csv) Z1-2
@@ -485,28 +360,10 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q1368]: [Q1368](../sources.csv) Z26-28
 [^Q1095]: [Q1095](../sources.csv) Z10
 [^Q2915]: [Q2915](../sources.csv) Z6-10
-[^Q0103]: [Q0103](../sources.csv) Z1-2
-[^Q0303]: [Q0303](../sources.csv) Z1-2
-[^Q0461]: [Q0461](../sources.csv) Z1-2
-[^Q1936]: [Q1936](../sources.csv) Z1-2
-[^Q3274]: [Q3274](../sources.csv) Z1-2, L60
-[^Q3875]: [Q3875](../sources.csv) Z1-2
-[^Q4270]: [Q4270](../sources.csv) Z1-2
-[^Q0174]: [Q0174](../sources.csv) Z11-12
-[^Q0215]: [Q0215](../sources.csv) Z1-3
-[^Q0734]: [Q0734](../sources.csv) Z1-3
-[^Q1031]: [Q1031](../sources.csv) Z1-3
-[^Q1319]: [Q1319](../sources.csv) Z1-3
-[^Q2776]: [Q2776](../sources.csv) Z1-4
-[^Q3264]: [Q3264](../sources.csv) Z1-4
-[^Q3323]: [Q3323](../sources.csv) Z1-4
-[^Q4213]: [Q4213](../sources.csv) Z1-4
-[^Q5078]: [Q5078](../sources.csv) Z1-4
 [^Q1131]: [Q1131](../sources.csv) Z38-46
 [^Q4881]: [Q4881](../sources.csv) Z13, L80
 [^Q3114]: [Q3114](../sources.csv) Z3
 [^Q4105]: [Q4105](../sources.csv) Z23-42
-[^Q3257]: [Q3257](../sources.csv) Z1-2, Z9-11
 [^Q3807]: [Q3807](../sources.csv) Z1-4
 [^Q3976]: [Q3976](../sources.csv) Z1-4
 [^Q4291]: [Q4291](../sources.csv) Z1-4
@@ -517,9 +374,3 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q3250]: [Q3250](../sources.csv) Z1-8
 [^Q3634]: [Q3634](../sources.csv) Z50
 [^Q2903]: [Q2903](../sources.csv) Z2-4
-[^Q2864]: [Q2864](../sources.csv) Z6-9
-[^Q3910]: [Q3910](../sources.csv) Z6-9
-[^Q4255]: [Q4255](../sources.csv) Z6-9
-[^Q5136]: [Q5136](../sources.csv) Z6-9
-[^Q2790]: [Q2790](../sources.csv) Z10, Z17, Z35
-[^Q4394]: [Q4394](../sources.csv) Z1, Z6, Z12
