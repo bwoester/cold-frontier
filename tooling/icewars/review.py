@@ -60,24 +60,21 @@ def update(sources, previous, aspects):
 
 
 # Narrow authoring profile, not a general YAML or Markdown parser.
-ENTRY = re.compile(r"  - id: (Q[0-9]+|S[0-9a-f]{20})\n    resource: ((?:\.\./)?sources\.csv)\n"
+ENTRY = re.compile(r"  - id: (Q[0-9]+|S[0-9a-f]{20})\n    resource: \.\./sources\.csv\n"
                    rf"    x-cf-aspects: \[({ASPECT_NAME}(?:, {ASPECT_NAME})*)\]")
-NOTE = re.compile(r"\[\^([^\]]+)\]: \[\1\]\(((?:\.\./)?sources\.csv)\) "
+NOTE = re.compile(r"\[\^([^\]]+)\]: \[\1\]\(\.\./sources\.csv\) "
                   r"([ZL][1-9][0-9]*(?:-[1-9][0-9]*)?(?:, [ZL][1-9][0-9]*(?:-[1-9][0-9]*)?)*)")
 
 
 def citations(path, text, aliases, aspects):
-    nested = path.parent.name in KINDS
-    register = "../sources.csv" if nested else "sources.csv"
     header = re.match(r"---\ntype: historical-([a-z]+)\ntitle: [\w][\w ()/.,'!?-]*\n"
                       r"sources:\n(.*?)\n---\n", text, re.S)
-    kinds = (KINDS[path.parent.name],) if nested else ("building", "mechanic")
-    require(header and header[1] in kinds, f"{path}: invalid historical frontmatter or type")
+    require(header and header[1] == KINDS[path.parent.name], f"{path}: invalid historical frontmatter or type")
     entries = {}
     for block in re.split(r"\n(?=  - )", header[2]):
         entry = ENTRY.fullmatch(block)
-        require(entry and entry[2] == register, f"{path}: invalid sources entry")
-        label, _, topics = entry.groups()
+        require(entry, f"{path}: invalid sources entry")
+        label, topics = entry.groups()
         topics = topics.split(", ")
         require(label not in entries and label in aliases and aliases[label]["content"],
                 f"{path}: missing, duplicate or excluded source {label}")
@@ -89,9 +86,9 @@ def citations(path, text, aliases, aspects):
     for number, line in enumerate(text[header.end():].splitlines(), 1):
         if line.startswith("[^") and "]:" in line:
             note = NOTE.fullmatch(line)
-            require(note and note[2] == register and note[1] not in notes, f"{path}: invalid or duplicate locator")
+            require(note and note[1] not in notes, f"{path}: invalid or duplicate locator")
             notes.add(note[1])
-            for span in note[3].split(", "):
+            for span in note[2].split(", "):
                 bounds = list(map(int, span[1:].split("-")))
                 require(bounds[0] <= bounds[-1], f"{path}: reversed locator")
         else:

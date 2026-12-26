@@ -50,8 +50,9 @@ Search includes rendered entries and navigation. The site check
 scans output and decompressed Pagefind fragments for private link patterns.
 Keep private inputs outside the checkout even during local preview.
 [Regenerate the indexes](../../tooling/icewars/README.md#maintain-the-encyclopedia)
-before building. The browser check follows the steel chain and the disputed
-prerequisite. The site-screenshots artifact includes both landing page widths.
+before building. At both widths the browser check follows the steel chain,
+the disputed prerequisite, specialist advice, the captain's story and Timeline
+milestones across categories. The site-screenshots artifact includes both landing page widths.
 
 ## Ice mining pilot
 

@@ -1,6 +1,6 @@
 # Research
 
-Find a technology by the building it unlocks. For prices and progress, start with [Forschung](../research.md).
+Find a technology by the building it unlocks. For prices and progress, start with [Forschung](../mechanics/research.md).
 
 <!-- icewars:entries -->
 

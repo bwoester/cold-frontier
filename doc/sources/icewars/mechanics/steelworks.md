@@ -65,13 +65,13 @@ it would also leave the question of prior ownership open.
 
 **Referenced by**
 
-- [Building prerequisites, unlocks and limits](../building-unlocks.md)
+- [Building prerequisites, unlocks and limits](building-unlocks.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
 - [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
 - [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
-- [Reading the Liste von Förderungsgebäuden](../production-buildings.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robotik](../research/robotik.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
 

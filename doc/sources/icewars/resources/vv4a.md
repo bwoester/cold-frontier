@@ -26,7 +26,7 @@ resource name is *Erdbeerkonfitüre*.[^Q2686][^Q3656][^Q0650][^Q3882]
 
 The starting storage list groups it with the other unlimited metals.
 A stock of this material and [research of the same name](../research/vv4a.md)
-answer different questions. Follow the [rolling calculation](../conversion.md#three-chains-and-two-water-bills)
+answer different questions. Follow the [rolling calculation](../mechanics/conversion.md#three-chains-and-two-water-bills)
 to check how much steel would be needed.[^Q3333][^Q3882]
 
 <!-- icewars:links -->

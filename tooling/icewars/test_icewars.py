@@ -39,14 +39,17 @@ type: historical-mechanic
 title: Example
 sources:
   - id: Q0001
-    resource: sources.csv
+    resource: ../sources.csv
     x-cf-aspects: [mechanics]
 ---
 # Example
 
 The two statements conflict. The outcome remains unknown.[^Q0001]
 
-[^Q0001]: [Q0001](sources.csv) Z2-5, L7
+<!-- icewars:links -->
+<!-- /icewars:links -->
+
+[^Q0001]: [Q0001](../sources.csv) Z2-5, L7
 """
 
 
@@ -66,12 +69,16 @@ class Pilot(unittest.TestCase):
         self.addCleanup(pin.stop)
         self.root = self.zip.parent / directory
         self.root.mkdir()
-        self.note = self.root / "example.md"
         self.execute("init-v1", rows)
 
     def write_claim(self, text):
-        self.note.write_text(text)
-        (self.root / "README.md").write_text("# Home\n\n[Example](example.md)\n")
+        # Prepare navigation once, independently of any deliberate errors in the claim.
+        note = self.root / "mechanics" / "same.md"
+        if not note.exists():
+            self.add_entry("mechanics", "mechanic")
+            self.execute("generate")
+        note.write_text(text.replace("<!-- icewars:links -->\n",
+                                    "<!-- icewars:links -->\n\n[IceWars](../README.md) › [Mechanics](README.md)\n\n"))
 
     def execute(self, command, inputs=None, **args):
         if inputs is not None:
@@ -100,7 +107,7 @@ class Pilot(unittest.TestCase):
             writer.writerows(rows)
 
     def snapshot(self):
-        return {p.name: p.read_bytes() for p in self.root.iterdir()}
+        return {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
 
     def test_import_idempotent_and_private_fields_do_not_escape(self):
         before = self.snapshot()
@@ -228,8 +235,8 @@ class Pilot(unittest.TestCase):
         details = self.execute("report", captures=True)
         self.assertIn("blocked=1", details)
         self.assertIn("Missing chart", details)
-        self.assertIn("example.md\texample.md", details)
-        self.assertIn("\t\texample.md\thttps:", details)
+        self.assertIn("mechanics/same.md\tmechanics/same.md", details)
+        self.assertIn("\t\tmechanics/same.md\thttps:", details)
         self.assertIn("combat=blocked", details)
         self.write_claim(CLAIM.replace("[mechanics]", "[combat]"))
         with self.assertRaisesRegex(ValueError, "no evidence"):
@@ -320,13 +327,11 @@ class Pilot(unittest.TestCase):
         with home.open("a") as stream:
             stream.write(f"\n[{folder}]({folder}/README.md)\n")
         entry = category / "same.md"
-        entry.write_text(CLAIM.replace("mechanic\n", kind + "\n").replace("Example", title)
-                         .replace("sources.csv", "../sources.csv") +
-                         "\n<!-- icewars:links -->\n<!-- /icewars:links -->\n")
+        entry.write_text(CLAIM.replace("mechanic\n", kind + "\n").replace("Example", title))
         return entry
 
-    def test_mixed_entries_have_path_aware_references_and_repeatable_indexes(self):
-        self.write_claim(CLAIM + "\n[Read](buildings/same.md#example)\n")
+    def test_categories_have_path_aware_references_and_repeatable_indexes(self):
+        self.write_claim(CLAIM + "\n[Read](../buildings/same.md#example)\n")
         first = self.add_entry()
         second = self.add_entry("resources", "resource", "Fuel")
         second.write_text(second.read_text() + "\n[Again](../buildings/same.md)\n")
@@ -338,19 +343,35 @@ class Pilot(unittest.TestCase):
         self.assertIn("Our introduction.", index.read_text())
         self.assertIn("Our highlight.", index.read_text())
         self.assertIn("[Fuel](../resources/same.md)", first.read_text())
-        self.assertIn("[Example](../example.md)", first.read_text())
+        self.assertIn("[Example](../mechanics/same.md)", first.read_text())
         self.assertNotIn("Referenced by", second.read_text())
-        self.assertIn("buildings/same.md,example.md,resources/same.md", self.execute("report"))
-        before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        self.assertIn("buildings/same.md,mechanics/same.md,resources/same.md", self.execute("report"))
+        before = self.snapshot()
         self.execute("generate")
-        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+        self.assertEqual(before, self.snapshot())
         second.write_text(second.read_text().replace("[Again](../buildings/same.md)", ""))
         with self.assertRaisesRegex(ValueError, "stale"):
             self.execute("validate")
         self.execute("generate")
         self.assertNotIn("Fuel", first.read_text())
 
-    def test_nested_claim_still_requires_exact_register_locator_and_aspect(self):
+    def test_new_categories_require_matching_types_and_no_loose_articles(self):
+        for folder, kind in (("ships", "ship"), ("strategies", "strategy"),
+                             ("history", "history"), ("lore", "lore")):
+            with self.subTest(folder=folder):
+                entry = self.add_entry(folder, kind)
+                self.execute("generate")
+                text = entry.read_text()
+                self.assertIn(f"[IceWars](../README.md) › [{folder.title()}](README.md)", text)
+                entry.write_text(text.replace("historical-" + kind, "historical-mechanic"))
+                with self.assertRaisesRegex(ValueError, "type"):
+                    self.execute("generate")
+                entry.write_text(text)
+        (self.root / "loose.md").write_text(CLAIM)
+        with self.assertRaisesRegex(ValueError, "unexpected file"):
+            self.execute("generate")
+
+    def test_claim_requires_exact_register_locator_and_aspect(self):
         entry = self.add_entry()
         self.edit(mechanics="done")
         self.execute("generate")
@@ -368,7 +389,7 @@ class Pilot(unittest.TestCase):
         entry = self.add_entry()
         self.execute("generate")
         valid = entry.read_text()
-        for url in ("absent.md", "#none", "../example.md#none", "../hidden.csv",
+        for url in ("absent.md", "#none", "../mechanics/same.md#none", "../hidden.csv",
                     "/example.md", "../../private.md", "sub/../same.md", "%2e%2e/example.md"):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 entry.write_text(valid + f"\n[Broken]({url})\n")
@@ -376,7 +397,7 @@ class Pilot(unittest.TestCase):
         entry.write_text(valid)
         home = self.root / "README.md"
         original = home.read_text()
-        for target in ("buildings/README.md", "example.md"):
+        for target in ("buildings/README.md", "mechanics/README.md"):
             home.write_text(original.replace(target, "README.md"))
             with self.assertRaisesRegex(ValueError, "orphan"):
                 self.execute("generate")

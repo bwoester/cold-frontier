@@ -29,11 +29,11 @@ test('build and validate the checked-out merge tree', (t) => {
   write('frontend/site/site.css', '')
   write('frontend/node_modules/mermaid/dist/mermaid.min.js', '')
   write('doc/README.md', '# Home')
-  mkdirSync(root + '/doc/sources/icewars', { recursive: true })
+  mkdirSync(root + '/doc/sources/icewars/mechanics', { recursive: true })
   write('doc/sources/icewars/sources.csv', 'SYNTHETIC_PRIVATE_SENTINEL')
   write(
-    'doc/sources/icewars/test.md',
-    '---\ntype: historical-mechanic\n---\n# Sample\n\nClaim.[^Q1]\n\n[^Q1]: [Q1](sources.csv) Z2-5, L7\n',
+    'doc/sources/icewars/mechanics/test.md',
+    '---\ntype: historical-mechanic\n---\n# Sample\n\nClaim.[^Q1]\n\n[^Q1]: [Q1](../sources.csv) Z2-5, L7\n',
   )
   mkdirSync(root + '/doc/game-design/buildings/unlisted', { recursive: true })
   write('doc/game-design/buildings/README.md', '# PrivateBuildingIndex')
@@ -99,7 +99,7 @@ test('build and validate the checked-out merge tree', (t) => {
   writeFileSync(out + '/storybook/iframe.html', '<html>')
   const page = out + '/docs/nested/A #%.html'
   const html = readFileSync(page, 'utf8')
-  const claim = readFileSync(out + '/docs/sources/icewars/test.html', 'utf8')
+  const claim = readFileSync(out + '/docs/sources/icewars/mechanics/test.html', 'utf8')
   assert(claim.includes('Q1 Z2-5, L7</a>'))
   assert(claim.includes('data-source="doc/sources/icewars/sources.csv"'))
   assert(!claim.includes('[^Q1]'))

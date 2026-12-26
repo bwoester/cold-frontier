@@ -29,7 +29,7 @@ from its hourly draw. The steelworks table already includes conversion
 costs. Adding those a second time would overstate the bill.[^Q3333][^Q2894][^Q3882]
 
 For the difference between a negative rate and a power cut see
-[Energiemangel](../shortages.md#what-still-works).
+[Energiemangel](../mechanics/shortages.md#what-still-works).
 
 <!-- icewars:links -->
 

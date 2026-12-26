@@ -1,0 +1,81 @@
+---
+type: historical-scenario
+title: Starting a colony without power or fuel
+sources:
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3999
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4022
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4007
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4008
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+---
+# Starting a colony without power or fuel
+
+Can a working loop start with empty stores? Follow the
+[plants and their inputs](../mechanics/power-generation.md) through
+three examples from the [production tables](../analyses/production-buildings.md).
+
+## Can a colony start from nothing?
+
+**Calculated probes.** Use the hourly rows of revision 11652 at the
+listed baseline (100%, 30% for ice, no genetics or government bonus).
+Assume full staffing, sufficient space and no other consumers.
+The balances describe sustained operation once inputs are available.
+They give no ordering within the hour.[^Q4113]
+
+- **Power → chemicals → power.** Three small chemical factories draw 15 Energie
+  and make 60 Chemie. One combustion plant uses all 60, yielding 200
+  Energie. That leaves **185 Energie** before other uses, with the
+  [satisfaction cost](../mechanics/power-generation.md#which-inputs-can-change-another-production-line). Starting with neither resource, this loop
+  needs some way to make the first input. Whether half production in
+  a [power shortage](../mechanics/shortages.md) can supply it is unknown.[^Q4113][^Q3999]
+- **Power → water → power.** Five Wasserwerke take 400 Eis and either
+  200 or 400 Energie to make the 200 Wasser used by one
+  Fernwärmekraftwerk. Its 20,000 Energie leaves **19,800 or 19,600**
+  before ice extraction and drinking. Keep both
+  [water bills](../mechanics/conversion.md#three-chains-and-two-water-bills).
+  The first two Eiscrusher rows also draw power. The third has a dash.
+  Empty ice storage can introduce another dependency.[^Q4008][^Q4113]
+- **Two outputs.** The second fuel cell layout also names both products.
+  The listed 5 Wasser would exactly meet one nuclear plant's hourly
+  water bill while the cell also generates 950 Energie. Both plants
+  still need chemicals. Fusion instead lists a chemical expense with
+  power as the sole output. A full water store could matter even for
+  energy if the cell must deliver both outputs together.[^Q4022][^Q4007][^Q4113]
+
+**Open test.** Compare an empty colony with one receiving a small
+delivery, then steady imports. An operating solar plant could supply
+the first energy. A [special water source](../mechanics/conversion.md#water-without-ice)
+could supply the first water. Check whether each plant starts, what
+remains after household demand and which output stops when only one
+store fills. No minimum input, payment order, automatic start or rule
+for a blocked co-product follows from these balances.
+
+[Storage and timing](../mechanics/storage.md)
+
+<!-- icewars:links -->
+
+[IceWars](../README.md) › [Scenarios](README.md)
+
+**Referenced by**
+
+- [Energiemangel and other supply failures](../mechanics/shortages.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
+
+<!-- /icewars:links -->
+
+[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q3999]: [Q3999](../sources.csv) Z1
+[^Q4022]: [Q4022](../sources.csv) Z1
+[^Q4007]: [Q4007](../sources.csv) Z1
+[^Q4008]: [Q4008](../sources.csv) Z1

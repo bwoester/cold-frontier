@@ -48,12 +48,12 @@ function wikiLinks(text, dir) {
   )
 }
 
-// Markdown-it has no footnotes by default. Show the pilot's validated locators
+// Markdown-it has no footnotes by default. Show the encyclopedia's validated locators
 // at each claim, retaining the normal commit-pinned link to the public register.
 function icewarsClaims(text) {
   const notes = new Map()
   const body = text.replace(
-    /^\[\^(\w+)\]: \[\1\]\(((?:\.\.\/)?sources\.csv)\) (.+)$/gm,
+    /^\[\^(\w+)\]: \[\1\]\((\.\.\/sources\.csv)\) (.+)$/gm,
     (_, id, register, location) => {
       notes.set(id, ' [' + id + ' ' + location + '](' + register + ')')
       return ''

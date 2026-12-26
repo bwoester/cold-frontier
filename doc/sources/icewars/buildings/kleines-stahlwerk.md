@@ -46,7 +46,7 @@ at the listed setting. All five layouts agree on the output before
 bonuses. Link paths and wrappers vary. Q3929 lacks an edit time.
 The article names Genetik and Staatsform
 without specifying the amounts or stacking order. Compare [the throughput
-example](../conversion.md#faster-conversion-or-cheaper-units).[^Q3254][^Q3878][^Q3929][^Q4374][^Q5139][^Q3882]
+example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).[^Q3254][^Q3878][^Q3929][^Q4374][^Q5139][^Q3882]
 
 ## Is the opening price known?
 

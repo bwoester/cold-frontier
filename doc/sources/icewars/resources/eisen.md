@@ -28,7 +28,7 @@ The generic *Eisenmine* extracts this metal. A *Stahlwerk* consumes it
 to produce [Stahl](stahl.md). The class names alone identify no tier.[^Q3656][^Q0650][^Q2999][^Q3936][^Q3263]
 
 A new colony reportedly had no iron storage limit. Compare [Lager and
-overflow](../storage.md) before applying a rule about a full store.[^Q3333]
+overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q3333]
 
 <!-- icewars:links -->
 

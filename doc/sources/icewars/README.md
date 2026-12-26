@@ -9,60 +9,54 @@ to a fleet at war. [Cold Frontier has its own rules](../../game-design/overview.
 > [Kleine Eisenmine](buildings/kleine-eisenmine.md), then
 > [compare the two layouts](analyses/steel-at-scale.md).
 
-| I want to…     | Start here                                                                                              |
-| -------------- | ------------------------------------------------------------------------------------------------------- |
-| Look up a name | [Buildings](buildings/README.md) · [Resources](resources/README.md) · [Research](research/README.md)    |
-| Explore rules  | [Mechanics](mechanics/README.md) · [Browse by topic](#explore-by-topic)                                 |
-| Compare        | [Scenarios](scenarios/README.md) · [Analyses](analyses/README.md) · [Strategies](opening-strategies.md) |
-| Read stories   | [History and lore](#history-and-lore) · [Player language](player-shorthand.md)                          |
-| Check a claim  | [Evidence and progress](#follow-the-evidence)                                                           |
+| I want to…      | Start here                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Look up a name  | [Buildings](buildings/README.md) · [Resources](resources/README.md) · [Research](research/README.md) · [Ships](ships/README.md) |
+| Learn the rules | [Mechanics](mechanics/README.md) · [Browse by topic](#explore-by-topic)                                                         |
+| Try a decision  | [Scenarios](scenarios/README.md) · [Analyses](analyses/README.md) · [Strategies](strategies/README.md)                          |
+| Read stories    | [History](history/README.md) · [Lore](lore/README.md) · [Player language](analyses/player-shorthand.md)                         |
+| Check a claim   | [Evidence and progress](#follow-the-evidence)                                                                                   |
 
 ## Did you know?
 
 - The large mine could supply enough iron. Could it [unlock a steelworks on its own](mechanics/steelworks.md#which-prerequisite-counts)?
 - How did strawberries become jam? [Decode the alternative resource names](resources/stahl.md#from-strawberries-to-jam).
-- The joke changed. The bonus stayed. [Meet the Planetarer Supercomputer](planetary-supercomputer.md#the-changing-joke).
+- The joke changed. The bonus stayed. [Meet the Planetarer Supercomputer](buildings/planetary-supercomputer.md#the-changing-joke).
 
 ## Explore by topic
 
-The object indexes start with the steel chain. The wider investigations below
-also cover buildings, ships and technologies that have no separate entry yet.
+The indexes collect entries by purpose. Many more ships, technologies and
+buildings appear inside comparisons and worked examples.
 
 ### Life on a planet
 
-- **Production** · [Resource types](resource-quantities.md) · [Production buildings](production-buildings.md) · [Robotermining](robot-mining.md) · [Ice density](ice-extraction.md) · [Conversion](conversion.md)
-- **Supply** · [Storage](storage.md) · [Production display](production-display.md) · [Shortages](shortages.md) · [Drinking water](water-shortage.md)
-- **Society** · [Housing and jobs](population.md) · [Growth](population-growth.md) · [Taxes](taxes.md) · [Strikes](strikes.md) · [Government](government.md)
+- **Can the colony run on empty?** [Generate power](mechanics/power-generation.md) · [Try a cold start](scenarios/cold-start.md) · [Check who gets water](mechanics/water-shortage.md)
+- **Why did work stop?** [Read the warnings](mechanics/production-display.md) · [Check the stores](mechanics/storage.md) · [Follow a strike](mechanics/strikes.md)
 
 ### Building and discovery
 
-- **Construction** · [Orders](construction-orders.md) · [Unlocks](building-unlocks.md) · [Queues and prices](construction-modifiers.md) · [Baufreiminuten](construction-minutes.md)
-- **Research** · [Progress](research.md) · [Laboratories](research-laboratories.md) · [Output](research-output.md) · [Catch-up](research-penalty.md) · [Outside support](research-support.md) · [Supercomputer](planetary-supercomputer.md)
-- **Specialisation** · [Genetics](genetics.md) · [Permanent choices](genetic-unlocks.md) · [Artifacts](artifacts.md)
+- **Can an order wait?** [Queue a building](mechanics/construction-orders.md) · [Spend Baufreiminuten](mechanics/construction-minutes.md) · [Compare ship orders](scenarios/ship-queue.md)
+- **Can a latecomer catch up?** [Start research](mechanics/research.md) · [Check the discount](mechanics/research-penalty.md) · [Test outside help](scenarios/research-support.md)
 
 ### New worlds and trade
 
-- **Exploration** · [Scouting](scouting.md) · [Planet survey](planet-survey.md) · [Terraforming](site-changes.md) · [Colony ships](colony-ships.md) · [Settlement](colonisation.md)
-- **Exchange** · [Trade orders](trade-orders.md) · [Market limits](trade-storage.md) · [Freight](freight.md) · [Transporters](transporters.md) · [Massdriver](massdriver.md)
-- **Bases** · [Deployment](base-deployment.md) · [Services](base-services.md) · [Resupply](base-transfer.md)
+- **Which world is worth the trip?** [Read a survey](analyses/planet-survey.md) · [Compare two sites](scenarios/mining-race.md) · [Start a colony](mechanics/colonisation.md)
+- **Will the goods arrive?** [Trade at a station](mechanics/trade-orders.md) · [Follow the shipment](mechanics/freight.md) · [Try a Massdriver](buildings/massdriver.md)
 
 ### Ships and combat
 
-- **Shipyards** · [Orders](ship-orders.md) · [Queues](ship-queue.md) · [Orbital recovery](orbital-recovery.md) · [Ship roles](ship-roles.md) · [Manta](manta.md) · [Nightcrawler](nightcrawler.md)
-- **Fleets** · [Command](fleet-control.md) · [Flight and recall](flight.md) · [Detection](fleet-warning.md) · [Stationing](stationing.md)
-- **Battle** · [Combat roles](combat-roles.md) · [Defence](defence.md) · [Raids](raids.md) · [Loot](raid-stock.md) · [Blockades](blockades.md)
-- **Bombing** · [Interception](bombing.md) · [Damage](bomb-damage.md) · [Rebuilding](bomb-recovery.md)
+- **Can they see us coming?** [Choose a ship](analyses/ship-roles.md) · [Check the warning](mechanics/fleet-warning.md) · [Turn back](mechanics/flight.md#recall-has-three-different-meanings)
+- **What survives a raid?** [Trace the loot](scenarios/raid-stock.md) · [Rescue a shipyard](scenarios/orbital-recovery.md) · [Check the blockade](mechanics/blockades.md)
 
 ### Playing together
 
-- **The account** · [First steps](player-help.md) · [Overview](colony-overview.md) · [Profile](player-settings.md) · [Messages](message-folders.md) · [Sitters](account-access.md) · [Ranking](highscore.md)
-- **Alliances** · [Rights](alliance-rights.md) · [Treasury](alliance-treasury.md) · [Research funding](alliance-support.md)
-- **Diplomacy** · [Pacts](diplomacy.md) · [Newspapers](diplomatic-reports.md) · [War and peace](war-declarations.md)
+- **Who can act for me?** [Give a sitter access](mechanics/sitters.md) · [Take leave](mechanics/vacation.md) · [Check inactivity](mechanics/inactivity.md)
+- **What can allies do?** [Join an alliance](mechanics/alliance-rights.md) · [Support a specialist](scenarios/alliance-support.md) · [Test a pact](mechanics/diplomacy.md)
 
 ### History and lore
 
-[Round chronicles](round-history.md) · [Pirates and aliens](non-player-actors.md) ·
-[Seasonal events](events.md) · [The changing wiki](wiki-navigation.md)
+[Date a round](history/round-history.md) · [Read the captain's log](lore/captains-log.md) ·
+[Investigate the pirates](analyses/non-player-actors.md) · [Follow the changing wiki](history/wiki-navigation.md)
 
 ## Follow the evidence
 
@@ -98,7 +92,7 @@ covers other materials and earlier PDF reviews.
   no prerequisite. Check the alternatives to a hypothesis and what could
   distinguish them. Keep conflicts visible after review.
 - **Dating** matters across all rounds. Prefer XII for comparison where
-  supported. Separate [capture, edit and effective round](research-penalty.md#how-strong-is-the-dating).
+  supported. Separate [capture, edit and effective round](mechanics/research-penalty.md#how-strong-is-the-dating).
   A final-round edit might record a change or just commentary.
 
 [Historical sources](../README.md) · [Building selection](../../../tooling/README.md) ·
