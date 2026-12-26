@@ -125,7 +125,7 @@ time. These are predictions from the wording.[^Q2635][^Q3171]
 | March 2005 and June 2007       | Described as always active. Explicit absence of a *Full-Login*.[^Q1001][^Q1144][^Q2635]                                                     | A sitter login is a different mode.                                                                                            |
 | August 2008 and September 2011 | Absence of login. Explicitly drops the full-login requirement and points to *Urlaubsmodus*.[^Q3171][^Q3184][^Q3523][^Q4677][^Q4915][^Q5222] | Supports a sitter login counting. The 2014 capture Q5222 still carries the 2011 edit. No precise change date or proof for XII. |
 
-**Three different clocks.** The later return rule applies to the
+**Three different clocks.** The later [return rule](account-access.md#what-did-logout-change) applies to the
 player changing full accounts. Inactivity concerns the account's
 qualifying logins. A third limit concerns the owner's absence.
 The 2005 sanctions guide lists prolonged

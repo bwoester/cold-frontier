@@ -173,7 +173,7 @@ divides by days since entry. For example, 300 building points and
 days. Day zero and partial days are unspecified.[^Q0003][^Q0181]
 
 Both describe updates at 04:00 and 16:00. A higher-ranked account
-[disappearing](../mechanics/inactivity.md) could shift a player without any
+[disappearing](../mechanics/inactivity.md#did-a-sitter-keep-an-account-alive) could shift a player without any
 construction or research. Even a name temporarily missing from the
 neighbourhood need not mean the player lost the account.[^Q0003][^Q0181]
 

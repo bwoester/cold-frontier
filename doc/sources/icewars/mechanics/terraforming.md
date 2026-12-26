@@ -93,7 +93,6 @@ alternative in these passages.[^Q0182][^Q0579][^Q1006][^Q1159][^Q2376][^Q3532][^
 - [Deploying and dismantling a Kampfbasis](base-deployment.md)
 - [Galaxy access and the hazards of travel](site-changes.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
-- [Stationieren, defence and getting home](stationing.md)
 
 <!-- /icewars:links -->
 

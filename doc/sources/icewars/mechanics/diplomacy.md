@@ -156,7 +156,7 @@ sources:
 and a *Verteidigungsbündnis* (VB) could give that colour in the
 *Highscore*. The named relationship appeared in *Allianzinfo*.
 The two short articles call these the only in-game effects. That
-is strong evidence about the displays. A separate [scan shortcut](diplomatic-reports.md)
+is strong evidence about the displays. A separate [scan shortcut](diplomatic-reports.md#what-did-a-missing-command-mean)
 could also use the relationship. No attempted attack under a named
 NAP or compulsory dispatch under a VB is recorded here.[^Q3199][^Q4964][^Q3203][^Q2387][^Q2953]
 

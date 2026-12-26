@@ -392,7 +392,7 @@ suppress contextual help or a [fleet warning](../mechanics/colonisation.md#prote
 The 2004 layouts put wiki account creation in the game's password
 settings. They describe a fallback name where the game name cannot
 be used, and display of the current login in the game. Compare the
-[separate update action](../mechanics/sitters.md). Editing instructions
+[separate update action](../mechanics/sitters.md#which-rights-could-change-independently). Editing instructions
 give no opening build order.[^Q0062][^Q0192][^Q0248][^Q0708]
 
 The October 2005 text, April 2006 variants and revision 9848 still

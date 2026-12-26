@@ -126,7 +126,7 @@ person. The guide then reports war, a red opponent in the ranking
 and a diplomatic entry. No counter-signature, precise start instant
 or right to retract the declaration is described. A forum thread is
 recommended afterwards. See [who could act](diplomacy.md) and
-[what each view showed](diplomatic-reports.md).[^Q5166][^Q5189]
+[what each view showed](diplomatic-reports.md#what-could-an-observer-establish).[^Q5166][^Q5189]
 
 **With the ordinary war active**, either side can initiate the
 following requests. Take A as sender. After a confirmation prompt

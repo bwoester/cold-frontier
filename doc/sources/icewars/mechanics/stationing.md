@@ -290,7 +290,7 @@ and fuel storage. The slots do not describe fleet parking.[^Q2101][^Q3904][^Q416
    passenger space. A dismantled base returns as a parked ship with
    some recovery of materials. A colony ship is not restored.
    Allocation between fleets, especially foreign ones, is unknown.
-   See [site changes](terraforming.md).[^Q0403][^Q1104][^Q1989][^Q4971]
+   See [site changes](colonisation.md#leaving-and-coming-back).[^Q0403][^Q1104][^Q1989][^Q4971]
 2. **Withdrawal.** Under *Militär*, choose the parked fleet, then
    *Rückkehr*, quantity and destination. The normal send screen
    defaults to the current coordinates. Check them even if a send

@@ -472,7 +472,7 @@ The owner can even withhold access. The early *Accountsitter*
 pages only link to questions about when and how, then also about
 a sitter password. Revision 8544 adds watching for raids and
 building during an owner's absence. Starting and cancelling
-construction have separate permissions. This example of active
+construction have [separate permissions](sitters.md#which-rights-could-change-independently). This example of active
 play by a substitute says nothing about a build already running
 in *Urlaubsmodus*.[^Q2724][^Q3845][^Q4361][^Q2725][^Q0046][^Q0185][^Q0305][^Q1025][^Q1962][^Q3183][^Q3538][^Q4661][^Q4913][^Q5220][^Q5109]
 

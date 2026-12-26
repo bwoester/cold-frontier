@@ -190,7 +190,7 @@ for rivals. One cannot dispatch a colonising mission from the combat
 base itself. Even the warning about inability to occupy a world in
 the early terraforming account belongs to the context of using a
 *Terraformer Alpha*. A later account expressly excludes both kinds
-of occupied site from that work. See [site changes](terraforming.md)
+of occupied site from that work. See [site changes](terraforming.md#could-someone-else-take-an-improved-site)
 and [colony prerequisites](colonisation.md).[^Q0057][^Q0564][^Q5207][^Q0182][^Q1006][^Q4971]
 
 ## Which things come back?

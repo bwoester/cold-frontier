@@ -113,7 +113,7 @@ Christmas calendar points reduce the research requirement by the
 number applied. They are distinct from a continuing lab rate. Both
 witnesses carry revision 7106. The earlier calendar description
 predates that round. The sources leave eligibility, time of credit,
-automatic use, expiry and cancellation open. See [research costs](research.md).[^Q2781][^Q3469][^Q5226]
+automatic use, expiry and cancellation open. See [research costs](research.md#starting-and-finishing).[^Q2781][^Q3469][^Q5226]
 
 The March 2006 *Weihnachtsmann* story rejects a guaranteed visit,
 ties gifts to catching the character, hints at building and suggests
