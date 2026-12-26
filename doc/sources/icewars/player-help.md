@@ -197,6 +197,90 @@ sources:
   - id: Q5174
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0010
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0310
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0701
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1072
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1883
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3141
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5005
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2866
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0062
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0192
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0248
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0708
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1038
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1109
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1140
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2345
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2399
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2596
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3205
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3526
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3713
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3837
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4680
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4911
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5218
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2485
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2790
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3112
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # FAQ and Kleine Hilfen as evidence for player actions
 
@@ -287,6 +371,47 @@ In 11900 and 11974 fewer anchors survive, but the seven named article
 links remain. In Q5193 the answer lines shift up one.[^Q4121][^Q4201][^Q4882][^Q5193]
 The 2011 FAQ edits and February 2012 research edit predate Runde XII.
 Their agreement cannot confirm that round's behaviour.[^Q5193][^Q5227][^Q5226]
+
+## What could a beginner see?
+
+**Which help?** The April 2004 *Onlinehilfe* account describes
+selecting help from the menu, then clicking a blue term such as
+*Lebensbedingungen* or *Bevölkerung* to open an explanation in a
+new window. November gives red borders. January 2005 adds a second
+route in the new skin. A question mark beside a section in *Bauen*
+or *Forschung* opens the corresponding wiki topic.[^Q0010][^Q0310][^Q0701][^Q1072]
+
+Revision 7198 changes the red-term interaction to a hover layer.
+It keeps the question marks and describes switching the V1 help
+on or off in other skins. The two 10864 layouts add links for the two example terms.
+A profile switch with the same label controls building tips sent as
+messages, described as initially on. Suppressing messages need not
+suppress contextual help or a [fleet warning](colonisation.md#protection-can-end-before-settlement).[^Q1883][^Q3141][^Q5005][^Q2866]
+
+**Who could contribute?** *Kurze Anleitung* teaches wiki editing.
+The 2004 layouts put wiki account creation in the game's password
+settings. They describe a fallback name where the game name cannot
+be used, and display of the current login in the game. Compare the
+[separate update action](account-access.md). Editing instructions
+give no opening build order.[^Q0062][^Q0192][^Q0248][^Q0708]
+
+The October 2005 text, April 2006 variants and revision 9848 still
+use that route. They direct alliance advertising elsewhere, discourage
+publishing research paths and warn that extreme vandalism can have
+in-game consequences. Neither a trigger threshold nor a specific
+penalty is stated.[^Q1038][^Q1109][^Q1140][^Q2345][^Q2399][^Q2596]
+By the March 2008 edit contributors are directed to register through
+the wiki login link instead. The editorial warnings survive, including
+in both layouts of 12433. Removal of the old instructions cannot date
+withdrawal of the game control.[^Q3205][^Q3526][^Q3713][^Q3837][^Q4680][^Q4911][^Q5218]
+
+**Knowledge before committing.** The *Techtree* link in Q2596 reaches
+a description of limited previews and potentially obsolete community
+trees. The mood table explicitly withholds late values. Even in the
+February 2012 *Forschung* account some bonuses appear only after
+research. A gap in a guide can reflect publication policy. For actual
+opening choices *Startphase* points separately to *Schnellstart* and
+[the Mantarrochen account](opening-strategies.md).[^Q2596][^Q2485][^Q2790][^Q5227][^Q3112]
 
 ## Which aids were available through the game?
 
@@ -392,3 +517,31 @@ calculations and their maintenance outside the evidence.[^Q0065][^Q0184][^Q1058]
 [^Q4186]: [Q4186](sources.csv) Z1-3
 [^Q4860]: [Q4860](sources.csv) Z1-3
 [^Q5174]: [Q5174](sources.csv) Z1-3
+[^Q0010]: [Q0010](sources.csv) Z1-3
+[^Q0310]: [Q0310](sources.csv) Z1-3
+[^Q0701]: [Q0701](sources.csv) Z1-4
+[^Q1072]: [Q1072](sources.csv) Z1-4
+[^Q1883]: [Q1883](sources.csv) Z1-6
+[^Q3141]: [Q3141](sources.csv) Z1-6
+[^Q5005]: [Q5005](sources.csv) Z1-6
+[^Q2866]: [Q2866](sources.csv) Z56-57, Z83-84
+[^Q0062]: [Q0062](sources.csv) Z11-15, Z21
+[^Q0192]: [Q0192](sources.csv) Z11-18, Z28-29
+[^Q0248]: [Q0248](sources.csv) Z11-18, Z28-30
+[^Q0708]: [Q0708](sources.csv) Z6-8
+[^Q1038]: [Q1038](sources.csv) Z12-17, Z30-37
+[^Q1109]: [Q1109](sources.csv) Z12-17, Z30-37
+[^Q1140]: [Q1140](sources.csv) Z12-17, Z30-37
+[^Q2345]: [Q2345](sources.csv) Z12-17, Z30-37
+[^Q2399]: [Q2399](sources.csv) Z12-17, Z30-37
+[^Q2596]: [Q2596](sources.csv) Z12-17, Z30-37
+[^Q3205]: [Q3205](sources.csv) Z12-15, Z28-35
+[^Q3526]: [Q3526](sources.csv) Z12-15, Z28-35
+[^Q3713]: [Q3713](sources.csv) Z12-15, Z28-35
+[^Q3837]: [Q3837](sources.csv) Z12-15, Z28-35
+[^Q4680]: [Q4680](sources.csv) Z12-15, Z28-35
+[^Q4911]: [Q4911](sources.csv) Z12-15, Z28-35
+[^Q5218]: [Q5218](sources.csv) Z11-14, Z27-34
+[^Q2485]: [Q2485](sources.csv) Z1-7
+[^Q2790]: [Q2790](sources.csv) Z32
+[^Q3112]: [Q3112](sources.csv) Z3-20

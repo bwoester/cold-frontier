@@ -335,6 +335,51 @@ sources:
   - id: Q3418
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q5008
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4184
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3733
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3290
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4290
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3333
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4801
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5204
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1925
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3858
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4340
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4608
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2544
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3256
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4881
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -499,6 +544,77 @@ The complex takes ten hours and yields 200 Eisen per hour. Its row
 requires the research beginning *Das Loch* and the building *Ein Berg*.
 The dash in the expense column leaves power use uncertain. There
 is no basis here for scaling the five workers with output.[^Q2511][^Q3882][^Q4113]
+
+### Could one complex yield 1,850 Eisen per hour?
+
+*Was bau ich als Buddler?* (edited March 2010, captured November
+2013) says **up to 1,850 Eisen/h per kleiner Eisenminenkomplex** on
+an *Asteroid* in a **normal galaxy**. Follow the link to Q3995.
+This is the colony building, distinct from a belt mine or remote
+[Robotermining](robot-mining.md). The asteroid article allows both
+colonies and bases. The 143% iron maximum concerns ordinary
+*Steinklumpen* without traits or nebulae. It cannot bound this
+example.[^Q5008][^Q3995][^Q4184][^Q3733]
+
+**Test the scale.** Both 2009 lists give the same unmodified
+benchmark above. The ratio is 1,850 ÷ 200 = **9.25**. Using density
+alone at the documented iron slope would require 925%. For a
+sensitivity check, borrow only the two [competing examples](ice-extraction.md#a-colony-bonus-with-two-incompatible-calculations)
+for a *große Eisenmine*. Both combine a local *Roboterminenkomplex*,
+*Diktatur* and +10% genetic extraction. Applying their factors to the
+200/h row would require the following scans.[^Q3882][^Q4113][^Q5191][^Q3290][^Q4290]
+
+- June 2008 edit, combined bonuses. 925% ÷ (1.4 × 1.2) ≈ **550.60%**.
+- October 2010 edit, separate factors. 925% ÷ (1.4 × 1.1 × 1.1) ≈ **546.04%**.
+
+These are implied densities under assumptions. Neither example tests
+this building. Q5008 provides no matching scan, government, genetics
+or local booster. Its edit lies between the two examples. A dated
+normal-galaxy asteroid scan with operating counts, active modifiers
+and an output change for one complex would test the claim. No
+maximum or specific round follows from the ratio.[^Q5008][^Q3290][^Q4290]
+
+**Check storage separately.** Q5008's small-store advice fits
+*Kolonisation*, which explicitly gives unlimited Eisen, Stahl and
+VV4A. The linked *Lager* names the other four goods. The August 2012
+*Robotermining* edit within Runde XII also exempts remote iron bases.
+That agreement on space supplies no evidence for a shared extraction
+rate.[^Q5008][^Q3333][^Q4801][^Q5204]
+
+**Other specialists.** On a gas giant, *Monokulturen* gives 640
+Chemie/h from a *große Chemiefabrik* at 800%. This fits 80 × 8.
+Q5008's over 1,000/h refers to a *kleiner chemischer Fabrikkomplex*,
+base 160. With density alone that would take over 625%. Its late
+100,000 Eis/h is a world example without a crusher count. The
+15% floor is specific to *Eisplanet*. A day's buffer at a constant
+100,000/h would require 2.4 million free units with no withdrawals.
+Check [full-store behaviour](storage.md) before treating a rate as
+credited production.[^Q1925][^Q3858][^Q4340][^Q3882][^Q5191][^Q5008][^Q4608]
+
+## Which site reaches the target first?
+
+*Die richtige Welt für Buddler* favours fast building even at lower
+density. The May 2007 and September 2008 readings keep the same
+example. The figures fit a large mine at 80/h with an eight-hour
+build. Assume uninterrupted serial orders, no initial mines, no
+other modifiers and ample labour and supplies.[^Q2544][^Q3256][^Q3882]
+
+- **A** at 210% iron and 120% duration yields 168/h per mine after
+  9.6 hours each. At hour 800 the guide gives 14,000/h, exactly the
+  proportional estimate 800 ÷ 9.6 × 168. Only 83 mines would be
+  complete, giving **13,944/h** if output starts at completion as
+  the offline example describes. Mine 100 finishes at hour 960.[^Q2544][^Q3256][^Q4881]
+- **B** at 200% iron and normal duration yields 160/h per mine.
+  At hour 800 it has 100 mines and 16,000/h. Five more bring it to
+  16,800/h at hour 840, **120 hours before A**. This compares
+  operating rates. Cumulative extraction and the extra five purchase
+  bills are separate questions.[^Q2544][^Q3256][^Q4881]
+
+The ordering survives the completion check. The guide's general
+shortcut equating 10% more time with 10% less growth is approximate.
+With time alone limiting construction, throughput would fall to
+1 ÷ 1.1, about 90.91% of its former value before whole buildings
+matter. Compare the [specialist's trade-offs](opening-strategies.md#what-can-a-specialist-give-up).[^Q2544][^Q3256]
 
 ## What did a moon unlock?
 
@@ -779,3 +895,18 @@ for a blocked co-product follows from these balances.
 [^Q3911]: [Q3911](sources.csv) Z1-2
 [^Q4114]: [Q4114](sources.csv) Z1-2
 [^Q3418]: [Q3418](sources.csv) Z1
+[^Q5008]: [Q5008](sources.csv) Z9-18
+[^Q4184]: [Q4184](sources.csv) Z1-8
+[^Q3733]: [Q3733](sources.csv) Z8-14
+[^Q3290]: [Q3290](sources.csv) Z1-7, Z8-15
+[^Q4290]: [Q4290](sources.csv) Z9-16, Z17-24
+[^Q3333]: [Q3333](sources.csv) Z27-31
+[^Q4801]: [Q4801](sources.csv) Z1
+[^Q5204]: [Q5204](sources.csv) Z76
+[^Q1925]: [Q1925](sources.csv) Z18-27
+[^Q3858]: [Q3858](sources.csv) Z18-27
+[^Q4340]: [Q4340](sources.csv) Z18-27
+[^Q4608]: [Q4608](sources.csv) Z4
+[^Q2544]: [Q2544](sources.csv) Z16-25
+[^Q3256]: [Q3256](sources.csv) Z16-25
+[^Q4881]: [Q4881](sources.csv) Z16
