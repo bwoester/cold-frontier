@@ -7,6 +7,7 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 ## Start with a question
 
 - Could [surplus power fund a first colony](opening-strategies.md)? Check [beginner help](player-help.md#what-could-a-beginner-see) and [the race to 16,800 Eisen/h](production-buildings.md#which-site-reaches-the-target-first).
+- Did [fkw run on water or chemicals](player-shorthand.md#which-fuel-did-fkw-need)? Could an *Icecrusher* improve satisfaction?
 - Did [HP name a planet or a person](player-shorthand.md)? Could [Def](player-shorthand.md#was-the-planet-defended) mean an empty position?
 - Where did a [community nickname](wiki-navigation.md#where-did-the-player-action-appear) lead? Did [indirect ties](diplomacy.md#did-an-ally-of-an-ally-owe-military-aid) bind an alliance?
 - What did [Timeline](events.md#what-did-timeline-record) record? Could a [sitter](account-access.md#what-could-a-sitter-do-with-a-request) see it or act on a request?
