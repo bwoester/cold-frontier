@@ -323,6 +323,21 @@ sources:
   - id: Q4926
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4260
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3948
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4450
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3912
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4442
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Verteidigungsstellungen and the limits of the Simulator
 
@@ -330,6 +345,11 @@ Can a planet with ten defence places stop a [raid](raids.md)?
 *Startseite* even illustrates an occupancy display of 0/10. The
 *Verteidigung* menu fits or removes equipment. Capacity, occupancy
 and the ability to fight are three different questions.[^Q1691][^Q3319][^Q4654][^Q4918][^Q5224][^Q0071][^Q0193][^Q1050][^Q1168][^Q2363][^Q3555][^Q4209][^Q4872][^Q5009][^Q5183]
+
+The *Defenceübersicht* under *Wirtschaft* lists each colony's
+stations and the current maximum buildable defences. Its description
+leaves open whether that maximum means total capacity or remaining
+room. Use the separate occupancy figure to check what is installed.[^Q4260][^Q1691]
 
 ## Where could weapons go?
 
@@ -407,6 +427,17 @@ ones and primarily useful against fighters and bombers. An hourly
 cost indicates exposure to shortages. It does not specify whether a
 partly supplied system shoots, which weapon takes precedence, whether
 idle equipment pays or when a completed weapon joins a battle.[^Q1188][^Q2701][^Q3885][^Q3932][^Q4163]
+
+**Does a satellite add ten places?** The short *PulslaserSat* and
+*Fusiontorpedowerfer (Sat)* entries each use the label *orbitale
+Verteidigungsstellung*. In the detailed list the ten places belong
+to a **level** of the installation. The satellites appear as
+equipment. The list explicitly excludes the torpedo launcher. A priced entry
+alone cannot establish availability or extra capacity.[^Q3948][^Q4450][^Q3912][^Q4442][^Q3885][^Q3932][^Q4163]
+
+Keep *PulslaserSat* separate from the *SD02 Pulslaser* below. The
+survival claim for probe defence leaves the fate of ordinary
+satellites after a loss of places open.[^Q3885][^Q3932]
 
 **A counterexample to inferring continuous dependence.**
 *Sondenverteidigung* is built in an orbital position, yet described
@@ -582,3 +613,8 @@ credits separate from loot.[^Q4927][^Q4925][^Q4926]
 [^Q4927]: [Q4927](sources.csv) Z1-7
 [^Q4925]: [Q4925](sources.csv) Z1-3
 [^Q4926]: [Q4926](sources.csv) Z1-2
+[^Q4260]: [Q4260](sources.csv) Z1-2
+[^Q3948]: [Q3948](sources.csv) Z1
+[^Q4450]: [Q4450](sources.csv) Z1
+[^Q3912]: [Q3912](sources.csv) Z1
+[^Q4442]: [Q4442](sources.csv) Z1

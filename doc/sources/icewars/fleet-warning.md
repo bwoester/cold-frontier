@@ -242,6 +242,9 @@ sources:
   - id: Q5179
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2902
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Flottenscanner, Tarnen and the first warning
 
@@ -364,6 +367,10 @@ hours.[^Q4296][^Q2381][^Q3753][^Q4252][^Q5056]
   Hyperraumscanner and Verbesserte Beobachtung respectively. Each
   orbital option also needs *Kontrollzentrum mit Startrampe*. The
   table caps each of these four buildings at ten.[^Q2124][^Q2713][^Q4391]
+  The February 2008 *Orbitales Tiefenraumteleskop* entry points to
+  *Sichtweite*. The May list makes the scope of its +13 explicit,
+  systems **in the same galaxy**. The requirement for a launch centre
+  leaves continued sight after its destruction open.[^Q2902][^Q2381][^Q4391]
 - One *passiver Basensonnensystemscanner* on a Kampfbasis gives +15
   after Kampfbasis Alpha, hourly cost shown as a dash. The expanded
   table lists unlimited *orbitaler Galaxienscanner*, +1 galaxy and
@@ -454,3 +461,4 @@ hours.[^Q4296][^Q2381][^Q3753][^Q4252][^Q5056]
 [^Q5135]: [Q5135](sources.csv) Z1-2
 [^Q4138]: [Q4138](sources.csv) Z11
 [^Q5179]: [Q5179](sources.csv) Z182-191
+[^Q2902]: [Q2902](sources.csv) Z1

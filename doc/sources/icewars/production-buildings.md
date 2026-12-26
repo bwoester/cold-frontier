@@ -287,6 +287,54 @@ sources:
   - id: Q2473
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3984
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5140
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2538
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3191
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3348
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3365
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1935
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2490
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3372
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3384
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3375
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3371
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2881
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3911
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4114
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3418
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -336,8 +384,48 @@ edit spaces out a repeated iron value and another drops the repeat.
 The later production list explicitly adds the belt condition. See
 [ice extraction](ice-extraction.md) and [conversion](conversion.md).[^Q3048][^Q4029][^Q4112][^Q2775][^Q3267][^Q3474][^Q4221][^Q3882][^Q4113]
 
+## Which building does a prerequisite name?
+
+**Can either steelworks supply a rolling mill?** *Stahlwerk* describes
+a class that converts Eisen to Stahl. *VV4A Walzwerk* likewise describes
+the step from Stahl to VV4A. The hyphenated *VV4A-Walzwerk* gives one
+hourly bill, 40 Stahl and 20 Energie for 20 VV4A. Q3191 lacks a revision
+in the register. Both layouts of 10310 repeat that bill.[^Q3984][^Q5140][^Q2538][^Q3191][^Q3348][^Q3365]
+
+Match the bill to the smaller row. Both rows require the **building**
+*Stahlwerk*. The **research** changes from *VV4A* to *Fusionstechnologie*
+for the large mill, which takes 160 Stahl and 80 Energie for 80 VV4A.
+The list leaves the eligible steelworks tier open. The
+[mine example](iron-and-steel.md#which-prerequisite-counts)
+shows why that matters. Players adjust [conversion](conversion.md).
+The rates alone cannot settle when inputs are charged or what happens
+at [full storage](storage.md).[^Q1935][^Q2508]
+
+**Two uses for one mountain.** The September 2007 *Ein Berg* and
+*Ein Loch* jokes each require prior research, respectively where to put
+the spoil and which hole is biggest. Their cross-links supply no build
+order. Both *kleiner Eisenminenkomplex* and *Villenkomplex V2* explicitly
+require *Ein Berg* alongside different research. The mine's research
+title starts with *Das Loch*. That leaves no basis here for requiring
+the building *Ein Loch* or stopping an existing complex on loss of
+the mountain.[^Q3372][^Q3384][^Q3375][^Q3882][^Q3371]
+
+**Which crusher needs water?** *Eiscrusher* names the extraction class.
+Even *Design Eiscrusher der Sirius Corp* is a building, the smallest.
+It and the larger *Glace la mine* depend on density. Only the latter
+row names *VV4A* research. Neither the size comparison nor the word
+*Design* establishes an upgrade path. The [Icecrusher V3a](strikes.md#what-did-the-centre-unlock)
+serves a different purpose.[^Q2881][^Q3911][^Q4114][^Q3418][^Q4029][^Q2508]
+
 ## Which differences survived the redirect?
 
+- Revision 8586 lists 20 and 80 Eis for 1 and 5 Energie per hour.
+  The next table adds the *Mondbergwerk*. Revision 8934 specifies
+  30% for ice within the otherwise 100% reference case without
+  genetics or government modifiers. Revision 9425 retains those
+  yields and labels limits of ten moon mines, 25 asteroid mines
+  and five orbital solar plants. These are first appearances in
+  this sequence. The later 21 and 84 use the same stated 30%.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882]
 - The earlier separate *Förderungsgebäude* page has the same small
   and large [iron and steel](iron-and-steel.md) rates but different
   [ice rates](ice-extraction.md). Its small chemical complex takes
@@ -674,4 +762,20 @@ for a blocked co-product follows from these balances.
 [^Q4025]: [Q4025](sources.csv) Z3-13
 [^Q4283]: [Q4283](sources.csv) Z3-13
 [^Q5107]: [Q5107](sources.csv) Z3-13, L66
-[^Q2473]: [Q2473](sources.csv) Z2-10, Z27
+[^Q2473]: [Q2473](sources.csv) Z2-10, Z11-17, Z18-28
+[^Q3984]: [Q3984](sources.csv) Z1
+[^Q5140]: [Q5140](sources.csv) Z1
+[^Q2538]: [Q2538](sources.csv) Z1
+[^Q3191]: [Q3191](sources.csv) Z1
+[^Q3348]: [Q3348](sources.csv) Z1
+[^Q3365]: [Q3365](sources.csv) Z1
+[^Q1935]: [Q1935](sources.csv) Z2-16, Z17-27
+[^Q2490]: [Q2490](sources.csv) Z2-17, Z18-28
+[^Q3372]: [Q3372](sources.csv) Z1-2
+[^Q3384]: [Q3384](sources.csv) Z1-2
+[^Q3375]: [Q3375](sources.csv) Z1-2
+[^Q3371]: [Q3371](sources.csv) Z9
+[^Q2881]: [Q2881](sources.csv) Z1-2
+[^Q3911]: [Q3911](sources.csv) Z1-2
+[^Q4114]: [Q4114](sources.csv) Z1-2
+[^Q3418]: [Q3418](sources.csv) Z1

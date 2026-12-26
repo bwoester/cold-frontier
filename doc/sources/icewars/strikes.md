@@ -107,6 +107,36 @@ sources:
   - id: Q3206
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3292
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3411
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4292
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5134
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2911
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2954
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3296
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3894
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4299
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3979
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Zufriedenheit, Streik and Aufstände
 
@@ -212,6 +242,30 @@ inventory or damage record.[^Q4787]
   and waffle stands. Check limits separately from the value per
   building. Applicability to unique monuments is unresolved.[^Q4126][^Q5179]
 
+## What did the centre unlock?
+
+Adding the base entries for one *Stadtzentrum* and one *Taverne
+(zum volltrunkenen Raumfahrer)* gives +0.5 + 0.2 = **+0.7** before
+modifiers. The centre needs *Stadtzentren* research. The tavern needs the centre
+**and** *Raumfahrt*. Its hourly bill is 5 Chemie and 10 Energie.
+The centre has a dash. The short entries confirm their role.[^Q3292][^Q3411][^Q4292][^Q5134][^Q2911][^Q2790]
+
+A single *Pfadfindercamp* matches that total in the May 2008 leisure
+list. Following the camp's mood link using the latest capture by
+August 4, 2008 instead finds the October 2007 table with question
+marks for benefit and cost. Both tables give
+the same limit of ten and *Erfindung der Spül"maschine"* as research.
+The leisure list makes the running cost comparison possible.[^Q2954][^Q2790][^Q4394]
+
+Two other short entries lead back to mood. Players can build one
+*Wirres Löffelmonument* after researching *Löffel, überall Löffel*.
+*Icecrusher V3a* requires *Icecrusher* research and allows ten.
+Its bill is Wasser. Compare the similarly named
+[ice extractors](production-buildings.md#which-building-does-a-prerequisite-name).
+The listed bonuses are base effects. The hourly column measures expense.
+The sources leave staffing, loss of a prerequisite after construction
+and the effect of unpaid upkeep on each bonus open.[^Q3296][^Q3894][^Q4299][^Q3979][^Q2790][^Q4394]
+
 ## What did the factory contribute?
 
 The single sentence about the *Katzeundmausabwehrstockproduktionsfabrik*
@@ -297,3 +351,13 @@ unless the source distinguishes thirst, mood and uprising.
 [^Q4275]: [Q4275](sources.csv) Z1, L76
 [^Q5097]: [Q5097](sources.csv) Z1, L53
 [^Q3206]: [Q3206](sources.csv) Z1-2, Z17, L75
+[^Q3292]: [Q3292](sources.csv) Z1
+[^Q3411]: [Q3411](sources.csv) Z1
+[^Q4292]: [Q4292](sources.csv) Z1
+[^Q5134]: [Q5134](sources.csv) Z1
+[^Q2911]: [Q2911](sources.csv) Z1
+[^Q2954]: [Q2954](sources.csv) Z1
+[^Q3296]: [Q3296](sources.csv) Z1
+[^Q3894]: [Q3894](sources.csv) Z1
+[^Q4299]: [Q4299](sources.csv) Z1
+[^Q3979]: [Q3979](sources.csv) Z1
