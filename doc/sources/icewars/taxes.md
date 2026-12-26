@@ -206,6 +206,54 @@ sources:
   - id: Q3257
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3807
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3976
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4291
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3235
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4312
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1698
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2615
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3250
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3634
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2903
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2864
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3910
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4255
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5136
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2790
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4394
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Steuern, Credits and unemployment support
 
@@ -253,7 +301,7 @@ from the links.[^Q1739][^Q2772][^Q1295][^Q2595][^Q3640]
 **Building multipliers.** Revision 9487 explicitly multiplies two
 hypothetical +100% bonuses. Starting at 100 gives 100 × 2 × 2 = 400.
 The Mantarrochen guide applies the Spaceport's +75% to base income
-before unemployment support. The two building descriptions give the
+before unemployment support. The two Spaceport accounts give the
 percentage. Hypothetically, 100 in taxes and 40 support would then
 leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q1998][^Q3291]
 
@@ -263,10 +311,6 @@ leave 135, whereas multiplying the surplus would give 105.[^Q2772][^Q2941][^Q199
   layouts expand the abbreviated name. The author built it after *Stadtzentrum*
   and *Menschliches Zusammenleben*. This sequence leaves prerequisites
   and any housing gain open.[^Q2008][^Q3268][^Q3350][^Q3970][^Q4258][^Q5125]
-- *5 Sterne Pizzalokal* links *Warum kostet das soviel?* to a business
-  using water and chemicals for +100% tax income. The
-  [Feuchtbiotop card](#was-feuchtbiotop-a-natural-feature) lists
-  a smaller income bonus.[^Q1374][^Q2003][^Q2951]
 - [Monarchie](government.md) improves positive mood buildings by 50% and permits
   the *Kommerztempel*. The temple article explicitly attaches the
   +100% tax modifier to the monarch-only building across early
@@ -286,6 +330,41 @@ Compare [Gold and the Goldmine](production-buildings.md#what-did-a-goldmine-pay)
 research. *Forschung* corroborates the gate. The three 10819 layouts
 add that advancement to the next *Evolutionsstufe* requires the
 building. They name no stage number or tax bonus.[^Q0103][^Q0303][^Q0461][^Q1936][^Q0174][^Q3274][^Q3875][^Q4270]
+
+### What did the Spaceport enable?
+
+The April 2006 and February 2008 accounts connect the building to
+early *Handel* research. They describe a meeting place for traders
+and give the tax effect above. The guide weighs its income against
+building a *Handelsgesellschaft* (HG). That choice leaves open the
+scope, stacking limit and persistence of the bonus after damage.[^Q1998][^Q3291][^Q3807][^Q3976][^Q4291][^Q2941]
+
+**Look for a requirement at each end.** The *Handel* link in Q3291
+leads to a menu description. It separates HG exchange, player freight
+and [ship trading](trade-orders.md). Buyers need communication within
+range of a station. The selling instructions name the *Niederlassung
+der Sirius Corp.*[^Q3235][^Q4312]
+[Construction](ship-orders.md) calls for a yard and research.
+Dispatch depends on ships and action. After arrival at a *Kampfbasis*,
+[stored goods](freight.md) can still be in orbit. One guide even
+[stations](stationing.md) loaded ships in empty space. None of these
+instructions specifies a Spaceport at origin or destination. A general
+exemption would need stronger evidence too.[^Q1698][^Q2615][^Q3250][^Q3634][^Q2903]
+
+### Which pizza business pays taxes?
+
+*Warum kostet das soviel?* opens construction of the *5 Sterne
+Pizzalokal*. Its account names 200 bakers and 50 other staff, Wasser
+and chemische Elemente. The stated effect is +100% tax income.
+The story's 18 hours describe doubling receipts. The joke about a
+23 h 45 min working day supplies no reliable duty cycle. Build time,
+minimum staffing, hourly inputs and suspension of the bonus remain
+open.[^Q1374][^Q2003][^Q2864][^Q3910][^Q4255][^Q5136]
+
+The *24h Pizza Service* in revision 10023 and *24h Pizzadienst* in
+10884 have a different bill and purpose. Both rows give ten allowed,
++0.5 base [satisfaction](strikes.md) and 100 Chemie plus 165 Energie
+per hour. Keep these costs separate from the restaurant.[^Q2790][^Q4394]
 
 ### Was Feuchtbiotop a natural feature?
 
@@ -358,17 +437,17 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q1408]: [Q1408](sources.csv) Z8-9
 [^Q0148]: [Q0148](sources.csv) Z6
 [^Q1849]: [Q1849](sources.csv) Z1-7
-[^Q2941]: [Q2941](sources.csv) Z17
-[^Q1998]: [Q1998](sources.csv) Z4
-[^Q3291]: [Q3291](sources.csv) Z3
+[^Q2941]: [Q2941](sources.csv) Z16-17
+[^Q1998]: [Q1998](sources.csv) Z1-5
+[^Q3291]: [Q3291](sources.csv) Z1-4
 [^Q2008]: [Q2008](sources.csv) Z2-4
 [^Q3268]: [Q3268](sources.csv) Z2-4
 [^Q3350]: [Q3350](sources.csv) Z2-4
 [^Q3970]: [Q3970](sources.csv) Z2-4
 [^Q4258]: [Q4258](sources.csv) Z2-4
 [^Q5125]: [Q5125](sources.csv) Z2-4
-[^Q1374]: [Q1374](sources.csv) Z8
-[^Q2003]: [Q2003](sources.csv) Z9
+[^Q1374]: [Q1374](sources.csv) Z6-8
+[^Q2003]: [Q2003](sources.csv) Z6-9
 [^Q2951]: [Q2951](sources.csv) Z1-5, L58-62
 [^Q0205]: [Q0205](sources.csv) Z1-2
 [^Q1016]: [Q1016](sources.csv) Z1-2
@@ -406,3 +485,19 @@ debts say nothing about arrears to unemployed residents.[^Q1131][^Q4105]
 [^Q3114]: [Q3114](sources.csv) Z3
 [^Q4105]: [Q4105](sources.csv) Z23-42
 [^Q3257]: [Q3257](sources.csv) Z1-2, Z9-11
+[^Q3807]: [Q3807](sources.csv) Z1-4
+[^Q3976]: [Q3976](sources.csv) Z1-4
+[^Q4291]: [Q4291](sources.csv) Z1-4
+[^Q3235]: [Q3235](sources.csv) Z1-4
+[^Q4312]: [Q4312](sources.csv) Z3-7
+[^Q1698]: [Q1698](sources.csv) Z1-3
+[^Q2615]: [Q2615](sources.csv) Z3-12
+[^Q3250]: [Q3250](sources.csv) Z1-8
+[^Q3634]: [Q3634](sources.csv) Z50
+[^Q2903]: [Q2903](sources.csv) Z2-4
+[^Q2864]: [Q2864](sources.csv) Z6-9
+[^Q3910]: [Q3910](sources.csv) Z6-9
+[^Q4255]: [Q4255](sources.csv) Z6-9
+[^Q5136]: [Q5136](sources.csv) Z6-9
+[^Q2790]: [Q2790](sources.csv) Z10, Z17, Z35
+[^Q4394]: [Q4394](sources.csv) Z1, Z6, Z12

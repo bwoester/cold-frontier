@@ -74,6 +74,33 @@ sources:
   - id: Q0183
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0120
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0309
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0985
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2453
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3293
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3952
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4294
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4676
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1104
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Highscore-Spieler and what counted
 
@@ -120,6 +147,19 @@ total score and placement separately.[^Q1024][^Q5130][^Q0183][^Q2087]
 | Expand storage instead    | *Lager* expressly denies Highscore points for storage construction.[^Q2392]                                                                  | A blanket award for every building fails this example. The *Orbitaler Lift* aside mentions 4,831 points but supplies no pricing formula.[^Q1996]                                       |
 | Add another centre        | The portrait implies a scoring motive. Only the highest *Kolonisationszentrum* level counts for expansion.[^Q3874][^Q3907][^Q4202]           | Two level-one centres give no more colony slots than one. Neither the score increment nor the identity of every similarly named building follows. See [colonisation](colonisation.md). |
 | Earn more FP              | Early research text gives one score point per 100 FP, retained in 9151. The corresponding passage in 11599 omits it.[^Q0020][^Q3310][^Q3820] | Check earned versus spent FP, rounding and the time of the award. Omission alone cannot date a change.                                                                                 |
+
+## Did a Statue earn anything?
+
+The June 2004 *Statue* text lets players erect several, dismisses any
+practical use and jokes about tourism. By September 2005 it mentions
+a *Hasenstatue-Errichter-Highscore*. Revision 10867 retains it. The
+tourism line gives no rate for jobs, population or [taxes](taxes.md).[^Q0120][^Q0309][^Q0985][^Q2453][^Q3293][^Q3952][^Q4294]
+
+The accounts of the Runde 9 change explicitly include statues among
+the surviving symbolic scores. A *Statuenforschung* timestamp in a
+colony abandonment example cannot tell us whether research unlocked
+placement or how losing a colony affected that score. The counting
+unit, cap and contribution to general rank remain open.[^Q3839][^Q4676][^Q1104]
 
 ## Did the player see the result?
 
@@ -170,3 +210,12 @@ Compare [research progress](research.md) and [the prices paid by late entrants](
 [^Q2901]: [Q2901](sources.csv) Z18-34
 [^Q1004]: [Q1004](sources.csv) Z1-7, Z13-18
 [^Q0183]: [Q0183](sources.csv) Z1-9
+[^Q0120]: [Q0120](sources.csv) Z1-2
+[^Q0309]: [Q0309](sources.csv) Z1-2
+[^Q0985]: [Q0985](sources.csv) Z1-2
+[^Q2453]: [Q2453](sources.csv) Z1-2
+[^Q3293]: [Q3293](sources.csv) Z1-2
+[^Q3952]: [Q3952](sources.csv) Z1-2
+[^Q4294]: [Q4294](sources.csv) Z1-2
+[^Q4676]: [Q4676](sources.csv) Z2-4
+[^Q1104]: [Q1104](sources.csv) Z14-16
