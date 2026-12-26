@@ -41,7 +41,9 @@ and *Erdbeermarmelade* for steel. Even the energy had a new label,
 **Referenced by**
 
 - [Eisen](eisen.md)
+- [Große Eisenmine](../buildings/grosse-eisenmine.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
 - [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
 - [VV4A as a material](vv4a.md)
 

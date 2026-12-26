@@ -24,16 +24,16 @@ Compare it with the distinct
 ## Building and operation
 
 **Construction** · Research [Robotik](../research/robotik.md) and allow eight hours.
-Both revisions 8601 and 10876 give the same bill of 500 Eisen, 300 Stahl,
-50 Chemie and 300 Energie. The Chemie link changes target. The later
-article lists five workers.[^Q2511][^Q3978][^Q3882]
+Both revisions 8601 and 10876 give the same bill of 500 Eisen,
+300 [Stahl](../resources/stahl.md), 50 Chemie and 300 Energie.
+The Chemie link changes target. The later article lists five workers.[^Q2511][^Q3978][^Q3882]
 
 **Per hour** 80 Eisen for 5 Energie.[^Q3882]
 
-The articles agree on the quantities. The production list supplies the
-hourly unit and assumes 100% density with no genetic or government
-adjustments. A [density example](../ice-extraction.md) uses a different
-starting point.[^Q2511][^Q3978][^Q3882]
+Both revisions agree on iron output and [Energie](../resources/energie.md)
+consumption. The production list supplies the hourly unit and assumes
+100% density with no genetic or government adjustments. A
+[density example](../ice-extraction.md) uses a different starting point.[^Q2511][^Q3978][^Q3882]
 
 The mine's own prerequisite says nothing about [substitution at a steelworks](../mechanics/steelworks.md#which-prerequisite-counts).[^Q3978]
 
@@ -44,6 +44,7 @@ The mine's own prerequisite says nothing about [substitution at a steelworks](..
 **Referenced by**
 
 - [Eisabbau and changing Eisdichte](../ice-extraction.md)
+- [Kleine Eisenmine](kleine-eisenmine.md)
 - [Reading the Liste von Förderungsgebäuden](../production-buildings.md)
 - [Robotik](../research/robotik.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)

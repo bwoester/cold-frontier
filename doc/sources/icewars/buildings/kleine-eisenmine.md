@@ -26,23 +26,26 @@ come from the wiki description that follows the story.[^Q3656][^Q2894]
 
 ## Building and operation
 
-**Construction** · Allow three hours, 100 Eisen, 50 Stahl and 50 Energie.
+**Construction** · Allow three hours, 100 Eisen, 50 [Stahl](../resources/stahl.md)
+and 50 Energie.
 The mine employs ten people. That alone cannot establish a one-time
 population charge. The overview shows a dash under prerequisites. It
 does not guarantee unrestricted construction in every round.[^Q2894][^Q3882]
 
 **Per hour** 20 Eisen for 1 Energie.[^Q3882]
 
-At 100% density without genetic or government adjustments, the list agrees
-with the individual article (revision 10325). The other two layouts retain
+At 100% density without genetic or government adjustments, the list and
+the mine article (revision 10325) agree on iron output and hourly
+[Energie](../resources/energie.md) use. The other two layouts retain
 the costs, staff, rates and steelworks prerequisites even where a link becomes
 a redirect.[^Q2894][^Q3918][^Q4359][^Q3882]
 
 ## Why keep the small mine?
 
-The article names this tier as a prerequisite for **both** steelworks.
-Check [whether the larger mine could substitute](../mechanics/steelworks.md#which-prerequisite-counts)
-before treating a larger output as permission to build.
+The article names this tier as a prerequisite for both the
+[Kleines Stahlwerk](kleines-stahlwerk.md) and the [Großes Stahlwerk](grosses-stahlwerk.md).
+Whether a [Große Eisenmine](grosse-eisenmine.md) alone would qualify
+[remains disputed](../mechanics/steelworks.md#which-prerequisite-counts).
 For shorter construction see [Baufreiminuten](../construction-minutes.md).[^Q2894]
 
 <!-- icewars:links -->

@@ -409,6 +409,30 @@ class Pilot(unittest.TestCase):
             self.execute("generate")
         self.assertEqual(original, index.read_bytes())
 
+    def test_steel_chain_links_each_consumer_to_energy_and_back_once(self):
+        pages = read_pages(ROOT)
+        buildings = ("kleine-eisenmine", "grosse-eisenmine", "kleines-stahlwerk", "grosses-stahlwerk")
+        energy = Path("resources/energie.md")
+        for name in buildings:
+            path = Path("buildings", name + ".md")
+            authored = pages[path].partition("<!-- icewars:links -->")[0]
+            with self.subTest(building=name):
+                self.assertIn("](../resources/eisen.md)", authored)
+                self.assertIn("](../resources/stahl.md)", authored)
+                operation = authored.partition("**Per hour**")[2]
+                self.assertIn("](../resources/energie.md)", operation)
+
+        generated = navigation(ROOT, pages)[energy]
+        backlinks = generated.partition("<!-- icewars:links -->")[2].partition("<!-- /icewars:links -->")[0]
+        for name in buildings:
+            self.assertEqual(backlinks.count(f"](../buildings/{name}.md)"), 1, name)
+        self.assertEqual(backlinks.count("](stahl.md)"), 1)
+
+        # A second link to a section of the same page must not add another backlink.
+        mine = Path("buildings/kleine-eisenmine.md")
+        pages[mine] += "\n[Again](../resources/energie.md#energie)\n"
+        self.assertEqual(navigation(ROOT, pages)[energy], generated)
+
     def test_steel_example_tracks_the_canonical_flows(self):
         # Pin the reviewed results independently of the generator, not another input table.
         pages = read_pages(ROOT)

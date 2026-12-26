@@ -37,6 +37,10 @@ For the difference between a negative rate and a power cut see
 
 **Referenced by**
 
+- [Große Eisenmine](../buildings/grosse-eisenmine.md)
+- [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
+- [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
 - [Stahl](stahl.md)
 
 <!-- /icewars:links -->

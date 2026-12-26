@@ -29,9 +29,10 @@ is disputed. The row supplies no construction bill or workforce.[^Q3882]
 
 **Per hour** 80 Stahl for 160 Eisen and 80 Energie.[^Q3882]
 
-The list includes conversion costs and excludes genetic and government
-adjustments. Changing the setting can change input use. Neither layout
-defines when the works stops or restarts under [short supply](../conversion.md#which-shortage).[^Q3882][^Q2890][^Q4019]
+The listed [Energie](../resources/energie.md) cost includes conversion.
+The table excludes genetic and government adjustments. Changing the
+setting can change input use. Neither layout defines when the works
+stops or restarts under [short supply](../conversion.md#which-shortage).[^Q3882][^Q2890][^Q4019]
 
 <!-- icewars:links -->
 
@@ -39,6 +40,7 @@ defines when the works stops or restarts under [short supply](../conversion.md#w
 
 **Referenced by**
 
+- [Kleine Eisenmine](kleine-eisenmine.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
 - [VV4A research](../research/vv4a.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)

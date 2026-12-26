@@ -41,9 +41,10 @@ needed to operate.[^Q3882][^Q3254]
 
 **Per hour** 20 Stahl for 40 Eisen and 20 Energie.[^Q3882]
 
-This expense includes conversion at the listed setting. All five layouts
-agree on the output before bonuses. Link paths and wrappers vary. Q3929
-lacks an edit time. The article names Genetik and Staatsform
+The [Energie](../resources/energie.md) cost already includes conversion
+at the listed setting. All five layouts agree on the output before
+bonuses. Link paths and wrappers vary. Q3929 lacks an edit time.
+The article names Genetik and Staatsform
 without specifying the amounts or stacking order. Compare [the throughput
 example](../conversion.md#faster-conversion-or-cheaper-units).[^Q3254][^Q3878][^Q3929][^Q4374][^Q5139][^Q3882]
 
@@ -62,6 +63,7 @@ nor a link settles the exact price or staffing.[^Q1424][^Q3882]
 **Referenced by**
 
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
+- [Kleine Eisenmine](kleine-eisenmine.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->
