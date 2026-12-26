@@ -545,6 +545,51 @@ sources:
   - id: Q3370
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q1044
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1347
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2778
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1205
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2340
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2602
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3214
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3536
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3699
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4695
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4902
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5211
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2611
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5179
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3295
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # What can Hauptseite tell us about play?
 
@@ -778,6 +823,34 @@ would have seen in March from these observations. For the alien
 blockade compare the [report written during the round](round-history.md#one-outbreak-several-retellings)
 with the later stories.[^Q2426][^Q2455]
 
+## Did a completed Wunsch mean a new feature?
+
+A *Wunschliste* entry can ask for a missing explanation. Moving an
+item to *Erledigte Wünsche* records editorial progress. Three checks
+help separate the request from the rule.
+
+- **Uncertain numbers.** The October 2005 edit treats ice depletion
+  as something to explain. The contributor reports writing the article
+  but asks for the percentages to be checked. There is no matching
+  *Eisabbau* capture by that cutoff. The later readings discuss a
+  slowdown, a floor and a separate ice-world case. The comment
+  supplies no correction to [those figures](ice-extraction.md#a-floor-on-decline)
+  and cannot identify the original percentages.[^Q1044][^Q1347][^Q2778]
+- **Hidden choices.** The May 2006 edit says some *Genetik* options
+  appear only after choosing *Stufe 1*. The suggestion to put them
+  on a separate page concerns spoilers. The request persists through
+  the two October layouts, May 2007 and the three May 2008 layouts.
+  The June 2011 edit places it among completed requests. The
+  [genetics account](genetics.md) independently describes choices
+  hidden even after all three technologies. No universal first
+  choice or grant date follows.[^Q1149][^Q1205][^Q2340][^Q2602][^Q3214][^Q3536][^Q3699][^Q4695][^Q4902][^Q5211][^Q2611][^Q5179]
+- **An actual action.** A request for a *Techtree* and its later
+  answer do not establish an in-game diagram. A request to explain
+  shields supplies no new immunity. For *Universumskontrolleinrichtung*
+  the building entry itself describes a scan every 72 hours after
+  completion and an energy cost depending on the galaxies selected.
+  That is distinct from simply [opening an overview](production-display.md#did-opening-the-overview-update-every-planet).[^Q1205][^Q2602][^Q4695][^Q4902][^Q5211][^Q3295]
+
 ## What did the May links add?
 
 The **19 May 2007** edit, captured on 23 May, makes three changes
@@ -1006,7 +1079,7 @@ and [other ambiguous terms](player-shorthand.md).[^Q1215][^Q3370]
 [^Q2426]: [Q2426](sources.csv) Z1-6, L57-66
 [^Q2455]: [Q2455](sources.csv) Z1-5, Z11, L141, L149
 [^Q2488]: [Q2488](sources.csv) Z1-13, Z14-32, Z34-54, Z56-81, L68, L93-97, L137-143, L150, L218, L226
-[^Q1149]: [Q1149](sources.csv) Z40, L104
+[^Q1149]: [Q1149](sources.csv) Z34, Z40-42, L104
 [^Q2505]: [Q2505](sources.csv) Z1-4, Z6-9, Z12-16, L161, L169
 [^Q3120]: [Q3120](sources.csv) Z1-6
 [^Q0578]: [Q0578](sources.csv) Z1-8, L35-42
@@ -1103,3 +1176,18 @@ and [other ambiguous terms](player-shorthand.md).[^Q1215][^Q3370]
 [^Q0729]: [Q0729](sources.csv) Z1
 [^Q2392]: [Q2392](sources.csv) Z1
 [^Q3370]: [Q3370](sources.csv) Z1-12, Z21-32
+[^Q1044]: [Q1044](sources.csv) Z9-10, Z18-22, Z40, Z47-49
+[^Q1347]: [Q1347](sources.csv) Z4-5
+[^Q2778]: [Q2778](sources.csv) Z4-6
+[^Q1205]: [Q1205](sources.csv) Z31-32, Z37, Z44-45
+[^Q2340]: [Q2340](sources.csv) Z37, Z44-45
+[^Q2602]: [Q2602](sources.csv) Z23, Z32, Z35-37
+[^Q3214]: [Q3214](sources.csv) Z34, Z37-39
+[^Q3536]: [Q3536](sources.csv) Z34, Z37-39
+[^Q3699]: [Q3699](sources.csv) Z34, Z37-39
+[^Q4695]: [Q4695](sources.csv) Z26, Z31, Z36-41
+[^Q4902]: [Q4902](sources.csv) Z26, Z31, Z36-41
+[^Q5211]: [Q5211](sources.csv) Z25, Z30, Z35-40
+[^Q2611]: [Q2611](sources.csv) Z3, Z57-59
+[^Q5179]: [Q5179](sources.csv) Z3, Z65-71
+[^Q3295]: [Q3295](sources.csv) Z1-2
