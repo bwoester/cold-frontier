@@ -3,6 +3,7 @@
 from collections import defaultdict, Counter
 import re
 
+from guide import HOME, KINDS, navigation, read_pages
 from register import PRIVATE, require, table
 
 
@@ -59,72 +60,69 @@ def update(sources, previous, aspects):
 
 
 # Narrow authoring profile, not a general YAML or Markdown parser.
-ENTRY = re.compile(r"  - id: (Q[0-9]+|S[0-9a-f]{20})\n    resource: sources\.csv\n"
+ENTRY = re.compile(r"  - id: (Q[0-9]+|S[0-9a-f]{20})\n    resource: ((?:\.\./)?sources\.csv)\n"
                    rf"    x-cf-aspects: \[({ASPECT_NAME}(?:, {ASPECT_NAME})*)\]")
-NOTE = re.compile(r"\[\^([^\]]+)\]: \[\1\]\(sources\.csv\) "
+NOTE = re.compile(r"\[\^([^\]]+)\]: \[\1\]\(((?:\.\./)?sources\.csv)\) "
                   r"([ZL][1-9][0-9]*(?:-[1-9][0-9]*)?(?:, [ZL][1-9][0-9]*(?:-[1-9][0-9]*)?)*)")
 
 
-def citations(path, aliases, aspects):
-    text = path.read_text(encoding="utf-8")
-    require(not PRIVATE.search(text), "possible private material")
-    header = re.match(r"---\ntype: historical-(?:building|mechanic)\ntitle: [\w][\w ()/.,'!?-]*\n"
+def citations(path, text, aliases, aspects):
+    nested = path.parent.name in KINDS
+    register = "../sources.csv" if nested else "sources.csv"
+    header = re.match(r"---\ntype: historical-([a-z]+)\ntitle: [\w][\w ()/.,'!?-]*\n"
                       r"sources:\n(.*?)\n---\n", text, re.S)
-    require(header, f"{path.name}: invalid historical frontmatter")
+    kinds = (KINDS[path.parent.name],) if nested else ("building", "mechanic")
+    require(header and header[1] in kinds, f"{path}: invalid historical frontmatter or type")
     entries = {}
-    for block in re.split(r"\n(?=  - )", header[1]):
+    for block in re.split(r"\n(?=  - )", header[2]):
         entry = ENTRY.fullmatch(block)
-        require(entry, f"{path.name}: invalid sources entry")
-        label, topics = entry.groups()
+        require(entry and entry[2] == register, f"{path}: invalid sources entry")
+        label, _, topics = entry.groups()
         topics = topics.split(", ")
         require(label not in entries and label in aliases and aliases[label]["content"],
-                f"{path.name}: missing, duplicate or excluded source {label}")
+                f"{path}: missing, duplicate or excluded source {label}")
         require(set(topics) <= set(aspects) and len(topics) == len(set(topics)),
-                f"{path.name}: invalid aspects for {label}")
+                f"{path}: invalid aspects for {label}")
         entries[label] = topics
 
     notes, used = set(), set()
     for number, line in enumerate(text[header.end():].splitlines(), 1):
         if line.startswith("[^") and "]:" in line:
             note = NOTE.fullmatch(line)
-            require(note and note[1] not in notes, f"{path.name}: invalid or duplicate locator")
+            require(note and note[2] == register and note[1] not in notes, f"{path}: invalid or duplicate locator")
             notes.add(note[1])
-            for span in note[2].split(", "):
+            for span in note[3].split(", "):
                 bounds = list(map(int, span[1:].split("-")))
-                require(bounds[0] <= bounds[-1], f"{path.name}: reversed locator")
+                require(bounds[0] <= bounds[-1], f"{path}: reversed locator")
         else:
             labels = re.findall(r"\[\^([^\]]+)\]", line)
-            require(len(labels) == line.count("[^"), f"{path.name}: malformed footnote at body line {number}")
+            require(len(labels) == line.count("[^"), f"{path}: malformed footnote at body line {number}")
             used.update(labels)
-    require(used == notes == entries.keys(), f"{path.name}: claims, footnotes and sources disagree")
+    require(used == notes == entries.keys(), f"{path}: claims, footnotes and sources disagree")
     return entries
 
 
-def evidence(root, sources, aspects):
+def evidence(pages, sources, aspects):
     aliases = dict(sources)
     aliases.update((r["q_v1"], r) for r in sources.values() if r["q_v1"])
     links = defaultdict(set)
     supported = defaultdict(set)
-    for path in sorted(root.iterdir()):
-        require(path.name not in ("index.md", "log.md") and not path.is_symlink() and path.is_file() and
-                (path.suffix == ".md" or path.name in ("review.csv", "sources.csv")),
-                "unexpected file in public IceWars directory")
-        if path.suffix != ".md":
+    for path, text in pages.items():
+        if path.name == HOME.name:
             continue
-        if path.name == "README.md":
-            require(not PRIVATE.search(path.read_text(encoding="utf-8")), "possible private material")
-            continue
-        for label, topics in citations(path, aliases, aspects).items():
+        for label, topics in citations(path, text, aliases, aspects).items():
             row = aliases[label]
-            links[row["source"]].add(path.name)
+            links[row["source"]].add(path.as_posix())
             supported[row["content"]].update(topics)
     return links, supported
 
 
-def validate(root, sources, reviews, aspects):
+def validate(root, sources, reviews, aspects, *, generate=False):
     expected = {r["content"] for r in sources.values() if r["content"]}
     require(expected == reviews.keys(), "missing or orphaned review")
-    links, supported = evidence(root, sources, aspects)
+    pages = read_pages(root)
+    rendered = navigation(root, pages)
+    links, supported = evidence(rendered, sources, aspects)
     for state, row in reviews.items():
         for aspect in aspects:
             status = row[aspect]
@@ -138,6 +136,10 @@ def validate(root, sources, reviews, aspects):
             require(bool(reason.strip()) == needed and len(reason) <= 240 and reason.isprintable()
                     and not PRIVATE.search(reason) and not reason.lstrip().startswith(("=", "+", "-", "@")),
                     f"{state}: invalid or missing {field}")
+    for path, text in rendered.items():
+        if text != pages[path]:
+            require(generate, f"{path}: stale generated section, run icewars.py generate")
+            (root / path).write_text(text, encoding="utf-8", newline="\n")
     return links
 
 

@@ -56,7 +56,7 @@ As work continues, update the affected rows, result links, and next steps. Add n
 
 The [historical knowledge base](icewars/README.md) tracks HTML evidence separately from these PDF reviews. In order, IW-16 through IW-20 match Q5067, Q5092, Q4881, Q5013 and Q5126 by capture and revision in the v1 register.
 
-The [resource investigation](https://github.com/bwoester/cold-frontier/issues/202) connects IW-18 to [storage and offline updates](icewars/storage.md), [ice depletion](icewars/ice-extraction.md), [remote mining](icewars/robot-mining.md), [production buildings](icewars/production-buildings.md) and [conversion](icewars/conversion.md). The [iron and steel comparison](icewars/iron-and-steel.md) checks the individual accounts against the tables.
+The [resource investigation](https://github.com/bwoester/cold-frontier/issues/202) connects IW-18 to [storage and offline updates](icewars/storage.md), [ice depletion](icewars/ice-extraction.md), [remote mining](icewars/robot-mining.md), [production buildings](icewars/production-buildings.md) and [conversion](icewars/conversion.md). The [iron and steel scenario](icewars/scenarios/iron-and-steel.md) links the individual accounts to the tables.
 
 The [supply investigation](https://github.com/bwoester/cold-frontier/issues/204) follows IW-16 and IW-17 into [water distribution](icewars/water-shortage.md). The [shortage matrix](icewars/shortages.md) links [display warnings](icewars/production-display.md), generation dependencies and [orbital recovery](icewars/orbital-recovery.md).
 

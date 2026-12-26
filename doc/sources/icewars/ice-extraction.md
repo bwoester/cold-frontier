@@ -179,7 +179,7 @@ the complex nor the complex for remote operations is required. The
 authors favour the most productive colony first and advise covering
 the extra 500 Chemie and 1,000 Energie. The interval is unspecified.[^Q1309][^Q4290]
 
-Both examples use the [large iron mine](iron-and-steel.md) at 213%
+Both examples use the [large iron mine](buildings/grosse-eisenmine.md) at 213%
 with the complex, Diktatur and a 10% genetics advantage.
 
 - Earlier text and all three layouts of 10947 combine the bonuses into a 1.2

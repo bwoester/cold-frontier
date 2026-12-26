@@ -44,6 +44,8 @@ def publish(root, sources, reviews, aspects):
 def run(root, command, catalog=None, captures=False, aspects=ASPECTS):
     check_aspects(aspects)
     first, second = root / "sources.csv", root / "review.csv"
+    require(root.resolve() == root.absolute() and not first.is_symlink() and not second.is_symlink(),
+            "symlinked register or directory")
     if command == "init-v1":
         require(not first.exists() and not second.exists(), "refusing to overwrite existing files")
         sources, reviews = {}, {}
@@ -53,11 +55,11 @@ def run(root, command, catalog=None, captures=False, aspects=ASPECTS):
             sources = index(table(stream, FIELDS))
         with second.open(encoding="utf-8", newline="") as stream:
             reviews = read_reviews(stream, old_aspects)
-        links = validate(root, sources, reviews, old_aspects)
+        links = validate(root, sources, reviews, old_aspects, generate=command == "generate")
         if command == "report":
             report(sources, reviews, aspects, links, captures)
             return
-        if command == "validate":
+        if command in ("validate", "generate"):
             print(f"Valid: {len(sources)} sources, {len(reviews)} states, {len(links)} cited captures")
             return
 
@@ -75,6 +77,7 @@ def main():
     for name in ("init-v1", "import"):
         commands.add_parser(name).add_argument("catalog", type=Path)
     commands.add_parser("extend", help="add the last configured aspect to review.csv")
+    commands.add_parser("generate", help="refresh encyclopedia navigation and steel calculations")
     commands.add_parser("validate")
     commands.add_parser("report").add_argument("--captures", action="store_true")
     args = parser.parse_args()

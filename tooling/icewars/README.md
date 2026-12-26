@@ -1,6 +1,6 @@
 # Review historical IceWars evidence
 
-The [pilot](../../doc/sources/icewars/README.md) is a small
+The [encyclopedia](../../doc/sources/icewars/README.md) is a small
 [OKF 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
 bundle. Markdown owns the findings. Git records decisions over time.
 The register owns capture metadata and the matrix owns coverage. Run
@@ -18,8 +18,71 @@ The report shows overall and per-group counts of **states**, then capture
 detail (tab separated). Each aspect has the same denominator. Its completed
 count is `done` plus `irrelevant`. The default lists cited captures after
 the totals. With `--captures`, include every index entry. `cited_by` means
-that exact witness. `group_documents` suggests what to reread if another
+that exact witness, with paths relative to the encyclopedia root. `group_documents` suggests what to reread if another
 version appears. It can miss relevant topics in unrelated groups.
+
+## Maintain the encyclopedia
+
+Use one entry for one object or independently explainable mechanic.
+Keep costs and variants with the object, shared conditions with the
+mechanic, assumptions and interactions with the scenario. Put comparisons
+in analyses and advice in strategies. A [worked chain](../../doc/sources/icewars/scenarios/iron-and-steel.md)
+can connect several objects. A material and a technology can share
+a German name and a slug. Use the directory to distinguish them.
+
+1. Choose a folder. The supported pairs are `buildings` / `historical-building`,
+   `resources` / `historical-resource`, `research` / `historical-research`,
+   `mechanics` / `historical-mechanic`, `scenarios` / `historical-scenario`
+   and `analyses` / `historical-analysis`. Keep existing flat entries
+   until their claims can be checked. Leave one direct link to each in
+   the home page's topic directory.
+2. Use a lowercase ASCII slug with hyphens. Keep the German name in
+   `title` and the matching H1, aliases in the prose. Both the frontmatter
+   and each claim footnote in a category use `../sources.csv`. The
+   [small mine](../../doc/sources/icewars/buildings/kleine-eisenmine.md)
+   is a complete example. Use ordinary inline relative Markdown links and
+   simple, unique headings. Link in the text where a reference helps.
+   State a prerequisite explicitly with a witness. A mention, a derived
+   backlink and a category do not establish a dependency.
+3. Put `<!-- icewars:links -->` and `<!-- /icewars:links -->` on separate
+   lines before the footnotes. In the folder README use the same pair
+   with `entries` in place of `links`. Link each category from home and
+   give its README a heading, introduction and link home. Keep highlights
+   outside the markers. Only the marked sections are regenerated.
+4. Run both commands and review the diff. The generator reads entries in
+   the mixed layout, refreshes the example, sorts category lists by title
+   and path and derives references from links between entries. It excludes
+   README lists and its own return links. Validation checks the same result
+   without writing. Neither command changes coverage.
+
+```sh
+python3 -B tooling/icewars/icewars.py generate
+python3 -B tooling/icewars/icewars.py validate
+```
+
+[guide.py](guide.py) limits the public tree to the two root tables, Markdown
+and one level of known categories. It checks relative paths, the approved
+cross-document destinations and simple heading fragments. Use the site
+build for rendered anchors and incoming links from the rest of the project.
+External HTTPS availability is outside the offline check.
+
+**The steel example.** The four `**Per hour**` lines are the only maintained
+operating inputs. Keep each on one line in the existing units and cite
+Q3882. [steel.py](steel.py) calculates whole mine counts and equal-output
+chains for that revision only. It writes the `calculation` sections in
+the scenario and analysis. Validation detects a stale result. The tests
+also check the reviewed totals independently after regeneration. If a
+new witness differs, record its period separately. Recheck the assumptions
+and unit ratios before changing the example.
+
+**Later migrations.** Add a category to `KINDS` in [guide.py](guide.py)
+with its first supported entry. Follow the same folder and singular type
+pattern for ships, defences, planet types, planet features, governments,
+genetics, artifacts, strategies, history and lore. Keep a combined account
+when the interaction itself needs explanation. Compare the union of
+(source, content, aspect, locator) before and after splitting, check each
+qualification and repair incoming links. One citation may support several
+claims. The number of footnotes is a poor measure of preservation.
 
 ## Resume a review
 
@@ -35,8 +98,8 @@ version appears. It can miss relevant topics in unrelated groups.
    what would resolve a contradiction. Never copy article text into Git.
 3. Edit the concept that owns the finding, linking related concepts with
    ordinary relative links. Add a new concept only for a distinct question
-   and link it from the pilot README. Cite the exact capture. For example,
-   this abbreviated example uses a real observation from the research page.
+   under the relevant category. Cite the exact capture. For example,
+   this flat entry illustrates a claim from the research page.
 
 ```markdown
 ---
@@ -58,7 +121,7 @@ The least common third-level predecessor governs the penalty.[^Q4103]
    capture without a v1 alias uses its full S key. Put each footnote on
    its own line. List multiple ranges as `Z3-5, Z11, L58`. The extension
    scopes a citation to aspects, with no review decision. Keep this exact
-   frontmatter layout and either `historical-mechanic` or
+   frontmatter layout. Flat entries use `historical-mechanic` or
    `historical-building`. The checker reads this restricted authoring
    profile, not arbitrary YAML. Verify the meaning and bounds of locators
    against private materials. Public checks cover syntax and resolution.
@@ -179,7 +242,7 @@ of edges. README owns the route. An OKF index would collide with it.
 
 The [#178 experiments](https://github.com/bwoester/cold-frontier/issues/178)
 found tool-specific lint rewrites and warnings. No optional `okf-schema`
-rewrite or generated backlinks are required here. Duplicate authoring
+rewrite is needed. The local generator maintains entry links. Duplicate authoring
 of IDs and restrictive formatting cost effort. Before expanding, measure
 review time on structurally noisy revisions, check citations against
 private line ranges automatically and sample independent reviewers'

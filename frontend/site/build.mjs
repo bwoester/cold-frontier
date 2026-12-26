@@ -52,13 +52,16 @@ function wikiLinks(text, dir) {
 // at each claim, retaining the normal commit-pinned link to the public register.
 function icewarsClaims(text) {
   const notes = new Map()
-  const body = text.replace(/^\[\^(\w+)\]: \[\1\]\(sources\.csv\) (.+)$/gm, (_, id, location) => {
-    notes.set(id, location)
-    return ''
-  })
+  const body = text.replace(
+    /^\[\^(\w+)\]: \[\1\]\(((?:\.\.\/)?sources\.csv)\) (.+)$/gm,
+    (_, id, register, location) => {
+      notes.set(id, ' [' + id + ' ' + location + '](' + register + ')')
+      return ''
+    },
+  )
   return body.replace(/\[\^(\w+)\]/g, (_, id) => {
     if (!notes.has(id)) throw new Error('Missing IceWars evidence for ' + id)
-    return ' [' + id + ' ' + notes.get(id) + '](sources.csv)'
+    return notes.get(id)
   })
 }
 
@@ -107,9 +110,13 @@ const entries = markdownFiles.map((file) => {
   const dir = dirname(file)
   const source = read(publicFile(file))
   const front = source.match(/^---\n([\s\S]*?)\n---\n/)
-  const body = source.slice(front?.[0].length || 0)
-  const history = dir === 'sources/icewars' && front
-  const article = history ? icewarsClaims(body) : body
+  const history = file.startsWith('sources/icewars/')
+  let article = source.slice(front?.[0].length || 0)
+  if (history) {
+    // Drop only the generator delimiters. Markdown-it otherwise displays them as text.
+    article = article.replace(/^<!-- \/?icewars:(entries|links|calculation) -->$/gm, '')
+    if (front) article = icewarsClaims(article)
+  }
   const tokens = md.parse(wikiLinks(article, dir), {})
   const h1 = tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h1')
   const overview = basename(file) === 'README.md'

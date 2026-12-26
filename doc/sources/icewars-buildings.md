@@ -4,7 +4,7 @@ type: source-notes
 ---
 # IceWars – Historical Building Inventory
 
-For later checks of *Kleine Eisenmine* and *Kleines Stahlwerk*, see the [iron and steel comparison](icewars/iron-and-steel.md). Candidate labels below describe the earlier inventory.
+For later checks of *Kleine Eisenmine* and *Kleines Stahlwerk*, see the [iron and steel scenario](icewars/scenarios/iron-and-steel.md). Candidate labels below describe the earlier inventory.
 
 A preliminary alphabetical name inventory, not the Cold Frontier building catalog. No building attributes, categories, costs, rules or balancing values are assigned. Names and abbreviations from different historical versions are retained; generic mentions are not necessarily exact catalog identifiers. The list is incomplete and is not a count of distinct verified building types.
 
