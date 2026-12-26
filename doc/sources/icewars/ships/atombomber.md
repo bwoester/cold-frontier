@@ -33,7 +33,7 @@ Also called *Abo*. Bombenschaden 200 conditional on release. Evo 2, Sol speed 35
 
 The bomber comparison names a small yard. A Gal speed of zero in the list does not settle carrier compatibility or flight fuel.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
 
-Building costs 1,000 [Eisen](../resources/eisen.md), 1,750 [Stahl](../resources/stahl.md), 650 [VV4A](../resources/vv4a.md), 750 Chemie and 500 [Energie](../resources/energie.md). [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) change from explicit zeros to dashes. Earlier Evo is also a dash.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
+Building costs 1,000 [Eisen](../resources/eisen.md), 1,750 [Stahl](../resources/stahl.md), 650 [VV4A](../resources/vv4a.md), 750 Chemie and 500 [Energie](../resources/energie.md). [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) change from explicit zeros to dashes. Earlier Evo is also a dash. The later card leaves Gal speed and Energie consumption blank.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
 
 **Context** · [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 

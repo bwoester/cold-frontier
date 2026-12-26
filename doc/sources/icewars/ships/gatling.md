@@ -38,7 +38,7 @@ sources:
 ---
 # Gatling (Korvette)
 
-A corvette in the combat accounts. Continuity from Alpha 0.1337 to 0.696 is questioned in the stub. The 0.696 chronicle reports combat use. Distinguish the fixed [SD01 Gatling](../defences/sd01.md).[^Q2751][^Q3147][^Q3632][^Q4951][^Q5226]
+A corvette in the combat accounts. The stub places the [Evo 7 unlock](../history/round-history.md) in Alpha 0.1337 and questions continuity to 0.696. The 0.696 chronicle reports combat use. Distinguish the fixed [SD01 Gatling](../defences/sd01.md).[^Q2751][^Q3147][^Q3632][^Q4951][^Q5226]
 
 The January 2007 list groups Gatling with corvettes.[^Q1990][^Q2406][^Q2267][^Q2294][^Q2423][^Q2496]
 

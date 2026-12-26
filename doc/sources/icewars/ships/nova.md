@@ -36,6 +36,12 @@ Bombenschaden 500 conditional on release. Evo 7, Sol speed 450. [Chemie](../reso
 
 The bomber comparison names a small yard. A Gal speed of zero in the list does not settle carrier compatibility or flight fuel.[^Q1931][^Q4933][^Q1344][^Q4021][^Q2406][^Q4972][^Q2738][^Q3422]
 
+Construction costs 3,000 [Eisen](../resources/eisen.md), 2,800 [Stahl](../resources/stahl.md), 1,800 [VV4A](../resources/vv4a.md), 1,500 Chemie
+and 1,500 [Energie](../resources/energie.md). [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) change from explicit zeros
+to dashes. The later card leaves Gal speed and Energie consumption
+blank. Its author recommends an escort given the lack of shields and
+weak armour.[^Q2406][^Q4972]
+
 **Context** · [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 
 <!-- icewars:links -->

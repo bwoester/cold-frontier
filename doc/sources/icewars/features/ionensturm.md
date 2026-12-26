@@ -11,7 +11,7 @@ sources:
 ---
 # Ionensturm
 
-Reported as decoration. The story gives no ship loss rule.[^Q1307][^Q5232]
+The scout crew imagines scanner damage and a rough ride. The author calls this theory and describes the storm as decorative. The story gives no ship loss rule.[^Q1307][^Q5232]
 
 **Context** · [Galaxy access and the hazards of travel](../mechanics/site-changes.md)
 
@@ -21,6 +21,7 @@ Reported as decoration. The story gives no ship loss rule.[^Q1307][^Q5232]
 
 **Referenced by**
 
+- [Elektrosturm](elektrosturm.md)
 - [Galaxy access and the hazards of travel](../mechanics/site-changes.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Unbekannte Flotten and blocked transports](../mechanics/blockades.md)

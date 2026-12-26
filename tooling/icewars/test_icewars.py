@@ -599,3 +599,53 @@ class ObjectEvidence(unittest.TestCase):
         self.assertIn("[Eis](../resources/eis.md) · 0 / 0", early)
         self.assertIn("[Große Werften](../buildings/grosse-werft.md)", late)
         self.assertIn("Eisen / Eis · - / -", late)
+
+    def test_leisure_rows_keep_gates_and_hourly_inputs(self):
+        for building, gate in (
+            ("park", "staedtebau"),
+            ("waffelstand", "waffeln"),
+            ("teenie-disko", "fragen-an-dr-sommer"),
+            ("pizzadienst", "pizzadienst"),
+            ("schoenheitssalon", "wieso-haben-alle-einen-partner"),
+            ("destillerie", "wieso-ist-der-alk-schon-wieder-alle"),
+            ("nebelmaschine", "die-nebelmaschine"),
+            ("blumenrabatte", "blumen-sind-boese"),
+        ):
+            with self.subTest(building=building):
+                entry = "buildings/" + building
+                self.assert_link(entry, "research/" + gate)
+                self.assert_link(entry, "resources/energie")
+        self.assert_link("research/pizzadienst", "buildings/pizzadienst")
+        self.assertIn("2 [Wasser](../resources/wasser.md) and 5 [Energie]", self.authored("buildings/waffelstand"))
+        self.assertIn("115 [Chemie]", self.authored("buildings/schoenheitssalon"))
+        self.assertIn("135 [Chemie]", self.authored("buildings/destillerie"))
+
+    def test_ship_bills_survive_alongside_flight_and_availability(self):
+        for ship, detail in (
+            ("mule", "28 h, 250 people"),
+            ("eraser", "4 h, 25 people"),
+            ("silent-sorrow", "19 h, 65 people"),
+            ("x12", "4,645 to 4,565"),
+            ("pflaumenmus", "*nix*"),
+            ("stormbringer", "100 versus 1,000"),
+            ("atombomber", "explicit zeros"),
+            ("nepomuk", "3,250 [VV4A]"),
+            ("nova", "to dashes"),
+            ("sirius-xpi", "denies player construction"),
+            ("tag-vario-kreuzer", "admin ship"),
+        ):
+            with self.subTest(ship=ship):
+                entry = "ships/" + ship
+                self.assertIn(detail, self.authored(entry))
+                for resource in ("eisen", "stahl", "vv4a", "chemische-elemente", "energie", "credits", "eis", "wasser"):
+                    self.assert_link(entry, "resources/" + resource)
+        self.assertIn("12,300 [Chemie]", self.authored("ships/sirius-xpi"))
+        self.assertIn("35 Chemie and 45 Energie", self.authored("ships/sirius-xpi"))
+
+    def test_distinct_phenomena_and_local_command_evidence(self):
+        self.assertNotIn("scanner damage", self.authored("features/elektrosturm"))
+        self.assertIn("scanner damage", self.authored("features/ionensturm"))
+        self.assert_link("features/elektrosturm", "mechanics/base-deployment")
+        self.assert_link("buildings/galaxiescanner", "buildings/orbitaler-galaxienscanner")
+        self.assert_link("buildings/galaxiescanner", "genetics/meister-der-neugier")
+        self.assertIn("[^Q2714]", self.authored("features/stargate"))

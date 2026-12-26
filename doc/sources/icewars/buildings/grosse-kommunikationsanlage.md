@@ -26,6 +26,7 @@ Enables recall. Passage through a first [Stargate](../features/stargate.md) stil
 - [Flotten and the limits of command](../mechanics/fleet-control.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
+- [Stargate](../features/stargate.md)
 
 <!-- /icewars:links -->
 

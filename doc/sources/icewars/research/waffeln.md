@@ -29,6 +29,7 @@ Named on the third predecessor level of [große Schiffsrümpfe](hulls.md). The s
 
 - [Forschungsmalus and Forschungsbonus](../mechanics/research-penalty.md)
 - [Große Schiffsrümpfe](hulls.md)
+- [Waffelstand](../buildings/waffelstand.md)
 
 <!-- /icewars:links -->
 

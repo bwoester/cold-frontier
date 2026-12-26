@@ -28,6 +28,12 @@ game. The 2013 copy adds no later deployment evidence. Reading its
 speed as proof of use would even distort comparisons with [Crawler](crawler.md)
 at 800 / 8,000.[^Q2907][^Q3691][^Q4937][^Q3676][^Q3422]
 
+The cruiser design lists 80 people, 15,000 [Eisen](../resources/eisen.md), 19,250 [Stahl](../resources/stahl.md),
+6,150 [VV4A](../resources/vv4a.md), 12,300 [Chemie](../resources/chemische-elemente.md) and 9,500 [Energie](../resources/energie.md) for construction. [Eis](../resources/eis.md),
+[Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) show dashes. Evo is a question mark. The design
+can leave the galaxy on paper, with separate consumption figures of
+35 Chemie and 45 Energie.[^Q2907][^Q3691][^Q4937]
+
 **Context** · [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- icewars:links -->

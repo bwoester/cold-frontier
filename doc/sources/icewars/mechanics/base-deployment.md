@@ -234,6 +234,7 @@ before inferring loss, free space or a successful return.[^Q4620][^Q2886][^Q3763
 **Referenced by**
 
 - [Asteroid](../planet-types/asteroid.md)
+- [Elektrosturm](../features/elektrosturm.md)
 - [From orbital delivery to the first fuelled departure](../scenarios/base-transfer.md)
 - [Kampfbasenverwaltung](../buildings/kampfbasenverwaltung.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
