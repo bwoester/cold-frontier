@@ -19,7 +19,7 @@ sources:
 
 The large mine (*grfe*) extracts [Eisen](../resources/eisen.md).
 Compare it with the distinct
-[Kleiner Eisenminenkomplex](../production-buildings.md#was-the-kleiner-eisenminenkomplex-a-separate-building).[^Q3656][^Q3978]
+[Kleiner Eisenminenkomplex](../analyses/production-buildings.md#was-the-kleiner-eisenminenkomplex-a-separate-building).[^Q3656][^Q3978]
 
 ## Building and operation
 
@@ -33,7 +33,7 @@ The Chemie link changes target. The later article lists five workers.[^Q2511][^Q
 Both revisions agree on iron output and [Energie](../resources/energie.md)
 consumption. The production list supplies the hourly unit and assumes
 100% density with no genetic or government adjustments. A
-[density example](../ice-extraction.md) uses a different starting point.[^Q2511][^Q3978][^Q3882]
+[density example](../mechanics/ice-extraction.md) uses a different starting point.[^Q2511][^Q3978][^Q3882]
 
 The mine's own prerequisite says nothing about [substitution at a steelworks](../mechanics/steelworks.md#which-prerequisite-counts).[^Q3978]
 
@@ -43,9 +43,10 @@ The mine's own prerequisite says nothing about [substitution at a steelworks](..
 
 **Referenced by**
 
-- [Eisabbau and changing Eisdichte](../ice-extraction.md)
+- [Buddler and the race to 16,800 Eisen per hour](../scenarios/mining-race.md)
+- [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [Kleine Eisenmine](kleine-eisenmine.md)
-- [Reading the Liste von Förderungsgebäuden](../production-buildings.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robotik](../research/robotik.md)
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)

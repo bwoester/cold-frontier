@@ -49,7 +49,7 @@ can change the choice. This comparison alone cannot recommend a build order.
 
 **Referenced by**
 
-- [Reading the Liste von Förderungsgebäuden](../production-buildings.md)
+- [Reading the Liste von Förderungsgebäuden](production-buildings.md)
 
 <!-- /icewars:links -->
 

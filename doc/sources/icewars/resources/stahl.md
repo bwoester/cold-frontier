@@ -26,7 +26,7 @@ sources:
 
 Steel also goes back into construction, including the [small iron mine](../buildings/kleine-eisenmine.md).
 A new colony reportedly had unlimited steel storage. That makes steel
-a poor test of [what happens at capacity](../storage.md#what-would-distinguish-a-stop-from-waste).[^Q2894][^Q3333]
+a poor test of [what happens at capacity](../mechanics/storage.md#what-would-distinguish-a-stop-from-waste).[^Q2894][^Q3333]
 
 ## From strawberries to jam
 

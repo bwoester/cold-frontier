@@ -32,10 +32,12 @@ a German name and a slug. Use the directory to distinguish them.
 
 1. Choose a folder. The supported pairs are `buildings` / `historical-building`,
    `resources` / `historical-resource`, `research` / `historical-research`,
-   `mechanics` / `historical-mechanic`, `scenarios` / `historical-scenario`
-   and `analyses` / `historical-analysis`. Keep existing flat entries
-   until their claims can be checked. Leave one direct link to each in
-   the home page's topic directory.
+   `ships` / `historical-ship`, `mechanics` / `historical-mechanic`,
+   `scenarios` / `historical-scenario`, `analyses` / `historical-analysis`,
+   `strategies` / `historical-strategy`, `history` / `historical-history`
+   and `lore` / `historical-lore`. Use history for dated developments
+   and lore for stories. Give each entry one home. Link across categories
+   when a question cuts across them.
 2. Use a lowercase ASCII slug with hyphens. Keep the German name in
    `title` and the matching H1, aliases in the prose. Both the frontmatter
    and each claim footnote in a category use `../sources.csv`. The
@@ -49,8 +51,8 @@ a German name and a slug. Use the directory to distinguish them.
    with `entries` in place of `links`. Link each category from home and
    give its README a heading, introduction and link home. Keep highlights
    outside the markers. Only the marked sections are regenerated.
-4. Run both commands and review the diff. The generator reads entries in
-   the mixed layout, refreshes the example, sorts category lists by title
+4. Run both commands and review the diff. The generator refreshes the
+   example, sorts category lists by title
    and path and derives references from links between entries. It excludes
    README lists and its own return links. Validation checks the same result
    without writing. Neither command changes coverage.
@@ -60,8 +62,9 @@ python3 -B tooling/icewars/icewars.py generate
 python3 -B tooling/icewars/icewars.py validate
 ```
 
-[guide.py](guide.py) limits the public tree to the two root tables, Markdown
-and one level of known categories. It checks relative paths, the approved
+[guide.py](guide.py) allows the landing page and the two tables at the root.
+Entries live one level down in named categories with their own indexes.
+The checker verifies relative paths, the approved
 cross-document destinations and simple heading fragments. Use the site
 build for rendered anchors and incoming links from the rest of the project.
 External HTTPS availability is outside the offline check.
@@ -77,8 +80,8 @@ and unit ratios before changing the example.
 
 **Later migrations.** Add a category to `KINDS` in [guide.py](guide.py)
 with its first supported entry. Follow the same folder and singular type
-pattern for ships, defences, planet types, planet features, governments,
-genetics, artifacts, strategies, history and lore. Keep a combined account
+pattern for defences, planet types, planet features, governments,
+genetics and artifacts. Keep a combined account
 when the interaction itself needs explanation. Compare the union of
 (source, content, aspect, locator) before and after splitting, check each
 qualification and repair incoming links. One citation may support several
@@ -98,8 +101,8 @@ claims. The number of footnotes is a poor measure of preservation.
    what would resolve a contradiction. Never copy article text into Git.
 3. Edit the concept that owns the finding, linking related concepts with
    ordinary relative links. Add a new concept only for a distinct question
-   under the relevant category. Cite the exact capture. For example,
-   this flat entry illustrates a claim from the research page.
+   under the relevant category. Cite the exact capture. This example
+   illustrates a claim under `mechanics/` before generation.
 
 ```markdown
 ---
@@ -107,23 +110,25 @@ type: historical-mechanic
 title: Forschungsmalus
 sources:
   - id: Q4103
-    resource: sources.csv
+    resource: ../sources.csv
     x-cf-aspects: [research, balancing]
 ---
 # Forschungsmalus
 
 The least common third-level predecessor governs the penalty.[^Q4103]
 
-[^Q4103]: [Q4103](sources.csv) Z19-22
+<!-- icewars:links -->
+<!-- /icewars:links -->
+
+[^Q4103]: [Q4103](../sources.csv) Z19-22
 ```
 
 4. Use the same ID in the source, claim and footnote (OKF §5.1). A new
    capture without a v1 alias uses its full S key. Put each footnote on
    its own line. List multiple ranges as `Z3-5, Z11, L58`. The extension
    scopes a citation to aspects, with no review decision. Keep this exact
-   frontmatter layout. Flat entries use `historical-mechanic` or
-   `historical-building`. The checker reads this restricted authoring
-   profile, not arbitrary YAML. Verify the meaning and bounds of locators
+   frontmatter layout. The checker reads this restricted authoring
+   profile. Verify the meaning and bounds of locators
    against private materials. Public checks cover syntax and resolution.
 5. Edit only the corresponding C row in `review.csv`. Leave unrelated
    cells alone. Run validation, inspect the report and diff, then commit

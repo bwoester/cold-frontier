@@ -14,7 +14,7 @@ The list also names this research for the smaller rolling mill. It
 does not state a date of availability or a research price.[^Q3882]
 
 Looking for the product instead? See [VV4A as a material](../resources/vv4a.md)
-and [the two rolling mills](../production-buildings.md#which-building-does-a-prerequisite-name).
+and [the two rolling mills](../analyses/production-buildings.md#which-building-does-a-prerequisite-name).
 
 <!-- icewars:links -->
 

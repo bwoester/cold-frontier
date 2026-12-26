@@ -1,6 +1,6 @@
 # Resources
 
-Follow a material from its source to the next consumer. Compare [what fits in a hold](../resource-quantities.md#what-could-a-ship-carry) with what a colony can store.
+Follow a material from its source to the next consumer. Compare [what fits in a hold](../analyses/resource-quantities.md#what-could-a-ship-carry) with what a colony can store.
 
 <!-- icewars:entries -->
 

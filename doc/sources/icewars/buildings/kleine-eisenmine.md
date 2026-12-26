@@ -46,7 +46,7 @@ The article names this tier as a prerequisite for both the
 [Kleines Stahlwerk](kleines-stahlwerk.md) and the [Großes Stahlwerk](grosses-stahlwerk.md).
 Whether a [Große Eisenmine](grosse-eisenmine.md) alone would qualify
 [remains disputed](../mechanics/steelworks.md#which-prerequisite-counts).
-For shorter construction see [Baufreiminuten](../construction-minutes.md).[^Q2894]
+For shorter construction see [Baufreiminuten](../mechanics/construction-minutes.md).[^Q2894]
 
 <!-- icewars:links -->
 

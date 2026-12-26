@@ -12,7 +12,8 @@ from steel import example
 HOME = Path("README.md")
 TABLES = {Path("sources.csv"), Path("review.csv")}
 KINDS = {"buildings": "building", "resources": "resource", "research": "research",
-         "mechanics": "mechanic", "scenarios": "scenario", "analyses": "analysis"}
+         "ships": "ship", "mechanics": "mechanic", "scenarios": "scenario",
+         "analyses": "analysis", "strategies": "strategy", "history": "history", "lore": "lore"}
 # The only destinations outside the bundle. Never follow arbitrary ../ paths.
 RELATED = {"../README.md", "../icewars-catalog.md", "../icewars-ship-research.md",
            "../icewars-ships.md", "../icewars-wiki.md", "../../game-design/overview.md",
@@ -35,7 +36,7 @@ def read_pages(root):
             require(file.is_file(), "unexpected directory or special file in IceWars directory")
             if path in TABLES:
                 continue
-            require(file.name == HOME.name or (file.stem not in ("index", "log") and
+            require(file.name == HOME.name or (folder != root and file.stem not in ("index", "log") and
                     re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*\.md", file.name)),
                     "unexpected file in public IceWars directory")
             text = file.read_text(encoding="utf-8")
@@ -104,10 +105,9 @@ def navigation(root, pages):
         title = re.search(r"^title: (.+)$", text, re.M)
         require(title, f"{path}: missing title")
         titles[path] = title[1]
-        if path.parent.name in KINDS:
-            require(f"\n# {title[1]}\n" in text, f"{path}: title and heading disagree")
-            members[path.parent].append(path)
-            result[path] = section(path, text, "links", "")
+        require(f"\n# {title[1]}\n" in text, f"{path}: title and heading disagree")
+        members[path.parent].append(path)
+        result[path] = section(path, text, "links", "")
 
     for path, content in example(result, titles).items():
         result[path] = section(path, result[path], "calculation", content)
@@ -129,10 +129,9 @@ def navigation(root, pages):
     for path in pages:
         if path == HOME:
             continue
-        if path.parent == Path(".") or path.name == HOME.name:
+        if path.name == HOME.name:
             require(HOME in incoming[path], f"{path}: orphan, add a link from home")
-            if path.name == HOME.name:
-                require(path in incoming[HOME], f"{path}: missing return to home")
+            require(path in incoming[HOME], f"{path}: missing return to home")
             continue
         index = path.parent / HOME
         require(index in incoming[path], f"{path}: missing category link")

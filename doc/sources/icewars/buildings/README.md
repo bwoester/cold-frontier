@@ -1,6 +1,9 @@
 # Buildings
 
-Look up a building by its German name. Each entry separates the cost of building it from the resources it uses every hour.
+Look up a building by its German name. For facilities still described
+together, see [production tables](../analyses/production-buildings.md),
+[leisure buildings](../mechanics/strikes.md#what-did-the-centre-unlock) and
+[laboratories](../analyses/research-laboratories.md).
 
 <!-- icewars:entries -->
 
@@ -8,6 +11,8 @@ Look up a building by its German name. Each entry separates the cost of building
 - [Großes Stahlwerk](grosses-stahlwerk.md)
 - [Kleine Eisenmine](kleine-eisenmine.md)
 - [Kleines Stahlwerk](kleines-stahlwerk.md)
+- [Massdriver packages without a transport fleet](massdriver.md)
+- [Planetarer Supercomputer](planetary-supercomputer.md)
 
 <!-- /icewars:entries -->
 

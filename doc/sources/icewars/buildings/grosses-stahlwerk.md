@@ -32,7 +32,7 @@ is disputed. The row supplies no construction bill or workforce.[^Q3882]
 The listed [Energie](../resources/energie.md) cost includes conversion.
 The table excludes genetic and government adjustments. Changing the
 setting can change input use. Neither layout defines when the works
-stops or restarts under [short supply](../conversion.md#which-shortage).[^Q3882][^Q2890][^Q4019]
+stops or restarts under [short supply](../mechanics/conversion.md#which-shortage).[^Q3882][^Q2890][^Q4019]
 
 <!-- icewars:links -->
 
