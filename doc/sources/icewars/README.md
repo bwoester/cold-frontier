@@ -6,6 +6,8 @@ no authority over [Cold Frontier rules](../../game-design/overview.md),
 
 ## Start with a question
 
+- Who could [see a home world's coordinates](player-settings.md) or [read a message](message-folders.md#who-could-see-a-private-message)?
+- Did [opening the overview](production-display.md#did-opening-the-overview-update-every-planet) update every colony? Did a [completed Wunsch](wiki-navigation.md#did-a-completed-wunsch-mean-a-new-feature) mean a new feature?
 - Could [surplus power fund a first colony](opening-strategies.md)? Check [beginner help](player-help.md#what-could-a-beginner-see) and [the race to 16,800 Eisen/h](production-buildings.md#which-site-reaches-the-target-first).
 - Did [fkw run on water or chemicals](player-shorthand.md#which-fuel-did-fkw-need)? Could an *Icecrusher* improve satisfaction?
 - Did [HP name a planet or a person](player-shorthand.md)? Could [Def](player-shorthand.md#was-the-planet-defended) mean an empty position?

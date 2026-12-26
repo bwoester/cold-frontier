@@ -89,6 +89,45 @@ sources:
   - id: Q5189
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2893
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4955
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3134
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4175
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5035
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0115
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0291
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2409
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4820
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4845
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4857
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5164
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5226
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Ordnermanagement and message retention
 
@@ -124,10 +163,35 @@ reported message by the button.[^Q0070][^Q1035][^Q5201]
 **Could a player see every message?** The colony overview can flag
 new messages, alliance notices and diary entries for retrieval in
 *Nachrichten*. A *Sitter-Login* excludes reading messages and the
-sitter guide also excludes sending. *MsgBlock* suppresses contact
-and notices from a named person. Where blocked mail is stored, if
-anywhere, is unclear. Compare [delegated access](account-access.md)
+sitter guide also excludes sending. [Blocking a sender](#who-could-see-a-private-message)
+can also suppress notices. Storage of blocked mail is unclear. Compare [delegated access](account-access.md)
 and [filters and expiry](#why-might-a-report-be-missing).[^Q1691][^Q2725][^Q5123][^Q5116]
+
+## Who could see a private message?
+
+*Ingame-Message* or *IGM* denotes the game's internal messaging
+function. A joke attributes access to all IGMs to one individual.
+The three layouts repeat the same joke. The documented action is
+narrower. The recipient can forward a particular message with the
+*Petzen-Button*. Neither general staff access nor a guarantee that
+only reported mail was readable follows.[^Q2893][^Q4955][^Q3134][^Q4175][^Q5035][^Q1035]
+
+**Block or filter?** In *MsgBlock* the recipient lists a sender.
+Two layouts say the recipient does not get that player's messages.
+The settings articles add that even the notice disappears.
+This differs from [marking a received message read](#why-might-a-report-be-missing).
+There is no evidence here of a sender warning, retroactive deletion,
+delivery on unblocking or suppression of system reports about that
+player.[^Q0115][^Q0291][^Q2409][^Q5116][^Q0325][^Q2758]
+
+**A different channel.** An edit dated 21 July 2012, within the
+[Runde XII window](round-history.md), describes opening chat from
+*Hilfe & Chat*. It generates a nickname and connects the player
+without a separate client. The June 2012 capture still describes
+an external client. The first surviving capture of the added option
+is August 2013. All three layouts carry revision 12903. The edit
+cannot date rollout. Chat access alone says nothing about an IGM
+block, account identity or alliance authority.[^Q4820][^Q4845][^Q4857][^Q5164][^Q5226]
 
 ## Who received which report?
 
@@ -247,3 +311,16 @@ expiry clocks.[^Q0070][^Q2758][^Q4891]
 [^Q0190]: [Q0190](sources.csv) Z45-47
 [^Q1131]: [Q1131](sources.csv) Z63-66
 [^Q5189]: [Q5189](sources.csv) Z62-65
+[^Q2893]: [Q2893](sources.csv) Z1-2
+[^Q4955]: [Q4955](sources.csv) Z1-2
+[^Q3134]: [Q3134](sources.csv) Z1-3
+[^Q4175]: [Q4175](sources.csv) Z1-3
+[^Q5035]: [Q5035](sources.csv) Z1-3
+[^Q0115]: [Q0115](sources.csv) Z1
+[^Q0291]: [Q0291](sources.csv) Z1
+[^Q2409]: [Q2409](sources.csv) Z17-18
+[^Q4820]: [Q4820](sources.csv) Z1-6, Z36-39
+[^Q4845]: [Q4845](sources.csv) Z1-4
+[^Q4857]: [Q4857](sources.csv) Z1-4
+[^Q5164]: [Q5164](sources.csv) Z1-4
+[^Q5226]: [Q5226](sources.csv) Z7

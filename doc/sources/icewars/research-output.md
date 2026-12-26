@@ -128,6 +128,15 @@ sources:
   - id: Q4343
     resource: sources.csv
     x-cf-aspects: [mechanics, research]
+  - id: Q1386
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1355
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3367
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Forschungsmodifikator and research gates
 
@@ -186,6 +195,11 @@ a prerequisite.[^Q1884][^Q3206][^Q3274][^Q3901][^Q4334]
   urges construction for research. It gives no numerical FP rate
   or continuing staff requirement. The [Planetarer Supercomputer](planetary-supercomputer.md)
   separately needs this building and *Internet* and claims +13%.[^Q0304][^Q0984][^Q1932][^Q3369][^Q4295][^Q5137]
+  *Was mache ich heute Abend* jokingly requires a university for
+  an evening of play. The captured target at that date ends with
+  the staffing list. Later texts ask that very question in a joke
+  about *Unifragen*. Neither the question cycle nor its mention of
+  round end identifies a research job, entry requirement or reward.[^Q1386][^Q0984][^Q1932][^Q3369][^Q1355][^Q3367]
 - **Interstellarer Bibokomplex.** Both versions put +11% inside a
   wordplay about deciding between *Bi* and *Bo*. The references
   to first small and large labs are part of the story. No dependable
@@ -250,3 +264,6 @@ and behaviour during an outage open.[^Q2667][^Q4217]
 [^Q3960]: [Q3960](sources.csv) Z1, Z2-12, Z13-15
 [^Q4217]: [Q4217](sources.csv) Z1, Z2-12, Z13-15
 [^Q4343]: [Q4343](sources.csv) Z1, Z2-12, Z13-15
+[^Q1386]: [Q1386](sources.csv) Z1-2
+[^Q1355]: [Q1355](sources.csv) Z1-3
+[^Q3367]: [Q3367](sources.csv) Z1-3

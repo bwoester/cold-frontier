@@ -59,6 +59,42 @@ sources:
   - id: Q3089
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0200
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1218
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0326
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2621
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3233
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2505
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2651
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4881
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4139
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5006
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5324
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4078
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Produktionsübersicht and Fallen
 
@@ -75,6 +111,33 @@ and water used. A running total of water consumed could increase even
 with unchanged holdings if production replaces every unit. The entry
 gives no reset window or way to distinguish potential output from
 [goods actually stored](resource-quantities.md).[^Q3089]
+
+## Did opening the overview update every planet?
+
+*PlaniRessÜbersicht* appears in the 2004 and 2006 *Wirtschaft*
+menus. Its August 2004 edit describes production by material and
+planet, totals and hourly figures. A separate click shows storage
+and bunker capacities. The lower panel reports FP, Credits,
+population and satisfaction, with local research modifiers and
+growth figures. A modifier on screen gives no bonus for visiting.[^Q0200][^Q1218][^Q0326]
+
+The May 2007 *Kolo-/Ressübersicht* describes the same two panels.
+The evidence for an update comes from *Ressourcenproduktionsberechnung*.
+The author says this view updates **all planets**. A building page
+updates the planet concerned. In the example the player starts
+with 1,000 Credits. After an idle hour the losing planet alone
+shows a balance of 900 (−100). Updating the other planet adds
+300 for a total of 1,200. See [the two rates and the offline counterexample](storage.md#why-even-a-scan-matters).
+Whether a player could spend the difference before the second update
+is open. Similar layouts cannot establish the same trigger for
+the earlier page, nor a change in outcome on rereading at the same
+time.[^Q2621][^Q3233][^Q2505][^Q2651][^Q4881]
+
+*Statistiken* under *Herrscherinfo* points to account records for
+resources and research among other subjects. The two surviving
+targets describe quantities produced or used and the times research
+finished. These records cannot tell us whether opening a statistics
+page also updated the planets.[^Q4139][^Q5006][^Q5324][^Q3089][^Q4078]
 
 ## Warnings a player could see
 
@@ -147,3 +210,15 @@ or delay until recovery.[^Q3114][^Q3163][^Q3520][^Q4122][^Q4886][^Q5197]
 [^Q4886]: [Q4886](sources.csv) Z2-7
 [^Q5197]: [Q5197](sources.csv) Z2-7
 [^Q3089]: [Q3089](sources.csv) Z1-3
+[^Q0200]: [Q0200](sources.csv) Z1-6
+[^Q1218]: [Q1218](sources.csv) Z1-11
+[^Q0326]: [Q0326](sources.csv) Z1-3
+[^Q2621]: [Q2621](sources.csv) Z1
+[^Q3233]: [Q3233](sources.csv) Z1-6
+[^Q2505]: [Q2505](sources.csv) Z7, Z12-16
+[^Q2651]: [Q2651](sources.csv) Z7, Z12-16
+[^Q4881]: [Q4881](sources.csv) Z7, Z12-16
+[^Q4139]: [Q4139](sources.csv) Z1-7
+[^Q5006]: [Q5006](sources.csv) Z1-7
+[^Q5324]: [Q5324](sources.csv) Z1-7
+[^Q4078]: [Q4078](sources.csv) Z1-3

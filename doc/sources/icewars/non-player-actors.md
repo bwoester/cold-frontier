@@ -119,6 +119,12 @@ sources:
   - id: Q4798
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4449
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2478
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Who acted in IceWars? Aliens, Piraten and Sirius Corp
 
@@ -175,6 +181,28 @@ deployment, and *Ureinwohner*, where local water and storage benefits
 coexist with a joke about extraterrestrial animals. Neither passage
 identifies an autonomous fleet.[^Q1054][^Q4455]
 
+## Which details survive a check outside the story?
+
+The captain's log mixes a sponsored flyer, a travel guide and
+first-person stories. Its 2008 edit survives in a 2012 capture.
+Check each consequence separately.
+
+- A drinkable spring on a newly settled world need not yield
+  immediately. The [spring account](conversion.md#water-without-ice) places the
+  start after completion of the colony centre. The account of
+  *Ureinwohner* lists workers, a building and a spring. The story
+  gives no separate diplomacy action to obtain them.[^Q4787][^Q4449][^Q4455]
+- A story about lunar weapons stopping pirates cannot establish
+  automatic defence. The *Lunare Defensivstation* provides places
+  for [weapons](defence.md), 100 planetary and 100 orbital. No
+  pirate interception rule is given there.[^Q4787][^Q2478]
+- The log's gnomes win gold in fights. The 0.696 chronicle describes
+  a separate game, *GnomeWars*, where characters gain experience
+  and spend gold on equipment. Neither establishes income for the
+  colony. The tales of stock disappearing into black holes, gambling
+  taxes and religious duties likewise give no reliable instruction
+  for debiting an account, ordering a raid or dating a reset.[^Q4787][^Q3147]
+
 ## Change only the seller
 
 Assume a comparable ship offered for 1,000 Credits at the same station,
@@ -208,8 +236,8 @@ station access.
 [^Q2917]: [Q2917](sources.csv) Z1, Z15-24
 [^Q4068]: [Q4068](sources.csv) Z1
 [^Q4211]: [Q4211](sources.csv) Z1-2
-[^Q3147]: [Q3147](sources.csv) Z9-10
-[^Q4787]: [Q4787](sources.csv) Z67, Z99-100, Z138-142, Z182, Z210-219, Z233-245
+[^Q3147]: [Q3147](sources.csv) Z9-12
+[^Q4787]: [Q4787](sources.csv) Z51-55, Z59-67, Z69-82, Z83-92, Z99-100, Z116-120, Z138-142, Z153-155, Z161-174, Z182, Z210-219, Z233-245, Z246-259
 [^Q5226]: [Q5226](sources.csv) Z6-13
 [^Q4231]: [Q4231](sources.csv) Z1
 [^Q4302]: [Q4302](sources.csv) Z1-2
@@ -226,7 +254,7 @@ station access.
 [^Q0935]: [Q0935](sources.csv) Z16-21
 [^Q2874]: [Q2874](sources.csv) Z21
 [^Q1054]: [Q1054](sources.csv) Z110-111
-[^Q4455]: [Q4455](sources.csv) Z21-23
+[^Q4455]: [Q4455](sources.csv) Z10-17, Z18-20, Z21-23
 [^Q1042]: [Q1042](sources.csv) Z33
 [^Q3859]: [Q3859](sources.csv) Z1-3
 [^Q4312]: [Q4312](sources.csv) Z1-8
@@ -243,3 +271,5 @@ station access.
 [^Q3884]: [Q3884](sources.csv) Z2-6
 [^Q4284]: [Q4284](sources.csv) Z2-6
 [^Q4798]: [Q4798](sources.csv) Z1
+[^Q4449]: [Q4449](sources.csv) Z12-17
+[^Q2478]: [Q2478](sources.csv) Z14-20
