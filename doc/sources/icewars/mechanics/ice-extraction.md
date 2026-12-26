@@ -194,6 +194,7 @@ the ice normalisation or [conversion bonuses](conversion.md).
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Artefakt from discovery to removal](artifacts.md)
 - [Design Eiscrusher der Sirius Corp](../buildings/design-eiscrusher.md)
+- [Eis](../resources/eis.md)
 - [Eiscrusher der Sirius Corp, Typ Glace la mine](../buildings/glace.md)
 - [Eisplanet](../planet-types/eisplanet.md)
 - [Genetik prices, combinations and changes](genetics.md)

@@ -20,7 +20,7 @@ sources:
 ---
 # Forschungspunkte
 
-Colonies contribute to one active topic. Unused production lapses. Cancelling loses investment. Treatment of surplus at completion is open.[^Q0013][^Q0237][^Q0779][^Q5252][^Q4103]
+Colonies contribute to one [active topic](../mechanics/research.md). Unused production lapses. Cancelling loses investment. Treatment of surplus at completion is open.[^Q0013][^Q0237][^Q0779][^Q5252][^Q4103]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 

@@ -11,7 +11,7 @@ sources:
 ---
 # Kleine Chemiefabrik
 
-Requires *[chemische Reaktionen](../research/chemische-reaktionen.md)*. Ten people. At 100% without bonuses, 5 [Energie](../resources/energie.md) for 20 [Chemie](../resources/chemische-elemente.md)/h. No partial-staff rate is given.[^Q3973][^Q4113]
+Requires *[chemische Reaktionen](../research/chemische-reaktionen.md)*. Ten people. At 100% without [bonuses](../mechanics/genetics.md#compare-like-quantities), 5 [Energie](../resources/energie.md) for 20 [Chemie](../resources/chemische-elemente.md)/h. No partial-staff rate is given.[^Q3973][^Q4113]
 
 **Context** · [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 
@@ -21,6 +21,7 @@ Requires *[chemische Reaktionen](../research/chemische-reaktionen.md)*. Ten peop
 
 **Referenced by**
 
+- [chemische Elemente](../resources/chemische-elemente.md)
 - [chemische Reaktionen](../research/chemische-reaktionen.md)
 - [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 

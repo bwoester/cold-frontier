@@ -41,7 +41,7 @@ sources:
 ---
 # Pflaumenmus
 
-Evo 2, medium yard. Sol 520, Gal 3,500. Early wording offers 40 fighters or bombers **or** 50 probes. A later account permits both groups. The build bill changes from omitted [Eis](../resources/eis.md) to 5,000 then a dash. Compare [X12](x12.md) and the [Nepomuk](nepomuk.md) exception before assigning a round.[^Q0211][^Q2412][^Q0617][^Q1957][^Q4990][^Q1931][^Q1344][^Q2808][^Q2810][^Q1888][^Q2411][^Q3422]
+Evo 2, medium yard. Sol 520, Gal 3,500. Early wording offers 40 fighters or bombers **or** 50 probes. A later account lists both groups together. Actual mixed loads remain open. The build bill changes from omitted [Eis](../resources/eis.md) to 5,000 then a dash. Compare [X12](x12.md) and the [Nepomuk](nepomuk.md) exception before assigning a round.[^Q0211][^Q2412][^Q0617][^Q1957][^Q4990][^Q1931][^Q1344][^Q2808][^Q2810][^Q1888][^Q2411][^Q3422]
 
 **Context** · [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
@@ -54,7 +54,9 @@ Evo 2, medium yard. Sol 520, Gal 3,500. Early wording offers 40 fighters or bomb
 - [Flight time, fuel and the last chance to turn back](../mechanics/flight.md)
 - [From a ship order to first use](../mechanics/ship-orders.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
+- [Manta and the limits of a fighter comparison](manta.md)
 - [Nepomuk](nepomuk.md)
+- [Nightcrawler and a cloaked approach](nightcrawler.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- /icewars:links -->

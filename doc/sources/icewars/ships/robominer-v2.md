@@ -11,7 +11,7 @@ sources:
 ---
 # Robominer V2
 
-The [SchildeSchildeSchilde](../genetics/schilde.md) comparison pairs this base with [Kampfbasis Beta](kampfbasis-beta.md). Listed strength 1,000,000, full absorption threshold 500,000, absorption 60% and recharge 25/s. No separate construction card follows from the pairing.[^Q2289][^Q5179]
+The [SchildeSchildeSchilde](../genetics/schilde.md) comparison pairs this base with [Kampfbasis Beta](kampfbasis-beta.md). The shield table gives it the same limits and recharge as Beta. No separate construction card follows from the pairing.[^Q2289][^Q5179]
 
 **Context** · [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 

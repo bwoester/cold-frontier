@@ -17,7 +17,7 @@ sources:
 ---
 # Genetik V2
 
-Adds ten [Genetikpunkte](../resources/genetikpunkte.md). See the later shield and shipyard options.[^Q0234][^Q1045][^Q4123][^Q5179]
+Adds ten [Genetikpunkte](../resources/genetikpunkte.md) to the grants from [Human Gnome Projekt](human-gnome-projekt.md) and [Genetik](genetik.md). See the later [shield and shipyard options](../analyses/genetic-unlocks.md#chains-crossing-into-genetik-v2).[^Q0234][^Q1045][^Q4123][^Q5179]
 
 **Context** · [Genetik prices, combinations and changes](../mechanics/genetics.md)
 

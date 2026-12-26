@@ -79,6 +79,7 @@ open.[^Q2430][^Q2535][^Q4025][^Q4283][^Q5107]
 **Referenced by**
 
 - [extraterrestrischer Bergbau](../research/extraterrestrischer-bergbau.md)
+- [Mond](../features/mond.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
 <!-- /icewars:links -->

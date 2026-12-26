@@ -11,9 +11,7 @@ sources:
 ---
 # SchildeSchildeSchilde
 
-Four points under [Genetik V2](../research/genetik-v2.md) equip **new** bases with shields. Nebulae disable them. Hits use [Chemie](../resources/chemische-elemente.md) and [Energie](../resources/energie.md). The table gives no values for artifact bases.[^Q2289][^Q5179]
-
-**Context** · [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
+Four points under [Genetik V2](../research/genetik-v2.md) equip **new** bases with shields. Compare the [absorption thresholds](../analyses/genetic-unlocks.md#which-shield). Nebulae disable them. Hits use [Chemie](../resources/chemische-elemente.md) and [Energie](../resources/energie.md). The table gives no values for artifact bases.[^Q2289][^Q5179]
 
 <!-- icewars:links -->
 

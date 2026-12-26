@@ -393,6 +393,7 @@ for research or shipyard worlds. Neither requires that use.
 - [Ein Loch](../buildings/ein-loch.md)
 - [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [Eiscrusher der Sirius Corp, Typ Glace la mine](../buildings/glace.md)
+- [Eisen](../resources/eisen.md)
 - [extraterrestrischer Bergbau](../research/extraterrestrischer-bergbau.md)
 - [Gold](../features/gold.md)
 - [Goldmine](../buildings/goldmine.md)
@@ -412,6 +413,7 @@ for research or shipyard worlds. Neither requires that use.
 - [VV4A research](../research/vv4a.md)
 - [VV4A-Walzwerk](../buildings/walzwerk.md)
 - [What counted as a resource in IceWars?](resource-quantities.md)
+- [Zufriedenheit, Streik and Aufstände](../mechanics/strikes.md)
 
 <!-- /icewars:links -->
 

@@ -16,7 +16,7 @@ sources:
 
 At the listed setting 240 [Eis](../resources/eis.md) and 240 [Energie](../resources/energie.md) supply 120 [Wasser](../resources/wasser.md)/h. Both article layouts confirm the ingredients alone.[^Q3882][^Q4003][^Q4112]
 
-**Context** · [Umwandlung from input to output](../mechanics/conversion.md)
+For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
 <!-- icewars:links -->
 

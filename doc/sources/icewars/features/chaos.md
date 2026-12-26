@@ -41,7 +41,9 @@ time from 1.0 to 1.2. Compare time as well as density with an ordinary
 
 - [Galaxy access and the hazards of travel](../mechanics/site-changes.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
+- [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
+- [Steinklumpen](../planet-types/steinklumpen.md)
 - [Unbekannte Flotten and blocked transports](../mechanics/blockades.md)
 
 <!-- /icewars:links -->

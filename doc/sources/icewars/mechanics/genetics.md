@@ -97,7 +97,7 @@ sources:
 
 **Can I afford the next option?** The player spends *[Genetikpunkte](../resources/genetikpunkte.md)*
 in *Herrscherinfo*. Research grants a finite budget that can be saved.
-*[Human Gnome Projekt](../research/human-gnome-projekt.md)* gives 5, *Genetik* another 10 and *[Genetik V2](../research/genetik-v2.md)*
+*[Human Gnome Projekt](../research/human-gnome-projekt.md)* gives 5, [Genetik](../research/genetik.md) another 10 and *[Genetik V2](../research/genetik-v2.md)*
 another 10. That makes 25 across these grants before penalties or
 spending. The guide's estimates of days to weeks and later weeks to
 months between grants depend on research progress. They are separate
@@ -227,6 +227,7 @@ evidence of developer intent.[^Q5226][^Q4794][^Q4799][^Q4868][^Q5179]
 - [Ich bau gerne Schiffe](../genetics/ich-bau-gerne-schiffe.md)
 - [Ich steh auf billig](../genetics/ich-steh-auf-billig.md)
 - [Jetzt neu, Jetzt BILLIG, Schiffe!!](../genetics/jetzt-neu-jetzt-billig-schiffe.md)
+- [Kleine Chemiefabrik](../buildings/kleine-chemiefabrik.md)
 - [Meister der Umwandlung](../genetics/meister-der-umwandlung.md)
 - [Meister des Buddelns](../genetics/meister-des-buddelns.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)

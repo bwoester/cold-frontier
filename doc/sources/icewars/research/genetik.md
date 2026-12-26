@@ -17,7 +17,7 @@ sources:
 ---
 # Genetik research
 
-The next grant adds ten [Genetikpunkte](../resources/genetikpunkte.md). The waiting estimates describe research progress, separate from the change timer.[^Q0234][^Q1045][^Q4123][^Q5179]
+After the [Human Gnome Projekt](human-gnome-projekt.md) grant, the next award adds ten [Genetikpunkte](../resources/genetikpunkte.md). The waiting estimates describe research progress, separate from the change timer.[^Q0234][^Q1045][^Q4123][^Q5179]
 
 **Context** · [Genetik prices, combinations and changes](../mechanics/genetics.md)
 
@@ -28,6 +28,8 @@ The next grant adds ten [Genetikpunkte](../resources/genetikpunkte.md). The wait
 **Referenced by**
 
 - [Dont jump around und ich bin platt](../genetics/kombi.md)
+- [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Genetik V2](genetik-v2.md)
 - [Schifflebauen (mist mir gehen die Namen aus)](../genetics/schifflebauen-mist-mir-gehen-die-namen-aus.md)
 - [Schifflebauen Quick and Dirty](../genetics/dirty.md)
 - [Schifflebauen The Next Gen](../genetics/schifflebauen-the-next-gen.md)

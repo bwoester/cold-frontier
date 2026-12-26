@@ -218,6 +218,7 @@ automatic. Compare the [last-slot probes](storage.md).
 - [Ureinwohner](../features/ureinwohner.md)
 - [VV4A as a material](../resources/vv4a.md)
 - [VV4A-Walzwerk](../buildings/walzwerk.md)
+- [Wasser](../resources/wasser.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [Wasserwerk](../buildings/wasserwerk.md)
 - [What arrived with a colony ship?](../analyses/colony-ships.md)

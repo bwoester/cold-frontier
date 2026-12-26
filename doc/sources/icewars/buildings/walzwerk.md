@@ -27,7 +27,9 @@ The smaller rolling mill requires a [Stahlwerk](../mechanics/steelworks.md) and 
 
 VV4A Walzwerk also labels the class. The hyphenated article gives 40 Stahl and 20 Energie for 20 VV4A per hour. This matches the small row. Q3191 lacks a revision and the two layouts of 10310 agree.[^Q2538][^Q3191][^Q3348][^Q3365]
 
-**Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md) · [Umwandlung from input to output](../mechanics/conversion.md)
+For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
+
+**Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
 <!-- icewars:links -->
 
@@ -37,6 +39,8 @@ VV4A Walzwerk also labels the class. The hyphenated article gives 40 Stahl and 2
 
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
+- [VV4A as a material](../resources/vv4a.md)
+- [VV4A research](../research/vv4a.md)
 
 <!-- /icewars:links -->
 

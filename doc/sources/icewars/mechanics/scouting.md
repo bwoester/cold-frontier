@@ -133,7 +133,7 @@ modes need not all apply to every vessel. A ship scan can end
 
 The **safe counts** on the linked pages are the undefended minima reported in that edit.
 The other figures come from the individual later small-yard sheets.
-The consumption pair is listed consumption, [Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md).
+The consumption figures are given as, [Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md).
 A dash preserves the source notation.[^Q5020][^Q4985][^Q4945][^Q4414][^Q5106]
 
 Compare the safe counts and the ship cards · [Scout](../ships/scout.md) · [Sonde X11](../ships/sonde-x11.md) · [Terminus Sonde](../ships/terminus-sonde.md) · [Sonde X13](../ships/sonde-x13.md).

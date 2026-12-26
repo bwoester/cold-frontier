@@ -18,9 +18,9 @@ sources:
 
 **Production lists.** The same ice and water quantities require **20 Energie**. The second table includes conversion costs. Actual input depends on the setting. The higher bill occurs on both sides of the February 2008 building edits. Neither reading can be assigned to a single round from that sequence.[^Q2508][^Q3882]
 
-Compare [Wasserwerk](wasserwerk.md) and test both readings in the [cold start](../scenarios/cold-start.md).
+For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
-**Context** · [Umwandlung from input to output](../mechanics/conversion.md)
+Compare [Wasserwerk](wasserwerk.md) and test both readings in the [cold start](../scenarios/cold-start.md).
 
 <!-- icewars:links -->
 

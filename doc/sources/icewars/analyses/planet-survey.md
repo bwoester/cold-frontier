@@ -242,18 +242,8 @@ removes the growth penalty above 1 G. See [Genetik](genetic-unlocks.md).[^Q5179]
 
 ## What the numbers mean
 
-- **Reference world.** *Kolonieinfo* assigns the initial Steinklumpen
-  a moon, gravity 1, Lebensbedingungen 100%, iron and chemicals 100%,
-  ice 30% and building and ship cost and duration factors of 1.0.
-  It expects the basic and construction data of later sites to be
-  known from a scan. These starting values are no guarantee for a
-  newly acquired world.[^Q2936][^Q3315][^Q4278][^Q4961][^Q5246]
-- **Bounds.** For a normal Steinklumpen **without Besonderheiten or
-  Nebel in a normal galaxy**, the rare maxima are 143% iron, 143%
-  chemicals, 39% ice and 165% living conditions. Joint attainability
-  is unspecified. The authors explicitly contrast values above 200%
-  in chaos galaxies. Even the starter's moon matters to the scope
-  of the comparison.[^Q3733][^Q4233][^Q5246]
+- **Reference world.** Compare an initial Steinklumpen with the basic and construction data of a later scan. The starting values in *Kolonieinfo* are no guarantee for a newly acquired world.[^Q2936][^Q3315][^Q4278][^Q4961][^Q5246]
+- **Bounds.** Apply the rare maxima only to an ordinary Steinklumpen without features or nebulae in a normal galaxy. Joint attainability is unspecified. Compare values above 200% in [Chaosgalaxie](../features/chaos.md). Even the starter’s moon matters to the scope of the comparison.[^Q3733][^Q4233][^Q5246]
 - **Output.** Type and variation affect densities. The article gives
   1% more production per percentage point above the 100% iron or
   chemical reference. At 143% this suggests 43% extra against that

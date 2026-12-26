@@ -35,6 +35,8 @@ the building's introduction.[^Q2895][^Q3995][^Q2508][^Q4026][^Q3882]
 
 Ten hours to build. The list requires [Ein Berg](ein-berg.md) and the research beginning *Das Loch*. At 100% density without genetic or government modifiers it gives 200 [Eisen](../resources/eisen.md)/h. The expense dash leaves [Energie](../resources/energie.md) open. There is no staff figure here.[^Q3882][^Q4113]
 
+For changes in output, check [Meister des Buddelns](../genetics/meister-des-buddelns.md) and [Diktatur](../governments/diktatur.md). Their order of application is open.
+
 **Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
 <!-- icewars:links -->
@@ -44,6 +46,7 @@ Ten hours to build. The list requires [Ein Berg](ein-berg.md) and the research b
 **Referenced by**
 
 - [Ein Berg](ein-berg.md)
+- [Große Eisenmine](grosse-eisenmine.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
 <!-- /icewars:links -->

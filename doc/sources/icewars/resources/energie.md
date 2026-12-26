@@ -43,7 +43,7 @@ costs. Adding those a second time would overstate the bill.[^Q3333][^Q2894][^Q38
 For the difference between a negative rate and a power cut see
 [Energiemangel](../mechanics/shortages.md#what-still-works).
 
-**Freight.** Class and spaces per unit · 2 · 1. Initial storage limit on a new colony · 5,000. Solar panels and power plants support buildings, conversion and research. The price warning after panel ten gives no maximum.[^Q3333][^Q3250][^Q3251][^Q0013][^Q5252]
+**Freight.** Class and spaces per unit · 2 · 1. [Solar panels](../buildings/solarplatten.md) and [power plants](../mechanics/power-generation.md) support buildings, conversion and research. The price warning after panel ten gives no maximum.[^Q3333][^Q3250][^Q3251][^Q0013][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -85,6 +85,7 @@ For the difference between a negative rate and a power cut see
 - [From orbital delivery to the first fuelled departure](../scenarios/base-transfer.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Fusiontorpedowerfer (Sat)](../defences/fusiontorpedowerfer-sat.md)
+- [Gargoil](../ships/gargoil.md)
 - [Gasriesenwohndingens](../buildings/gasriesenwohndingens.md)
 - [Gausskanonensatellit](../defences/gausskanonensatellit.md)
 - [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
@@ -125,11 +126,13 @@ For the difference between a negative rate and a power cut see
 - [LaserSat](../defences/lasersat.md)
 - [Lunare Defensivstation](../buildings/lunare-defensivstation.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [MassdriverSat](../defences/massdriversat.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Mittleres Haus](../buildings/mittleres-haus.md)
 - [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Natürliche Quelle](../features/natuerliche-quelle.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)
 - [Orbitaler Forschungskomplex](../buildings/orbitaler-forschungskomplex.md)
@@ -138,6 +141,7 @@ For the difference between a negative rate and a power cut see
 - [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md)
 - [Pfadfindercamp](../buildings/pfadfindercamp.md)
 - [Planetare Verteidigungsstellung](../buildings/planetare-verteidigungsstellung.md)
+- [Planetarer Supercomputer](../buildings/planetary-supercomputer.md)
 - [PulslaserSat](../defences/pulslasersat.md)
 - [Quantencomputer](../buildings/quantencomputer.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
@@ -147,7 +151,6 @@ For the difference between a negative rate and a power cut see
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robominer V1](../ships/robominer-v1.md)
 - [Roboterminenkomplex](../buildings/roboterminenkomplex.md)
-- [Robotermining at a full Ressbasis](../mechanics/robot-mining.md)
 - [SchildeSchildeSchilde](../genetics/schilde.md)
 - [Schwarzes Loch](../features/schwarzes-loch.md)
 - [Scout](../ships/scout.md)

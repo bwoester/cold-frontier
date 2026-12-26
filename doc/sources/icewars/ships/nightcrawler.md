@@ -77,11 +77,11 @@ recommends escorts for larger ships. Flying alone is discouraged.
 Leaving the system without a carrier is explicitly ruled out. These
 are different constraints.[^Q3658][^Q3745][^Q4446]
 
-| Trial                                          | Prediction from the accounts                                                                                                              | What to check                                                                                                                       |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Local approach with just a Nightcrawler        | A wholly cloaked approach should be hidden until battle at the planet.[^Q2756][^Q2757][^Q3668]                                            | A warning before arrival on a direct flight would challenge that reading. No probability is given.                                  |
-| Another system with *Pflaumenmus*              | The carrier lists Nightcrawler among its loads. An ordinary carrier exposes the flight.[^Q4990][^Q3668][^Q1888]                           | A legal transport can still give warning. Check carrier and cargo separately.                                                       |
-| Cloaked *Mule* with an ordinary fighter aboard | Even a carried non-cloaking unit exposes the whole fleet. Manta's *Tarnlack* is a joke. Its card denies cloaking.[^Q1888][^Q3660][^Q3668] | An all-cloaking complement would remove this particular cause. Exact pair compatibility and detection range need separate evidence. |
+| Trial                                                   | Prediction from the accounts                                                                                                              | What to check                                                                                                                       |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Local approach with just a Nightcrawler                 | A wholly cloaked approach should be hidden until battle at the planet.[^Q2756][^Q2757][^Q3668]                                            | A warning before arrival on a direct flight would challenge that reading. No probability is given.                                  |
+| Another system with *[Pflaumenmus](pflaumenmus.md)*     | The carrier lists Nightcrawler among its loads. An ordinary carrier exposes the flight.[^Q4990][^Q3668][^Q1888]                           | A legal transport can still give warning. Check carrier and cargo separately.                                                       |
+| Cloaked [Mule](mule.md) with an ordinary fighter aboard | Even a carried non-cloaking unit exposes the whole fleet. Manta's *Tarnlack* is a joke. Its card denies cloaking.[^Q1888][^Q3660][^Q3668] | An all-cloaking complement would remove this particular cause. Exact pair compatibility and detection range need separate evidence. |
 
 The later Nightcrawler table shows Sol 500 and leaves Gal empty. The
 speed list gives 500 and 0 respectively. Neither supplies a numeric
@@ -101,12 +101,12 @@ towards ship 33. The later href actually ends in a vertical bar after
 33. Treat these as link evidence. The linked sheets were not recovered
 from those links.[^Q2756][^Q2762][^Q3661][^Q3722]
 
-| Per fighter          | Nightcrawler                                                                             | Manta control                                  |
-| -------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Eisen / Stahl / VV4A | 1,500 / 1,300 / 250                                                                      | 300 / 700 / 250                                |
-| Chemie / Energie     | 1,000 / 1,000                                                                            | 700 / 1,100                                    |
-| Time / population    | 1 h 12 min / 1                                                                           | 1 h 12 min / 1                                 |
-| Sources              | Earlier zeros for Eis, Wasser and Credits become dashes.[^Q2756][^Q2762][^Q3661][^Q3722] | Evo 4, explicit zeros in those fields.[^Q3660] |
+| Per fighter                                                                                    | Nightcrawler                                                                                                                                                         | Manta control                                  |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [Eisen](../resources/eisen.md) / [Stahl](../resources/stahl.md) / [VV4A](../resources/vv4a.md) | 1,500 / 1,300 / 250                                                                                                                                                  | 300 / 700 / 250                                |
+| [Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md)              | 1,000 / 1,000                                                                                                                                                        | 700 / 1,100                                    |
+| Time / population                                                                              | 1 h 12 min / 1                                                                                                                                                       | 1 h 12 min / 1                                 |
+| Sources                                                                                        | Earlier zeros for [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) become dashes.[^Q2756][^Q2762][^Q3661][^Q3722] | Evo 4, explicit zeros in those fields.[^Q3660] |
 
 **Calculation.** Both times give 72 minutes or 4,320 seconds. Relative
 to Manta the listed Nightcrawler needs 1,200 more Eisen, 600 more
@@ -119,14 +119,14 @@ for the node. Common provenance and a single rule date across cards,
 export and diagram remain unverified.[^Q2756][^Q3661][^Q3660]
 
 **Combat opinion.** The early writer rates combat poorly. The later
-one credits strong attack but weak armour, compares Sirius X300 and
+one credits strong attack but weak armour, compares [Sirius X300](sirius-x300.md) and
 still prefers Manta overall. Manta's writer stresses agility. Sirius
 X300's writer calls it the strongest fighter yet describes a carrier
 dependency even for movement. None of these comparisons gives a
 controlled duel result.[^Q2756][^Q2762][^Q3661][^Q3722][^Q3660][^Q3664]
 
 The February 2009 assessment attributes rare use to the more versatile
-*Crawler*, an Evo 7 destroyer described as fast, shielded and unable to
+*[Crawler](crawler.md)*, an Evo 7 destroyer described as fast, shielded and unable to
 bomb. That explanation is time-sensitive. *Tarnen* explicitly dates
 the **Crawler's** loss of cloaking to the Runde 9 restart. The
 Nightcrawler card was already written before that boundary even though

@@ -24,7 +24,7 @@ resources.[^Q1421][^Q3728]
 The spelling *Plumpsklo* leads to 11782. Two three-hour small mines
 take 6 h 18 min with a 10% time penalty on the second and six hours
 without it, leaving another queue place. The example excludes prices.
-Here the benefit ends at **Staatsform**. Delaying that research until
+Here the benefit ends at **[Staatsform](../research/staatsform.md)**. Delaying that research until
 after genetics unless active or covered by sitters is advice. Neither
 spelling establishes an influx of workers. Compare the [change of queue
 benefits](../analyses/construction-modifiers.md).[^Q5119]

@@ -16,7 +16,7 @@ sources:
 
 The third tier gives 160 [Stahl](../resources/stahl.md)/h before bonuses. At the listed ratio each unit requires two [Eisen](../resources/eisen.md) and one [Energie](../resources/energie.md).[^Q5252][^Q3882][^Q3996]
 
-**Context** · [Umwandlung from input to output](../mechanics/conversion.md)
+For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
 <!-- icewars:links -->
 
@@ -24,6 +24,7 @@ The third tier gives 160 [Stahl](../resources/stahl.md)/h before bonuses. At the
 
 **Referenced by**
 
+- [Stahl](../resources/stahl.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 
 <!-- /icewars:links -->

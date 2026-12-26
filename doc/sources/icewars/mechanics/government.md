@@ -192,7 +192,7 @@ sources:
 # Staatsform and the limits of specialisation
 
 **Research, then choose.** The FAQ puts the one-time decision under
-*Herrscherinfo* after research into *Staatsform*. The player can wait,
+*Herrscherinfo* after research into [Staatsform](../research/staatsform.md). The player can wait,
 delaying the benefits. The loss of a [construction camp](../analyses/construction-modifiers.md)
 on research in one account could therefore precede selection. The
 *Sitterberechtigungen* list lets a sitter start research with permission.
@@ -201,7 +201,7 @@ points.[^Q1030][^Q5119][^Q5109]
 
 ## What did the account gain?
 
-Compare the advantages in revision 11884 with the **extra choices** in the later variable genetics table. Those choices still cost points. There is no combined character sheet here.[^Q4126][^Q4804][^Q5179]
+Compare the advantages in revision 11884 with the **extra choices** in the later [variable genetics table](genetics.md). Those choices still cost points. There is no combined character sheet here.[^Q4126][^Q4804][^Q5179]
 
 [Demokratie](../governments/demokratie.md) · [Diktatur](../governments/diktatur.md) · [Kommunismus](../governments/kommunismus.md) · [Monarchie](../governments/monarchie.md)
 

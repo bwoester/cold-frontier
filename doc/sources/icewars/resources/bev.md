@@ -23,7 +23,7 @@ sources:
 ---
 # Bevölkerung
 
-Residents can grow into housing or travel in passenger space. Compare an employed miner who still needs a bed with a crew member who frees one.[^Q0013][^Q1046][^Q1071][^Q1197][^Q3371][^Q5067]
+Residents can grow into [housing](../mechanics/population.md) or travel in passenger space. Compare an employed miner who still needs a bed with a crew member who frees one.[^Q0013][^Q1046][^Q1071][^Q1197][^Q3371][^Q5067]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -59,6 +59,7 @@ Residents can grow into housing or travel in passenger space. Compare an employe
 - [Kolpor](../ships/kolpor.md)
 - [Lunare Defensivstation](../buildings/lunare-defensivstation.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [Quantencomputer](../buildings/quantencomputer.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Robominer V1](../ships/robominer-v1.md)

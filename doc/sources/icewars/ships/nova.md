@@ -46,6 +46,7 @@ The bomber comparison names a small yard. A Gal speed of zero in the list does n
 
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Gargoil](gargoil.md)
+- [Manta and the limits of a fighter comparison](manta.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- /icewars:links -->

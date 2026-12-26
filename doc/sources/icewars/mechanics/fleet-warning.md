@@ -176,7 +176,7 @@ nor the repeated wording establishes the rules of Runde XII.[^Q1999][^Q3153][^Q3
 
 ## How many hours?
 
-Compare the added Flottenscanner row with the earlier observation table. A range extension need not change the building limit.
+Compare the added Flottenscanner row with the earlier observation table. A range extension from an [artifact](artifacts.md) need not change the building limit.
 
 *Nebel* affect all planets in the system. The overview says at least a
 halving except in red. The separate pages and the compilation reached

@@ -46,6 +46,7 @@ The 450 Sol / 3,500 Gal row reverses the relative speed advantage against [Lionh
 
 **Referenced by**
 
+- [Manta and the limits of a fighter comparison](manta.md)
 - [Victim](victim.md)
 
 <!-- /icewars:links -->

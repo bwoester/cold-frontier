@@ -31,6 +31,7 @@ sources:
 
 - [Flight time, fuel and the last chance to turn back](../mechanics/flight.md)
 - [Gargoil](gargoil.md)
+- [Manta and the limits of a fighter comparison](manta.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- /icewars:links -->

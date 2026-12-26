@@ -20,7 +20,7 @@ sources:
 ---
 # chemische Elemente
 
-**Freight.** Class and spaces per unit · 1 · 3. Initial storage limit on a new colony · 5,000. Factories, complexes and remote extraction supply construction, upkeep and fleet movement. [Gas giants](../planet-types/gasgigant.md) are favoured sites.[^Q3333][^Q3250][^Q3251][^Q0969][^Q5252]
+**Freight.** Class and spaces per unit · 1 · 3. Initial storage limit on a new colony · 5,000. [Factories](../buildings/kleine-chemiefabrik.md), [complexes](../buildings/kleiner-chemischer-fabrikkomplex.md) and [remote extraction](../mechanics/robot-mining.md) supply construction, upkeep and fleet movement. [Gas giants](../planet-types/gasgigant.md) are favoured sites.[^Q3333][^Q3250][^Q3251][^Q0969][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -59,12 +59,14 @@ sources:
 - [From orbital delivery to the first fuelled departure](../scenarios/base-transfer.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Fusiontorpedowerfer (Sat)](../defences/fusiontorpedowerfer-sat.md)
+- [Gargoil](../ships/gargoil.md)
 - [Gasgigant](../planet-types/gasgigant.md)
 - [Gausskanonensatellit](../defences/gausskanonensatellit.md)
 - [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
 - [Gorgol 9](../ships/gorgol-9.md)
 - [Große Chemiefabrik](../buildings/grosse-chemiefabrik.md)
+- [Große Eisenmine](../buildings/grosse-eisenmine.md)
 - [Großes Forschungslabor](../buildings/grosses-forschungslabor.md)
 - [Hitman](../ships/hitman.md)
 - [Hunter](../ships/hunter.md)
@@ -89,11 +91,13 @@ sources:
 - [LaserSat](../defences/lasersat.md)
 - [Lunare Defensivstation](../buildings/lunare-defensivstation.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [MassdriverSat](../defences/massdriversat.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Meister des Buddelns](../genetics/meister-des-buddelns.md)
 - [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Nepomuk](../ships/nepomuk.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Nova](../ships/nova.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)
@@ -115,7 +119,6 @@ sources:
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robominer V1](../ships/robominer-v1.md)
 - [Roboterminenkomplex](../buildings/roboterminenkomplex.md)
-- [Robotermining at a full Ressbasis](../mechanics/robot-mining.md)
 - [SchildeSchildeSchilde](../genetics/schilde.md)
 - [Scout](../ships/scout.md)
 - [SD01 Gatling](../defences/sd01.md)
@@ -136,6 +139,7 @@ sources:
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Startseite and the limits of a warning](../mechanics/colony-overview.md)
 - [Stationieren, defence and getting home](../mechanics/stationing.md)
+- [Steinklumpen](../planet-types/steinklumpen.md)
 - [Stopfentenwerfer](../defences/stopfentenwerfer.md)
 - [Stormbringer](../ships/stormbringer.md)
 - [Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung](../buildings/simp.md)

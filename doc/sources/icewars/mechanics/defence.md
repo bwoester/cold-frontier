@@ -343,7 +343,7 @@ satellites after a loss of places open.[^Q3885][^Q3932]
 as surviving destruction of those positions. Early advice mentions
 roughly 20 [SD01](../defences/sd01.md), the *Gatlings* page 20–30, the detailed accounts
 20–50 against casual probing. SD01 consumes 5 Chemie per hour and
-is credited with one [X11](../ships/sonde-x11.md), SD02 with 2.5. The Gatling corvette is
+is credited with one [X11](../ships/sonde-x11.md), SD02 with 2.5. The [Gatling corvette](../ships/gatling.md) is
 distinct. These are counts or recommendations for probes, with no
 direct protection of stock. See [scan arithmetic](scouting.md).
 The short final orbital section alone would miss this qualification.[^Q0156][^Q0210][^Q0591][^Q1188][^Q2701][^Q3885][^Q3932][^Q4163][^Q2161][^Q2700][^Q3991][^Q4438][^Q4422][^Q4467]

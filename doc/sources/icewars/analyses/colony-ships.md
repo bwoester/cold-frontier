@@ -195,6 +195,7 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
 - [Bevölkerung, housing and crews](../mechanics/population.md)
 - [INS-03A](../ships/ins-03a.md)
 - [KISS-01](../ships/kiss-01.md)
+- [Koloniezentrale](../buildings/koloniezentrale.md)
 - [Kolonisation from dispatch to resettlement](../mechanics/colonisation.md)
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)

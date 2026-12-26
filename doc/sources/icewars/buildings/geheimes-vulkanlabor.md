@@ -28,9 +28,11 @@ sources:
 
 **Later base row.** +300 [Forschungspunkte](../resources/fp.md), 8 hours before cost steps. Hourly expense ([Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md)) · 250 / 1,300.
 
-Listed gate · [Müllentsorgung in einem Vulkan](../research/muellentsorgung-in-einem-vulkan.md). The FAQ separately calls for a local [iron](../resources/eisen.md) mine and steelworks. Read FP separately from FP divided by building time.[^Q3470][^Q4352][^Q4540][^Q5143][^Q5193]
+Listed gate · [Müllentsorgung in einem Vulkan](../research/muellentsorgung-in-einem-vulkan.md). The FAQ separately calls for a local [iron mine and steelworks](../mechanics/steelworks.md). Read FP separately from FP divided by building time.[^Q3470][^Q4352][^Q4540][^Q5143][^Q5193]
 
 The individual account jokes about secrecy. Staffing and any site restriction remain open.[^Q2952][^Q4382]
+
+Check [Demokratie](../governments/demokratie.md) before applying unmodified costs.
 
 **Context** · [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 

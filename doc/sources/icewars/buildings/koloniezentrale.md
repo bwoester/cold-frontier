@@ -38,7 +38,7 @@ sources:
 ---
 # Koloniezentrale
 
-A new colony’s centre contributes [iron](../resources/eisen.md), power and [steel](../resources/stahl.md) conversion. The starting pair for [ice](../resources/eis.md) and [water](../resources/wasser.md) depends on the colony ship.[^Q0057][^Q3333][^Q1331]
+A new colony’s centre contributes [iron](../resources/eisen.md), power and [steel](../resources/stahl.md) conversion. The starting pair for [ice](../resources/eis.md) and [water](../resources/wasser.md) depends on the [colony ship](../analyses/colony-ships.md).[^Q0057][^Q3333][^Q1331]
 
 [Natürliche Quelle](../features/natuerliche-quelle.md) and [Ureinwohner](../features/ureinwohner.md) can display water before the centre is complete. Display alone does not establish a credit.[^Q4449][^Q4455][^Q4971]
 

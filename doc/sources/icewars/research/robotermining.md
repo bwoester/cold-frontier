@@ -20,6 +20,7 @@ The guide puts the research at Evo 3. It unlocks the [Robominerzentrale](../buil
 
 - [Robominer V1](../ships/robominer-v1.md)
 - [Roboterminenkomplex](../buildings/roboterminenkomplex.md)
+- [Robotermining at a full Ressbasis](../mechanics/robot-mining.md)
 
 <!-- /icewars:links -->
 

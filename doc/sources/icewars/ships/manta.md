@@ -120,17 +120,17 @@ at a suitable yard. The Manta card identifies a *kleine Werft*.[^Q5227][^Q5205][
 ## What was the premium over Shark?
 
 Compare one paid hull of each type, before any site or player modifiers.
-For an earlier Shark the card supplies explicit zeroes for Eis, Wasser
-and Credits, as do the Manta cards. The later Shark uses dashes there.
+For an earlier Shark the card supplies explicit zeroes for [Eis](../resources/eis.md), [Wasser](../resources/wasser.md)
+and [Credits](../resources/credits.md), as do the Manta cards. The later Shark uses dashes there.
 The [XML fighter rows](../../icewars-ships.md#fighters-6) agree on the
 positive inputs, personnel and times (3,600 and 4,320 seconds).[^Q1747][^Q2969][^Q1767][^Q2736][^Q3660][^Q3701]
 
-| Per hull             | Shark           | Manta           | Calculated increase |
-| -------------------- | --------------- | --------------- | ------------------- |
-| Eisen / Stahl / VV4A | 150 / 500 / 150 | 300 / 700 / 250 | 150 / 200 / 100     |
-| Chemie / Energie     | 550 / 800       | 700 / 1,100     | 150 / 300           |
-| Bevölkerung          | 1               | 1               | 0                   |
-| Duration             | 60 min          | 72 min          | 12 min (20%)        |
+| Per hull                                                                                       | Shark           | Manta           | Calculated increase |
+| ---------------------------------------------------------------------------------------------- | --------------- | --------------- | ------------------- |
+| [Eisen](../resources/eisen.md) / [Stahl](../resources/stahl.md) / [VV4A](../resources/vv4a.md) | 150 / 500 / 150 | 300 / 700 / 250 | 150 / 200 / 100     |
+| [Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md)              | 550 / 800       | 700 / 1,100     | 150 / 300           |
+| [Bevölkerung](../resources/bev.md)                                                             | 1               | 1               | 0                   |
+| Duration                                                                                       | 60 min          | 72 min          | 12 min (20%)        |
 
 Check the successive Shark accounts before interpreting the premium as a combat advantage.
 
@@ -138,7 +138,7 @@ Check the successive Shark accounts before interpreting the premium as a combat 
 
 The speed list has Manta at Sol 600 and Gal 0. *Jäger* says a fighter
 needs a carrier to leave its system and recommends escort duty.
-*Pflaumenmus* explicitly lists Manta among its loads and gives room for
+*[Pflaumenmus](pflaumenmus.md)* explicitly lists Manta among its loads and gives room for
 40 fighters or bombers. A zero in this list cannot supply a trip cost,
 nor does an escort recommendation forbid dispatch alone. The visible
 Manta is also the author's preferred comparison against the stealthy
@@ -146,23 +146,18 @@ Nightcrawler. No controlled duel survives here.[^Q3422][^Q3658][^Q4990][^Q3661]
 
 ### Three different challenges to superiority
 
-- Hunter is recommended against small targets including Manta.
-- Sirius X300 raises a separate question about propulsion and access to a carrier.
-- Downbringer shows why card statistics alone are insufficient evidence of play.
+- [Hunter](hunter.md) is recommended against small targets including Manta.
+- [Sirius X300](sirius-x300.md) raises a separate question about propulsion and access to a carrier.
+- [Downbringer](downbringer.md) shows why card statistics alone are insufficient evidence of play.
 
-**The bigger carrier is a poor shortcut.** The two April 2008 *Gargoil*
-layouts list Nova, Sirius X300 and even Downbringer, restricting carriage
+**The bigger carrier is a poor shortcut.** The two April 2008 *[Gargoil](gargoil.md)*
+layouts list [Nova](nova.md), Sirius X300 and even Downbringer, restricting carriage
 to Evo 7 high-end ships. Nova also names Gargoil alone. This list challenges
 both the inference that any fighter fits and the inference that a listed
 passenger must be obtainable. Its 300 ships and 300 probes do not establish
 a single interchangeable pool. The Manta is absent.[^Q3711][^Q4928][^Q4972][^Q3759]
 
-Revision 10632 puts the carrier itself at Evo 7 in a Dreadnought yard,
-able to leave the galaxy. It lists Sol 200, Gal 5,000 and consumption
-of 50 Chemie and 350 Energie. The two-day build requires 450 people,
-55,000 Eisen, 75,000 Stahl, 27,500 VV4A, 45,000 Chemie, 50,000 Energie
-and 2,000 Credits. Only Q3711 of these two links appends a bar to 57.
-The XML agrees on positive costs and 172,800 seconds.[^Q3711][^Q4928]
+Compare the carrier’s own build requirements with the evolution of its possible passengers.
 
 <!-- icewars:links -->
 
@@ -171,6 +166,7 @@ The XML agrees on positive costs and 172,800 seconds.[^Q3711][^Q4928]
 **Referenced by**
 
 - [Downbringer](downbringer.md)
+- [Gargoil](gargoil.md)
 - [Hunter](hunter.md)
 - [Nightcrawler and a cloaked approach](nightcrawler.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)

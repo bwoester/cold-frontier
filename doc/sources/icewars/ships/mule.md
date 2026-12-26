@@ -30,6 +30,7 @@ Evo 5, large yard, shielded carrier. Sol 350, Gal 4,000. Room for 80 fighters or
 
 **Referenced by**
 
+- [Nightcrawler and a cloaked approach](nightcrawler.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- /icewars:links -->

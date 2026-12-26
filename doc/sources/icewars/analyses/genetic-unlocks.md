@@ -154,8 +154,8 @@ and the taper after 72 idle hours are traced in [Baufreiminuten](../mechanics/co
 
 - **With Der Lehrling von Ikea (Q5179 Z66–92).** Open uses for existing local time with [Stroand](../genetics/baugruppe-stroand.md), [Loook](../genetics/baugruppe-loook.md), [Resorasch](../genetics/baugruppe-resorasch.md), [Guck](../genetics/baugruppe-guck.md), [Loager](../genetics/baugruppe-loager.md), [Bedfor](../genetics/baugruppe-bedfor.md), [Skon](../genetics/baugruppe-skon.md) and [Bumms](../genetics/baugruppe-bumms.md). [Einführung von Montageanleitungen](../genetics/anleitungen.md) affects the idle clock.[^Q5179]
 - **With Meister des Ikea (Q5179 Z93–104).** [IKEA Club Card](../genetics/ikea-club-card.md) → [IKEA Master Club Card](../genetics/ikea-master-club-card.md) → [IKEA Platin Goldkettchen Club Card](../genetics/ikea-platin-goldkettchen-club-card.md). The endpoints imply increases of 5, 5 and 10 percentage points. Both the cards and the taper upgrade warn of losing accrual on idle planets on activation.[^Q5179]
-- **Construction.** [Ich will noch mehr Zeit](../genetics/mehr.md) and [Und noch viel mehr Zeit](../genetics/noch-mehr.md) follow the first queue increase. See the disputed waiver prerequisite. [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes an [orbital solar](../buildings/kraftwerk-solar-orbital.md) limit instead.[^Q1045][^Q2289][^Q5179]
-- **Other choices.** Compare the change interval under [Änderfix](../genetics/aenderfix.md) with the centre discount and additional level under [Artefakte sind mein Leben](../genetics/artefakte.md).[^Q3343][^Q5179]
+- **Construction.** [Ich will noch mehr Zeit](../genetics/mehr.md) and [Und noch viel mehr Zeit](../genetics/noch-mehr.md) follow the first queue increase. See [the disputed waiver prerequisite](construction-modifiers.md). [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes an [orbital solar](../buildings/kraftwerk-solar-orbital.md) limit instead.[^Q1045][^Q2289][^Q5179]
+- **Other choices.** Compare the [change interval](../mechanics/genetics.md#what-survives-a-change) under [Änderfix](../genetics/aenderfix.md) with the [centre discount](../mechanics/artifacts.md) and additional level under [Artefakte sind mein Leben](../genetics/artefakte.md).[^Q3343][^Q5179]
 
 ## Chains crossing into Genetik V2
 
@@ -164,7 +164,7 @@ and the taper after 72 idle hours are traced in [Baufreiminuten](../mechanics/co
 with the extended windows. Neither forced evacuation nor a change to
 gravity itself is described.[^Q0091][^Q0691][^Q1045][^Q2544][^Q3256][^Q2611][^Q5179]
 
-**Ship queue (Q5179 Z114–124 and Z156–173).** Read each row after the previous ones. The sources give
+**Ship queue (Q5179 Z114–124 and Z156–173).** Read the linked options in sequence. The sources give
 increments but no observed final sum. *[Schifflebauen Quick and Dirty](../genetics/dirty.md)*
 (4, Genetik) reduces the queue penalty by 75%. This alone leaves one
 quarter of the penalty. Compare [queue admission and actual time](../scenarios/ship-queue.md#what-changed-with-genetik).
@@ -173,7 +173,7 @@ before the +2 account.[^Q0691][^Q1951][^Q2289][^Q5179]
 
 [The Next Gen](../genetics/schifflebauen-the-next-gen.md) → [V2](../genetics/schifflebauen-v2.md) → [(mist mir gehen die Namen aus)](../genetics/schifflebauen-mist-mir-gehen-die-namen-aus.md) → [V43](../genetics/schifflebauen-v43.md) → [V44](../genetics/schifflebauen-v44.md) → [V45](../genetics/schifflebauen-v45.md)
 
-**V2 limits (Q5179 Z174–181).** Compare [Meister der kleinen Werften](../genetics/meister-der-kleinen-werften.md), [Meister der mittleren Werften](../genetics/meister-der-mittleren-werften.md) and [Meister der großen Werften](../genetics/meister-der-grossen-werften.md). No combined cap with the complex is shown. [Ich will Spaß und geb Gas](../genetics/spass.md) changes satisfaction building limits. None of these entries says the buildings arrive already built.[^Q5179]
+**V2 limits (Q5179 Z174–181).** Compare [Meister der kleinen Werften](../genetics/meister-der-kleinen-werften.md), [Meister der mittleren Werften](../genetics/meister-der-mittleren-werften.md) and [Meister der großen Werften](../genetics/meister-der-grossen-werften.md). No combined cap with the complex is shown. [Ich will Spaß und geb Gas](../genetics/spass.md) changes [satisfaction building limits](../mechanics/strikes.md). None of these entries says the buildings arrive already built.[^Q5179]
 
 ## Which shield?
 
@@ -233,6 +233,7 @@ Check the retired [Duck and Cover](../genetics/duck.md) option separately from c
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Genetik V2](../research/genetik-v2.md)
 - [HardSchilds](../genetics/hardschilds.md)
 - [Hauptquartier](../buildings/hauptquartier.md)
 - [Ich bin Platt V2.0](../genetics/platt.md)

@@ -18,9 +18,9 @@ sources:
 
 **Production lists.** The same ice and water quantities require **80 Energie**. Revision 11338 includes conversion costs and assumes no genetic or government adjustment. Higher bills appear both before and after the February 2008 building edits. The lower figure cannot simply be treated as a later replacement.[^Q2508][^Q3882]
 
-Compare [Tauchsieder MkIV](tauchsieder-mkiv.md) and test both readings in the [cold start](../scenarios/cold-start.md).
+For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
-**Context** · [Umwandlung from input to output](../mechanics/conversion.md)
+Compare [Tauchsieder MkIV](tauchsieder-mkiv.md) and test both readings in the [cold start](../scenarios/cold-start.md).
 
 <!-- icewars:links -->
 

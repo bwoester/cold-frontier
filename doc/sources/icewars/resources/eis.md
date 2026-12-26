@@ -20,7 +20,7 @@ sources:
 ---
 # Eis
 
-**Freight.** Class and spaces per unit · 2 · 2. Initial storage limit on a new colony · 5,000. Extraction supplies some construction and ships as well as [water](wasser.md) production. The limiting percentage measures the deposit.[^Q3333][^Q3250][^Q3251][^Q0013][^Q5252]
+**Freight.** Class and spaces per unit · 2 · 2. Initial storage limit on a new colony · 5,000. [Extraction](../mechanics/ice-extraction.md) supplies some construction and ships as well as [water](wasser.md) production. The limiting percentage measures the deposit.[^Q3333][^Q3250][^Q3251][^Q0013][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -71,10 +71,12 @@ sources:
 - [Kontrollzentrum mit Startrampe](../buildings/kontrollzentrum-mit-startrampe.md)
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Meister des Buddelns](../genetics/meister-des-buddelns.md)
 - [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Natürliche Quelle](../features/natuerliche-quelle.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Pflaumenmus](../ships/pflaumenmus.md)
 - [Pushen, late entry and Raumstation deliveries](../scenarios/research-support.md)
 - [Quantencomputer](../buildings/quantencomputer.md)
@@ -84,13 +86,13 @@ sources:
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robominer V1](../ships/robominer-v1.md)
 - [Roboterminenkomplex](../buildings/roboterminenkomplex.md)
-- [Robotermining at a full Ressbasis](../mechanics/robot-mining.md)
 - [Schiffsbauschleife and the last ship in a batch](../scenarios/ship-queue.md)
 - [Seepferdchen](../ships/seepferdchen.md)
 - [Shark](../ships/shark.md)
 - [Sheep](../ships/sheep.md)
 - [Sonde X13](../ships/sonde-x13.md)
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)
+- [Steinklumpen](../planet-types/steinklumpen.md)
 - [Systrans](../ships/systrans.md)
 - [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
 - [Techteams](../buildings/techteams.md)

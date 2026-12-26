@@ -23,7 +23,7 @@ sources:
 ---
 # Zufriedenheit
 
-Local level capped at 100. [Water](wasser.md) and taxes affect it. Growth and strikes depend on it. The summary and the tax accounts disagree about which people to count.[^Q0237][^Q5252][^Q5253][^Q5067][^Q3114][^Q4105]
+Local level capped at 100. [Water](wasser.md) and taxes affect it. Growth and [strikes](../mechanics/strikes.md) depend on it. The summary and the tax accounts disagree about which people to count.[^Q0237][^Q5252][^Q5253][^Q5067][^Q3114][^Q4105]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 

@@ -19,6 +19,7 @@ The prototype at Evo 3 enables construction of the [Robominer V1](../ships/robom
 **Referenced by**
 
 - [Robominer V1](../ships/robominer-v1.md)
+- [Robotermining at a full Ressbasis](../mechanics/robot-mining.md)
 
 <!-- /icewars:links -->
 

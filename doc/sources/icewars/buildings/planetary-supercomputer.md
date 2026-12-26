@@ -35,9 +35,9 @@ the story, then puts its most prominent number inside the punchline.
 
 ## What the sources support
 
-The article identifies *Internet* as required research and *Universität*
+The article identifies [Internet](../research/internet.md) as required research and [Universität](universitaet.md)
 as the required building. It associates 500 people with simultaneous use
-and gives an energy expense of 200 per hour. It emphasizes a **13% research
+and gives an [energy](../resources/energie.md) expense of 200 per hour. It emphasizes a **13% research
 bonus** in bold. These statements occur in all three readings, including all three layouts of 10240.[^Q1412][^Q1934][^Q3288][^Q3947][^Q4287]
 
 The research-building overview treats the computer as a *Spezialgebäude*

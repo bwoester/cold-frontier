@@ -123,11 +123,7 @@ Compare Victim’s stated research prerequisite with the recommendation to skip 
 The separate [research reconstruction](../../icewars-ship-research.md)
 also places Vendeta on Victim's B4 path along with shield and tracking
 research. A shared version with the wiki remains unverified. Vendeta
-itself succeeds [Slayer](../ships/slayer.md). The cards support a move from a small to a
-medium yard, five to six hours and an explicit ability for Vendeta
-to leave the galaxy. The kitchen story offers a comic explanation
-for the extra hour. It gives no additional staffing charge on top
-of the listed population of 50.[^Q1953][^Q0384][^Q2437][^Q4938]
+itself succeeds [Slayer](../ships/slayer.md). The cards support a move to a larger yard and an extra hour of construction. The kitchen story cannot determine a staffing surcharge.[^Q1953][^Q0384][^Q2437][^Q4938]
 
 ## What could the smaller ships do?
 

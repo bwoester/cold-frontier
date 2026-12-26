@@ -69,6 +69,7 @@ sources:
 
 **Referenced by**
 
+- [Mond](../features/mond.md)
 - [The captain's log and its tall tales](../lore/captains-log.md)
 - [Verteidigungsstellungen and the limits of the Simulator](../mechanics/defence.md)
 

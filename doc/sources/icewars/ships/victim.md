@@ -37,6 +37,7 @@ requires constructing a Vendeta first.[^Q0656][^Q1732][^Q4969][^Q4938]
 - [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Unbekannte Flotten and blocked transports](../mechanics/blockades.md)
+- [Vendeta](vendeta.md)
 
 <!-- /icewars:links -->
 

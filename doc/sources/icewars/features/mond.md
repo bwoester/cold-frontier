@@ -24,8 +24,7 @@ sources:
 # Mond
 
 *Mond* puts a moon on each starting world. The October 2004 edit
-looks back one unnamed round for mining and presents the lunar defence
-station as new. Later versions retain the claim of newness even in a
+looks back one unnamed round for [mining](../buildings/mondbergwerk.md) and presents the [lunar defence station](../buildings/lunare-defensivstation.md) as new. Later versions retain the claim of newness even in a
 2015 capture. A repeated “now” cannot date an unlock. The
 [station](../mechanics/defence.md#where-could-weapons-go) has its own limit of one
 per moon and provides 100 planetary and 100 orbital places. Those
@@ -44,6 +43,7 @@ places are separate from mine capacity.[^Q0428][^Q1948][^Q3946][^Q4282][^Q5240][
 - [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Steinklumpen](../planet-types/steinklumpen.md)
 
 <!-- /icewars:links -->
 

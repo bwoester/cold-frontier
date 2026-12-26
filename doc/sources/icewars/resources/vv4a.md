@@ -41,7 +41,7 @@ A stock of this material and [research of the same name](../research/vv4a.md)
 answer different questions. Follow the [rolling calculation](../mechanics/conversion.md#three-chains-and-two-water-bills)
 to check how much steel would be needed.[^Q3333][^Q3882]
 
-**Freight.** Class and spaces per unit · 1 · 4. Initial storage limit on a new colony · Unlimited. Set the Walzwerk to convert two [Stahl](stahl.md) and one [Energie](energie.md) per unit for later buildings, ships and defences.[^Q3333][^Q3250][^Q3251][^Q0969][^Q5252]
+**Freight.** Class and spaces per unit · 1 · 4. Set the [Walzwerk](../buildings/walzwerk.md) to convert two [Stahl](stahl.md) and one [Energie](energie.md) per unit for later buildings, ships and defences.[^Q3333][^Q3250][^Q3251][^Q0969][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -65,6 +65,7 @@ to check how much steel would be needed.[^Q3333][^Q3882]
 - [Eisbär](../ships/eisbaer.md)
 - [Feuchtbiotop](../buildings/feuchtbiotop.md)
 - [Flughund](../ships/flughund.md)
+- [Gargoil](../ships/gargoil.md)
 - [Gorgol 9](../ships/gorgol-9.md)
 - [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md)
 - [Hunter](../ships/hunter.md)
@@ -75,8 +76,10 @@ to check how much steel would be needed.[^Q3333][^Q3882]
 - [KISS-01](../ships/kiss-01.md)
 - [Kolpor](../ships/kolpor.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Meister der Umwandlung](../genetics/meister-der-umwandlung.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)
 - [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md)
 - [Quantencomputer](../buildings/quantencomputer.md)

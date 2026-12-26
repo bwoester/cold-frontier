@@ -20,7 +20,7 @@ sources:
 ---
 # Wasser
 
-**Freight.** Class and spaces per unit · 2 · 2. Initial storage limit on a new colony · 5,000. Melting and some power plants supply drinking, building and upkeep needs. One [fuel cell](../buildings/kraftwerk-brennstoffzellen.md) row gives both Wasser and [Energie](energie.md).[^Q3333][^Q3250][^Q3251][^Q4113][^Q5252]
+**Freight.** Class and spaces per unit · 2 · 2. Initial storage limit on a new colony · 5,000. [Melting ice](../mechanics/conversion.md#three-chains-and-two-water-bills) and some power plants supply [drinking](../mechanics/water-shortage.md), building and upkeep needs. One [fuel cell](../buildings/kraftwerk-brennstoffzellen.md) row gives both Wasser and [Energie](energie.md).[^Q3333][^Q3250][^Q3251][^Q4113][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -69,10 +69,12 @@ sources:
 - [Kraftwerk (Fernwärmekomplex)](../buildings/kraftwerk-fernwaermekomplex.md)
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Meister der Umwandlung](../genetics/meister-der-umwandlung.md)
 - [Natürliche Quelle](../features/natuerliche-quelle.md)
 - [Nebelmaschine](../buildings/nebelmaschine.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Pfadfindercamp](../buildings/pfadfindercamp.md)
 - [Produktionsübersicht and Fallen](../mechanics/production-display.md)
 - [Quantencomputer](../buildings/quantencomputer.md)
@@ -80,7 +82,6 @@ sources:
 - [Raids and the empty return](../mechanics/raids.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Robominer V1](../ships/robominer-v1.md)
-- [Robotermining at a full Ressbasis](../mechanics/robot-mining.md)
 - [Seepferdchen](../ships/seepferdchen.md)
 - [Shark](../ships/shark.md)
 - [Sheep](../ships/sheep.md)

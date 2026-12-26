@@ -275,6 +275,7 @@ A spelling change cannot establish growth or migration.
 - [Asteroidenwohnanlage](../buildings/asteroidenwohnanlage.md)
 - [Asteroidenwohnplattform](../buildings/asteroidenwohnplattform.md)
 - [Bauarbeitersiedlung aus Containern und einem Plumpsklo](../buildings/bauarbeitersiedlung.md)
+- [Bevölkerung](../resources/bev.md)
 - [Bevölkerungswachstum and the FAQ formulas](../analyses/population-growth.md)
 - [Biosphären](../buildings/biosphaeren.md)
 - [Biosphären research](../research/biosphaeren.md)

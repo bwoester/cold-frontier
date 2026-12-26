@@ -51,6 +51,7 @@ The January 2007 list groups Gatling with corvettes.[^Q1990][^Q2406][^Q2267][^Q2
 **Referenced by**
 
 - [SD01 Gatling](../defences/sd01.md)
+- [Verteidigungsstellungen and the limits of the Simulator](../mechanics/defence.md)
 
 <!-- /icewars:links -->
 

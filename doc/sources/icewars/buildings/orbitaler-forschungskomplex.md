@@ -25,9 +25,11 @@ sources:
 
 **Later base row.** +100 [Forschungspunkte](../resources/fp.md), 6 hours before cost steps. Hourly expense ([Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md)) · 15 / 150.
 
-Listed gate · [Zero G Forschung](../research/zero-g-forschung.md) and [Kontrollzentrum mit Startrampe](kontrollzentrum-mit-startrampe.md). The FAQ separately calls for a local [iron](../resources/eisen.md) mine and steelworks. Read FP separately from FP divided by building time.[^Q3470][^Q4352][^Q4540][^Q5143][^Q5193]
+Listed gate · [Zero G Forschung](../research/zero-g-forschung.md) and [Kontrollzentrum mit Startrampe](kontrollzentrum-mit-startrampe.md). The FAQ separately calls for a local [iron mine and steelworks](../mechanics/steelworks.md). Read FP separately from FP divided by building time.[^Q3470][^Q4352][^Q4540][^Q5143][^Q5193]
 
 The individual account supports the FP role. Staffing and any site restriction remain open.[^Q4378]
+
+Check [Demokratie](../governments/demokratie.md) before applying unmodified costs.
 
 **Context** · [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 

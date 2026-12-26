@@ -26,10 +26,15 @@ sources:
 
 **Referenced by**
 
+- [Area 42 (unterirdischer Forschungskomplex)](../buildings/area-42-unterirdischer-forschungskomplex.md)
 - [Buddler, Fleeter and the financing of research](../scenarios/alliance-support.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
 - [Forschungsmodifikator and research gates](../mechanics/research-output.md)
+- [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
+- [Großes Forschungslabor](../buildings/grosses-forschungslabor.md)
+- [Kleines Forschungslabor](../buildings/kleines-forschungslabor.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
+- [Orbitaler Forschungskomplex](../buildings/orbitaler-forschungskomplex.md)
 - [Pushen, late entry and Raumstation deliveries](../scenarios/research-support.md)
 - [Staatsform and the limits of specialisation](../mechanics/government.md)
 - [Wissen ist Nacht](../genetics/wissen-ist-nacht.md)

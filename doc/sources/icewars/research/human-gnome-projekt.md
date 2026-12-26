@@ -31,6 +31,8 @@ First grant of five [Genetikpunkte](../resources/genetikpunkte.md). The permanen
 - [Der Einmauerer](../genetics/der-einmauerer.md)
 - [Der Lehrling von Ikea](../genetics/der-lehrling-von-ikea.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Genetik research](genetik.md)
+- [Genetik V2](genetik-v2.md)
 - [Ich will es hübsch](../genetics/ich-will-es-huebsch.md)
 - [Ich will mehr Zeit](../genetics/ich-will-mehr-zeit.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)

@@ -49,7 +49,7 @@ With *Alternative Ressnamen*, the player saw *Erdbeeren* for iron
 and *Erdbeermarmelade* for steel. Even the energy had a new label,
 *Traubenzucker*. The names supply no evidence of a different recipe.[^Q0650]
 
-**Freight.** Class and spaces per unit · 1 · 2. Initial storage limit on a new colony · Unlimited. Set the Stahlwerk or complex to turn two [Eisen](eisen.md) and one [Energie](energie.md) into one Stahl for ships, buildings or rolling.[^Q3333][^Q3250][^Q3251][^Q0237][^Q1071][^Q5252]
+**Freight.** Class and spaces per unit · 1 · 2. Set the [Stahlwerk](../mechanics/steelworks.md) or [complex](../buildings/kleiner-stahlkomplex.md) to turn two [Eisen](eisen.md) and one [Energie](energie.md) into one Stahl for ships, buildings or rolling.[^Q3333][^Q3250][^Q3251][^Q0237][^Q1071][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -84,6 +84,7 @@ and *Erdbeermarmelade* for steel. Even the energy had a new label,
 - [Flughund](../ships/flughund.md)
 - [From a ship order to first use](../mechanics/ship-orders.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
+- [Gargoil](../ships/gargoil.md)
 - [Gorgol 9](../ships/gorgol-9.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
@@ -104,9 +105,11 @@ and *Erdbeermarmelade* for steel. Even the energy had a new label,
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Lunare Defensivstation](../buildings/lunare-defensivstation.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Meister der Umwandlung](../genetics/meister-der-umwandlung.md)
 - [Mondbergwerk](../buildings/mondbergwerk.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)
 - [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md)

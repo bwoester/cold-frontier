@@ -30,6 +30,7 @@ Under [Human Gnome Projekt](../research/human-gnome-projekt.md) in revision 1291
 - [Bomb losses and post-war recovery](../mechanics/bomb-recovery.md)
 - [Forschungsmodifikator and research gates](../mechanics/research-output.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Meister des Ikea](meister-des-ikea.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 

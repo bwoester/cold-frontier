@@ -161,6 +161,7 @@ satisfaction, jobs or population on delivery is unspecified.[^Q1017][^Q3556][^Q3
 - [Kolonisation from dispatch to resettlement](colonisation.md)
 - [Produktionsübersicht and Fallen](production-display.md)
 - [Umwandlung from input to output](conversion.md)
+- [Wasser](../resources/wasser.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 - [Zufriedenheit, Streik and Aufstände](strikes.md)
 

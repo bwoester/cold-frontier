@@ -42,7 +42,7 @@ to produce [Stahl](stahl.md). The class names alone identify no tier.[^Q3656][^Q
 A new colony reportedly had no iron storage limit. Compare [Lager and
 overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q3333]
 
-**Freight.** Class and spaces per unit · 1 · 1. Initial storage limit on a new colony · Unlimited. Mines and remote extraction supply buildings, especially storage, and [Stahl](stahl.md). The author dates iron in shipbuilding to Alpha 0.4.[^Q3333][^Q3250][^Q3251][^Q0969][^Q5252]
+**Freight.** Class and spaces per unit · 1 · 1. [Mines](../analyses/production-buildings.md) and [remote extraction](../mechanics/robot-mining.md) supply buildings, especially storage, and [Stahl](stahl.md). The author dates iron in shipbuilding to Alpha 0.4.[^Q3333][^Q3250][^Q3251][^Q0969][^Q5252]
 
 **Context** · [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 
@@ -56,7 +56,6 @@ overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q
 - [Abbaugerät (Eis)](../buildings/abbau-eis.md)
 - [Abbaugerät (Eisen)](../buildings/abbau-eisen.md)
 - [Accountsitter and delegated permissions](../mechanics/sitters.md)
-- [Area 42 (unterirdischer Forschungskomplex)](../buildings/area-42-unterirdischer-forschungskomplex.md)
 - [Artefaktbunker](../buildings/artefaktbunker.md)
 - [Artefaktsammelbasencenter](../buildings/artefaktsammelbasencenter.md)
 - [Artefaktsammelbasis Alpha](../ships/artefaktsammelbasis-alpha.md)
@@ -72,11 +71,10 @@ overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q
 - [Flughund](../ships/flughund.md)
 - [From a ship order to first use](../mechanics/ship-orders.md)
 - [From surviving bombers to effective damage](../scenarios/bomb-damage.md)
+- [Gargoil](../ships/gargoil.md)
 - [Gasgigant](../planet-types/gasgigant.md)
-- [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
 - [Gorgol 9](../ships/gorgol-9.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)
-- [Großes Forschungslabor](../buildings/grosses-forschungslabor.md)
 - [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
 - [Hunter](../ships/hunter.md)
 - [Imperiale Hilfsgüter](hilfsgueter.md)
@@ -88,7 +86,6 @@ overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q
 - [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
 - [Kleiner Eisenminenkomplex](../buildings/kleiner-eisenminenkomplex.md)
 - [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md)
-- [Kleines Forschungslabor](../buildings/kleines-forschungslabor.md)
 - [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md)
 - [Koloniezentrale](../buildings/koloniezentrale.md)
 - [Kolpor](../ships/kolpor.md)
@@ -96,12 +93,13 @@ overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Lunare Defensivstation](../buildings/lunare-defensivstation.md)
 - [Lurch](../ships/lurch.md)
+- [Manta and the limits of a fighter comparison](../ships/manta.md)
 - [Meister der Bunker](../genetics/meister-der-bunker.md)
 - [Meister des Buddelns](../genetics/meister-des-buddelns.md)
 - [Mondbergwerk](../buildings/mondbergwerk.md)
+- [Nightcrawler and a cloaked approach](../ships/nightcrawler.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Orbitale Basenverteidigungskontrolle](../buildings/orbitale-basenverteidigungskontrolle.md)
-- [Orbitaler Forschungskomplex](../buildings/orbitaler-forschungskomplex.md)
 - [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md)
 - [Pushen, late entry and Raumstation deliveries](../scenarios/research-support.md)
 - [Quantencomputer](../buildings/quantencomputer.md)
@@ -120,6 +118,7 @@ overflow](../mechanics/storage.md) before applying a rule about a full store.[^Q
 - [Stahl](stahl.md)
 - [Startseite and the limits of a warning](../mechanics/colony-overview.md)
 - [Stationieren, defence and getting home](../mechanics/stationing.md)
+- [Steinklumpen](../planet-types/steinklumpen.md)
 - [Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung](../buildings/simp.md)
 - [Systrans](../ships/systrans.md)
 - [Techteams](../buildings/techteams.md)

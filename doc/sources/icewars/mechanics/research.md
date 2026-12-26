@@ -254,6 +254,7 @@ remain open. Compare the [independent diagram transcription](../../icewars-ship-
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 - [Forschungsmalus and Forschungsbonus](research-penalty.md)
 - [Forschungsmodifikator and research gates](research-output.md)
+- [Forschungspunkte](../resources/fp.md)
 - [Highscore-Spieler and what counted](../analyses/highscore.md)
 - [Player shortcuts, warnings and order settings](player-controls.md)
 - [Produktionsübersicht and Fallen](production-display.md)

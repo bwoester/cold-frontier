@@ -89,7 +89,7 @@ sources:
 ---
 # Lager and the last free slot
 
-**What stopped?** In *Lager* the author says that no further extraction is
+**What stopped?** In [Lager](../buildings/lager.md) the author says that no further extraction is
 possible once the store is full, even though the rate stays on screen.
 The sentence in revision 8819 belongs to the general storage paragraph
 (edited 12 April 2007, captured 23 April, HTML line 58). It names no
@@ -216,8 +216,6 @@ balances. Whether mining depletion or [input shortages](conversion.md)
 were recalculated this way remains open.[^Q4881]
 
 [Delivery and retrieval](freight.md)
-
-**Related entries** · [Lager](../buildings/lager.md)
 
 <!-- icewars:links -->
 

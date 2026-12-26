@@ -19,13 +19,13 @@ sources:
 
 The large mine (*grfe*) extracts [Eisen](../resources/eisen.md).
 Compare it with the distinct
-[Kleiner Eisenminenkomplex](../analyses/production-buildings.md#was-the-kleiner-eisenminenkomplex-a-separate-building).[^Q3656][^Q3978]
+[Kleiner Eisenminenkomplex](kleiner-eisenminenkomplex.md) in the [production comparison](../analyses/production-buildings.md#was-the-kleiner-eisenminenkomplex-a-separate-building).[^Q3656][^Q3978]
 
 ## Building and operation
 
 **Construction** · Research [Robotik](../research/robotik.md) and allow eight hours.
 Both revisions 8601 and 10876 give the same bill of 500 Eisen,
-300 [Stahl](../resources/stahl.md), 50 Chemie and 300 Energie.
+300 [Stahl](../resources/stahl.md), 50 [Chemie](../resources/chemische-elemente.md) and 300 Energie.
 The Chemie link changes target. The later article lists five workers.[^Q2511][^Q3978][^Q3882]
 
 **Per hour** 80 Eisen for 5 Energie.[^Q3882]

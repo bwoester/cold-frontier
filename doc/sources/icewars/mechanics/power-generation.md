@@ -74,14 +74,7 @@ the generation rows (Z15–23), grouped by technology.[^Q4113]
 
 ## Which plant can run here?
 
-Both Solarplatten edits exclude running costs. *Ressourcen* warns
-that panels grow expensive after the tenth. That is a price warning
-about panels. The five-unit limit in the table applies to *Kraftwerk
-(Solar) (orbital)*. *Genetik* describes a two-point choice,
-*[Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md)*, raising the orbital allowance
-by five to ten per planet. This appears in October 2005 and in revision
-12916 in the [final round window](research-penalty.md#how-strong-is-the-dating).
-It changes the count, with no stated change to output per plant.[^Q2786][^Q3477][^Q5252][^Q4113][^Q1045][^Q5179]
+Separate the price warning after panel ten from the orbital plant limit. [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes the latter, with no stated change to output per plant. The option appears in October 2005 and in revision 12916 in the [final round window](research-penalty.md#how-strong-is-the-dating).[^Q2786][^Q3477][^Q5252][^Q4113][^Q1045][^Q5179]
 
 One player prefers solar to unpopular combustion and nuclear plants.
 The *[Zufriedenheit](../resources/zufriedenheit.md)* table confirms the two penalties. Their effect
@@ -103,6 +96,7 @@ The [Instabiler Kern](../features/instabiler-kern.md) requirement distinguishes 
 - [Atomkraft](../research/atomkraft.md)
 - [chemische Reaktionen](../research/chemische-reaktionen.md)
 - [chemische Ungezieferbekämpfung](../research/chemische-ungezieferbekaempfung.md)
+- [Energie](../resources/energie.md)
 - [Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md)
 - [Fusionstechnologie](../research/fusionstechnologie.md)
 - [Große Chemiefabrik](../buildings/grosse-chemiefabrik.md)

@@ -23,6 +23,9 @@ Extra access · None shown.[^Q5179]
 **Referenced by**
 
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Große Chemiefabrik](../buildings/grosse-chemiefabrik.md)
+- [Kleiner chemischer Fabrikkomplex](../buildings/kleiner-chemischer-fabrikkomplex.md)
+- [Kleiner Eisenminenkomplex](../buildings/kleiner-eisenminenkomplex.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 
 <!-- /icewars:links -->

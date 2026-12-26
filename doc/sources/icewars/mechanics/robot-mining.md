@@ -70,16 +70,14 @@ Compare the [ordinary storage warning](storage.md).
   miner from research and a small yard.[^Q0041] A later *[Robominer V1](../ships/robominer-v1.md)*
   entry names a medium yard and adds [Hyperraumphotonenantrieb](../research/hyperraumphotonenantrieb.md). The
   descriptions do not resolve whether both yards could build one.[^Q1899]
-- In Z28–37 the later guide puts Robotermining and the prototype at Evo 3.
+- In Z28–37 the later guide puts [Robotermining](../research/robotermining.md) and the [prototype](../research/robominer-v1.md) at Evo 3.
   The former unlocks the centre and devices, the latter allows building
   the ship. The highest centre level (at most three) limits simultaneous
   bases across the player. A Robominer V1 with the Sammelbasis order
   establishes a base on free space. Scout for iron on asteroids, chemicals
   on gas giants and ice on Eisplaneten. A [Steinklumpen](../planet-types/steinklumpen.md) may also pay.[^Q5204]
 - Ship materials in advance for **one** device. Compare the [Abbaugerät (Eisen)](../buildings/abbau-eisen.md), [Abbaugerät (Chemie)](../buildings/abbau-chemie.md) and [Abbaugerät (Eis)](../buildings/abbau-eis.md) bills (Z40–58, Z73–75). The ice device doubles the four main inputs. These are installation figures.[^Q5204]
-- The ship page gives three hours of fleet scanner reach and expandable
-  starting stores of 50,000 for each listed category ([Chemie](../resources/chemische-elemente.md), [Eis](../resources/eis.md)/[Wasser](../resources/wasser.md),
-  [Energie](../resources/energie.md)).[^Q3629] In Z76–80 the guide recommends expansion for infrequent
+- Check the starting stores and scanner reach of Robominer V1.[^Q3629] In Z76–80 the guide recommends expansion for infrequent
   pickups, using roughly twelve hours as a planning interval. Iron
   needs no store. Dispatching a fleet from the base itself
   requires chemical fuel. Dismantle through the colony list,
@@ -160,7 +158,9 @@ at the end are leads, with no independent play logs in the article.[^Q5204]
 - [Abbaugerät (Chemie)](../buildings/abbau-chemie.md)
 - [Abbaugerät (Eis)](../buildings/abbau-eis.md)
 - [Abbaugerät (Eisen)](../buildings/abbau-eisen.md)
+- [chemische Elemente](../resources/chemische-elemente.md)
 - [Eisabbau and changing Eisdichte](ice-extraction.md)
+- [Eisen](../resources/eisen.md)
 - [Flotten and the limits of command](fleet-control.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
 - [Lager and the last free slot](storage.md)

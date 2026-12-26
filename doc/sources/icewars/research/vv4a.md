@@ -10,7 +10,7 @@ sources:
 
 The [Großes Stahlwerk](../buildings/grosses-stahlwerk.md) row names
 *VV4A* in the research column. The smaller works has no such entry.
-The list also names this research for the smaller rolling mill. It
+The list also names this research for the [smaller rolling mill](../buildings/walzwerk.md). It
 does not state a date of availability or a research price.[^Q3882]
 
 Looking for the product instead? See [VV4A as a material](../resources/vv4a.md)

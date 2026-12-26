@@ -43,6 +43,8 @@ sources:
 - [Bombing orders, interception and successive waves](../mechanics/bombing.md)
 - [Flight time, fuel and the last chance to turn back](../mechanics/flight.md)
 - [Gargoil](gargoil.md)
+- [Manta and the limits of a fighter comparison](manta.md)
+- [Nightcrawler and a cloaked approach](nightcrawler.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 
 <!-- /icewars:links -->

@@ -58,6 +58,7 @@ sources:
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 - [Forschungsmodifikator and research gates](../mechanics/research-output.md)
 - [Internet](../research/internet.md)
+- [Planetarer Supercomputer](planetary-supercomputer.md)
 
 <!-- /icewars:links -->
 

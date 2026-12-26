@@ -21,7 +21,7 @@ sources:
 # Asteroidengürtel
 
 **A planet with an Asteroidengürtel.** The belt account points the
-reader from a former resource bonus to a building. It also gives
+reader from a former resource bonus to a [building](../buildings/asteroidenmine.md). It also gives
 ships on **both** sides 75% of normal manoeuvrability, suggesting an
 advantage for fixed defences. That is a quarter lost. No hit rate,
 travel-time penalty or ban on large ships follows. All four longer
@@ -36,6 +36,7 @@ layouts retain this passage and add a return link.[^Q0426][^Q1982][^Q3896][^Q404
 **Referenced by**
 
 - [Asteroid](../planet-types/asteroid.md)
+- [Asteroidenmine](../buildings/asteroidenmine.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 

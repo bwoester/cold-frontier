@@ -45,6 +45,7 @@ cloaking for the export's round.[^Q2684][^Q3676]
 - [Buddler, Fleeter and the financing of research](../scenarios/alliance-support.md)
 - [Evolutionsstufe and Highscore](../analyses/evolution-and-score.md)
 - [Flottenscanner, Tarnen and the first warning](../mechanics/fleet-warning.md)
+- [Nightcrawler and a cloaked approach](nightcrawler.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Rundenlänge and the two alien chronicles](../history/round-history.md)
 - [Sirius XPi](sirius-xpi.md)

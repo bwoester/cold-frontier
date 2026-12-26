@@ -27,6 +27,7 @@ The list gives 20 [Energie](../resources/energie.md)/h. Both edits exclude runni
 
 **Referenced by**
 
+- [Energie](../resources/energie.md)
 - [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)

@@ -49,7 +49,7 @@ sources:
 
 The October 2004 *Asteroidenmine* edit describes a move from
   automatic extraction to building mines. It gives eight hours,
-  up to 25 per belt planet and +160 [Eisen](../resources/eisen.md). It hints at automated
+  up to 25 per planet with an [asteroid belt](../features/asteroidenguertel.md) and +160 [Eisen](../resources/eisen.md). It hints at automated
   workers but leaves costs open. The December edit names
   *[Asteroidenmining](../research/asteroidenmining.md)*, lists 2,500 Eisen, 4,200 [Stahl](../resources/stahl.md), 200 [VV4A](../resources/vv4a.md),
   1,250 [Energie](../resources/energie.md) and 35 people, and gives upkeep of 50 Energie.[^Q0306][^Q0438]
@@ -70,6 +70,7 @@ The asterisk in the next reading makes the host's iron concentration
 
 **Referenced by**
 
+- [Asteroidengürtel](../features/asteroidenguertel.md)
 - [Asteroidenmining](../research/asteroidenmining.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 

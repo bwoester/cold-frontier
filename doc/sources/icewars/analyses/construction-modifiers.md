@@ -184,6 +184,7 @@ Neither is a measured acceleration of a paid building order.[^Q5171][^Q3103]
 - [Baufreiminuten](../mechanics/construction-minutes.md)
 - [Building prerequisites, unlocks and limits](../mechanics/building-unlocks.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Permanent Genetik choices and one-time grants](genetic-unlocks.md)
 - [Race Into Space](../research/race.md)
 - [Staatsform and the limits of specialisation](../mechanics/government.md)
 - [Staatsform research](../research/staatsform.md)

@@ -197,7 +197,7 @@ inventory or damage record.[^Q4787]
 
 ## What could change the trend?
 
-- The early [Park](../buildings/park.md), [Stadtzentrum](../buildings/stadtzentrum.md), [Taverne](../buildings/taverne.md) and [Waffelstand](../buildings/waffelstand.md) examples differentiate a unique centre from repeatable buildings. Technology opens further choices, generally at higher construction and running costs. Revision 8494 includes [Villenkomplex](../buildings/villenkomplex.md) and a factory with a larger bonus.[^Q0239][^Q1849]
+- The early [Park](../buildings/park.md), [Stadtzentrum](../buildings/stadtzentrum.md), [Taverne](../buildings/taverne.md) and [Waffelstand](../buildings/waffelstand.md) examples differentiate a unique centre from repeatable buildings. Technology opens further choices, generally at higher construction and running costs. Revision 8494 includes [Villenkomplex](../buildings/villenkomplex.md) and a [factory with a larger bonus](#what-did-the-factory-contribute).[^Q0239][^Q1849]
 - The expanded 10023 tables, reached via *Zufriedenheitsgebäude*, separate positive and negative effects. Compare [Icecrusher V3a](../buildings/icecrusher-v3a.md) with [Wirres Löffelmonument](../buildings/loeffel.md) at 100% conditions without monarchy. The author deliberately withholds late values. A question mark is no evidence of free use.[^Q2790]
 - The same account treats the penalties of [Kraftwerk (Verbrennung)](../buildings/kraftwerk-verbrennung.md), [Kraftwerk (Atom)](../buildings/kraftwerk-atom.md), [Nebelmaschine](../buildings/nebelmaschine.md) and [Kleine wirre Blumenrabatte zum Quälen von Mitmenschen](../buildings/blumenrabatte.md) as fixed. The latter two also draw water. Neither behaviour during outages nor the order of bonus application is given.[^Q2790]
 - The shorter 10182 text links to *Liste von Zufriedenheitsgebäuden*. The separately titled *Liste von Freizeitgebäuden* supplies a value for the previously unspecified [Pfadfindercamp](../buildings/pfadfindercamp.md). Compare [Teenie Disko](../buildings/teenie-disko.md), [24h Pizzadienst](../buildings/pizzadienst.md), [Schönheitssalon](../buildings/schoenheitssalon.md) and [Destillerie](../buildings/destillerie.md). The list treats these as base effects and negative entries as fixed. *Gebäude* describes leisure buildings as improving mood.[^Q2957][^Q4394][^Q5013]
@@ -219,7 +219,7 @@ marks for benefit and cost. Both tables give
 the same limit of ten and *[Erfindung der Spül"maschine"](../research/erfindung-der-spuelmaschine.md)* as research.
 The leisure list makes the running cost comparison possible.[^Q2954][^Q2790][^Q4394]
 
-Two other short entries lead back to mood. Compare Wirres Löffelmonument with Icecrusher V3a and distinguish the similarly named ice extractors. The listed bonuses are base effects. The hourly column measures expense. The sources leave staffing, loss of a prerequisite after construction and the effect of unpaid upkeep on each bonus open.[^Q3296][^Q3894][^Q4299][^Q3979][^Q2790][^Q4394]
+Two other short entries lead back to mood. Compare Wirres Löffelmonument with Icecrusher V3a and distinguish the similarly named [ice extractors](../analyses/production-buildings.md#which-building-does-a-prerequisite-name). The listed bonuses are base effects. The hourly column measures expense. The sources leave staffing, loss of a prerequisite after construction and the effect of unpaid upkeep on each bonus open.[^Q3296][^Q3894][^Q4299][^Q3979][^Q2790][^Q4394]
 
 ## What did the factory contribute?
 
@@ -281,6 +281,7 @@ unless the source distinguishes thirst, mood and uprising.
 - [Löffel, überall Löffel](../research/loeffel-ueberall-loeffel.md)
 - [Nebelmaschine](../buildings/nebelmaschine.md)
 - [Park](../buildings/park.md)
+- [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 - [Pfadfindercamp](../buildings/pfadfindercamp.md)
 - [Produktionsübersicht and Fallen](production-display.md)
 - [Raumfahrt](../research/raumfahrt.md)
@@ -295,6 +296,7 @@ unless the source distinguishes thirst, mood and uprising.
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 - [Wirres Löffelmonument](../buildings/loeffel.md)
+- [Zufriedenheit](../resources/zufriedenheit.md)
 
 <!-- /icewars:links -->
 

@@ -22,8 +22,14 @@ Extra access · [Diktatur](../governments/diktatur.md) +15%/9.[^Q5179]
 
 **Referenced by**
 
+- [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md)
 - [Genetik prices, combinations and changes](../mechanics/genetics.md)
+- [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md)
+- [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md)
+- [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
+- [VV4A-Walzwerk](../buildings/walzwerk.md)
+- [Wasserwerk](../buildings/wasserwerk.md)
 
 <!-- /icewars:links -->
 

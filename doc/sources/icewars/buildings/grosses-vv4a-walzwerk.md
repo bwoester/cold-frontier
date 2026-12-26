@@ -13,7 +13,7 @@ sources:
 
 [Fusionstechnologie](../research/fusionstechnologie.md) and a [Stahlwerk](../mechanics/steelworks.md) appear together. The listed hourly transformation uses 160 [Stahl](../resources/stahl.md) and 80 [Energie](../resources/energie.md) for 80 [VV4A](../resources/vv4a.md). No particular steelworks tier follows.[^Q3994][^Q3882]
 
-**Context** · [Umwandlung from input to output](../mechanics/conversion.md)
+For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
 <!-- icewars:links -->
 

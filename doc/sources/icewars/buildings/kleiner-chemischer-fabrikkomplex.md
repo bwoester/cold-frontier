@@ -21,6 +21,8 @@ The build time changes from eight to ten hours between lists with the same opera
 
 The *[wir brauchen Extra-Käse](../research/wir-brauchen-extra-kaese.md)* prerequisite goes with 25 people. At 100% without bonuses, 50 [Energie](../resources/energie.md) for 160 [Chemie](../resources/chemische-elemente.md)/h.[^Q3997][^Q4113]
 
+For changes in output, check [Meister des Buddelns](../genetics/meister-des-buddelns.md) and [Diktatur](../governments/diktatur.md). Their order of application is open.
+
 **Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md) · [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 
 <!-- icewars:links -->
@@ -29,6 +31,7 @@ The *[wir brauchen Extra-Käse](../research/wir-brauchen-extra-kaese.md)* prereq
 
 **Referenced by**
 
+- [chemische Elemente](../resources/chemische-elemente.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 - [wir brauchen Extra-Käse](../research/wir-brauchen-extra-kaese.md)

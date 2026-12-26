@@ -460,7 +460,7 @@ there gives no earlier permission.[^Q4990][^Q5226][^Q2406][^Q4972][^Q3664]
   [XML export](../../icewars-ships.md) agrees with 4,565 for ID 53 and
   lists no positive ice cost for ID 20. The dash by itself gives
   no date of removal.[^Q0617][^Q1957][^Q0211][^Q2412][^Q2808][^Q2810][^Q4990]
-- The shielded *Mule* trades capacity and speed for concealment and
+- The shielded [Mule](../ships/mule.md) trades capacity and speed for concealment and
   reported durability. Its card puts it in a *[große Werft](../buildings/grosse-werft.md)* at Evo 5.
   Its 350 Sol and 4,000 Gal both trail X12's 600 and 4,900, but
   it beats Pflaumenmus's 3,500 Gal despite trailing its 520 Sol.
@@ -720,8 +720,6 @@ from edit links to ordinary links. Even the second layout predates
 the first archived X12 card. Its next capture already has that
 card available for comparison. A link can change while the list
 editor's words stay the same.[^Q0387][^Q0570][^Q0644][^Q0617]
-
-**Related entries** · [Mule](../ships/mule.md)
 
 <!-- icewars:links -->
 

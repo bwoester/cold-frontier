@@ -18,7 +18,9 @@ Revision 11782 names this as the end of the camp benefit. Compare the earlier [R
 
 **Referenced by**
 
+- [Bauarbeitersiedlung aus Containern und einem Plumpsklo](../buildings/bauarbeitersiedlung.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
+- [Staatsform and the limits of specialisation](../mechanics/government.md)
 
 <!-- /icewars:links -->
 

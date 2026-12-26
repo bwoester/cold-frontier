@@ -24,6 +24,7 @@ Listed alongside [Universität](../buildings/universitaet.md) for [Planetarer Su
 
 **Referenced by**
 
+- [Planetarer Supercomputer](../buildings/planetary-supercomputer.md)
 - [Universität](../buildings/universitaet.md)
 
 <!-- /icewars:links -->
