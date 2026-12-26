@@ -43,6 +43,7 @@ The starting yard in the shipbuilding account. A larger yard cannot simply subst
 **Referenced by**
 
 - [From a ship order to first use](../mechanics/ship-orders.md)
+- [Meister der kleinen Werften](../genetics/meister-der-kleinen-werften.md)
 
 <!-- /icewars:links -->
 

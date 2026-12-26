@@ -26,7 +26,7 @@ sources:
 ---
 # Kronk
 
-The Evo 5 successor Kronk uses the same large yard as Evo 3 [Big Daddy](big-daddy.md)
+The Evo 5 successor Kronk uses the same [large yard](../buildings/grosse-werft.md) as Evo 3 [Big Daddy](big-daddy.md)
 and takes a day. Its story highlights shields. The promotional battles
 pitch ten against twenty Big Daddies and ten against a hundred Hitmen,
 with two Kronks and 77 Hitmen lost in the latter comparison. The

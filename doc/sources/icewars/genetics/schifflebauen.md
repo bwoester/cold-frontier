@@ -8,7 +8,7 @@ sources:
 ---
 # Schifflebauen
 
-Under [Human Gnome Projekt](../research/human-gnome-projekt.md) in revision 12916 (Z39–46) · 1 point. Permit one small orbital yard complex across the account.[^Q5179]
+Under [Human Gnome Projekt](../research/human-gnome-projekt.md) in revision 12916 (Z39–46) · 1 point. Permit one [small orbital yard complex](../buildings/werftkomplex.md) across the account.[^Q5179]
 
 **Context** · [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 
@@ -18,6 +18,7 @@ Under [Human Gnome Projekt](../research/human-gnome-projekt.md) in revision 1291
 
 **Referenced by**
 
+- [Building prerequisites, unlocks and limits](../mechanics/building-unlocks.md)
 - [Kleiner orbitaler Werftkomplex](../buildings/werftkomplex.md)
 - [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 

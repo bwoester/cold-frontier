@@ -20,8 +20,16 @@ sources:
   - id: Q3365
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # VV4A-Walzwerk
+
+**Construction** · 3 h.[^Q2508][^Q3882][^Q4113]
 
 The smaller rolling mill requires a [Stahlwerk](../mechanics/steelworks.md) and [VV4A research](../research/vv4a.md). The tier of the prerequisite remains open. Each unit of [VV4A](../resources/vv4a.md) needs two [Stahl](../resources/stahl.md) and one [Energie](../resources/energie.md).[^Q3187][^Q3882]
 
@@ -45,8 +53,10 @@ For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandl
 <!-- /icewars:links -->
 
 [^Q3187]: [Q3187](../sources.csv) Z1
-[^Q3882]: [Q3882](../sources.csv) Z2-4, Z25-37, L150-171
+[^Q3882]: [Q3882](../sources.csv) Z25, Z29, Z34-35
 [^Q2538]: [Q2538](../sources.csv) Z1
 [^Q3191]: [Q3191](../sources.csv) Z1
 [^Q3348]: [Q3348](../sources.csv) Z1
 [^Q3365]: [Q3365](../sources.csv) Z1
+[^Q2508]: [Q2508](../sources.csv) Z20, Z23, Z27-28
+[^Q4113]: [Q4113](../sources.csv) Z25, Z29, Z34-35

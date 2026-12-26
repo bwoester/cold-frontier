@@ -213,7 +213,7 @@ locates that grant on the home planet. There is no indication that
 each paid ship consumes a prototype.[^Q0015][^Q0044][^Q0227][^Q1008][^Q1154][^Q1698][^Q5205][^Q0174][^Q5227]
 
 - *[Kamel Z-98](../ships/kamel-z-98.md)* makes the distinction explicit.
-  It requires large yards to **build**, with no such requirement to
+  It requires [large yards](../buildings/grosse-werft.md) to **build**, with no such requirement to
   research it. *[Settlers Delight](../ships/settlers-delight.md)* rules out player construction.
   A deployed *Kampfbasis* can add other buildings but excludes
   shipbuilding. Count eligible capacity at the production site.

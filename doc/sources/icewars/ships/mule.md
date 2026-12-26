@@ -20,7 +20,7 @@ sources:
 ---
 # Mule
 
-Evo 5, large yard, shielded carrier. Sol 350, Gal 4,000. Room for 80 fighters or bombers plus 100 probes. A single uncloaked fighter can reveal the formation.[^Q2513][^Q1888][^Q5040][^Q2411][^Q3422]
+Evo 5, [large yard](../buildings/grosse-werft.md), shielded carrier. Sol 350, Gal 4,000. Room for 80 fighters or bombers plus 100 probes. A single uncloaked fighter can reveal the formation.[^Q2513][^Q1888][^Q5040][^Q2411][^Q3422]
 
 **Context** · [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 

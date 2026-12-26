@@ -64,10 +64,10 @@ ordinary [unit weights](../analyses/transporters.md) apply remains open.[^Q1345]
    the recipient can reject a package or that a miss refunds energy.
    Do not add these percentages together.[^Q4281][^Q4786][^Q4280][^Q5111]
 
-| Level | Ges   | Maximum TransportEinheiten | Energie per 1,000 | Launch loss | Miss estimate |
-| ----- | ----- | -------------------------- | ----------------- | ----------- | ------------- |
-| 1     | 10000 | 750.000                    | 200               | 0–8%        | about 10%     |
-| 2     | 18000 | 3.000.000                  | 180               | 2–12%       | 1–5%          |
+| Level | Ges   | Maximum TransportEinheiten | [Energie](../resources/energie.md) per 1,000 | Launch loss | Miss estimate |
+| ----- | ----- | -------------------------- | -------------------------------------------- | ----------- | ------------- |
+| 1     | 10000 | 750.000                    | 200                                          | 0–8%        | about 10%     |
+| 2     | 18000 | 3.000.000                  | 180                                          | 2–12%       | 1–5%          |
 
 **Check against the building figures.** If the energy rate applies to
 the initial load, full launches cost 750 × 200 = 150,000 or 3,000 ×
@@ -77,7 +77,7 @@ miss or catch. Greater accuracy can coexist with greater initial loss.
 No fractional pricing, rounding or final storage rule is given.[^Q4280][^Q5111]
 
 The claim of distance-independent launch cost is separate from the
-reported speed advantage over Kamel Z-98. Dividing 10,000 by its Sol
+reported speed advantage over [Kamel Z-98](../ships/kamel-z-98.md). Dividing 10,000 by its Sol
 500 gives 20 and by Gal 4500 about 2.22. That resembles the stated
 comparison, but *Ges* lacks a matching distance law and a
 same-galaxy route can cross systems. A measured travel time ratio remains open.[^Q4280][^Q4723]

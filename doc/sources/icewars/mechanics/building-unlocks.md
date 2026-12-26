@@ -242,8 +242,8 @@ by the prerequisite and cancellation passages.[^Q3288][^Q4103][^Q5225]
   examples. The star legend itself specifies no cap.[^Q5143][^Q3206]
 - *[Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md)* adds five [orbital solar](../buildings/kraftwerk-solar-orbital.md) plants
   to the limit for ten per planet. The plant article only states its
-  running-cost advantage. *Schifflebauen* allows a small orbital yard
-  complex once globally, raising that planet's small and medium maxima
+  running-cost advantage. [Schifflebauen](../genetics/schifflebauen.md) allows a [small orbital yard
+  complex](../buildings/werftkomplex.md) once globally, raising that planet's small and medium maxima
   to 35 and 11. A hit affects the complex together and rebuilding is
   explicitly allowed. That permits more than one construction over a lifetime.[^Q5179][^Q4020]
 - [Artefaktsammelbasencenter](artifacts.md#before-a-find) enables a collection base. The dedicated

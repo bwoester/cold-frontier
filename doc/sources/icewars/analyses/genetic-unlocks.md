@@ -134,8 +134,8 @@ empty visible ones. Red, blue and green mark own colonies, combat and
 resource bases. Observation facilities or genetics can extend vision
 into unmarked space. This is separate from fleet warning time.[^Q0091][^Q0234][^Q0691][^Q1045][^Q4296]
 
-**Unlock versus asset.** The complex contributes five small and one
-medium orbital yard, bringing the site's stated limits to 35 and 11.
+**Unlock versus asset.** The [complex](../buildings/werftkomplex.md) contributes five [small](../buildings/kleine-orbitale-werft.md) and one
+[medium](../buildings/mittlere-orbitale-werft.md) orbital yard, bringing the site's stated limits to 35 and 11.
 A bombing hit affects the whole complex. It can be rebuilt. A former
 5-point home-world unlock even mentions a future larger complex, explicitly
 unavailable. The 1-point version still names the home planet before the

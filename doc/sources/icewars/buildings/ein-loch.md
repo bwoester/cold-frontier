@@ -11,7 +11,7 @@ sources:
 ---
 # Ein Loch
 
-In the 2007 joke research identifies the largest hole. The similar research wording *Das Loch* for a mine complex does not establish a requirement to build this hole.[^Q3375][^Q3882]
+In the 2007 joke research identifies the largest hole. The similar [research wording *Das Loch*](../research/das-loch-die-pfadfinder.md) for a mine complex does not establish a requirement to build this hole.[^Q3375][^Q3882]
 
 **Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 

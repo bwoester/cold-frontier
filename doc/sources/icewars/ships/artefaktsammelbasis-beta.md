@@ -40,7 +40,7 @@ sources:
 
 Both collection ships can leave the galaxy. A blank or a question mark leaves the value open. Consumption and construction are separate.
 
-- Evolution / yard · ? / Dreadnought
+- Evolution / yard · ? / [Dreadnought](../buildings/dn-werft.md)
 - Speed Sol / Gal · 300 / 2,900
 - Consumption [Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md) · 140 / 120
 - Build [iron](../resources/eisen.md) / [steel](../resources/stahl.md) / [VV4A](../resources/vv4a.md) · 150,000 / 175,000 / 28,000

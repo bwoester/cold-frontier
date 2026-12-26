@@ -8,7 +8,7 @@ sources:
 ---
 # Meister der kleinen Werften
 
-Five points under [Genetik V2](../research/genetik-v2.md). Listed allowance · ten small yards each on the planet and in orbit. The combined cap with the yard complex remains open.[^Q5179]
+Five points under [Genetik V2](../research/genetik-v2.md). Listed allowance · ten small yards each [on the planet](../buildings/kleine-planetare-werft.md) and [in orbit](../buildings/kleine-orbitale-werft.md). The combined cap with the [yard complex](../buildings/werftkomplex.md) remains open.[^Q5179]
 
 **Context** · [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 

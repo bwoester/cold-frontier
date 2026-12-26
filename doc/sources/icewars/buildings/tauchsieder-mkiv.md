@@ -11,12 +11,17 @@ sources:
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Tauchsieder MkIV
 
+**Construction** · 4 h. The research field in 9425 and the prerequisite cells in the two later lists show a dash. This leaves the requirement open.[^Q2508][^Q3882][^Q4113]
+
 **Building article.** 20 [Eis](../resources/eis.md) and **10 [Energie](../resources/energie.md)** for 10 [Wasser](../resources/wasser.md) per hour.[^Q3423]
 
-**Production lists.** The same ice and water quantities require **20 Energie**. The second table includes conversion costs. Actual input depends on the setting. The higher bill occurs on both sides of the February 2008 building edits. Neither reading can be assigned to a single round from that sequence.[^Q2508][^Q3882]
+**Production lists.** The same ice and water quantities require **20 Energie**. The second table includes conversion costs. Actual input depends on the setting. The higher bill occurs on both sides of the February 2008 building edits. Neither reading can be assigned to a single round from that sequence.[^Q2508][^Q3882][^Q4113]
 
 For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
@@ -39,5 +44,6 @@ Compare [Wasserwerk](wasserwerk.md) and test both readings in the [cold start](.
 <!-- /icewars:links -->
 
 [^Q3423]: [Q3423](../sources.csv) Z1
-[^Q2508]: [Q2508](../sources.csv) Z20-28
-[^Q3882]: [Q3882](../sources.csv) Z2-4, Z25-37, L150-171
+[^Q2508]: [Q2508](../sources.csv) Z20, Z25, Z27-28
+[^Q3882]: [Q3882](../sources.csv) Z25, Z31, Z34-35
+[^Q4113]: [Q4113](../sources.csv) Z25, Z31, Z34-35

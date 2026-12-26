@@ -33,7 +33,11 @@ on 30 June reaches a list with the complex between them. The list
 was already captured directly on 18 June. This sequence cannot date
 the building's introduction.[^Q2895][^Q3995][^Q2508][^Q4026][^Q3882]
 
-Ten hours to build. The list requires [Ein Berg](ein-berg.md) and the research beginning *Das Loch*. At 100% density without genetic or government modifiers it gives 200 [Eisen](../resources/eisen.md)/h. The expense dash leaves [Energie](../resources/energie.md) open. There is no staff figure here.[^Q3882][^Q4113]
+**Construction** · 10 h. The list requires [Ein Berg](ein-berg.md) and the research
+[Das Loch, die Pfadfinder und eine neunschwänzige Lederpeitsche mit Stahlkugeln an den Spitzen](../research/das-loch-die-pfadfinder.md).[^Q3882][^Q4113]
+
+The title alone cannot establish a requirement for the building *Ein Loch*.
+At 100% density without genetic or government modifiers the complex gives 200 [Eisen](../resources/eisen.md)/h. The expense dash leaves [Energie](../resources/energie.md) open. There is no staff figure here.[^Q3882][^Q4113]
 
 For changes in output, check [Meister des Buddelns](../genetics/meister-des-buddelns.md) and [Diktatur](../governments/diktatur.md). Their order of application is open.
 
@@ -45,6 +49,7 @@ For changes in output, check [Meister des Buddelns](../genetics/meister-des-budd
 
 **Referenced by**
 
+- [Das Loch, die Pfadfinder und eine neunschwänzige Lederpeitsche mit Stahlkugeln an den Spitzen](../research/das-loch-die-pfadfinder.md)
 - [Ein Berg](ein-berg.md)
 - [Große Eisenmine](grosse-eisenmine.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
@@ -55,5 +60,5 @@ For changes in output, check [Meister des Buddelns](../genetics/meister-des-budd
 [^Q3995]: [Q3995](../sources.csv) Z1, L76
 [^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28
 [^Q4026]: [Q4026](../sources.csv) Z2-6, Z12-17, Z25-37, L89
-[^Q3882]: [Q3882](../sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q3882]: [Q3882](../sources.csv) Z2, Z5, Z34-35
+[^Q4113]: [Q4113](../sources.csv) Z2, Z5, Z34-35

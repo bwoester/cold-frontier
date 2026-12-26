@@ -50,7 +50,7 @@ sources:
 ---
 # Big Daddy
 
-Evo 3, large yard, twenty hours. Listed inputs include 10,000 [Stahl](../resources/stahl.md), 7,500 [Chemie](../resources/chemische-elemente.md) and 160 people. The story of a tiny crew does not override the [population](../resources/bev.md) bill. The author credits armour, propulsion and a Gauss weapon. Compare the five-Slayer example.[^Q3975][^Q2958][^Q0378][^Q0619][^Q1741][^Q3758][^Q4404][^Q1953][^Q4949][^Q3766][^Q1336][^Q2946][^Q4932][^Q1410][^Q2917]
+Evo 3, [large yard](../buildings/grosse-werft.md), twenty hours. Listed inputs include 10,000 [Stahl](../resources/stahl.md), 7,500 [Chemie](../resources/chemische-elemente.md) and 160 people. The story of a tiny crew does not override the [population](../resources/bev.md) bill. The author credits armour, propulsion and a Gauss weapon. Compare the five-Slayer example.[^Q3975][^Q2958][^Q0378][^Q0619][^Q1741][^Q3758][^Q4404][^Q1953][^Q4949][^Q3766][^Q1336][^Q2946][^Q4932][^Q1410][^Q2917]
 
 **Context** · [Combat roles, ship research and the meaning of victory](../analyses/combat-roles.md)
 

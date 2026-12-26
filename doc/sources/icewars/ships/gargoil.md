@@ -25,7 +25,7 @@ sources:
 
 Separate capacities for 300 ships and 300 probes. The April 2008 account restricts combat craft to high-end Evo 7. It names [Nova](nova.md), [Sirius X300](sirius-x300.md) and [Downbringer](downbringer.md). Omission of [Nepomuk](nepomuk.md) does not prove a rejection.[^Q3711][^Q4972][^Q4990][^Q2738][^Q0214]
 
-**Construction and flight.** Revision 10632 puts Gargoil at Evo 7 in a Dreadnought yard,
+**Construction and flight.** Revision 10632 puts Gargoil at Evo 7 in a [Dreadnought](../buildings/dn-werft.md) yard,
 able to leave the galaxy. It lists Sol 200, Gal 5,000 and consumption
 of 50 [Chemie](../resources/chemische-elemente.md) and 350 [Energie](../resources/energie.md). The two-day build requires 450 people,
 55,000 [Eisen](../resources/eisen.md), 75,000 [Stahl](../resources/stahl.md), 27,500 [VV4A](../resources/vv4a.md), 45,000 Chemie, 50,000 Energie

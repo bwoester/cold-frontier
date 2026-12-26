@@ -14,8 +14,13 @@ sources:
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Eiscrusher der Sirius Corp, Typ Glace la mine
+
+**Construction** · 8 h.[^Q2508][^Q3882][^Q4113]
 
 *Eiscrusher der Sirius Corp, Typ "Glace la mine"* is the larger of the first two extractors. The row names [VV4A research](../research/vv4a.md). The comparison establishes no upgrade path.[^Q4029][^Q2508]
 
@@ -29,11 +34,13 @@ At the unmodified 30% [ice](../resources/eis.md) benchmark the lists give 80 the
 
 **Referenced by**
 
+- [Design Eiscrusher der Sirius Corp](design-eiscrusher.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
 <!-- /icewars:links -->
 
 [^Q4029]: [Q4029](../sources.csv) Z1, L76
-[^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28, Z7-9, Z27-29
+[^Q2508]: [Q2508](../sources.csv) Z2, Z9, Z27-28
 [^Q3048]: [Q3048](../sources.csv) Z1
-[^Q3882]: [Q3882](../sources.csv) Z2, Z8-11, Z35
+[^Q3882]: [Q3882](../sources.csv) Z2, Z10, Z34-35
+[^Q4113]: [Q4113](../sources.csv) Z2, Z10, Z34-35

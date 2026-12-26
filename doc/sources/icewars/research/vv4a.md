@@ -28,6 +28,7 @@ and [the two rolling mills](../analyses/production-buildings.md#which-building-d
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [VV4A as a material](../resources/vv4a.md)
 - [VV4A-Walzwerk](../buildings/walzwerk.md)
+- [Wasserwerk](../buildings/wasserwerk.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->

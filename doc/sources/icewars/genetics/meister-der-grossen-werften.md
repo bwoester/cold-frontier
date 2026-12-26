@@ -8,7 +8,7 @@ sources:
 ---
 # Meister der großen Werften
 
-Five points under [Genetik V2](../research/genetik-v2.md). Listed allowance · one large and one DN yard per planet. The combined cap with the yard complex remains open.[^Q5179]
+Five points under [Genetik V2](../research/genetik-v2.md). Listed allowance · one [large](../buildings/grosse-werft.md) and one [DN yard](../buildings/dn-werft.md) per planet. The combined cap with the [yard complex](../buildings/werftkomplex.md) remains open.[^Q5179]
 
 **Context** · [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 

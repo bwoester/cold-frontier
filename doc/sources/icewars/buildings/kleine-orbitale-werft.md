@@ -37,6 +37,9 @@ Listed among yards exposed to chemical warfare. The small orbital complex contri
 **Referenced by**
 
 - [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
+- [Kleiner orbitaler Werftkomplex](werftkomplex.md)
+- [Meister der kleinen Werften](../genetics/meister-der-kleinen-werften.md)
+- [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 
 <!-- /icewars:links -->
 

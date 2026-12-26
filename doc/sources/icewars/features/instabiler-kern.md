@@ -62,6 +62,7 @@ even with abundant power.[^Q2530][^Q2559][^Q2849][^Q4037][^Q4214][^Q4318]
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md)
 - [Forschungsmodifikator and research gates](../mechanics/research-output.md)
+- [Heißer öhm hust Rauch](../research/heisser-oehm-hust-rauch.md)
 - [Kraftwerk (Fernwärmekomplex)](../buildings/kraftwerk-fernwaermekomplex.md)
 - [Planetarer Ring](planetarer-ring.md)
 - [Reading a planet before committing a ship](../analyses/planet-survey.md)

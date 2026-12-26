@@ -50,7 +50,7 @@ sources:
 ---
 # Kampfbasis Gamma
 
-**Before deployment.** Sol / Gal 430 / 3,600. Can leave the galaxy. Evo and yard · 7, Dreadnought. Verbrauch ([Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md)) · 120 / 45. Construction time and [population](../resources/bev.md) · 16 h, 900.[^Q3422][^Q3772][^Q4975][^Q3773][^Q4408][^Q4998][^Q3629][^Q3633][^Q4384]
+**Before deployment.** Sol / Gal 430 / 3,600. Can leave the galaxy. Evo and yard · 7, [Dreadnought](../buildings/dn-werft.md). Verbrauch ([Chemie](../resources/chemische-elemente.md) / [Energie](../resources/energie.md)) · 120 / 45. Construction time and [population](../resources/bev.md) · 16 h, 900.[^Q3422][^Q3772][^Q4975][^Q3773][^Q4408][^Q4998][^Q3629][^Q3633][^Q4384]
 
 **Yard bill.** 190,000 [Eisen](../resources/eisen.md), 176,000 [Stahl](../resources/stahl.md), 65,000 [VV4A](../resources/vv4a.md), 210,000 Chemie, 200,000 Energie. The dashes for [Eis](../resources/eis.md), [Wasser](../resources/wasser.md) and [Credits](../resources/credits.md) leave the amounts unspecified.[^Q3772][^Q4975][^Q4998][^Q1899][^Q4384]
 

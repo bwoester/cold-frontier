@@ -47,8 +47,13 @@ The [Zeus](../ships/zeus.md) account requires this yard despite sharing the late
 
 **Referenced by**
 
+- [Artefaktsammelbasis Beta](../ships/artefaktsammelbasis-beta.md)
 - [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
 - [Flughund](../ships/flughund.md)
+- [Gargoil](../ships/gargoil.md)
+- [Kampfbasis Gamma](../ships/kampfbasis-gamma.md)
+- [Meister der großen Werften](../genetics/meister-der-grossen-werften.md)
+- [Seepferdchen](../ships/seepferdchen.md)
 - [Zeus](../ships/zeus.md)
 
 <!-- /icewars:links -->

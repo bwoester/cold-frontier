@@ -238,15 +238,14 @@ Both rows require the **building** *Stahlwerk*. The **research** changes from [V
 *[Ein Loch](../buildings/ein-loch.md)* jokes each require prior research, respectively where to put
 the spoil and which hole is biggest. Their cross-links supply no build
 order. Both *[kleiner Eisenminenkomplex](../buildings/kleiner-eisenminenkomplex.md)* and *[Villenkomplex V2](../buildings/villenkomplex-v2.md)* explicitly
-require *Ein Berg* alongside different research. The mine's research
-title starts with *Das Loch*. That leaves no basis here for requiring
+require *[Ein Berg](../buildings/ein-berg.md)* alongside different research. The [mine research](../research/das-loch-die-pfadfinder.md) includes *Das Loch* in its title. That leaves no basis here for requiring
 the building *Ein Loch* or stopping an existing complex on loss of
 the mountain.[^Q3372][^Q3384][^Q3375][^Q3882][^Q3371]
 
 **Which crusher needs water?** *Eiscrusher* names the extraction class.
 Even *[Design Eiscrusher der Sirius Corp](../buildings/design-eiscrusher.md)* is a building, the smallest.
-It and the larger *Glace la mine* depend on density. Only the latter
-row names *VV4A* research. Neither the size comparison nor the word
+It and the larger [Glace la mine](../buildings/glace.md) depend on density. Only the latter
+row names [VV4A research](../research/vv4a.md). Neither the size comparison nor the word
 *Design* establishes an upgrade path. The [Icecrusher V3a](../mechanics/strikes.md#what-did-the-centre-unlock)
 serves a different purpose.[^Q2881][^Q3911][^Q4114][^Q3418][^Q4029][^Q2508]
 

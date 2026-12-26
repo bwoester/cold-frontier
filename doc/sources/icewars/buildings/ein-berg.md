@@ -30,7 +30,9 @@ The mountain joke requires research on putting the spoil somewhere. It is an exp
 
 **Referenced by**
 
+- [Das Loch, die Pfadfinder und eine neunschwänzige Lederpeitsche mit Stahlkugeln an den Spitzen](../research/das-loch-die-pfadfinder.md)
 - [Kleiner Eisenminenkomplex](kleiner-eisenminenkomplex.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Villenkomplex V2](villenkomplex-v2.md)
 - [Wir bauen da was tolles rein](../research/wir-bauen-da-was-tolles-rein.md)
 

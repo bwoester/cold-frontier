@@ -32,7 +32,7 @@ sources:
 
 **Construction · Seepferdchen · Q2961**
 
-- Evolution / Werfttyp · 7 / Dreadnought
+- Evolution / Werfttyp · 7 / [Dreadnought](../buildings/dn-werft.md)
 - Eisen / Eis · 75.000 / 1.500
 - Stahl / Wasser · 50.000 / 1.500
 - VV4A / Energie · 7.500 / 75.000

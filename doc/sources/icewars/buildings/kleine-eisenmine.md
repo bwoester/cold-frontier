@@ -17,6 +17,12 @@ sources:
   - id: Q4359
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Kleine Eisenmine
 
@@ -30,7 +36,7 @@ come from the wiki description that follows the story.[^Q3656][^Q2894]
 and 50 Energie.
 The mine employs ten people. That alone cannot establish a one-time
 population charge. The overview shows a dash under prerequisites. It
-does not guarantee unrestricted construction in every round.[^Q2894][^Q3882]
+does not guarantee unrestricted construction in every round.[^Q2894][^Q2508][^Q3882][^Q4113]
 
 **Per hour** 20 Eisen for 1 Energie.[^Q3882]
 
@@ -65,3 +71,5 @@ For shorter construction see [Baufreiminuten](../mechanics/construction-minutes.
 [^Q3882]: [Q3882](../sources.csv) Z2-4, Z34-35
 [^Q3918]: [Q3918](../sources.csv) Z9-17
 [^Q4359]: [Q4359](../sources.csv) Z9-17
+[^Q2508]: [Q2508](../sources.csv) Z2, Z3, Z27-28
+[^Q4113]: [Q4113](../sources.csv) Z2, Z3, Z34-35

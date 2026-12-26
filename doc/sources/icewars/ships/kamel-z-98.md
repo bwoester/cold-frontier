@@ -56,14 +56,18 @@ sources:
 
 **Construction · Kamel z-98 · Q4723**
 
-- Evolution / Werfttyp · 4 / große
+- Evolution / Werfttyp · 4 / [große](../buildings/grosse-werft.md)
 - Eisen / Eis · - / -
 - Stahl / Wasser · 6.500 / -
 - VV4A / Energie · 1.200 / 5.000
 - Chemie / Credits · 3.550 / -
 - Dauer / Bevölkerung · 12h / 25[^Q4723]
 
-Kamel becomes Kamel Z-98 in the lists. Revision 11865 requires large yards for construction only.[^Q0394][^Q0398][^Q3439][^Q4723][^Q4968][^Q4936][^Q2961][^Q4940]
+Kamel becomes Kamel Z-98 in the lists.[^Q0394][^Q0398][^Q3439][^Q4968][^Q4936][^Q2961][^Q4940]
+Only the earlier card specifies an orbital yard. Revision 11865 requires
+[Große Werften](../buildings/grosse-werft.md) for construction only.
+It leaves the location open. The change from zeros to dashes for Eis,
+Wasser and Credits leaves those later costs open too.[^Q2272][^Q4723]
 
 **Context** · [Transporters, payloads and passengers](../analyses/transporters.md)
 
@@ -75,6 +79,7 @@ Kamel becomes Kamel Z-98 in the lists. Revision 11865 requires large yards for c
 
 - [From a ship order to first use](../mechanics/ship-orders.md)
 - [Große Werft](../buildings/grosse-werft.md)
+- [Massdriver packages without a transport fleet](../buildings/massdriver.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Transporters, payloads and passengers](../analyses/transporters.md)
 

@@ -364,7 +364,7 @@ None of these comparisons establishes a common ruleset.[^Q4957][^Q1891][^Q0398]
   longer names Gorgol 9 and Kamel Z-98.[^Q2513][^Q2771][^Q3211][^Q3359][^Q3840][^Q4375][^Q4855][^Q5172]
 - Older “largest” claims for Kamel and Waschbär depend on the comparison
   set. Weak defence favours hauling. Later authors prefer robust Gorgol
-  and Eisbär for raids. Revision 11865 specifically requires large yards
+  and Eisbär for raids. Revision 11865 specifically requires [large yards](../buildings/grosse-werft.md)
   for building Kamel, explicitly excluding research from that condition.[^Q0394][^Q0398][^Q3439][^Q4723][^Q4968][^Q4936][^Q2961][^Q4940]
 - **Calculated conflict.** Five Kamel loads give 375,000, short by
   25,000 of one Flughund. The ratio is 5⅓. The claimed more than tenfold

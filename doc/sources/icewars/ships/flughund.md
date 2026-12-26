@@ -38,7 +38,7 @@ sources:
 
 **Construction · Flughund · Q3432**
 
-- Evolution / Werfttyp · 7 / Dreadnought
+- Evolution / Werfttyp · 7 / [Dreadnought](../buildings/dn-werft.md)
 - Eisen / Eis · 85.000 / -
 - Stahl / Wasser · 50.000 / -
 - VV4A / Energie · 15.000 / 50.000

@@ -8,8 +8,16 @@ sources:
   - id: Q4113
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Große Chemiefabrik
+
+**Construction** · 8 h.[^Q2508][^Q3882][^Q4113]
 
 Requires *[chemische Ungezieferbekämpfung](../research/chemische-ungezieferbekaempfung.md)*. Five people. At 100% without bonuses, 25 [Energie](../resources/energie.md) for 80 [Chemie](../resources/chemische-elemente.md)/h.[^Q3977][^Q4113]
 
@@ -30,4 +38,6 @@ For changes in output, check [Meister des Buddelns](../genetics/meister-des-budd
 <!-- /icewars:links -->
 
 [^Q3977]: [Q3977](../sources.csv) Z1
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z7, Z34-35
+[^Q2508]: [Q2508](../sources.csv) Z2, Z6, Z27-28
+[^Q3882]: [Q3882](../sources.csv) Z2, Z7, Z34-35

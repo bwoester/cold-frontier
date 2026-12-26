@@ -242,7 +242,7 @@ occupied yard or gains another yard later is unresolved.[^Q0607][^Q1953]
 
 **A counterexample to a universal four-hour maximum.** Slayer's later
 five hours already exceed it. *[Big Daddy](../ships/big-daddy.md)* compares its 20 hours
-in a large yard with four Slayer, even in a February 2005 edit.
+in a [large yard](../buildings/grosse-werft.md) with four Slayer, even in a February 2005 edit.
 Four independent five-hour builds would fit that comparison.
 Four penalized positions would take 23 hours and exceed the cap.
 *[Terraformer Alpha](../ships/terraformer-alpha.md)* also names five hours in a small yard. A single

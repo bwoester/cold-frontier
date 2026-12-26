@@ -102,6 +102,7 @@ sources:
 - [Ureinwohner](../features/ureinwohner.md)
 - [Violetter Nebel](../features/violetter-nebel.md)
 - [Wasserwerk](../buildings/wasserwerk.md)
+- [Werbung für quellgesundes Wasser aus quellgesundem Methaneis](../research/werbung-fuer-quellgesundes-wasser.md)
 - [What arrived with a colony ship?](../analyses/colony-ships.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)
 - [Widowmaker](../ships/widowmaker.md)

@@ -26,9 +26,9 @@ sources:
 ---
 # Große Werft
 
-The chemical warfare account explicitly includes this yard. The name alone leaves its location open. Compare the large yard required for [Kamel Z-98](../ships/kamel-z-98.md).[^Q2465][^Q4081][^Q4944]
+The chemical warfare account explicitly includes this yard. The name alone leaves its location open.[^Q2465][^Q4081][^Q4944]
 
-Explicitly required to build Kamel Z-98. Its research has no such yard condition.[^Q4723][^Q3736][^Q3634][^Q4971]
+Revision 11865 requires this yard to build [Kamel Z-98](../ships/kamel-z-98.md). Researching the ship has no such yard condition.[^Q4723][^Q3736][^Q3634][^Q4971]
 
 **Context** · [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md) · [From a ship order to first use](../mechanics/ship-orders.md)
 
@@ -38,8 +38,16 @@ Explicitly required to build Kamel Z-98. Its research has no such yard condition
 
 **Referenced by**
 
+- [Big Daddy](../ships/big-daddy.md)
 - [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
+- [From a ship order to first use](../mechanics/ship-orders.md)
+- [Kamel Z-98](../ships/kamel-z-98.md)
+- [Kronk](../ships/kronk.md)
+- [Meister der großen Werften](../genetics/meister-der-grossen-werften.md)
+- [Mule](../ships/mule.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
+- [Schiffsbauschleife and the last ship in a batch](../scenarios/ship-queue.md)
+- [Transporters, payloads and passengers](../analyses/transporters.md)
 
 <!-- /icewars:links -->
 

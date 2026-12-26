@@ -44,6 +44,9 @@ sources:
   - id: Q4113
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Asteroidenmine
 
@@ -59,8 +62,8 @@ The asterisk in the next reading makes the host's iron concentration
   condition.[^Q0745][^Q0987][^Q1056][^Q1362][^Q2775] It gives a second
   +160 line until revision 11631 drops that repetition.[^Q3267][^Q3474][^Q3926][^Q4221][^Q4342]
   The production list supports **one** output of
-  160 Eisen/h and one expense of 50 Energie/h. Q3882 omits the belt
-  condition that the individual accounts and Q4113 specify.[^Q3882][^Q4113]
+  160 Eisen/h and one expense of 50 Energie/h. Q2508 and Q3882 omit the belt
+  condition that the individual accounts and Q4113 specify.[^Q2508][^Q3882][^Q4113]
 
 **Context** · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
@@ -88,5 +91,6 @@ The asterisk in the next reading makes the host's iron concentration
 [^Q3926]: [Q3926](../sources.csv) Z10-24
 [^Q4221]: [Q4221](../sources.csv) Z10-23
 [^Q4342]: [Q4342](../sources.csv) Z10-23
-[^Q3882]: [Q3882](../sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q3882]: [Q3882](../sources.csv) Z2, Z14, Z34-35
+[^Q4113]: [Q4113](../sources.csv) Z2, Z14, Z34-35
+[^Q2508]: [Q2508](../sources.csv) Z2, Z11, Z27-28

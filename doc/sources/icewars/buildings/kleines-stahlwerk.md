@@ -26,6 +26,12 @@ sources:
   - id: Q1424
     resource: ../sources.csv
     x-cf-aspects: [buildings, resources]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Kleines Stahlwerk
 
@@ -37,7 +43,7 @@ and lists no research. [Which mine counts?](../mechanics/steelworks.md#which-pre
 
 **Construction** · Allow three hours according to the overview. The individual
 article (10307) gives neither construction terms nor the amount of iron
-needed to operate.[^Q3882][^Q3254]
+needed to operate.[^Q2508][^Q3882][^Q4113][^Q3254]
 
 **Per hour** 20 Stahl for 40 Eisen and 20 Energie.[^Q3882]
 
@@ -83,3 +89,5 @@ nor a link settles the exact price or staffing.[^Q1424][^Q3882]
 [^Q4374]: [Q4374](../sources.csv) Z1
 [^Q5139]: [Q5139](../sources.csv) Z1
 [^Q1424]: [Q1424](../sources.csv) Z12-13
+[^Q2508]: [Q2508](../sources.csv) Z20, Z21, Z27-28
+[^Q4113]: [Q4113](../sources.csv) Z25, Z26, Z34-35
