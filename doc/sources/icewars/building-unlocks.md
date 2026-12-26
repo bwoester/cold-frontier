@@ -228,7 +228,7 @@ paths. No complete dependency graph follows from these lists.[^Q3109]
 to *Forschungslabor*. Its projected stocks after the first two builds
 include 870 iron and about 22 workers, short of the lab's 1,000 and 50.
 Having the unlock need not make the order affordable. The author uses an
-[iron crate](orbital-recovery.md#other-ways-to-change-the-starting-conditions) and two tents. Compare [the iron and steel conflict](iron-and-steel.md).
+[iron crate](orbital-recovery.md#other-ways-to-change-the-starting-conditions) and two tents. Compare [the iron and steel conflict](mechanics/steelworks.md).
 The overview says *Eisenmine* for the small works and the small lab row
 says *kleines Stahlwerk (Gruppe)*. Which substitutes counted is unclear.[^Q1424][^Q4113][^Q5143]
 

@@ -1,0 +1,31 @@
+---
+type: historical-research
+title: VV4A research
+sources:
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics, resources, research]
+---
+# VV4A research
+
+The [Großes Stahlwerk](../buildings/grosses-stahlwerk.md) row names
+*VV4A* in the research column. The smaller works has no such entry.
+The list also names this research for the smaller rolling mill. It
+does not state a date of availability or a research price.[^Q3882]
+
+Looking for the product instead? See [VV4A as a material](../resources/vv4a.md)
+and [the two rolling mills](../production-buildings.md#which-building-does-a-prerequisite-name).
+
+<!-- icewars:links -->
+
+[IceWars](../README.md) › [Research](README.md)
+
+**Referenced by**
+
+- [Großes Stahlwerk](../buildings/grosses-stahlwerk.md)
+- [VV4A as a material](../resources/vv4a.md)
+- [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
+
+<!-- /icewars:links -->
+
+[^Q3882]: [Q3882](../sources.csv) Z25-27, Z29

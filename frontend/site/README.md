@@ -44,11 +44,14 @@ discovery. Public pages must never link to those files for copying.
 
 ## Historical evidence
 
-The [IceWars pilot](../../doc/sources/icewars/README.md) renders claim footnotes
+The [IceWars encyclopedia](../../doc/sources/icewars/README.md) renders claim footnotes
 as inline register links with passage numbers. The source lists and CSV files stay in Git.
-Only authored summaries and inline references enter search. The site check
+Search includes rendered entries and navigation. The site check
 scans output and decompressed Pagefind fragments for private link patterns.
 Keep private inputs outside the checkout even during local preview.
+[Regenerate the indexes](../../tooling/icewars/README.md#maintain-the-encyclopedia)
+before building. The browser check follows the steel chain and the disputed
+prerequisite. The site-screenshots artifact includes both landing page widths.
 
 ## Ice mining pilot
 

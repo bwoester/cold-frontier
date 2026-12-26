@@ -418,7 +418,7 @@ copies call it a generic name for a building that extracts iron.
 In the production list it also occurs as a prerequisite for the
 small steelworks (Z26). There is no separate output row for it.
 Whether another mine could replace the small one remains open.
-See the [conflicting prerequisites](iron-and-steel.md#which-prerequisite-counts).[^Q2999][^Q3936][^Q4273][^Q4113]
+See the [conflicting prerequisites](mechanics/steelworks.md#which-prerequisite-counts).[^Q2999][^Q3936][^Q4273][^Q4113]
 
 **Shared category, different behaviour.** *Glace la mine* is an
 extractor whose rate depends on *Eisdichte*. *Eisschmelzanlage
@@ -441,7 +441,7 @@ Match the bill to the smaller row. Both rows require the **building**
 *Stahlwerk*. The **research** changes from *VV4A* to *Fusionstechnologie*
 for the large mill, which takes 160 Stahl and 80 Energie for 80 VV4A.
 The list leaves the eligible steelworks tier open. The
-[mine example](iron-and-steel.md#which-prerequisite-counts)
+[mine example](mechanics/steelworks.md#which-prerequisite-counts)
 shows why that matters. Players adjust [conversion](conversion.md).
 The rates alone cannot settle when inputs are charged or what happens
 at [full storage](storage.md).[^Q1935][^Q2508]
@@ -472,7 +472,7 @@ serves a different purpose.[^Q2881][^Q3911][^Q4114][^Q3418][^Q4029][^Q2508]
   and five orbital solar plants. These are first appearances in
   this sequence. The later 21 and 84 use the same stated 30%.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882]
 - The earlier separate *Förderungsgebäude* page has the same small
-  and large [iron and steel](iron-and-steel.md) rates but different
+  and large [iron and steel](analyses/steel-at-scale.md) rates but different
   [ice rates](ice-extraction.md). Its small chemical complex takes
   eight hours to build. The later list gives ten for the same flow.[^Q2508][^Q3882]
 - Between 11338 and 11618 the orbital solar research spelling changes
@@ -539,7 +539,7 @@ the building's introduction.[^Q2895][^Q3995][^Q2508][^Q4026][^Q3882]
 Read the two rows separately at 100% density without genetic or
 government modifiers (Z2, Z4–5, Z35). The large mine takes eight
 hours and yields 80 Eisen for 5 Energie per hour with *Robotik*.
-Its own article lists five workers. See [iron and steel](iron-and-steel.md).
+Its own article lists five workers. See [Große Eisenmine](buildings/grosse-eisenmine.md).
 The complex takes ten hours and yields 200 Eisen per hour. Its row
 requires the research beginning *Das Loch* and the building *Ein Berg*.
 The dash in the expense column leaves power use uncertain. There

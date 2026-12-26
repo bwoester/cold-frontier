@@ -1,0 +1,57 @@
+---
+type: historical-building
+title: Große Eisenmine
+sources:
+  - id: Q3656
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3978
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics, resources, research]
+  - id: Q2511
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics, resources, research]
+---
+# Große Eisenmine
+
+The large mine (*grfe*) extracts [Eisen](../resources/eisen.md).
+Compare it with the distinct
+[Kleiner Eisenminenkomplex](../production-buildings.md#was-the-kleiner-eisenminenkomplex-a-separate-building).[^Q3656][^Q3978]
+
+## Building and operation
+
+**Construction** · Research [Robotik](../research/robotik.md) and allow eight hours.
+Both revisions 8601 and 10876 give the same bill of 500 Eisen, 300 Stahl,
+50 Chemie and 300 Energie. The Chemie link changes target. The later
+article lists five workers.[^Q2511][^Q3978][^Q3882]
+
+**Per hour** 80 Eisen for 5 Energie.[^Q3882]
+
+The articles agree on the quantities. The production list supplies the
+hourly unit and assumes 100% density with no genetic or government
+adjustments. A [density example](../ice-extraction.md) uses a different
+starting point.[^Q2511][^Q3978][^Q3882]
+
+The mine's own prerequisite says nothing about [substitution at a steelworks](../mechanics/steelworks.md#which-prerequisite-counts).[^Q3978]
+
+<!-- icewars:links -->
+
+[IceWars](../README.md) › [Buildings](README.md)
+
+**Referenced by**
+
+- [Eisabbau and changing Eisdichte](../ice-extraction.md)
+- [Reading the Liste von Förderungsgebäuden](../production-buildings.md)
+- [Robotik](../research/robotik.md)
+- [Small or large steelworks?](../analyses/steel-at-scale.md)
+- [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
+
+<!-- /icewars:links -->
+
+[^Q3656]: [Q3656](../sources.csv) Z48
+[^Q3978]: [Q3978](../sources.csv) Z1-8
+[^Q2511]: [Q2511](../sources.csv) Z1-8
+[^Q3882]: [Q3882](../sources.csv) Z2-4, Z34-35

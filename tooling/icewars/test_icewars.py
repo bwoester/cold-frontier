@@ -9,7 +9,9 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from icewars import run
+from guide import navigation, read_pages
+from icewars import ROOT, run
+from steel import COMPARISON, SCENARIO
 from register import alias_digest, key
 from review import ASPECTS, overall
 
@@ -67,6 +69,10 @@ class Pilot(unittest.TestCase):
         self.note = self.root / "example.md"
         self.execute("init-v1", rows)
 
+    def write_claim(self, text):
+        self.note.write_text(text)
+        (self.root / "README.md").write_text("# Home\n\n[Example](example.md)\n")
+
     def execute(self, command, inputs=None, **args):
         if inputs is not None:
             stream = StringIO()
@@ -106,7 +112,7 @@ class Pilot(unittest.TestCase):
             self.execute("init-v1", [self.initial])
 
     def test_alias_shared_state_and_frozen_crosswalk_despite_reordering(self):
-        self.note.write_text(CLAIM)
+        self.write_claim(CLAIM)
         self.edit(mechanics="done")
         old = self.rows("sources.csv")[0]
         alias = capture(2, "Andere", "redirect-target", Seite="Example", Gruppe="Example",
@@ -122,13 +128,13 @@ class Pilot(unittest.TestCase):
         before = self.snapshot()
         self.execute("import", inputs[::-1])
         self.assertEqual(self.snapshot(), before)
-        self.note.write_text(CLAIM.replace("Q0001", old["source"]))
+        self.write_claim(CLAIM.replace("Q0001", old["source"]))
         self.execute("validate")
 
     def test_swapped_or_dropped_v1_aliases_block_validation_and_import(self):
         inputs = [self.initial, capture(2, "Other")]
         self.bootstrap("two-articles", inputs)
-        self.note.write_text(CLAIM)
+        self.write_claim(CLAIM)
         path = self.root / "sources.csv"
         original = path.read_bytes()
         swapped = original.replace(b"Q0001", b"TEMP").replace(b"Q0002", b"Q0001").replace(b"TEMP", b"Q0002")
@@ -188,7 +194,7 @@ class Pilot(unittest.TestCase):
                     self.assertEqual(self.snapshot(), before)
 
     def test_extend_preserves_decisions_and_reasons_and_accepts_new_citations(self):
-        self.note.write_text(CLAIM)
+        self.write_claim(CLAIM)
         self.edit(mechanics="done", combat="blocked", blocked_reason="Missing chart",
                   narrative="irrelevant", irrelevant_reason="Only numeric rules")
         self.execute("import", [self.initial, capture(2, Text="c" * 64)])
@@ -198,7 +204,7 @@ class Pilot(unittest.TestCase):
         self.execute("extend", aspects=extended)
         self.assertEqual((self.root / "sources.csv").read_bytes(), sources)
         self.assertEqual(self.rows(), [row | {"trade": "pending"} for row in previous])
-        self.note.write_text(CLAIM.replace("[mechanics]", "[mechanics, trade]"))
+        self.write_claim(CLAIM.replace("[mechanics]", "[mechanics, trade]"))
         self.execute("validate", aspects=extended)
 
     def test_exclusions_and_recovery(self):
@@ -215,7 +221,7 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len(self.rows()), 2)
 
     def test_conflict_cited_is_still_pending_until_review_and_backlinks_are_derived(self):
-        self.note.write_text(CLAIM)
+        self.write_claim(CLAIM)
         self.assertIn("pending=1", self.execute("report"))
         self.edit(mechanics="done", combat="blocked", blocked_reason="Missing chart")
         self.execute("import", [self.initial, capture(2, Text="c"*64)])
@@ -225,7 +231,7 @@ class Pilot(unittest.TestCase):
         self.assertIn("example.md\texample.md", details)
         self.assertIn("\t\texample.md\thttps:", details)
         self.assertIn("combat=blocked", details)
-        self.note.write_text(CLAIM.replace("[mechanics]", "[combat]"))
+        self.write_claim(CLAIM.replace("[mechanics]", "[combat]"))
         with self.assertRaisesRegex(ValueError, "no evidence"):
             self.execute("validate")
 
@@ -250,13 +256,13 @@ class Pilot(unittest.TestCase):
                          ("Z2-5", "Z0"), ("[^Q0001]:", "[^X]:"), (".[^Q0001]", "."),
                          ("Q0001", "Q0002"), ("mechanics", "fantasy"), ("Z2-5, L7", "")]:
             with self.subTest(new=new), self.assertRaises(ValueError):
-                self.note.write_text(CLAIM.replace(old, new))
+                self.write_claim(CLAIM.replace(old, new))
                 self.execute("validate")
 
     def test_excluded_source_cannot_be_cited(self):
         self.execute("import", [self.initial, capture(2, status="empty")])
         source = next(r["source"] for r in self.rows("sources.csv") if r["reason"])
-        self.note.write_text(CLAIM.replace("Q0001", source))
+        self.write_claim(CLAIM.replace("Q0001", source))
         with self.assertRaisesRegex(ValueError, "excluded source"):
             self.execute("validate")
 
@@ -299,3 +305,123 @@ class Pilot(unittest.TestCase):
         (self.root / "private.html").write_text("SYNTHETIC_PRIVATE_FILE")
         with self.assertRaises(ValueError):
             self.execute("validate")
+
+
+    def add_entry(self, folder="buildings", kind="building", title="Example"):
+        category = self.root / folder
+        category.mkdir()
+        (category / "README.md").write_text(
+            f"# {folder.title()}\n\nOur introduction.\n\n"
+            "<!-- icewars:entries -->\n<!-- /icewars:entries -->\n\n"
+            "Our highlight. [Home](../README.md)\n")
+        home = self.root / "README.md"
+        if not home.exists():
+            home.write_text("# Home\n")
+        with home.open("a") as stream:
+            stream.write(f"\n[{folder}]({folder}/README.md)\n")
+        entry = category / "same.md"
+        entry.write_text(CLAIM.replace("mechanic\n", kind + "\n").replace("Example", title)
+                         .replace("sources.csv", "../sources.csv") +
+                         "\n<!-- icewars:links -->\n<!-- /icewars:links -->\n")
+        return entry
+
+    def test_mixed_entries_have_path_aware_references_and_repeatable_indexes(self):
+        self.write_claim(CLAIM + "\n[Read](buildings/same.md#example)\n")
+        first = self.add_entry()
+        second = self.add_entry("resources", "resource", "Fuel")
+        second.write_text(second.read_text() + "\n[Again](../buildings/same.md)\n")
+        index = first.with_name("README.md")
+        with self.assertRaisesRegex(ValueError, "stale"):
+            self.execute("validate")
+        self.execute("generate")
+        self.assertIn("[Example](same.md)", index.read_text())
+        self.assertIn("Our introduction.", index.read_text())
+        self.assertIn("Our highlight.", index.read_text())
+        self.assertIn("[Fuel](../resources/same.md)", first.read_text())
+        self.assertIn("[Example](../example.md)", first.read_text())
+        self.assertNotIn("Referenced by", second.read_text())
+        self.assertIn("buildings/same.md,example.md,resources/same.md", self.execute("report"))
+        before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        self.execute("generate")
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+        second.write_text(second.read_text().replace("[Again](../buildings/same.md)", ""))
+        with self.assertRaisesRegex(ValueError, "stale"):
+            self.execute("validate")
+        self.execute("generate")
+        self.assertNotIn("Fuel", first.read_text())
+
+    def test_nested_claim_still_requires_exact_register_locator_and_aspect(self):
+        entry = self.add_entry()
+        self.edit(mechanics="done")
+        self.execute("generate")
+        valid = entry.read_text()
+        for old, new in [("resource: ../", "resource: "), ("(../sources.csv)", "(sources.csv)"),
+                         ("Q0001", "Q0099"), ("Z2-5", "Z5-2"), ("[mechanics]", "[combat]"),
+                         ("historical-building", "historical-research"),
+                         ("historical-building", "historical-draft")]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                entry.write_text(valid.replace(old, new))
+                self.execute("generate")
+
+    def test_unreachable_entries_missing_indexes_and_broken_navigation(self):
+        self.write_claim(CLAIM)
+        entry = self.add_entry()
+        self.execute("generate")
+        valid = entry.read_text()
+        for url in ("absent.md", "#none", "../example.md#none", "../hidden.csv",
+                    "/example.md", "../../private.md", "sub/../same.md", "%2e%2e/example.md"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                entry.write_text(valid + f"\n[Broken]({url})\n")
+                self.execute("generate")
+        entry.write_text(valid)
+        home = self.root / "README.md"
+        original = home.read_text()
+        for target in ("buildings/README.md", "example.md"):
+            home.write_text(original.replace(target, "README.md"))
+            with self.assertRaisesRegex(ValueError, "orphan"):
+                self.execute("generate")
+        home.write_text(original)
+        index = entry.with_name("README.md")
+        index.write_text(index.read_text().replace("../README.md", "README.md"))
+        with self.assertRaisesRegex(ValueError, "return to home"):
+            self.execute("generate")
+        index.unlink()
+        with self.assertRaisesRegex(ValueError, "missing README"):
+            self.execute("generate")
+
+    def test_nested_public_boundary_before_any_rewrite(self):
+        entry = self.add_entry()
+        index = entry.with_name("README.md")
+        original = index.read_bytes()
+        for name in ("sources.csv", "index.md", "log.md", "private.html", ".hidden.md"):
+            extra = entry.with_name(name)
+            extra.write_text(CLAIM)
+            with self.assertRaises(ValueError):
+                self.execute("generate")
+            extra.unlink()
+        for link in (entry.with_name("copy.md"), self.root / "resources"):
+            link.symlink_to(entry if link.suffix else entry.parent)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                self.execute("generate")
+            link.unlink()
+        entry.write_text(entry.read_text() + "\nfile:///synthetic\n")
+        with self.assertRaisesRegex(ValueError, "private"):
+            self.execute("generate")
+        self.assertEqual(original, index.read_bytes())
+
+    def test_steel_example_tracks_the_canonical_flows(self):
+        # Pin the reviewed results independently of the generator, not another input table.
+        pages = read_pages(ROOT)
+        generated = navigation(ROOT, pages)
+        self.assertEqual(generated[SCENARIO], pages[SCENARIO])
+        self.assertEqual(generated[COMPARISON], pages[COMPARISON])
+        for result in ("**40 Eisen**", "**20 Stahl**", "**22 Energie**"):
+            self.assertIn(result, pages[SCENARIO])
+        for result in ("**80 Stahl/h**", "4 × 22", "**88 Energie/h**", "**90 Energie/h**"):
+            self.assertIn(result, pages[COMPARISON])
+        mine = Path("buildings/grosse-eisenmine.md")
+        pages[mine] = pages[mine].replace("for 5 Energie.", "for 6 Energie.")
+        self.assertIn("**92 Energie/h**", navigation(ROOT, pages)[COMPARISON])
+        pages[mine] = pages[mine].replace("80 Eisen for", "79 Eisen for")
+        with self.assertRaisesRegex(ValueError, "no longer balances"):
+            navigation(ROOT, pages)

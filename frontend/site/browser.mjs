@@ -298,6 +298,24 @@ try {
     expect(await indent('h3')).toBeGreaterThan(await indent('h2'))
     await capture('sections')
 
+    const icewars = 'docs/sources/icewars/'
+    const entryLink = (name) => page.locator('article').getByRole('link', { name, exact: true })
+    await page.goto(icewars + 'index.html')
+    await expect(input).toBeVisible()
+    await capture('icewars')
+    await entryLink('Kleine Eisenmine').click()
+    await expect(page.locator('article')).not.toContainText('x-cf-aspects')
+    await entryLink('From Eisen to Stahl').click()
+    await expect(page.locator('article')).toContainText('22 Energie')
+    await entryLink('Small or large steelworks?').click()
+    await expect(page.locator('article')).toContainText('88 Energie/h')
+    await entryLink('IceWars').click()
+    await entryLink('unlock a steelworks on its own').click()
+    await expect(page.locator('#which-prerequisite-counts')).toBeInViewport()
+    const register = (name) => `${repo}/blob/${revision}/doc/sources/icewars/${name}`
+    await expect(entryLink('Q2894 Z16')).toHaveAttribute('href', register('sources.csv'))
+    await expect(entryLink('review.csv')).toHaveAttribute('href', register('review.csv'))
+
     await page.goto('./')
     await capture('home')
     await page.getByRole('link', { name: /Documentation/ }).click()

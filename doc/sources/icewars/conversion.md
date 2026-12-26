@@ -120,7 +120,7 @@ already gives the small and large recipes under a simpler cost header.[^Q3882][^
 - **Eisen → Stahl.** At the stated rates, two iron and one energy
   per steel. Small, large and complex outputs are 20, 80 and 160/h.
   The complex article independently names the third tier and explicitly
-  excludes bonuses from its 160. See the [mine supply calculation](iron-and-steel.md).[^Q5252][^Q3882][^Q3996]
+  excludes bonuses from its 160. See the [mine supply calculation](scenarios/iron-and-steel.md).[^Q5252][^Q3882][^Q3996]
 - **Stahl → VV4A.** Both Walzwerk articles and the table give two
   steel and one energy per VV4A, at 20 or 80/h. Both require a
   Stahlwerk in the list, with research VV4A or Fusionstechnologie
