@@ -167,6 +167,24 @@ sources:
   - id: Q5226
     resource: sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4933
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4021
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3664
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3759
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4990
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1888
+    resource: sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Flight time, fuel and the last chance to turn back
 
@@ -192,6 +210,34 @@ a speed curve.[^Q2941][^Q3169][^Q3484][^Q3500][^Q2547] *Tarnen* does give one mi
 fleet effect. A Systrans or Lurch can expose the whole approach,
 even with cloaked companions. That establishes no rule about the
 slowest ship or sharing fuel.[^Q1735][^Q2131][^Q2757][^Q3668][^Q4413][^Q5040]
+
+## Which speed applies?
+
+Both captures of *Schiffsgeschwindigkeiten* come through the singular
+redirect and carry revision 10574. Of 58 rows, ten have **zero Gal**.
+Nine of those have positive Sol. The tenth, *Sirius X300*, has two
+zeros. The accompanying explanation distinguishes system-only flight
+from no independent flight. Read eligibility before applying a time
+formula.[^Q3422][^Q3638]
+
+- **Local or carried.** Atombomber and Stormbringer show 350 and 400
+  Sol respectively. Their cards leave Gal blank or show a dash
+  respectively. The table gives explicit zeros and the prose requires
+  a carrier beyond the system. The X300 card uses dashes even for Sol
+  and explicitly rules out any independent movement. No general
+  conversion of missing fields to zero follows.[^Q4933][^Q4021][^Q3664][^Q3422][^Q3638]
+- **Route matters.** With the same endpoints and output, a lone
+  Pflaumenmus (520 Sol, 3,500 Gal) would beat a lone Mule (350 Sol,
+  4,000 Gal) locally but trail it to another system on the direct
+  formulas. Neither their order in a list nor their relative speed
+  locally selects the faster carrier on every leg.[^Q3422][^Q3638][^Q4079]
+- **Check the manifest.** A Nightcrawler has zero Gal, yet is named
+  as a [Pflaumenmus load](ship-roles.md#could-the-first-carrier-take-a-late-bomber).
+  Taking the minimum Gal of every hull including cargo would forbid
+  that trip. No timed mixed run here establishes how independent
+  escorts set speed or how loading affects fuel. A non-cloaking fighter
+  can still expose a Mule. A speed row can even exist for a ship
+  described as unimplemented, such as Downbringer.[^Q3422][^Q4990][^Q1888][^Q5040][^Q3759]
 
 ## Two time calculations
 
@@ -330,8 +376,8 @@ it to either round.[^Q3915][^Q4051][^Q4079][^Q5226]
 [^Q4079]: [Q4079](sources.csv) Z5-26, L82-112
 [^Q4957]: [Q4957](sources.csv) Z6-8, Z17-18, L81-84
 [^Q4976]: [Q4976](sources.csv) Z6-8, Z17-19, L81-84
-[^Q3422]: [Q3422](sources.csv) Z1, Z14, Z26, Z49, Z52, Z60-63
-[^Q3638]: [Q3638](sources.csv) Z1, Z14, Z26, Z49, Z52, Z60-63
+[^Q3422]: [Q3422](sources.csv) Z1-16, Z17-40, Z41-59, Z60-63, L72, L76, L199, L254
+[^Q3638]: [Q3638](sources.csv) Z1-16, Z17-40, Z41-59, Z60-63, L74, L78, L201, L256
 [^Q2098]: [Q2098](sources.csv) Z66-72
 [^Q2962]: [Q2962](sources.csv) Z2-9
 [^Q2866]: [Q2866](sources.csv) Z62-69
@@ -353,3 +399,9 @@ it to either round.[^Q3915][^Q4051][^Q4079][^Q5226]
 [^Q4191]: [Q4191](sources.csv) Z1-12
 [^Q4698]: [Q4698](sources.csv) Z1-12
 [^Q5226]: [Q5226](sources.csv) Z6-8
+[^Q4933]: [Q4933](sources.csv) Z6, Z17
+[^Q4021]: [Q4021](sources.csv) Z6, Z17
+[^Q3664]: [Q3664](sources.csv) Z6-7, Z18-22
+[^Q3759]: [Q3759](sources.csv) Z6, Z17
+[^Q4990]: [Q4990](sources.csv) Z6-9, Z27-36
+[^Q1888]: [Q1888](sources.csv) Z15-18
