@@ -4,12 +4,12 @@
 
 A steelworks and a waterworks can share scarce energy today. Using the waterworks to supply another variable recipe is a different problem. This page separates the guarantee for **one allocation** from the guarantee for **advancing time**.
 
-| Question                                      | Family A                               | Family B                                                                           |
-| --------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- |
-| Where do constrained input budgets come from? | Known before solving ordinary work     | Earlier complete groups can supply later groups                                    |
-| What can compete?                             | Any finite set of funded pools         | All ordinary users of a shared budget must be solved together in this construction |
-| What is proved?                               | One deterministic, feasible allocation | A finite sequence of such allocations under the conditions below                   |
-| Current core                                  | Implemented with extra guards          | Proposal, continuous recipe overlap rejected                                       |
+| Question                                      | Family A                               | Family B                                                                           | Family C                                     |
+| --------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------- |
+| Where do constrained input budgets come from? | Known before solving ordinary work     | Earlier complete groups can supply later groups                                    | Joint balances across stages                 |
+| What can compete?                             | Any finite set of funded pools         | All ordinary users of a shared budget must be solved together in this construction | Dependent stages can compete for inputs      |
+| What is proved?                               | One deterministic, feasible allocation | A finite sequence of such allocations under the conditions below                   | Unique global leximin under fixed conditions |
+| Current core                                  | Implemented with extra guards          | Proposal, continuous recipe overlap rejected                                       | Proposal, overlap rejected                   |
 
 ## Independent budgets
 
@@ -74,14 +74,70 @@ Keep an empty usable water store, no other water supply and two energy/h. Let a 
 
 The production graph points from waterworks to steelworks only. Sharing energy merges the two consumers and turns the water dependency into a self-edge. This is a counterexample to the simple decomposition, **not an impossibility result**. A separate priority policy or simultaneous solver needs its own gameplay and cost argument. A working stock can mask the conflict until it empties.
 
-### The IceWars boundary
+## Shared inputs across stages
+
+**Family C, proposal for [#165](https://github.com/bwoester/cold-frontier/issues/165).** Keep the directed graph of continuous production and consumption acyclic. Allow dependent stages to compete for the same input even when the group test in B fails. The current [overlap guard](https://github.com/bwoester/cold-frontier/issues/131) still rejects these paths.
+
+An independent budget is a residual rate known **before this allocation**. Solar generation can qualify. A delivery supplies stock at a boundary. A positive chemical buffer can defer a fuel constraint until depletion, but its draw and refill still need accounting. If a fuel plant must run now to power its own fuel extraction, that is feedback. Treating its nameplate output as an independent supply would assume the answer.
+
+### A higher upstream rate can be essential
+
+Double the cooled steelworks' water demand from the preceding example. Normalize power by the 2 energy/h available. The pump and steelworks each need the whole power supply at full rate. The pump makes one water/h and steel needs two. Stocks are empty but usable, ice and iron are funded and there are no other claims. At utilizations x and y we need `x + y ≤ 1` and `2y ≤ x`.
+
+Equal positive rates are impossible. Yet both can attain at least t if `3t ≤ 1`. The best common floor is ⅓, with pump ⅔ and steel ⅓. Requiring at least t instead of exactly t lets the supplier do its job.
+
+Add a funded VV4A mill at utilization z needing the same full power. Steel for its current operation is already committed. Energy now requires `x + y + z ≤ 1`.
+
+| Feasible allocation                                       | Pump | Steel | VV4A | Lowest utilization |
+| --------------------------------------------------------- | ---- | ----- | ---- | ------------------ |
+| Equal shares for pump and mill after the water constraint | 2/5  | 1/5   | 2/5  | 1/5                |
+| Maximize the common floor across all three pools          | 1/2  | 1/4   | 1/4  | 1/4                |
+
+The second row follows from `x ≥ 2t` and `y,z ≥ t`. The mill gives up power so the pump can raise steel throughput. Whether players prefer this redistribution is open. Even where B works, joint fairness can change its outcome. Remove the steelworks' direct power draw. B shares energy equally between pump and mill and supports steel at ¼. A joint floor of ⅓ instead needs pump ⅔ and mill ⅓.
+
+### General calculation
+
+Fix a proposed operating set, currently funded pools, capacity permissions and already resolved priorities. Within one regime all continuous coefficients and independent rates are rational constants. Full stores discard excess. No minimum on/off loads are being selected. For each constrained input r, use full consumption a, full production p, independent residual B and the original utilization fractions x with optional ceilings c from [#287](https://github.com/bwoester/cold-frontier/issues/287).
+
+- `0 ≤ x(i) ≤ c(i) ≤ 1`
+- `Σᵢ (a(r,i) − p(r,i)) x(i) ≤ B(r)`
+
+Use only actual eligible concurrent flows through usable stores. A buffer with a deficit limits the span. Zero capacity blocks elapsed use. Discrete outputs cannot finance an earlier operation. Apply [#130](https://github.com/bwoester/cold-frontier/issues/130#issuecomment-7672017928) independently of the fairness objective. A fixed cooling claim cannot force a pump to receive upstream energy. Check actual support for that claim after ordinary allocation, as in the [cooling scenario](../game-design/scenarios/shared-input-allocation.feature). Protecting drinking water is separate.
+
+**Leximin** maximizes the sorted utilizations from smallest to largest. A already achieves this for its ordinary pools. Negative net coefficients in C remove the guarantee that reducing a single pool remains feasible.
+
+1. Maximize t subject to the balances, previous fixed values and `x(i) ≥ t` for all remaining pools.
+2. On the optimal face, fix exactly the pools forced to equal t in every optimum. A simple reference maximizes each remaining coordinate separately while preserving the floor. Ties in one solution alone are insufficient.
+3. Repeat with the rest. The previous optimum remains feasible.
+
+The feasible region is a bounded rational polytope, nonempty when zero work is allowed and all residual budgets are nonnegative. If each remaining pool could exceed the best floor in some optimum, averaging those optima would raise them all. Thus each stage fixes at least one pool. At most n stages determine a unique vector. Rational linear programming suffices, including for several competing suppliers. Exact decisions need rational solutions or certificates, especially for equality tests. The stage count does not bound the cost of a linear program. See [Nace and Pióro, sections 1.4–1.5](https://www.hds.utc.fr/~dnace/recherche/Publication/tutorial-MMF.pdf) for binding tests and alternatives.
+
+### A direct test with one supplier per intermediate
+
+**Sufficient conditions for the proposed shortcut.** Each constrained intermediate has at most one variable supplier pool, plus any independent inflow. Several identical buildings can contribute to one effective pool. Keep different recipes separate. For the cost bound below, each pool supplies at most one constrained continuous intermediate. Other terminal products do not affect the test.
+
+For a proposed floor t visit consumers before suppliers. The least necessary utilization of supplier i for resource r with positive full output P is
+
+`x(i) = max(t, (Σⱼ a(r,j) x(j) − B(r)) / P)`.
+
+Use t for an unfixed terminal pool. A fixed pool must keep its fixed rate and cover any required production. Reject a violated ceiling, fixed value or independent budget. Each downstream requirement is necessary and there is no alternative variable supplier to cover it. By induction the result is componentwise minimal. It passes exactly when the floor is feasible. A second noninterchangeable supplier invalidates this argument because the missing output could be split.
+
+**Example.** In the three-pool example add 1/5 water/h from a natural spring. Required pump utilization becomes `max(t, 2t − 1/5)`. Total normalized energy demand is `3t` up to 1/5 and `4t − 1/5` thereafter. With one normalized power unit, the maximum floor is 3/10, the pump runs at 2/5 and both mills at 3/10.
+
+**How to reach and freeze a level.** For one stage the least required rates are continuous, nondecreasing, convex piecewise-linear functions of t until infeasibility. Evaluate exact slopes to the right of a tie. Visit the next change of branch or binding limit by rational intersections. A flat segment at a limit can still permit increasing t. At the maximum floor, mark capped and previously fixed pools as unable to increase. Propagate that mark from tight independent budgets and tight intermediate balances with an immovable supplier to their consumers. Freeze newly marked pools **at the floor**. In the least solution nobody can compensate by decreasing. Conversely an unmarked increase can be supported by raising the required upstream suppliers along tight paths by a sufficiently small amount. A finite acyclic graph and positive slack on all other limits permit this step.
+
+**Proposed operation bounds for review.** Let n count pools, m resource rows and k input and output incidences. Testing one floor costs `O(n + m + k)`. Per stage each variable supplier takes the maximum of a line and a convex requirement. The line can dominate on only one interval, adding at most two new switch points beyond inherited ones. There are at most m such suppliers. Rescanning at each change with a joint tie rule gives `O((n + m + k)(m + 1))` per stage and at most n stages including individual caps.
+
+With uniform 100% caps there are at most `min(n, m + 1)` distinct levels. Otherwise, more than m levels below full would allow a nonzero perturbation constant within each such level and zero at full, preserving all m resource balances by linear dependence. Choose its sign to increase the lowest changed level and a small enough magnitude to preserve order and bounds. That contradicts leximin. This sharper stage count requires fixing all forced ties together. Neither estimate includes fraction bit costs, changing eligibility, solver trials or event counts. Compare against an independent optimizer before admitting a new strategy. The bounds are derivations for this proposal, not measured core performance.
+
+## The IceWars boundary
 
 The [small chemical factory](../sources/icewars/buildings/kleine-chemiefabrik.md) lists 5 energy for 20 chemicals/h. The [nuclear plant](../sources/icewars/buildings/kraftwerk-atom.md) lists 400 energy/h against 20 chemicals, 5 water and a satisfaction cost. These figures do not settle which terms scale with work in Cold Frontier.
 
-If chemical production consumes energy and the reactor turns continuous chemicals into that same energy, the two stages form a cycle. Producing cooling water with that energy adds another path back. Even independent solar supply does not delete these edges. A steady balance cannot by itself authorize a cold start. If chemicals instead come from independent constant supply and cooling is independently available, a fuel-driven generator supplying industry can fit B. An unbuffered declining chemical yield still violates the constant-rate premise. Fixed plant upkeep needs a separate operating assessment.
+If chemical production consumes energy and the reactor turns continuous chemicals into that same energy, the two stages form a cycle. Producing cooling water with that energy adds another path back. Even independent solar supply does not delete these edges. A steady balance cannot by itself authorize a cold start. The [startup study](../resource-model-study.md#causal-startup-and-release) separates prior running evidence from external support after collapse. If chemicals instead come from independent constant supply and cooling is independently available, a fuel-driven generator supplying industry can fit B. An unbuffered declining chemical yield still violates the constant-rate premise. Fixed plant upkeep needs a separate operating assessment.
 
 ## Where the proof ends
 
-Within an unchanged regime each group returns constant rates. Integrate once until the first relevant stock, funding, protection or external change. A downstream store may empty earlier than any upstream store. Compare all candidate boundaries, settle ties together and reassess. Recomputing a zero balance without a change of state is not a new event.
+With unchanged eligibility, rates, binding stores and policy, each allocation above gives constant rates. Integrate once until the first relevant stock, funding, protection or external change. A downstream store may empty earlier than any upstream store. Compare all candidate boundaries, settle ties together and reassess. Recomputing a zero balance without a change of state is not a new event.
 
 A declining source may be integrable in isolation yet continuously change downstream utilization. Even if every instantaneous allocation is rational at grid times, that alone does not give the accumulated work or a fast next-event search. Neither this proof nor acyclicity bounds the number of regimes. Before relaxing the guard, test the [operating and time assumptions](economy-boundaries.md), joined producers, shared consumers, zero capacity, changing buffers, ties, restore and the rejected shared-energy example.
