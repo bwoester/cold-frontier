@@ -4,19 +4,19 @@ title: Reading the Liste von Förderungsgebäuden
 sources:
   - id: Q3882
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4026
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5141
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q0104
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -85,13 +85,13 @@ sources:
     x-cf-aspects: [mechanics]
   - id: Q4112
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1948
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q2473
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3984
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -112,10 +112,10 @@ sources:
     x-cf-aspects: [mechanics]
   - id: Q1935
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2490
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3372
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -176,6 +176,24 @@ sources:
   - id: Q4608
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3423
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
+  - id: Q4008
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
+  - id: Q4003
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
+  - id: Q3187
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
+  - id: Q3994
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
+  - id: Q4196
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -271,6 +289,60 @@ serves a different purpose.[^Q2881][^Q3911][^Q4114][^Q3418][^Q4029][^Q2508]
   as in Q4026. The table still gives the same [conversion bills](../mechanics/conversion.md)
   including the disputed water power cost. A redirect supplies another
   path to the claim.[^Q4113][^Q5141][^Q4026]
+
+## How much energy did water cost?
+
+**Compare like units.** Divide each hourly input by hourly water output.
+For [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md) and
+[Wasserwerk](../buildings/wasserwerk.md), both accounts give **two ice
+per water**. The building articles give **one energy per water** and the
+lists give **two**. [AlphaEins](../buildings/eisschmelzanlage-alphaeins.md)
+also gives two of each in the lists. Its article supplies no numerical
+alternative.[^Q3423][^Q4008][^Q4003][^Q4112][^Q2508][^Q3882]
+
+**Compare scale.** At the reported rates one Wasserwerk matches four
+MkIV units within either account. In the later lists one AlphaEins
+matches three Wasserwerke or twelve MkIV units on all three flows.
+Only if the rows describe full operation do these ratios compare
+capacities. No maximum is labelled. Divide the Wasserwerk’s hourly
+energy by the corresponding energy per water to check the result.
+Both readings recover 40 water/h, which at two ice per water gives
+80 ice/h. The sources give build times and research fields but leave
+construction prices, population charges, staffing, site and count
+limits open for these converters.[^Q4008][^Q2508][^Q3882][^Q4113]
+
+**Which period?** The higher energy figures persist through revisions
+8586, 8869, 8934 and 9425. These tables already tie consumption to
+the setting under a simple hourly cost heading. None lists AlphaEins.[^Q1935][^Q2473][^Q2490][^Q2508]
+All three articles show the same edit minute on 25 February 2008.[^Q3423][^Q4008][^Q4003]
+The higher figures return alongside AlphaEins in 11338, 11618 and
+both layouts of 11652. Only this later series explicitly includes
+conversion in the heading. The build times and research names stay
+the same wherever the models recur.[^Q3882][^Q4026][^Q4113][^Q5141]
+A later capture of an article cannot date a rule change. The two
+[rolling mill articles](#which-building-does-a-prerequisite-name) from
+the same minute agree with their respective list rates. A universal
+doubling of article costs fails that comparison.[^Q3187][^Q3994][^Q2508][^Q3882]
+
+**How to test a fixed charge.** Suppose one MkIV actually draws the
+higher listed amount at full output. At five water per hour, a purely
+proportional bill would draw ten energy per hour. A standing charge of
+ten per hour plus one per water would draw fifteen.
+At zero output with the plant still enabled these predictions fall to
+zero and ten respectively. These are test cases. The sources give no
+such measurements.[^Q3423][^Q3882] Compare [conversion settings and actual debits](../mechanics/conversion.md#three-chains-and-two-water-bills).
+
+### Did the waterworks come in two sizes?
+
+The wiki uses *ts* for MkIV, *ww* for Wasserwerk and *es(a1)* for
+AlphaEins.[^Q4196] The [IW-12 diagram](../../icewars-catalog.md#inventory)
+shows *gr.Wasserw.* under VV4A beside the rolling mill and large
+steelworks. That position fits the [research gate](../research/vv4a.md)
+of the Wasserwerk, whose name gives no size. The prefix could mark
+a larger alternative to MkIV, another tier or an earlier name.
+Neither the shared gate nor the fourfold output identifies a separate
+small Wasserwerk or assigns the diagram label a recipe. A dated menu
+showing both sizes with their gates would distinguish those readings.[^Q2508][^Q3882]
 
 ## Which asteroid supplied iron?
 
@@ -393,6 +465,7 @@ for research or shipyard worlds. Neither requires that use.
 - [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [Eiscrusher der Sirius Corp, Typ Glace la mine](../buildings/glace.md)
 - [Eisen](../resources/eisen.md)
+- [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md)
 - [extraterrestrischer Bergbau](../research/extraterrestrischer-bergbau.md)
 - [Gold](../features/gold.md)
 - [Goldmine](../buildings/goldmine.md)
@@ -408,9 +481,11 @@ for research or shipyard worlds. Neither requires that use.
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Steuern, Credits and unemployment support](../mechanics/taxes.md)
 - [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
+- [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 - [VV4A research](../research/vv4a.md)
 - [VV4A-Walzwerk](../buildings/walzwerk.md)
+- [Wasserwerk](../buildings/wasserwerk.md)
 - [What counted as a resource in IceWars?](resource-quantities.md)
 - [Zufriedenheit, Streik and Aufstände](../mechanics/strikes.md)
 
@@ -474,3 +549,9 @@ for research or shipyard worlds. Neither requires that use.
 [^Q3858]: [Q3858](../sources.csv) Z18-27
 [^Q4340]: [Q4340](../sources.csv) Z18-27
 [^Q4608]: [Q4608](../sources.csv) Z4
+[^Q3423]: [Q3423](../sources.csv) Z1
+[^Q4008]: [Q4008](../sources.csv) Z1
+[^Q4003]: [Q4003](../sources.csv) Z1
+[^Q3187]: [Q3187](../sources.csv) Z1
+[^Q3994]: [Q3994](../sources.csv) Z1
+[^Q4196]: [Q4196](../sources.csv) Z37, Z117, Z130, L117, L197, L210

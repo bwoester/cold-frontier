@@ -201,6 +201,7 @@ or delay until recovery.[^Q3114][^Q3163][^Q3520][^Q4122][^Q4886][^Q5197]
 - [Lager and the last free slot](storage.md)
 - [Startseite and the limits of a warning](colony-overview.md)
 - [Steuern, Credits and unemployment support](taxes.md)
+- [Umwandlung from input to output](conversion.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 

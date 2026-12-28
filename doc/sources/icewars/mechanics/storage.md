@@ -114,7 +114,7 @@ between available, reserved and protected goods.
 [chemische Elemente](../resources/chemische-elemente.md) and [Energie](../resources/energie.md), and unlimited [Eisen](../resources/eisen.md), Stahl and VV4A.
 It recommends bringing water and expansion materials first and staging
 the rest. A normal colony ship supplies a [Kolozentrale](../buildings/koloniezentrale.md) with some iron,
-power and steel conversion plus an Eiscrusher and [Tauchsieder](../buildings/tauchsieder-mkiv.md). The
+power and steel conversion plus an Eiscrusher and [Tauchsieder](../analyses/colony-ships.md#what-could-the-colony-use). The
 interstellar case lacks the latter pair. The later account suspends
 deductions during construction of the centre, without enumerating them.[^Q0057][^Q3333]
 A Bunker protects stock within storage. It adds no space.[^Q1331]

@@ -34,7 +34,7 @@ sources:
 
 The spring supplies 5–50 [Wasser](../resources/wasser.md) without [Eis](../resources/eis.md) or [Energie](../resources/energie.md). The unit of time is open. The display can precede credit until the [Koloniezentrale](../buildings/koloniezentrale.md) is complete. A Kampfbasis can benefit too. Its removal reportedly dries the spring permanently.[^Q4449][^Q4971]
 
-Earlier wording *Mystische Quelle*, later *Natürliche Quelle*. The passage distinguishes this site benefit from a [Tauchsieder](../buildings/tauchsieder-mkiv.md).[^Q0507][^Q1947][^Q4449][^Q0513][^Q1746][^Q4046][^Q4047][^Q4455]
+Earlier wording *Mystische Quelle*, later *Natürliche Quelle*. The passage distinguishes this site benefit from a Tauchsieder.[^Q0507][^Q1947][^Q4449][^Q0513][^Q1746][^Q4046][^Q4047][^Q4455]
 
 **Context** · [Kolonisation from dispatch to resettlement](../mechanics/colonisation.md) · [Umwandlung from input to output](../mechanics/conversion.md)
 

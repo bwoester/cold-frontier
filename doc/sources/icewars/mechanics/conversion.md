@@ -98,6 +98,9 @@ sources:
   - id: Q4971
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3234
+    resource: ../sources.csv
+    x-cf-aspects: [buildings]
 ---
 # Umwandlung from input to output
 
@@ -111,20 +114,35 @@ usually recommends maximum steel. Neither establishes the default.[^Q1424][^Q525
 
 ## Three chains and two water bills
 
-Read the second table of *Liste von Förderungsgebäuden* (11338) as
-hourly flows **including conversion costs**, distinct from construction
-duration. Its notes make input use depend on settings and assume no
-government or genetic adjustments. The older *Förderungsgebäude* table
-already gives the small and large recipes under a simpler cost header.[^Q3882][^Q2508]
+Revisions 9425 and 11338 make material and energy use depend on
+*Umwandlung*. The older table labels expenses per hour. The later
+conversion header explicitly **includes conversion costs**. Both
+exclude government and genetic adjustments. A 100% reference planet with 30% ice
+density tells us neither the chosen quantity nor how much the
+plant can convert at maximum. Keep the [ice yield](ice-extraction.md)
+of the mine separate.[^Q2508][^Q3882]
 
 - **[Eisen](../resources/eisen.md) → [Stahl](../resources/stahl.md).** Two iron and one energy per steel. Compare [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md), [Großes Stahlwerk](../buildings/grosses-stahlwerk.md) and [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md) against the [mine supply calculation](../scenarios/iron-and-steel.md) and the third-tier account.[^Q5252][^Q3882][^Q3996]
 - **Stahl → VV4A.** Compare [VV4A-Walzwerk](../buildings/walzwerk.md) and [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md). With no inventory draw or bonuses, four iron and three conversion energy cover one unit excluding extraction. Equal small tiers alone cannot run both at full speed. One small mill draws 40 steel/h.[^Q3187][^Q3994][^Q3882][^Q5252]
-- **[Eis](../resources/eis.md) → [Wasser](../resources/wasser.md).** The [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md) and [Wasserwerk](../buildings/wasserwerk.md) accounts agree with the lists on material and output. Their energy bills imply **one versus two [Energie](../resources/energie.md) per Wasser**. Compare Z25–26 and Z31–32 before dating a change. The [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md) layouts confirm the ingredients alone.[^Q3423][^Q4008][^Q2508][^Q3882][^Q4003][^Q4112]
+- **[Eis](../resources/eis.md) → [Wasser](../resources/wasser.md).** [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md) and [Wasserwerk](../buildings/wasserwerk.md) have two competing [Energie](../resources/energie.md) figures for the same ice and water flows. The [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md) article names the materials and product. Only the list quantifies them. See the [unit costs and scale comparison](../analyses/production-buildings.md#how-much-energy-did-water-cost).[^Q3423][^Q4008][^Q2508][^Q3882][^Q4003][^Q4112]
 
-A separate fixed operating component could explain the water gap, as
-could stale figures or a mistake. Compare an idle, half-set and fully
-set building in the same round, keeping other consumers fixed. Check
-actual stock deltas as well as gross and expense columns.
+**What gets debited?** The [production display](production-display.md)
+distinguishes income from recurring expenses for upkeep, conversion
+and population.[^Q3234] The lists give no split for a particular converter.
+Adding the article figure to an inclusive cost risks counting the same
+work twice. The difference alone cannot establish fixed upkeep.
+Different accounting scopes, settings with different effective
+capacities, stale information and a shared editorial error remain
+possible. A change of load alone at a constant unit cost would also
+change water output.[^Q2508][^Q3882]
+
+Compare one enabled plant at zero, intermediate and maximum settings
+against an otherwise identical colony without it. Keep stocks ample,
+storage space available and other flows and modifiers fixed. Record
+the selected quantity, credited water, input stocks and expenses over
+the same update interval. A debit at zero would separate standing consumption
+from a purely proportional bill. A second positive rate tests whether
+the remaining cost scales with actual output.
 
 ## Faster conversion or cheaper units?
 
@@ -258,3 +276,4 @@ automatic. Compare the [last-slot probes](storage.md).
 [^Q4449]: [Q4449](../sources.csv) Z9-17
 [^Q4455]: [Q4455](../sources.csv) Z16-23
 [^Q4971]: [Q4971](../sources.csv) Z62-65
+[^Q3234]: [Q3234](../sources.csv) Z10
