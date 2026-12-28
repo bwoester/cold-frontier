@@ -20,9 +20,24 @@ let references = 0
 
 function checkNavigation(document, file) {
   const menu = document.querySelector('.documents nav')
-  const target = (link) => decodeURIComponent(link.href.slice(base.length))
-  assert.deepEqual([...menu.querySelectorAll('a')].map(target).sort(), pages, file)
+  const target = (link) => decodeURIComponent(link.href.slice(base.length).split('#')[0])
+  // Check exact coverage from the source paths, independent of corpus size.
+  // A full tree on an ordinary article would include unrelated pages here.
+  const expected = new Set(['docs/index.html', file])
+  const folders = file.split('/').slice(1, -1)
+  let directory = 'docs/'
+  for (const folder of folders) {
+    directory += folder + '/'
+    if (sources.get(directory + 'index.html')?.endsWith('/README.md')) {
+      expected.add(directory + 'index.html')
+    }
+  }
+  if (sources.get(file).endsWith('/README.md')) {
+    for (const page of pages) if (page.startsWith(directory)) expected.add(page)
+  }
+  assert.deepEqual([...menu.querySelectorAll('a')].map(target).sort(), [...expected].sort(), file)
   assert.deepEqual([...menu.querySelectorAll('[aria-current="page"]')].map(target), [file])
+  assert.equal(menu.querySelectorAll('details[open]').length, folders.length, file)
   for (const group of menu.querySelectorAll('details')) {
     assert.equal(group.open, !!group.querySelector('[aria-current]'), file)
   }

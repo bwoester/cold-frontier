@@ -76,6 +76,19 @@ later yield. Run `npm run test:unit -- --run` here to check those effects in
 [the mining tests](../src/explainers/economy/__tests__/mining.spec.ts).
 When changing the example, compare the default chart with the Markdown rows.
 
+## Directory navigation
+
+Open **Documents** on an article to see its path. Select a directory title
+to browse its subtree, or **All documents** to open the full tree on the
+documentation home page. On phones the menu opens automatically when you
+follow that link. The arrow toggles a group independently of its title.
+Directories without a README have a toggle and no overview link.
+
+The build derives the tree from `doc/`. Each README lists its descendants,
+with directories first and entries sorted by display title. Other pages
+include only their ancestors and the current page. All links and toggles
+work without JavaScript.
+
 ## Search
 
 Use **Search docs** on any article. Type a term such as `waterworks`, then

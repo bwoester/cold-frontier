@@ -102,10 +102,10 @@ md.renderer.rules.fence = (tokens, i, ...args) =>
     ? '<pre class="mermaid" data-pagefind-ignore>' + escape(tokens[i].content) + '</pre>'
     : fence(tokens, i, ...args)
 
-function directory(title, path) {
-  return { title, path, groups: new Map(), pages: [] }
+function directory(title) {
+  return { title, groups: new Map(), pages: [] }
 }
-const tree = directory('doc', '')
+const tree = directory('doc')
 const entries = markdownFiles.map((file) => {
   const dir = dirname(file)
   const source = read(publicFile(file))
@@ -123,12 +123,13 @@ const entries = markdownFiles.map((file) => {
   const fallback = overview ? basename(join(docs, dir)) : basename(file)
   const title = h1 < 0 ? fallback : headingText(tokens[h1 + 1])
   // Source lists already appear next to the claims. Keep the full YAML in Git.
-  const page = { file, title, tokens, front: history ? null : front }
+  const page = { file, title, tokens, front: history ? null : front, ancestors: [] }
 
   let group = tree
   for (const name of file.split('/').slice(0, -1)) {
-    if (!group.groups.has(name)) group.groups.set(name, directory(name, group.path + name + '/'))
+    if (!group.groups.has(name)) group.groups.set(name, directory(name))
     group = group.groups.get(name)
+    page.ancestors.push(group)
   }
   if (overview) {
     group.overview = page
@@ -143,23 +144,31 @@ function headingText(token) {
 
 const byTitle = (a, b) => a.title.localeCompare(b.title, 'en')
 function navigation(current, root) {
-  function link(page) {
+  function link(page, label = page.title, fragment = '') {
     const active = page === current ? ' aria-current="page"' : ''
-    return `<a href="${root}/${encodePath(route(page.file))}"${active}>${escape(page.title)}</a>`
+    return `<a href="${root}/${encodePath(route(page.file))}${fragment}"${active}>${escape(label)}</a>`
+  }
+
+  function branch(group, content, open = false) {
+    const label = group.overview ? link(group.overview) : escape(group.title)
+    return `<details${open ? ' open' : ''}><summary>${label}</summary><div>${content}</div></details>`
   }
 
   function children(group) {
     const groups = [...group.groups.values()].sort(byTitle)
     return [
-      ...groups.map((child) => {
-        const open = current.file.startsWith(child.path) ? ' open' : ''
-        const label = child.overview ? link(child.overview) : escape(child.title)
-        return `<details${open}><summary>${label}</summary><div>${children(child)}</div></details>`
-      }),
-      ...group.pages.toSorted(byTitle).map(link),
+      ...groups.map((child) => branch(child, children(child))),
+      ...group.pages.toSorted(byTitle).map((page) => link(page)),
     ].join('\n')
   }
-  return link(tree.overview) + children(tree)
+
+  // List each document once per ancestor overview. Ordinary articles need
+  // only their own path, regardless of how many siblings they have.
+  if (current === tree.overview) return link(current) + children(tree)
+  const parent = current.ancestors.at(-1)
+  let path = parent?.overview === current ? children(parent) : link(current)
+  for (const group of current.ancestors.toReversed()) path = branch(group, path, true)
+  return link(tree.overview, 'All documents', '#docs:tree') + path
 }
 
 for (const page of entries) {
@@ -244,7 +253,7 @@ ${content.includes('class="mermaid"') ? `<script src="${root}/mermaid.min.js"></
 <a href="${root}/../storybook/">Storybook</a><a data-source="doc/${escape(file)}" href="${sourceURL('doc/' + file, preview)}">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
-<details open class="documents"><summary>All documents</summary><nav aria-label="Documents">${navigation(page, root)}</nav></details>
+<details open class="documents" id="docs:tree"><summary>${page === tree.overview ? 'All documents' : 'Documents'}</summary><nav aria-label="Documents">${navigation(page, root)}</nav></details>
 ${toc.length ? `<details open><summary>On this page</summary>${toc.join('\n')}</details>` : ''}
 </aside>
 <script>
@@ -255,7 +264,7 @@ addEventListener('DOMContentLoaded', () => new PagefindUI({
 }))
 const menu = document.querySelector('.documents')
 if (matchMedia('(max-width:760px)').matches)
-  document.querySelectorAll('aside > details').forEach(d => d.open = false)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
 menu.addEventListener('toggle', () => {
   if (!menu.open) return
   const current = menu.querySelector('[aria-current]')
