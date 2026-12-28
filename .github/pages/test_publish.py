@@ -1,37 +1,36 @@
-import io
+import json
 import os
+import subprocess
 import tempfile
 import unittest
-import zipfile
 from contextlib import chdir
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
 import publish as p
 
 
-def archive(extra=None):
-    data = io.BytesIO()
-    with zipfile.ZipFile(data, 'w') as z:
-        for name in ['index.html', 'docs/index.html', 'storybook/index.html', 'storybook/iframe.html']:
-            z.writestr(name, '<body>site</body>')
-        if extra:
-            z.writestr(extra, 'bad')
-    return data.getvalue()
-
-
-def pull(sha='a' * 40):
-    return dict(number=123, user=dict(login=p.REPO.split('/')[0]), state='open',
+def pull(sha='a' * 40, number=293):
+    return dict(number=number, user=dict(login=p.REPO.split('/')[0]), state='open',
                 base=dict(ref='main'), head=dict(ref='test', sha=sha, repo=dict(full_name=p.REPO)))
+
+
+def site(item, root):
+    for name in ['index.html', 'docs/index.html', 'storybook/index.html', 'storybook/iframe.html']:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('<body>site</body>')
 
 
 class Publication(unittest.TestCase):
     def setUp(self):
         self.enterContext(chdir(self.enterContext(tempfile.TemporaryDirectory())))
-        self.enterContext(patch.dict(os.environ, GITHUB_EVENT_NAME='workflow_run',
-                                     GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1',
-                                     GITHUB_OUTPUT='results', PREVIEWS='[]', CLEANUP='true'))
+        self.enterContext(patch.dict(os.environ, GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1',
+                                     GITHUB_OUTPUT='results'))
+        self.api = self.enterContext(patch.object(p, 'api'))
+        self.api.return_value = pull()
+        self.download = self.enterContext(patch.object(p, 'download', side_effect=site))
+        self.files = self.enterContext(patch.object(p, 'branch', return_value={}))
 
     def test_owner_drafts_only(self):
         pr = pull()
@@ -42,57 +41,102 @@ class Publication(unittest.TestCase):
         pr['head']['repo'] = dict(full_name='fork/test')
         self.assertFalse(p.trusted(pr))
 
-    def test_failed_checks_and_older_main_cannot_win(self):
-        failed = dict(head_repository=dict(full_name=p.REPO), pull_requests=[dict(number=123)],
-                      conclusion='failure', run_number=4, event='push')
-        with patch.object(p, 'api', return_value=dict(workflow_runs=[failed])):
-            self.assertFalse(p.eligible(pull()))
-            self.assertIsNone(p.main_candidate(dict(run=5)))
+    def test_failed_checks_cannot_win(self):
+        failed = dict(head_repository=dict(full_name=p.REPO), pull_requests=[dict(number=293)],
+                      conclusion='failure')
+        self.api.return_value = dict(workflow_runs=[failed])
+        self.assertFalse(p.eligible(pull()))
 
-    def test_stale_or_missing_preview_preserves_snapshot(self):
-        with patch.object(p, 'main_candidate', return_value=None), \
-             patch.object(p, 'load', return_value=('old', {'main': {}, '123': dict(sha='b'*40)})), \
-             patch.object(p, 'api', return_value=pull()), patch.object(p, 'save') as save:
-            os.environ['PREVIEWS'] = '[{"number":"123","sha":"outdated"}]'
-            for value in (archive(), None):
-                with patch.object(p, 'download', return_value=value):
-                    p.assemble()
-            save.assert_not_called()
+    def test_head_changes_after_planning(self):
+        run = dict(head_repository=dict(full_name=p.REPO), pull_requests=[dict(number=293)],
+                   conclusion='success')
+        self.api.side_effect = [dict(workflow_runs=[run]), dict(workflow_runs=[]), pull('b'*40)]
+        with patch.object(subprocess, 'check_output', return_value=json.dumps(pull()).encode()):
+            p.plan()
+        outputs = dict(line.split('=', 1) for line in Path('results').read_text().splitlines())
+        item = json.loads(outputs['writes'])[0]
+        self.assertEqual(item['target'], 'pr/293')
+        self.assertFalse(p.prepare(item))
 
-    def test_cleanup_and_reopen(self):
-        now = datetime.now(timezone.utc)
-        pr = dict(pull(), state='closed', closed_at=(now - timedelta(days=7)).isoformat())
-        self.assertFalse(p.expired(pr, now - timedelta(seconds=1)))
-        self.assertTrue(p.expired(pr, now))
-        self.assertFalse(p.expired(dict(pr, state='open'), now))
-        state = {slot: dict(sha='a'*40) for slot in ['main', '123', '456']}
-        with patch.object(p, 'load', return_value=('old', state)), \
-             patch.object(p, 'main_candidate', return_value=None), \
-             patch.object(p, 'api', side_effect=lambda path: pr if path == 'pulls/123' else pull()), \
-             patch.object(p, 'git', return_value=archive()), patch.object(p, 'save') as save:
-            p.assemble()
-            self.assertEqual(set(save.call_args.args[2]), {'main.zip', '456.zip'})
-        self.assertFalse(Path('public-site/pr/123').exists())
-        self.assertNotIn('PR #', Path('public-site/index.html').read_text())
-        for name in ['docs/index.html', 'storybook/index.html']:
-            self.assertIn('PR #456', Path('public-site/pr/456', name).read_text())
+    def test_older_main_cannot_win_on_retry(self):
+        with patch.object(p, 'revision', return_value=dict(build=5)):
+            self.assertFalse(p.prepare(dict(number=0, sha='c'*40, build=4)))
 
-    def test_zip_boundaries(self):
-        for i, bad in enumerate(['../escape', '/absolute', '.git/config', 'pr/123/file', 'a\\b']):
-            with self.assertRaises(ValueError):
-                p.extract(archive(bad), Path(str(i)), 'main', '', 10000)
-        with self.assertRaises(ValueError):
-            p.extract(archive(), Path('limit'), 'main', '', 1)
+    def test_invalid_or_over_budget_preview_leaves_other_writers_independent(self):
+        # The old sites fit together. A 1.7 KB preview fits alone but not alongside its sibling.
+        self.files.return_value = {'pr/293/old': 1400, 'pr/456/old': 1000}
+        self.enterContext(patch.object(p, 'PREVIEW_LIMIT', 2500))
 
-    def test_durable_snapshot_and_refresh(self):
-        p.git('init', '--bare', '-q', 'store')
-        p.git('init', '-q', 'client')
-        with chdir('client'):
-            p.git('remote', 'add', 'origin', '../store')
-            old, state = p.load()
-            for n in (1, 2):
-                state['main'] = dict(run=n)
-                p.save(old, state, {'main.zip': archive()})
-                old, actual = p.load()
-                self.assertEqual(actual, state)
-                self.assertEqual(p.git('show', old + ':main.zip')[:2], b'PK')
+        def large(item, root):
+            site(item, root)
+            (root / 'extra').write_bytes(b'x' * 1100)
+
+        # A corrupt ZIP causes the CLI to exit unsuccessfully before the write step.
+        error = subprocess.CalledProcessError(1, 'gh run download')
+        for failure, expected in [(error, subprocess.CalledProcessError), (large, ValueError)]:
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as d, chdir(d):
+                with patch.object(p, 'download', side_effect=failure):
+                    with self.assertRaises(expected):
+                        p.prepare(dict(number=293, sha='a'*40))
+            with tempfile.TemporaryDirectory() as d, chdir(d):
+                self.assertTrue(p.prepare(dict(number=0, sha='c'*40, build=5)))
+                self.assertNotIn('PR #', Path('candidate/index.html').read_text())
+            with tempfile.TemporaryDirectory() as d, chdir(d):
+                self.api.return_value = pull(number=456)
+                self.assertTrue(p.prepare(dict(number=456, sha='a'*40)))
+                for name in ['docs/index.html', 'storybook/index.html']:
+                    self.assertIn('PR #456 · aaaaaaaaaaaa', Path('candidate', name).read_text())
+
+    def test_check_only_for_current_published_head(self):
+        os.environ['SITE'] = 'https://example.org/cold-frontier/'
+        path = Path('site/pr/293/revision.json')
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(dict(sha='a'*40)))
+        self.api.side_effect = [pull('b'*40), pull(), dict(check_runs=[]), {}]
+        p.links()
+        self.api.assert_called_once_with('pulls/293')
+        p.links()
+        endpoint, check = self.api.call_args.args
+        self.assertEqual(endpoint, 'check-runs')
+        self.assertEqual(check['details_url'], os.environ['SITE'] + 'pr/293/')
+        self.assertEqual(check['head_sha'], 'a'*40)
+
+    def test_extracted_tree_boundaries(self):
+        for bad in ['.git/config', 'pr/123/file', 'a\\b', 'link']:
+            with self.subTest(path=bad), tempfile.TemporaryDirectory() as d, chdir(d):
+                path = Path('candidate', bad)
+                path.parent.mkdir(parents=True)
+                if bad == 'link':
+                    path.symlink_to('../outside')
+                else:
+                    path.write_text('bad')
+                with self.assertRaises(ValueError):
+                    p.prepare(dict(number=293, sha='a'*40))
+
+    def test_missing_site(self):
+        self.download.side_effect = None
+        with self.assertRaisesRegex(ValueError, 'Missing index.html'):
+            p.prepare(dict(number=293, sha='a'*40))
+
+
+class Branch(unittest.TestCase):
+    def test_first_publish_and_existing_tree(self):
+        with tempfile.TemporaryDirectory() as d, chdir(d):
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                                *args], check=True)
+
+            git('init', '-q', '--bare', 'remote')
+            git('init', '-q', '-b', 'gh-pages', 'client')
+            with chdir('client'):
+                git('remote', 'add', 'origin', '../remote')
+                self.assertEqual(p.branch(), {})
+                path = Path('pr/293/revision.json')
+                path.parent.mkdir(parents=True)
+                path.write_text('{"sha":"abc"}')
+                git('add', '.')
+                git('commit', '-qm', 'sample')
+                git('push', '-q', 'origin', 'gh-pages')
+                files = p.branch()
+                self.assertEqual(files[str(path)], path.stat().st_size)
+                self.assertEqual(p.revision(files, str(path)), dict(sha='abc'))

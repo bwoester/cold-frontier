@@ -4,11 +4,9 @@ on:
   workflow_run:
     workflows: [Project site]
     types: [completed]
-  schedule:
-    - cron: '37 3 * * *'
   workflow_dispatch:
 
-# Pending runs can coalesce. Each writer reconciles all slots from GitHub.
+# Pending runs can coalesce. Reconcile all eligible builds under one lock.
 concurrency:
   group: project-site-publication
   cancel-in-progress: false
@@ -26,8 +24,11 @@ jobs:
       pull-requests: read
     outputs:
       previews: ${{ steps.plan.outputs.previews }}
+      writes: ${{ steps.plan.outputs.writes }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,40 +65,71 @@ jobs:
           npm run check:site
       - uses: actions/upload-artifact@v7
         with:
-          name: preview-${{ matrix.number }}-${{ matrix.sha }}-${{ github.run_attempt }}
+          name: ${{ matrix.artifact }}
           path: frontend/dist/site
           if-no-files-found: error
           retention-days: 2
 
-  assemble:
+  # No PR code runs here. An invalid or missing candidate fails only its own job.
+  store:
     needs: [plan, preview]
-    if: "!cancelled() && needs.plan.result == 'success'"
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.writes != '[]'"
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: read
       pull-requests: read
-    outputs:
-      deploy: ${{ steps.bundle.outputs.deploy }}
-      checks: ${{ steps.bundle.outputs.checks }}
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.writes) }}
     steps:
       - uses: actions/checkout@v6
-      - id: bundle
+        with:
+          persist-credentials: false
+      - id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIEWS: ${{ needs.plan.outputs.previews }}
-          CLEANUP: ${{ vars.CLEANUP_PR_PREVIEWS }}
-        run: python3 .github/pages/publish.py assemble
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.bundle.outputs.deploy == 'true'
+          ITEM: ${{ toJSON(matrix) }}
+        run: python3 .github/pages/publish.py prepare
+      - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.8.0
+        if: steps.prepare.outputs.accepted == 'true'
         with:
-          path: public-site
+          branch: gh-pages
+          folder: candidate
+          target-folder: ${{ matrix.target }}
+          clean: true
+          clean-exclude: ${{ matrix.number == 0 && '/pr/' || '' }}
+          force: false
+          attempt-limit: 1
+
+  # Package the actual branch tip, including successful sibling writes.
+  bundle:
+    needs: [plan, store]
+    if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.plan.outputs.writes != '[]' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.tree.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v6
+        id: tree
+        with:
+          ref: gh-pages
+          persist-credentials: false
+      - run: test -s index.html && test -s revision.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
 
   deploy:
-    needs: assemble
-    if: "!cancelled() && needs.assemble.result == 'success' && needs.assemble.outputs.deploy == 'true'"
+    needs: bundle
+    if: "!cancelled() && needs.bundle.result == 'success'"
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -106,12 +138,17 @@ jobs:
     outputs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject a partial rerun with an obsolete bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.bundle.outputs.revision }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq .object.sha)" = "$REVISION"
       - id: deployment
         uses: actions/deploy-pages@v4
 
   links:
-    needs: [assemble, deploy]
-    if: always() && needs.deploy.result == 'success'
+    needs: [bundle, deploy]
+    if: "!cancelled() && needs.deploy.result == 'success'"
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -121,8 +158,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.bundle.outputs.revision }}
+          path: site
+          sparse-checkout: |
+            /pr/*/revision.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
-          CHECKS: ${{ needs.assemble.outputs.checks }}
           SITE: ${{ needs.deploy.outputs.url }}
         run: python3 .github/pages/publish.py links
