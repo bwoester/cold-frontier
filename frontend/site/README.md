@@ -33,6 +33,12 @@ Run `npm run test:site` or `npm run test:site -- /cold-frontier/pr/123/`.
 Each starts a temporary server on port 4190 and saves desktop and mobile captures
 in `test-results/site/`. The same output works at any directory prefix with a trailing slash.
 
+Run `npm run test:previews` after the site build to exercise main and two
+simulated PRs on one local origin. The test marks copies of the same output
+and checks a direct article link, a reloaded Storybook story, its iframe and
+the project hub. It refreshes main and one PR while retaining the other.
+It does not publish or test GitHub permissions, build ordering or retention.
+
 ## Building encyclopedia
 
 [Regenerate the catalog](../../tooling/README.md) after editing building content.
@@ -148,7 +154,47 @@ For a deployment error check Pages source, environment protection and token perm
 A failed build never reaches deployment. Disabling the variable stops future
 deployments and leaves the published site in place.
 
-Pages replaces the entire site on each deployment. Before enabling #147, serialize
-publication across all writers and assemble main and all retained preview directories
-from durable, trusted build outputs into one artifact. Updating main alone would
-otherwise remove previews.
+## PR previews
+
+[Publish project site](../../.github/workflows/publish-site.yml) runs on main after
+Project site completes, daily at 03:37 UTC and on manual dispatch. The same
+`PUBLISH_PAGES` switch gates both main and previews. After merging, check the
+first **Project site** main run, then **Publish project site**. For a manual
+retry, run the publisher on main. If no checked main archive exists, run
+Project site on main first.
+
+Only open PRs targeting main from this repository and authored by its individual
+owner qualify, including drafts. The current head must have passed the relevant
+Project site PR workflow. Writers to these branches must be trusted to serve
+active content under the same public origin as main. Preview builds use the
+head SHA for source links and run with read-only permissions on separate
+runners without a shared npm cache. The normal PR check still tests the merge.
+Forks and other authors get no public preview. Never put secrets in site output.
+
+One serialized publisher reconciles all slots even if pending events coalesce.
+It takes checked main artifacts in increasing workflow run order and rechecks
+open PR heads before accepting their files. The assembly job runs main code
+and treats archives as data. Only the deploy job receives Pages and OIDC
+permissions. The links job creates a **Project site preview #N** check on the
+published commit. Its Details link opens `/cold-frontier/pr/N/`. No comments
+are sent. A failed build leaves the last successful version at that URL.
+Check the revision badge before reviewing.
+
+Reserve the orphan branch `pages-snapshots` for Actions. Allow the publisher
+to create and replace it with a lease. It stores one ZIP per retained site
+and a manifest. Never use it as the Pages source. Each replacement drops
+the previous snapshot from reachable history. GitHub controls garbage
+collection. The publisher limits each archive to 95 MB and the combined
+uncompressed input to 950 MB. Inspect the Actions log and retained previews
+if either limit is reached. A bundle saved before a failed deployment is
+retried by manual dispatch or daily reconciliation.
+
+Closing or merging retains every deep link by default. After owner review,
+set `CLEANUP_PR_PREVIEWS=true` to remove only closed slots at least seven
+days past closure on the next reconciliation. This includes previously
+closed PRs. Their old URLs then return 404. Reopening before expiry keeps
+the current files. After expiry the next successful eligible build recreates
+the same path. Unset the variable to suspend removal.
+
+Run `python3 -B -m unittest discover -s .github/pages` from the repository
+root with Python 3.11+ to check snapshot storage, selection and cleanup.

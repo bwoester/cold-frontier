@@ -1,0 +1,128 @@
+name: Publish project site
+
+on:
+  workflow_run:
+    workflows: [Project site]
+    types: [completed]
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+
+# Pending runs can coalesce. Each writer reconciles all slots from GitHub.
+concurrency:
+  group: project-site-publication
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.plan.outputs.previews }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/pages/publish.py plan
+
+  # Only the read-only, disposable runner checks out a PR. No shared npm cache.
+  preview:
+    needs: plan
+    if: needs.plan.outputs.previews != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.previews) }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - name: Validate source links against the checked-out PR revision
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          npm run build:site
+          npm run check:site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-${{ matrix.number }}-${{ matrix.sha }}-${{ github.run_attempt }}
+          path: frontend/dist/site
+          if-no-files-found: error
+          retention-days: 2
+
+  assemble:
+    needs: [plan, preview]
+    if: "!cancelled() && needs.plan.result == 'success'"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    outputs:
+      deploy: ${{ steps.bundle.outputs.deploy }}
+      checks: ${{ steps.bundle.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEWS: ${{ needs.plan.outputs.previews }}
+          CLEANUP: ${{ vars.CLEANUP_PR_PREVIEWS }}
+        run: python3 .github/pages/publish.py assemble
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.bundle.outputs.deploy == 'true'
+        with:
+          path: public-site
+
+  deploy:
+    needs: assemble
+    if: "!cancelled() && needs.assemble.result == 'success' && needs.assemble.outputs.deploy == 'true'"
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  links:
+    needs: [assemble, deploy]
+    if: always() && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKS: ${{ needs.assemble.outputs.checks }}
+          SITE: ${{ needs.deploy.outputs.url }}
+        run: python3 .github/pages/publish.py links
