@@ -338,7 +338,7 @@ the second-world trigger more precisely or renews protection per colony.[^Q2521]
   construction, exhaustive list of charges or settlement of past dues.
   Waiver and delayed collection remain distinguishable possibilities.[^Q0057][^Q0189][^Q0564][^Q0991][^Q5207]
 - **Special sites.** *[Mystische Quelle](../features/natuerliche-quelle.md)*, later *Natürliche Quelle*,
-  supplies 5–50 water without ice, power or a [Tauchsieder](../buildings/tauchsieder-mkiv.md).[^Q0507][^Q1947][^Q4449]
+  supplies 5–50 water without ice, power or a Tauchsieder.[^Q0507][^Q1947][^Q4449]
   *Ureinwohner* bring 200 workers with homes and a special building.[^Q0513][^Q1746]
   Accounts report 10–40 water without ice or energy and later +500
   ice/water capacity. One version omits the range and warns the

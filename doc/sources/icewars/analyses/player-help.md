@@ -298,7 +298,7 @@ To check when the wiki pointed readers to these guides, see
 
 **Naming and conversion.** In March 2004 the owner clicks *Kolonie von…*
 above the picture to rename a planet. The dedicated account opens a list
-of owned worlds. For a minus after building a *[Tauchsieder](../buildings/tauchsieder-mkiv.md)* or *Stahlwerk*,
+of owned worlds. For a minus after building a *Tauchsieder* or *Stahlwerk*,
 the owner must set [Umwandlung](../mechanics/conversion.md). The December FAQ adds
 a route beside *Notizblock* on the [Startseite](../mechanics/colony-overview.md).
 By June 2005 both quantities are explicit. [Eis](../resources/eis.md) becomes [Wasser](../resources/wasser.md) and [Eisen](../resources/eisen.md)

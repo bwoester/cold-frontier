@@ -171,6 +171,11 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
   The loss warning for an ordinary settler transport to a world without
   empty housing may have a different scope. *[Ureinwohner](../features/ureinwohner.md)* is a specific
   source of residents with homes. See [population](../mechanics/population.md).[^Q5085][^Q4934][^Q5067][^Q4455]
+- **Which model?** The early accounts say *Tauchsieder*. Later ship
+  pages link that word to [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
+  both for the KISS-01 grant and for its absence on INS-03A. This
+  identifies the wiki target. The generic founding advice leaves the
+  model open, as does the earlier wording.[^Q2420][^Q2467][^Q5085][^Q4934][^Q5207]
 - **Work.** The ordinary *[Kolozentrale](../buildings/koloniezentrale.md)* provides small iron and energy
   output and minimal steel conversion. Automatic construction includes
   ice extraction and water conversion equipment. Rates, staffing,
@@ -200,12 +205,13 @@ not demonstrate this load in a live founding order.[^Q3250][^Q5041][^Q5085][^Q49
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Opening choices under Noobschutz](../strategies/opening-strategies.md)
 - [Raumschiffsdaten and ship roles](ship-roles.md)
+- [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md)
 - [Transporters, payloads and passengers](transporters.md)
 
 <!-- /icewars:links -->
 
-[^Q5085]: [Q5085](../sources.csv) Z2-18, Z22-29, L67-107, L111-159
-[^Q4934]: [Q4934](../sources.csv) Z2-24, L67-109, L113-161
+[^Q5085]: [Q5085](../sources.csv) Z2-18, Z22-29, L67-107, L111-159, L168
+[^Q4934]: [Q4934](../sources.csv) Z2-24, L67-109, L113-161, L167
 [^Q5207]: [Q5207](../sources.csv) Z24-32, Z37-38, L86-89
 [^Q3422]: [Q3422](../sources.csv) Z17, Z22
 [^Q3638]: [Q3638](../sources.csv) Z17, Z22

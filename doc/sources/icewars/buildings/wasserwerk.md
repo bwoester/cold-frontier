@@ -4,16 +4,16 @@ title: Wasserwerk
 sources:
   - id: Q4008
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Wasserwerk
 
@@ -21,7 +21,9 @@ sources:
 
 **Building article.** 80 [Eis](../resources/eis.md) and **40 [Energie](../resources/energie.md)** for 40 [Wasser](../resources/wasser.md) per hour.[^Q4008]
 
-**Production lists.** The same ice and water quantities require **80 Energie**. Revision 11338 includes conversion costs and assumes no genetic or government adjustment. Higher bills appear both before and after the February 2008 building edits. The lower figure cannot simply be treated as a later replacement.[^Q2508][^Q3882][^Q4113]
+**Production lists.** For the same hourly ice input and water output,
+the tables give **80 Energie** per hour. See the [cost comparison](../analyses/production-buildings.md#how-much-energy-did-water-cost)
+for the dates and limits of both readings.[^Q2508][^Q3882][^Q4113]
 
 For throughput, compare [Meister der Umwandlung](../genetics/meister-der-umwandlung.md) and [Diktatur](../governments/diktatur.md) with the [steel example](../mechanics/conversion.md#faster-conversion-or-cheaper-units).
 
@@ -33,6 +35,7 @@ Compare [Tauchsieder MkIV](tauchsieder-mkiv.md) and test both readings in the [c
 
 **Referenced by**
 
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Tauchsieder MkIV](tauchsieder-mkiv.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
