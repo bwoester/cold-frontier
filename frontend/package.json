@@ -30,6 +30,7 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@lucide/vue": "^1.96.0",
     "@mdit/plugin-katex": "^1.2.1",
     "@playwright/test": "^1.51.1",
     "@storybook/vue3-vite": "11.0.7",

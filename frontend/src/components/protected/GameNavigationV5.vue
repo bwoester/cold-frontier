@@ -1,131 +1,31 @@
 <script setup lang="ts">
-import {computed, onMounted, ref} from 'vue';
+import {onMounted, onUnmounted, ref} from 'vue';
 import HoloCard from "@/components/protected/holoCard/HoloCard.vue";
 
-// Mock data for planets
-const planets = ref([
-  {id: 1, name: 'Borealis VI', type: 'Ice Planet', selected: true},
-  {id: 2, name: 'Ignis Prime', type: 'Volcanic Moon', selected: false},
-  {id: 3, name: 'Verdant Echo', type: 'Forest World', selected: false}
-]);
+import { navigationGroups, planets } from './gameNavigationData'
 
 // Current selected planet
-const selectedPlanet = computed(() => planets.value.find(planet => planet.selected));
+const selectedPlanet = ref(planets[0]);
 
 // Toggle planet dropdown visibility
 const showPlanetDropdown = ref(false);
 
-// Navigation links grouped by category with alternating alignment
-const navigationGroups = [
-  {
-    title: "OPERATIONS",
-    icon: "🔧",
-    alignment: "left",
-    links: [
-      {icon: '🪐', text: 'Overview', route: '/game', description: 'Planet status dashboard'},
-      {
-        icon: '🏗️',
-        text: 'Buildings',
-        route: '/game/buildings',
-        description: 'Construct and upgrade planetary facilities'
-      },
-      {
-        icon: '🔬',
-        text: 'Research',
-        route: '/game/research',
-        description: 'Develop new technologies'
-      },
-      {
-        icon: '💱',
-        text: 'Trade',
-        route: '/game/trade',
-        description: 'Trade resources with other players'
-      },
-      {
-        icon: '📊',
-        text: 'Economy',
-        route: '/game/economy',
-        description: 'Economic overview and forecasts'
-      }
-    ]
-  },
-  {
-    title: "MILITARY",
-    icon: "⚔️",
-    alignment: "right",
-    links: [
-      {
-        icon: '🚀',
-        text: 'Shipyard',
-        route: '/game/shipyard',
-        description: 'Build and manage your fleet'
-      },
-      {
-        icon: '🛡️',
-        text: 'Defense',
-        route: '/game/defense',
-        description: 'Construct planetary defenses'
-      },
-      {
-        icon: '⚔️',
-        text: 'Fleet',
-        route: '/game/fleet',
-        description: 'Fleet management and deployment'
-      },
-      {icon: '🎲', text: 'Simulator', route: '/game/simulator', description: 'Battle simulator'}
-    ]
-  },
-  {
-    title: "INTELLIGENCE",
-    icon: "🌌",
-    alignment: "left",
-    links: [
-      {
-        icon: '🌌',
-        text: 'Universe',
-        route: '/game/universe',
-        description: 'Explore the galactic map'
-      },
-      {icon: '✉️', text: 'Messages', route: '/game/messages', description: 'Communication center'},
-      {
-        icon: '👤',
-        text: 'Profile',
-        route: '/game/profile',
-        description: 'Commander profile and settings'
-      },
-      {icon: '🤝', text: 'Alliance', route: '/game/alliance', description: 'Alliance management'}
-    ]
-  }
-];
-
 // Toggle planet selection
-const selectPlanet = (planetId: number) => {
-  planets.value = planets.value.map(planet =>
-    ({...planet, selected: planet.id === planetId})
-  );
+const selectPlanet = (planet: typeof planets[number]) => {
+  selectedPlanet.value = planet;
   showPlanetDropdown.value = false;
 };
 
-// Holographic pulse effect
-const pulseElements = ref<HTMLElement[]>([]);
-
-// Simulate blinking light effect for status indicators
 const isBlinking = ref(false);
+let blinkTimer: number;
 
 onMounted(() => {
-  // Set random blink intervals for status indicators
-  setInterval(() => {
+  blinkTimer = window.setInterval(() => {
     isBlinking.value = !isBlinking.value;
   }, 3000);
-
-  const elements = document.querySelectorAll('.hologram-pulse') as NodeListOf<HTMLElement>;
-  pulseElements.value = Array.from(elements);
-
-  // Stagger pulse animation start times
-  pulseElements.value.forEach((el, index) => {
-    el.style.animationDelay = `${index * 0.5}s`;
-  });
 });
+
+onUnmounted(() => window.clearInterval(blinkTimer));
 </script>
 
 <template>
@@ -179,9 +79,9 @@ onMounted(() => {
             <!-- Planet Dropdown -->
             <div v-if="showPlanetDropdown" class="planet-dropdown">
               <button
-                v-for="planet in planets.filter(p => !p.selected)"
+                v-for="planet in planets.filter(p => p.id !== selectedPlanet?.id)"
                 :key="planet.id"
-                @click="selectPlanet(planet.id)"
+                @click="selectPlanet(planet)"
                 class="holo-card planet-card w-full"
               >
                 <div class="planet-hexagon small">
@@ -210,7 +110,7 @@ onMounted(() => {
               <span class="bracket">》</span>
             </h2>
 
-            <div class="holo-card nav-group-container mt-2 hologram-pulse">
+            <div class="holo-card nav-group-container mt-2 hologram-pulse" :style="{ animationDelay: groupIndex * 0.5 + 's' }">
               <div class="nav-links">
                 <RouterLink
                   v-for="(link, linkIndex) in group.links"

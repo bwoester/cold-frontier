@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 180" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#08172f"/><stop offset=".76" stop-color="#477ead"/><stop offset="1" stop-color="#aecddd"/>
+    </linearGradient>
+    <linearGradient id="planet" x2=".8" y2=".6">
+      <stop stop-color="#b5ecff"/><stop offset=".38" stop-color="#386799"/><stop offset="1" stop-color="#153259"/>
+    </linearGradient>
+    <linearGradient id="veil"><stop stop-color="#061123"/><stop offset=".64" stop-color="#061123" stop-opacity="0"/></linearGradient>
+    <pattern id="stars" width="157" height="51" patternUnits="userSpaceOnUse">
+      <path d="M3 32h1m27-30h2m32 18h1m45 17h1m33-29h1" stroke="#dcf6ff"/>
+    </pattern>
+    <g id="ridge">
+      <path fill="#30547a" d="M0 110 75 57 98 68 135 23 160 40 177 32 224 80 268 52 330 110Z"/>
+      <path fill="#92bddf" d="M0 110 75 57 98 68 135 23 160 40 177 32 224 80 268 52 251 78 261 75 224 94 177 32 179 56 160 47 135 23 118 63 129 54 82 99 97 73 75 57Z"/>
+      <path fill="#17365c" d="M135 23 158 78 149 73 175 110H70L130 54 116 84 141 56Z"/>
+    </g>
+    <g id="base">
+      <path fill="#142943" stroke="#70a4ca" d="M0 0v-22l10-9h54l9 9V0Z"/>
+      <path stroke="#ffd19b" stroke-width="4" stroke-dasharray="6 3" d="M7-17h60"/>
+      <path stroke="#a9def9" stroke-width="2" d="M0-22h73M10-31h54"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v180H0z"/>
+  <path fill="url(#stars)" d="M0 0h1000v100H0z"/>
+  <circle cx="838" cy="90" r="96" fill="url(#planet)" stroke="#9cdafc"/>
+  <use href="#ridge" transform="translate(220 28)"/><use href="#ridge" transform="translate(511 49) scale(.8)"/>
+  <use href="#ridge" transform="translate(707 8) scale(1.2)"/>
+  <path fill="#5a89b4" d="M0 90 470 115 620 96 778 124 1000 89V180H0Z"/>
+  <path fill="#b4d8eb" d="M0 140 437 103 580 129 787 119 1000 109 902 136 1000 143V180H0Z"/>
+  <g fill="#132941" stroke="#8abbdc">
+    <path d="M699 129V68h6V38h3v30h10v61M734 128V84h6V54h2v30h4v44"/>
+    <path stroke="#ffb56a" d="M705 41h3m-7 39h15m-15 6h15m19 4h10"/>
+  </g>
+  <use href="#base" transform="translate(622 129) scale(.8)"/><use href="#base" transform="translate(669 134)"/>
+  <use href="#base" transform="translate(735 130) scale(.7)"/><use href="#base" transform="translate(798 129) scale(.5)"/>
+  <path fill="#224774" d="M0 118 469 130 532 151 769 135 667 155 889 142 1000 128V180H0Z"/>
+  <path fill="#102442" d="M0 107 479 150 566 174 794 161 1000 143V180H0Z"/>
+  <path fill="url(#veil)" d="M0 0h1000v180H0z"/>
+</svg>

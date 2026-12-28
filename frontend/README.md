@@ -11,9 +11,21 @@ Open http://localhost:6006 and select **Kolonie → HoloCard → Frosthafen**.
 Change the title and corner accents in Controls and expand the supply details.
 The figures are illustrative. No backend or account is required.
 
-The starfield and the original GameNavigation prototype are also available.
+Under **Navigation → GameNavigation**, compare **Prototyp** (original) and
+**Im Spiel** (current V5) with **Liste** and **Kompakt** (Storybook studies).
+The studies share V5’s destinations and start on Buildings. Switch **columns**
+in Controls to compare one and two columns without losing the selected colony.
+Try switching to Ignis Prime and finding Fleet at a narrow viewport width.
 Planet selection is local. Links use in-memory routing and do not load game pages.
-The application layout currently uses a separate navigation variant (V5).
+
+Open **Layout → GameLayout → IceWars Modern** or **Cold Frontier** for the
+same colony overview with each navigation. In Controls, switch **variant**
+to change the frame and **Gruppen abwechselnd ausrichten** to mirror the
+middle group independently. The matching standalone stories are under
+**Navigation → GameNavigation**. On narrow screens use the menu button.
+Try **Versorgung prüfen**, then **Flotten verwalten** for a denser table
+without the panorama. Both pages use static sample data across colonies.
+Other links demonstrate selection only, including logout.
 
 Keep `*.stories.ts` next to the components. Run `npm run build-storybook`
 for a static build in `storybook-static/`. Serve that directory over HTTP.
