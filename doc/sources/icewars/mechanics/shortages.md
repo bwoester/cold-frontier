@@ -65,6 +65,27 @@ sources:
   - id: Q0008
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q0083
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q0231
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1315
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4149
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5131
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2999
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3333
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Energiemangel and other supply failures
 
@@ -110,10 +131,7 @@ In the May 2008 edits, *Fallen* (10894) describes no production without
 power, while *Energiemangel* (10910) qualifies the effect on conversion.
 One possible reading distinguishes total loss from insufficient supply.
 Another is imprecise or obsolete advice. Neither article gives a curve
-or a second threshold. The explicit halving attaches to **output**.
-It does not specify half the required power arriving. Even the mapping
-of *Chemiewerke* to each *Chemiefabrik* and complex is an inference.
-See [earlier versions and manual controls](conversion.md#which-shortage).[^Q3114][^Q3468][^Q4113]
+or a second threshold. See [earlier versions and manual controls](conversion.md#which-shortage).[^Q3114][^Q3468][^Q4113]
 
 **Research has separate gates.** *Forschung* requires energy in store to
 begin. The FAQ repeats that research fails during Energiemangel.
@@ -134,6 +152,43 @@ It cannot date the outage rule to that round or to XII.[^Q5143]
 Chemie. The [Flottenscanner](../buildings/flottenscanner.md) lists 20 Chemie and 25 Energie, *[orbitaler Galaxienscanner](../buildings/orbitaler-galaxienscanner.md)* lists 50 Chemie. The warning identifies neither model.
 A reservation option explicitly concerns User2User trade in one settings
 account. It cannot establish production reservations or debts.[^Q1691][^Q4391][^Q0008]
+
+## Which output was halved?
+
+**Only two collective terms.** The May and July 2004 texts and revision
+7497 discuss research and conversion. In May 2008 revision 10910 says
+*Eisenminen* and *Chemiewerke* produce half as much. The three layouts
+repeat one reading. Neither term links to a model. No round is named.[^Q0083][^Q0231][^Q1315][^Q3468][^Q4149][^Q5131]
+
+- **Iron.** The [generic definition](steelworks.md#which-prerequisite-counts) and the small
+  and large mine rows make those tiers plausible. Including the
+  separately named iron complex requires another inference.[^Q2999][^Q4113]
+- **Chemicals.** The list names two factories and one factory
+  complex. Applying *Chemiewerke* to any of them is an inference.
+  There is no stated extension to ice, moon mines or remote devices.[^Q3468][^Q4113]
+
+**Half of what?** The sentence concerns output. It does not identify
+the denominator as listed, modified or recently achieved production.
+Halving output does not establish half the work or half the energy debit. A displayed
+rate cannot establish a stock credit. Hold modifiers fixed and compare
+the increment at two different densities to test the reference.[^Q3468][^Q3114]
+
+**Stored power and supply.** The [owner clarification](https://github.com/bwoester/cold-frontier/issues/289)
+adds a condition separate from the wiki evidence. A deficit with usable
+reserves does not trigger halving. An empty store is necessary. Its
+sufficiency is open. Apply these distinctions to each family separately.
+
+- With adequate supply, establish a staffed baseline with free space.
+  During a buffered deficit, follow the falling store until it empties.
+- At zero stock, balanced inflow can still cover demand. Some inflow
+  below demand leaves a shortfall. No inflow leaves the whole demand
+  uncovered. Only the latter two fit the negative balance test for
+  research and conversion. Neither proves how extractors settle.[^Q5252]
+- After supply returns, players are advised to restore conversion
+  settings and recheck power. For neither family do we know the
+  duration, staff retention, pending progress, arrears or restart
+  policy. Control separately for [strikes](strikes.md), [loss of workers](water-shortage.md)
+  and [full chemical stores](storage.md). Iron is reported unlimited.[^Q3468][^Q3333]
 
 ## Observations that would discriminate
 
@@ -173,6 +228,7 @@ were found in the cited accounts.
 - [Evolutionsstufe and Highscore](../analyses/evolution-and-score.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
 - [Produktionsübersicht and Fallen](production-display.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Umwandlung from input to output](conversion.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
@@ -201,3 +257,10 @@ were found in the cited accounts.
 [^Q3817]: [Q3817](../sources.csv) Z5-9
 [^Q4944]: [Q4944](../sources.csv) Z4-14
 [^Q0008]: [Q0008](../sources.csv) Z19-20
+[^Q0083]: [Q0083](../sources.csv) Z1-5
+[^Q0231]: [Q0231](../sources.csv) Z1-6
+[^Q1315]: [Q1315](../sources.csv) Z1-6
+[^Q4149]: [Q4149](../sources.csv) Z1-6, L76
+[^Q5131]: [Q5131](../sources.csv) Z1-6, L53
+[^Q2999]: [Q2999](../sources.csv) Z1
+[^Q3333]: [Q3333](../sources.csv) Z28

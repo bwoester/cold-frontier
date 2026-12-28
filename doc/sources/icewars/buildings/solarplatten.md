@@ -36,6 +36,7 @@ The list gives 20 [Energie](../resources/energie.md)/h. The dashes leave both pr
 **Referenced by**
 
 - [Energie](../resources/energie.md)
+- [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 - [What counted as a resource in IceWars?](../analyses/resource-quantities.md)

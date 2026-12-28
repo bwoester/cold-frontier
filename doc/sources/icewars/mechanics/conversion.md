@@ -67,22 +67,22 @@ sources:
     x-cf-aspects: [mechanics]
   - id: Q0083
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q0231
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1315
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3468
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4149
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5131
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3114
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -185,8 +185,8 @@ output penalties and possible restart conditions. Compare
   expensive purchases, another adds reducing Stahl → VV4A. The latter
   uses *W4A* in the warning and *VV4A* in the instructions. This
   suggests a spelling variant.[^Q0083][^Q0231][^Q1315]
-- Revision 10910 retains that advice and explicitly halves output
-  from Eisenminen and Chemiewerke in all three renderings. It gives
+- Revision 10910 retains that advice. Only this reading adds the
+  [two extraction families](shortages.md#which-output-was-halved) in all three layouts. It gives
   no ice multiplier. Partial power, no power and a negative balance
   may be different cases. The scope of conversion failure is unresolved.[^Q3468][^Q4149][^Q5131]
 - A strike account names iron, steel, chemicals and VV4A. It pairs

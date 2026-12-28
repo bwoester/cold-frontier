@@ -29,6 +29,7 @@ accepted minutes or remained available in a stalled mature colony is unclear.[^Q
 **Referenced by**
 
 - [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
 <!-- /icewars:links -->

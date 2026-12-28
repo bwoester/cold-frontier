@@ -10,7 +10,7 @@ sources:
     x-cf-aspects: [buildings, mechanics, resources, research]
   - id: Q2511
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics, resources, research]
@@ -32,7 +32,8 @@ Compare it with the distinct
 **Construction** · Research [Robotik](../research/robotik.md) and allow eight hours.
 Both revisions 8601 and 10876 give the same bill of 500 Eisen,
 300 [Stahl](../resources/stahl.md), 50 [Chemie](../resources/chemische-elemente.md) and 300 Energie.
-The Chemie link changes target. The later article lists five workers.[^Q2511][^Q3978][^Q2508][^Q3882][^Q4113]
+Both report five employees and rule out building the mine at the start.
+The Chemie link changes from *Chemie* to *Ressourcen*.[^Q2511][^Q3978][^Q2508][^Q3882][^Q4113]
 
 **Per hour** 80 Eisen for 5 Energie.[^Q3882]
 

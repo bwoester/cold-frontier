@@ -271,6 +271,7 @@ unless the source distinguishes thirst, mood and uprising.
 - [Bevölkerung, housing and crews](population.md)
 - [Bevölkerungswachstum and the FAQ formulas](../analyses/population-growth.md)
 - [Destillerie](../buildings/destillerie.md)
+- [Energiemangel and other supply failures](shortages.md)
 - [Erfindung der Spülmaschine](../research/erfindung-der-spuelmaschine.md)
 - [Icecrusher research](../research/icecrusher.md)
 - [Icecrusher V3a](../buildings/icecrusher-v3a.md)

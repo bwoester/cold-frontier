@@ -4,10 +4,10 @@ title: Kleiner Eisenminenkomplex
 sources:
   - id: Q2895
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3995
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -20,8 +20,13 @@ sources:
   - id: Q4113
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3656
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Kleiner Eisenminenkomplex
+
+The small iron mining complex (*fek*) has its own output row.[^Q3656][^Q3882]
 
 **Catalogue history.** Both captures of revision 10327 call
 it a much larger extraction building than the *[Große Eisenmine](grosse-eisenmine.md)*.
@@ -62,3 +67,4 @@ For changes in output, check [Meister des Buddelns](../genetics/meister-des-budd
 [^Q4026]: [Q4026](../sources.csv) Z2-6, Z12-17, Z25-37, L89
 [^Q3882]: [Q3882](../sources.csv) Z2, Z5, Z34-35
 [^Q4113]: [Q4113](../sources.csv) Z2, Z5, Z34-35
+[^Q3656]: [Q3656](../sources.csv) Z39

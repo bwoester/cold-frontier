@@ -62,7 +62,12 @@ individual accounts. A plant can depend on the very factories it powers.
 
 ## Which inputs can change another production line?
 
-**Staff and scale.** Compare [Kleine Chemiefabrik](../buildings/kleine-chemiefabrik.md), [Große Chemiefabrik](../buildings/grosse-chemiefabrik.md) and [Kleiner chemischer Fabrikkomplex](../buildings/kleiner-chemischer-fabrikkomplex.md) at 100% without bonuses. The larger factory claims four times the small output with half the staff. No part-staffed yield follows.[^Q4113][^Q3973][^Q3977][^Q3997]
+**Staff and scale.** The articles on [Kleine Chemiefabrik](../buildings/kleine-chemiefabrik.md),
+[Große Chemiefabrik](../buildings/grosse-chemiefabrik.md) and [Kleiner chemischer Fabrikkomplex](../buildings/kleiner-chemischer-fabrikkomplex.md)
+describe increasing production. The list rates give the factor
+of four between large and small factories. The large factory employs
+half as many people as one small factory. Compare [equal output](../analyses/production-buildings.md#which-producers-could-replace-each-other)
+before scaling the power bill. No part-staffed yield follows.[^Q4113][^Q3973][^Q3977][^Q3997]
 
 **Power can feed its own inputs.** Compare these hourly examples from
 the generation rows (Z15–23), grouped by technology.[^Q4113]

@@ -13,7 +13,7 @@ sources:
     x-cf-aspects: [buildings, mechanics]
   - id: Q3936
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3263
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics]

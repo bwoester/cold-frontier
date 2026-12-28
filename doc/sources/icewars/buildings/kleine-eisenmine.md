@@ -13,10 +13,10 @@ sources:
     x-cf-aspects: [buildings, mechanics, resources, research]
   - id: Q3918
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4359
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -35,8 +35,9 @@ come from the wiki description that follows the story.[^Q3656][^Q2894]
 **Construction** · Allow three hours, 100 Eisen, 50 [Stahl](../resources/stahl.md)
 and 50 Energie.
 The mine employs ten people. That alone cannot establish a one-time
-population charge. The overview shows a dash under prerequisites. It
-does not guarantee unrestricted construction in every round.[^Q2894][^Q2508][^Q3882][^Q4113]
+population charge. In revision 9425 the dash qualifies research.
+In 11338 and 11652 it fills the entire prerequisite cell. Neither
+establishes unrestricted access.[^Q2894][^Q2508][^Q3882][^Q4113]
 
 **Per hour** 20 Eisen for 1 Energie.[^Q3882]
 
@@ -61,7 +62,9 @@ For shorter construction see [Baufreiminuten](../mechanics/construction-minutes.
 **Referenced by**
 
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Stahl](../resources/stahl.md)
+- [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->
