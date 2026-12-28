@@ -2,14 +2,14 @@
 
 [Economy mathematics](economy-mathematics.md) · [Operating decisions and event times](economy-boundaries.md)
 
-A steelworks and a waterworks can share scarce energy today. Using the waterworks to supply another variable recipe is a different problem. This page separates the guarantee for **one allocation** from the guarantee for **advancing time**.
+To decide which industries slow down, first identify who competes for each input and who can replenish it. This page separates the guarantee for **one allocation** from the guarantee for **advancing time**.
 
 | Question                                      | Family A                               | Family B                                                                           | Family C                                     |
 | --------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------- |
 | Where do constrained input budgets come from? | Known before solving ordinary work     | Earlier complete groups can supply later groups                                    | Joint balances across stages                 |
 | What can compete?                             | Any finite set of funded pools         | All ordinary users of a shared budget must be solved together in this construction | Dependent stages can compete for inputs      |
 | What is proved?                               | One deterministic, feasible allocation | A finite sequence of such allocations under the conditions below                   | Unique global leximin under fixed conditions |
-| Current core                                  | Implemented with extra guards          | Proposal, continuous recipe overlap rejected                                       | Proposal, overlap rejected                   |
+| Status                                        | Initial ordinary policy                | Proposed decomposition                                                             | Proposed joint allocation                    |
 
 ## Independent budgets
 
@@ -32,7 +32,7 @@ Zero ordinary work is feasible. Decreasing any subset of shares preserves feasib
 
 **Proof.** Each computed level satisfies every remaining inequality. After freezing some pools at that level, moving their contributions to the paid side leaves the same level feasible for all survivors. Levels cannot decrease. Every nonfinal pass permanently removes at least one pool and all users of at least one previously active resource. Simultaneous freezing and exact comparisons determine the same sets regardless of iteration order. A pool with no constrained inputs can reach one. A blocked pool need not trap its other inputs.
 
-For `k` nonzero input pairs, the [current scan](https://github.com/bwoester/cold-frontier/blob/d55baff536f689a6369e75e67899fb999bccdcd4/economy-core/src/main/java/de/bwoester/coldfrontier/economycore/simulation/RecipeAllocation.java) needs at most `min(n, m + 1)` passes, `O((n + m + k) min(n, m + 1))` arithmetic and ordinary map operations, and `O(n + m + k)` entries. This counts operations, not bit complexity or elapsed time. [RecipeRates](https://github.com/bwoester/cold-frontier/blob/d55baff536f689a6369e75e67899fb999bccdcd4/economy-core/src/main/java/de/bwoester/coldfrontier/economycore/simulation/RecipeRates.java) checks shares and budgets. A replacement strategy needs deterministic, feasible, bounded work and its own cost argument. Reproducing the initial fairness rule additionally requires matching its utilization vector.
+For `k` nonzero input pairs, the scan above needs at most `min(n, m + 1)` passes, `O((n + m + k) min(n, m + 1))` arithmetic and ordinary map operations, and `O(n + m + k)` entries. This counts operations, not bit complexity or elapsed time. Validate the resulting shares and budgets independently. A replacement strategy needs deterministic, feasible, bounded work and its own cost argument. Reproducing the initial fairness rule additionally requires matching its utilization vector.
 
 **Steel and water.** After fixed claims, 6 energy/h remain. A steel pool requests 8 and a waterworks requests 4. With enough paid ingredients and no drinking shortfall both reach ½. If a separate input limits steel to ¼, steel uses 2 energy/h and the waterworks can use all 4. If both limits bind at ½, freeze both users of energy together. Compare [shared input scenarios](../game-design/scenarios/shared-input-allocation.feature).
 
@@ -132,12 +132,14 @@ With uniform 100% caps there are at most `min(n, m + 1)` distinct levels. Otherw
 
 ## The IceWars boundary
 
+[Family D](production-loops.md) examines established production cycles, the difference between startup and continuation, and a [mixed colony](production-loops.md#one-colony-with-competing-generators) where two generator types compete for fuel.
+
 The [small chemical factory](../sources/icewars/buildings/kleine-chemiefabrik.md) lists 5 energy for 20 chemicals/h. The [nuclear plant](../sources/icewars/buildings/kraftwerk-atom.md) lists 400 energy/h against 20 chemicals, 5 water and a satisfaction cost. These figures do not settle which terms scale with work in Cold Frontier.
 
 If chemical production consumes energy and the reactor turns continuous chemicals into that same energy, the two stages form a cycle. Producing cooling water with that energy adds another path back. Even independent solar supply does not delete these edges. A steady balance cannot by itself authorize a cold start. The [startup study](../resource-model-study.md#causal-startup-and-release) separates prior running evidence from external support after collapse. If chemicals instead come from independent constant supply and cooling is independently available, a fuel-driven generator supplying industry can fit B. An unbuffered declining chemical yield still violates the constant-rate premise. Fixed plant upkeep needs a separate operating assessment.
 
 ## Where the proof ends
 
-With unchanged eligibility, rates, binding stores and policy, each allocation above gives constant rates. Integrate once until the first relevant stock, funding, protection or external change. A downstream store may empty earlier than any upstream store. Compare all candidate boundaries, settle ties together and reassess. Recomputing a zero balance without a change of state is not a new event.
+With unchanged eligibility, rates, binding stores and policy, the A–C allocations give constant rates. Integrate once until the first relevant stock, funding, protection or external change. A downstream store may empty earlier than any upstream store. Compare all candidate boundaries, settle ties together and reassess. Recomputing a zero balance without a change of state is not a new event.
 
 A declining source may be integrable in isolation yet continuously change downstream utilization. Even if every instantaneous allocation is rational at grid times, that alone does not give the accumulated work or a fast next-event search. Neither this proof nor acyclicity bounds the number of regimes. Before relaxing the guard, test the [operating and time assumptions](economy-boundaries.md), joined producers, shared consumers, zero capacity, changing buffers, ties, restore and the rejected shared-energy example.
