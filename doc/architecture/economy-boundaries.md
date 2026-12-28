@@ -49,6 +49,8 @@ With p individual retries, one ordered assessment can require up to p positive p
 
 A rational crossing can be mapped to the next grid point by integer ceiling division. For an irrational crossing, test an exact predicate at grid points if possible. Neither method converts an arbitrary irrational **quantity** into a rational one. For example, demanding an exact 5% density floor at unit starting density would require a reserve share `√(1/20)`. [ADR 0005](adr/0005-quadratic-deposit-density.md) instead configures a rational reserve threshold. Choosing 28/125 yields 5.0176%. This is a balancing choice.
 
+A [two-pool counterexample](production-over-time.md#an-irrational-stock-at-a-whole-hour) gives an irrational reserve after exactly one hour of continuous reallocation. Compare it with the [day on the mixed colony](production-over-time.md#one-day-on-the-same-colony), where known extraction work and piecewise affine rates allow exact rational totals under explicit assumptions.
+
 ### Why a time grid?
 
 **Ordering problem.** Public timestamps have nanosecond resolution. Internal rational sub-nanosecond events can have an order invisible in the public timestamp. At 7 iron/h the first whole unit crosses at `3,600,000,000,000 / 7` ns. A purchase at 514,285,714,286 ns currently sees that earlier credit.
