@@ -73,6 +73,8 @@ Indeed `u ≥ t` and `60u ≥ 20 + 40t`, so drinking and cooling fit. All remain
 
 **How far does it extend?** At relative density d, the same argument gives `t = 10d/11` and `u = (3400t − 550)/2620` while `t ≤ u ≤ 1` and water is sufficient. With no draw on stored water the water condition first binds at `d = 4697/4960`, about 94.70%, as density falls from one. Below it these fractions no longer certify supply from flows alone. Stored water can bridge the gap. This is a boundary of the proof, not a predicted shutdown. Other events can intervene first.
 
+The 96.98% is an opening snapshot. [Follow the same colony through one day](production-over-time.md) to see when the water stock actually runs out, how the fuel split changes and how to recover elapsed work.
+
 ## A direct jump with changing yield
 
 Return to one plant. Start with reference reserve 400, remaining reserve 200, reference density one, 20 work/h and a floor below this interval. Start with 19 stored energy, no chemical buffer, 7 water/h, one lab and no other loads. Full chemical work and direct conversion of its entire yield continue while supported. Assume uninterrupted ice funding and no earlier relevant boundary.
