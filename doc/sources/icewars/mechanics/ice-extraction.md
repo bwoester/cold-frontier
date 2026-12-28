@@ -4,22 +4,22 @@ title: Eisabbau and changing Eisdichte
 sources:
   - id: Q1347
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2778
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3467
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5112
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4011
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4263
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5191
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -70,26 +70,65 @@ sources:
     x-cf-aspects: [mechanics]
   - id: Q1309
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3290
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3890
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3962
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4290
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5077
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4449
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q4455
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1935
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2473
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2490
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4026
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5141
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3468
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3114
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5204
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2789
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3480
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5179
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4126
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
 ---
@@ -151,24 +190,59 @@ shows the risk of applying it twice.[^Q2915]
 
 ## What is the rate measured against?
 
-All three Sirius tiers explicitly depend on density.[^Q3255][^Q3048][^Q3966]
-With the same stated 30% ice benchmark and no genetic or government
-adjustments, *Förderungsgebäude* 9425 gives 20 and 80 [Eis](../resources/eis.md)/h for the
-first two. *Liste von Förderungsgebäuden* 11338 gives 21, 84 and 252.
-The first two still cost 1 and 5 [Energie](../resources/energie.md)/h. The third expense is a dash.
-The shared 5% increase is arithmetic. It could reflect a correction or
-a different ruleset. A dated unmodified production panel would help.[^Q2508][^Q3882]
+**What the articles say.** [Design](../buildings/design-eiscrusher.md),
+[Glace](../buildings/glace.md) and [V3b](../buildings/icecrusher-v3b.md)
+all depend on density. Their articles give no hourly quantities.[^Q3255][^Q3048][^Q3966]
 
-For example, assuming proportionality and fixed work, the second list's
+**What the tables say.** Revisions 8586 and 8869 specify a 100% planet
+without a separate ice percentage. From 8934 the comparison uses
+30% ice density without genetic or government adjustments. At that
+reference, Design and Glace supply 20 and 80 [Eis](../resources/eis.md)/h
+in 8934 and 9425. In 11338, 11618 and 11652 they supply 21 and 84 Eis/h.
+Their expenses stay at 1 and 5 [Energie](../resources/energie.md)/h respectively.
+Only the later lists include V3b at 252 Eis/h with a dash for expense.
+No row establishes a maximum. An edit cannot distinguish a correction
+from a change of rules.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882][^Q4026][^Q4113][^Q5141]
+
+**Compare equal output.** Both rates rise by a factor of 1.05.
+In either matched pair four Design units equal one Glace in ice,
+drawing 4 versus 5 energy per hour. Their listed build times sum to
+16 versus 8 hours before [queue effects](construction-orders.md). In the later lists one V3b
+matches three Glace or twelve Design units in ice alone. No such
+comparison establishes equal staffing, access or construction cost.
+The rows give no crew counts, material prices, population charges,
+site restrictions or count limits for these crushers.[^Q2508][^Q3882]
+
+For example, assuming proportionality and fixed work, the later Design rate of
 21 at 30% becomes 3.5 at 5%. Neither rounding nor energy at reduced
 yield follows. A [Mondbergwerk](../analyses/production-buildings.md#what-did-a-moon-unlock)
 supplies three resources directly to its planet without pickup. Both later accounts explicitly charge its ice
-against **planetary** density. Neither explains the effect of just one
-full [store](storage.md) on the other two outputs.[^Q2535][^Q4283]
+against **planetary** density. Whether the same slope applies on the
+moon and how one full [store](storage.md) affects the other two
+outputs remain open.[^Q2535][^Q4283]
+
+## Can a shortage stop the crushers?
+
+None of the crusher rows specifies a water input. A shortage of
+[drinking water](water-shortage.md) can affect residents and morale.
+One severe strike account still allows ice and water production.
+It gives no rates or assurance that unstaffed buildings work.[^Q2508][^Q3882][^Q2789][^Q3480]
+
+The [power warning](shortages.md) names iron mines and chemical plants
+for half output. It leaves ice yield, idle draw and restart open.
+Ordinary extraction can stall at a full store despite the display.
+A [remote base](robot-mining.md) can keep depleting its deposit.
+Neither account settles the planetary ice debit while storage
+blocks delivery. Try the [water and power loop](../scenarios/cold-start.md).[^Q3468][^Q3114][^Q5204]
 
 ## A colony bonus with two incompatible calculations
 
 Separate the 40% local effect of the [Roboterminenkomplex](../buildings/roboterminenkomplex.md) from remote Robotermining. The colony comparison tests the stacking order.
+
+*[Meister des Buddelns](genetics.md)* explicitly includes ice and
+lists changes from −20% to +20%. *Diktatur* distinguishes a 10%
+extraction bonus from a 5% conversion bonus. Only the extraction bonus
+fits the crusher’s role.[^Q5179][^Q4126]
 
 Both examples use the [large iron mine](../buildings/grosse-eisenmine.md) at 213%
 with the complex, [Diktatur](../governments/diktatur.md) and a 10% genetics advantage.
@@ -205,6 +279,7 @@ the ice normalisation or [conversion bonuses](conversion.md).
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Roboterminenkomplex](../buildings/roboterminenkomplex.md)
 - [Robotermining at a full Ressbasis](robot-mining.md)
+- [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Techteams](../buildings/techteams.md)
 - [Umwandlung from input to output](conversion.md)
 - [Wenig Rohstoffe](../features/wenig-rohstoffe.md)
@@ -231,7 +306,7 @@ the ice normalisation or [conversion bonuses](conversion.md).
 [^Q3255]: [Q3255](../sources.csv) Z1
 [^Q3048]: [Q3048](../sources.csv) Z1
 [^Q3966]: [Q3966](../sources.csv) Z1
-[^Q2508]: [Q2508](../sources.csv) Z7-9, Z27-29
+[^Q2508]: [Q2508](../sources.csv) Z2, Z7-9, Z27-29
 [^Q3882]: [Q3882](../sources.csv) Z2, Z8-11, Z35
 [^Q4283]: [Q4283](../sources.csv) Z9-13
 [^Q2535]: [Q2535](../sources.csv) Z10-13
@@ -243,3 +318,16 @@ the ice normalisation or [conversion bonuses](conversion.md).
 [^Q5077]: [Q5077](../sources.csv) Z1-2, Z10-24
 [^Q4449]: [Q4449](../sources.csv) Z9-18
 [^Q4455]: [Q4455](../sources.csv) Z15-24
+[^Q1935]: [Q1935](../sources.csv) Z2, Z8-9, Z26
+[^Q2473]: [Q2473](../sources.csv) Z2, Z8-9, Z27
+[^Q2490]: [Q2490](../sources.csv) Z2, Z8-9, Z27
+[^Q4026]: [Q4026](../sources.csv) Z2, Z9-11, Z35
+[^Q4113]: [Q4113](../sources.csv) Z2, Z9-11, Z35
+[^Q5141]: [Q5141](../sources.csv) Z2, Z9-11, Z35
+[^Q3468]: [Q3468](../sources.csv) Z1-6
+[^Q3114]: [Q3114](../sources.csv) Z4-5
+[^Q5204]: [Q5204](../sources.csv) Z75-76
+[^Q2789]: [Q2789](../sources.csv) Z1-11
+[^Q3480]: [Q3480](../sources.csv) Z1
+[^Q5179]: [Q5179](../sources.csv) Z132-133, Z203, Z223-229
+[^Q4126]: [Q4126](../sources.csv) Z9-10

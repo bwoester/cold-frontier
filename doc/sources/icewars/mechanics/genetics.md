@@ -219,6 +219,7 @@ evidence of developer intent.[^Q5226][^Q4794][^Q4799][^Q4868][^Q5179]
 - [Bau auf Bau auf Bau auf Bau auf](../genetics/bau-auf-bau-auf-bau-auf-bau-auf.md)
 - [Bunte Farben](../research/bunte-farben.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
+- [Eisabbau and changing Eisdichte](ice-extraction.md)
 - [From a ship order to first use](ship-orders.md)
 - [Genetik research](../research/genetik.md)
 - [Genetik V2](../research/genetik-v2.md)

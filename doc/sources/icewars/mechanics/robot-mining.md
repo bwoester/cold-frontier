@@ -4,40 +4,40 @@ title: Robotermining at a full Ressbasis
 sources:
   - id: Q0041
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q0224
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1054
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1127
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1359
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2284
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3336
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3628
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4116
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4548
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4894
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5204
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1899
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -83,6 +83,12 @@ Compare the [ordinary storage warning](storage.md).
   requires chemical fuel. Dismantle through the colony list,
   then recall the miner and escorts from stationed fleets with fuel
   available. Automatic evacuation of stock is unproven.[^Q5204]
+
+**Check the bill against earlier layouts.** All ten long accounts give
+the ice device 2,500 VV4A against 1,000 for either alternative.
+That ratio is 2.5 even though the other positive costs double.
+The twelve hours and zero population entry describe construction.
+They leave staffing, running power, water and restart open.[^Q1054][^Q1127][^Q1359][^Q2284][^Q3336][^Q3628][^Q4116][^Q4548][^Q4894][^Q5204]
 
 ## What does one device extract?
 
@@ -176,15 +182,15 @@ at the end are leads, with no independent play logs in the article.[^Q5204]
 
 [^Q0041]: [Q0041](../sources.csv) Z2-14, Z16-32
 [^Q0224]: [Q0224](../sources.csv) Z24-37
-[^Q1054]: [Q1054](../sources.csv) Z70-76, Z82-85, Z95-104, Z109
-[^Q1127]: [Q1127](../sources.csv) Z70, Z75-76, Z82-85, Z97, Z109-110
-[^Q1359]: [Q1359](../sources.csv) Z33-35, Z70, Z75-76, Z82-85, Z95-97, Z109-110
-[^Q2284]: [Q2284](../sources.csv) Z70, Z75-76, Z82-85, Z97, Z109-110
-[^Q3336]: [Q3336](../sources.csv) Z71, Z76-77, Z83-86, Z98, Z110-115
-[^Q3628]: [Q3628](../sources.csv) Z71, Z76-77, Z83-86, Z98, Z110-115
-[^Q4116]: [Q4116](../sources.csv) Z71, Z76-77, Z83-87, Z97-99, Z111-112
-[^Q4548]: [Q4548](../sources.csv) Z76-77, Z97-99, Z111-112
-[^Q4894]: [Q4894](../sources.csv) Z76-77, Z97-99, Z111-112, L301
+[^Q1054]: [Q1054](../sources.csv) Z40-58, Z70-76, Z82-85, Z95-104, Z109
+[^Q1127]: [Q1127](../sources.csv) Z40-58, Z70, Z75-76, Z82-85, Z97, Z109-110
+[^Q1359]: [Q1359](../sources.csv) Z40-58, Z33-35, Z70, Z75-76, Z82-85, Z95-97, Z109-110
+[^Q2284]: [Q2284](../sources.csv) Z40-58, Z70, Z75-76, Z82-85, Z97, Z109-110
+[^Q3336]: [Q3336](../sources.csv) Z41-59, Z71, Z76-77, Z83-86, Z98, Z110-115
+[^Q3628]: [Q3628](../sources.csv) Z41-59, Z71, Z76-77, Z83-86, Z98, Z110-115
+[^Q4116]: [Q4116](../sources.csv) Z41-59, Z71, Z76-77, Z83-87, Z97-99, Z111-112
+[^Q4548]: [Q4548](../sources.csv) Z41-59, Z76-77, Z97-99, Z111-112
+[^Q4894]: [Q4894](../sources.csv) Z41-59, Z76-77, Z97-99, Z111-112, L301
 [^Q5204]: [Q5204](../sources.csv) Z27-37, Z40-58, Z60-80, Z82-105, Z107-120, L299, L366
 [^Q1899]: [Q1899](../sources.csv) Z18-24
 [^Q3629]: [Q3629](../sources.csv) Z17-22

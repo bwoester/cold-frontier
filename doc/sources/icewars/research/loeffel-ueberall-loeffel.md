@@ -2,28 +2,13 @@
 type: historical-research
 title: Löffel, überall Löffel
 sources:
-  - id: Q3296
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3894
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4299
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q3979
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
   - id: Q2790
-    resource: ../sources.csv
-    x-cf-aspects: [mechanics]
-  - id: Q4394
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
 ---
 # Löffel, überall Löffel
 
-The research requirement for [Wirres Löffelmonument](../buildings/loeffel.md). The construction limit is separate.[^Q3296][^Q3894][^Q4299][^Q3979][^Q2790][^Q4394]
+The research requirement for [Wirres Löffelmonument](../buildings/loeffel.md). The construction limit is separate.[^Q2790]
 
 **Context** · [Zufriedenheit, Streik and Aufstände](../mechanics/strikes.md)
 
@@ -37,9 +22,4 @@ The research requirement for [Wirres Löffelmonument](../buildings/loeffel.md). 
 
 <!-- /icewars:links -->
 
-[^Q3296]: [Q3296](../sources.csv) Z1
-[^Q3894]: [Q3894](../sources.csv) Z1
-[^Q4299]: [Q4299](../sources.csv) Z1
-[^Q3979]: [Q3979](../sources.csv) Z1
-[^Q2790]: [Q2790](../sources.csv) Z1-8, Z10-24, Z25-35, L109
-[^Q4394]: [Q4394](../sources.csv) Z1-12
+[^Q2790]: [Q2790](../sources.csv) Z10, Z24, Z35, L111-112

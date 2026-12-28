@@ -168,6 +168,7 @@ were found in the cited accounts.
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Chemische Kriegsführung and recovery of orbital yards](../scenarios/orbital-recovery.md)
+- [Eisabbau and changing Eisdichte](ice-extraction.md)
 - [Energie](../resources/energie.md)
 - [Evolutionsstufe and Highscore](../analyses/evolution-and-score.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)

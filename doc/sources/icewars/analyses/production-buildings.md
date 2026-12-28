@@ -130,13 +130,13 @@ sources:
     x-cf-aspects: [mechanics]
   - id: Q2881
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3911
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4114
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3418
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -194,11 +194,17 @@ sources:
   - id: Q4196
     resource: ../sources.csv
     x-cf-aspects: [buildings]
+  - id: Q2790
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
+  - id: Q4394
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
-**What can a production row prove?** Each of the four states has
-two tables. The first mixes extraction, tax effects and power generation.
+**What can a production row prove?** Each of the four earlier page states and
+four later list states has two tables.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882][^Q4026][^Q4113][^Q5141] The first mixes extraction, tax effects and power generation.
 The second describes conversion. In revision 11338 check the two HTML
 headers at lines 80 and 150. A duration is a build time. Rate columns
 describe benefits and expenses per hour, including conversion in the
@@ -264,8 +270,16 @@ the mountain.[^Q3372][^Q3384][^Q3375][^Q3882][^Q3371]
 Even *[Design Eiscrusher der Sirius Corp](../buildings/design-eiscrusher.md)* is a building, the smallest.
 It and the larger [Glace la mine](../buildings/glace.md) depend on density. Only the latter
 row names [VV4A research](../research/vv4a.md). Neither the size comparison nor the word
-*Design* establishes an upgrade path. The [Icecrusher V3a](../mechanics/strikes.md#what-did-the-centre-unlock)
-serves a different purpose.[^Q2881][^Q3911][^Q4114][^Q3418][^Q4029][^Q2508]
+*Design* establishes an upgrade path. The water bill belongs to the leisure
+building [Icecrusher V3a](../buildings/icecrusher-v3a.md).[^Q2881][^Q3911][^Q4114][^Q3418][^Q4029][^Q2508][^Q2790][^Q4394]
+
+**Was there a large ice mine?** In [IW-11](../../icewars-catalog.md#inventory)
+read *gr.Eisenmine* beside *Goldmine* under *Robotik*. That is iron.
+IW-06 names Glace near the VV4A rolling mill. IW-12 shows *Eiscrusher*
+without a clear size. Neither the placement nor the
+[abbreviations](player-shorthand.md#when-does-spelling-change-the-answer)
+identify another ice mine or prove that every generic mention meant
+the small model.
 
 ## Which differences survived the redirect?
 
@@ -492,7 +506,7 @@ for research or shipyard worlds. Neither requires that use.
 <!-- /icewars:links -->
 
 [^Q3882]: [Q3882](../sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
-[^Q4026]: [Q4026](../sources.csv) Z2-6, Z12-17, Z25-37, L89
+[^Q4026]: [Q4026](../sources.csv) Z2-6, Z9-17, Z25-37, L89
 [^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
 [^Q5141]: [Q5141](../sources.csv) Z2-14, Z15-23, Z25-36
 [^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28
@@ -555,3 +569,5 @@ for research or shipyard worlds. Neither requires that use.
 [^Q3187]: [Q3187](../sources.csv) Z1
 [^Q3994]: [Q3994](../sources.csv) Z1
 [^Q4196]: [Q4196](../sources.csv) Z37, Z117, Z130, L117, L197, L210
+[^Q2790]: [Q2790](../sources.csv) Z10, Z20, Z35
+[^Q4394]: [Q4394](../sources.csv) Z1, Z9, Z12

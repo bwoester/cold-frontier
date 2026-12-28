@@ -279,6 +279,7 @@ withdraws the right to start buildings. Separate three questions.
 - [Building prerequisites, unlocks and limits](building-unlocks.md)
 - [Bürokratischer Verwaltungskomplex](../buildings/verwaltung.md)
 - [Construction time, price and queue capacity](../analyses/construction-modifiers.md)
+- [Eisabbau and changing Eisdichte](ice-extraction.md)
 - [Imperiale Hilfsgüter](../resources/hilfsgueter.md)
 - [Lager and the last free slot](storage.md)
 - [Recycling after destruction](recycling.md)
