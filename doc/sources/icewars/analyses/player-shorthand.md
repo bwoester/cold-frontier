@@ -175,6 +175,11 @@ nor how quickly it would [restart](../mechanics/shortages.md).[^Q4113][^Q4214]
 
 ### When does spelling change the answer?
 
+- **A missing target.** *dec* names [Design](../buildings/design-eiscrusher.md).
+  For *ec*, revisions 11265 and 11589 offer to create *Glaca la mine*.
+  Both later layouts link to [Glace la mine](../buildings/glace.md).
+  The stable abbreviation and changed link suggest a spelling repair.
+  There is no separate performance row for *Glaca* in 11652.[^Q3656][^Q3870][^Q4196][^Q5052][^Q4113]
 - **One letter, different function.** The later glossary calls
   *[Icecrusher V3a](../buildings/icecrusher-v3a.md)* both *ic(3)a* and *z8*. Its entry points to
   [satisfaction](../mechanics/strikes.md#what-did-the-centre-unlock). *ic(3)b*
@@ -260,6 +265,7 @@ defending a planet. Those claims require different evidence.[^Q2686]
 **Referenced by**
 
 - [Diplomatie, Nichtangriffspakt and Verteidigungsbündnis](../mechanics/diplomacy.md)
+- [Reading the Liste von Förderungsgebäuden](production-buildings.md)
 - [Registration, logins and switching accounts](../mechanics/account-access.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
@@ -288,14 +294,14 @@ defending a planet. Those claims require different evidence.[^Q2686]
 [^Q3492]: [Q3492](../sources.csv) Z15
 [^Q2482]: [Q2482](../sources.csv) Z1-8
 [^Q2339]: [Q2339](../sources.csv) Z12-13
-[^Q3656]: [Q3656](../sources.csv) Z40-41, Z45, Z52, Z55-56, Z139, Z152, Z227, Z238, Z241-243, Z247-248, L119-124, L131
-[^Q3870]: [Q3870](../sources.csv) Z40-41, Z45, Z52, Z55-56, Z139, Z152, Z227, Z238, Z241-243, Z247-248, L119-124, L131
-[^Q4196]: [Q4196](../sources.csv) Z40-41, Z45, Z55-56, Z139, Z152, Z161, Z193, Z231, Z242, Z245-247, Z251-252, L120-125, L242, L275
-[^Q5052]: [Q5052](../sources.csv) Z40-41, Z45, Z55-56, Z139, Z152, Z161, Z193, Z231, Z242, Z245-247, Z251-252, L97-102, L219, L252
+[^Q3656]: [Q3656](../sources.csv) Z34, Z36, Z40-41, Z45, Z52, Z55-56, Z139, Z152, Z227, Z238, Z241-243, Z247-248, L115, L119-124, L131
+[^Q3870]: [Q3870](../sources.csv) Z34, Z36, Z40-41, Z45, Z52, Z55-56, Z139, Z152, Z227, Z238, Z241-243, Z247-248, L115, L119-124, L131
+[^Q4196]: [Q4196](../sources.csv) Z34, Z36, Z40-41, Z45, Z55-56, Z139, Z152, Z161, Z193, Z231, Z242, Z245-247, Z251-252, L116, L120-125, L242, L275
+[^Q5052]: [Q5052](../sources.csv) Z34, Z36, Z40-41, Z45, Z55-56, Z139, Z152, Z161, Z193, Z231, Z242, Z245-247, Z251-252, L93, L97-102, L219, L252
 [^Q4007]: [Q4007](../sources.csv) Z1
 [^Q3954]: [Q3954](../sources.csv) Z1
 [^Q3998]: [Q3998](../sources.csv) Z1
-[^Q4113]: [Q4113](../sources.csv) Z2, Z21-23, Z30
+[^Q4113]: [Q4113](../sources.csv) Z2-23, Z30
 [^Q4214]: [Q4214](../sources.csv) Z8-9
 [^Q3979]: [Q3979](../sources.csv) Z1
 [^Q3966]: [Q3966](../sources.csv) Z1

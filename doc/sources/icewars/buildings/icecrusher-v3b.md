@@ -4,7 +4,7 @@ title: Icecrusher V3b
 sources:
   - id: Q3966
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -16,7 +16,7 @@ sources:
 
 **Construction** · 12 h. Requires [Crush the Ice, Baby \*hust\*](../research/crush-the-ice-baby.md).[^Q3882][^Q4113]
 
-The third extraction tier depends on density. Revisions 11338 and 11652 list 252 [Eis](../resources/eis.md)/h at 30% without bonuses. A dash leaves running expense open. Compare [Icecrusher V3a](icecrusher-v3a.md).[^Q3966][^Q3882][^Q4113]
+The article calls V3b the newest Sirius extractor and ties its rate to density. It gives no upgrade sequence. Revisions 11338 and 11652 list 252 [Eis](../resources/eis.md)/h at 30% without bonuses. A dash leaves running expense open, including power. Compare [Icecrusher V3a](icecrusher-v3a.md).[^Q3966][^Q3882][^Q4113]
 
 **Context** · [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 
@@ -28,6 +28,7 @@ The third extraction tier depends on density. Revisions 11338 and 11652 list 252
 
 - [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Crush the Ice, Baby hust](../research/crush-the-ice-baby.md)
+- [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [Icecrusher V3a](icecrusher-v3a.md)
 
 <!-- /icewars:links -->

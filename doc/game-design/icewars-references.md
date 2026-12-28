@@ -30,7 +30,7 @@ The [source catalog](../sources/icewars-catalog.md) lists the supplied materials
 
 **Separate supporting sources:**
 
-- The [Evo 1 Tech Tree](../sources/icewars-catalog.md#inventory) is a community diagram showing a large ice mine under “Robotik” (robotics), without extraction values.
+- The [Evo 1 Tech Tree](../sources/icewars-catalog.md#inventory) labels the large iron mine under *Robotik* as *gr.Eisenmine*. For the larger ice crusher, see [Glace la mine and the diagram comparison](../sources/icewars/analyses/production-buildings.md#which-building-does-a-prerequisite-name).
 - [Resource Extraction](../sources/icewars-catalog.md#inventory) is an earlier redesign. The inspected values make extraction proportional to the relative remaining deposit. An initial density of 1 does not directly imply a planet with 100% absolute ice density. The spreadsheet does not establish the historical formula.
 
 The resulting Cold Frontier design direction and absence protection goal are in [[economy#Declining Yield and Time as a Resource|Declining Yield and Time as a Resource]]. The historical numbers remain reference material.

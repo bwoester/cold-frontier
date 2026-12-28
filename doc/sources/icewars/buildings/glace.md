@@ -4,13 +4,13 @@ title: Eiscrusher der Sirius Corp, Typ Glace la mine
 sources:
   - id: Q4029
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3048
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -24,7 +24,7 @@ sources:
 
 *Eiscrusher der Sirius Corp, Typ "Glace la mine"* is the larger of the first two extractors. The row names [VV4A research](../research/vv4a.md). The comparison establishes no upgrade path.[^Q4029][^Q2508]
 
-At the unmodified 30% [ice](../resources/eis.md) benchmark the lists give 80 then 84 Eis/h, both for 5 [Energie](../resources/energie.md)/h. A correction and a rules change remain possible.[^Q3048][^Q2508][^Q3882]
+At 30% [ice](../resources/eis.md) density without bonuses the listed output changes from 80 to 84 Eis/h across revisions 9425 and 11338. Both charge 5 [Energie](../resources/energie.md)/h. A correction and a rules change remain possible.[^Q3048][^Q2508][^Q3882]
 
 **Context** · [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md) · [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 
@@ -34,8 +34,11 @@ At the unmodified 30% [ice](../resources/eis.md) benchmark the lists give 80 the
 
 **Referenced by**
 
+- [Abkürzungsfimmel and the meaning of player reports](../analyses/player-shorthand.md)
 - [Design Eiscrusher der Sirius Corp](design-eiscrusher.md)
+- [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Starting a colony without power or fuel](../scenarios/cold-start.md)
 
 <!-- /icewars:links -->
 
