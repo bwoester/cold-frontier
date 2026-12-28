@@ -2,19 +2,20 @@
 
 Start with the change a player would notice. Find the relevant calculation, then check its assumptions before adding a building. The reference economy in [#141](https://github.com/bwoester/cold-frontier/issues/141) is the design target. Extra resources are useful only if the same argument still applies. The [game rules](../game-design/economy.md) and [boundary order](../game-design/colony-phases.md) define the outcomes to preserve.
 
-| Economic question                                      | Read first                                                        | Scope                              |
-| ------------------------------------------------------ | ----------------------------------------------------------------- | ---------------------------------- |
-| Can another mine make iron available sooner?           | [Extraction and depletion](#extraction-and-depletion)             | Current law, variable yield        |
-| Can I spend this fraction of water or iron?            | [Goods and flows](#goods-and-flows)                               | Current accounting                 |
-| What happens to paid iron when power fails?            | [Conversion](#conversion)                                         | Current pooled work                |
-| Who slows down when steel and water compete?           | [Independent budgets](production-networks.md#independent-budgets) | Current ordinary allocation        |
-| Can several stages use each other's continuous output? | [One-way chains](production-networks.md#one-way-chains)           | Proposed sufficient test           |
-| What is lost at a full store?                          | [Storage](#storage)                                               | Decided rule                       |
-| What shuts down, who restarts and who drinks?          | [Operating decisions](economy-boundaries.md#operating-decisions)  | Current checks and target policies |
-| Why fractions and nanoseconds?                         | [Numbers and time](economy-boundaries.md#numbers-and-time)        | Current arithmetic and target time |
-| Can we skip a day of production?                       | [Safe advancement](economy-boundaries.md#safe-advancement)        | Conditional proof and limits       |
+| Economic question                                      | Read first                                                                        | Scope                              |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- | ---------------------------------- |
+| Can another mine make iron available sooner?           | [Extraction and depletion](#extraction-and-depletion)                             | Current law, variable yield        |
+| Can I spend this fraction of water or iron?            | [Goods and flows](#goods-and-flows)                                               | Current accounting                 |
+| What happens to paid iron when power fails?            | [Conversion](#conversion)                                                         | Current pooled work                |
+| Who slows down when steel and water compete?           | [Independent budgets](production-networks.md#independent-budgets)                 | Current ordinary allocation        |
+| Can several stages use each other's continuous output? | [One-way chains](production-networks.md#one-way-chains)                           | Proposed sufficient test           |
+| Can a supplier compete with its customer for power?    | [Shared inputs across stages](production-networks.md#shared-inputs-across-stages) | Proposed joint allocation          |
+| What is lost at a full store?                          | [Storage](#storage)                                                               | Decided rule                       |
+| What shuts down, who restarts and who drinks?          | [Operating decisions](economy-boundaries.md#operating-decisions)                  | Current checks and target policies |
+| Why fractions and nanoseconds?                         | [Numbers and time](economy-boundaries.md#numbers-and-time)                        | Current arithmetic and target time |
+| Can we skip a day of production?                       | [Safe advancement](economy-boundaries.md#safe-advancement)                        | Conditional proof and limits       |
 
-**How to read the guarantees.** Current means observed in the [isolated core at d55baff](https://github.com/bwoester/cold-frontier/blob/d55baff536f689a6369e75e67899fb999bccdcd4/economy-core/README.md). Decided includes owner decisions awaiting implementation. Proposed means the argument is conditional and grants no catalog permission. Examples use game hours and illustrative values unless identified as historical. The letters A and B below classify **dependencies in ordinary work**. Settlement choices in [the resource study](../resource-model-study.md) and energy pricing in [ADR 0006](adr/0006-mining-energy.md) have separate names.
+**How to read the guarantees.** Current means observed in the [isolated core at d55baff](https://github.com/bwoester/cold-frontier/blob/d55baff536f689a6369e75e67899fb999bccdcd4/economy-core/README.md). Decided includes owner decisions awaiting implementation. Proposed means the argument is conditional and grants no catalog permission. Examples use game hours and illustrative values unless identified as historical. Families A, B and C below classify **dependencies in ordinary work**. Settlement choices in [the resource study](../resource-model-study.md) and energy pricing in [ADR 0006](adr/0006-mining-energy.md) have separate names.
 
 ## Goods and flows
 
