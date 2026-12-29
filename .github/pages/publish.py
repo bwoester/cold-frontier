@@ -145,9 +145,9 @@ def prepare(item):
                    if path.startswith('pr/') and not path.startswith(f'pr/{number}/'))
     if size + retained > PREVIEW_LIMIT:
         raise ValueError('Combined preview budget exceeded')
-    # The plan's PR response may be stale after the build and preceding writers.
+    # A rerun can change the check result even if the PR head is unchanged.
     pr = api(f'pulls/{number}')
-    return trusted(pr) and pr['head']['sha'] == sha
+    return trusted(pr) and pr['head']['sha'] == sha and eligible(pr)
 
 
 def links():

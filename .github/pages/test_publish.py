@@ -15,6 +15,11 @@ def pull(sha='a' * 40, number=293):
                 base=dict(ref='main'), head=dict(ref='test', sha=sha, repo=dict(full_name=p.REPO)))
 
 
+def checks(number, conclusion='success'):
+    return dict(workflow_runs=[dict(head_repository=dict(full_name=p.REPO),
+                                    pull_requests=[dict(number=number)], conclusion=conclusion)])
+
+
 def site(item, root):
     for name in ['index.html', 'docs/index.html', 'storybook/index.html', 'storybook/iframe.html']:
         path = root / name
@@ -42,21 +47,52 @@ class Publication(unittest.TestCase):
         self.assertFalse(p.trusted(pr))
 
     def test_failed_checks_cannot_win(self):
-        failed = dict(head_repository=dict(full_name=p.REPO), pull_requests=[dict(number=293)],
-                      conclusion='failure')
-        self.api.return_value = dict(workflow_runs=[failed])
+        self.api.return_value = checks(293, 'failure')
         self.assertFalse(p.eligible(pull()))
 
     def test_head_changes_after_planning(self):
-        run = dict(head_repository=dict(full_name=p.REPO), pull_requests=[dict(number=293)],
-                   conclusion='success')
-        self.api.side_effect = [dict(workflow_runs=[run]), dict(workflow_runs=[]), pull('b'*40)]
+        self.api.side_effect = [checks(293), dict(workflow_runs=[]), pull('b'*40)]
         with patch.object(subprocess, 'check_output', return_value=json.dumps(pull()).encode()):
             p.plan()
         outputs = dict(line.split('=', 1) for line in Path('results').read_text().splitlines())
         item = json.loads(outputs['writes'])[0]
         self.assertEqual(item['target'], 'pr/293')
         self.assertFalse(p.prepare(item))
+
+    def test_recheck_same_head_before_writing(self):
+        first, sibling = pull(), pull('b' * 40, 456)
+        main = dict(id=42, run_number=5, run_attempt=2, event='push', head_sha='c' * 40)
+        self.api.side_effect = [checks(293), checks(456), dict(workflow_runs=[main]),
+                                dict(status='identical')]
+        pulls = '\n'.join(map(json.dumps, [first, sibling])).encode()
+        with patch.object(subprocess, 'check_output', return_value=pulls):
+            p.plan()
+        outputs = dict(line.split('=', 1) for line in Path('results').read_text().splitlines())
+        writes = json.loads(outputs['writes'])
+        self.assertEqual([item['number'] for item in writes], [0, 293, 456])
+        self.assertEqual((writes[0]['run'], writes[0]['artifact']), (42, 'checked-main-2'))
+        self.assertEqual((writes[1]['run'], writes[1]['artifact']),
+                         ('1', f"preview-293-{first['head']['sha']}-1"))
+
+        # A queued or in-progress rerun has no conclusion. Each matrix writer
+        # gets a fresh workspace and replaces its slot only on acceptance.
+        for result in ('failure', None, 'success'):
+            with self.subTest(conclusion=result):
+                versions = {'pr/293': 'previous'}
+                for item in writes:
+                    if item['number'] == 293:
+                        rerun = checks(293, result)
+                        rerun['workflow_runs'].extend(checks(293)['workflow_runs'])
+                        self.api.side_effect = [first, rerun]
+                    elif item['number'] == 456:
+                        self.api.side_effect = [sibling, checks(456)]
+                    with tempfile.TemporaryDirectory() as d, chdir(d):
+                        if p.prepare(item):
+                            versions[item['target']] = item['sha']
+                self.assertEqual(versions, {
+                    '': main['head_sha'], 'pr/456': sibling['head']['sha'],
+                    'pr/293': first['head']['sha'] if result == 'success' else 'previous',
+                })
 
     def test_older_main_cannot_win_on_retry(self):
         with patch.object(p, 'revision', return_value=dict(build=5)):
@@ -82,7 +118,7 @@ class Publication(unittest.TestCase):
                 self.assertTrue(p.prepare(dict(number=0, sha='c'*40, build=5)))
                 self.assertNotIn('PR #', Path('candidate/index.html').read_text())
             with tempfile.TemporaryDirectory() as d, chdir(d):
-                self.api.return_value = pull(number=456)
+                self.api.side_effect = [pull(number=456), checks(456)]
                 self.assertTrue(p.prepare(dict(number=456, sha='a'*40)))
                 for name in ['docs/index.html', 'storybook/index.html']:
                     self.assertIn('PR #456 · aaaaaaaaaaaa', Path('candidate', name).read_text())
