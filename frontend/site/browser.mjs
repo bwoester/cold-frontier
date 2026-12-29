@@ -439,6 +439,26 @@ try {
     )
     await capture('design-system')
 
+    // Locate the originals by content, independently of the guide's source selectors.
+    const dashboard = guide.locator('#Interaktion')
+    for (const [role, label] of [
+      ['Aktiver Bauauftrag', 'Eisförderanlage'],
+      ['Bauauftrag in Warteschlange', 'Wohnkomplex'],
+      ['Versorgungswarnung', 'Versorgung prüfen'],
+      ['Link', 'Zur Übersicht'],
+    ]) {
+      const source = dashboard.getByText(label)
+      const sample = guide.locator(`#Typografie [data-sample="${role}"]`)
+      await expect(source).toBeVisible()
+      await expect(sample).toHaveText(label)
+      const { fontSize, fontWeight } = await source.evaluate((el) => {
+        const { fontSize, fontWeight } = getComputedStyle(el)
+        return { fontSize, fontWeight }
+      })
+      await expect(sample).toHaveCSS('font-size', fontSize)
+      await expect(sample).toHaveCSS('font-weight', fontWeight)
+    }
+
     // Override only the iframe's shared tokens. The swatch, text, ratio and real card must follow.
     const original = await readout.textContent()
     const root = story.locator('html')
@@ -463,7 +483,25 @@ try {
       })
     }
     await expect(readout).toHaveText(original)
-    await guide.getByRole('link', { name: 'Interaktion' }).press('Enter')
+    const sections = guide.getByRole('navigation', { name: 'Abschnitte' })
+    const back = guide.locator('#Typografie').getByRole('link', { name: 'Nach oben' }).first()
+    await sections.getByRole('link', { name: 'Typografie' }).press('Enter')
+    await page.keyboard.press('Tab')
+    await expect(back).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(sections).toBeInViewport()
+    await page.keyboard.press('Tab')
+    await expect(sections.getByRole('link', { name: 'Farben' })).toBeFocused()
+    if (mobile) {
+      await page.setViewportSize({ width: 320, height: 844 })
+      await sections.getByRole('link', { name: 'Abstände' }).tap()
+      await expect(guide.getByRole('heading', { name: 'Abstände' })).toBeInViewport()
+      await guide.locator('#Abstände').getByRole('link', { name: 'Nach oben' }).tap()
+      await expect(sections).toBeInViewport()
+      expect(await root.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+      await page.setViewportSize({ width, height: 844 })
+    }
+    await sections.getByRole('link', { name: 'Interaktion' }).press('Enter')
     await expect(guide.getByRole('heading', { name: 'Interaktion' })).toBeInViewport()
     await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
     const gameMenu = story.getByRole('button', { name: 'Spielmenü' })

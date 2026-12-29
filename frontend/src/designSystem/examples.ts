@@ -25,7 +25,7 @@ export const palettes = {
 export const pairs = [
   ['Wasservorrat', 'text-(--cf-text) bg-night'],
   ['Lagerkapazität', 'text-muted bg-night'],
-  ['Versorgung prüfen', 'text-ice bg-night'],
+  ['Zur Übersicht', 'text-ice bg-night'],
   ['−60/h', 'text-warning bg-night'],
   ['Register', 'text-slate-100 bg-primary'],
   ['Frontier', 'text-primary bg-dark'],
@@ -35,17 +35,18 @@ export const pairs = [
 
 export const typography = {
   'Spiel und gemeinsame Rollen': [
-    ['Kolonietitel', 'Frosthafen', 'text-3xl font-semibold tracking-tight lg:text-4xl'],
+    ['Kolonietitel', 'Frosthafen', null, 'header.cf-panel h1'],
     ['Bereich & Gebäude', 'Eisenmine', 'cf-heading'],
     ['Uhr', '03:17:04', 'text-2xl tabular-nums'],
-    ['Flottensumme', '12 Schiffe', 'text-xl'],
+    ['Flottensumme', '12 Schiffe', null, '.holo-card dd'],
     ['Kartentext', 'Zufluss 40/h', 'cf-panel'],
     ['Lagermenge', '4.820', 'font-bold tabular-nums'],
-    ['Link', 'Versorgung prüfen', 'cf-link'],
-    ['Wortmarke', 'Cold Frontier', 'text-sm font-bold tracking-widest uppercase'],
+    ['Link', 'Zur Übersicht', 'cf-link'],
+    ['Versorgungswarnung', 'Versorgung prüfen', null, '.game-warning summary span'],
+    ['Wortmarke', 'Cold Frontier', null, 'aside header > div'],
     ['Menüeintrag', 'Schiffbau', 'game-link'],
-    ['Auftrag, Tabelle & Aktion', 'Eisförderanlage', 'text-sm'],
-    ['Auftragstitel', 'Wohnkomplex', 'text-sm font-bold'],
+    ['Aktiver Bauauftrag', 'Eisförderanlage', null, '.holo-card strong'],
+    ['Bauauftrag in Warteschlange', 'Wohnkomplex', null, '.holo-card progress + div'],
     ['Karten- & Ressourcenlabel', 'Wasservorrat', 'cf-label'],
     ['Kapazität', '/ 1.200', 'text-xs text-muted'],
     ['Verlustrate', '−60/h', 'text-xs text-warning'],

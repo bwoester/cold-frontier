@@ -12,6 +12,7 @@ import BuildingEncyclopediaEntry, {
   type Entry,
 } from '../components/buildings/BuildingEncyclopediaEntry.vue'
 import catalog from '../../../tooling/generated/players.json'
+import BackToTop from './BackToTop.vue'
 import { buildingRoles, pairs, palettes, spacing, typography } from './examples'
 import { contrast, swatchValue, useReadouts } from './readouts'
 
@@ -37,8 +38,8 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
 </script>
 
 <template>
-  <main ref="guide" lang="de" id="start" class="mx-auto max-w-6xl space-y-8 p-3 sm:p-6">
-    <header class="cf-panel overflow-hidden">
+  <main ref="guide" lang="de" class="mx-auto max-w-6xl space-y-8 p-3 sm:p-6">
+    <header id="start" tabindex="-1" class="cf-panel overflow-hidden">
       <div class="relative">
         <img
           :src="panorama"
@@ -53,10 +54,16 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           <p class="mt-1 text-sm text-muted">Bestandsaufnahme · Spiel und öffentlicher Bereich</p>
         </div>
       </div>
-      <nav aria-label="Abschnitte" class="flex flex-wrap gap-x-6 gap-y-2 px-5 py-3 text-sm sm:px-8">
-        <a v-for="name in sections" :key="name" class="cf-link" target="_self" :href="'#' + name">{{
-          name
-        }}</a>
+      <nav aria-label="Abschnitte" class="flex flex-wrap gap-x-6 px-5 text-sm sm:px-8">
+        <a
+          v-for="name in sections"
+          :key="name"
+          class="cf-link inline-flex min-h-11 items-center"
+          target="_self"
+          :href="'#' + name"
+        >
+          {{ name }}
+        </a>
       </nav>
     </header>
 
@@ -102,6 +109,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           ab.
         </p>
       </div>
+      <BackToTop />
     </section>
 
     <section id="Typografie" class="space-y-3">
@@ -117,14 +125,15 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             <span>Beispiel</span>
             <span v-for="label in metrics" :key="label">{{ label }}</span>
           </div>
-          <div v-for="[role, sample, classes] in roles" :key="role" class="type-row grid">
+          <div v-for="[role, sample, classes, from] in roles" :key="role" class="type-row grid">
             <div class="min-w-0">
               <p class="text-sm">{{ role }}</p>
-              <code class="block text-xs text-muted wrap-anywhere">{{ classes }}</code>
+              <code class="block text-xs text-muted wrap-anywhere">{{ classes ?? from }}</code>
             </div>
             <div class="min-w-0 wrap-anywhere">
               <span
                 :data-sample="role"
+                :data-from="from"
                 class="pointer-events-none"
                 :class="[classes, { 'px-2 py-1': classes === 'cf-panel' }]"
                 >{{ sample }}</span
@@ -136,13 +145,17 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
                 {{ styles[role]?.fontFamily }}
               </code>
             </div>
-            <div class="flex flex-wrap gap-3 font-mono text-xs text-muted md:contents">
+            <div
+              class="grid grid-cols-2 gap-1 font-mono text-xs text-muted sm:flex sm:gap-3 md:contents"
+            >
               <span v-for="(label, property) in metrics" :key="property">
-                <span class="md:sr-only">{{ label }} </span>{{ styles[role]?.[property] }}
+                <span class="me-1 md:sr-only">{{ label }}</span
+                >{{ styles[role]?.[property] }}
               </span>
             </div>
           </div>
         </div>
+        <BackToTop class="mt-2" />
       </div>
       <p class="text-sm text-muted">
         Gleich große Texte wirken verschieden. Vergleiche Uhr und Bereichstitel oder Wortmarke und
@@ -178,6 +191,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           </dl>
         </div>
       </div>
+      <BackToTop v-if="mine" />
     </section>
 
     <section id="Abstände" class="space-y-3">
@@ -217,6 +231,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           </div>
         </div>
       </div>
+      <BackToTop />
     </section>
 
     <section id="Flächen" class="space-y-3">
@@ -268,6 +283,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           </dd>
         </div>
       </dl>
+      <BackToTop />
     </section>
 
     <section id="Interaktion" class="space-y-3">
@@ -343,11 +359,12 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
 <style scoped>
 .type-row {
   align-items: center;
-  gap: var(--cf-gap);
+  gap: var(--cf-unit);
   padding-block: var(--cf-gap);
 }
 @media (min-width: 48rem) {
   .type-row {
+    gap: var(--cf-gap);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) repeat(3, 4rem) 5rem;
   }
 }

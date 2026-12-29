@@ -11,6 +11,25 @@ export function useReadouts(guide: Ref<HTMLElement | null>) {
     const root = guide.value!
     const samples: Record<string, CSSStyleDeclaration> = {}
     root.querySelectorAll<HTMLElement>('[data-sample]').forEach((element) => {
+      // Keep the last dashboard example when the embedded game switches to fleets.
+      const from = element.dataset.from
+      const source = from && root.querySelector(`#Interaktion ${from}`)
+      if (source) {
+        const style = getComputedStyle(source)
+        for (const key of [
+          'fontFamily',
+          'fontSize',
+          'fontWeight',
+          'lineHeight',
+          'letterSpacing',
+          'textTransform',
+          'textDecorationLine',
+          'textUnderlineOffset',
+          'color',
+        ] as const) {
+          element.style[key] = style[key]
+        }
+      }
       samples[element.dataset.sample!] = getComputedStyle(element)
     })
     for (const selector of [
