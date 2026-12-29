@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which recipes can share supply? · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #288 · 8064a12d1ca5</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/architecture/production-networks.md" href="https://github.com/bwoester/cold-frontier/blob/8064a12d1ca5321511808d72746c5f43822ed63a/doc/architecture/production-networks.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents"><summary>All documents</summary><nav aria-label="Documents"><a href="../index.html">Cold Frontier Knowledge Base</a><details open><summary><a href="../architecture/index.html">Architecture</a></summary><div><details><summary><a href="../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../architecture/adr/0001-isolated-economy-core.html">ADR 0001 — Isolated economy core</a>
+<a href="../architecture/adr/0002-colony-stateless-computation.html">ADR 0002 — Colony consistency boundary and stateless computation</a>
+<a href="../architecture/adr/0003-domain-oriented-encapsulation.html">ADR 0003 — Domain-oriented encapsulation</a>
+<a href="../architecture/adr/0004-aggregated-state.html">ADR 0004 — Aggregated state and immutable boundary contracts</a>
+<a href="../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005 — Quadratic density for mineable deposits</a>
+<a href="../architecture/adr/0006-mining-energy.html">ADR 0006 — Mining energy follows supported work</a>
+<a href="../architecture/adr/0007-static-documentation-publishing.html">ADR 0007 — Static documentation publishing</a>
+<a href="../architecture/adr/0008-building-catalog.html">ADR 0008 — Generate separate building catalogs at authoring time</a></div></details>
+<details><summary><a href="../architecture/simulation-baseline/index.html">Simulation baseline for #68</a></summary><div><a href="../architecture/simulation-baseline/coverage.html">Fixed-tick retirement coverage</a></div></details>
+<a href="../architecture/production-loops.html">Can a colony supply its own power plants?</a>
+<a href="../architecture/command-ordering.html">Command Ordering and Concurrent Actions</a>
+<a href="../architecture/current-state.html">Current Technical State of the Prototype</a>
+<a href="../architecture/resource-simulation-contract.html">Domain Contract for Resource Simulation</a>
+<a href="../architecture/economy-core.html">Economy core — accepted architecture guidelines</a>
+<a href="../architecture/workload-model.html">Economy workload and quality scenarios</a>
+<a href="../architecture/simulation-decision-strategies.html">Strategy Pattern for Simulation Decisions</a>
+<a href="../architecture/production-over-time.html">What did the colony produce while I was away?</a>
+<a href="../architecture/economy-boundaries.html">When must the economy be reassessed?</a>
+<a href="../architecture/economy-mathematics.html">Which economies can the core simulate?</a>
+<a href="../architecture/production-networks.html" aria-current="page">Which recipes can share supply?</a></div></details>
+<details><summary>game-design</summary><div><details><summary><a href="../game-design/scenarios/index.html">Colony economy scenarios</a></summary><div></div></details>
+<a href="../game-design/building-encyclopedia.html">Building Encyclopedia</a>
+<a href="../game-design/colony-phases.html">Colony gameplay phases</a>
+<a href="../game-design/continuous-ice-extraction.html">Continuous Ice Extraction Between Events</a>
+<a href="../game-design/evolution-and-balancing.html">Evolution, Building Efficiency, and Play Rhythm</a>
+<a href="../game-design/frontend-design-vision.html">Frontend Design Vision</a>
+<a href="../game-design/overview.html">Game Mechanics Overview</a>
+<a href="../game-design/icewars-references.html">IceWars – Historical Inspiration</a>
+<a href="../game-design/economy.html">Planetary Economy</a>
+<a href="../game-design/project-stages.html">Project Stages and Design Status</a>
+<a href="../game-design/extraction-balancing-scenarios.html">Resource Extraction Over a Round: Scenarios and Extreme Cases</a>
+<a href="../game-design/ship-balancing-references.html">Ship Balancing: Open References and Escorts</a></div></details>
+<details><summary><a href="../sources/index.html">Historical Sources</a></summary><div><details><summary><a href="../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details><summary><a href="../sources/icewars/analyses/index.html">Analyses</a></summary><div><a href="../sources/icewars/analyses/player-shorthand.html">Abkürzungsfimmel and the meaning of player reports</a>
+<a href="../sources/icewars/analyses/population-growth.html">Bevölkerungswachstum and the FAQ formulas</a>
+<a href="../sources/icewars/analyses/combat-roles.html">Combat roles, ship research and the meaning of victory</a>
+<a href="../sources/icewars/analyses/construction-modifiers.html">Construction time, price and queue capacity</a>
+<a href="../sources/icewars/analyses/evolution-and-score.html">Evolutionsstufe and Highscore</a>
+<a href="../sources/icewars/analyses/player-help.html">FAQ and Kleine Hilfen as evidence for player actions</a>
+<a href="../sources/icewars/analyses/research-laboratories.html">Forschungslabore and account-wide Kostensprünge</a>
+<a href="../sources/icewars/analyses/trade-storage.html">Handelsgesellschaft and the monarch's trade limit</a>
+<a href="../sources/icewars/analyses/highscore.html">Highscore-Spieler and what counted</a>
+<a href="../sources/icewars/analyses/genetic-unlocks.html">Permanent Genetik choices and one-time grants</a>
+<a href="../sources/icewars/analyses/ship-roles.html">Raumschiffsdaten and ship roles</a>
+<a href="../sources/icewars/analyses/planet-survey.html">Reading a planet before committing a ship</a>
+<a href="../sources/icewars/analyses/production-buildings.html">Reading the Liste von Förderungsgebäuden</a>
+<a href="../sources/icewars/analyses/steel-at-scale.html">Small or large steelworks?</a>
+<a href="../sources/icewars/analyses/transporters.html">Transporters, payloads and passengers</a>
+<a href="../sources/icewars/analyses/colony-ships.html">What arrived with a colony ship?</a>
+<a href="../sources/icewars/analyses/resource-quantities.html">What counted as a resource in IceWars?</a>
+<a href="../sources/icewars/analyses/non-player-actors.html">Who acted in IceWars? Aliens, Piraten and Sirius Corp</a></div></details>
+<details><summary><a href="../sources/icewars/artifacts/index.html">Artifacts</a></summary><div><a href="../sources/icewars/artifacts/artefakt.html">Artefakt</a></div></details>
+<details><summary><a href="../sources/icewars/buildings/index.html">Buildings</a></summary><div><a href="../sources/icewars/buildings/pizzadienst.html">24h Pizzadienst</a>
+<a href="../sources/icewars/buildings/5-sterne-pizzalokal.html">5 Sterne Pizzalokal</a>
+<a href="../sources/icewars/buildings/abbau-chemie.html">Abbaugerät (Chemie)</a>
+<a href="../sources/icewars/buildings/abbau-eis.html">Abbaugerät (Eis)</a>
+<a href="../sources/icewars/buildings/abbau-eisen.html">Abbaugerät (Eisen)</a>
+<a href="../sources/icewars/buildings/area-42-unterirdischer-forschungskomplex.html">Area 42 (unterirdischer Forschungskomplex)</a>
+<a href="../sources/icewars/buildings/artefaktbunker.html">Artefaktbunker</a>
+<a href="../sources/icewars/buildings/artefaktsammelbasencenter.html">Artefaktsammelbasencenter</a>
+<a href="../sources/icewars/buildings/asteroidenmine.html">Asteroidenmine</a>
+<a href="../sources/icewars/buildings/asteroidenwohnanlage.html">Asteroidenwohnanlage</a>
+<a href="../sources/icewars/buildings/asteroidenwohnplattform.html">Asteroidenwohnplattform</a>
+<a href="../sources/icewars/buildings/bank.html">Bank</a>
+<a href="../sources/icewars/buildings/bauarbeitersiedlung.html">Bauarbeitersiedlung aus Containern und einem Plumpsklo</a>
+<a href="../sources/icewars/buildings/bevoelkerungsbunker.html">Bevölkerungsbunker</a>
+<a href="../sources/icewars/buildings/bevoelkerungszentrum.html">Bevölkerungszentrum</a>
+<a href="../sources/icewars/buildings/biosphaeren.html">Biosphären</a>
+<a href="../sources/icewars/buildings/bunker.html">Bunker</a>
+<a href="../sources/icewars/buildings/verwaltung.html">Bürokratischer Verwaltungskomplex</a>
+<a href="../sources/icewars/buildings/design-eiscrusher.html">Design Eiscrusher der Sirius Corp</a>
+<a href="../sources/icewars/buildings/destillerie.html">Destillerie</a>
+<a href="../sources/icewars/buildings/dn-werft.html">DN-Werft</a>
+<a href="../sources/icewars/buildings/ein-berg.html">Ein Berg</a>
+<a href="../sources/icewars/buildings/ein-loch.html">Ein Loch</a>
+<a href="../sources/icewars/buildings/glace.html">Eiscrusher der Sirius Corp, Typ Glace la mine</a>
+<a href="../sources/icewars/buildings/eisschmelzanlage-alphaeins.html">Eisschmelzanlage AlphaEins</a>
+<a href="../sources/icewars/buildings/fernwaermekraftwerk.html">Fernwärmekraftwerk</a>
+<a href="../sources/icewars/buildings/feuchtbiotop.html">Feuchtbiotop</a>
+<a href="../sources/icewars/buildings/flottenkontrollzentrum.html">Flottenkontrollzentrum</a>
+<a href="../sources/icewars/buildings/flottenscanner.html">Flottenscanner</a>
+<a href="../sources/icewars/buildings/galaxiescanner.html">Galaxiescanner</a>
+<a href="../sources/icewars/buildings/gasriesenwohndingens.html">Gasriesenwohndingens</a>
+<a href="../sources/icewars/buildings/geheimes-vulkanlabor.html">Geheimes Vulkanlabor</a>
+<a href="../sources/icewars/buildings/goldmine.html">Goldmine</a>
+<a href="../sources/icewars/buildings/grosse-chemiefabrik.html">Große Chemiefabrik</a>
+<a href="../sources/icewars/buildings/grosse-eisenmine.html">Große Eisenmine</a>
+<a href="../sources/icewars/buildings/grosse-kommunikationsanlage.html">Große Kommunikationsanlage</a>
+<a href="../sources/icewars/buildings/grosse-werft.html">Große Werft</a>
+<a href="../sources/icewars/buildings/grosses-forschungslabor.html">Großes Forschungslabor</a>
+<a href="../sources/icewars/buildings/grosses-haus.html">Großes Haus</a>
+<a href="../sources/icewars/buildings/grosses-stahlwerk.html">Großes Stahlwerk</a>
+<a href="../sources/icewars/buildings/grosses-vv4a-walzwerk.html">Großes VV4A-Walzwerk</a>
+<a href="../sources/icewars/buildings/handelsgesellschaft.html">Handelsgesellschaft</a>
+<a href="../sources/icewars/buildings/handelslager.html">Handelslager</a>
+<a href="../sources/icewars/buildings/hauptquartier.html">Hauptquartier</a>
+<a href="../sources/icewars/buildings/icecrusher-v3a.html">Icecrusher V3a</a>
+<a href="../sources/icewars/buildings/icecrusher-v3b.html">Icecrusher V3b</a>
+<a href="../sources/icewars/buildings/imperiale-steuerbehoerde.html">Imperiale Steuerbehörde</a>
+<a href="../sources/icewars/buildings/interstellarer-bibokomplex.html">Interstellarer Bibokomplex</a>
+<a href="../sources/icewars/buildings/kampfbasenverwaltung.html">Kampfbasenverwaltung</a>
+<a href="../sources/icewars/buildings/katzeundmaus.html">Katzeundmausabwehrstockproduktionsfabrik</a>
+<a href="../sources/icewars/buildings/kleine-chemiefabrik.html">Kleine Chemiefabrik</a>
+<a href="../sources/icewars/buildings/kleine-eisenmine.html">Kleine Eisenmine</a>
+<a href="../sources/icewars/buildings/kleine-kommunikationsanlage.html">Kleine Kommunikationsanlage</a>
+<a href="../sources/icewars/buildings/kleine-orbitale-werft.html">Kleine orbitale Werft</a>
+<a href="../sources/icewars/buildings/kleine-planetare-werft.html">Kleine planetare Werft</a>
+<a href="../sources/icewars/buildings/blumenrabatte.html">Kleine wirre Blumenrabatte zum Quälen von Mitmenschen</a>
+<a href="../sources/icewars/buildings/kleiner-chemischer-fabrikkomplex.html">Kleiner chemischer Fabrikkomplex</a>
+<a href="../sources/icewars/buildings/kleiner-eisenminenkomplex.html">Kleiner Eisenminenkomplex</a>
+<a href="../sources/icewars/buildings/werftkomplex.html">Kleiner orbitaler Werftkomplex</a>
+<a href="../sources/icewars/buildings/kleiner-stahlkomplex.html">Kleiner Stahlkomplex</a>
+<a href="../sources/icewars/buildings/kleines-forschungslabor.html">Kleines Forschungslabor</a>
+<a href="../sources/icewars/buildings/kleines-haus.html">Kleines Haus</a>
+<a href="../sources/icewars/buildings/kleines-stahlwerk.html">Kleines Stahlwerk</a>
+<a href="../sources/icewars/buildings/klonzentrum.html">Klonzentrum</a>
+<a href="../sources/icewars/buildings/koloniezentrale.html">Koloniezentrale</a>
+<a href="../sources/icewars/buildings/kolonisationszentrum.html">Kolonisationszentrum</a>
+<a href="../sources/icewars/buildings/kommerztempel.html">Kommerztempel</a>
+<a href="../sources/icewars/buildings/kontrollzentrum-mit-startrampe.html">Kontrollzentrum mit Startrampe</a>
+<a href="../sources/icewars/buildings/kraftwerk-atom.html">Kraftwerk (Atom)</a>
+<a href="../sources/icewars/buildings/kraftwerk-brennstoffzellen.html">Kraftwerk (Brennstoffzellen)</a>
+<a href="../sources/icewars/buildings/kraftwerk-fernwaermekomplex.html">Kraftwerk (Fernwärmekomplex)</a>
+<a href="../sources/icewars/buildings/kraftwerk-fusionsreaktor.html">Kraftwerk (Fusionsreaktor)</a>
+<a href="../sources/icewars/buildings/kraftwerk-solar.html">Kraftwerk (Solar)</a>
+<a href="../sources/icewars/buildings/kraftwerk-solar-orbital.html">Kraftwerk (Solar) (orbital)</a>
+<a href="../sources/icewars/buildings/kraftwerk-verbrennung.html">Kraftwerk (Verbrennung)</a>
+<a href="../sources/icewars/buildings/lager.html">Lager</a>
+<a href="../sources/icewars/buildings/lunare-defensivstation.html">Lunare Defensivstation</a>
+<a href="../sources/icewars/buildings/massdriver.html">Massdriver packages without a transport fleet</a>
+<a href="../sources/icewars/buildings/mittlere-orbitale-werft.html">Mittlere orbitale Werft</a>
+<a href="../sources/icewars/buildings/mittleres-haus.html">Mittleres Haus</a>
+<a href="../sources/icewars/buildings/mondbergwerk.html">Mondbergwerk</a>
+<a href="../sources/icewars/buildings/nebelmaschine.html">Nebelmaschine</a>
+<a href="../sources/icewars/buildings/sirius.html">Niederlassung der Sirius Corp</a>
+<a href="../sources/icewars/buildings/orbitale-basenverteidigungskontrolle.html">Orbitale Basenverteidigungskontrolle</a>
+<a href="../sources/icewars/buildings/orbitale-verteidigungsstellung.html">Orbitale Verteidigungsstellung</a>
+<a href="../sources/icewars/buildings/orbitaler-forschungskomplex.html">Orbitaler Forschungskomplex</a>
+<a href="../sources/icewars/buildings/orbitaler-galaxienscanner.html">Orbitaler Galaxienscanner</a>
+<a href="../sources/icewars/buildings/orbitaler-lift.html">Orbitaler Lift</a>
+<a href="../sources/icewars/buildings/orbitaler-recycler.html">Orbitaler Recycler</a>
+<a href="../sources/icewars/buildings/orbitales-habitat.html">Orbitales Habitat</a>
+<a href="../sources/icewars/buildings/langstrecken.html">Orbitales Langstreckenteleskop</a>
+<a href="../sources/icewars/buildings/teleskop.html">Orbitales Teleskop</a>
+<a href="../sources/icewars/buildings/tiefenraum.html">Orbitales Tiefenraumteleskop</a>
+<a href="../sources/icewars/buildings/panzerungsupdate-orbital.html">Panzerungsupdate Orbital</a>
+<a href="../sources/icewars/buildings/panzerungsupdate-planetar.html">Panzerungsupdate Planetar</a>
+<a href="../sources/icewars/buildings/park.html">Park</a>
+<a href="../sources/icewars/buildings/passiver-basensonnensystemscanner.html">Passiver Basensonnensystemscanner</a>
+<a href="../sources/icewars/buildings/pfadfindercamp.html">Pfadfindercamp</a>
+<a href="../sources/icewars/buildings/planetare-verteidigungsstellung.html">Planetare Verteidigungsstellung</a>
+<a href="../sources/icewars/buildings/planetary-supercomputer.html">Planetarer Supercomputer</a>
+<a href="../sources/icewars/buildings/planetares-alpha-schild.html">Planetares Alpha Schild</a>
+<a href="../sources/icewars/buildings/quantencomputer.html">Quantencomputer</a>
+<a href="../sources/icewars/buildings/raumstation.html">Raumstation</a>
+<a href="../sources/icewars/buildings/recyclinganlage.html">Recyclinganlage</a>
+<a href="../sources/icewars/buildings/robominerzentrale.html">Robominerzentrale</a>
+<a href="../sources/icewars/buildings/roboterminenkomplex.html">Roboterminenkomplex</a>
+<a href="../sources/icewars/buildings/schoenheitssalon.html">Schönheitssalon</a>
+<a href="../sources/icewars/buildings/siedlungskomplex.html">Siedlungskomplex</a>
+<a href="../sources/icewars/buildings/solarplatten.html">Solarplatten</a>
+<a href="../sources/icewars/buildings/spaceport.html">Spaceport</a>
+<a href="../sources/icewars/buildings/stadtzentrum.html">Stadtzentrum</a>
+<a href="../sources/icewars/buildings/statue.html">Statue</a>
+<a href="../sources/icewars/buildings/sternwarte.html">Sternwarte</a>
+<a href="../sources/icewars/buildings/simp.html">Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung</a>
+<a href="../sources/icewars/buildings/tauchsieder-mkiv.html">Tauchsieder MkIV</a>
+<a href="../sources/icewars/buildings/taverne.html">Taverne (zum volltrunkenen Raumfahrer)</a>
+<a href="../sources/icewars/buildings/techteams.html">Techteams</a>
+<a href="../sources/icewars/buildings/teenie-disko.html">Teenie Disko</a>
+<a href="../sources/icewars/buildings/terraforming.html">Terraforming Lebensbedingungen</a>
+<a href="../sources/icewars/buildings/universitaet.html">Universität</a>
+<a href="../sources/icewars/buildings/universum.html">Universumskontrolleinrichtung</a>
+<a href="../sources/icewars/buildings/villenkomplex.html">Villenkomplex</a>
+<a href="../sources/icewars/buildings/villenkomplex-v2.html">Villenkomplex V2</a>
+<a href="../sources/icewars/buildings/walzwerk.html">VV4A-Walzwerk</a>
+<a href="../sources/icewars/buildings/waffelstand.html">Waffelstand</a>
+<a href="../sources/icewars/buildings/wasserwerk.html">Wasserwerk</a>
+<a href="../sources/icewars/buildings/loeffel.html">Wirres Löffelmonument</a>
+<a href="../sources/icewars/buildings/zelt.html">Zelt</a></div></details>
+<details><summary><a href="../sources/icewars/defences/index.html">Defences</a></summary><div><a href="../sources/icewars/defences/fusiontorpedowerfer-sat.html">Fusiontorpedowerfer (Sat)</a>
+<a href="../sources/icewars/defences/gausskanonensatellit.html">Gausskanonensatellit</a>
+<a href="../sources/icewars/defences/lasersat.html">LaserSat</a>
+<a href="../sources/icewars/defences/massdriversat.html">MassdriverSat</a>
+<a href="../sources/icewars/defences/pulslasersat.html">PulslaserSat</a>
+<a href="../sources/icewars/defences/raketensatellit.html">Raketensatellit</a>
+<a href="../sources/icewars/defences/sd01.html">SD01 Gatling</a>
+<a href="../sources/icewars/defences/sd02.html">SD02 Pulslaser</a>
+<a href="../sources/icewars/defences/sdi-atomraketen.html">SDI Atomraketen</a>
+<a href="../sources/icewars/defences/sdi-gravitonbeam.html">SDI Gravitonbeam</a>
+<a href="../sources/icewars/defences/sdi-plasmalaser.html">SDI Plasmalaser</a>
+<a href="../sources/icewars/defences/sdi-raketensystem.html">SDI Raketensystem</a>
+<a href="../sources/icewars/defences/sdi-stellarkonverter.html">SDI Stellarkonverter</a>
+<a href="../sources/icewars/defences/stopfentenwerfer.html">Stopfentenwerfer</a></div></details>
+<details><summary><a href="../sources/icewars/features/index.html">Features</a></summary><div><a href="../sources/icewars/features/alte-ruinen.html">Alte Ruinen</a>
+<a href="../sources/icewars/features/asteroidenguertel.html">Asteroidengürtel</a>
+<a href="../sources/icewars/features/blauer-nebel.html">Blauer Nebel</a>
+<a href="../sources/icewars/features/chaos.html">Chaosgalaxie</a>
+<a href="../sources/icewars/features/elektrosturm.html">Elektrosturm</a>
+<a href="../sources/icewars/features/gelber-nebel.html">Gelber Nebel</a>
+<a href="../sources/icewars/features/gold.html">Gold</a>
+<a href="../sources/icewars/features/anomalie.html">Grav. Anomalie</a>
+<a href="../sources/icewars/features/gruener-nebel.html">Grüner Nebel</a>
+<a href="../sources/icewars/features/instabiler-kern.html">Instabiler Kern</a>
+<a href="../sources/icewars/features/ionensturm.html">Ionensturm</a>
+<a href="../sources/icewars/features/mond.html">Mond</a>
+<a href="../sources/icewars/features/natuerliche-quelle.html">Natürliche Quelle</a>
+<a href="../sources/icewars/features/nichts.html">Nichts</a>
+<a href="../sources/icewars/features/planetarer-ring.html">Planetarer Ring</a>
+<a href="../sources/icewars/features/radioaktiv.html">Radioaktiv</a>
+<a href="../sources/icewars/features/raumverzerrung.html">Raumverzerrung</a>
+<a href="../sources/icewars/features/roter-nebel.html">Roter Nebel</a>
+<a href="../sources/icewars/features/schwarzes-loch.html">Schwarzes Loch</a>
+<a href="../sources/icewars/features/stargate.html">Stargate</a>
+<a href="../sources/icewars/features/toxisch.html">Toxisch</a>
+<a href="../sources/icewars/features/ureinwohner.html">Ureinwohner</a>
+<a href="../sources/icewars/features/viele-rohstoffe.html">Viele Rohstoffe</a>
+<a href="../sources/icewars/features/violetter-nebel.html">Violetter Nebel</a>
+<a href="../sources/icewars/features/wenig-rohstoffe.html">Wenig Rohstoffe</a></div></details>
+<details><summary><a href="../sources/icewars/genetics/index.html">Genetics</a></summary><div><a href="../sources/icewars/genetics/aenderfix.html">Änderfix</a>
+<a href="../sources/icewars/genetics/artefakte.html">Artefakte sind mein Leben</a>
+<a href="../sources/icewars/genetics/bau-auf-bau-auf-bau-auf-bau-auf.html">Bau auf Bau auf Bau auf Bau auf</a>
+<a href="../sources/icewars/genetics/baugruppe-bedfor.html">Baugruppe Bedfor</a>
+<a href="../sources/icewars/genetics/baugruppe-bumms.html">Baugruppe Bumms</a>
+<a href="../sources/icewars/genetics/baugruppe-guck.html">Baugruppe Guck</a>
+<a href="../sources/icewars/genetics/baugruppe-loager.html">Baugruppe Loager</a>
+<a href="../sources/icewars/genetics/baugruppe-loook.html">Baugruppe Loook</a>
+<a href="../sources/icewars/genetics/baugruppe-resorasch.html">Baugruppe Resorasch</a>
+<a href="../sources/icewars/genetics/baugruppe-skon.html">Baugruppe Skon</a>
+<a href="../sources/icewars/genetics/baugruppe-stroand.html">Baugruppe Stroand</a>
+<a href="../sources/icewars/genetics/oben.html">Da bin ich platt</a>
+<a href="../sources/icewars/genetics/der-einmauerer.html">Der Einmauerer</a>
+<a href="../sources/icewars/genetics/der-lehrling-von-ikea.html">Der Lehrling von Ikea</a>
+<a href="../sources/icewars/genetics/unten.html">Dont jump around</a>
+<a href="../sources/icewars/genetics/kombi.html">Dont jump around und ich bin platt</a>
+<a href="../sources/icewars/genetics/duck.html">Duck and Cover</a>
+<a href="../sources/icewars/genetics/anleitungen.html">Einführung von Montageanleitungen</a>
+<a href="../sources/icewars/genetics/hardschilds.html">HardSchilds</a>
+<a href="../sources/icewars/genetics/ich-bau-gerne-schiffe.html">Ich bau gerne Schiffe</a>
+<a href="../sources/icewars/genetics/platt.html">Ich bin Platt V2.0</a>
+<a href="../sources/icewars/genetics/ich-steh-auf-billig.html">Ich steh auf billig</a>
+<a href="../sources/icewars/genetics/ich-will-es-huebsch.html">Ich will es hübsch</a>
+<a href="../sources/icewars/genetics/ich-will-mehr-zeit.html">Ich will mehr Zeit</a>
+<a href="../sources/icewars/genetics/mehr.html">Ich will noch mehr Zeit</a>
+<a href="../sources/icewars/genetics/spass.html">Ich will Spaß und geb Gas</a>
+<a href="../sources/icewars/genetics/ikea-club-card.html">IKEA Club Card</a>
+<a href="../sources/icewars/genetics/ikea-master-club-card.html">IKEA Master Club Card</a>
+<a href="../sources/icewars/genetics/ikea-platin-goldkettchen-club-card.html">IKEA Platin Goldkettchen Club Card</a>
+<a href="../sources/icewars/genetics/jetzt-neu-jetzt-billig-schiffe.html">Jetzt neu, Jetzt BILLIG, Schiffe!!</a>
+<a href="../sources/icewars/genetics/meister-der-bunker.html">Meister der Bunker</a>
+<a href="../sources/icewars/genetics/meister-der-grossen-werften.html">Meister der großen Werften</a>
+<a href="../sources/icewars/genetics/meister-der-kleinen-werften.html">Meister der kleinen Werften</a>
+<a href="../sources/icewars/genetics/meister-der-mittleren-werften.html">Meister der mittleren Werften</a>
+<a href="../sources/icewars/genetics/meister-der-neugier.html">Meister der Neugier</a>
+<a href="../sources/icewars/genetics/meister-der-peitschen.html">Meister der Peitschen</a>
+<a href="../sources/icewars/genetics/meister-der-umwandlung.html">Meister der Umwandlung</a>
+<a href="../sources/icewars/genetics/meister-des-buddelns.html">Meister des Buddelns</a>
+<a href="../sources/icewars/genetics/meister-des-ikea.html">Meister des Ikea</a>
+<a href="../sources/icewars/genetics/research-the-apokalypse-now.html">Research the Apokalypse NOW</a>
+<a href="../sources/icewars/genetics/schifflebauen.html">Schifflebauen</a>
+<a href="../sources/icewars/genetics/schifflebauen-mist-mir-gehen-die-namen-aus.html">Schifflebauen (mist mir gehen die Namen aus)</a>
+<a href="../sources/icewars/genetics/dirty.html">Schifflebauen Quick and Dirty</a>
+<a href="../sources/icewars/genetics/schifflebauen-the-next-gen.html">Schifflebauen The Next Gen</a>
+<a href="../sources/icewars/genetics/schifflebauen-v2.html">Schifflebauen V2</a>
+<a href="../sources/icewars/genetics/schifflebauen-v43.html">Schifflebauen V43</a>
+<a href="../sources/icewars/genetics/schifflebauen-v44.html">Schifflebauen V44</a>
+<a href="../sources/icewars/genetics/schifflebauen-v45.html">Schifflebauen V45</a>
+<a href="../sources/icewars/genetics/schilde.html">SchildeSchildeSchilde</a>
+<a href="../sources/icewars/genetics/schildpfuscherei.html">Schildpfuscherei</a>
+<a href="../sources/icewars/genetics/sonnen.html">Sonnenschein ohh du mein Sonnenschein</a>
+<a href="../sources/icewars/genetics/noch-mehr.html">Und noch viel mehr Zeit</a>
+<a href="../sources/icewars/genetics/wissen-ist-nacht.html">Wissen ist Nacht</a></div></details>
+<details><summary><a href="../sources/icewars/governments/index.html">Governments</a></summary><div><a href="../sources/icewars/governments/demokratie.html">Demokratie</a>
+<a href="../sources/icewars/governments/diktatur.html">Diktatur</a>
+<a href="../sources/icewars/governments/kommunismus.html">Kommunismus</a>
+<a href="../sources/icewars/governments/monarchie.html">Monarchie</a></div></details>
+<details><summary><a href="../sources/icewars/history/index.html">History</a></summary><div><a href="../sources/icewars/history/round-history.html">Rundenlänge and the two alien chronicles</a>
+<a href="../sources/icewars/history/wiki-navigation.html">What can Hauptseite tell us about play?</a></div></details>
+<details><summary><a href="../sources/icewars/lore/index.html">Lore</a></summary><div><a href="../sources/icewars/lore/captains-log.html">The captain's log and its tall tales</a></div></details>
+<details><summary><a href="../sources/icewars/mechanics/index.html">Mechanics</a></summary><div><a href="../sources/icewars/mechanics/sitters.html">Accountsitter and delegated permissions</a>
+<a href="../sources/icewars/mechanics/player-settings.html">Allgemeines Profil and what other players could see</a>
+<a href="../sources/icewars/mechanics/alliance-rights.html">Allianzen, membership and treasury authority</a>
+<a href="../sources/icewars/mechanics/alliance-treasury.html">Allianzkasse, contributions and unpaid claims</a>
+<a href="../sources/icewars/mechanics/artifacts.html">Artefakt from discovery to removal</a>
+<a href="../sources/icewars/mechanics/construction-orders.html">Bauen and the Bauschleife</a>
+<a href="../sources/icewars/mechanics/construction-minutes.html">Baufreiminuten</a>
+<a href="../sources/icewars/mechanics/population.html">Bevölkerung, housing and crews</a>
+<a href="../sources/icewars/mechanics/bomb-recovery.html">Bomb losses and post-war recovery</a>
+<a href="../sources/icewars/mechanics/bombing.html">Bombing orders, interception and successive waves</a>
+<a href="../sources/icewars/mechanics/building-unlocks.html">Building prerequisites, unlocks and limits</a>
+<a href="../sources/icewars/mechanics/base-deployment.html">Deploying and dismantling a Kampfbasis</a>
+<a href="../sources/icewars/mechanics/diplomacy.html">Diplomatie, Nichtangriffspakt and Verteidigungsbündnis</a>
+<a href="../sources/icewars/mechanics/ice-extraction.html">Eisabbau and changing Eisdichte</a>
+<a href="../sources/icewars/mechanics/shortages.html">Energiemangel and other supply failures</a>
+<a href="../sources/icewars/mechanics/events.html">Events, seasonal rewards and player control</a>
+<a href="../sources/icewars/mechanics/flight.html">Flight time, fuel and the last chance to turn back</a>
+<a href="../sources/icewars/mechanics/fleet-control.html">Flotten and the limits of command</a>
+<a href="../sources/icewars/mechanics/fleet-warning.html">Flottenscanner, Tarnen and the first warning</a>
+<a href="../sources/icewars/mechanics/research.html">Forschung, progress and unlocks</a>
+<a href="../sources/icewars/mechanics/research-penalty.html">Forschungsmalus and Forschungsbonus</a>
+<a href="../sources/icewars/mechanics/research-output.html">Forschungsmodifikator and research gates</a>
+<a href="../sources/icewars/mechanics/ship-orders.html">From a ship order to first use</a>
+<a href="../sources/icewars/mechanics/site-changes.html">Galaxy access and the hazards of travel</a>
+<a href="../sources/icewars/mechanics/genetics.html">Genetik prices, combinations and changes</a>
+<a href="../sources/icewars/mechanics/trade-orders.html">Handel, ship sales and the destination of payment</a>
+<a href="../sources/icewars/mechanics/inactivity.html">Inactivity and removal of accounts</a>
+<a href="../sources/icewars/mechanics/newspapers.html">IW-News and newspaper subscriptions</a>
+<a href="../sources/icewars/mechanics/base-services.html">Kampfbasis services, upgrades and exceptions</a>
+<a href="../sources/icewars/mechanics/colonisation.html">Kolonisation from dispatch to resettlement</a>
+<a href="../sources/icewars/mechanics/war-declarations.html">Krieg, declarations and peace terms</a>
+<a href="../sources/icewars/mechanics/diplomatic-reports.html">Kriegsübersicht and diplomatic visibility</a>
+<a href="../sources/icewars/mechanics/storage.html">Lager and the last free slot</a>
+<a href="../sources/icewars/mechanics/account-recovery.html">Mailoptionen and recovering access</a>
+<a href="../sources/icewars/mechanics/message-folders.html">Ordnermanagement and message retention</a>
+<a href="../sources/icewars/mechanics/player-controls.html">Player shortcuts, warnings and order settings</a>
+<a href="../sources/icewars/mechanics/production-display.html">Produktionsübersicht and Fallen</a>
+<a href="../sources/icewars/mechanics/raids.html">Raids and the empty return</a>
+<a href="../sources/icewars/mechanics/recycling.html">Recycling after destruction</a>
+<a href="../sources/icewars/mechanics/account-access.html">Registration, logins and switching accounts</a>
+<a href="../sources/icewars/mechanics/robot-mining.html">Robotermining at a full Ressbasis</a>
+<a href="../sources/icewars/mechanics/scouting.html">Sondieren and the limits of sight</a>
+<a href="../sources/icewars/mechanics/government.html">Staatsform and the limits of specialisation</a>
+<a href="../sources/icewars/mechanics/colony-overview.html">Startseite and the limits of a warning</a>
+<a href="../sources/icewars/mechanics/stationing.html">Stationieren, defence and getting home</a>
+<a href="../sources/icewars/mechanics/taxes.html">Steuern, Credits and unemployment support</a>
+<a href="../sources/icewars/mechanics/power-generation.html">Stromerzeugung and the limits of each Kraftwerk</a>
+<a href="../sources/icewars/mechanics/terraforming.html">Terraforming before and after settlement</a>
+<a href="../sources/icewars/mechanics/timeline.html">Timeline and personal milestones</a>
+<a href="../sources/icewars/mechanics/conversion.html">Umwandlung from input to output</a>
+<a href="../sources/icewars/mechanics/blockades.html">Unbekannte Flotten and blocked transports</a>
+<a href="../sources/icewars/mechanics/vacation.html">Urlaubsmodus and incoming fleets</a>
+<a href="../sources/icewars/mechanics/defence.html">Verteidigungsstellungen and the limits of the Simulator</a>
+<a href="../sources/icewars/mechanics/water-shortage.html">Wassermangel from the store to the workforce</a>
+<a href="../sources/icewars/mechanics/steelworks.html">Which mine unlocks a steelworks?</a>
+<a href="../sources/icewars/mechanics/freight.html">Who could see, stop or retrieve a shipment?</a>
+<a href="../sources/icewars/mechanics/strikes.html">Zufriedenheit, Streik and Aufstände</a></div></details>
+<details><summary><a href="../sources/icewars/planet-types/index.html">Planet types</a></summary><div><a href="../sources/icewars/planet-types/asteroid.html">Asteroid</a>
+<a href="../sources/icewars/planet-types/eisplanet.html">Eisplanet</a>
+<a href="../sources/icewars/planet-types/gasgigant.html">Gasgigant</a>
+<a href="../sources/icewars/planet-types/steinklumpen.html">Steinklumpen</a></div></details>
+<details><summary><a href="../sources/icewars/research/index.html">Research</a></summary><div><a href="../sources/icewars/research/pizzadienst.html">24h Pizzadienst research</a>
+<a href="../sources/icewars/research/alternative-energiekonzepte.html">Alternative Energiekonzepte</a>
+<a href="../sources/icewars/research/asteroidenmining.html">Asteroidenmining</a>
+<a href="../sources/icewars/research/astronomie.html">Astronomie</a>
+<a href="../sources/icewars/research/atomkraft.html">Atomkraft</a>
+<a href="../sources/icewars/research/atomraketen.html">Atomraketen</a>
+<a href="../sources/icewars/research/biosphaeren.html">Biosphären research</a>
+<a href="../sources/icewars/research/blumen-sind-boese.html">Blumen sind böse</a>
+<a href="../sources/icewars/research/bunkerbau.html">Bunkerbau</a>
+<a href="../sources/icewars/research/bunte-farben.html">Bunte Farben</a>
+<a href="../sources/icewars/research/chemische-reaktionen.html">chemische Reaktionen</a>
+<a href="../sources/icewars/research/chemische-ungezieferbekaempfung.html">chemische Ungezieferbekämpfung</a>
+<a href="../sources/icewars/research/crush-the-ice-baby.html">Crush the Ice, Baby hust</a>
+<a href="../sources/icewars/research/das-loch-die-pfadfinder.html">Das Loch, die Pfadfinder und eine neunschwänzige Lederpeitsche mit Stahlkugeln an den Spitzen</a>
+<a href="../sources/icewars/research/die-nebelmaschine.html">Die Nebelmaschine</a>
+<a href="../sources/icewars/research/erfindung-der-spuelmaschine.html">Erfindung der Spülmaschine</a>
+<a href="../sources/icewars/research/extraterrestrischer-bergbau.html">extraterrestrischer Bergbau</a>
+<a href="../sources/icewars/research/fragen-an-dr-sommer.html">Fragen an Dr. Sommer</a>
+<a href="../sources/icewars/research/fusionstechnologie.html">Fusionstechnologie</a>
+<a href="../sources/icewars/research/gausskanone.html">Gausskanone</a>
+<a href="../sources/icewars/research/genetik.html">Genetik research</a>
+<a href="../sources/icewars/research/genetik-v2.html">Genetik V2</a>
+<a href="../sources/icewars/research/gravitonenbeam.html">Gravitonenbeam</a>
+<a href="../sources/icewars/research/groesse-macht-doch-was-aus.html">Größe macht doch was aus</a>
+<a href="../sources/icewars/research/hulls.html">Große Schiffsrümpfe</a>
+<a href="../sources/icewars/research/grundlagen.html">Grundlagen Terraforming</a>
+<a href="../sources/icewars/research/handel.html">Handel</a>
+<a href="../sources/icewars/research/heisser-oehm-hust-rauch.html">Heißer öhm hust Rauch</a>
+<a href="../sources/icewars/research/human-gnome-projekt.html">Human Gnome Projekt</a>
+<a href="../sources/icewars/research/hyperraumphotonenantrieb.html">Hyperraumphotonenantrieb</a>
+<a href="../sources/icewars/research/hyperraumscanner.html">Hyperraumscanner</a>
+<a href="../sources/icewars/research/icecrusher.html">Icecrusher research</a>
+<a href="../sources/icewars/research/internet.html">Internet</a>
+<a href="../sources/icewars/research/vordringen.html">Interstellares Vordringen</a>
+<a href="../sources/icewars/research/irgendwer-sollte-mal-wieder-aufraeumen.html">Irgendwer sollte mal wieder aufräumen. Ach, ich zieh einfach um. Wohin blos?</a>
+<a href="../sources/icewars/research/kampfbasis-alpha.html">Kampfbasis Alpha research</a>
+<a href="../sources/icewars/research/katze-und-maus-test.html">Katze und Maus Test</a>
+<a href="../sources/icewars/research/kolonie-auf-felsigen-planeten.html">Kolonie auf felsigen Planeten</a>
+<a href="../sources/icewars/research/lagerbau.html">Lagerbau</a>
+<a href="../sources/icewars/research/lasertechnik.html">Lasertechnik</a>
+<a href="../sources/icewars/research/loeffel-ueberall-loeffel.html">Löffel, überall Löffel</a>
+<a href="../sources/icewars/research/menschliches-zusammenleben.html">Menschliches Zusammenleben</a>
+<a href="../sources/icewars/research/mikrowelle.html">Mikrowelle</a>
+<a href="../sources/icewars/research/militaerische-grundlagen.html">militärische Grundlagen</a>
+<a href="../sources/icewars/research/muellentsorgung-in-einem-vulkan.html">Müllentsorgung in einem Vulkan</a>
+<a href="../sources/icewars/research/orbitale-verteidigung.html">orbitale Verteidigung</a>
+<a href="../sources/icewars/research/waffeln.html">perfekte Waffeln dank Waffeleisen</a>
+<a href="../sources/icewars/research/plasmalaser.html">Plasmalaser</a>
+<a href="../sources/icewars/research/pulslasertechnik.html">Pulslasertechnik</a>
+<a href="../sources/icewars/research/race.html">Race Into Space</a>
+<a href="../sources/icewars/research/raketentechnik.html">Raketentechnik</a>
+<a href="../sources/icewars/research/raumfahrt.html">Raumfahrt</a>
+<a href="../sources/icewars/research/chassis.html">Raumschiffchassis</a>
+<a href="../sources/icewars/research/robominer-v1.html">Robominer V1 research</a>
+<a href="../sources/icewars/research/robotermining.html">Robotermining research</a>
+<a href="../sources/icewars/research/robotik.html">Robotik</a>
+<a href="../sources/icewars/research/schoener-bomben-mit-napalmin.html">Schöner bomben mit Napalmin</a>
+<a href="../sources/icewars/research/semiintelligente-ki-technik.html">semiintelligente KI-Technik</a>
+<a href="../sources/icewars/research/staatsform.html">Staatsform research</a>
+<a href="../sources/icewars/research/staedtebau.html">Städtebau</a>
+<a href="../sources/icewars/research/stadtzentren.html">Stadtzentren</a>
+<a href="../sources/icewars/research/verbesserte-bautechnik.html">verbesserte Bautechnik</a>
+<a href="../sources/icewars/research/verbesserte-beobachtung.html">Verbesserte Beobachtung</a>
+<a href="../sources/icewars/research/verbesserte-nutzung-der-solarenergie.html">Verbesserte Nutzung der Solarenergie</a>
+<a href="../sources/icewars/research/verbrennungstechnik.html">Verbrennungstechnik</a>
+<a href="../sources/icewars/research/visuelle-optik.html">visuelle Optik</a>
+<a href="../sources/icewars/research/vv4a.html">VV4A research</a>
+<a href="../sources/icewars/research/warum-kostet-das-soviel.html">Warum kostet das soviel?</a>
+<a href="../sources/icewars/research/werbung-fuer-quellgesundes-wasser.html">Werbung für quellgesundes Wasser aus quellgesundem Methaneis</a>
+<a href="../sources/icewars/research/wie-benutze-ich-eine-toilette-bei-schwerelosigkeit.html">Wie benutze ich eine Toilette bei Schwerelosigkeit</a>
+<a href="../sources/icewars/research/wieso-haben-alle-einen-partner.html">Wieso haben alle einen Partner, nur ich nicht? nöl</a>
+<a href="../sources/icewars/research/wieso-ist-der-alk-schon-wieder-alle.html">Wieso ist der Alk schon wieder alle?</a>
+<a href="../sources/icewars/research/wir-bauen-da-was-tolles-rein.html">Wir bauen da was tolles rein</a>
+<a href="../sources/icewars/research/wir-brauchen-bessere-forscher.html">Wir brauchen bessere Forscher</a>
+<a href="../sources/icewars/research/wir-brauchen-extra-kaese.html">wir brauchen Extra-Käse</a>
+<a href="../sources/icewars/research/zero-g-forschung.html">Zero G Forschung</a></div></details>
+<details><summary><a href="../sources/icewars/resources/index.html">Resources</a></summary><div><a href="../sources/icewars/resources/baufreiminuten-balance.html">Baufreiminuten balance</a>
+<a href="../sources/icewars/resources/bev.html">Bevölkerung</a>
+<a href="../sources/icewars/resources/chemische-elemente.html">chemische Elemente</a>
+<a href="../sources/icewars/resources/credits.html">Credits</a>
+<a href="../sources/icewars/resources/eis.html">Eis</a>
+<a href="../sources/icewars/resources/eisen.html">Eisen</a>
+<a href="../sources/icewars/resources/energie.html">Energie</a>
+<a href="../sources/icewars/resources/ffp.html">Forschungsfreipunkte</a>
+<a href="../sources/icewars/resources/fp.html">Forschungspunkte</a>
+<a href="../sources/icewars/resources/genetikpunkte.html">Genetikpunkte</a>
+<a href="../sources/icewars/resources/hilfsgueter.html">Imperiale Hilfsgüter</a>
+<a href="../sources/icewars/resources/stahl.html">Stahl</a>
+<a href="../sources/icewars/resources/vv4a.html">VV4A as a material</a>
+<a href="../sources/icewars/resources/wasser.html">Wasser</a>
+<a href="../sources/icewars/resources/zufriedenheit.html">Zufriedenheit</a></div></details>
+<details><summary><a href="../sources/icewars/scenarios/index.html">Scenarios</a></summary><div><a href="../sources/icewars/scenarios/mining-race.html">Buddler and the race to 16,800 Eisen per hour</a>
+<a href="../sources/icewars/scenarios/alliance-support.html">Buddler, Fleeter and the financing of research</a>
+<a href="../sources/icewars/scenarios/orbital-recovery.html">Chemische Kriegsführung and recovery of orbital yards</a>
+<a href="../sources/icewars/scenarios/iron-and-steel.html">From Eisen to Stahl</a>
+<a href="../sources/icewars/scenarios/base-transfer.html">From orbital delivery to the first fuelled departure</a>
+<a href="../sources/icewars/scenarios/bomb-damage.html">From surviving bombers to effective damage</a>
+<a href="../sources/icewars/scenarios/research-support.html">Pushen, late entry and Raumstation deliveries</a>
+<a href="../sources/icewars/scenarios/raid-stock.html">Raid losses, protected stock and delivery</a>
+<a href="../sources/icewars/scenarios/ship-queue.html">Schiffsbauschleife and the last ship in a batch</a>
+<a href="../sources/icewars/scenarios/cold-start.html">Starting a colony without power or fuel</a></div></details>
+<details><summary><a href="../sources/icewars/ships/index.html">Ships</a></summary><div><a href="../sources/icewars/ships/artefaktsammelbasis-alpha.html">Artefaktsammelbasis Alpha</a>
+<a href="../sources/icewars/ships/artefaktsammelbasis-beta.html">Artefaktsammelbasis Beta</a>
+<a href="../sources/icewars/ships/atombomber.html">Atombomber</a>
+<a href="../sources/icewars/ships/big-daddy.html">Big Daddy</a>
+<a href="../sources/icewars/ships/crawler.html">Crawler</a>
+<a href="../sources/icewars/ships/crux.html">Crux</a>
+<a href="../sources/icewars/ships/downbringer.html">Downbringer</a>
+<a href="../sources/icewars/ships/eisbaer.html">Eisbär</a>
+<a href="../sources/icewars/ships/eraser.html">Eraser</a>
+<a href="../sources/icewars/ships/flughund.html">Flughund</a>
+<a href="../sources/icewars/ships/gargoil.html">Gargoil</a>
+<a href="../sources/icewars/ships/gatling.html">Gatling (Korvette)</a>
+<a href="../sources/icewars/ships/gorgol-9.html">Gorgol 9</a>
+<a href="../sources/icewars/ships/hitman.html">Hitman</a>
+<a href="../sources/icewars/ships/hunter.html">Hunter</a>
+<a href="../sources/icewars/ships/ins-03a.html">INS-03A</a>
+<a href="../sources/icewars/ships/kamel-z-98.html">Kamel Z-98</a>
+<a href="../sources/icewars/ships/kampfbasis-alpha.html">Kampfbasis Alpha</a>
+<a href="../sources/icewars/ships/kampfbasis-beta.html">Kampfbasis Beta</a>
+<a href="../sources/icewars/ships/kampfbasis-gamma.html">Kampfbasis Gamma</a>
+<a href="../sources/icewars/ships/kiss-01.html">KISS-01</a>
+<a href="../sources/icewars/ships/kolpor.html">Kolpor</a>
+<a href="../sources/icewars/ships/kronk.html">Kronk</a>
+<a href="../sources/icewars/ships/lionheart.html">Lionheart</a>
+<a href="../sources/icewars/ships/lurch.html">Lurch</a>
+<a href="../sources/icewars/ships/manta.html">Manta and the limits of a fighter comparison</a>
+<a href="../sources/icewars/ships/mule.html">Mule</a>
+<a href="../sources/icewars/ships/nepomuk.html">Nepomuk</a>
+<a href="../sources/icewars/ships/nightcrawler.html">Nightcrawler and a cloaked approach</a>
+<a href="../sources/icewars/ships/nimbus-bp-1729.html">Nimbus BP-1729</a>
+<a href="../sources/icewars/ships/nova.html">Nova</a>
+<a href="../sources/icewars/ships/pflaumenmus.html">Pflaumenmus</a>
+<a href="../sources/icewars/ships/quasal.html">Quasal</a>
+<a href="../sources/icewars/ships/robominer-v1.html">Robominer V1</a>
+<a href="../sources/icewars/ships/robominer-v2.html">Robominer V2</a>
+<a href="../sources/icewars/ships/rosa.html">Rosa-Plüschhasen-Spezialschiff</a>
+<a href="../sources/icewars/ships/scout.html">Scout</a>
+<a href="../sources/icewars/ships/seepferdchen.html">Seepferdchen</a>
+<a href="../sources/icewars/ships/settlers-delight.html">Settlers Delight</a>
+<a href="../sources/icewars/ships/shark.html">Shark</a>
+<a href="../sources/icewars/ships/sheep.html">Sheep</a>
+<a href="../sources/icewars/ships/silent-sorrow.html">Silent Sorrow</a>
+<a href="../sources/icewars/ships/sirius-x300.html">Sirius X300</a>
+<a href="../sources/icewars/ships/sirius-xpi.html">Sirius XPi</a>
+<a href="../sources/icewars/ships/slayer.html">Slayer</a>
+<a href="../sources/icewars/ships/sonde-x11.html">Sonde X11</a>
+<a href="../sources/icewars/ships/sonde-x13.html">Sonde X13</a>
+<a href="../sources/icewars/ships/stormbringer.html">Stormbringer</a>
+<a href="../sources/icewars/ships/succubus.html">Succubus</a>
+<a href="../sources/icewars/ships/systrans.html">Systrans</a>
+<a href="../sources/icewars/ships/tag-vario-kreuzer.html">TAG Vario Kreuzer</a>
+<a href="../sources/icewars/ships/tempest.html">Tempest</a>
+<a href="../sources/icewars/ships/terminus-sonde.html">Terminus Sonde</a>
+<a href="../sources/icewars/ships/terraformer-alpha.html">Terraformer Alpha</a>
+<a href="../sources/icewars/ships/vendeta.html">Vendeta</a>
+<a href="../sources/icewars/ships/victim.html">Victim</a>
+<a href="../sources/icewars/ships/waschbaer.html">Waschbär</a>
+<a href="../sources/icewars/ships/widowmaker.html">Widowmaker</a>
+<a href="../sources/icewars/ships/x12.html">X12</a>
+<a href="../sources/icewars/ships/zeus.html">Zeus</a></div></details>
+<details><summary><a href="../sources/icewars/strategies/index.html">Strategies</a></summary><div><a href="../sources/icewars/strategies/site-selection.html">Choosing a world for a specialist</a>
+<a href="../sources/icewars/strategies/opening-strategies.html">Opening choices under Noobschutz</a></div></details></div></details>
+<a href="../sources/icewars-buildings.html">IceWars – Historical Building Inventory</a>
+<a href="../sources/icewars-ships.html">IceWars – Reconstructed Unit Catalog</a>
+<a href="../sources/icewars-ship-research.html">IceWars – Research Mapping for Historical Units</a>
+<a href="../sources/icewars-catalog.html">IceWars Materials – Source Catalog and Progress</a>
+<a href="../sources/icewars-wiki.html">IceWars wiki title inventory</a></div></details>
+<details><summary>personas</summary><div><a href="../personas/elara-vex.html">Ambassador Elara Vex (Societal Matters &amp; Citizen Concerns)</a>
+<a href="../personas/algernon-fiduciary.html">Director Algernon Fiduciary (Finances &amp; Resources):</a>
+<a href="../personas/arminius-von-bolt.html">General Arminius &quot;Ironclad&quot; Von Bolt (Ships &amp; Defense):</a>
+<a href="../personas/interpersonal-dynamics.html">Interpersonal Dynamics</a>
+<a href="../personas/overall-tone.html">Overall Game Tone</a>
+<a href="../personas/quentin-quibble.html">Professor Quentin Quibble (Research &amp; Technology)</a></div></details>
+<a href="../agent-assisted-development.html">Agent-assisted development and game design</a>
+<a href="../automated-verification.html">Automated verification and quality engineering</a>
+<a href="../notes.html">Game loop</a>
+<a href="../gherkin-conventions.html">Gherkin feature convention</a>
+<a href="../resource-model-study.html">Planetary economy · Mathematical reference study for #95</a></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#independent-budgets">Independent budgets</a>
+<a class="h3" href="#progressive-filling">Progressive filling</a>
+<a class="h3" href="#player-ceilings">Player ceilings</a>
+<a class="h2" href="#one-way-chains">One-way chains</a>
+<a class="h3" href="#a-check-on-the-whole-catalog">A check on the whole catalog</a>
+<a class="h3" href="#a-supported-chain-under-the-proposal">A supported chain under the proposal</a>
+<a class="h3" href="#why-checking-only-the-production-arrows-fails">Why checking only the production arrows fails</a>
+<a class="h2" href="#shared-inputs-across-stages">Shared inputs across stages</a>
+<a class="h3" href="#a-higher-upstream-rate-can-be-essential">A higher upstream rate can be essential</a>
+<a class="h3" href="#general-calculation">General calculation</a>
+<a class="h3" href="#a-direct-test-with-one-supplier-per-intermediate">A direct test with one supplier per intermediate</a>
+<a class="h2" href="#the-icewars-boundary">The IceWars boundary</a>
+<a class="h2" href="#where-the-proof-ends">Where the proof ends</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = false)
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Which recipes can share supply?"><h1 id="which-recipes-can-share-supply">Which recipes can share supply?</h1>
+<p><a href="economy-mathematics.html">Economy mathematics</a> · <a href="economy-boundaries.html">Operating decisions and event times</a></p>
+<p>To decide which industries slow down, first identify who competes for each input and who can replenish it. This page separates the guarantee for <strong>one allocation</strong> from the guarantee for <strong>advancing time</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Family A</th>
+<th>Family B</th>
+<th>Family C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where do constrained input budgets come from?</td>
+<td>Known before solving ordinary work</td>
+<td>Earlier complete groups can supply later groups</td>
+<td>Joint balances across stages</td>
+</tr>
+<tr>
+<td>What can compete?</td>
+<td>Any finite set of funded pools</td>
+<td>All ordinary users of a shared budget must be solved together in this construction</td>
+<td>Dependent stages can compete for inputs</td>
+</tr>
+<tr>
+<td>What is proved?</td>
+<td>One deterministic, feasible allocation</td>
+<td>A finite sequence of such allocations under the conditions below</td>
+<td>Unique global leximin under fixed conditions</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Initial ordinary policy</td>
+<td>Proposed decomposition</td>
+<td>Proposed joint allocation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="independent-budgets">Independent budgets</h2>
+<p><strong>Family A.</strong> Fix the operating proposal, usable stores, funded operations, capacity and any protected draws for this allocation. For <code>n</code> eligible pools and <code>m</code> constrained continuous resources let <code>a(r,i) ≥ 0</code> be full hourly demand of pool i for resource r. Let <code>B(r) ≥ 0</code> be the remaining hourly budget determined independently of the unknown utilizations. All inputs are finite rationals. A positive stock normally limits how long rates hold. An empty usable store limits the current rate. Zero capacity blocks use.</p>
+<p>Ordinary work can slow continuously to zero. At fraction <code>x(i)</code>, each continuous draw is <code>a(r,i) x(i)</code>. Require</p>
+<ul>
+<li><code>0 ≤ x(i) ≤ 1</code> for every pool.</li>
+<li><code>Σᵢ a(r,i) x(i) ≤ B(r)</code> for every constrained resource.</li>
+</ul>
+<p>Zero ordinary work is feasible. Decreasing any subset of shares preserves feasibility because every coefficient is nonnegative. This does not establish that the proposed fixed claims can all be paid. A pool required to run either at zero or at least 30% would lose the property that every smaller share is allowed.</p>
+<p><strong>Why share relative utilization?</strong> Equal percentage points slow both small and large industries in proportion to their available capacity. Equal absolute energy grants could fully serve a small plant while barely moving a large one. The inequalities allow many answers. <a href="https://github.com/bwoester/cold-frontier/issues/130#issuecomment-7672017928">The #130 policy</a> selects one, without optimizing total production value.</p>
+<h3 id="progressive-filling">Progressive filling</h3>
+<ol>
+<li>Start with all eligible pools active and keep the original full requests. Deduct only the actual draws of frozen pools from each budget.</li>
+<li>For each resource with positive active demand divide its remaining budget by that demand. The next level is the minimum of these ratios and one. Use the <strong>absolute</strong> level, not an increment.</li>
+<li>At one, finish all remaining pools. Otherwise freeze every active user of every tied limiting resource at this level. Remove its full request from active demand and deduct its actual draw once. Repeat.</li>
+</ol>
+<p><strong>Proof.</strong> Each computed level satisfies every remaining inequality. After freezing some pools at that level, moving their contributions to the paid side leaves the same level feasible for all survivors. Levels cannot decrease. Every nonfinal pass permanently removes at least one pool and all users of at least one previously active resource. Simultaneous freezing and exact comparisons determine the same sets regardless of iteration order. A pool with no constrained inputs can reach one. A blocked pool need not trap its other inputs.</p>
+<p>For <code>k</code> nonzero input pairs, the scan above needs at most <code>min(n, m + 1)</code> passes, <code>O((n + m + k) min(n, m + 1))</code> arithmetic and ordinary map operations, and <code>O(n + m + k)</code> entries. This counts operations, not bit complexity or elapsed time. Validate the resulting shares and budgets independently. A replacement strategy needs deterministic, feasible, bounded work and its own cost argument. Reproducing the initial fairness rule additionally requires matching its utilization vector.</p>
+<p><strong>Steel and water.</strong> After fixed claims, 6 energy/h remain. A steel pool requests 8 and a waterworks requests 4. With enough paid ingredients and no drinking shortfall both reach ½. If a separate input limits steel to ¼, steel uses 2 energy/h and the waterworks can use all 4. If both limits bind at ½, freeze both users of energy together. Compare <a href="https://github.com/bwoester/cold-frontier/blob/8064a12d1ca5321511808d72746c5f43822ed63a/doc/game-design/scenarios/shared-input-allocation.feature" data-source="doc/game-design/scenarios/shared-input-allocation.feature">shared input scenarios</a>.</p>
+<h3 id="player-ceilings">Player ceilings</h3>
+<p><strong>Proposal <a href="https://github.com/bwoester/cold-frontier/issues/287">#287</a>.</strong> Set a rational maximum <code>c(i)</code> between zero and one on original utilization. For a common active level <code>u</code>, demand becomes <code>Dᵣ(u) = Σᵢ a(r,i) min(u,c(i))</code>. At 100 energy/h for two 100/h requests, a 60% ceiling on steel leaves the existing 50/50 split alone. Scaling its request to 60 instead would allocate 37½ and 62½. At a 20% hard ceiling, actual draws become 20 and 80. The player saves iron without necessarily saving energy overall.</p>
+<p><strong>Bound.</strong> Sort the pools by ceiling once and append their input pairs to per-resource lists in that order. Each demand curve is continuous, nondecreasing and linear between consecutive ceilings. Sweep its active pairs once per pass, removing a capped slope and adding the corresponding constant term. If capped demand fits, allow level one. Otherwise find the largest feasible level by rational division on the crossing segment. Take the smallest of the resource levels. Freeze reached caps and the remaining users of each limiting resource, accounting for each pool once. A level below one still retires at least one constrained resource. The pass bound survives with <code>O(n log n)</code> initial sorting and linear scans per pass. A separate pass per ceiling would have a different bound. No player ceiling is implemented by this analysis.</p>
+<h2 id="one-way-chains">One-way chains</h2>
+<p><strong>Family B, proposed sufficient conditions.</strong> An intermediate continuous product may supply ordinary work through shared storage in the same interval. Assume fixed rational rates per unit of work, constant independent supply, proportional continuous outputs, known funded pools, and no throttling from a full output store. Determine mandatory claims before distributing the respective residual budget. Reject an unsupported proposal or handle it outside this calculation. No downstream priority, storage change, staffing decision or restart may revise an earlier allocation during this pass. Use fixed priorities only where their required inputs have already been resolved. Jointly choosing protected paths lies outside the proof.</p>
+<h3 id="a-check-on-the-whole-catalog">A check on the whole catalog</h3>
+<ol>
+<li>Group all ordinary consumers of each potentially shared continuous input. Merge overlapping groups transitively. Every recipe belongs to one group, including a singleton if it shares nothing. This conservative check includes idle routes and stores that could empty later.</li>
+<li>For each continuous product used as an ordinary input, draw an edge from <strong>each</strong> producing group to the group consuming it. Omit discrete handoffs already separated by settlement. Keep self-edges. Check independent supplies and non-recipe effects separately.</li>
+<li>Accept this construction only if the resulting group graph is acyclic. Process groups in topological order. At a usable empty store sum independent inflow and all supported upstream outputs, account once for prior claims, and allocate the residual jointly. A positive balance can cover a deficit up to the next boundary. A closed store cannot convey a flow.</li>
+</ol>
+<p><strong>Why it works.</strong> A source group has known budgets and is in A. Suppose all predecessors have been solved. Every producer contributing to a required continuous budget has a known output. Every competing ordinary consumer is inside this group. No later group may change those earlier rates. This supplies precisely the inputs needed by A, completing induction over any finite depth. Independent groups can be visited in either order. The result is unique for this policy, conserves each shared budget and stays rational. It need not maximize output or implement global equal utilization across stages.</p>
+<p><strong>Cost for one decision.</strong> For g nonempty groups there are g local solves in the ordinary pass. For local sizes <code>nⱼ, mⱼ, kⱼ</code> the arithmetic bound is the sum of the A bounds, plus construction, traversal and output aggregation. Each continuous resource has one consumer group. Connect each producer to that group once per product instead of enumerating all producer-consumer pairs. An incidence graph of input resources and consumers gives the groups by connected components. Group construction and topological traversal are linear in vertices and declared incidences with indexed adjacency lists. For a total of n pools, m constrained resources and k input incidences, each local pass count is at most <code>min(n, m + 1)</code>. Because consumers of a resource belong to one group, local input sizes sum to at most <code>n + m + k</code>. Thus ordinary allocation retains the A upper bound plus linear graph and output work, though a long chain may serialize many group decisions. Count all operating trials separately.</p>
+<h3 id="a-supported-chain-under-the-proposal">A supported chain under the proposal</h3>
+<p><strong>Illustration.</strong> Use a fixed independent 3 energy/h, enough ice, positive storage capacities and zero water in stock. A waterworks at full rate converts 2 energy/h and committed ice into 1 water/h. A hypothetical cooling process draws 2 water/h at full rate and has no energy input. No other claims apply. The waterworks runs at 100%, the second stage at 50%. The remaining 1 energy/h is available to other uses. The water balance stays zero. There is no direct building-to-building transfer.</p>
+<p>Two cooling processes at 2 water/h each would instead receive ¼ utilization each. Another independent water producer could feed the same group. Branches, joins, many inputs and arbitrary depth are allowed when the group test passes. With zero water capacity downstream work stops. With two stored water, no supply and one 2/h consumer, storage alone can support one hour. Reassess earlier if another boundary intervenes.</p>
+<p><strong>Current code.</strong> <a href="https://github.com/bwoester/cold-frontier/blob/d55baff536f689a6369e75e67899fb999bccdcd4/economy-core/src/main/java/de/bwoester/coldfrontier/economycore/simulation/SettlementRun.java#L107-L123">SettlementRun</a> rejects overlap between declared continuous products and ordinary continuous inputs, even with stored water. It also rejects continuous recipe inputs backed by configured deposits. <a href="https://github.com/bwoester/cold-frontier/issues/131">#131</a> isolates the one-way case, stored stock and a feedback case. Its one-energy pump is a test fixture. Current support for water as a fixed claim or resident service does not enable arbitrary recipe chains.</p>
+<h3 id="why-checking-only-the-production-arrows-fails">Why checking only the production arrows fails</h3>
+<p>Keep an empty usable water store, no other water supply and two energy/h. Let a waterworks at fraction <code>x</code> draw <code>2x</code> energy and make <code>x</code> water per hour. A hypothetical cooled steelworks at fraction <code>y</code> needs <code>2y</code> energy and <code>y</code> water per hour plus already committed iron.</p>
+<ul>
+<li>Energy requires <code>x + y ≤ 1</code>. Water requires <code>y ≤ x</code>.</li>
+<li><code>(1,0)</code> and <code>(½,½)</code> both fit. Allocating upstream energy first gives the former. Equal feasible shares give the latter. The choice changes whether steel is produced.</li>
+<li>Reducing only the pump from <code>(½,½)</code> to <code>(¼,½)</code> violates water balance. The downward-closure argument of A has failed.</li>
+</ul>
+<p>The production graph points from waterworks to steelworks only. Sharing energy merges the two consumers and turns the water dependency into a self-edge. This is a counterexample to the simple decomposition, <strong>not an impossibility result</strong>. A separate priority policy or simultaneous solver needs its own gameplay and cost argument. A working stock can mask the conflict until it empties.</p>
+<h2 id="shared-inputs-across-stages">Shared inputs across stages</h2>
+<p><strong>Family C, proposal for <a href="https://github.com/bwoester/cold-frontier/issues/165">#165</a>.</strong> Keep the directed graph of continuous production and consumption acyclic. Allow dependent stages to compete for the same input even when the group test in B fails. The current <a href="https://github.com/bwoester/cold-frontier/issues/131">overlap guard</a> still rejects these paths.</p>
+<p>An independent budget is a residual rate known <strong>before this allocation</strong>. Solar generation can qualify. A delivery supplies stock at a boundary. A positive chemical buffer can defer a fuel constraint until depletion, but its draw and refill still need accounting. If a fuel plant must run now to power its own fuel extraction, that is feedback. Treating its nameplate output as an independent supply would assume the answer.</p>
+<h3 id="a-higher-upstream-rate-can-be-essential">A higher upstream rate can be essential</h3>
+<p>Double the cooled steelworks' water demand from the preceding example. Normalize power by the 2 energy/h available. The pump and steelworks each need the whole power supply at full rate. The pump makes one water/h and steel needs two. Stocks are empty but usable, ice and iron are funded and there are no other claims. At utilizations x and y we need <code>x + y ≤ 1</code> and <code>2y ≤ x</code>.</p>
+<p>Equal positive rates are impossible. Yet both can attain at least t if <code>3t ≤ 1</code>. The best common floor is ⅓, with pump ⅔ and steel ⅓. Requiring at least t instead of exactly t lets the supplier do its job.</p>
+<p>Add a funded VV4A mill at utilization z needing the same full power. Steel for its current operation is already committed. Energy now requires <code>x + y + z ≤ 1</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Feasible allocation</th>
+<th>Pump</th>
+<th>Steel</th>
+<th>VV4A</th>
+<th>Lowest utilization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equal shares for pump and mill after the water constraint</td>
+<td>2/5</td>
+<td>1/5</td>
+<td>2/5</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>Maximize the common floor across all three pools</td>
+<td>1/2</td>
+<td>1/4</td>
+<td>1/4</td>
+<td>1/4</td>
+</tr>
+</tbody>
+</table>
+<p>The second row follows from <code>x ≥ 2t</code> and <code>y,z ≥ t</code>. The mill gives up power so the pump can raise steel throughput. Whether players prefer this redistribution is open. Even where B works, joint fairness can change its outcome. Remove the steelworks' direct power draw. B shares energy equally between pump and mill and supports steel at ¼. A joint floor of ⅓ instead needs pump ⅔ and mill ⅓.</p>
+<h3 id="general-calculation">General calculation</h3>
+<p>Fix a proposed operating set, currently funded pools, capacity permissions and already resolved priorities. Within one regime all continuous coefficients and independent rates are rational constants. Full stores discard excess. No minimum on/off loads are being selected. For each constrained input r, use full consumption a, full production p, independent residual B and the original utilization fractions x with optional ceilings c from <a href="https://github.com/bwoester/cold-frontier/issues/287">#287</a>.</p>
+<ul>
+<li><code>0 ≤ x(i) ≤ c(i) ≤ 1</code></li>
+<li><code>Σᵢ (a(r,i) − p(r,i)) x(i) ≤ B(r)</code></li>
+</ul>
+<p>Use only actual eligible concurrent flows through usable stores. A buffer with a deficit limits the span. Zero capacity blocks elapsed use. Discrete outputs cannot finance an earlier operation. Apply <a href="https://github.com/bwoester/cold-frontier/issues/130#issuecomment-7672017928">#130</a> independently of the fairness objective. A fixed cooling claim cannot force a pump to receive upstream energy. Check actual support for that claim after ordinary allocation, as in the <a href="https://github.com/bwoester/cold-frontier/blob/8064a12d1ca5321511808d72746c5f43822ed63a/doc/game-design/scenarios/shared-input-allocation.feature" data-source="doc/game-design/scenarios/shared-input-allocation.feature">cooling scenario</a>. Protecting drinking water is separate.</p>
+<p><strong>Leximin</strong> maximizes the sorted utilizations from smallest to largest. A already achieves this for its ordinary pools. Negative net coefficients in C remove the guarantee that reducing a single pool remains feasible.</p>
+<ol>
+<li>Maximize t subject to the balances, previous fixed values and <code>x(i) ≥ t</code> for all remaining pools.</li>
+<li>On the optimal face, fix exactly the pools forced to equal t in every optimum. A simple reference maximizes each remaining coordinate separately while preserving the floor. Ties in one solution alone are insufficient.</li>
+<li>Repeat with the rest. The previous optimum remains feasible.</li>
+</ol>
+<p>The feasible region is a bounded rational polytope, nonempty when zero work is allowed and all residual budgets are nonnegative. If each remaining pool could exceed the best floor in some optimum, averaging those optima would raise them all. Thus each stage fixes at least one pool. At most n stages determine a unique vector. Rational linear programming suffices, including for several competing suppliers. Exact decisions need rational solutions or certificates, especially for equality tests. The stage count does not bound the cost of a linear program. See <a href="https://www.hds.utc.fr/~dnace/recherche/Publication/tutorial-MMF.pdf">Nace and Pióro, sections 1.4–1.5</a> for binding tests and alternatives.</p>
+<h3 id="a-direct-test-with-one-supplier-per-intermediate">A direct test with one supplier per intermediate</h3>
+<p><strong>Sufficient conditions for the proposed shortcut.</strong> Each constrained intermediate has at most one variable supplier pool, plus any independent inflow. Several identical buildings can contribute to one effective pool. Keep different recipes separate. For the cost bound below, each pool supplies at most one constrained continuous intermediate. Other terminal products do not affect the test.</p>
+<p>For a proposed floor t visit consumers before suppliers. The least necessary utilization of supplier i for resource r with positive full output P is</p>
+<p><code>x(i) = max(t, (Σⱼ a(r,j) x(j) − B(r)) / P)</code>.</p>
+<p>Use t for an unfixed terminal pool. A fixed pool must keep its fixed rate and cover any required production. Reject a violated ceiling, fixed value or independent budget. Each downstream requirement is necessary and there is no alternative variable supplier to cover it. By induction the result is componentwise minimal. It passes exactly when the floor is feasible. A second noninterchangeable supplier invalidates this argument because the missing output could be split.</p>
+<p><strong>Example.</strong> In the three-pool example add 1/5 water/h from a natural spring. Required pump utilization becomes <code>max(t, 2t − 1/5)</code>. Total normalized energy demand is <code>3t</code> up to 1/5 and <code>4t − 1/5</code> thereafter. With one normalized power unit, the maximum floor is 3/10, the pump runs at 2/5 and both mills at 3/10.</p>
+<p><strong>How to reach and freeze a level.</strong> For one stage the least required rates are continuous, nondecreasing, convex piecewise-linear functions of t until infeasibility. Evaluate exact slopes to the right of a tie. Visit the next change of branch or binding limit by rational intersections. A flat segment at a limit can still permit increasing t. At the maximum floor, mark capped and previously fixed pools as unable to increase. Propagate that mark from tight independent budgets and tight intermediate balances with an immovable supplier to their consumers. Freeze newly marked pools <strong>at the floor</strong>. In the least solution nobody can compensate by decreasing. Conversely an unmarked increase can be supported by raising the required upstream suppliers along tight paths by a sufficiently small amount. A finite acyclic graph and positive slack on all other limits permit this step.</p>
+<p><strong>Proposed operation bounds for review.</strong> Let n count pools, m resource rows and k input and output incidences. Testing one floor costs <code>O(n + m + k)</code>. Per stage each variable supplier takes the maximum of a line and a convex requirement. The line can dominate on only one interval, adding at most two new switch points beyond inherited ones. There are at most m such suppliers. Rescanning at each change with a joint tie rule gives <code>O((n + m + k)(m + 1))</code> per stage and at most n stages including individual caps.</p>
+<p>With uniform 100% caps there are at most <code>min(n, m + 1)</code> distinct levels. Otherwise, more than m levels below full would allow a nonzero perturbation constant within each such level and zero at full, preserving all m resource balances by linear dependence. Choose its sign to increase the lowest changed level and a small enough magnitude to preserve order and bounds. That contradicts leximin. This sharper stage count requires fixing all forced ties together. Neither estimate includes fraction bit costs, changing eligibility, solver trials or event counts. Compare against an independent optimizer before admitting a new strategy. The bounds are derivations for this proposal, not measured core performance.</p>
+<h2 id="the-icewars-boundary">The IceWars boundary</h2>
+<p><a href="production-loops.html">Family D</a> examines established production cycles, the difference between startup and continuation, and a <a href="production-loops.html#one-colony-with-competing-generators">mixed colony</a> where two generator types compete for fuel.</p>
+<p>The <a href="../sources/icewars/buildings/kleine-chemiefabrik.html">small chemical factory</a> lists 5 energy for 20 chemicals/h. The <a href="../sources/icewars/buildings/kraftwerk-atom.html">nuclear plant</a> lists 400 energy/h against 20 chemicals, 5 water and a satisfaction cost. These figures do not settle which terms scale with work in Cold Frontier.</p>
+<p>If chemical production consumes energy and the reactor turns continuous chemicals into that same energy, the two stages form a cycle. Producing cooling water with that energy adds another path back. Even independent solar supply does not delete these edges. A steady balance cannot by itself authorize a cold start. The <a href="../resource-model-study.html#causal-startup-and-release">startup study</a> separates prior running evidence from external support after collapse. If chemicals instead come from independent constant supply and cooling is independently available, a fuel-driven generator supplying industry can fit B. An unbuffered declining chemical yield still violates the constant-rate premise. Fixed plant upkeep needs a separate operating assessment.</p>
+<h2 id="where-the-proof-ends">Where the proof ends</h2>
+<p>With unchanged eligibility, rates, binding stores and policy, the A–C allocations give constant rates. Integrate once until the first relevant stock, funding, protection or external change. A downstream store may empty earlier than any upstream store. Compare all candidate boundaries, settle ties together and reassess. Recomputing a zero balance without a change of state is not a new event.</p>
+<p>A declining source may be integrable in isolation yet continuously change downstream utilization. Even if every instantaneous allocation is rational at grid times, that alone does not give the accumulated work or a fast next-event search. Neither this proof nor acyclicity bounds the number of regimes. Before relaxing the guard, test the <a href="economy-boundaries.html">operating and time assumptions</a>, joined producers, shared consumers, zero capacity, changing buffers, ties, restore and the rejected shared-energy example.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
