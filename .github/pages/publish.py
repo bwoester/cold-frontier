@@ -68,8 +68,22 @@ def revision(files, path):
     return json.loads(subprocess.check_output(['git', 'show', 'FETCH_HEAD:' + path]))
 
 
+def preview_numbers(files):
+    return {int(match[1]) for path in files
+            if (match := re.fullmatch(r'pr/([1-9][0-9]*)/revision\.json', path))}
+
+
+def closed(number):
+    # A missing list entry, 404 or permission error is never evidence of closure.
+    pr = api(f'pulls/{number}')
+    if pr['number'] != number or pr['state'] not in ('open', 'closed'):
+        raise ValueError(f'Cannot verify PR #{number}')
+    return pr['state'] == 'closed'
+
+
 def plan():
     files = branch()
+    missing = preview_numbers(files)
     # Reconcile every open PR. GitHub may coalesce pending workflow runs.
     previews = []
     pulls = subprocess.check_output(['gh', 'api', '--paginate', '--jq', '.[] | @json',
@@ -77,12 +91,15 @@ def plan():
     for line in pulls.splitlines():
         pr = json.loads(line)
         number, sha = pr['number'], pr['head']['sha']
+        missing.discard(number)
         if trusted(pr) and revision(files, f'pr/{number}/revision.json').get('sha') != sha and eligible(pr):
             previews.append(dict(number=number, sha=sha, target=f'pr/{number}',
                                  run=os.environ['GITHUB_RUN_ID'],
                                  artifact=f"preview-{number}-{sha}-{os.environ['GITHUB_RUN_ATTEMPT']}"))
 
-    writes = previews.copy()
+    # Reconcile the entire stored inventory even if a close event was coalesced.
+    writes = [dict(number=n, target=f'pr/{n}', remove=True) for n in sorted(missing)]
+    writes.extend(previews)
     last = revision(files, 'revision.json').get('build', 0)
     runs = api('actions/workflows/pages.yml/runs?branch=main&status=success&per_page=100')
     for run in sorted(runs['workflow_runs'], key=lambda r: r['run_number'], reverse=True):
@@ -95,6 +112,8 @@ def plan():
             break
     output('previews', previews)
     output('writes', writes)
+    # A prior run may have stored changes and then failed to deploy them.
+    output('bundle', bool(writes) or 'revision.json' in files)
 
 
 def label(site, number, sha):
@@ -119,14 +138,24 @@ def download(item, site):
 
 def prepare(item):
     """Each writer has its own runner. Only a complete, current site reaches the action."""
-    number, sha = item['number'], item['sha']
+    number = item['number']
     site = Path('candidate')
+    if item.get('remove'):
+        if type(number) is not int or number <= 0 or item['target'] != f'pr/{number}':
+            raise ValueError('Unsafe removal target')
+        # JamesIves clean mirrors this empty directory only into pr/N/.
+        site.mkdir()
+        return closed(number)
+
+    sha = item['sha']
     download(item, site)
     for name in ['index.html', 'docs/index.html', 'storybook/index.html', 'storybook/iframe.html']:
         if not (site / name).is_file():
             raise ValueError(f'Missing {name}')
     for path in site.rglob('*'):
-        if (path.is_symlink() or path.name.startswith('.') or '\\' in path.name or path == site / 'pr'
+        # The writer preserves CNAME even when cleaning an empty target.
+        if (path.is_symlink() or path.name == 'CNAME' or path.name.startswith('.')
+                or '\\' in path.name or path == site / 'pr'
                 or not (path.is_file() or path.is_dir())):
             raise ValueError('Unexpected site entry')
     if number:
@@ -150,6 +179,19 @@ def prepare(item):
     return trusted(pr) and pr['head']['sha'] == sha and eligible(pr)
 
 
+def verify(revision, writes):
+    """Reject a stale bundle, including a close or reopen during this run."""
+    files = branch()
+    if 'revision.json' not in files or subprocess.check_output(
+            ['git', 'rev-parse', 'FETCH_HEAD'], text=True).strip() != revision:
+        raise ValueError('Storage branch changed since bundling')
+    current = preview_numbers(files)
+    removed = {item['number'] for item in writes if item.get('remove')} - current
+    for number in sorted(current | removed):
+        if closed(number) != (number in removed):
+            raise ValueError(f'PR #{number} changed state. Reconcile again.')
+
+
 def links():
     for path in Path('site/pr').glob('*/revision.json'):
         number = path.parent.name
@@ -171,5 +213,7 @@ def links():
 if __name__ == '__main__':
     if sys.argv[1] == 'prepare':
         output('accepted', prepare(json.loads(os.environ['ITEM'])))
+    elif sys.argv[1] == 'verify':
+        verify(os.environ['REVISION'], json.loads(os.environ['WRITES']))
     else:
         {'plan': plan, 'links': links}[sys.argv[1]]()

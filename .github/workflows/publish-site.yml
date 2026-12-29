@@ -4,6 +4,9 @@ on:
   workflow_run:
     workflows: [Project site]
     types: [completed]
+  # Wake the main publisher even for an unmerged close. No event inputs drive writes.
+  pull_request_target:
+    types: [closed, reopened]
   workflow_dispatch:
 
 # Pending runs can coalesce. Reconcile all eligible builds under one lock.
@@ -25,6 +28,7 @@ jobs:
     outputs:
       previews: ${{ steps.plan.outputs.previews }}
       writes: ${{ steps.plan.outputs.writes }}
+      bundle: ${{ steps.plan.outputs.bundle }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -107,9 +111,7 @@ jobs:
   # Package the actual branch tip, including successful sibling writes.
   bundle:
     needs: [plan, store]
-    if: >-
-      !cancelled() && needs.plan.result == 'success' &&
-      (needs.plan.outputs.writes != '[]' || github.event_name == 'workflow_dispatch')
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.bundle == 'true'"
     runs-on: ubuntu-latest
     outputs:
       revision: ${{ steps.tree.outputs.commit }}
@@ -125,11 +127,12 @@ jobs:
           path: .
 
   deploy:
-    needs: bundle
+    needs: [plan, bundle]
     if: "!cancelled() && needs.bundle.result == 'success'"
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
       pages: write
       id-token: write
     environment:
@@ -138,11 +141,15 @@ jobs:
     outputs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Reject a partial rerun with an obsolete bundle
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the bundled tip and current PR states
         env:
           GH_TOKEN: ${{ github.token }}
           REVISION: ${{ needs.bundle.outputs.revision }}
-        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq .object.sha)" = "$REVISION"
+          WRITES: ${{ needs.plan.outputs.writes }}
+        run: python3 .github/pages/publish.py verify
       - id: deployment
         uses: actions/deploy-pages@v4
 

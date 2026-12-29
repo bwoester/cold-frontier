@@ -37,7 +37,8 @@ Run `npm run test:previews` after the site build to exercise main and two
 simulated PRs on one local origin. The test marks copies of the same output
 and checks a direct article link, a reloaded Storybook story, its iframe and
 the project hub. It refreshes main and one PR while retaining the other.
-It does not publish or test GitHub permissions, build ordering or retention.
+It also checks 404s after removal and the same URLs after reopening.
+It does not publish or test GitHub permissions or build ordering.
 
 ## Building encyclopedia
 
@@ -157,8 +158,9 @@ deployments and leaves the published site in place.
 ## PR previews
 
 [Publish project site](../../.github/workflows/publish-site.yml) runs from main
-after Project site finishes and on manual dispatch. The existing `PUBLISH_PAGES`
-switch gates both main and previews. Keep **GitHub Actions** as the Pages source.
+after Project site finishes, on manual dispatch and when a PR closes, merges
+or reopens. The existing `PUBLISH_PAGES` switch gates deployments and cleanup.
+Keep **GitHub Actions** as the Pages source.
 Reserve `gh-pages` for generated files and allow the writer’s `GITHUB_TOKEN`
 to create and update it. Check branch rules and action allowlists before rollout.
 No PAT, global write permission or force push is required. The branch retains
@@ -180,13 +182,23 @@ revision in `revision.json`. A corrupt, incomplete or oversized candidate fails
 its own job before writing. Before accepting a preview the writer rechecks
 trust, the head SHA and the latest Project site result. A pending or failed
 rerun skips that update and preserves the previous preview. Valid siblings
-can still deploy. Main reserves 200 MB, retained previews share 750 MB and
+can still deploy. Main reserves 200 MB, open previews share 750 MB and
 the remaining margin accommodates packaging. Review storage as the number
 of previews grows.
 
+Closing or merging triggers reconciliation immediately, even if the source
+branch survives and no build follows. Each run compares stored preview numbers
+with open PRs to catch missed events. The writer must confirm **closed** for
+the exact PR through the API before mirroring an empty directory into
+`pr/N/`. An API failure never authorizes removal. After deployment the old
+URL and deep links return 404. Reopening and passing checks restores the same
+URL, even at the same SHA. There are no automated PR comments.
+
 A branch push with `GITHUB_TOKEN` does not trigger a Pages build. The workflow
 checks out the complete `gh-pages` tip, uploads a Pages artifact and deploys
-it explicitly. Only the deploy job receives Pages write and OIDC permissions.
+it explicitly. Just before deployment it checks the tip and PR states again.
+A late close or reopen can stop an obsolete deployment. The next run reconciles
+the current state. Only the deploy job receives Pages write and OIDC permissions.
 The links job adds a **Project site preview #N** check to the deployed PR head.
 Its Details link opens `/cold-frontier/pr/N/`. Verify the badge before review.
 
@@ -198,17 +210,11 @@ The branch records accepted files. A failed deployment can leave it ahead of
 the live site. Check the last successful **deploy** job and its **bundle**
 commit to identify the published revisions. To recover after inactivity,
 dispatch **Publish project site** on main. It reconciles eligible updates and
-repacks the stored tree, including closed PRs, even if all old artifacts expired.
+repacks main and open previews even if all old artifacts expired. A run with
+no new writes also retries publication from the stored tree.
 If a new main build lost its artifact before storage, run **Project site** on
 main again. If the storage branch itself is lost, restore the complete branch
 from a known good copy before resuming. Open PRs alone cannot rebuild it.
-
-There are no automatic comments or deletions. Merge and close leave deep links
-intact. For manual removal, pause publication, wait for writers to finish, remove
-only `pr/N/` on the storage branch after verifying closure, then resume and
-dispatch the publisher. Existing links will return 404. Reopening and passing
-the PR check recreates the same directory if missing. A retained current revision
-can be reused.
 
 Run `python3 -B -m unittest discover -s .github/pages` from the repository root
 with Python 3.11+ for the publisher tests.

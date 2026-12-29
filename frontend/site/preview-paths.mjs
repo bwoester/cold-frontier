@@ -69,6 +69,18 @@ try {
     await check(browser, base, 'pr/123/', `123-${revision}`)
     await check(browser, base, 'pr/456/', '456-1')
   }
+
+  // Closing one PR removes its hub and deep links. Reopening at the same
+  // revision restores those URLs while main and the sibling stay available.
+  rmSync(join(root, 'pr/123'), { recursive: true })
+  for (const path of ['', article, story, 'storybook/iframe.html']) {
+    const response = await fetch(base + 'pr/123/' + path)
+    expect(response.status, path).toBe(404)
+  }
+  await check(browser, base, '', 'main-2')
+  await check(browser, base, 'pr/456/', '456-1')
+  stage('pr/123/', '123-2')
+  await check(browser, base, 'pr/123/', '123-2')
 } finally {
   await browser?.close()
   await server?.close()

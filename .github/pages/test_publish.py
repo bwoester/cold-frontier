@@ -50,25 +50,31 @@ class Publication(unittest.TestCase):
         self.api.return_value = checks(293, 'failure')
         self.assertFalse(p.eligible(pull()))
 
-    def test_head_changes_after_planning(self):
-        self.api.side_effect = [checks(293), dict(workflow_runs=[]), pull('b'*40)]
-        with patch.object(subprocess, 'check_output', return_value=json.dumps(pull()).encode()):
+    def reconcile(self, stored, pulls, runs=None):
+        self.files.return_value = {path: 100 for path in stored}
+        Path('results').write_text('')
+        lines = '\n'.join(map(json.dumps, pulls)).encode()
+        with (
+            patch.object(subprocess, 'check_output', return_value=lines),
+            patch.object(p, 'revision', side_effect=lambda files, path: stored.get(path, {})),
+            patch.object(p, 'api', side_effect=runs, return_value=dict(workflow_runs=[])),
+        ):
             p.plan()
-        outputs = dict(line.split('=', 1) for line in Path('results').read_text().splitlines())
-        item = json.loads(outputs['writes'])[0]
+        lines = Path('results').read_text().splitlines()
+        return {key: json.loads(value) for key, value in (line.split('=', 1) for line in lines)}
+
+    def test_head_changes_after_planning(self):
+        plan = self.reconcile({}, [pull()], [checks(293), dict(workflow_runs=[])])
+        item, = plan['previews']
         self.assertEqual(item['target'], 'pr/293')
+        self.api.return_value = pull('b' * 40)
         self.assertFalse(p.prepare(item))
 
     def test_recheck_same_head_before_writing(self):
         first, sibling = pull(), pull('b' * 40, 456)
         main = dict(id=42, run_number=5, run_attempt=2, event='push', head_sha='c' * 40)
-        self.api.side_effect = [checks(293), checks(456), dict(workflow_runs=[main]),
-                                dict(status='identical')]
-        pulls = '\n'.join(map(json.dumps, [first, sibling])).encode()
-        with patch.object(subprocess, 'check_output', return_value=pulls):
-            p.plan()
-        outputs = dict(line.split('=', 1) for line in Path('results').read_text().splitlines())
-        writes = json.loads(outputs['writes'])
+        runs = [checks(293), checks(456), dict(workflow_runs=[main]), dict(status='identical')]
+        writes = self.reconcile({}, [first, sibling], runs)['writes']
         self.assertEqual([item['number'] for item in writes], [0, 293, 456])
         self.assertEqual((writes[0]['run'], writes[0]['artifact']), (42, 'checked-main-2'))
         self.assertEqual((writes[1]['run'], writes[1]['artifact']),
@@ -94,22 +100,103 @@ class Publication(unittest.TestCase):
                     'pr/293': first['head']['sha'] if result == 'success' else 'previous',
                 })
 
-    def test_plan_reuses_stored_revisions_after_runs_expire(self):
-        # Only #456 is open. The stored #293 must survive full-site redeployment.
+    def test_idle_open_pr_keeps_last_preview_when_new_head_fails_or_checks_expire(self):
         stored = {'revision.json': dict(sha='c' * 40, build=5),
                   'pr/293/revision.json': dict(sha='a' * 40),
                   'pr/456/revision.json': dict(sha='b' * 40)}
-        self.files.return_value = {path: 100 for path in stored}
-        self.api.return_value = dict(workflow_runs=[])
-        pulls = json.dumps(pull('b' * 40, 456)).encode()
-        with (
-            patch.object(subprocess, 'check_output', return_value=pulls),
-            patch.object(p, 'revision', side_effect=lambda files, path: stored[path]),
-        ):
-            p.plan()
-        self.assertEqual(Path('results').read_text().splitlines(), ['previews=[]', 'writes=[]'])
-        self.api.assert_called_once()
-        self.assertIn('branch=main', self.api.call_args.args[0])
+        pulls = [pull('d' * 40), pull('b' * 40, 456)]
+        for result in (checks(293, 'failure'), dict(workflow_runs=[])):
+            plan = self.reconcile(stored, pulls, [result, dict(workflow_runs=[])])
+            self.assertEqual(plan, dict(previews=[], writes=[], bundle=True))
+        self.download.assert_not_called()
+
+    def test_close_without_build_and_missed_or_duplicate_events(self):
+        stored = {'revision.json': dict(build=5), 'pr/293/revision.json': dict(sha='a' * 40),
+                  'pr/2930/revision.json': dict(sha='b' * 40)}
+        sibling = pull('b' * 40, 2930)
+        plan = self.reconcile(stored, [sibling])
+        self.assertEqual(plan['previews'], [])
+        self.assertEqual(plan['writes'], [dict(number=293, target='pr/293', remove=True)])
+        self.assertTrue(plan['bundle'])
+        self.api.return_value = dict(pull(), state='closed', merged=False)
+        self.assertTrue(p.prepare(plan['writes'][0]))
+        self.api.assert_called_once_with('pulls/293')
+        self.assertEqual(list(Path('candidate').iterdir()), [])
+        self.download.assert_not_called()
+
+        # A duplicate after the write can retry a failed deployment with no new writers.
+        del stored['pr/293/revision.json']
+        self.assertEqual(self.reconcile(stored, [sibling]), dict(previews=[], writes=[], bundle=True))
+        self.assertFalse(self.reconcile({}, [])['bundle'])
+
+    def test_merge_and_main_release_preserve_sibling(self):
+        stored = {'revision.json': dict(build=5), 'pr/293/revision.json': dict(sha='a' * 40),
+                  'pr/456/revision.json': dict(sha='b' * 40)}
+        main = dict(id=45, run_number=6, run_attempt=1, event='push', head_sha='c' * 40)
+        plan = self.reconcile(stored, [pull('b' * 40, 456)],
+                              [dict(workflow_runs=[main]), dict(status='identical')])
+        self.assertEqual([item['target'] for item in plan['writes']], ['', 'pr/293'])
+        self.api.return_value = dict(pull(), state='closed', merged=True)
+        self.enterContext(patch.object(p, 'revision', return_value=dict(build=5)))
+        for item in plan['writes']:
+            with tempfile.TemporaryDirectory() as d, chdir(d):
+                self.assertTrue(p.prepare(item))
+                self.assertEqual(Path('candidate/index.html').exists(), item['number'] == 0)
+
+    def test_close_during_build_and_reopen_before_removal(self):
+        item = self.reconcile({}, [pull()], [checks(293), dict(workflow_runs=[])])['previews'][0]
+        self.api.return_value = dict(pull(), state='closed')
+        self.assertFalse(p.prepare(item))
+        removal = self.reconcile({'pr/293/revision.json': {}}, [])['writes'][0]
+        self.api.return_value = pull()
+        with tempfile.TemporaryDirectory() as d, chdir(d):
+            self.assertFalse(p.prepare(removal))
+
+    def test_reopen_same_sha_after_cleanup_requires_success(self):
+        stored = {'revision.json': dict(build=5)}
+        for result in (None, 'failure', 'success'):
+            plan = self.reconcile(stored, [pull()], [checks(293, result), dict(workflow_runs=[])])
+            self.assertEqual(len(plan['writes']), int(result == 'success'))
+        item, = plan['previews']
+        self.assertEqual((item['target'], item['sha']), ('pr/293', 'a' * 40))
+        self.api.side_effect = [pull(), checks(293)]
+        self.assertTrue(p.prepare(item))
+
+    def test_uncertain_state_or_unsafe_target_cannot_remove_anything(self):
+        self.assertEqual(p.preview_numbers(['pr/0/revision.json', 'pr/012/revision.json',
+                                            'pr/123/revisionXjson', 'pr/../revision.json']), set())
+        removal = dict(number=293, target='pr/293', remove=True)
+        for response, error in [(subprocess.CalledProcessError(1, 'gh api'), subprocess.CalledProcessError),
+                                (dict(number=293, state='unknown'), ValueError),
+                                (dict(number=456, state='closed'), ValueError)]:
+            with self.subTest(response=response), tempfile.TemporaryDirectory() as d, chdir(d):
+                self.api.side_effect = [response]
+                with self.assertRaises(error):
+                    p.prepare(removal)
+        for number, target in [(0, ''), (293, 'pr'), (293, 'pr/456'), ('../', 'pr/../')]:
+            with self.assertRaises(ValueError):
+                p.prepare(dict(removal, number=number, target=target))
+        self.download.assert_not_called()
+
+    def test_recheck_at_deployment_blocks_late_close_reopen_and_obsolete_tip(self):
+        removal = dict(number=293, target='pr/293', remove=True)
+        self.files.return_value = {'revision.json': 100, 'pr/456/revision.json': 100}
+        closed = dict(pull(), state='closed')
+        sibling = pull(number=456)
+        with patch.object(subprocess, 'check_output', return_value='tip\n'):
+            with self.assertRaisesRegex(ValueError, 'branch changed'):
+                p.verify('stale', [removal])
+            self.api.side_effect = [pull()]
+            with self.assertRaisesRegex(ValueError, '#293'):
+                p.verify('tip', [removal])
+            self.api.side_effect = [closed, dict(sibling, state='closed')]
+            with self.assertRaisesRegex(ValueError, '#456'):
+                p.verify('tip', [removal])
+            self.api.side_effect = [subprocess.CalledProcessError(1, 'gh api')]
+            with self.assertRaises(subprocess.CalledProcessError):
+                p.verify('tip', [removal])
+            self.api.side_effect = [closed, sibling]
+            p.verify('tip', [removal])
 
     def test_older_main_cannot_win_on_retry(self):
         with patch.object(p, 'revision', return_value=dict(build=5)):
@@ -155,7 +242,7 @@ class Publication(unittest.TestCase):
         self.assertEqual(check['head_sha'], 'a'*40)
 
     def test_extracted_tree_boundaries(self):
-        for bad in ['.git/config', 'pr/123/file', 'a\\b', 'link']:
+        for bad in ['.git/config', 'pr/123/file', 'docs/CNAME', 'a\\b', 'link']:
             with self.subTest(path=bad), tempfile.TemporaryDirectory() as d, chdir(d):
                 path = Path('candidate', bad)
                 path.parent.mkdir(parents=True)
@@ -194,7 +281,7 @@ class Branch(unittest.TestCase):
                 git('commit', '-qm', 'sample')
                 git('push', '-q', 'origin', 'gh-pages')
                 # An expired hand-off fails the writer. A fresh runner can still
-                # bundle the stored main and a closed PR without any artifacts.
+                # bundle the stored main and an open PR without any artifacts.
                 expired = subprocess.CalledProcessError(1, 'gh run download')
                 with patch.object(p, 'download', side_effect=expired):
                     with self.assertRaises(subprocess.CalledProcessError):
@@ -205,6 +292,9 @@ class Branch(unittest.TestCase):
                 self.assertEqual(files[str(path)], path.stat().st_size)
                 self.assertEqual(p.revision(files, str(path)), dict(sha='abc'))
                 self.assertEqual(p.revision(files, 'revision.json'), dict(sha='def', build=5))
+                tip = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+                with patch.object(p, 'api', return_value=pull('d' * 40)):
+                    p.verify(tip, [])
                 for root in (Path('.'), path.parent):
                     self.assertTrue((root / 'index.html').is_file())
                     self.assertTrue((root / 'storybook/iframe.html').is_file())
