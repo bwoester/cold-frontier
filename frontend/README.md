@@ -39,6 +39,7 @@ construction costs. Keep layout and responsive behavior near the content.
   It maps the same values to Tailwind. Use `gap-2` for tight groups, `gap-3`
   for adjacent panels and `p-4` for a standard inset. Use `text-ice` for
   emphasis, `text-muted` for context and `text-warning` for shortages.
+  Apply `cf-link` to text links on dark panels.
   [protected.css](src/assets/protected.css) defines recurring game controls,
   meters and tables. Keep one-off layout choices out of the shared styles.
 - Apply the [gameCanvas](src/components/gameCanvas.ts) decorator to isolated

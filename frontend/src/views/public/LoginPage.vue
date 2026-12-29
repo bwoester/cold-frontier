@@ -83,7 +83,7 @@ onMounted(() => {
       <div class="auth-card cf-panel">
         <div class="login-header mb-8">
           <h1 class="text-4xl font-bold mb-4 text-light">Welcome Back</h1>
-          <p class="text-blue-200 text-lg leading-relaxed">Login to continue your conquest of the
+          <p class="text-muted text-lg leading-relaxed">Login to continue your conquest of the
             Cold Frontier</p>
         </div>
 
@@ -95,19 +95,12 @@ onMounted(() => {
           />
         </div>
 
-        <p class="create-account mt-8 text-blue-200">
+        <p class="create-account mt-8 text-muted">
           Don't have an account?
-          <RouterLink to="/register"
-                      class="font-semibold
-            text-primary no-underline transition-colors duration-300 hover:text-primary-dark">Sign
-            up
-          </RouterLink>
+          <RouterLink to="/register" class="cf-link">Sign up</RouterLink>
         </p>
 
-        <RouterLink to="/"
-                    class="inline-flex items-center gap-2 mt-8
-              font-medium
-              text-primary no-underline transition-colors duration-300 hover:text-primary-dark">
+        <RouterLink to="/" class="cf-link mt-8 inline-flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                fill="currentColor">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>

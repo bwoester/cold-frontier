@@ -35,3 +35,9 @@
     outline-offset: 2px;
   }
 }
+
+@layer components {
+  .cf-link {
+    @apply cursor-pointer font-medium text-ice underline-offset-4 hover:underline;
+  }
+}

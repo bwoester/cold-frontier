@@ -65,7 +65,7 @@ const authProviders = [
       <div class="auth-card cf-panel">
         <div class="register-header mb-8 text-center">
           <h1 class="text-4xl font-bold mb-4 text-light">Join the Galaxy</h1>
-          <p class="text-blue-200 text-lg leading-relaxed">Create your account and begin your quest to dominate the Cold Frontier</p>
+          <p class="text-muted text-lg leading-relaxed">Create your account and begin your quest to dominate the Cold Frontier</p>
         </div>
 
         <div class="auth-options flex flex-col gap-4 mb-8">
@@ -76,17 +76,12 @@ const authProviders = [
           />
         </div>
 
-        <p class="login-link mt-8 text-center text-blue-200">
+        <p class="login-link mt-8 text-center text-muted">
           Already have an account?
-          <RouterLink to="/login"
-             class="font-semibold
-            text-primary no-underline transition-colors duration-300 hover:text-primary-dark">Sign in</RouterLink>
+          <RouterLink to="/login" class="cf-link">Sign in</RouterLink>
         </p>
 
-        <RouterLink to="/"
-                    class="inline-flex items-center gap-2 mt-8
-              font-medium
-              text-primary no-underline transition-colors duration-300 hover:text-primary-dark">
+        <RouterLink to="/" class="cf-link mt-8 inline-flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                fill="currentColor">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
