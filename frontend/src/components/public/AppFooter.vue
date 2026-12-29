@@ -1,11 +1,7 @@
 <script setup lang="ts">
-// Define props for footer links
-defineProps({
-  footerLinks: {
-    type: Array,
-    default: () => []
-  }
-});
+defineProps<{
+  footerLinks?: { title: string; links: { text: string; href: string }[] }[]
+}>()
 </script>
 
 <template>

@@ -1,16 +1,20 @@
 import { setup, type Preview } from '@storybook/vue3-vite'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import FloatingVue from 'floating-vue'
-import 'floating-vue/dist/style.css'
-import '../src/assets/protected.css'
+import { gamePages } from '../src/components/protected/gameNavigationData'
+import '../src/assets/theme.css'
 
-setup(app => {
-  // Prototype navigation stays in the canvas, including logout.
-  app.use(createRouter({
-    history: createMemoryHistory(),
-    routes: [{ path: '/:pathMatch(.*)*', component: { render: () => null } }],
-  }))
-  app.use(FloatingVue)
+setup((app) => {
+  // Story interactions stay inside the canvas, including logout.
+  app.use(
+    createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', redirect: '/game' },
+        ...gamePages.map((page) => ({ ...page, component: { render: () => null } })),
+        { path: '/logout', redirect: '/game' },
+      ],
+    }),
+  )
 })
 
 export default {

@@ -16,34 +16,40 @@ defineProps<{
 </script>
 
 <template>
-  <div class="resource-panel grid grid-cols-2 gap-2 xl:grid-cols-4">
-    <div v-for="(resource, key) in resources" :key="key" class="resource-card gap-2 p-2 sm:p-3">
-      <div class="hidden text-cyan-200 sm:block">
+  <dl aria-label="Ressourcen" class="grid grid-cols-2 gap-2 xl:grid-cols-4">
+    <div
+      v-for="(resource, key) in resources"
+      :key="key"
+      class="cf-inset grid items-center gap-x-2 gap-y-1 p-2 sm:grid-cols-[auto_1fr] sm:p-3"
+    >
+      <dt class="cf-label sm:col-start-2">{{ resource.name }}</dt>
+      <dd
+        class="hidden text-ice sm:col-start-1 sm:row-span-3 sm:row-start-1 sm:block"
+        aria-hidden="true"
+      >
         <span v-if="typeof resource.icon === 'string'">{{ resource.icon }}</span>
         <component :is="resource.icon" v-else :size="26" />
-      </div>
-      <div class="resource-info tabular-nums">
-        <h3>{{ resource.name }}</h3>
-        <div class="flex flex-wrap items-baseline justify-between gap-x-1">
-          <span
-            ><strong>{{ resource.stock.toLocaleString('de-DE') }}</strong>
-            <span class="text-xs text-slate-400"
-              >/ {{ resource.capacity.toLocaleString('de-DE') }}</span
-            ></span
-          >
-          <span
-            class="text-xs"
-            :class="resource.production.startsWith('-') ? 'text-amber-300' : 'text-cyan-200'"
-            >{{ resource.production }}</span
-          >
-        </div>
-        <div class="resource-bar">
-          <div
-            class="resource-progress bg-cyan-400"
-            :style="{ width: Math.min(100, (resource.stock / resource.capacity) * 100) + '%' }"
-          ></div>
-        </div>
-      </div>
+      </dd>
+      <dd class="flex flex-wrap items-baseline justify-between gap-x-2 sm:col-start-2">
+        <span>
+          <strong>{{ resource.stock.toLocaleString('de-DE') }}</strong>
+          <span class="text-xs text-muted"> / {{ resource.capacity.toLocaleString('de-DE') }}</span>
+        </span>
+        <span
+          class="text-xs"
+          :class="resource.production.startsWith('-') ? 'text-warning' : 'text-ice'"
+        >
+          {{ resource.production }}
+        </span>
+      </dd>
+      <dd class="sm:col-start-2">
+        <progress
+          class="game-meter"
+          :aria-label="resource.name"
+          :value="resource.stock"
+          :max="resource.capacity"
+        />
+      </dd>
     </div>
-  </div>
+  </dl>
 </template>

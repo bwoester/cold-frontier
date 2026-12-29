@@ -1,94 +1,52 @@
-// Mock data for planets
-export const planets = [
-  { id: 1, name: 'Borealis VI', type: 'Ice Planet' },
-  { id: 2, name: 'Ignis Prime', type: 'Volcanic Moon' },
-  { id: 3, name: 'Verdant Echo', type: 'Forest World' },
-]
+import {
+  ArrowLeftRight,
+  ChartColumn,
+  Crosshair,
+  Factory,
+  FlaskConical,
+  House,
+  Mail,
+  Orbit,
+  Rocket,
+  Send,
+  Shield,
+  User,
+  Users,
+} from '@lucide/vue'
 
-// Navigation links grouped by category with alternating alignment
+export const colonies = ['Frosthafen', 'Ignis Prime', 'Verdant Echo'] as const
+
 export const navigationGroups = [
   {
-    title: 'OPERATIONS',
-    icon: '🔧',
-    alignment: 'left',
+    label: 'Kolonie',
     links: [
-      { icon: '🪐', text: 'Overview', route: '/game', description: 'Planet status dashboard' },
-      {
-        icon: '🏗️',
-        text: 'Buildings',
-        route: '/game/buildings',
-        description: 'Construct and upgrade planetary facilities',
-      },
-      {
-        icon: '🔬',
-        text: 'Research',
-        route: '/game/research',
-        description: 'Develop new technologies',
-      },
-      {
-        icon: '💱',
-        text: 'Trade',
-        route: '/game/trade',
-        description: 'Trade resources with other players',
-      },
-      {
-        icon: '📊',
-        text: 'Economy',
-        route: '/game/economy',
-        description: 'Economic overview and forecasts',
-      },
+      { path: '/game', name: 'game-dashboard', label: 'Übersicht', icon: House },
+      { path: '/game/buildings', name: 'buildings', label: 'Gebäude', icon: Factory },
+      { path: '/game/research', name: 'research', label: 'Forschung', icon: FlaskConical },
+      { path: '/game/trade', name: 'trade', label: 'Handel', icon: ArrowLeftRight },
+      { path: '/game/economy', name: 'economy', label: 'Wirtschaft', icon: ChartColumn },
     ],
   },
   {
-    title: 'MILITARY',
-    icon: '⚔️',
-    alignment: 'right',
+    label: 'Militär',
     links: [
-      {
-        icon: '🚀',
-        text: 'Shipyard',
-        route: '/game/shipyard',
-        description: 'Build and manage your fleet',
-      },
-      {
-        icon: '🛡️',
-        text: 'Defense',
-        route: '/game/defense',
-        description: 'Construct planetary defenses',
-      },
-      {
-        icon: '⚔️',
-        text: 'Fleet',
-        route: '/game/fleet',
-        description: 'Fleet management and deployment',
-      },
-      { icon: '🎲', text: 'Simulator', route: '/game/simulator', description: 'Battle simulator' },
+      { path: '/game/shipyard', name: 'shipyard', label: 'Schiffbau', icon: Rocket },
+      { path: '/game/defense', name: 'defense', label: 'Verteidigung', icon: Shield },
+      { path: '/game/fleet', name: 'fleet', label: 'Flotten', icon: Send },
+      { path: '/game/simulator', name: 'simulator', label: 'Simulator', icon: Crosshair },
     ],
   },
   {
-    title: 'INTELLIGENCE',
-    icon: '🌌',
-    alignment: 'left',
+    label: 'Kommunikation',
     links: [
-      {
-        icon: '🌌',
-        text: 'Universe',
-        route: '/game/universe',
-        description: 'Explore the galactic map',
-      },
-      {
-        icon: '✉️',
-        text: 'Messages',
-        route: '/game/messages',
-        description: 'Communication center',
-      },
-      {
-        icon: '👤',
-        text: 'Profile',
-        route: '/game/profile',
-        description: 'Commander profile and settings',
-      },
-      { icon: '🤝', text: 'Alliance', route: '/game/alliance', description: 'Alliance management' },
+      { path: '/game/universe', name: 'universe', label: 'Universum', icon: Orbit },
+      { path: '/game/messages', name: 'messages', label: 'Nachrichten', icon: Mail },
+      { path: '/game/profile', name: 'profile', label: 'Profil', icon: User },
+      { path: '/game/alliance', name: 'alliance', label: 'Allianzen', icon: Users },
     ],
   },
-] as const
+]
+
+export const gamePages = navigationGroups.flatMap(({ links }) =>
+  links.map(({ path, name, label }) => ({ path, name, meta: { title: label } })),
+)

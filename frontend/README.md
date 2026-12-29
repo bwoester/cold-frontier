@@ -11,25 +11,43 @@ Open http://localhost:6006 and select **Kolonie → HoloCard → Frosthafen**.
 Change the title and corner accents in Controls and expand the supply details.
 The figures are illustrative. No backend or account is required.
 
-Under **Navigation → GameNavigation**, compare **Prototyp** (original) and
-**Im Spiel** (current V5) with **Liste** and **Kompakt** (Storybook studies).
-The studies share V5’s destinations and start on Buildings. Switch **columns**
-in Controls to compare one and two columns without losing the selected colony.
-Try switching to Ignis Prime and finding Fleet at a narrow viewport width.
-Planet selection is local. Links use in-memory routing and do not load game pages.
-
-Open **Layout → GameLayout → IceWars Modern** or **Cold Frontier** for the
-same colony overview with each navigation. In Controls, switch **variant**
-to change the frame and **Gruppen abwechselnd ausrichten** to mirror the
-middle group independently. The matching standalone stories are under
-**Navigation → GameNavigation**. On narrow screens use the menu button.
-Try **Versorgung prüfen**, then **Flotten verwalten** for a denser table
-without the panorama. Both pages use static sample data across colonies.
-Other links demonstrate selection only, including logout.
+Open **Layout → GameLayout → Cold Frontier** for the game dashboard.
+**Navigation → ColonyNavigation → Cold Frontier** isolates the same menu.
+The three groups alternate left, right and left. On phones, use **Spielmenü**
+and press Escape to close it. Select Ignis Prime, expand **Versorgung prüfen**
+and open **Flotten verwalten** for the compact table. The other destinations
+are placeholders. Storybook uses in-memory routing. In the app, open `/game`
+or `/game/fleet` directly. Colony selection lasts while the dashboard is mounted.
+The prototype uses sample data. Logout returns to the start page in the app
+and to the overview in Storybook.
 
 Keep `*.stories.ts` next to the components. Run `npm run build-storybook`
 for a static build in `storybook-static/`. Serve that directory over HTTP.
 See the [design vision](../doc/game-design/frontend-design-vision.md) for visual goals.
+
+### Shared presentation
+
+Start with [HoloCard](src/components/protected/holoCard/README.md) for a
+titled panel. Use a quieter inset for dense values such as resources or
+construction costs. Keep layout and responsive behavior near the content.
+
+- [frontier.css](src/assets/frontier.css) defines the system font, quarter-rem
+  spacing unit, colors, borders and glow. Use `cf-label` for short uppercase
+  labels, `cf-heading` for section headings, `cf-panel` for the raised surface
+  and `cf-inset` for data. Both surfaces use tabular figures.
+- [theme.css](src/assets/theme.css) is the app and Storybook entry point.
+  It maps the same values to Tailwind. Use `gap-2` for tight groups, `gap-3`
+  for adjacent panels and `p-4` for a standard inset. Use `text-ice` for
+  emphasis, `text-muted` for context and `text-warning` for shortages.
+  [protected.css](src/assets/protected.css) defines recurring game controls,
+  meters and tables. Keep one-off layout choices out of the shared styles.
+- Apply the [gameCanvas](src/components/gameCanvas.ts) decorator to isolated
+  stories. Compare **Frosthafen** under **Kolonie → HoloCard** and
+  **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**
+  with each component's **Neutral** story. Only the starfield changes.
+  The game layout already provides its own stars. Reduced motion stops their
+  twinkle. The [static encyclopedia](site/README.md#building-encyclopedia)
+  loads the shared plain CSS and component styles without Tailwind or the game shell.
 
 ### Reuse and review a component
 

@@ -1,15 +1,17 @@
-# HoloCard Component
+# HoloCard
 
-A reusable card component that implements the holographic UI style seen in the game navigation. This component provides a consistent look and feel for cards across the application with customizable properties.
+Use [HoloCard.vue](HoloCard.vue) for a holographic panel with an optional
+title and body content in the default slot. See [Frosthafen](HoloCard.stories.ts)
+for controls and a comparison with a neutral background.
 
-## Features
+```vue
+<HoloCard title="Bauaufträge" accent="top">
+  <p>Wohnkomplex · In Warteschlange</p>
+</HoloCard>
+```
 
-- Holographic semi-transparent background with overlay effects
-- Customizable glow intensity
-- Corner accents that can be selectively shown
-- Custom border styling options
-- Pulse animation effects
-- Customizable colors
-- Title section with sci-fi bracket styling
-
-## Usage
+Omit `title` for a body without a heading or brackets. The `accent` prop
+selects the highlighted corners. It accepts `all` (default), `none`, `top`,
+`bottom`, `left` and `right`. Use the [shared presentation](../../../../README.md#shared-presentation)
+for typography, spacing, surface color and glow. The parent supplies the
+background. Avoid an opaque wrapper around the card.
