@@ -33,6 +33,13 @@ Run `npm run test:site` or `npm run test:site -- /cold-frontier/pr/123/`.
 Each starts a temporary server on port 4190 and saves desktop and mobile captures
 in `test-results/site/`. The same output works at any directory prefix with a trailing slash.
 
+Run `npm run test:previews` after the site build to exercise main and two
+simulated PRs on one local origin. The test marks copies of the same output
+and checks a direct article link, a reloaded Storybook story, its iframe and
+the project hub. It refreshes main and one PR while retaining the other.
+It also checks 404s after removal and the same URLs after reopening.
+It does not publish or test GitHub permissions or build ordering.
+
 ## Building encyclopedia
 
 [Regenerate the catalog](../../tooling/README.md) after editing building content.
@@ -110,7 +117,7 @@ against one build.
 
 ## Publication boundary
 
-Only `frontend/dist/site/` is deployed. It contains the hub, rendered Markdown
+Each build contributes only `frontend/dist/site/` plus publication metadata. It contains the hub, rendered Markdown
 from `doc/`, referenced images, CSS, Mermaid, the Pagefind index and UI,
 and the static Storybook catalogue
 including its story index, mock data and bundled component code. Storybook 11
@@ -148,7 +155,7 @@ PRs have read-only repository access and cannot deploy.
 
 1. After approval, select **Settings → Pages → Build and deployment → GitHub Actions**.
    Confirm the repository plan and visibility support Pages and restrict the
-   `github-pages` environment to main. Allow the official actions in the workflow.
+   `github-pages` environment to main. Allow the official actions and the pinned JamesIves action after review.
 2. Set the Actions repository variable `PUBLISH_PAGES` to `true` when ready to publish.
 3. Run **Actions → Project site → Run workflow** on main or wait for the next
    relevant main push. Check the deployment URL, both sections and a story reload.
@@ -161,7 +168,87 @@ For a deployment error check Pages source, environment protection and token perm
 A failed build never reaches deployment. Disabling the variable stops future
 deployments and leaves the published site in place.
 
-Pages replaces the entire site on each deployment. Before enabling #147, serialize
-publication across all writers and assemble main and all retained preview directories
-from durable, trusted build outputs into one artifact. Updating main alone would
-otherwise remove previews.
+## PR previews
+
+[Publish project site](../../.github/workflows/publish-site.yml) runs from main
+after Project site finishes, on manual dispatch and when a PR closes, merges
+or reopens. The existing `PUBLISH_PAGES` switch gates deployments and cleanup.
+Keep **GitHub Actions** as the Pages source.
+Reserve `gh-pages` for generated files and allow the writer’s `GITHUB_TOKEN`
+to create and update it. Check branch rules and action allowlists before rollout.
+No PAT, global write permission or force push is required. The branch retains
+Git history. Never commit secrets, even temporarily.
+
+Only the individual owner's same-repository PRs to main qualify, including drafts.
+Every writer to those branches must be trusted with content served on the same
+public origin as main. The publisher requires a successful Project site PR check
+for the current head. A separate read-only job without a shared npm cache builds
+that exact head for stable source links, including eligible PRs open before rollout.
+The ordinary PR check still tests the synthetic merge. Forks and other authors
+receive no public preview. The writer processes static files and runs main code.
+
+One concurrency group covers planning through deployment. Pending runs can
+coalesce, so each plan checks all eligible heads and the latest successful main
+build. Writers run one at a time on fresh runners. JamesIves updates the root
+while protecting `/pr/`, or replaces just `pr/N/`. Each directory records its
+revision in `revision.json`. A corrupt, incomplete or oversized candidate fails
+its own job before writing. Before accepting a preview the writer rechecks
+trust, the head SHA and the latest Project site result. A pending or failed
+rerun skips that update and preserves the accepted preview. Valid siblings
+can still deploy. Main reserves 200 MB, open previews share 750 MB and
+the remaining margin accommodates packaging. Review storage as the number
+of previews grows.
+
+### Accepted and live revisions
+
+For an open PR, **the latest checked build accepted and stored on `gh-pages`
+is the recovery point**. A successful check alone leaves the stored files
+unchanged. If A is live and deployment fails after the writer stores B, A
+remains live and B remains accepted. If C then fails its check, the next
+deployment can serve B, even when another PR triggered the run. The badge
+shows B's revision. Recovery needs no separate live revision record or
+rollback to A.
+
+A branch push with `GITHUB_TOKEN` does not trigger a Pages build. The workflow
+checks out the complete `gh-pages` tip, uploads a Pages artifact and deploys
+it explicitly. Just before deployment it checks the tip and PR states again.
+Only the deploy job receives Pages write and OIDC permissions. Only after a
+successful deployment can the links job add a **Project site preview #N**
+check, and only if the deployed revision still matches the trusted PR head.
+Its Details link opens `/cold-frontier/pr/N/`. Verify the badge before review.
+There are no automated PR comments.
+
+### Closing and reopening
+
+Closing or merging triggers reconciliation immediately, even if the source
+branch survives and no build follows. Each run compares stored preview numbers
+with open PRs to catch missed events. The writer must confirm **closed** for
+the exact PR through the API before mirroring an empty directory into
+`pr/N/`. An API failure never authorizes removal. Once cleanup deploys, the
+old hub and deep links can return 404. Main and other previews keep their files.
+
+- If the writer sees the PR has reopened, it skips removal.
+- If the final state check detects a reopen after removal was stored, it blocks
+  the stale deployment. The next run starts from the stored tree without
+  that directory. The hub and deep links can then return 404 while checks
+  are pending or failing, even if the original removal never went live.
+  A fresh successful admission restores the same URLs on deployment, including
+  when the head SHA is unchanged.
+
+### Rollout and recovery
+
+After merge check the first main run, then the publisher. On draft #293, open
+the check, reload a documentation article and the GameLayout story on a phone,
+then compare both with main. Verify refresh at the same URL on a new commit.
+
+Check the last successful **deploy** job and its **bundle** commit to identify
+the published revisions. To retry a failed deployment or recover after inactivity,
+dispatch **Publish project site** on main. It reconciles eligible updates and
+repacks main and open previews even if all old artifacts expired. A run with
+no new writes also retries publication from the stored tree.
+If a new main build lost its artifact before storage, run **Project site** on
+main again. If the storage branch itself is lost, restore the complete branch
+from a known good copy before resuming. Open PRs alone cannot rebuild it.
+
+Run `python3 -B -m unittest discover -s .github/pages` from the repository root
+with Python 3.11+ for the publisher tests.

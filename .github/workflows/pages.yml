@@ -12,6 +12,8 @@ on:
       - frontend/package*.json
       - frontend/vite.config.*
       - .github/workflows/pages.yml
+      - .github/workflows/publish-site.yml
+      - .github/pages/**
   pull_request:
     branches: [main]
     paths: *inputs
@@ -49,6 +51,7 @@ jobs:
       - name: Validate building sources and both committed catalogs
         working-directory: tooling
         run: npm ci && npm test && npm run check
+      - run: python3 -B -m unittest discover -s ../.github/pages
       - run: npm ci
       - run: npm run test:unit -- --run
       - name: Build documentation and Storybook
@@ -58,27 +61,15 @@ jobs:
       - name: Exercise the production site in Chrome
         env:
           CHROMIUM: /usr/bin/google-chrome
-        run: npm run test:site
+        run: npm run test:site && npm run test:previews
       - uses: actions/upload-artifact@v7
         with:
           name: site-screenshots
           path: frontend/test-results/site/*.png
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
         with:
+          name: checked-main-${{ github.run_attempt }}
           path: frontend/dist/site
-
-  publish:
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          if-no-files-found: error

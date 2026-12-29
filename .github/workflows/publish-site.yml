@@ -1,0 +1,179 @@
+name: Publish project site
+
+on:
+  workflow_run:
+    workflows: [Project site]
+    types: [completed]
+  # Wake the main publisher even for an unmerged close. No event inputs drive writes.
+  pull_request_target:
+    types: [closed, reopened]
+  workflow_dispatch:
+
+# Pending runs can coalesce. Reconcile all eligible builds under one lock.
+concurrency:
+  group: project-site-publication
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.plan.outputs.previews }}
+      writes: ${{ steps.plan.outputs.writes }}
+      bundle: ${{ steps.plan.outputs.bundle }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/pages/publish.py plan
+
+  # Only the read-only, disposable runner checks out a PR. No shared npm cache.
+  preview:
+    needs: plan
+    if: needs.plan.outputs.previews != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.previews) }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - name: Validate source links against the checked-out PR revision
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          npm run build:site
+          npm run check:site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: frontend/dist/site
+          if-no-files-found: error
+          retention-days: 2
+
+  # No PR code runs here. An invalid or missing candidate fails only its own job.
+  store:
+    needs: [plan, preview]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.writes != '[]'"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.writes) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ITEM: ${{ toJSON(matrix) }}
+        run: python3 .github/pages/publish.py prepare
+      - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.8.0
+        if: steps.prepare.outputs.accepted == 'true'
+        with:
+          branch: gh-pages
+          folder: candidate
+          target-folder: ${{ matrix.target }}
+          clean: true
+          clean-exclude: ${{ matrix.number == 0 && '/pr/' || '' }}
+          force: false
+          attempt-limit: 1
+
+  # Package the actual branch tip, including successful sibling writes.
+  bundle:
+    needs: [plan, store]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.bundle == 'true'"
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.tree.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v6
+        id: tree
+        with:
+          ref: gh-pages
+          persist-credentials: false
+      - run: test -s index.html && test -s revision.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: [plan, bundle]
+    if: "!cancelled() && needs.bundle.result == 'success'"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the bundled tip and current PR states
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.bundle.outputs.revision }}
+          WRITES: ${{ needs.plan.outputs.writes }}
+        run: python3 .github/pages/publish.py verify
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  links:
+    needs: [bundle, deploy]
+    if: "!cancelled() && needs.deploy.result == 'success'"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.bundle.outputs.revision }}
+          path: site
+          sparse-checkout: |
+            /pr/*/revision.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SITE: ${{ needs.deploy.outputs.url }}
+        run: python3 .github/pages/publish.py links
