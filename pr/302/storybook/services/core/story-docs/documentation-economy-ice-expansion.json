@@ -1,0 +1,46 @@
+{
+  "components": {
+    "documentation-economy-ice-expansion": {
+      "id": "documentation-economy-ice-expansion",
+      "name": "IceExpansion",
+      "path": "./src/explainers/economy/IceExpansion.stories.ts",
+      "stories": {
+        "documentation-economy-ice-expansion--stepwise": {
+          "id": "documentation-economy-ice-expansion--stepwise",
+          "name": "Stepwise",
+          "snippet": "<script lang=\"ts\" setup>\nimport IceExpansion from './IceExpansion.vue';\n</script>\n\n<template>\n  <IceExpansion />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport IceExpansion from './IceExpansion.vue';\n</script>\n\n<template>\n  <IceExpansion",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "documentation-economy-ice-expansion--temporary-reversal": {
+          "id": "documentation-economy-ice-expansion--temporary-reversal",
+          "name": "Hourly rate and cumulative extraction",
+          "snippet": "<script lang=\"ts\" setup>\nimport IceExpansion from './IceExpansion.vue';\n</script>\n\n<template>\n  <IceExpansion />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport IceExpansion from './IceExpansion.vue';\n</script>\n\n<template>\n  <IceExpansion",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutionsstufe and Highscore · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #302 · a5843e7a9fc4</div>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/analyses/evolution-and-score.md" href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/analyses/evolution-and-score.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/analyses/index.html">Analyses</a></summary><div><a href="../../../sources/icewars/analyses/evolution-and-score.html" aria-current="page">Evolutionsstufe and Highscore</a></div></details></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#evo-and-score-are-different-progress-indicators">Evo and score are different progress indicators</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Evolutionsstufe and Highscore"><h1 id="evolutionsstufe-and-highscore">Evolutionsstufe and Highscore</h1>
+<p>Which signs of <a href="../mechanics/research.html">research progress</a> could other players see?
+Compare a <a href="../mechanics/timeline.html">Timeline milestone</a> with a change of rank.</p>
+<h2 id="evo-and-score-are-different-progress-indicators">Evo and score are different progress indicators</h2>
+<p><em>Evo</em> abbreviates <em>Evolutionsstufe</em>. A player's information page
+gives a rough tree position tied to key research. The first pair
+describes Alpha 0.1337 and reserves judgment on 0.696. The second
+confirms the same seven labels there, 0 through 5 and then 7.
+The story about questions annoying HSINC is community lore.
+<em>Chronik Alpha 0.1337</em> places the release of 7 in the last third,
+while <em>Chronik 0.696</em> says the stage was available from the outset
+and connects it to <a href="../ships/crawler.html">Crawler</a> and Gatling in combat. Availability of a
+stage does not grant every player its technologies. <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2673 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2749 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3834 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4332 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2741 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2750 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3419 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4397 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3103 Z17-18</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5169 Z16-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3147 Z35-37</a></p>
+<p>Even strategic advice changes. <em>Robotermining</em> associates waiting
+for special settlement options with Evo 3 for ice and Evo 5 for
+chemicals and iron. A later reading gives 4 for the latter.
+The <a href="../mechanics/research-penalty.html">pricing account</a> separately distinguishes
+a penalty starting in Evo 2 and stage-dependent discount scales. <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1054 Z108-109</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4894 Z110-111</a></p>
+<p>Early instructions award one <em>Highscorepunkt</em> per 100 FP, still
+present in revision 9151 and absent in 11599. <em>Highscore</em> describes
+sorting by building, research and combined points, daily average or
+entry date, updates at 04:00 and 16:00 and a personal neighbourhood
+beside a top thousand. The expanded version adds manual positioning,
+government rankings and alliance totals, averages, size and founding
+date. It attributes temporary gaps to account removals. When FP count
+towards score is unspecified. <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0352 Z1-9</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3310 Z1-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3820 Z1-11</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0003 Z1-4</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0181 Z10-22, Z23-28</a></p>
+<p>From round 9 the authors describe seeing progress against the player
+average, with more bars unlocked as the account advances. Symbolic
+rankings remain. This is a change in reported visibility. Neither
+the eligible pricing population nor the abandonment of a particular
+internal scoring formula follows from it. <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3839 Z1-6</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4676 Z1-6</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4877 Z1-6</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5045 Z1-6</a> <a href="https://github.com/bwoester/cold-frontier/blob/a5843e7a9fc4a5c1b3cfc876e699795e04ef6051/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5188 Z1-6</a></p>
+<p><a href="highscore.html">Highscore and scoring incentives</a> · <a href="../mechanics/research-penalty.html">Research prices</a> · <a href="../mechanics/shortages.html">Power and supply</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Analyses</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="../mechanics/research.html">Forschung, progress and unlocks</a></li>
+<li><a href="../mechanics/timeline.html">Timeline and personal milestones</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
