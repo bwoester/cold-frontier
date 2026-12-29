@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the Liste von Förderungsgebäuden · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #298 · d0e677fd1c24</div>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/analyses/production-buildings.md" href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/analyses/production-buildings.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents"><summary>All documents</summary><nav aria-label="Documents"><a href="../../../index.html">Cold Frontier Knowledge Base</a><details><summary><a href="../../../architecture/index.html">Architecture</a></summary><div><details><summary><a href="../../../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../../../architecture/adr/0001-isolated-economy-core.html">ADR 0001 — Isolated economy core</a>
+<a href="../../../architecture/adr/0002-colony-stateless-computation.html">ADR 0002 — Colony consistency boundary and stateless computation</a>
+<a href="../../../architecture/adr/0003-domain-oriented-encapsulation.html">ADR 0003 — Domain-oriented encapsulation</a>
+<a href="../../../architecture/adr/0004-aggregated-state.html">ADR 0004 — Aggregated state and immutable boundary contracts</a>
+<a href="../../../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005 — Quadratic density for mineable deposits</a>
+<a href="../../../architecture/adr/0006-mining-energy.html">ADR 0006 — Mining energy follows supported work</a>
+<a href="../../../architecture/adr/0007-static-documentation-publishing.html">ADR 0007 — Static documentation publishing</a>
+<a href="../../../architecture/adr/0008-building-catalog.html">ADR 0008 — Generate separate building catalogs at authoring time</a></div></details>
+<details><summary><a href="../../../architecture/simulation-baseline/index.html">Simulation baseline for #68</a></summary><div><a href="../../../architecture/simulation-baseline/coverage.html">Fixed-tick retirement coverage</a></div></details>
+<a href="../../../architecture/command-ordering.html">Command Ordering and Concurrent Actions</a>
+<a href="../../../architecture/current-state.html">Current Technical State of the Prototype</a>
+<a href="../../../architecture/resource-simulation-contract.html">Domain Contract for Resource Simulation</a>
+<a href="../../../architecture/economy-core.html">Economy core — accepted architecture guidelines</a>
+<a href="../../../architecture/workload-model.html">Economy workload and quality scenarios</a>
+<a href="../../../architecture/simulation-decision-strategies.html">Strategy Pattern for Simulation Decisions</a></div></details>
+<details><summary>game-design</summary><div><details><summary><a href="../../../game-design/scenarios/index.html">Colony economy scenarios</a></summary><div></div></details>
+<a href="../../../game-design/building-encyclopedia.html">Building Encyclopedia</a>
+<a href="../../../game-design/colony-phases.html">Colony gameplay phases</a>
+<a href="../../../game-design/continuous-ice-extraction.html">Continuous Ice Extraction Between Events</a>
+<a href="../../../game-design/evolution-and-balancing.html">Evolution, Building Efficiency, and Play Rhythm</a>
+<a href="../../../game-design/frontend-design-vision.html">Frontend Design Vision</a>
+<a href="../../../game-design/overview.html">Game Mechanics Overview</a>
+<a href="../../../game-design/icewars-references.html">IceWars – Historical Inspiration</a>
+<a href="../../../game-design/economy.html">Planetary Economy</a>
+<a href="../../../game-design/project-stages.html">Project Stages and Design Status</a>
+<a href="../../../game-design/extraction-balancing-scenarios.html">Resource Extraction Over a Round: Scenarios and Extreme Cases</a>
+<a href="../../../game-design/ship-balancing-references.html">Ship Balancing: Open References and Escorts</a></div></details>
+<details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/analyses/index.html">Analyses</a></summary><div><a href="../../../sources/icewars/analyses/player-shorthand.html">Abkürzungsfimmel and the meaning of player reports</a>
+<a href="../../../sources/icewars/analyses/population-growth.html">Bevölkerungswachstum and the FAQ formulas</a>
+<a href="../../../sources/icewars/analyses/combat-roles.html">Combat roles, ship research and the meaning of victory</a>
+<a href="../../../sources/icewars/analyses/construction-modifiers.html">Construction time, price and queue capacity</a>
+<a href="../../../sources/icewars/analyses/evolution-and-score.html">Evolutionsstufe and Highscore</a>
+<a href="../../../sources/icewars/analyses/player-help.html">FAQ and Kleine Hilfen as evidence for player actions</a>
+<a href="../../../sources/icewars/analyses/research-laboratories.html">Forschungslabore and account-wide Kostensprünge</a>
+<a href="../../../sources/icewars/analyses/trade-storage.html">Handelsgesellschaft and the monarch's trade limit</a>
+<a href="../../../sources/icewars/analyses/highscore.html">Highscore-Spieler and what counted</a>
+<a href="../../../sources/icewars/analyses/genetic-unlocks.html">Permanent Genetik choices and one-time grants</a>
+<a href="../../../sources/icewars/analyses/ship-roles.html">Raumschiffsdaten and ship roles</a>
+<a href="../../../sources/icewars/analyses/planet-survey.html">Reading a planet before committing a ship</a>
+<a href="../../../sources/icewars/analyses/production-buildings.html" aria-current="page">Reading the Liste von Förderungsgebäuden</a>
+<a href="../../../sources/icewars/analyses/steel-at-scale.html">Small or large steelworks?</a>
+<a href="../../../sources/icewars/analyses/transporters.html">Transporters, payloads and passengers</a>
+<a href="../../../sources/icewars/analyses/colony-ships.html">What arrived with a colony ship?</a>
+<a href="../../../sources/icewars/analyses/resource-quantities.html">What counted as a resource in IceWars?</a>
+<a href="../../../sources/icewars/analyses/non-player-actors.html">Who acted in IceWars? Aliens, Piraten and Sirius Corp</a></div></details>
+<details><summary><a href="../../../sources/icewars/artifacts/index.html">Artifacts</a></summary><div><a href="../../../sources/icewars/artifacts/artefakt.html">Artefakt</a></div></details>
+<details><summary><a href="../../../sources/icewars/buildings/index.html">Buildings</a></summary><div><a href="../../../sources/icewars/buildings/pizzadienst.html">24h Pizzadienst</a>
+<a href="../../../sources/icewars/buildings/5-sterne-pizzalokal.html">5 Sterne Pizzalokal</a>
+<a href="../../../sources/icewars/buildings/abbau-chemie.html">Abbaugerät (Chemie)</a>
+<a href="../../../sources/icewars/buildings/abbau-eis.html">Abbaugerät (Eis)</a>
+<a href="../../../sources/icewars/buildings/abbau-eisen.html">Abbaugerät (Eisen)</a>
+<a href="../../../sources/icewars/buildings/area-42-unterirdischer-forschungskomplex.html">Area 42 (unterirdischer Forschungskomplex)</a>
+<a href="../../../sources/icewars/buildings/artefaktbunker.html">Artefaktbunker</a>
+<a href="../../../sources/icewars/buildings/artefaktsammelbasencenter.html">Artefaktsammelbasencenter</a>
+<a href="../../../sources/icewars/buildings/asteroidenmine.html">Asteroidenmine</a>
+<a href="../../../sources/icewars/buildings/asteroidenwohnanlage.html">Asteroidenwohnanlage</a>
+<a href="../../../sources/icewars/buildings/asteroidenwohnplattform.html">Asteroidenwohnplattform</a>
+<a href="../../../sources/icewars/buildings/bank.html">Bank</a>
+<a href="../../../sources/icewars/buildings/bauarbeitersiedlung.html">Bauarbeitersiedlung aus Containern und einem Plumpsklo</a>
+<a href="../../../sources/icewars/buildings/bevoelkerungsbunker.html">Bevölkerungsbunker</a>
+<a href="../../../sources/icewars/buildings/bevoelkerungszentrum.html">Bevölkerungszentrum</a>
+<a href="../../../sources/icewars/buildings/biosphaeren.html">Biosphären</a>
+<a href="../../../sources/icewars/buildings/bunker.html">Bunker</a>
+<a href="../../../sources/icewars/buildings/verwaltung.html">Bürokratischer Verwaltungskomplex</a>
+<a href="../../../sources/icewars/buildings/design-eiscrusher.html">Design Eiscrusher der Sirius Corp</a>
+<a href="../../../sources/icewars/buildings/destillerie.html">Destillerie</a>
+<a href="../../../sources/icewars/buildings/dn-werft.html">DN-Werft</a>
+<a href="../../../sources/icewars/buildings/ein-berg.html">Ein Berg</a>
+<a href="../../../sources/icewars/buildings/ein-loch.html">Ein Loch</a>
+<a href="../../../sources/icewars/buildings/glace.html">Eiscrusher der Sirius Corp, Typ Glace la mine</a>
+<a href="../../../sources/icewars/buildings/eisschmelzanlage-alphaeins.html">Eisschmelzanlage AlphaEins</a>
+<a href="../../../sources/icewars/buildings/fernwaermekraftwerk.html">Fernwärmekraftwerk</a>
+<a href="../../../sources/icewars/buildings/feuchtbiotop.html">Feuchtbiotop</a>
+<a href="../../../sources/icewars/buildings/flottenkontrollzentrum.html">Flottenkontrollzentrum</a>
+<a href="../../../sources/icewars/buildings/flottenscanner.html">Flottenscanner</a>
+<a href="../../../sources/icewars/buildings/galaxiescanner.html">Galaxiescanner</a>
+<a href="../../../sources/icewars/buildings/gasriesenwohndingens.html">Gasriesenwohndingens</a>
+<a href="../../../sources/icewars/buildings/geheimes-vulkanlabor.html">Geheimes Vulkanlabor</a>
+<a href="../../../sources/icewars/buildings/goldmine.html">Goldmine</a>
+<a href="../../../sources/icewars/buildings/grosse-chemiefabrik.html">Große Chemiefabrik</a>
+<a href="../../../sources/icewars/buildings/grosse-eisenmine.html">Große Eisenmine</a>
+<a href="../../../sources/icewars/buildings/grosse-kommunikationsanlage.html">Große Kommunikationsanlage</a>
+<a href="../../../sources/icewars/buildings/grosse-werft.html">Große Werft</a>
+<a href="../../../sources/icewars/buildings/grosses-forschungslabor.html">Großes Forschungslabor</a>
+<a href="../../../sources/icewars/buildings/grosses-haus.html">Großes Haus</a>
+<a href="../../../sources/icewars/buildings/grosses-stahlwerk.html">Großes Stahlwerk</a>
+<a href="../../../sources/icewars/buildings/grosses-vv4a-walzwerk.html">Großes VV4A-Walzwerk</a>
+<a href="../../../sources/icewars/buildings/handelsgesellschaft.html">Handelsgesellschaft</a>
+<a href="../../../sources/icewars/buildings/handelslager.html">Handelslager</a>
+<a href="../../../sources/icewars/buildings/hauptquartier.html">Hauptquartier</a>
+<a href="../../../sources/icewars/buildings/icecrusher-v3a.html">Icecrusher V3a</a>
+<a href="../../../sources/icewars/buildings/icecrusher-v3b.html">Icecrusher V3b</a>
+<a href="../../../sources/icewars/buildings/imperiale-steuerbehoerde.html">Imperiale Steuerbehörde</a>
+<a href="../../../sources/icewars/buildings/interstellarer-bibokomplex.html">Interstellarer Bibokomplex</a>
+<a href="../../../sources/icewars/buildings/kampfbasenverwaltung.html">Kampfbasenverwaltung</a>
+<a href="../../../sources/icewars/buildings/katzeundmaus.html">Katzeundmausabwehrstockproduktionsfabrik</a>
+<a href="../../../sources/icewars/buildings/kleine-chemiefabrik.html">Kleine Chemiefabrik</a>
+<a href="../../../sources/icewars/buildings/kleine-eisenmine.html">Kleine Eisenmine</a>
+<a href="../../../sources/icewars/buildings/kleine-kommunikationsanlage.html">Kleine Kommunikationsanlage</a>
+<a href="../../../sources/icewars/buildings/kleine-orbitale-werft.html">Kleine orbitale Werft</a>
+<a href="../../../sources/icewars/buildings/kleine-planetare-werft.html">Kleine planetare Werft</a>
+<a href="../../../sources/icewars/buildings/blumenrabatte.html">Kleine wirre Blumenrabatte zum Quälen von Mitmenschen</a>
+<a href="../../../sources/icewars/buildings/kleiner-chemischer-fabrikkomplex.html">Kleiner chemischer Fabrikkomplex</a>
+<a href="../../../sources/icewars/buildings/kleiner-eisenminenkomplex.html">Kleiner Eisenminenkomplex</a>
+<a href="../../../sources/icewars/buildings/werftkomplex.html">Kleiner orbitaler Werftkomplex</a>
+<a href="../../../sources/icewars/buildings/kleiner-stahlkomplex.html">Kleiner Stahlkomplex</a>
+<a href="../../../sources/icewars/buildings/kleines-forschungslabor.html">Kleines Forschungslabor</a>
+<a href="../../../sources/icewars/buildings/kleines-haus.html">Kleines Haus</a>
+<a href="../../../sources/icewars/buildings/kleines-stahlwerk.html">Kleines Stahlwerk</a>
+<a href="../../../sources/icewars/buildings/klonzentrum.html">Klonzentrum</a>
+<a href="../../../sources/icewars/buildings/koloniezentrale.html">Koloniezentrale</a>
+<a href="../../../sources/icewars/buildings/kolonisationszentrum.html">Kolonisationszentrum</a>
+<a href="../../../sources/icewars/buildings/kommerztempel.html">Kommerztempel</a>
+<a href="../../../sources/icewars/buildings/kontrollzentrum-mit-startrampe.html">Kontrollzentrum mit Startrampe</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-atom.html">Kraftwerk (Atom)</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-brennstoffzellen.html">Kraftwerk (Brennstoffzellen)</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-fernwaermekomplex.html">Kraftwerk (Fernwärmekomplex)</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-fusionsreaktor.html">Kraftwerk (Fusionsreaktor)</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-solar.html">Kraftwerk (Solar)</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-solar-orbital.html">Kraftwerk (Solar) (orbital)</a>
+<a href="../../../sources/icewars/buildings/kraftwerk-verbrennung.html">Kraftwerk (Verbrennung)</a>
+<a href="../../../sources/icewars/buildings/lager.html">Lager</a>
+<a href="../../../sources/icewars/buildings/lunare-defensivstation.html">Lunare Defensivstation</a>
+<a href="../../../sources/icewars/buildings/massdriver.html">Massdriver packages without a transport fleet</a>
+<a href="../../../sources/icewars/buildings/mittlere-orbitale-werft.html">Mittlere orbitale Werft</a>
+<a href="../../../sources/icewars/buildings/mittleres-haus.html">Mittleres Haus</a>
+<a href="../../../sources/icewars/buildings/mondbergwerk.html">Mondbergwerk</a>
+<a href="../../../sources/icewars/buildings/nebelmaschine.html">Nebelmaschine</a>
+<a href="../../../sources/icewars/buildings/sirius.html">Niederlassung der Sirius Corp</a>
+<a href="../../../sources/icewars/buildings/orbitale-basenverteidigungskontrolle.html">Orbitale Basenverteidigungskontrolle</a>
+<a href="../../../sources/icewars/buildings/orbitale-verteidigungsstellung.html">Orbitale Verteidigungsstellung</a>
+<a href="../../../sources/icewars/buildings/orbitaler-forschungskomplex.html">Orbitaler Forschungskomplex</a>
+<a href="../../../sources/icewars/buildings/orbitaler-galaxienscanner.html">Orbitaler Galaxienscanner</a>
+<a href="../../../sources/icewars/buildings/orbitaler-lift.html">Orbitaler Lift</a>
+<a href="../../../sources/icewars/buildings/orbitaler-recycler.html">Orbitaler Recycler</a>
+<a href="../../../sources/icewars/buildings/orbitales-habitat.html">Orbitales Habitat</a>
+<a href="../../../sources/icewars/buildings/langstrecken.html">Orbitales Langstreckenteleskop</a>
+<a href="../../../sources/icewars/buildings/teleskop.html">Orbitales Teleskop</a>
+<a href="../../../sources/icewars/buildings/tiefenraum.html">Orbitales Tiefenraumteleskop</a>
+<a href="../../../sources/icewars/buildings/panzerungsupdate-orbital.html">Panzerungsupdate Orbital</a>
+<a href="../../../sources/icewars/buildings/panzerungsupdate-planetar.html">Panzerungsupdate Planetar</a>
+<a href="../../../sources/icewars/buildings/park.html">Park</a>
+<a href="../../../sources/icewars/buildings/passiver-basensonnensystemscanner.html">Passiver Basensonnensystemscanner</a>
+<a href="../../../sources/icewars/buildings/pfadfindercamp.html">Pfadfindercamp</a>
+<a href="../../../sources/icewars/buildings/planetare-verteidigungsstellung.html">Planetare Verteidigungsstellung</a>
+<a href="../../../sources/icewars/buildings/planetary-supercomputer.html">Planetarer Supercomputer</a>
+<a href="../../../sources/icewars/buildings/planetares-alpha-schild.html">Planetares Alpha Schild</a>
+<a href="../../../sources/icewars/buildings/quantencomputer.html">Quantencomputer</a>
+<a href="../../../sources/icewars/buildings/raumstation.html">Raumstation</a>
+<a href="../../../sources/icewars/buildings/recyclinganlage.html">Recyclinganlage</a>
+<a href="../../../sources/icewars/buildings/robominerzentrale.html">Robominerzentrale</a>
+<a href="../../../sources/icewars/buildings/roboterminenkomplex.html">Roboterminenkomplex</a>
+<a href="../../../sources/icewars/buildings/schoenheitssalon.html">Schönheitssalon</a>
+<a href="../../../sources/icewars/buildings/siedlungskomplex.html">Siedlungskomplex</a>
+<a href="../../../sources/icewars/buildings/solarplatten.html">Solarplatten</a>
+<a href="../../../sources/icewars/buildings/spaceport.html">Spaceport</a>
+<a href="../../../sources/icewars/buildings/stadtzentrum.html">Stadtzentrum</a>
+<a href="../../../sources/icewars/buildings/statue.html">Statue</a>
+<a href="../../../sources/icewars/buildings/sternwarte.html">Sternwarte</a>
+<a href="../../../sources/icewars/buildings/simp.html">Strukturelle Integritätsverstärkung mittels Phasenfluxdehydrierung</a>
+<a href="../../../sources/icewars/buildings/tauchsieder-mkiv.html">Tauchsieder MkIV</a>
+<a href="../../../sources/icewars/buildings/taverne.html">Taverne (zum volltrunkenen Raumfahrer)</a>
+<a href="../../../sources/icewars/buildings/techteams.html">Techteams</a>
+<a href="../../../sources/icewars/buildings/teenie-disko.html">Teenie Disko</a>
+<a href="../../../sources/icewars/buildings/terraforming.html">Terraforming Lebensbedingungen</a>
+<a href="../../../sources/icewars/buildings/universitaet.html">Universität</a>
+<a href="../../../sources/icewars/buildings/universum.html">Universumskontrolleinrichtung</a>
+<a href="../../../sources/icewars/buildings/villenkomplex.html">Villenkomplex</a>
+<a href="../../../sources/icewars/buildings/villenkomplex-v2.html">Villenkomplex V2</a>
+<a href="../../../sources/icewars/buildings/walzwerk.html">VV4A-Walzwerk</a>
+<a href="../../../sources/icewars/buildings/waffelstand.html">Waffelstand</a>
+<a href="../../../sources/icewars/buildings/wasserwerk.html">Wasserwerk</a>
+<a href="../../../sources/icewars/buildings/loeffel.html">Wirres Löffelmonument</a>
+<a href="../../../sources/icewars/buildings/zelt.html">Zelt</a></div></details>
+<details><summary><a href="../../../sources/icewars/defences/index.html">Defences</a></summary><div><a href="../../../sources/icewars/defences/fusiontorpedowerfer-sat.html">Fusiontorpedowerfer (Sat)</a>
+<a href="../../../sources/icewars/defences/gausskanonensatellit.html">Gausskanonensatellit</a>
+<a href="../../../sources/icewars/defences/lasersat.html">LaserSat</a>
+<a href="../../../sources/icewars/defences/massdriversat.html">MassdriverSat</a>
+<a href="../../../sources/icewars/defences/pulslasersat.html">PulslaserSat</a>
+<a href="../../../sources/icewars/defences/raketensatellit.html">Raketensatellit</a>
+<a href="../../../sources/icewars/defences/sd01.html">SD01 Gatling</a>
+<a href="../../../sources/icewars/defences/sd02.html">SD02 Pulslaser</a>
+<a href="../../../sources/icewars/defences/sdi-atomraketen.html">SDI Atomraketen</a>
+<a href="../../../sources/icewars/defences/sdi-gravitonbeam.html">SDI Gravitonbeam</a>
+<a href="../../../sources/icewars/defences/sdi-plasmalaser.html">SDI Plasmalaser</a>
+<a href="../../../sources/icewars/defences/sdi-raketensystem.html">SDI Raketensystem</a>
+<a href="../../../sources/icewars/defences/sdi-stellarkonverter.html">SDI Stellarkonverter</a>
+<a href="../../../sources/icewars/defences/stopfentenwerfer.html">Stopfentenwerfer</a></div></details>
+<details><summary><a href="../../../sources/icewars/features/index.html">Features</a></summary><div><a href="../../../sources/icewars/features/alte-ruinen.html">Alte Ruinen</a>
+<a href="../../../sources/icewars/features/asteroidenguertel.html">Asteroidengürtel</a>
+<a href="../../../sources/icewars/features/blauer-nebel.html">Blauer Nebel</a>
+<a href="../../../sources/icewars/features/chaos.html">Chaosgalaxie</a>
+<a href="../../../sources/icewars/features/elektrosturm.html">Elektrosturm</a>
+<a href="../../../sources/icewars/features/gelber-nebel.html">Gelber Nebel</a>
+<a href="../../../sources/icewars/features/gold.html">Gold</a>
+<a href="../../../sources/icewars/features/anomalie.html">Grav. Anomalie</a>
+<a href="../../../sources/icewars/features/gruener-nebel.html">Grüner Nebel</a>
+<a href="../../../sources/icewars/features/instabiler-kern.html">Instabiler Kern</a>
+<a href="../../../sources/icewars/features/ionensturm.html">Ionensturm</a>
+<a href="../../../sources/icewars/features/mond.html">Mond</a>
+<a href="../../../sources/icewars/features/natuerliche-quelle.html">Natürliche Quelle</a>
+<a href="../../../sources/icewars/features/nichts.html">Nichts</a>
+<a href="../../../sources/icewars/features/planetarer-ring.html">Planetarer Ring</a>
+<a href="../../../sources/icewars/features/radioaktiv.html">Radioaktiv</a>
+<a href="../../../sources/icewars/features/raumverzerrung.html">Raumverzerrung</a>
+<a href="../../../sources/icewars/features/roter-nebel.html">Roter Nebel</a>
+<a href="../../../sources/icewars/features/schwarzes-loch.html">Schwarzes Loch</a>
+<a href="../../../sources/icewars/features/stargate.html">Stargate</a>
+<a href="../../../sources/icewars/features/toxisch.html">Toxisch</a>
+<a href="../../../sources/icewars/features/ureinwohner.html">Ureinwohner</a>
+<a href="../../../sources/icewars/features/viele-rohstoffe.html">Viele Rohstoffe</a>
+<a href="../../../sources/icewars/features/violetter-nebel.html">Violetter Nebel</a>
+<a href="../../../sources/icewars/features/wenig-rohstoffe.html">Wenig Rohstoffe</a></div></details>
+<details><summary><a href="../../../sources/icewars/genetics/index.html">Genetics</a></summary><div><a href="../../../sources/icewars/genetics/aenderfix.html">Änderfix</a>
+<a href="../../../sources/icewars/genetics/artefakte.html">Artefakte sind mein Leben</a>
+<a href="../../../sources/icewars/genetics/bau-auf-bau-auf-bau-auf-bau-auf.html">Bau auf Bau auf Bau auf Bau auf</a>
+<a href="../../../sources/icewars/genetics/baugruppe-bedfor.html">Baugruppe Bedfor</a>
+<a href="../../../sources/icewars/genetics/baugruppe-bumms.html">Baugruppe Bumms</a>
+<a href="../../../sources/icewars/genetics/baugruppe-guck.html">Baugruppe Guck</a>
+<a href="../../../sources/icewars/genetics/baugruppe-loager.html">Baugruppe Loager</a>
+<a href="../../../sources/icewars/genetics/baugruppe-loook.html">Baugruppe Loook</a>
+<a href="../../../sources/icewars/genetics/baugruppe-resorasch.html">Baugruppe Resorasch</a>
+<a href="../../../sources/icewars/genetics/baugruppe-skon.html">Baugruppe Skon</a>
+<a href="../../../sources/icewars/genetics/baugruppe-stroand.html">Baugruppe Stroand</a>
+<a href="../../../sources/icewars/genetics/oben.html">Da bin ich platt</a>
+<a href="../../../sources/icewars/genetics/der-einmauerer.html">Der Einmauerer</a>
+<a href="../../../sources/icewars/genetics/der-lehrling-von-ikea.html">Der Lehrling von Ikea</a>
+<a href="../../../sources/icewars/genetics/unten.html">Dont jump around</a>
+<a href="../../../sources/icewars/genetics/kombi.html">Dont jump around und ich bin platt</a>
+<a href="../../../sources/icewars/genetics/duck.html">Duck and Cover</a>
+<a href="../../../sources/icewars/genetics/anleitungen.html">Einführung von Montageanleitungen</a>
+<a href="../../../sources/icewars/genetics/hardschilds.html">HardSchilds</a>
+<a href="../../../sources/icewars/genetics/ich-bau-gerne-schiffe.html">Ich bau gerne Schiffe</a>
+<a href="../../../sources/icewars/genetics/platt.html">Ich bin Platt V2.0</a>
+<a href="../../../sources/icewars/genetics/ich-steh-auf-billig.html">Ich steh auf billig</a>
+<a href="../../../sources/icewars/genetics/ich-will-es-huebsch.html">Ich will es hübsch</a>
+<a href="../../../sources/icewars/genetics/ich-will-mehr-zeit.html">Ich will mehr Zeit</a>
+<a href="../../../sources/icewars/genetics/mehr.html">Ich will noch mehr Zeit</a>
+<a href="../../../sources/icewars/genetics/spass.html">Ich will Spaß und geb Gas</a>
+<a href="../../../sources/icewars/genetics/ikea-club-card.html">IKEA Club Card</a>
+<a href="../../../sources/icewars/genetics/ikea-master-club-card.html">IKEA Master Club Card</a>
+<a href="../../../sources/icewars/genetics/ikea-platin-goldkettchen-club-card.html">IKEA Platin Goldkettchen Club Card</a>
+<a href="../../../sources/icewars/genetics/jetzt-neu-jetzt-billig-schiffe.html">Jetzt neu, Jetzt BILLIG, Schiffe!!</a>
+<a href="../../../sources/icewars/genetics/meister-der-bunker.html">Meister der Bunker</a>
+<a href="../../../sources/icewars/genetics/meister-der-grossen-werften.html">Meister der großen Werften</a>
+<a href="../../../sources/icewars/genetics/meister-der-kleinen-werften.html">Meister der kleinen Werften</a>
+<a href="../../../sources/icewars/genetics/meister-der-mittleren-werften.html">Meister der mittleren Werften</a>
+<a href="../../../sources/icewars/genetics/meister-der-neugier.html">Meister der Neugier</a>
+<a href="../../../sources/icewars/genetics/meister-der-peitschen.html">Meister der Peitschen</a>
+<a href="../../../sources/icewars/genetics/meister-der-umwandlung.html">Meister der Umwandlung</a>
+<a href="../../../sources/icewars/genetics/meister-des-buddelns.html">Meister des Buddelns</a>
+<a href="../../../sources/icewars/genetics/meister-des-ikea.html">Meister des Ikea</a>
+<a href="../../../sources/icewars/genetics/research-the-apokalypse-now.html">Research the Apokalypse NOW</a>
+<a href="../../../sources/icewars/genetics/schifflebauen.html">Schifflebauen</a>
+<a href="../../../sources/icewars/genetics/schifflebauen-mist-mir-gehen-die-namen-aus.html">Schifflebauen (mist mir gehen die Namen aus)</a>
+<a href="../../../sources/icewars/genetics/dirty.html">Schifflebauen Quick and Dirty</a>
+<a href="../../../sources/icewars/genetics/schifflebauen-the-next-gen.html">Schifflebauen The Next Gen</a>
+<a href="../../../sources/icewars/genetics/schifflebauen-v2.html">Schifflebauen V2</a>
+<a href="../../../sources/icewars/genetics/schifflebauen-v43.html">Schifflebauen V43</a>
+<a href="../../../sources/icewars/genetics/schifflebauen-v44.html">Schifflebauen V44</a>
+<a href="../../../sources/icewars/genetics/schifflebauen-v45.html">Schifflebauen V45</a>
+<a href="../../../sources/icewars/genetics/schilde.html">SchildeSchildeSchilde</a>
+<a href="../../../sources/icewars/genetics/schildpfuscherei.html">Schildpfuscherei</a>
+<a href="../../../sources/icewars/genetics/sonnen.html">Sonnenschein ohh du mein Sonnenschein</a>
+<a href="../../../sources/icewars/genetics/noch-mehr.html">Und noch viel mehr Zeit</a>
+<a href="../../../sources/icewars/genetics/wissen-ist-nacht.html">Wissen ist Nacht</a></div></details>
+<details><summary><a href="../../../sources/icewars/governments/index.html">Governments</a></summary><div><a href="../../../sources/icewars/governments/demokratie.html">Demokratie</a>
+<a href="../../../sources/icewars/governments/diktatur.html">Diktatur</a>
+<a href="../../../sources/icewars/governments/kommunismus.html">Kommunismus</a>
+<a href="../../../sources/icewars/governments/monarchie.html">Monarchie</a></div></details>
+<details><summary><a href="../../../sources/icewars/history/index.html">History</a></summary><div><a href="../../../sources/icewars/history/round-history.html">Rundenlänge and the two alien chronicles</a>
+<a href="../../../sources/icewars/history/wiki-navigation.html">What can Hauptseite tell us about play?</a></div></details>
+<details><summary><a href="../../../sources/icewars/lore/index.html">Lore</a></summary><div><a href="../../../sources/icewars/lore/captains-log.html">The captain's log and its tall tales</a></div></details>
+<details><summary><a href="../../../sources/icewars/mechanics/index.html">Mechanics</a></summary><div><a href="../../../sources/icewars/mechanics/sitters.html">Accountsitter and delegated permissions</a>
+<a href="../../../sources/icewars/mechanics/player-settings.html">Allgemeines Profil and what other players could see</a>
+<a href="../../../sources/icewars/mechanics/alliance-rights.html">Allianzen, membership and treasury authority</a>
+<a href="../../../sources/icewars/mechanics/alliance-treasury.html">Allianzkasse, contributions and unpaid claims</a>
+<a href="../../../sources/icewars/mechanics/artifacts.html">Artefakt from discovery to removal</a>
+<a href="../../../sources/icewars/mechanics/construction-orders.html">Bauen and the Bauschleife</a>
+<a href="../../../sources/icewars/mechanics/construction-minutes.html">Baufreiminuten</a>
+<a href="../../../sources/icewars/mechanics/population.html">Bevölkerung, housing and crews</a>
+<a href="../../../sources/icewars/mechanics/bomb-recovery.html">Bomb losses and post-war recovery</a>
+<a href="../../../sources/icewars/mechanics/bombing.html">Bombing orders, interception and successive waves</a>
+<a href="../../../sources/icewars/mechanics/building-unlocks.html">Building prerequisites, unlocks and limits</a>
+<a href="../../../sources/icewars/mechanics/base-deployment.html">Deploying and dismantling a Kampfbasis</a>
+<a href="../../../sources/icewars/mechanics/diplomacy.html">Diplomatie, Nichtangriffspakt and Verteidigungsbündnis</a>
+<a href="../../../sources/icewars/mechanics/ice-extraction.html">Eisabbau and changing Eisdichte</a>
+<a href="../../../sources/icewars/mechanics/shortages.html">Energiemangel and other supply failures</a>
+<a href="../../../sources/icewars/mechanics/events.html">Events, seasonal rewards and player control</a>
+<a href="../../../sources/icewars/mechanics/flight.html">Flight time, fuel and the last chance to turn back</a>
+<a href="../../../sources/icewars/mechanics/fleet-control.html">Flotten and the limits of command</a>
+<a href="../../../sources/icewars/mechanics/fleet-warning.html">Flottenscanner, Tarnen and the first warning</a>
+<a href="../../../sources/icewars/mechanics/research.html">Forschung, progress and unlocks</a>
+<a href="../../../sources/icewars/mechanics/research-penalty.html">Forschungsmalus and Forschungsbonus</a>
+<a href="../../../sources/icewars/mechanics/research-output.html">Forschungsmodifikator and research gates</a>
+<a href="../../../sources/icewars/mechanics/ship-orders.html">From a ship order to first use</a>
+<a href="../../../sources/icewars/mechanics/site-changes.html">Galaxy access and the hazards of travel</a>
+<a href="../../../sources/icewars/mechanics/genetics.html">Genetik prices, combinations and changes</a>
+<a href="../../../sources/icewars/mechanics/trade-orders.html">Handel, ship sales and the destination of payment</a>
+<a href="../../../sources/icewars/mechanics/inactivity.html">Inactivity and removal of accounts</a>
+<a href="../../../sources/icewars/mechanics/newspapers.html">IW-News and newspaper subscriptions</a>
+<a href="../../../sources/icewars/mechanics/base-services.html">Kampfbasis services, upgrades and exceptions</a>
+<a href="../../../sources/icewars/mechanics/colonisation.html">Kolonisation from dispatch to resettlement</a>
+<a href="../../../sources/icewars/mechanics/war-declarations.html">Krieg, declarations and peace terms</a>
+<a href="../../../sources/icewars/mechanics/diplomatic-reports.html">Kriegsübersicht and diplomatic visibility</a>
+<a href="../../../sources/icewars/mechanics/storage.html">Lager and the last free slot</a>
+<a href="../../../sources/icewars/mechanics/account-recovery.html">Mailoptionen and recovering access</a>
+<a href="../../../sources/icewars/mechanics/message-folders.html">Ordnermanagement and message retention</a>
+<a href="../../../sources/icewars/mechanics/player-controls.html">Player shortcuts, warnings and order settings</a>
+<a href="../../../sources/icewars/mechanics/production-display.html">Produktionsübersicht and Fallen</a>
+<a href="../../../sources/icewars/mechanics/raids.html">Raids and the empty return</a>
+<a href="../../../sources/icewars/mechanics/recycling.html">Recycling after destruction</a>
+<a href="../../../sources/icewars/mechanics/account-access.html">Registration, logins and switching accounts</a>
+<a href="../../../sources/icewars/mechanics/robot-mining.html">Robotermining at a full Ressbasis</a>
+<a href="../../../sources/icewars/mechanics/scouting.html">Sondieren and the limits of sight</a>
+<a href="../../../sources/icewars/mechanics/government.html">Staatsform and the limits of specialisation</a>
+<a href="../../../sources/icewars/mechanics/colony-overview.html">Startseite and the limits of a warning</a>
+<a href="../../../sources/icewars/mechanics/stationing.html">Stationieren, defence and getting home</a>
+<a href="../../../sources/icewars/mechanics/taxes.html">Steuern, Credits and unemployment support</a>
+<a href="../../../sources/icewars/mechanics/power-generation.html">Stromerzeugung and the limits of each Kraftwerk</a>
+<a href="../../../sources/icewars/mechanics/terraforming.html">Terraforming before and after settlement</a>
+<a href="../../../sources/icewars/mechanics/timeline.html">Timeline and personal milestones</a>
+<a href="../../../sources/icewars/mechanics/conversion.html">Umwandlung from input to output</a>
+<a href="../../../sources/icewars/mechanics/blockades.html">Unbekannte Flotten and blocked transports</a>
+<a href="../../../sources/icewars/mechanics/vacation.html">Urlaubsmodus and incoming fleets</a>
+<a href="../../../sources/icewars/mechanics/defence.html">Verteidigungsstellungen and the limits of the Simulator</a>
+<a href="../../../sources/icewars/mechanics/water-shortage.html">Wassermangel from the store to the workforce</a>
+<a href="../../../sources/icewars/mechanics/steelworks.html">Which mine unlocks a steelworks?</a>
+<a href="../../../sources/icewars/mechanics/freight.html">Who could see, stop or retrieve a shipment?</a>
+<a href="../../../sources/icewars/mechanics/strikes.html">Zufriedenheit, Streik and Aufstände</a></div></details>
+<details><summary><a href="../../../sources/icewars/planet-types/index.html">Planet types</a></summary><div><a href="../../../sources/icewars/planet-types/asteroid.html">Asteroid</a>
+<a href="../../../sources/icewars/planet-types/eisplanet.html">Eisplanet</a>
+<a href="../../../sources/icewars/planet-types/gasgigant.html">Gasgigant</a>
+<a href="../../../sources/icewars/planet-types/steinklumpen.html">Steinklumpen</a></div></details>
+<details><summary><a href="../../../sources/icewars/research/index.html">Research</a></summary><div><a href="../../../sources/icewars/research/pizzadienst.html">24h Pizzadienst research</a>
+<a href="../../../sources/icewars/research/alternative-energiekonzepte.html">Alternative Energiekonzepte</a>
+<a href="../../../sources/icewars/research/asteroidenmining.html">Asteroidenmining</a>
+<a href="../../../sources/icewars/research/astronomie.html">Astronomie</a>
+<a href="../../../sources/icewars/research/atomkraft.html">Atomkraft</a>
+<a href="../../../sources/icewars/research/atomraketen.html">Atomraketen</a>
+<a href="../../../sources/icewars/research/biosphaeren.html">Biosphären research</a>
+<a href="../../../sources/icewars/research/blumen-sind-boese.html">Blumen sind böse</a>
+<a href="../../../sources/icewars/research/bunkerbau.html">Bunkerbau</a>
+<a href="../../../sources/icewars/research/bunte-farben.html">Bunte Farben</a>
+<a href="../../../sources/icewars/research/chemische-reaktionen.html">chemische Reaktionen</a>
+<a href="../../../sources/icewars/research/chemische-ungezieferbekaempfung.html">chemische Ungezieferbekämpfung</a>
+<a href="../../../sources/icewars/research/crush-the-ice-baby.html">Crush the Ice, Baby hust</a>
+<a href="../../../sources/icewars/research/das-loch-die-pfadfinder.html">Das Loch, die Pfadfinder und eine neunschwänzige Lederpeitsche mit Stahlkugeln an den Spitzen</a>
+<a href="../../../sources/icewars/research/die-nebelmaschine.html">Die Nebelmaschine</a>
+<a href="../../../sources/icewars/research/erfindung-der-spuelmaschine.html">Erfindung der Spülmaschine</a>
+<a href="../../../sources/icewars/research/extraterrestrischer-bergbau.html">extraterrestrischer Bergbau</a>
+<a href="../../../sources/icewars/research/fragen-an-dr-sommer.html">Fragen an Dr. Sommer</a>
+<a href="../../../sources/icewars/research/fusionstechnologie.html">Fusionstechnologie</a>
+<a href="../../../sources/icewars/research/gausskanone.html">Gausskanone</a>
+<a href="../../../sources/icewars/research/genetik.html">Genetik research</a>
+<a href="../../../sources/icewars/research/genetik-v2.html">Genetik V2</a>
+<a href="../../../sources/icewars/research/gravitonenbeam.html">Gravitonenbeam</a>
+<a href="../../../sources/icewars/research/groesse-macht-doch-was-aus.html">Größe macht doch was aus</a>
+<a href="../../../sources/icewars/research/hulls.html">Große Schiffsrümpfe</a>
+<a href="../../../sources/icewars/research/grundlagen.html">Grundlagen Terraforming</a>
+<a href="../../../sources/icewars/research/handel.html">Handel</a>
+<a href="../../../sources/icewars/research/heisser-oehm-hust-rauch.html">Heißer öhm hust Rauch</a>
+<a href="../../../sources/icewars/research/human-gnome-projekt.html">Human Gnome Projekt</a>
+<a href="../../../sources/icewars/research/hyperraumphotonenantrieb.html">Hyperraumphotonenantrieb</a>
+<a href="../../../sources/icewars/research/hyperraumscanner.html">Hyperraumscanner</a>
+<a href="../../../sources/icewars/research/icecrusher.html">Icecrusher research</a>
+<a href="../../../sources/icewars/research/internet.html">Internet</a>
+<a href="../../../sources/icewars/research/vordringen.html">Interstellares Vordringen</a>
+<a href="../../../sources/icewars/research/irgendwer-sollte-mal-wieder-aufraeumen.html">Irgendwer sollte mal wieder aufräumen. Ach, ich zieh einfach um. Wohin blos?</a>
+<a href="../../../sources/icewars/research/kampfbasis-alpha.html">Kampfbasis Alpha research</a>
+<a href="../../../sources/icewars/research/katze-und-maus-test.html">Katze und Maus Test</a>
+<a href="../../../sources/icewars/research/kolonie-auf-felsigen-planeten.html">Kolonie auf felsigen Planeten</a>
+<a href="../../../sources/icewars/research/lagerbau.html">Lagerbau</a>
+<a href="../../../sources/icewars/research/lasertechnik.html">Lasertechnik</a>
+<a href="../../../sources/icewars/research/loeffel-ueberall-loeffel.html">Löffel, überall Löffel</a>
+<a href="../../../sources/icewars/research/menschliches-zusammenleben.html">Menschliches Zusammenleben</a>
+<a href="../../../sources/icewars/research/mikrowelle.html">Mikrowelle</a>
+<a href="../../../sources/icewars/research/militaerische-grundlagen.html">militärische Grundlagen</a>
+<a href="../../../sources/icewars/research/muellentsorgung-in-einem-vulkan.html">Müllentsorgung in einem Vulkan</a>
+<a href="../../../sources/icewars/research/orbitale-verteidigung.html">orbitale Verteidigung</a>
+<a href="../../../sources/icewars/research/waffeln.html">perfekte Waffeln dank Waffeleisen</a>
+<a href="../../../sources/icewars/research/plasmalaser.html">Plasmalaser</a>
+<a href="../../../sources/icewars/research/pulslasertechnik.html">Pulslasertechnik</a>
+<a href="../../../sources/icewars/research/race.html">Race Into Space</a>
+<a href="../../../sources/icewars/research/raketentechnik.html">Raketentechnik</a>
+<a href="../../../sources/icewars/research/raumfahrt.html">Raumfahrt</a>
+<a href="../../../sources/icewars/research/chassis.html">Raumschiffchassis</a>
+<a href="../../../sources/icewars/research/robominer-v1.html">Robominer V1 research</a>
+<a href="../../../sources/icewars/research/robotermining.html">Robotermining research</a>
+<a href="../../../sources/icewars/research/robotik.html">Robotik</a>
+<a href="../../../sources/icewars/research/schoener-bomben-mit-napalmin.html">Schöner bomben mit Napalmin</a>
+<a href="../../../sources/icewars/research/semiintelligente-ki-technik.html">semiintelligente KI-Technik</a>
+<a href="../../../sources/icewars/research/staatsform.html">Staatsform research</a>
+<a href="../../../sources/icewars/research/staedtebau.html">Städtebau</a>
+<a href="../../../sources/icewars/research/stadtzentren.html">Stadtzentren</a>
+<a href="../../../sources/icewars/research/verbesserte-bautechnik.html">verbesserte Bautechnik</a>
+<a href="../../../sources/icewars/research/verbesserte-beobachtung.html">Verbesserte Beobachtung</a>
+<a href="../../../sources/icewars/research/verbesserte-nutzung-der-solarenergie.html">Verbesserte Nutzung der Solarenergie</a>
+<a href="../../../sources/icewars/research/verbrennungstechnik.html">Verbrennungstechnik</a>
+<a href="../../../sources/icewars/research/visuelle-optik.html">visuelle Optik</a>
+<a href="../../../sources/icewars/research/vv4a.html">VV4A research</a>
+<a href="../../../sources/icewars/research/warum-kostet-das-soviel.html">Warum kostet das soviel?</a>
+<a href="../../../sources/icewars/research/werbung-fuer-quellgesundes-wasser.html">Werbung für quellgesundes Wasser aus quellgesundem Methaneis</a>
+<a href="../../../sources/icewars/research/wie-benutze-ich-eine-toilette-bei-schwerelosigkeit.html">Wie benutze ich eine Toilette bei Schwerelosigkeit</a>
+<a href="../../../sources/icewars/research/wieso-haben-alle-einen-partner.html">Wieso haben alle einen Partner, nur ich nicht? nöl</a>
+<a href="../../../sources/icewars/research/wieso-ist-der-alk-schon-wieder-alle.html">Wieso ist der Alk schon wieder alle?</a>
+<a href="../../../sources/icewars/research/wir-bauen-da-was-tolles-rein.html">Wir bauen da was tolles rein</a>
+<a href="../../../sources/icewars/research/wir-brauchen-bessere-forscher.html">Wir brauchen bessere Forscher</a>
+<a href="../../../sources/icewars/research/wir-brauchen-extra-kaese.html">wir brauchen Extra-Käse</a>
+<a href="../../../sources/icewars/research/zero-g-forschung.html">Zero G Forschung</a></div></details>
+<details><summary><a href="../../../sources/icewars/resources/index.html">Resources</a></summary><div><a href="../../../sources/icewars/resources/baufreiminuten-balance.html">Baufreiminuten balance</a>
+<a href="../../../sources/icewars/resources/bev.html">Bevölkerung</a>
+<a href="../../../sources/icewars/resources/chemische-elemente.html">chemische Elemente</a>
+<a href="../../../sources/icewars/resources/credits.html">Credits</a>
+<a href="../../../sources/icewars/resources/eis.html">Eis</a>
+<a href="../../../sources/icewars/resources/eisen.html">Eisen</a>
+<a href="../../../sources/icewars/resources/energie.html">Energie</a>
+<a href="../../../sources/icewars/resources/ffp.html">Forschungsfreipunkte</a>
+<a href="../../../sources/icewars/resources/fp.html">Forschungspunkte</a>
+<a href="../../../sources/icewars/resources/genetikpunkte.html">Genetikpunkte</a>
+<a href="../../../sources/icewars/resources/hilfsgueter.html">Imperiale Hilfsgüter</a>
+<a href="../../../sources/icewars/resources/stahl.html">Stahl</a>
+<a href="../../../sources/icewars/resources/vv4a.html">VV4A as a material</a>
+<a href="../../../sources/icewars/resources/wasser.html">Wasser</a>
+<a href="../../../sources/icewars/resources/zufriedenheit.html">Zufriedenheit</a></div></details>
+<details><summary><a href="../../../sources/icewars/scenarios/index.html">Scenarios</a></summary><div><a href="../../../sources/icewars/scenarios/mining-race.html">Buddler and the race to 16,800 Eisen per hour</a>
+<a href="../../../sources/icewars/scenarios/alliance-support.html">Buddler, Fleeter and the financing of research</a>
+<a href="../../../sources/icewars/scenarios/orbital-recovery.html">Chemische Kriegsführung and recovery of orbital yards</a>
+<a href="../../../sources/icewars/scenarios/iron-and-steel.html">From Eisen to Stahl</a>
+<a href="../../../sources/icewars/scenarios/base-transfer.html">From orbital delivery to the first fuelled departure</a>
+<a href="../../../sources/icewars/scenarios/bomb-damage.html">From surviving bombers to effective damage</a>
+<a href="../../../sources/icewars/scenarios/research-support.html">Pushen, late entry and Raumstation deliveries</a>
+<a href="../../../sources/icewars/scenarios/raid-stock.html">Raid losses, protected stock and delivery</a>
+<a href="../../../sources/icewars/scenarios/ship-queue.html">Schiffsbauschleife and the last ship in a batch</a>
+<a href="../../../sources/icewars/scenarios/cold-start.html">Starting a colony without power or fuel</a></div></details>
+<details><summary><a href="../../../sources/icewars/ships/index.html">Ships</a></summary><div><a href="../../../sources/icewars/ships/artefaktsammelbasis-alpha.html">Artefaktsammelbasis Alpha</a>
+<a href="../../../sources/icewars/ships/artefaktsammelbasis-beta.html">Artefaktsammelbasis Beta</a>
+<a href="../../../sources/icewars/ships/atombomber.html">Atombomber</a>
+<a href="../../../sources/icewars/ships/big-daddy.html">Big Daddy</a>
+<a href="../../../sources/icewars/ships/crawler.html">Crawler</a>
+<a href="../../../sources/icewars/ships/crux.html">Crux</a>
+<a href="../../../sources/icewars/ships/downbringer.html">Downbringer</a>
+<a href="../../../sources/icewars/ships/eisbaer.html">Eisbär</a>
+<a href="../../../sources/icewars/ships/eraser.html">Eraser</a>
+<a href="../../../sources/icewars/ships/flughund.html">Flughund</a>
+<a href="../../../sources/icewars/ships/gargoil.html">Gargoil</a>
+<a href="../../../sources/icewars/ships/gatling.html">Gatling (Korvette)</a>
+<a href="../../../sources/icewars/ships/gorgol-9.html">Gorgol 9</a>
+<a href="../../../sources/icewars/ships/hitman.html">Hitman</a>
+<a href="../../../sources/icewars/ships/hunter.html">Hunter</a>
+<a href="../../../sources/icewars/ships/ins-03a.html">INS-03A</a>
+<a href="../../../sources/icewars/ships/kamel-z-98.html">Kamel Z-98</a>
+<a href="../../../sources/icewars/ships/kampfbasis-alpha.html">Kampfbasis Alpha</a>
+<a href="../../../sources/icewars/ships/kampfbasis-beta.html">Kampfbasis Beta</a>
+<a href="../../../sources/icewars/ships/kampfbasis-gamma.html">Kampfbasis Gamma</a>
+<a href="../../../sources/icewars/ships/kiss-01.html">KISS-01</a>
+<a href="../../../sources/icewars/ships/kolpor.html">Kolpor</a>
+<a href="../../../sources/icewars/ships/kronk.html">Kronk</a>
+<a href="../../../sources/icewars/ships/lionheart.html">Lionheart</a>
+<a href="../../../sources/icewars/ships/lurch.html">Lurch</a>
+<a href="../../../sources/icewars/ships/manta.html">Manta and the limits of a fighter comparison</a>
+<a href="../../../sources/icewars/ships/mule.html">Mule</a>
+<a href="../../../sources/icewars/ships/nepomuk.html">Nepomuk</a>
+<a href="../../../sources/icewars/ships/nightcrawler.html">Nightcrawler and a cloaked approach</a>
+<a href="../../../sources/icewars/ships/nimbus-bp-1729.html">Nimbus BP-1729</a>
+<a href="../../../sources/icewars/ships/nova.html">Nova</a>
+<a href="../../../sources/icewars/ships/pflaumenmus.html">Pflaumenmus</a>
+<a href="../../../sources/icewars/ships/quasal.html">Quasal</a>
+<a href="../../../sources/icewars/ships/robominer-v1.html">Robominer V1</a>
+<a href="../../../sources/icewars/ships/robominer-v2.html">Robominer V2</a>
+<a href="../../../sources/icewars/ships/rosa.html">Rosa-Plüschhasen-Spezialschiff</a>
+<a href="../../../sources/icewars/ships/scout.html">Scout</a>
+<a href="../../../sources/icewars/ships/seepferdchen.html">Seepferdchen</a>
+<a href="../../../sources/icewars/ships/settlers-delight.html">Settlers Delight</a>
+<a href="../../../sources/icewars/ships/shark.html">Shark</a>
+<a href="../../../sources/icewars/ships/sheep.html">Sheep</a>
+<a href="../../../sources/icewars/ships/silent-sorrow.html">Silent Sorrow</a>
+<a href="../../../sources/icewars/ships/sirius-x300.html">Sirius X300</a>
+<a href="../../../sources/icewars/ships/sirius-xpi.html">Sirius XPi</a>
+<a href="../../../sources/icewars/ships/slayer.html">Slayer</a>
+<a href="../../../sources/icewars/ships/sonde-x11.html">Sonde X11</a>
+<a href="../../../sources/icewars/ships/sonde-x13.html">Sonde X13</a>
+<a href="../../../sources/icewars/ships/stormbringer.html">Stormbringer</a>
+<a href="../../../sources/icewars/ships/succubus.html">Succubus</a>
+<a href="../../../sources/icewars/ships/systrans.html">Systrans</a>
+<a href="../../../sources/icewars/ships/tag-vario-kreuzer.html">TAG Vario Kreuzer</a>
+<a href="../../../sources/icewars/ships/tempest.html">Tempest</a>
+<a href="../../../sources/icewars/ships/terminus-sonde.html">Terminus Sonde</a>
+<a href="../../../sources/icewars/ships/terraformer-alpha.html">Terraformer Alpha</a>
+<a href="../../../sources/icewars/ships/vendeta.html">Vendeta</a>
+<a href="../../../sources/icewars/ships/victim.html">Victim</a>
+<a href="../../../sources/icewars/ships/waschbaer.html">Waschbär</a>
+<a href="../../../sources/icewars/ships/widowmaker.html">Widowmaker</a>
+<a href="../../../sources/icewars/ships/x12.html">X12</a>
+<a href="../../../sources/icewars/ships/zeus.html">Zeus</a></div></details>
+<details><summary><a href="../../../sources/icewars/strategies/index.html">Strategies</a></summary><div><a href="../../../sources/icewars/strategies/site-selection.html">Choosing a world for a specialist</a>
+<a href="../../../sources/icewars/strategies/opening-strategies.html">Opening choices under Noobschutz</a></div></details></div></details>
+<a href="../../../sources/icewars-buildings.html">IceWars – Historical Building Inventory</a>
+<a href="../../../sources/icewars-ships.html">IceWars – Reconstructed Unit Catalog</a>
+<a href="../../../sources/icewars-ship-research.html">IceWars – Research Mapping for Historical Units</a>
+<a href="../../../sources/icewars-catalog.html">IceWars Materials – Source Catalog and Progress</a>
+<a href="../../../sources/icewars-wiki.html">IceWars wiki title inventory</a></div></details>
+<details><summary>personas</summary><div><a href="../../../personas/elara-vex.html">Ambassador Elara Vex (Societal Matters &amp; Citizen Concerns)</a>
+<a href="../../../personas/algernon-fiduciary.html">Director Algernon Fiduciary (Finances &amp; Resources):</a>
+<a href="../../../personas/arminius-von-bolt.html">General Arminius &quot;Ironclad&quot; Von Bolt (Ships &amp; Defense):</a>
+<a href="../../../personas/interpersonal-dynamics.html">Interpersonal Dynamics</a>
+<a href="../../../personas/overall-tone.html">Overall Game Tone</a>
+<a href="../../../personas/quentin-quibble.html">Professor Quentin Quibble (Research &amp; Technology)</a></div></details>
+<a href="../../../agent-assisted-development.html">Agent-assisted development and game design</a>
+<a href="../../../automated-verification.html">Automated verification and quality engineering</a>
+<a href="../../../notes.html">Game loop</a>
+<a href="../../../gherkin-conventions.html">Gherkin feature convention</a>
+<a href="../../../resource-model-study.html">Planetary economy · Mathematical reference study for #95</a></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#did-the-category-list-32-working-plants">Did the category list 32 working plants?</a>
+<a class="h2" href="#which-building-does-a-prerequisite-name">Which building does a prerequisite name?</a>
+<a class="h2" href="#which-differences-survived-the-redirect">Which differences survived the redirect?</a>
+<a class="h2" href="#how-much-energy-did-water-cost">How much energy did water cost?</a>
+<a class="h3" href="#did-the-waterworks-come-in-two-sizes">Did the waterworks come in two sizes?</a>
+<a class="h2" href="#which-asteroid-supplied-iron">Which asteroid supplied iron?</a>
+<a class="h2" href="#which-producers-could-replace-each-other">Which producers could replace each other?</a>
+<a class="h2" href="#was-the-kleiner-eisenminenkomplex-a-separate-building">Was the Kleiner Eisenminenkomplex a separate building?</a>
+<a class="h3" href="#could-one-complex-yield-1850-eisen-per-hour">Could one complex yield 1,850 Eisen per hour?</a>
+<a class="h2" href="#what-did-a-moon-unlock">What did a moon unlock?</a>
+<a class="h2" href="#what-did-a-goldmine-pay">What did a Goldmine pay?</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = false)
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Reading the Liste von Förderungsgebäuden"><h1 id="reading-the-liste-von-förderungsgebäuden">Reading the Liste von Förderungsgebäuden</h1>
+<p><strong>What can a production row prove?</strong> Each of the four earlier page states and
+four later list states has two tables. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1935 Z2-16, Z17-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2473 Z2-10, Z11-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2490 Z2-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4026 Z2-8, Z9-17, Z25-37, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5141 Z2-14, Z15-23, Z25-36</a> The first mixes extraction, tax effects and power generation.
+The second describes conversion. In revision 11338 check the two HTML
+headers at lines 80 and 150. A duration is a build time. Rate columns
+describe benefits and expenses per hour, including conversion in the
+second table. They show neither storage acceptance nor payment order. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a></p>
+<p>Try the <a href="../scenarios/mining-race.html">Buddler comparison</a> or follow
+<a href="../mechanics/power-generation.html">power generation</a> into a
+<a href="../scenarios/cold-start.html">colony with no fuel</a>.</p>
+<h2 id="did-the-category-list-32-working-plants">Did the category list 32 working plants?</h2>
+<p><strong>What the counter counts.</strong> <em>Kategorie:Gebäude:Förderungsanlagen</em>
+lists pages. In the first four captures there are 31 links arranged
+in three columns. The continuation labels change. The comma in the
+<em><a href="../buildings/glace.html">Glace la mine</a></em> address changes encoding. The targets remain the
+same. In Q4273 the first column gains <em>Eisenmine</em> and the fourth
+cell is empty. All five captures carry category revision 10180.
+The membership visible in a capture cannot be dated by the category
+edit alone. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3190 Z1-19, Z20-34, Z35-52, L62-102</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3361 Z1-19, Z20-34, Z35-52, L85-125</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3992 Z1-19, Z20-34, Z35-52, L87-127</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4273 Z1-20, Z21-35, Z36-54, L87-124</a></p>
+<p><strong>Reconcile the 31.</strong> In both Q3882 and Q4113, the first table has
+21 named rows (Z3–23) and the conversion table eight (Z26–33).
+Match by name, capitalising the first letter and setting aside
+parenthetical quantity limits. All 29 have category links. The
+other two links point to the production list itself and <em>Liste von
+Zufriedenheitsgebäuden</em>. The latter target is missing here. See
+<a href="../mechanics/strikes.html#what-did-the-factory-contribute">the factory example</a>.
+The older Q2508 has 22 rows. Only 20 names match directly. It
+uses the singular <em><a href="../buildings/asteroidenmine.html">Asteroidenmine</a></em> and <em><a href="../buildings/kraftwerk-brennstoffzellen.html">Kraftwerk (Brennstoffzelle)</a></em>.
+Do not infer a new tier from a plural. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3190 Z1-19, Z20-34, Z35-52, L62-102</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<p><strong>Test the extra entry.</strong> The <em>Eisenmine</em> article already existed
+in the archive before the first of these category captures. Both
+copies call it a generic name for a building that extracts iron.
+In the production list it also occurs as a prerequisite for the
+small steelworks (Z26). There is no separate output row for it.
+Whether another mine could replace the small one remains open.
+See the <a href="../mechanics/steelworks.html#which-prerequisite-counts">conflicting prerequisites</a>. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2999 Z1, L58</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3936 Z1, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4273 Z1-20, Z21-35, Z36-54, L87-124</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<p><strong>Shared category, different behaviour.</strong> <em>Glace la mine</em> is an
+extractor whose rate depends on <em>Eisdichte</em>. <em><a href="../buildings/eisschmelzanlage-alphaeins.html">Eisschmelzanlage AlphaEins</a></em> uses ice and energy to produce water. Membership cannot
+supply an input bill, build permission or planet condition. Even
+the unchanged <em>Asteroidenminen</em> link needs a separate check. One
+edit spaces out a repeated iron value and another drops the repeat.
+The later production list explicitly adds the belt condition. See
+<a href="../mechanics/ice-extraction.html">ice extraction</a> and <a href="../mechanics/conversion.html">conversion</a>. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3048 Z1, L58</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4029 Z1, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4112 Z1, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2775 Z10-24</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3267 Z10-24</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3474 Z10-24</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4221 Z10-23</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<h2 id="which-building-does-a-prerequisite-name">Which building does a prerequisite name?</h2>
+<p><strong>Can either steelworks supply a rolling mill?</strong> Compare the class descriptions of <em>Stahlwerk</em> and <em><a href="../buildings/walzwerk.html">VV4A Walzwerk</a></em> with the hyphenated VV4A-Walzwerk. Its bill matches the smaller row across both layouts of 10310 and an undated witness (Q3191 lacks a revision). <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3984 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5140 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2538 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3191 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3348 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3365 Z1</a></p>
+<p>Both rows require the <strong>building</strong> <em>Stahlwerk</em>. The <strong>research</strong> changes from <a href="../research/vv4a.html">VV4A</a> to <a href="../research/fusionstechnologie.html">Fusionstechnologie</a> for <a href="../buildings/grosses-vv4a-walzwerk.html">Großes VV4A-Walzwerk</a>. The list leaves the eligible steelworks tier open. The <a href="../mechanics/steelworks.html">mine example</a> shows why that matters. Players adjust conversion. The rates alone cannot settle when inputs are charged or what happens at full storage. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1935 Z2-16, Z17-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a></p>
+<p><strong>Two uses for one mountain.</strong> The September 2007 <em>Ein Berg</em> and
+<em><a href="../buildings/ein-loch.html">Ein Loch</a></em> jokes each require prior research, respectively where to put
+the spoil and which hole is biggest. Their cross-links supply no build
+order. Both <em><a href="../buildings/kleiner-eisenminenkomplex.html">kleiner Eisenminenkomplex</a></em> and <em><a href="../buildings/villenkomplex-v2.html">Villenkomplex V2</a></em> explicitly
+require <em><a href="../buildings/ein-berg.html">Ein Berg</a></em> alongside different research. The <a href="../research/das-loch-die-pfadfinder.html">mine research</a> includes <em>Das Loch</em> in its title. That leaves no basis here for requiring
+the building <em>Ein Loch</em> or stopping an existing complex on loss of
+the mountain. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3372 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3384 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3375 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3371 Z9</a></p>
+<p><strong>Which crusher needs water?</strong> <em>Eiscrusher</em> names the extraction class.
+Even <em><a href="../buildings/design-eiscrusher.html">Design Eiscrusher der Sirius Corp</a></em> is a building, the smallest.
+It and the larger <a href="../buildings/glace.html">Glace la mine</a> depend on density. Only the latter
+row names <a href="../research/vv4a.html">VV4A research</a>. Neither the size comparison nor the word
+<em>Design</em> establishes an upgrade path. The water bill belongs to the leisure
+building <a href="../buildings/icecrusher-v3a.html">Icecrusher V3a</a>. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2881 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3911 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4114 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3418 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4029 Z1, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2790 Z10, Z20, Z35</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4394 Z1, Z9, Z12</a></p>
+<p><strong>Was there a large ice mine?</strong> In <a href="../../icewars-catalog.html#inventory">IW-11</a>
+read <em>gr.Eisenmine</em> beside <em>Goldmine</em> under <em>Robotik</em>. That is iron.
+IW-06 names Glace near the VV4A rolling mill. IW-12 shows <em>Eiscrusher</em>
+without a clear size. Neither the placement nor the
+<a href="player-shorthand.html#when-does-spelling-change-the-answer">abbreviations</a>
+identify another ice mine or prove that every generic mention meant
+the small model.</p>
+<h2 id="which-differences-survived-the-redirect">Which differences survived the redirect?</h2>
+<ul>
+<li>Revision 8586 lists 20 and 80 <a href="../resources/eis.html">Eis</a> for 1 and 5 <a href="../resources/energie.html">Energie</a> per hour.
+The next table adds the <em><a href="../buildings/mondbergwerk.html">Mondbergwerk</a></em>. Revision 8934 specifies
+30% for ice within the otherwise 100% reference case without
+genetics or government modifiers. Revision 9425 retains those
+yields and labels limits of ten moon mines, 25 asteroid mines
+and five <a href="../buildings/kraftwerk-solar-orbital.html">orbital solar</a> plants. These are first appearances in
+this sequence. The later 21 and 84 use the same stated 30%. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1935 Z2-16, Z17-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2473 Z2-10, Z11-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2490 Z2-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a></li>
+<li>The earlier separate <em>Förderungsgebäude</em> page has the same small
+and large <a href="steel-at-scale.html">iron and steel</a> rates but different
+<a href="../mechanics/ice-extraction.html">ice rates</a>. Its small chemical complex takes
+eight hours to build. The later list gives ten for the same flow. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a></li>
+<li>Between 11338 and 11618 the orbital solar research spelling changes
+from <em><a href="../research/mikrowelle.html">Microwelle</a></em> to <em>Mikrowelle</em>. The rates and the note about
+deliberately withheld late research remain. A dash alone does not
+resolve an expense or an unlock. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4026 Z2-8, Z9-17, Z25-37, L89</a></li>
+<li>Both 11652 layouts add the <a href="../features/mond.html">Mond</a> and <a href="../features/asteroidenguertel.html">Asteroidengürtel</a> conditions
+and drop that research note. One arrival is via <em>Förderungsgebäude</em>,
+as in Q4026. The table still gives the same <a href="../mechanics/conversion.html">conversion bills</a>
+including the disputed water power cost. A redirect supplies another
+path to the claim. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5141 Z2-14, Z15-23, Z25-36</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4026 Z2-8, Z9-17, Z25-37, L89</a></li>
+</ul>
+<h2 id="how-much-energy-did-water-cost">How much energy did water cost?</h2>
+<p><strong>Compare like units.</strong> Divide each hourly input by hourly water output.
+For <a href="../buildings/tauchsieder-mkiv.html">Tauchsieder MkIV</a> and
+<a href="../buildings/wasserwerk.html">Wasserwerk</a>, both accounts give <strong>two ice
+per water</strong>. The building articles give <strong>one energy per water</strong> and the
+lists give <strong>two</strong>. <a href="../buildings/eisschmelzanlage-alphaeins.html">AlphaEins</a>
+also gives two of each in the lists. Its article supplies no numerical
+alternative. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3423 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4003 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4112 Z1, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a></p>
+<p><strong>Compare scale.</strong> At the reported rates one Wasserwerk matches four
+MkIV units within either account. In the later lists one AlphaEins
+matches three Wasserwerke or twelve MkIV units on all three flows.
+Only if the rows describe full operation do these ratios compare
+capacities. No maximum is labelled. Divide the Wasserwerk’s hourly
+energy by the corresponding energy per water to check the result.
+Both readings recover 40 water/h, which at two ice per water gives
+80 ice/h. The sources give build times and research fields but leave
+construction prices, population charges, staffing, site and count
+limits open for these converters. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<p><strong>Which period?</strong> The higher energy figures persist through revisions
+8586, 8869, 8934 and 9425. These tables already tie consumption to
+the setting under a simple hourly cost heading. None lists AlphaEins. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1935 Z2-16, Z17-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2473 Z2-10, Z11-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2490 Z2-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a>
+All three articles show the same edit minute on 25 February 2008. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3423 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4003 Z1</a>
+The higher figures return alongside AlphaEins in 11338, 11618 and
+both layouts of 11652. Only this later series explicitly includes
+conversion in the heading. The build times and research names stay
+the same wherever the models recur. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4026 Z2-8, Z9-17, Z25-37, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5141 Z2-14, Z15-23, Z25-36</a>
+A later capture of an article cannot date a rule change. The two
+<a href="#which-building-does-a-prerequisite-name">rolling mill articles</a> from
+the same minute agree with their respective list rates. A universal
+doubling of article costs fails that comparison. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3187 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3994 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a></p>
+<p><strong>How to test a fixed charge.</strong> Suppose one MkIV actually draws the
+higher listed amount at full output. At five water per hour, a purely
+proportional bill would draw ten energy per hour. A standing charge of
+ten per hour plus one per water would draw fifteen.
+At zero output with the plant still enabled these predictions fall to
+zero and ten respectively. These are test cases. The sources give no
+such measurements. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3423 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> Compare <a href="../mechanics/conversion.html#three-chains-and-two-water-bills">conversion settings and actual debits</a>.</p>
+<h3 id="did-the-waterworks-come-in-two-sizes">Did the waterworks come in two sizes?</h3>
+<p>The wiki uses <em>ts</em> for MkIV, <em>ww</em> for Wasserwerk and <em>es(a1)</em> for
+AlphaEins. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4196 Z37, Z117, Z130, L117, L197, L210</a> The <a href="../../icewars-catalog.html#inventory">IW-12 diagram</a>
+shows <em>gr.Wasserw.</em> under VV4A beside the rolling mill and large
+steelworks. That position fits the <a href="../research/vv4a.html">research gate</a>
+of the Wasserwerk, whose name gives no size. The prefix could mark
+a larger alternative to MkIV, another tier or an earlier name.
+Neither the shared gate nor the fourfold output identifies a separate
+small Wasserwerk or assigns the diagram label a recipe. A dated menu
+showing both sizes with their gates would distinguish those readings. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a></p>
+<h2 id="which-asteroid-supplied-iron">Which asteroid supplied iron?</h2>
+<p><strong>A colony on an Asteroid.</strong> The fourfold claim is advice about the site. Its comparison leaves the mine and modifiers open.</p>
+<p><strong>A planet with an Asteroidengürtel.</strong> Follow the shift from a resource bonus to the Asteroidenmine separately from the manoeuvrability penalty.</p>
+<p><strong>Check at the table's reference conditions.</strong> One belt mine produces
+twice the large mine's 80 and eight times the small mine's 20. At
+25 operating belt mines that is 4,000 <a href="../resources/eisen.html">Eisen</a>/h for 1,250 Energie/h,
+before other users. The energy number happens to match the build
+bill for one mine. Neither ratio tests the fourfold site comparison.
+For that, hold mine type and modifiers fixed and compare both scans
+and actual yield with room in storage. The sources leave the changeover
+date and any treatment of existing colonies open. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0438 Z10-22</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5191 Z29-32</a></p>
+<h2 id="which-producers-could-replace-each-other">Which producers could replace each other?</h2>
+<p><strong>Match output first.</strong> Across the eight surviving table states the
+two iron mines and three chemical producers keep their hourly entries.
+The iron complex appears only in the later list. The three chemical
+names are plain text in 8586, 8869 and 8934, red links in 9425 and
+linked articles in 11338. A missing page does not date a building. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1935 Z2-16, Z17-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2473 Z2-10, Z11-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2490 Z2-17, Z18-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4026 Z2-8, Z9-17, Z25-37, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5141 Z2-14, Z15-23, Z25-36</a></p>
+<p>Take revision 11652 at 100% density without genetic or government
+modifiers. Add listed hours as serial construction time with no
+queue penalties. Combine the table with the articles' headcounts
+as a comparison across edits. A common playable round is unproven. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2894 Z9-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2511 Z1-8</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3973 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3977 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3997 Z1</a></p>
+<ul>
+<li><strong>80 iron/h.</strong> Four <a href="../buildings/kleine-eisenmine.html">small mines</a> use 4 energy/h, 40 workers
+and 12 build hours. One <a href="../buildings/grosse-eisenmine.html">large mine</a> draws one more energy/h
+but needs 35 fewer workers and saves four build hours. It requires Robotik.
+Check the <a href="../mechanics/steelworks.html">steelworks gate</a> separately. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2894 Z9-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2511 Z1-8</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+<li><strong>200 iron/h.</strong> Ten small mines, one large plus six small, or
+two large plus two small match the <a href="../buildings/kleiner-eisenminenkomplex.html">iron complex</a>.
+In that order the totals are 10, 11 or 12 energy/h, 100, 65 or 30
+workers and 30, 26 or 22 build hours. The complex has separate
+research and building gates. Its missing bills prevent a cost
+ranking. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2894 Z9-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2511 Z1-8</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+<li><strong>80 chemicals/h.</strong> Four <a href="../buildings/kleine-chemiefabrik.html">small factories</a> use 20 energy/h,
+40 workers and 12 build hours. One <a href="../buildings/grosse-chemiefabrik.html">large factory</a> draws five
+more energy/h but needs 35 fewer workers and saves four hours. The two rows
+name different research. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3973 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3977 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+<li><strong>160 chemicals/h.</strong> Eight small factories, one large plus four
+small, or two large match the <a href="../buildings/kleiner-chemischer-fabrikkomplex.html">chemical complex</a>.
+The corresponding totals are 40, 45 or 50 energy/h, 80, 45 or 10
+workers and 24, 20 or 16 build hours. Only the last combination
+also matches its energy. It employs 15 fewer people, takes six
+hours longer in this list and has a different research gate. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3973 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3977 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3997 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+</ul>
+<p><strong>Limits.</strong> None of these six rows states a site or count limit.
+The employee figures leave one-time population charges open. Neither
+the factory jokes about health nor the continuous work descriptions
+establish a further running charge. Material prices remain unknown
+for both complexes and both factories. The hourly columns alone leave
+idle expenses and <a href="../mechanics/shortages.html#which-output-was-halved">shortage debits</a> open. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3973 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3977 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3997 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3995 Z1, L76</a></p>
+<p>Keep the <a href="../buildings/koloniezentrale.html">founding centre</a> and <a href="../resources/hilfsgueter.html">one-use supplies</a>
+out of the mine count. Neither an initial iron income nor a delivery
+identifies a mine. A <a href="../buildings/roboterminenkomplex.html">local booster</a> changes the comparison
+again. Ordinary iron and chemical concentrations reportedly stay
+constant under extraction, unlike <a href="../mechanics/ice-extraction.html">ice</a>. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3333 Z27-31</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5191 Z29-32</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3290 Z1-7, Z8-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3379 Z1-11</a></p>
+<h2 id="was-the-kleiner-eisenminenkomplex-a-separate-building">Was the Kleiner Eisenminenkomplex a separate building?</h2>
+<p><strong>Yes in the wiki catalogue.</strong> The Kleiner Eisenminenkomplex article and the changing production tables leave its introduction date open.</p>
+<p>At 100% density without genetic or government modifiers (Z2, Z4–5, Z35), compare the <a href="../buildings/grosse-eisenmine.html">Große Eisenmine</a> with the Kleiner Eisenminenkomplex. The dash on the latter row leaves power open. There is no basis for scaling the large mine’s five workers with output. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2511 Z1-8</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<h3 id="could-one-complex-yield-1850-eisen-per-hour">Could one complex yield 1,850 Eisen per hour?</h3>
+<p><em>Was bau ich als Buddler?</em> (edited March 2010, captured November
+2013) says <strong>up to 1,850 Eisen/h per kleiner Eisenminenkomplex</strong> on
+an <em>Asteroid</em> in a <strong>normal galaxy</strong>. Follow the link to Q3995.
+This is the colony building, distinct from a belt mine or remote
+<a href="../mechanics/robot-mining.html">Robotermining</a>. The asteroid article allows both
+colonies and bases. The 143% iron maximum concerns ordinary
+<em><a href="../planet-types/steinklumpen.html">Steinklumpen</a></em> without traits or nebulae. It cannot bound this
+example. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5008 Z9-18</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3995 Z1, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4184 Z1-8</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3733 Z8-14</a></p>
+<p><strong>Test the scale.</strong> Both 2009 lists give the same unmodified
+benchmark for the complex. The ratio is 1,850 ÷ 200 = <strong>9.25</strong>. Using density
+alone at the documented iron slope would require 925%. For a
+sensitivity check, borrow only the two <a href="../mechanics/ice-extraction.html#a-colony-bonus-with-two-incompatible-calculations">competing examples</a>
+for a <em>große Eisenmine</em>. Both combine a local <em><a href="../buildings/roboterminenkomplex.html">Roboterminenkomplex</a></em>,
+<em><a href="../governments/diktatur.html">Diktatur</a></em> and +10% genetic extraction. Applying their factors to the
+200/h row would require the following scans. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5191 Z29-32</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3290 Z1-7, Z8-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4290 Z9-16, Z17-24</a></p>
+<ul>
+<li>June 2008 edit, combined bonuses. 925% ÷ (1.4 × 1.2) ≈ <strong>550.60%</strong>.</li>
+<li>October 2010 edit, separate factors. 925% ÷ (1.4 × 1.1 × 1.1) ≈ <strong>546.04%</strong>.</li>
+</ul>
+<p>These are implied densities under assumptions. Neither example tests
+this building. Q5008 provides no matching scan, government, genetics
+or local booster. Its edit lies between the two examples. A dated
+normal-galaxy asteroid scan with operating counts, active modifiers
+and an output change for one complex would test the claim. No
+maximum or specific round follows from the ratio. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5008 Z9-18</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3290 Z1-7, Z8-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4290 Z9-16, Z17-24</a></p>
+<p><strong>Check storage separately.</strong> Q5008's small-store advice fits
+<em>Kolonisation</em>, which explicitly gives unlimited Eisen, <a href="../resources/stahl.html">Stahl</a> and
+VV4A. The linked <em>Lager</em> names the other four goods. The August 2012
+<em>Robotermining</em> edit within Runde XII also exempts remote iron bases.
+That agreement on space supplies no evidence for a shared extraction
+rate. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5008 Z9-18</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3333 Z27-31</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4801 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5204 Z76</a></p>
+<p><strong>Other specialists.</strong> On a gas giant, <em>Monokulturen</em> gives 640
+<a href="../resources/chemische-elemente.html">Chemie</a>/h from a <em><a href="../buildings/grosse-chemiefabrik.html">große Chemiefabrik</a></em> at 800%. This fits 80 × 8.
+Q5008's over 1,000/h refers to a <em><a href="../buildings/kleiner-chemischer-fabrikkomplex.html">kleiner chemischer Fabrikkomplex</a></em>,
+base 160. With density alone that would take over 625%. Its late
+100,000 Eis/h is a world example without a crusher count. The
+15% floor is specific to <em><a href="../planet-types/eisplanet.html">Eisplanet</a></em>. A day's buffer at a constant
+100,000/h would require 2.4 million free units with no withdrawals.
+Check <a href="../mechanics/storage.html">full-store behaviour</a> before treating a rate as
+credited production. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1925 Z18-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3858 Z18-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4340 Z18-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5191 Z29-32</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5008 Z9-18</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4608 Z4</a></p>
+<h2 id="what-did-a-moon-unlock">What did a moon unlock?</h2>
+<p>A Mond opens both defence positions and extraction. Keep the two limits separate.</p>
+<p>Compare the ownership and construction conditions of the Mondbergwerk before interpreting its simultaneous outputs.</p>
+<p><strong>Cross-check.</strong> <em>Mond</em> compares the output with two small iron
+mines, two small chemical factories and a little over one crusher.
+Both lists support 40 ÷ 20 = 2 for each of the first two resources.
+Using the smallest listed ice device gives 23 ÷ 20 = 1.15 in one
+list and 23 ÷ 21 ≈ 1.10 in the other. The comparison fits either.
+It cannot settle which crusher the writer meant. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1948 Z11-20</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2508 Z2-18, Z19-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<p>The ice debit can still reduce yield. Check the different explanations in the Mondbergwerk account.</p>
+<h2 id="what-did-a-goldmine-pay">What did a Goldmine pay?</h2>
+<p>Check the Gold site feature separately from the mine built there.</p>
+<p>The <a href="../buildings/goldmine.html">Goldmine</a> account contrasts local tax income with the broader wording in the site description.</p>
+<p><strong>A discriminating example.</strong> Suppose a planet would yield 100 Credits
+in taxes and a player also receives 40 from a sale. With no other
+modifiers or outgoings, the tax reading gives 150 + 40 = 190. Applying
+the same bonus to both receipts would give 210. The tables support
+the narrower reading. A sale with taxes held fixed or a second planet
+without a mine would test the scope. Sales are a separate source of
+Credits. The general stacking example multiplies building modifiers,
+but no paired sale receipts are given. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0104 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z35-37, Z84-88, Z103-105</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5253 Z1-3</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z1-14, Z15-23, Z24-37, L80, L89, L150</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<p>A monarch guide recommends Gold and suggests a world without it
+would need at least 100% more <em>Lebensbedingungen</em> to compete.
+This is advice without an established conversion between living
+conditions and <a href="../mechanics/taxes.html">tax yield</a>. A solo guide recommends it
+for research or shipyard worlds. Neither requires that use.
+<em>GnomeWars</em> gold buys equipment in a separate game. <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3261 Z14-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4205 Z25-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/d0e677fd1c24e4f37f21b6ae257a1dcbc2e8da6e/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3147 Z11-12</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Analyses</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="../planet-types/asteroid.html">Asteroid</a></li>
+<li><a href="../features/asteroidenguertel.html">Asteroidengürtel</a></li>
+<li><a href="../buildings/asteroidenmine.html">Asteroidenmine</a></li>
+<li><a href="../research/asteroidenmining.html">Asteroidenmining</a></li>
+<li><a href="../scenarios/mining-race.html">Buddler and the race to 16,800 Eisen per hour</a></li>
+<li><a href="../buildings/design-eiscrusher.html">Design Eiscrusher der Sirius Corp</a></li>
+<li><a href="../buildings/ein-berg.html">Ein Berg</a></li>
+<li><a href="../buildings/ein-loch.html">Ein Loch</a></li>
+<li><a href="../mechanics/ice-extraction.html">Eisabbau and changing Eisdichte</a></li>
+<li><a href="../buildings/glace.html">Eiscrusher der Sirius Corp, Typ Glace la mine</a></li>
+<li><a href="../resources/eisen.html">Eisen</a></li>
+<li><a href="../buildings/eisschmelzanlage-alphaeins.html">Eisschmelzanlage AlphaEins</a></li>
+<li><a href="../research/extraterrestrischer-bergbau.html">extraterrestrischer Bergbau</a></li>
+<li><a href="../features/gold.html">Gold</a></li>
+<li><a href="../buildings/goldmine.html">Goldmine</a></li>
+<li><a href="../buildings/grosse-eisenmine.html">Große Eisenmine</a></li>
+<li><a href="../buildings/kleiner-chemischer-fabrikkomplex.html">Kleiner chemischer Fabrikkomplex</a></li>
+<li><a href="../buildings/kleiner-eisenminenkomplex.html">Kleiner Eisenminenkomplex</a></li>
+<li><a href="../buildings/kraftwerk-solar-orbital.html">Kraftwerk (Solar) (orbital)</a></li>
+<li><a href="../research/mikrowelle.html">Mikrowelle</a></li>
+<li><a href="../features/mond.html">Mond</a></li>
+<li><a href="../buildings/mondbergwerk.html">Mondbergwerk</a></li>
+<li><a href="../strategies/opening-strategies.html">Opening choices under Noobschutz</a></li>
+<li><a href="planet-survey.html">Reading a planet before committing a ship</a></li>
+<li><a href="../scenarios/cold-start.html">Starting a colony without power or fuel</a></li>
+<li><a href="../mechanics/taxes.html">Steuern, Credits and unemployment support</a></li>
+<li><a href="../mechanics/power-generation.html">Stromerzeugung and the limits of each Kraftwerk</a></li>
+<li><a href="../buildings/tauchsieder-mkiv.html">Tauchsieder MkIV</a></li>
+<li><a href="../mechanics/conversion.html">Umwandlung from input to output</a></li>
+<li><a href="../research/vv4a.html">VV4A research</a></li>
+<li><a href="../buildings/walzwerk.html">VV4A-Walzwerk</a></li>
+<li><a href="../buildings/wasserwerk.html">Wasserwerk</a></li>
+<li><a href="resource-quantities.html">What counted as a resource in IceWars?</a></li>
+<li><a href="../mechanics/strikes.html">Zufriedenheit, Streik and Aufstände</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
