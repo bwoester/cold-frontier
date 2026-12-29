@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AuthProviderButton from '@/components/public/AuthProviderButton.vue';
 import AppNavigation from '@/components/public/AppNavigation.vue';
 import PublicLayout from '@/components/public/PublicLayout.vue';
 
@@ -50,70 +51,6 @@ const authProviders = [
     ]
   }
 ];
-
-// Form data
-import { ref } from 'vue';
-
-const username = ref('');
-const email = ref('');
-const password = ref('');
-const confirmPassword = ref('');
-const acceptTerms = ref(false);
-const formError = ref('');
-
-// Form validation
-const validateForm = () => {
-  formError.value = '';
-
-  if (!username.value) {
-    formError.value = 'Username is required';
-    return false;
-  }
-
-  if (!email.value) {
-    formError.value = 'Email is required';
-    return false;
-  }
-
-  if (!password.value) {
-    formError.value = 'Password is required';
-    return false;
-  }
-
-  if (password.value !== confirmPassword.value) {
-    formError.value = 'Passwords do not match';
-    return false;
-  }
-
-  if (!acceptTerms.value) {
-    formError.value = 'You must accept the terms and conditions';
-    return false;
-  }
-
-  return true;
-};
-
-// Form submission
-const handleSubmit = (e: Event) => {
-  e.preventDefault();
-
-  if (validateForm()) {
-    // Form is valid, proceed with submission
-    alert('Registration form submitted!');
-    // In a real application, you would send the data to your backend
-    // fetch('/api/auth/register', {
-    //   method: 'POST',
-    //   headers: {
-    //     'Content-Type': 'application/json',
-    //   },
-    //   body: JSON.stringify({
-    //     username: username.value,
-    //     email: email.value,
-    //     password: password.value
-    //   }),
-    // })
-  }
-};
 </script>
 
 <template>
@@ -125,53 +62,26 @@ const handleSubmit = (e: Event) => {
 
     <!-- Register Section -->
     <div class="register-container flex-1 flex items-center justify-center p-8">
-      <div
-        class="register-card
-          bg-gradient-to-br from-dark/80 to-darker/95 rounded-xl shadow-lg border border-primary/20 w-full max-w-450 p-12 text-center backdrop-blur-sm">
+      <div class="auth-card cf-panel">
         <div class="register-header mb-8 text-center">
           <h1 class="text-4xl font-bold mb-4 text-light">Join the Galaxy</h1>
-          <p class="text-blue-200 text-lg leading-relaxed">Create your account and begin your quest to dominate the Cold Frontier</p>
+          <p class="text-muted text-lg leading-relaxed">Create your account and begin your quest to dominate the Cold Frontier</p>
         </div>
 
         <div class="auth-options flex flex-col gap-4 mb-8">
-          <a
+          <AuthProviderButton
             v-for="provider in authProviders"
             :key="provider.name"
-            :href="provider.url"
-            :class="[
-              'auth-btn',
-              provider.name,
-              'flex items-center justify-center gap-3 p-4 rounded-lg',
-              provider.uniqueStyle,
-              'font-semibold cursor-pointer transition-all duration-300',
-              'border-1 border-primary/20',
-              'hover:transform hover:-translate-y-1 hover:shadow-lg hover:border-primary/40'
-            ]"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                 :fill="provider.svgFill">
-              <path
-                v-for="(path, index) in provider.svgPaths"
-                :key="index"
-                :d="path.d"
-                :fill="path.fill || provider.svgFill"
-              />
-            </svg>
-            {{ provider.text }}
-          </a>
+            :provider="provider"
+          />
         </div>
 
-        <p class="login-link mt-8 text-center text-blue-200">
+        <p class="login-link mt-8 text-center text-muted">
           Already have an account?
-          <RouterLink to="/login"
-             class="font-semibold
-            text-primary no-underline transition-colors duration-300 hover:text-primary-dark">Sign in</RouterLink>
+          <RouterLink to="/login" class="cf-link">Sign in</RouterLink>
         </p>
 
-        <RouterLink to="/"
-                    class="inline-flex items-center gap-2 mt-8
-              font-medium
-              text-primary no-underline transition-colors duration-300 hover:text-primary-dark">
+        <RouterLink to="/" class="cf-link mt-8 inline-flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                fill="currentColor">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
@@ -182,24 +92,3 @@ const handleSubmit = (e: Event) => {
     </div>
   </PublicLayout>
 </template>
-
-<style scoped>
-@reference "@/assets/public.css";
-
-.register-card {
-  background: linear-gradient(135deg, rgba(15, 22, 49, 0.8) 0%, rgba(7, 12, 31, 0.95) 100%);
-  border-radius: 1rem;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(74, 107, 255, 0.2);
-  width: 100%;
-  max-width: 450px;
-  padding: 3rem;
-  backdrop-filter: blur(10px);
-}
-
-@media (max-width: 768px) {
-  .register-card {
-    padding: 2rem;
-  }
-}
-</style>

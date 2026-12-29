@@ -1,3 +1,4 @@
+import '../src/assets/frontier.css'
 import { h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import catalog from '../../tooling/generated/players.json'

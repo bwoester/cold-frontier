@@ -1,151 +1,54 @@
-@import "tailwindcss";
-@source not "../explainers";
-
-@theme {
-  --color-primary: oklch(0.59 0.2223 268.91);
-  --color-primary-dark: oklch(0.5 0.2223 268.91);
-  --color-secondary: oklch(0.76 0.1811 155.62);
-  --color-dark: oklch(0.21 0.0542 270.26);
-  --color-darker: oklch(0.16 0.0409 269.62);
-  --color-darkest: oklch(0.14 0.0317 270.28);
-  --color-light: oklch(0.96 0.0182 269.09);
-}
-
-/* Custom base styles */
-@layer base {
-  body {
-    @apply bg-slate-900 text-slate-100 font-sans;
-  }
-}
-
 @layer components {
-
-  /* from GameNavigation.vue */
-
-  .frozen-panel {
-    @apply border-r border-primary/20;
-    background-image:
-      linear-gradient(to bottom, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.02)),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(59, 130, 246, 0.025) 0px,
-        rgba(59, 130, 246, 0.025) 1px,
-        transparent 1px,
-        transparent 6px
-      );
-    box-shadow:
-      inset 0 0 30px rgba(59, 130, 246, 0.07),
-      5px 0 15px -5px rgba(0, 0, 0, 0.5);
+  .game-field {
+    @apply rounded-md border border-line bg-night p-2 text-sm text-ice;
+    color-scheme: dark;
   }
 
-  .nav-link {
-    @apply flex items-center px-3 py-2 text-sm rounded-lg transition-all duration-200;
-    @apply text-blue-200 hover:bg-primary/20 hover:text-light;
+  .game-link {
+    @apply flex min-h-10 items-center gap-2.5 px-2 py-2 text-sm font-medium;
+    @apply motion-safe:transition-colors hover:bg-ice/10 hover:text-ice;
   }
 
-  .nav-icon {
-    @apply mr-3 text-lg min-w-[1.5rem] flex justify-center;
+  .game-link[aria-current='page'] {
+    @apply text-ice inset-ring inset-ring-ice/60;
+    background: var(--cf-highlight);
   }
 
-  /* from GameDashboard.vue */
-
-  .command-panel {
-    @apply bg-dark rounded-xl border border-primary/20 shadow-lg overflow-hidden;
-    background-image:
-      linear-gradient(to bottom, rgba(59, 130, 246, 0.05), transparent),
-      radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent 70%);
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1), inset 0 0 15px rgba(59, 130, 246, 0.05);
+  .game-action {
+    @apply flex items-center gap-2 rounded-md bg-ice/10 px-3 py-2 text-sm text-ice hover:bg-ice/20;
   }
 
-  .panel-header {
-    @apply bg-darker/80 px-4 py-3 border-b border-primary/20;
-    backdrop-filter: blur(4px);
+  .game-warning {
+    @apply rounded-lg border border-warning/50 bg-warning/5 px-4 py-3 text-sm text-warning;
   }
 
-  .panel-header h2 {
-    @apply text-lg font-medium text-light;
+  .game-table {
+    @apply w-full text-left text-sm whitespace-nowrap tabular-nums;
   }
 
-  .panel-content {
-    @apply p-4;
+  .game-table :is(th, td) {
+    @apply p-2;
   }
 
-  .resource-card {
-    @apply bg-darker/50 rounded-lg p-3 flex items-center border border-primary/10;
-    backdrop-filter: blur(2px);
+  .game-table th {
+    @apply text-ice;
   }
 
-  .resource-icon {
-    @apply text-2xl mr-3 bg-primary/10 h-10 w-10 flex items-center justify-center rounded-md;
+  .game-table tbody tr {
+    @apply border-t border-line hover:bg-ice/5;
   }
 
-  .resource-info {
-    @apply flex-1;
+  .game-meter {
+    @apply block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-night text-ice;
   }
 
-  .resource-info h3 {
-    @apply text-xs uppercase tracking-wider text-blue-300 mb-1;
+  .game-meter::-webkit-progress-bar {
+    background: transparent;
   }
-
-  .resource-bar {
-    @apply h-1.5 bg-darker rounded-full mt-1 overflow-hidden;
+  .game-meter::-webkit-progress-value {
+    background: currentColor;
   }
-
-  .resource-progress {
-    @apply h-full bg-primary rounded-full;
+  .game-meter::-moz-progress-bar {
+    background: currentColor;
   }
-
-  .planet-image {
-    @apply bg-darker/70 rounded-lg overflow-hidden aspect-video flex items-center justify-center;
-    border: 1px solid rgba(59, 130, 246, 0.2);
-  }
-
-  .planet-placeholder {
-    @apply text-sm text-blue-300 opacity-70;
-  }
-
-  .stat-label {
-    @apply text-blue-300;
-  }
-
-  .stat-bar {
-    @apply h-1.5 bg-darker rounded-full overflow-hidden;
-  }
-
-  .stat-progress {
-    @apply h-full rounded-full;
-  }
-
-  .production-item {
-    @apply mb-4;
-  }
-
-  .production-bar, .research-bar {
-    @apply h-2 bg-darker rounded-full overflow-hidden;
-  }
-
-  .production-progress, .research-progress {
-    @apply h-full bg-primary rounded-full;
-    background-image: linear-gradient(to right, rgba(59, 130, 246, 0.7), rgba(16, 185, 129, 0.7));
-  }
-
-  .research-bar {
-    @apply flex-grow;
-  }
-
-  /* from GameTimer.vue */
-
-  .game-timer {
-    @apply text-center;
-  }
-
-  .time-display {
-    @apply text-2xl font-mono tracking-wide text-light;
-    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
-  }
-
-  .time-label {
-    @apply text-xs text-blue-300 mt-1;
-  }
-
 }

@@ -48,6 +48,12 @@ try {
   const mine = playable.IRON_MINE
   expect(players.map((p) => p.id)).toEqual(mine ? ['iron-mine'] : [])
   await expect(plain.locator('.entry')).toHaveCount(players.length)
+  if (mine) {
+    const card = plain.locator('.entry .cf-panel').first()
+    await expect(card).toBeVisible()
+    await expect(card).toHaveCSS('font-variant-numeric', 'tabular-nums')
+    await expect(plain.locator('.stars')).toHaveCount(0)
+  }
   await plain.close()
 
   const reader = await browser.newPage({ baseURL: server.resolvedUrls.local[0] })
@@ -419,6 +425,33 @@ try {
       'storybook/?path=/story/documentation-economy-ice-expansion--temporary-reversal',
     )
     await expect(story.getByText(/B has extracted more ice overall/)).toBeVisible()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
+    const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
+    const gameLink = (name) => story.getByRole('link', { name, exact: true })
+    await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
+    await expect(story.locator('.stars')).toHaveCSS('animation-name', 'none')
+    await capture('colony')
+    if (mobile) await gameMenu.tap()
+    await expect(gameLink('Übersicht')).toHaveAttribute('aria-current', 'page')
+    await expect(gameLink('Übersicht')).toHaveCSS('flex-direction', 'row')
+    await expect(gameLink('Flotten')).toHaveCSS('flex-direction', 'row-reverse')
+    await expect(gameLink('Profil')).toHaveCSS('flex-direction', 'row')
+    const colony = story.getByRole('combobox', { name: 'Kolonie' })
+    await colony.selectOption('Ignis Prime')
+    if (mobile) {
+      await colony.press('Escape')
+      await expect(gameMenu).toBeFocused()
+    }
+    await story.getByRole('link', { name: /Flotten verwalten/ }).click()
+    await expect(story.getByRole('table', { name: 'Flottenbewegungen' })).toBeVisible()
+    await capture('fleet')
+    if (mobile) await gameMenu.tap()
+    await expect(gameLink('Flotten')).toHaveAttribute('aria-current', 'page')
+    await gameLink('Übersicht').click()
+    await expect(story.getByRole('heading', { name: 'Ignis Prime' })).toBeVisible()
+    if (mobile) await expect(gameMenu).toHaveAttribute('aria-expanded', 'false')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('storybook/?path=/story/kolonie-holocard--frosthafen')
     await expect(story.getByText('Frosthafen')).toBeVisible()
     await page.reload()

@@ -1,0 +1,50 @@
+/* Plain CSS shared by the client, Storybook and the pre-rendered encyclopedia.
+   Keep the page background and resets out of the documentation. */
+:root {
+  --cf-font: ui-sans-serif, system-ui, sans-serif;
+  --cf-unit: 0.25rem;
+  --cf-gap: calc(3 * var(--cf-unit));
+  --cf-pad: calc(4 * var(--cf-unit));
+  --cf-radius: 0.75rem;
+  --cf-night: #060f21;
+  --cf-text: #edf6ff;
+  --cf-muted: #b6cce2;
+  --cf-ice: #8beaff;
+  --cf-warning: #ffda80;
+  --cf-line: rgb(114 211 255 / 24%);
+  --cf-highlight: rgb(75 222 255 / 16%);
+  --cf-glow: 0 0 24px rgb(0 174 255 / 10%), 0 8px 24px rgb(0 0 0 / 22%);
+}
+
+.cf-panel {
+  background: linear-gradient(130deg, rgb(9 29 54 / 96%), rgb(16 44 71 / 94%));
+  border: 1px solid var(--cf-line);
+  border-radius: var(--cf-radius);
+  box-shadow: var(--cf-glow);
+  font: 1rem/1.5 var(--cf-font);
+  color: var(--cf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-inset {
+  background: rgb(5 18 39 / 72%);
+  border: 1px solid var(--cf-line);
+  border-radius: calc(2 * var(--cf-unit));
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-label {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cf-ice);
+}
+
+.cf-heading {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}

@@ -59,11 +59,11 @@ const amounts = (values: Record<string, number>) =>
             }}
           </div>
           <div>
-            <h2 :id="entry.id">{{ entry.title }}</h2>
+            <h2 :id="entry.id" class="cf-heading">{{ entry.title }}</h2>
             <p>{{ entry.description }}</p>
           </div>
         </div>
-        <dl>
+        <dl class="cf-inset">
           <div>
             <dt>Base construction time</dt>
             <dd>
@@ -105,7 +105,7 @@ const amounts = (values: Record<string, number>) =>
           :key="group.name"
         >
           <template v-if="group.lines?.length">
-            <strong>{{ group.name }}</strong>
+            <strong class="cf-label">{{ group.name }}</strong>
             <ol :aria-label="group.name" role="list">
               <li v-for="(line, index) in group.lines" :key="index">
                 <b>{{ label(line.speaker) }}</b> {{ line.text }}
@@ -123,22 +123,16 @@ const amounts = (values: Record<string, number>) =>
 .entry {
   max-width: 46rem;
   margin: 0 auto;
-  border-radius: 12px;
-  background: #071629;
-  font:
-    1rem/1.5 system-ui,
-    sans-serif;
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
 .sheet {
-  padding: clamp(0.25rem, 3cqw, 1.5rem);
-  color: #e6f4ff;
+  padding: clamp(var(--cf-unit), 3cqw, var(--cf-pad));
 }
 .intro {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--cf-pad);
 }
 .monogram,
 img {
@@ -146,15 +140,16 @@ img {
   width: 4.5rem;
   aspect-ratio: 1;
   object-fit: cover;
-  border: 1px solid #5995b9;
-  border-radius: 8px;
+  border: 1px solid var(--cf-line);
+  border-radius: calc(2 * var(--cf-unit));
 }
 .monogram {
   display: grid;
   place-items: center;
-  background: repeating-linear-gradient(-45deg, #163352, #163352 3px, #193c5f 3px, #193c5f 6px);
-  color: #a9efff;
-  font: bold 1.65rem monospace;
+  background: var(--cf-highlight);
+  color: var(--cf-ice);
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 h2,
 p,
@@ -162,55 +157,45 @@ ol,
 dd {
   margin: 0;
 }
-h2 {
-  font-size: 1.8rem;
-  font-weight: 650;
-  line-height: 1.25;
-  margin-bottom: 0.3rem;
-}
 dl {
-  margin: 1.4rem 0;
-  background: #04152c99;
-  font-variant-numeric: tabular-nums;
+  margin: var(--cf-pad) 0;
 }
 dl div {
-  padding: 0.48rem 0.8rem;
+  padding: calc(2 * var(--cf-unit)) var(--cf-gap);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0 1rem;
-  border-bottom: 1px solid #35526e;
+  gap: 0 var(--cf-pad);
+}
+dl div + div {
+  border-top: 1px solid var(--cf-line);
 }
 dt,
 .lore {
-  color: #bad1e6;
+  color: var(--cf-muted);
 }
 dd {
-  font-weight: 650;
+  font-weight: 600;
 }
 .lore {
   font-style: italic;
 }
 strong {
   display: block;
-  margin: 1.4rem 0 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.8rem;
-  color: #93e8ff;
+  margin-top: var(--cf-pad);
 }
 ol {
   list-style: none;
   padding: 0;
 }
 li {
-  border-left: 2px solid #439abc;
-  padding-left: 0.8rem;
-  margin-top: 0.7rem;
+  border-left: 2px solid var(--cf-line);
+  padding-left: var(--cf-gap);
+  margin-top: var(--cf-gap);
 }
 b {
-  color: #b7ebff;
-  margin-right: 0.35em;
+  color: var(--cf-ice);
+  margin-right: var(--cf-unit);
 }
 @container (max-width: 27rem) {
   .intro {

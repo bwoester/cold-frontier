@@ -8,7 +8,7 @@ type: game-design
 
 ## Heritage: IceWars
 
-Stay true to the original IceWars theme from a layout perspective. Preserve its recognisable browser strategy game heritage while modernising navigation, presentation and interaction. The specific historical layout elements to retain should be identified through reference material and design exploration rather than assumed from the current prototype.
+Stay true to the original IceWars theme from a layout perspective. Preserve its recognisable browser strategy game heritage while modernising navigation, presentation and interaction. The [navigation review](https://github.com/bwoester/cold-frontier/pull/293) settled on the Cold Frontier layout with alternating groups. Colony links start on the left, military links on the right, and communication links on the left again. Icons follow the same edge as their labels. The grouping carries the IceWars reference into the integrated sidebar and the collapsible phone menu.
 
 ## Atmosphere: Cold, deep space
 
@@ -34,19 +34,16 @@ These are working interpretations for exploration, not additional accepted requi
 - Evaluate information density, accessibility, responsiveness and repeated management tasks alongside visual appeal.
 - Let the humorous advisors complement the visual identity; see [Narrative Tone](../personas/overall-tone.md).
 
-## Current prototype versus target
+## Current prototype
 
-The Vue prototype contains early explorations of the starfield, HoloCards, navigation variants and shared layouts. These are useful references, not an accepted design system. Whether they meet the vision, and which parts to retain, must be evaluated separately through rendered examples and usability review. No existing component is automatically approved or rejected by this document.
+Open **Layout → GameLayout → Cold Frontier** in the [component catalogue](https://bwoester.github.io/cold-frontier/storybook/). The overview gives the colony a visual identity with a landscape, a resource summary and a supply warning. Open **Flotten verwalten** to see how a management page gives that space to a table while retaining the same navigation and resource display. All figures are illustrative.
 
-Use the [published component catalogue](https://bwoester.github.io/cold-frontier/storybook/) to inspect individual states. For example, compare **Frosthafen**, **Ohne Eckakzente** and **Ohne Titel** under **Kolonie → HoloCard**. Compare each variant with Frosthafen to assess the corner accents and heading independently. These examples leave the choice of game client and visual design open.
+The first shared styles use a system font, tabular figures, a common spacing scale and restrained blue surfaces. Short cyan labels mark sections. Amber draws attention to shortages. HoloCards frame related content with corner accents and a static glow. Resource values use quieter surfaces so adjacent figures remain easy to scan. The starfield belongs to the surrounding layout. Its twinkle stops when the reader requests reduced motion.
 
-## Proposed next steps
-
-Compare representative screens with identical mock colony data, including normal operations and shortages. Explore the original IceWars layout references, navigation, resource displays and holographic treatments. Use the results to agree on a visual direction before extracting reusable components, design tokens and reference pages. See [current browser checks](../automated-verification.md#project-site-checks) for the distinction between tested behavior and visual review.
+Compare **Frosthafen** under **Kolonie → HoloCard** and **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**, with their **Neutral** stories. Check legibility and information density on phones and desktops. The static encyclopedia uses the same card on a plain page. See [the presentation review](https://github.com/bwoester/cold-frontier/issues/191) and [browser checks](../automated-verification.md#project-site-checks).
 
 ## Open questions
 
-- Which specific IceWars layout and navigation patterns should be retained or modernised?
 - How prominent should holographic cards, transparency and animation be across different screens?
 - What information density and navigation patterns work best on desktop and smaller screens?
 - How should the public-facing area and the in-game interface share a visual identity?

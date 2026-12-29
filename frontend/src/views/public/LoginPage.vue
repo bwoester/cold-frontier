@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AuthProviderButton from '@/components/public/AuthProviderButton.vue';
 import AppNavigation from '@/components/public/AppNavigation.vue';
 import PublicLayout from '@/components/public/PublicLayout.vue';
 // Call the function when component is mounted
@@ -79,56 +80,27 @@ onMounted(() => {
 
     <!-- Login Section -->
     <div class="login-container flex-1 flex items-center justify-center p-8">
-      <div
-        class="login-card
-          bg-gradient-to-br from-dark/80 to-darker/95 rounded-xl shadow-lg border border-primary/20 w-full max-w-450 p-12 text-center backdrop-blur-sm">
+      <div class="auth-card cf-panel">
         <div class="login-header mb-8">
           <h1 class="text-4xl font-bold mb-4 text-light">Welcome Back</h1>
-          <p class="text-blue-200 text-lg leading-relaxed">Login to continue your conquest of the
+          <p class="text-muted text-lg leading-relaxed">Login to continue your conquest of the
             Cold Frontier</p>
         </div>
 
         <div class="auth-options flex flex-col gap-4 mb-8">
-          <a
+          <AuthProviderButton
             v-for="provider in authProviders"
             :key="provider.name"
-            :href="provider.url"
-            :class="[
-              'auth-btn',
-              provider.name,
-              'flex items-center justify-center gap-3 p-4 rounded-lg',
-              provider.uniqueStyle,
-              'font-semibold cursor-pointer transition-all duration-300',
-              'border-1 border-primary/20',
-              'hover:transform hover:-translate-y-1 hover:shadow-lg hover:border-primary/40'
-            ]"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                 :fill="provider.svgFill">
-              <path
-                v-for="(path, index) in provider.svgPaths"
-                :key="index"
-                :d="path.d"
-                :fill="path.fill || provider.svgFill"
-              />
-            </svg>
-            {{ provider.text }}
-          </a>
+            :provider="provider"
+          />
         </div>
 
-        <p class="create-account mt-8 text-blue-200">
+        <p class="create-account mt-8 text-muted">
           Don't have an account?
-          <RouterLink to="/register"
-                      class="font-semibold
-            text-primary no-underline transition-colors duration-300 hover:text-primary-dark">Sign
-            up
-          </RouterLink>
+          <RouterLink to="/register" class="cf-link">Sign up</RouterLink>
         </p>
 
-        <RouterLink to="/"
-                    class="inline-flex items-center gap-2 mt-8
-              font-medium
-              text-primary no-underline transition-colors duration-300 hover:text-primary-dark">
+        <RouterLink to="/" class="cf-link mt-8 inline-flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                fill="currentColor">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
@@ -139,25 +111,3 @@ onMounted(() => {
     </div>
   </PublicLayout>
 </template>
-
-<style scoped>
-@reference "@/assets/public.css";
-
-.login-card {
-  background: linear-gradient(135deg, rgba(15, 22, 49, 0.8) 0%, rgba(7, 12, 31, 0.95) 100%);
-  border-radius: 1rem;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(74, 107, 255, 0.2);
-  width: 100%;
-  max-width: 450px;
-  padding: 3rem;
-  text-align: center;
-  backdrop-filter: blur(10px);
-}
-
-@media (max-width: 768px) {
-  .login-card {
-    padding: 2rem;
-  }
-}
-</style>
