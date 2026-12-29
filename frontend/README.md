@@ -7,7 +7,8 @@ See [publishing and local review](site/README.md) for the documentation and Stor
 ## Storybook
 
 From this directory with Node 22.12+ or 24, run `npm ci` and `npm run storybook`.
-Open http://localhost:6006 and select **Kolonie → HoloCard → Frosthafen**.
+Open [Design System → Overview](http://localhost:6006/?path=/story/design-system--overview)
+to compare the current styles. For individual controls, select **Kolonie → HoloCard → Frosthafen**.
 Change the title and corner accents in Controls and expand the supply details.
 The figures are illustrative. No backend or account is required.
 
@@ -49,6 +50,83 @@ construction costs. Keep layout and responsive behavior near the content.
   The game layout already provides its own stars. Reduced motion stops their
   twinkle. The [static encyclopedia](site/README.md#building-encyclopedia)
   loads the shared plain CSS and component styles without Tailwind or the game shell.
+
+### Design system inventory
+
+**Observed in the prototype.** [Design System → Overview](src/designSystem/DesignSystem.vue)
+uses the same CSS entry point as the app. The [examples](src/designSystem/examples.ts)
+identify uses, selectors and class combinations. The [readouts](src/designSystem/readouts.ts)
+come from the browser. When changing a component's choice of utilities, check the
+example still represents that role. Never copy resolved values into the examples.
+Resize the canvas, use Tab, hover links, switch between overview and fleet, and
+compare the browser's reduced-motion settings. The contrast samples measure
+opaque sRGB pairs at rest. The normal-text WCAG AA reference does not certify
+text over a panorama, starfield, translucent layer or gradient.
+
+**Deliberate distinctions**
+
+- Plain CSS keeps the [building entry](src/components/buildings/BuildingEncyclopediaEntry.vue)
+  usable in static documentation. Its content wraps by card width. It uses
+  `--cf-pad` for the introduction gap and as a cap on fluid padding. The
+  [HoloCard](src/components/protected/holoCard/HoloCard.vue) uses `--cf-gap`
+  for padding and title separation. Its corners, blur and title glow belong
+  to the frame. Quieter insets keep stock and production easy to compare.
+- [ColonyOverview](src/components/protected/ColonyOverview.vue) gives the landing
+  title room over the landscape. Fleet management uses `cf-heading` and a compact
+  table instead. Keep the alternating groups, phone disclosure, route and focus
+  handling in [ColonyNavigation](src/components/protected/ColonyNavigation.vue).
+  Dense game controls and larger public calls to action serve different tasks.
+
+**Inconsistencies and open questions**
+
+- The Tailwind aliases for night, muted text, ice, lines, warnings, spacing
+  and font point to `frontier.css`. The body still uses Slate. The
+  [home page](src/views/public/HomePage.vue) mixes a separate OKLCH palette
+  with Blue and Slate. Authentication already combines both families.
+  `primary-dark` and `darkest` have no current app consumer. Which public
+  surfaces need their own identity? Check the primary button's light text
+  and primary-coloured text on dark surfaces before extending either use.
+- `cf-heading`, the clock and public feature titles share a size but differ
+  in weight, line height or tracking. A card label and a compact capacity
+  figure also share a size but serve distinct purposes. System fonts may
+  map nearby weights to the same face. Compare by task before merging roles.
+- The same spacing scale drives recurring panel gaps, field padding and
+  resource rows. The menu's icon gap falls between the common steps.
+  Resource, warning and menu icons also have different local sizes. Check
+  their alignment and target areas before introducing an icon size scale.
+- [Public buttons](src/assets/public.css) still lift on hover with reduced
+  motion. Stars and menu transitions respect that preference. The base focus
+  outline, navigation selection, link text and positive rates all draw on ice.
+  A palette edit can change all four. The native disabled select in the guide
+  exposes the lack of a distinct disabled treatment. Game links have no
+  disabled behaviour.
+
+### Proposed follow-up work
+
+These are review proposals for [#301](https://github.com/bwoester/cold-frontier/issues/301).
+The [design vision](../doc/game-design/frontend-design-vision.md) sets the direction.
+
+1. **Check interaction first.** Review public contrast and motion in context.
+   Decide when focus, interactive text and status need independent semantic
+   roles. Keep shared values in plain CSS and expose them through existing
+   Tailwind aliases. Validate any change in game, Storybook and static cards.
+2. **Test composition across tasks.** For [#191](https://github.com/bwoester/cold-frontier/issues/191)
+   compare supply, Iron Mine and ResourcePanel on both backgrounds. Try a
+   building overview using a heading, HoloCard, ResourcePanel, progress and an
+   action. Extract a UI component when repeated markup needs shared states,
+   semantics or internal spacing. Domain components own game data and labels.
+   Pages own placement, density and responsive layout.
+3. **Trial future agent guidance.** Give an agent only the player task
+   “Find out whether I can afford a mine and see what is still missing”.
+   Record what it discovers, which pieces it reuses and any custom styling.
+   Fix discovery gaps before adopting the following proposed `AGENTS.md` text.
+
+> Start from the player task and states. Search the [catalogue and Vue source](#reuse-and-review-a-component)
+> and consult the [design system inventory](#design-system-inventory). Compose
+> existing elements first, then consider extending one. Reuse shared styles
+> for common decisions. Explain any new component, variant or one-off value.
+> Update relevant stories and report the checks actually run, visual findings
+> and remaining gaps.
 
 ### Reuse and review a component
 

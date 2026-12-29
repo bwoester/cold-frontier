@@ -426,6 +426,45 @@ try {
     )
     await expect(story.getByText(/B has extracted more ice overall/)).toBeVisible()
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('storybook/?path=/story/design-system--overview')
+    const guide = story.getByRole('main')
+    const accent = guide.locator('[data-sample="--cf-ice"]')
+    const readout = accent.locator('..').locator('code').last()
+    await expect(readout).toHaveText(/^#[0-9a-f]{6}$/)
+    await expect(guide.getByText('Nicht messbar')).toHaveCount(0)
+    await expect(guide.locator('.stars')).toHaveCSS('animation-name', 'none')
+    if (mine) await expect(guide.locator('.entry')).toBeVisible()
+    expect(await story.locator('html').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    )
+    await capture('design-system')
+
+    // Override only the iframe's shared tokens. The swatch, text, ratio and real card must follow.
+    const original = await readout.textContent()
+    const root = story.locator('html')
+    try {
+      await root.evaluate((el) => {
+        el.style.setProperty('--cf-ice', 'white')
+        el.style.setProperty('--cf-night', 'black')
+      })
+      await expect(accent).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+      await expect(readout).toHaveText('#ffffff')
+      await expect(guide.locator('.holo-card .card-title').first()).toHaveCSS(
+        'color',
+        'rgb(255, 255, 255)',
+      )
+      await expect(guide.locator('[data-sample="text-ice bg-night"]').locator('..')).toContainText(
+        '21.00 : 1',
+      )
+    } finally {
+      await root.evaluate((el) => {
+        el.style.removeProperty('--cf-ice')
+        el.style.removeProperty('--cf-night')
+      })
+    }
+    await expect(readout).toHaveText(original)
+    await guide.getByRole('link', { name: 'Interaktion' }).press('Enter')
+    await expect(guide.getByRole('heading', { name: 'Interaktion' })).toBeInViewport()
     await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
     const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
     const gameLink = (name) => story.getByRole('link', { name, exact: true })
