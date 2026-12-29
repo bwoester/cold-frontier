@@ -1,0 +1,80 @@
+{
+  "components": {
+    "layout-gamelayout": {
+      "id": "layout-gamelayout",
+      "name": "ColonyNavigation",
+      "path": "./src/components/protected/GameLayout.stories.ts",
+      "stories": {
+        "layout-gamelayout--ice-wars-modern": {
+          "id": "layout-gamelayout--ice-wars-modern",
+          "name": "IceWars Modern",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\nimport ColonyOverview from './ColonyOverview.vue';\nimport StarsBackground from '../StarsBackground.vue';\n</script>\n\n<template>\n  <div class=\"relative isolate min-h-screen\">\n    <StarsBackground />\n    <ColonyNavigation\n      alternating\n      variant=\"IceWars Modern\"\n      v-slot=\"{ colony, page }\"\n      class=\"mx-auto min-h-screen max-w-screen-2xl\"\n    >\n      <ColonyOverview :colony=\"colony\" :page=\"page\" />\n    </ColonyNavigation>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\nimport ColonyOverview from './ColonyOverview.vue';\nimport StarsBackground from '../StarsBackground.vue';\n</script>\n\n<template>\n  <div class=\"relative isolate min-h-screen\">\n    <StarsBackground />\n    <ColonyNavigation",
+            {
+              "kind": "attr",
+              "arg": "alternating",
+              "text": "\n      alternating",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n      variant=\"IceWars Modern\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "class",
+                "variant",
+                "alternating",
+                "default"
+              ],
+              "separator": "\n      ",
+              "spread": true,
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      v-slot=\"{ colony, page }\"\n      class=\"mx-auto min-h-screen max-w-screen-2xl\"\n    >\n      <ColonyOverview :colony=\"colony\" :page=\"page\" />\n    </ColonyNavigation>\n  </div>\n</template>"
+          ]
+        },
+        "layout-gamelayout--cold-frontier": {
+          "id": "layout-gamelayout--cold-frontier",
+          "name": "Cold Frontier",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\nimport ColonyOverview from './ColonyOverview.vue';\nimport StarsBackground from '../StarsBackground.vue';\n</script>\n\n<template>\n  <div class=\"relative isolate min-h-screen\">\n    <StarsBackground />\n    <ColonyNavigation\n      :alternating=\"false\"\n      variant=\"Cold Frontier\"\n      v-slot=\"{ colony, page }\"\n      class=\"mx-auto min-h-screen max-w-screen-2xl\"\n    >\n      <ColonyOverview :colony=\"colony\" :page=\"page\" />\n    </ColonyNavigation>\n  </div>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\nimport ColonyOverview from './ColonyOverview.vue';\nimport StarsBackground from '../StarsBackground.vue';\n</script>\n\n<template>\n  <div class=\"relative isolate min-h-screen\">\n    <StarsBackground />\n    <ColonyNavigation",
+            {
+              "kind": "attr",
+              "arg": "alternating",
+              "text": "\n      :alternating=\"false\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n      variant=\"Cold Frontier\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "class",
+                "variant",
+                "alternating",
+                "default"
+              ],
+              "separator": "\n      ",
+              "spread": true,
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      v-slot=\"{ colony, page }\"\n      class=\"mx-auto min-h-screen max-w-screen-2xl\"\n    >\n      <ColonyOverview :colony=\"colony\" :page=\"page\" />\n    </ColonyNavigation>\n  </div>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

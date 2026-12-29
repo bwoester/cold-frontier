@@ -1,0 +1,142 @@
+{
+  "components": {
+    "navigation-gamenavigation": {
+      "id": "navigation-gamenavigation",
+      "name": "NavigationStudy",
+      "path": "./src/components/protected/GameNavigation.stories.ts",
+      "stories": {
+        "navigation-gamenavigation--prototyp": {
+          "id": "navigation-gamenavigation--prototyp",
+          "name": "Prototyp",
+          "snippet": "<script lang=\"ts\" setup>\nimport GameNavigation from './GameNavigation.vue';\n</script>\n\n<template>\n  <GameNavigation />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport GameNavigation from './GameNavigation.vue';\n</script>\n\n<template>\n  <GameNavigation />\n</template>"
+          ]
+        },
+        "navigation-gamenavigation--im-spiel": {
+          "id": "navigation-gamenavigation--im-spiel",
+          "name": "Im Spiel",
+          "snippet": "<script lang=\"ts\" setup>\nimport GameNavigationV5 from './GameNavigationV5.vue';\n</script>\n\n<template>\n  <GameNavigationV5 />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport GameNavigationV5 from './GameNavigationV5.vue';\n</script>\n\n<template>\n  <GameNavigationV5 />\n</template>"
+          ]
+        },
+        "navigation-gamenavigation--liste": {
+          "id": "navigation-gamenavigation--liste",
+          "name": "Liste",
+          "snippet": "<script lang=\"ts\" setup>\nimport NavigationStudy from './NavigationStudy.vue';\n</script>\n\n<template>\n  <NavigationStudy :columns=\"1\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport NavigationStudy from './NavigationStudy.vue';\n</script>\n\n<template>\n  <NavigationStudy",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " :columns=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "columns"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "navigation-gamenavigation--kompakt": {
+          "id": "navigation-gamenavigation--kompakt",
+          "name": "Kompakt",
+          "snippet": "<script lang=\"ts\" setup>\nimport NavigationStudy from './NavigationStudy.vue';\n</script>\n\n<template>\n  <NavigationStudy :columns=\"2\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport NavigationStudy from './NavigationStudy.vue';\n</script>\n\n<template>\n  <NavigationStudy",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " :columns=\"2\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "columns"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "navigation-gamenavigation--ice-wars-modern": {
+          "id": "navigation-gamenavigation--ice-wars-modern",
+          "name": "IceWars Modern",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\n</script>\n\n<template>\n  <ColonyNavigation alternating variant=\"IceWars Modern\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\n</script>\n\n<template>\n  <ColonyNavigation",
+            {
+              "kind": "attr",
+              "arg": "alternating",
+              "text": " alternating",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"IceWars Modern\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "variant",
+                "alternating"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "navigation-gamenavigation--cold-frontier": {
+          "id": "navigation-gamenavigation--cold-frontier",
+          "name": "Cold Frontier",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\n</script>\n\n<template>\n  <ColonyNavigation :alternating=\"false\" variant=\"Cold Frontier\" />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyNavigation from './ColonyNavigation.vue';\n</script>\n\n<template>\n  <ColonyNavigation",
+            {
+              "kind": "attr",
+              "arg": "alternating",
+              "text": " :alternating=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"Cold Frontier\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "variant",
+                "alternating"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
