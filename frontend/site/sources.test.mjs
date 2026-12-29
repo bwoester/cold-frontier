@@ -5,6 +5,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -151,10 +152,30 @@ test('build and validate the checked-out merge tree', (t) => {
   write('doc/nested/search.md', '# Temporary article')
   run('build', [], local)
   assert.equal(fragments().length, original.length + 1)
-  rmSync(root + '/doc/nested/search.md')
+  function menu(path) {
+    const html = readFileSync(out + '/docs/' + path, 'utf8')
+    return new JSDOM(html).window.document.querySelector('.documents nav')
+  }
+  const temporary = (home) =>
+    [...home.querySelectorAll('a')]
+      .filter((a) => a.textContent === 'Temporary article')
+      .map((a) => a.getAttribute('href'))
+  assert.deepEqual(temporary(menu('index.html')), ['./nested/search.html'])
+  assert.doesNotMatch(menu('nested/A #%.html').textContent, /Temporary article/)
+  renameSync(root + '/doc/nested/search.md', root + '/doc/sources/moved.md')
   run('build', [], local)
+  assert.equal(fragments().length, original.length + 1)
+  assert(!readdirSync(out + '/docs/nested').includes('search.html'))
+  assert.deepEqual(temporary(menu('index.html')), ['./sources/moved.html'])
+  assert.equal(
+    menu('sources/moved.html').querySelector('[aria-current]').textContent,
+    'Temporary article',
+  )
+  rmSync(root + '/doc/sources/moved.md')
+  run('build', [], local)
+  assert.deepEqual(temporary(menu('index.html')), [])
   assert.deepEqual(fragments(), original)
-  run('check', [], local) // Storybook survived both rebuilds.
+  run('check', [], local) // Storybook survived the rebuilds.
 
   assert.deepEqual(readdirSync(out + '/docs').sort(), [
     'index.html',
