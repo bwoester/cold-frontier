@@ -190,6 +190,20 @@ sufficiency is open. Apply these distinctions to each family separately.
   policy. Control separately for [strikes](strikes.md), [loss of workers](water-shortage.md)
   and [full chemical stores](storage.md). Iron is reported unlimited.[^Q3468][^Q3333]
 
+### What if no power arrives?
+
+**[Owner’s working hypothesis](https://github.com/bwoester/cold-frontier/pull/298#discussion_r5086305987).** With an empty store and no incoming
+power, otherwise eligible extractors could deliver 50% of their
+normally supplied output under otherwise identical conditions.
+Compare each building with its own powered run at the same density,
+staffing and modifiers. Partial supply below demand remains open.
+The [startup example](../scenarios/cold-start.md#could-the-factories-power-a-mine-too) tests this alternative.
+
+**Evidence boundary.** Revision 10910 names only the two families
+above. Extending the hypothesis to other extractors, including ice,
+goes beyond that evidence. No Cold Frontier rule follows from this
+hypothesis.[^Q3468][^Q4149][^Q5131]
+
 ## Observations that would discriminate
 
 These are proposed comparisons. No matched before and after balances

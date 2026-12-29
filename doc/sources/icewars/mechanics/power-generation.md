@@ -73,7 +73,7 @@ before scaling the power bill. No part-staffed yield follows.[^Q4113][^Q3973][^Q
 the generation rows (Z15–23), grouped by technology.[^Q4113]
 
 - [Solarplatten](../buildings/solarplatten.md), [Kraftwerk (Solar)](../buildings/kraftwerk-solar.md) and [Kraftwerk (Solar) (orbital)](../buildings/kraftwerk-solar-orbital.md) offer paths without reported running costs.[^Q2786][^Q3967][^Q4020][^Q4113]
-- [Kraftwerk (Verbrennung)](../buildings/kraftwerk-verbrennung.md) and [Kraftwerk (Atom)](../buildings/kraftwerk-atom.md) trade chemicals and satisfaction for power. The latter also draws water.[^Q3999][^Q3974][^Q4113]
+- [Kraftwerk (Verbrennung)](../buildings/kraftwerk-verbrennung.md) and [Kraftwerk (Atom)](../buildings/kraftwerk-atom.md) consume chemicals and reduce satisfaction. The latter also draws water.[^Q3999][^Q3974][^Q4113]
 - Compare the joint outputs of [Kraftwerk (Brennstoffzellen)](../buildings/kraftwerk-brennstoffzellen.md) with [Kraftwerk (Fusionsreaktor)](../buildings/kraftwerk-fusionsreaktor.md).[^Q4006][^Q4113]
 - [Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md) and [Kraftwerk (Fernwärmekomplex)](../buildings/kraftwerk-fernwaermekomplex.md) depend on the water supply. The complex adds chemicals.[^Q4113]
 
@@ -82,8 +82,8 @@ the generation rows (Z15–23), grouped by technology.[^Q4113]
 Separate the price warning after panel ten from the orbital plant limit. [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes the latter, with no stated change to output per plant. The option appears in October 2005 and in revision 12916 in the [final round window](research-penalty.md#how-strong-is-the-dating).[^Q2786][^Q3477][^Q5252][^Q4113][^Q1045][^Q5179]
 
 One player prefers solar to unpopular combustion and nuclear plants.
-The *[Zufriedenheit](../resources/zufriedenheit.md)* table confirms the two penalties. Their effect
-during fuel loss is unknown. The extraction and conversion bonuses
+The *[Zufriedenheit](../resources/zufriedenheit.md)* table confirms both penalties. Their
+[timing and response to fuel loss](strikes.md#does-a-plant-change-the-level-or-the-hourly-trend) remain open. The extraction and conversion bonuses
 in *Genetik* and *Staatsform* could change fuel supply. No direct
 generator multiplier, throttle, staffing rule or own power draw
 appears in these rows.[^Q2941][^Q2790][^Q5179][^Q4126][^Q4113]
@@ -137,7 +137,7 @@ The [Instabiler Kern](../features/instabiler-kern.md) requirement distinguishes 
 [^Q3967]: [Q3967](../sources.csv) Z1
 [^Q4020]: [Q4020](../sources.csv) Z1
 [^Q3477]: [Q3477](../sources.csv) Z1
-[^Q2790]: [Q2790](../sources.csv) Z27-28
+[^Q2790]: [Q2790](../sources.csv) Z25-28, Z35
 [^Q2941]: [Q2941](../sources.csv) Z10-11, Z15, Z19
 [^Q1045]: [Q1045](../sources.csv) Z53-54
 [^Q5179]: [Q5179](../sources.csv) Z125-126, Z132-139

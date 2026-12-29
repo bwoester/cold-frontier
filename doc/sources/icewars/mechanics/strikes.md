@@ -128,6 +128,15 @@ sources:
   - id: Q3979
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4113
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5253
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q1408
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Zufriedenheit, Streik and Aufstände
 
@@ -208,6 +217,30 @@ inventory or damage record.[^Q4787]
   and waffle stands. Check limits separately from the value per
   building. Applicability to unique monuments is unresolved.[^Q4126][^Q5179]
 
+## Does a plant change the level or the hourly trend?
+
+**Two readings.** The production list puts the satisfaction penalties
+of the combustion and nuclear plants under hourly costs. The
+satisfaction table puts them beside energy under effects. Its hourly
+cost column contains fuel and, for the nuclear plant, water. The
+effects column can include a flow, so its heading alone cannot prove
+a one-time change. “Fixed” means modifiers do not change the penalty.
+The leisure list makes the same distinction between base effects and
+hourly expenses.[^Q4113][^Q2790][^Q4394]
+
+**What the display measures.** The [production overview](production-display.md#warnings-a-player-could-see)
+reports hourly change. A level of 100 can coexist with a trend of −2.
+[Tax advice](taxes.md#what-changes-at-worker-501) targets a stable level by bringing the
+hourly total to zero. A plant penalty could contribute to that trend,
+but none of these examples isolates a plant. The explicit hourly loss
+from [water shortage](water-shortage.md) concerns a different cause.[^Q3234][^Q4881][^Q5253][^Q1408][^Q1009]
+
+To distinguish a level change from a recurring trend, compare the
+level and hourly breakdown before activation and at successive updates
+below the cap. Hold taxes, population, water and other buildings fixed.
+Repeat after interrupting and restoring fuel. The timing and the
+effect of fuel loss remain unresolved.[^Q3114][^Q4881]
+
 ## What did the centre unlock?
 
 Adding the base entries for one Stadtzentrum and one Taverne gives +0.5 + 0.2 = **+0.7** before modifiers. Building the pair requires both Stadtzentren and Raumfahrt. The short entries confirm their roles. Only the tavern has an explicit hourly expense here.[^Q3292][^Q3411][^Q4292][^Q5134][^Q2911][^Q2790]
@@ -279,6 +312,8 @@ unless the source distinguishes thirst, mood and uprising.
 - [Katze und Maus Test](../research/katze-und-maus-test.md)
 - [Katzeundmausabwehrstockproduktionsfabrik](../buildings/katzeundmaus.md)
 - [Kleine wirre Blumenrabatte zum Quälen von Mitmenschen](../buildings/blumenrabatte.md)
+- [Kraftwerk (Atom)](../buildings/kraftwerk-atom.md)
+- [Kraftwerk (Verbrennung)](../buildings/kraftwerk-verbrennung.md)
 - [Löffel, überall Löffel](../research/loeffel-ueberall-loeffel.md)
 - [Nebelmaschine](../buildings/nebelmaschine.md)
 - [Park](../buildings/park.md)
@@ -291,6 +326,7 @@ unless the source distinguishes thirst, mood and uprising.
 - [Stadtzentren](../research/stadtzentren.md)
 - [Stadtzentrum](../buildings/stadtzentrum.md)
 - [Steuern, Credits and unemployment support](taxes.md)
+- [Stromerzeugung and the limits of each Kraftwerk](power-generation.md)
 - [Taverne (zum volltrunkenen Raumfahrer)](../buildings/taverne.md)
 - [Teenie Disko](../buildings/teenie-disko.md)
 - [Waffelstand](../buildings/waffelstand.md)
@@ -343,3 +379,6 @@ unless the source distinguishes thirst, mood and uprising.
 [^Q3894]: [Q3894](../sources.csv) Z1
 [^Q4299]: [Q4299](../sources.csv) Z1
 [^Q3979]: [Q3979](../sources.csv) Z1
+[^Q4113]: [Q4113](../sources.csv) Z2, Z18-19
+[^Q5253]: [Q5253](../sources.csv) Z1-7
+[^Q1408]: [Q1408](../sources.csv) Z8

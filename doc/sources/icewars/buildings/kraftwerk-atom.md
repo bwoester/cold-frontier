@@ -14,12 +14,20 @@ sources:
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q2790
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Kraftwerk (Atom)
 
 **Construction** · 12 h.[^Q2508][^Q3882][^Q4113]
 
-Requires [Atomkraft](../research/atomkraft.md). The hourly row gives 400 [Energie](../resources/energie.md) for 20 [Chemie](../resources/chemische-elemente.md), 5 [Wasser](../resources/wasser.md) and 0.2 [Zufriedenheit](../resources/zufriedenheit.md).[^Q3974][^Q4113]
+Requires [Atomkraft](../research/atomkraft.md). At the listed rate, 20 [Chemie](../resources/chemische-elemente.md)/h and
+5 [Wasser](../resources/wasser.md)/h supply 400 [Energie](../resources/energie.md)/h.[^Q3974][^Q4113]
+
+The production list places −0.2 [Zufriedenheit](../resources/zufriedenheit.md) under hourly costs.
+The satisfaction table places it under effects. The [timing](../mechanics/strikes.md#does-a-plant-change-the-level-or-the-hourly-trend)
+and the effect of losing an input remain open.[^Q4113][^Q2790]
 
 **Context** · [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 
@@ -41,3 +49,4 @@ Requires [Atomkraft](../research/atomkraft.md). The hourly row gives 400 [Energi
 [^Q4113]: [Q4113](../sources.csv) Z2, Z19, Z34-35
 [^Q2508]: [Q2508](../sources.csv) Z2, Z16, Z27-28
 [^Q3882]: [Q3882](../sources.csv) Z2, Z19, Z34-35
+[^Q2790]: [Q2790](../sources.csv) Z25-28, Z35
