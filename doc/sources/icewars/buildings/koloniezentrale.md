@@ -59,6 +59,7 @@ Also *Kolozentrale*. The founding and ship accounts give this local installation
 - [Kolonisationszentrum](kolonisationszentrum.md)
 - [Lager and the last free slot](../mechanics/storage.md)
 - [Natürliche Quelle](../features/natuerliche-quelle.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 - [Ureinwohner](../features/ureinwohner.md)
 - [Wassermangel from the store to the workforce](../mechanics/water-shortage.md)

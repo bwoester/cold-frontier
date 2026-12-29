@@ -67,6 +67,7 @@ it would also leave the question of prior ownership open.
 
 - [Area 42 (unterirdischer Forschungskomplex)](../buildings/area-42-unterirdischer-forschungskomplex.md)
 - [Building prerequisites, unlocks and limits](building-unlocks.md)
+- [Energiemangel and other supply failures](shortages.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
 - [Geheimes Vulkanlabor](../buildings/geheimes-vulkanlabor.md)
 - [Große Eisenmine](../buildings/grosse-eisenmine.md)

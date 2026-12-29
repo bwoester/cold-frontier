@@ -200,6 +200,21 @@ sources:
   - id: Q4394
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics]
+  - id: Q3379
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2894
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3973
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3977
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3997
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -373,6 +388,53 @@ For that, hold mine type and modifiers fixed and compare both scans
 and actual yield with room in storage. The sources leave the changeover
 date and any treatment of existing colonies open.[^Q0438][^Q4113][^Q5191]
 
+## Which producers could replace each other?
+
+**Match output first.** Across the eight surviving table states the
+two iron mines and three chemical producers keep their hourly entries.
+The iron complex appears only in the later list. The three chemical
+names are plain text in 8586, 8869 and 8934, red links in 9425 and
+linked articles in 11338. A missing page does not date a building.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882][^Q4026][^Q4113][^Q5141]
+
+Take revision 11652 at 100% density without genetic or government
+modifiers. Add listed hours as serial construction time with no
+queue penalties. Combine the table with the articles' headcounts
+as a comparison across edits. A common playable round is unproven.[^Q4113][^Q2894][^Q2511][^Q3973][^Q3977][^Q3997]
+
+- **80 iron/h.** Four [small mines](../buildings/kleine-eisenmine.md) use 4 energy/h, 40 workers
+  and 12 build hours. One [large mine](../buildings/grosse-eisenmine.md) draws one more energy/h
+  but needs 35 fewer workers and saves four build hours. It requires Robotik.
+  Check the [steelworks gate](../mechanics/steelworks.md) separately.[^Q2894][^Q2511][^Q4113]
+- **200 iron/h.** Ten small mines, one large plus six small, or
+  two large plus two small match the [iron complex](../buildings/kleiner-eisenminenkomplex.md).
+  In that order the totals are 10, 11 or 12 energy/h, 100, 65 or 30
+  workers and 30, 26 or 22 build hours. The complex has separate
+  research and building gates. Its missing bills prevent a cost
+  ranking.[^Q2894][^Q2511][^Q4113]
+- **80 chemicals/h.** Four [small factories](../buildings/kleine-chemiefabrik.md) use 20 energy/h,
+  40 workers and 12 build hours. One [large factory](../buildings/grosse-chemiefabrik.md) draws five
+  more energy/h but needs 35 fewer workers and saves four hours. The two rows
+  name different research.[^Q3973][^Q3977][^Q4113]
+- **160 chemicals/h.** Eight small factories, one large plus four
+  small, or two large match the [chemical complex](../buildings/kleiner-chemischer-fabrikkomplex.md).
+  The corresponding totals are 40, 45 or 50 energy/h, 80, 45 or 10
+  workers and 24, 20 or 16 build hours. Only the last combination
+  also matches its energy. It employs 15 fewer people, takes six
+  hours longer in this list and has a different research gate.[^Q3973][^Q3977][^Q3997][^Q4113]
+
+**Limits.** None of these six rows states a site or count limit.
+The employee figures leave one-time population charges open. Neither
+the factory jokes about health nor the continuous work descriptions
+establish a further running charge. Material prices remain unknown
+for both complexes and both factories. The hourly columns alone leave
+idle expenses and [shortage debits](../mechanics/shortages.md#which-output-was-halved) open.[^Q4113][^Q3973][^Q3977][^Q3997][^Q3995]
+
+Keep the [founding centre](../buildings/koloniezentrale.md) and [one-use supplies](../resources/hilfsgueter.md)
+out of the mine count. Neither an initial iron income nor a delivery
+identifies a mine. A [local booster](../buildings/roboterminenkomplex.md) changes the comparison
+again. Ordinary iron and chemical concentrations reportedly stay
+constant under extraction, unlike [ice](../mechanics/ice-extraction.md).[^Q3333][^Q5191][^Q3290][^Q3379]
+
 ## Was the Kleiner Eisenminenkomplex a separate building?
 
 **Yes in the wiki catalogue.** The Kleiner Eisenminenkomplex article and the changing production tables leave its introduction date open.
@@ -506,7 +568,7 @@ for research or shipyard worlds. Neither requires that use.
 <!-- /icewars:links -->
 
 [^Q3882]: [Q3882](../sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
-[^Q4026]: [Q4026](../sources.csv) Z2-6, Z9-17, Z25-37, L89
+[^Q4026]: [Q4026](../sources.csv) Z2-8, Z9-17, Z25-37, L89
 [^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
 [^Q5141]: [Q5141](../sources.csv) Z2-14, Z15-23, Z25-36
 [^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28
@@ -571,3 +633,8 @@ for research or shipyard worlds. Neither requires that use.
 [^Q4196]: [Q4196](../sources.csv) Z37, Z117, Z130, L117, L197, L210
 [^Q2790]: [Q2790](../sources.csv) Z10, Z20, Z35
 [^Q4394]: [Q4394](../sources.csv) Z1, Z9, Z12
+[^Q3379]: [Q3379](../sources.csv) Z1-11
+[^Q2894]: [Q2894](../sources.csv) Z9-17
+[^Q3973]: [Q3973](../sources.csv) Z1
+[^Q3977]: [Q3977](../sources.csv) Z1
+[^Q3997]: [Q3997](../sources.csv) Z1

@@ -204,6 +204,7 @@ or delay until recovery.[^Q3114][^Q3163][^Q3520][^Q4122][^Q4886][^Q5197]
 - [Umwandlung from input to output](conversion.md)
 - [Wassermangel from the store to the workforce](water-shortage.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
+- [Zufriedenheit, Streik and Aufstände](strikes.md)
 
 <!-- /icewars:links -->
 

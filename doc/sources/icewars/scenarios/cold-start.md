@@ -17,6 +17,9 @@ sources:
   - id: Q4008
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3477
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Starting a colony without power or fuel
 
@@ -34,10 +37,10 @@ They give no ordering within the hour.[^Q4113]
 
 - **Power → chemicals → power.** Three small chemical factories draw 15 [Energie](../resources/energie.md)
   and make 60 [Chemie](../resources/chemische-elemente.md). One [combustion plant](../buildings/kraftwerk-verbrennung.md) uses all 60, yielding 200
-  Energie. That leaves **185 Energie** before other uses, with the
-  [satisfaction cost](../mechanics/power-generation.md#which-inputs-can-change-another-production-line). Starting with neither resource, this loop
-  needs some way to make the first input. Whether half production in
-  a [power shortage](../mechanics/shortages.md) can supply it is unknown.[^Q4113][^Q3999]
+  Energie. That leaves **185 Energie** before other uses. The
+  [satisfaction penalty](../buildings/kraftwerk-verbrennung.md) has uncertain timing.
+  The [startup comparison](#could-the-factories-power-a-mine-too) tests whether the
+  first fuel payment could come from unpowered production.[^Q4113][^Q3999]
 - **Power → water → power.** Five [Wasserwerke](../buildings/wasserwerk.md) take 400 [Eis](../resources/eis.md) and either
   200 or 400 Energie to make the 200 [Wasser](../resources/wasser.md) used by one
   [Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md). Its 20,000 Energie leaves **19,800 or 19,600**
@@ -67,6 +70,62 @@ At 5% they supply 70. Even with ample energy those flows support
 only 105 or 35 water/h at the same input ratio without stored or
 imported ice. Whether the plants can run at either reduced rate
 remains open.[^Q4008][^Q4113]
+
+## Could the factories power a mine too?
+
+**Running.** Add one [small iron mine](../buildings/kleine-eisenmine.md) to the three
+[small factories](../buildings/kleine-chemiefabrik.md) and the combustion plant above.
+The plant consumes all 60 chemicals/h. The [satisfaction penalty](../buildings/kraftwerk-verbrennung.md)
+has uncertain timing and is excluded from the hourly balance.
+The mine adds 20 iron/h. The energy surplus falls to **184 per hour**
+(200 − 15 − 1). The inverse check is 60 ÷ 20 = 3 factories per plant.
+This assumes simultaneous full operation, available inputs and room
+for the surplus. Filling a store could break that assumption.[^Q4113][^Q3999]
+
+**Starting.** Try a hypothetical quarter-hour with inputs prepaid and
+products available only at the end. Include the mine whenever the
+factories run. Ignore construction, other loads and mood feedback.[^Q4113]
+
+- With both stores empty, neither side can pay first under this
+  convention. A positive running balance cannot establish a cold start.
+- Spend 4 energy on the producers alone. They deliver 15 chemicals and
+  5 iron. The next interval can run the plant alone for 50 energy.
+  Starting with 15 chemicals instead reverses the order. The pair of
+  intervals nets 46 energy over **half an hour**. Simultaneous operation
+  needs both opening inputs under this convention and nets 46 in
+  **one quarter-hour**. Neither seed is a historical minimum.
+- One operating [solar panel](../buildings/solarplatten.md) supplies 5 energy in a quarter-hour.
+  Its first payment can fund all four producers in the next interval,
+  leaving one energy before the next solar credit.[^Q4113][^Q3477]
+
+**Alternative under the [owner’s zero-supply hypothesis](../mechanics/shortages.md#what-if-no-power-arrives).** Keep both
+stores empty at the start. Allow the staffed producers to deliver
+without prepaying energy while no power arrives. Keep the plant’s
+fuel prepayment and end-of-interval credits. At half their normally
+supplied rate the factories deliver 3 × 20 × 0.5 = 30 chemicals/h,
+or 7.5 per quarter-hour. With fractional carry, room for 15 and no
+other withdrawals, the first 15 chemicals are available at minute 30.
+A plant able to start on fuel alone could then run from minute 30
+to 45 and credit 50 energy at minute 45. Under the same hypothesis
+the mine gives 10 iron/h while unpowered. Its output cannot fuel
+the plant.[^Q4113]
+
+**Restart conditions.** That credit could fund the next 4 energy
+for factories and mine if usable and unclaimed. The first plant
+interval uses the entire seed. A second needs another 15 chemicals.
+Neither simultaneous restart nor automatic recovery follows. Check
+start permissions, staff, available storage, competing loads and any
+deferred bill. The wiki leaves the work and
+energy charges during the hypothesized mode open.[^Q4113][^Q3999]
+
+**Stress test.** If the factories delivered half the listed yield
+at unchanged work, their combined 30 chemicals/h would leave a
+30/h fuel gap. With 15 chemicals saved and continuous settlement
+that buffer lasts half an hour at full plant load. After that, a
+proportional plant could supply 100 energy/h. A plant requiring a
+funded batch might wait instead. Compare the first debit and credit
+with and without the mine. The [shortage account](../mechanics/shortages.md#which-output-was-halved)
+does not tell us whether either side works without its input.[^Q4113]
 
 **Open test.** Compare an empty colony with one receiving a small
 delivery, then steady imports. An operating solar plant could supply
@@ -98,3 +157,4 @@ for a blocked co-product follows from these balances.
 [^Q4022]: [Q4022](../sources.csv) Z1
 [^Q4007]: [Q4007](../sources.csv) Z1
 [^Q4008]: [Q4008](../sources.csv) Z1
+[^Q3477]: [Q3477](../sources.csv) Z1
