@@ -1,0 +1,114 @@
+{
+  "components": {
+    "kolonie-frosthafen": {
+      "id": "kolonie-frosthafen",
+      "name": "ColonyOverview",
+      "path": "./src/components/protected/ColonyOverview.stories.ts",
+      "stories": {
+        "kolonie-frosthafen--normalbetrieb": {
+          "id": "kolonie-frosthafen--normalbetrieb",
+          "name": "Normalbetrieb",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyOverview from './ColonyOverview.vue';\nimport ProtectedLayout from './ProtectedLayout.vue';\n</script>\n\n<template>\n  <ProtectedLayout v-slot=\"{ colony }\">\n    <ColonyOverview\n      :underAttack=\"false\"\n      :waterShortage=\"false\"\n      :colony=\"colony\"\n    />\n  </ProtectedLayout>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyOverview from './ColonyOverview.vue';\nimport ProtectedLayout from './ProtectedLayout.vue';\n</script>\n\n<template>\n  <ProtectedLayout v-slot=\"{ colony }\">\n    <ColonyOverview",
+            {
+              "kind": "attr",
+              "arg": "underAttack",
+              "text": "\n      :underAttack=\"false\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n      :waterShortage=\"false\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "colony",
+                "waterShortage",
+                "underAttack"
+              ],
+              "separator": "\n      ",
+              "spread": true,
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      :colony=\"colony\"\n    />\n  </ProtectedLayout>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `colony: colonies[0]` could not be resolved statically."
+        },
+        "kolonie-frosthafen--wasserknappheit": {
+          "id": "kolonie-frosthafen--wasserknappheit",
+          "name": "Wasserknappheit",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyOverview from './ColonyOverview.vue';\nimport ProtectedLayout from './ProtectedLayout.vue';\n</script>\n\n<template>\n  <ProtectedLayout v-slot=\"{ colony }\">\n    <ColonyOverview :underAttack=\"false\" waterShortage :colony=\"colony\" />\n  </ProtectedLayout>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyOverview from './ColonyOverview.vue';\nimport ProtectedLayout from './ProtectedLayout.vue';\n</script>\n\n<template>\n  <ProtectedLayout v-slot=\"{ colony }\">\n    <ColonyOverview",
+            {
+              "kind": "attr",
+              "arg": "underAttack",
+              "text": " :underAttack=\"false\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": " waterShortage",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "colony",
+                "waterShortage",
+                "underAttack"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " :colony=\"colony\" />\n  </ProtectedLayout>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `colony: colonies[0]` could not be resolved statically."
+        },
+        "kolonie-frosthafen--angriffsalarm": {
+          "id": "kolonie-frosthafen--angriffsalarm",
+          "name": "Angriffsalarm",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColonyOverview from './ColonyOverview.vue';\nimport ProtectedLayout from './ProtectedLayout.vue';\n</script>\n\n<template>\n  <ProtectedLayout v-slot=\"{ colony }\">\n    <ColonyOverview underAttack waterShortage :colony=\"colony\" />\n  </ProtectedLayout>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColonyOverview from './ColonyOverview.vue';\nimport ProtectedLayout from './ProtectedLayout.vue';\n</script>\n\n<template>\n  <ProtectedLayout v-slot=\"{ colony }\">\n    <ColonyOverview",
+            {
+              "kind": "attr",
+              "arg": "underAttack",
+              "text": " underAttack",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": " waterShortage",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "colony",
+                "waterShortage",
+                "underAttack"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " :colony=\"colony\" />\n  </ProtectedLayout>\n</template>"
+          ],
+          "warning": "Incomplete snippet: `colony: colonies[0]` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

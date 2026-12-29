@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sondieren and the limits of sight · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #303 · 2f54b8a03f0c</div>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/mechanics/scouting.md" href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/mechanics/scouting.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/mechanics/index.html">Mechanics</a></summary><div><a href="../../../sources/icewars/mechanics/scouting.html" aria-current="page">Sondieren and the limits of sight</a></div></details></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#could-the-new-world-reveal-the-next-one">Could the new world reveal the next one?</a>
+<a class="h2" href="#which-report">Which report?</a>
+<a class="h2" href="#testing-the-defence-arithmetic">Testing the defence arithmetic</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Sondieren and the limits of sight"><h1 id="sondieren-and-the-limits-of-sight">Sondieren and the limits of sight</h1>
+<p>First find the system. Then choose a scan. The <em>Universum</em> view
+shows the local system, planet count, types and owners, with adjacent
+systems limited by sight. Early accounts give five systems each way.
+Later ones say little initial sight and point to research and buildings
+for extended reach, even across galaxies. Compare <a href="site-changes.html">travel restrictions</a>
+and <a href="../analyses/planet-survey.html">what a geoscan reveals</a>. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0068 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0186 Z1-5</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0669 Z3-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1012 Z3-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1215 Z3-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3370 Z3-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3755 Z3-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4423 Z3-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4885 Z3-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5196 Z3-12</a></p>
+<h2 id="could-the-new-world-reveal-the-next-one">Could the new world reveal the next one?</h2>
+<p><em>Sichtweite</em> gives every planet its own two-sided Sol range of 5,
++10 for <em><a href="../buildings/kontrollzentrum-mit-startrampe.html">Kontrollzentrum mit Startrampe</a></em> and +4 per <em><a href="../buildings/sternwarte.html">Sternwarte</a></em>.
+Stronger observatories need research. <em><a href="../buildings/galaxiescanner.html">Galaxiescanner</a></em> and <em><a href="../buildings/flottenscanner.html">Flottenscanner</a></em>
+do other work. Excess at a galaxy edge is lost. Building near a frontier
+can extend sight more than adding a building inside an existing span. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2381 Z20-36</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3753 Z20-36</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4252 Z20-36</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5056 Z20-36</a></p>
+<p><strong>Check the examples.</strong> At system 100 the centre and two observatories
+give 5 + 10 + 8 = 23, covering 77–123. A second radius of 9 at 90
+adds nothing. At 72 it reaches 63–81 and extends the combined interval
+to 63–123. The text describes the outer extremes, but neither example
+tests a gap between disjoint intervals. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5056 Z20-36</a></p>
+<p>At system 20 a radius of 24 covers 1–44 after clipping. A fresh world
+at 40 reaches 45 even with just 5. The guide then gives it <strong>20</strong>
+with the launch centre, reaching 60. The listed additions give
+<strong>15</strong>, reaching 55. Four more observatories at the old location
+do reach 60 (44 + 4 × 4). An unmentioned bonus or an arithmetic slip
+could explain the new world's extra five. The example alone cannot
+establish an automatic launch centre or a larger founding bonus.
+The building's own summary confirms access to orbital construction
+without quantifying sight. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2381 Z20-36</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5056 Z20-36</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4279 Z23-24</a></p>
+<p>For warning in hours, see <a href="fleet-warning.html">Flottenscanner and cloaking</a>.
+For what a ship scan might miss, see <a href="stationing.html">parked cargo</a>.</p>
+<h2 id="which-report">Which report?</h2>
+<p><em>Sondieren</em> lists <em>Geologische Analyse</em>, <em>Spionage Gebäude &amp; Ress</em>
+and <em>Spionage Schiffe, Türme &amp; Ress</em>. The player sees a percentage
+before dispatch. Scanning takes five minutes plus flight. Older
+accounts warn the displayed chance ignores probe defence. The August
+2013 edit describes total failure by message, incomplete fields marked
+with question marks, and further processing as XML. The available
+modes need not all apply to every vessel. A ship scan can end
+<a href="colonisation.html#protection-can-end-before-settlement">Noobschutz</a>. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1325 Z1-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2726 Z1-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3338 Z1-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4344 Z1-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5020 Z9-36, L119-121</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3868 Z24-31</a></p>
+<p>The <strong>safe counts</strong> on the linked pages are the undefended minima reported in that edit.
+The other figures come from the individual later small-yard sheets.
+The consumption figures are given as, <a href="../resources/chemische-elemente.html">Chemie</a> / <a href="../resources/energie.html">Energie</a>.
+A dash preserves the source notation. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5020 Z9-36, L119-121</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4985 Z2-21</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4945 Z2-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4414 Z2-33</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5106 Z2-20, L78</a></p>
+<p>Compare the safe counts and the ship cards · <a href="../ships/scout.html">Scout</a> · <a href="../ships/sonde-x11.html">Sonde X11</a> · <a href="../ships/terminus-sonde.html">Terminus Sonde</a> · <a href="../ships/sonde-x13.html">Sonde X13</a>.</p>
+<p>A scout on an empty world and expendable probes sent to an inhabited one answer different questions. X13’s comparison with X11 illustrates the risks of mixing speed scales.</p>
+<h2 id="testing-the-defence-arithmetic">Testing the defence arithmetic</h2>
+<p><em>Sondenverteidigung</em> is built in orbital positions but reportedly
+survives destruction of those positions. The text gives 100% accuracy
+and the following destroyed quantities per weapon. It recommends
+20–50 Gatlings against casual espionage. At 5 chemical elements per
+hour each, 100 cost <strong>500 per hour</strong>. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4422 Z1-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4467 Z1-16</a></p>
+<table>
+<thead>
+<tr>
+<th>Weapon</th>
+<th>X11</th>
+<th>Terminus</th>
+<th>X13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../defences/sd01.html">SD01 Gatling</a></td>
+<td>1</td>
+<td>0.83</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><a href="../defences/sd02.html">SD02 Pulslaser</a></td>
+<td>2.5</td>
+<td>2.08</td>
+<td>1.25</td>
+</tr>
+</tbody>
+</table>
+<p>Let D = SD01 count + 2.5 × SD02 count. The later guide gives
+ceil(D / 1.2 + 10) for Terminus, ceil(D / 2 + 8) for X13 and simply
+<strong>D</strong> for X11. For 20 Gatlings this yields 27, 18 and 20. The older
+example instead adds 20 to the minimum. With 20 undefended X11 that
+would mean <strong>40</strong>. Under the loss table, sending 20 could lose all
+20. Interpreting D as extra X11 would reconcile the accounts, but the
+written row omits both the base and a rounding instruction. One SD02
+alone would give 2.5 X11. Rounding fractional losses, aggregating
+mixed fleets and timing against changing defences remain open. <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1325 Z1-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5020 Z9-36, L119-121</a> <a href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4422 Z1-16</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Mechanics</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="player-settings.html">Allgemeines Profil and what other players could see</a></li>
+<li><a href="fleet-warning.html">Flottenscanner, Tarnen and the first warning</a></li>
+<li><a href="site-changes.html">Galaxy access and the hazards of travel</a></li>
+<li><a href="colonisation.html">Kolonisation from dispatch to resettlement</a></li>
+<li><a href="message-folders.html">Ordnermanagement and message retention</a></li>
+<li><a href="raids.html">Raids and the empty return</a></li>
+<li><a href="../analyses/planet-survey.html">Reading a planet before committing a ship</a></li>
+<li><a href="../ships/scout.html">Scout</a></li>
+<li><a href="../defences/sd01.html">SD01 Gatling</a></li>
+<li><a href="../defences/sd02.html">SD02 Pulslaser</a></li>
+<li><a href="../ships/sonde-x11.html">Sonde X11</a></li>
+<li><a href="../ships/sonde-x13.html">Sonde X13</a></li>
+<li><a href="../ships/terminus-sonde.html">Terminus Sonde</a></li>
+<li><a href="defence.html">Verteidigungsstellungen and the limits of the Simulator</a></li>
+<li><a href="../history/wiki-navigation.html">What can Hauptseite tell us about play?</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

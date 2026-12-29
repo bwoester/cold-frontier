@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 0004 — Aggregated state and immutable boundary contracts · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../site.css">
+
+
+<script defer src="../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #303 · 2f54b8a03f0c</div>
+<header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/adr/0004-aggregated-state.md" href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/architecture/adr/0004-aggregated-state.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary><a href="../../architecture/index.html">Architecture</a></summary><div><details open><summary><a href="../../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../../architecture/adr/0004-aggregated-state.html" aria-current="page">ADR 0004 — Aggregated state and immutable boundary contracts</a></div></details></div></details></nav></details>
+
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:ADR 0004 — Aggregated state and immutable boundary contracts"><h1 id="adr-0004--aggregated-state-and-immutable-boundary-contracts">ADR 0004 — Aggregated state and immutable boundary contracts</h1>
+<p>Status: Accepted</p>
+<p>Context: colonies may contain thousands of interchangeable buildings; pooled processing and upkeep do not require per-unit identities. Recovery deadlines and other distinct states still matter. Boundary records support reproducibility and later serialization.</p>
+<p>Alternatives: individual entities provide fine-grained identity at cost of state and processing; simple independent counters can lose relevant correlations; grouped counts preserve distinctions only where required. Fully immutable internal computation can add allocations; encapsulated mutable work state can reduce them.</p>
+<p>Decision: aggregate interchangeable units by type and relevant state, introduce individual identity only for domain need. Deeply immutable boundary data, records preferred; mutable internal work allowed. Separate immutable shared definitions from state; initial Java catalog, no live changes or migration infrastructure. See <a href="../economy-core.html#4-data-and-definitions">guidelines</a>.</p>
+<p>Consequences: preserve relevant timing and state correlations, monitor group growth, avoid premature per-unit models. No commitment to future damage/fleet mechanics or external format. No technical backward compatibility requirement during current development.</p>
+<p>Revisit for concrete mechanics, measured allocation costs or operated-product requirements. <a href="https://github.com/bwoester/cold-frontier/issues/105#issuecomment-7457385219">Owner agreement</a>.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

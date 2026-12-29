@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gherkin feature convention · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="./../site.css">
+
+
+<script defer src="./pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #303 · 2f54b8a03f0c</div>
+<header><nav><a href="./../">← Cold Frontier</a><a href="./">Docs</a>
+<a href="./../storybook/">Storybook</a><a data-source="doc/gherkin-conventions.md" href="https://github.com/bwoester/cold-frontier/blob/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/gherkin-conventions.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="./index.html#docs:tree">All documents</a><a href="./gherkin-conventions.html" aria-current="page">Gherkin feature convention</a></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#explicit-comparable-acceptance-cases">Explicit, comparable acceptance cases</a>
+<a class="h2" href="#engine-bindings-and-observations">Engine bindings and observations</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('./', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Gherkin feature convention"><h1 id="gherkin-feature-convention">Gherkin feature convention</h1>
+<p>Write feature files in English. Directly below each <code>Feature:</code> heading, add these lines to the feature description:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Scope:</code></td>
+<td><strong>Game behavior</strong>, <strong>Technical design decision</strong>, or <strong>Implementation detail</strong>. Name the affected module or component for technical features.</td>
+</tr>
+<tr>
+<td><code>Purpose:</code></td>
+<td>Whether the feature specifies expected behavior, verifies behavior, or does both. For a specification still under discussion, state that it is proposed.</td>
+</tr>
+<tr>
+<td><code>Rationale:</code></td>
+<td>Briefly explain why the expectation belongs to that scope. Reference the relevant rule or decision when it is documented.</td>
+</tr>
+</tbody>
+</table>
+<p>Game behavior features belong in <a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/game-design/scenarios" data-source="doc/game-design/scenarios">game-design/scenarios</a>. They describe expectations that apply across engine implementations. Module-specific features belong with the module's tests. Use a characterization feature to verify observed behavior that has no agreed game rule or technical guarantee behind it.</p>
+<p>If the same situation matters at both levels, use separate features for the game rule and the implementation-specific expectation. An executable feature can both specify and verify behavior within its scope.</p>
+<h2 id="explicit-comparable-acceptance-cases">Explicit, comparable acceptance cases</h2>
+<p>For game behavior scenarios, make all outcome-relevant initial values, actions,
+effective game times, update checkpoints and expected results visible in the
+feature, its Background or its Examples tables. Each Examples row starts from a
+fresh scenario state. A sequence of checkpoints advances the same scenario state
+successively to the listed absolute game times; it does not restart at each point.</p>
+<p>Step definitions translate those instructions into engine operations and assertions.
+They must not silently choose additional cases, random inputs, balancing values,
+business rules or comparison tolerances, or implement missing simulation behavior.
+A test fixture may prepare the explicitly stated state without exercising unrelated
+mechanics, for example a construction whose costs have already been paid.</p>
+<p>Express properties such as independence from update partitioning through explicit
+Scenario Outline examples for now. These are finite examples of a property, not
+exhaustive proofs or generative property tests. Every engine runs the same cases
+against the same stated expectations. No custom test framework or cross-language
+test protocol is required.</p>
+<p>Fractional progress is a semantic assertion, not a required storage field or number
+format. Fixed rates and times in examples are test parameters, not universal game
+rules. A declared constant rate deliberately isolates production behavior from
+other modifiers.</p>
+<p>Feature files without engine step bindings remain specifications, not evidence of
+passing automated acceptance tests. The existing engine's characterization tests
+do not establish compliance with these game behavior scenarios.</p>
+<h2 id="engine-bindings-and-observations">Engine bindings and observations</h2>
+<p>Keep game behavior steps independent of engine classes through a small test-side
+interface and an adapter for each implementation. Define only the operations needed
+by the scenarios being bound. This is ordinary test code, not a custom framework
+or a cross-language protocol.</p>
+<p>The acceptance suites use these source directories.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/doc/game-design/scenarios" data-source="doc/game-design/scenarios"><code>doc/game-design/scenarios</code></a></td>
+<td>Game rules and expected outcomes shared across engines</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/acceptance-support" data-source="acceptance-support"><code>acceptance-support/src</code></a></td>
+<td>Engine-independent extraction steps and test contract compiled into both suites.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/economy-core/src/acceptanceTest" data-source="economy-core/src/acceptanceTest"><code>economy-core/src/acceptanceTest</code></a></td>
+<td>Core-specific steps and adapters for the public colony simulation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/lib/src/acceptanceTest" data-source="lib/src/acceptanceTest"><code>lib/src/acceptanceTest</code></a></td>
+<td>Cucumber steps and the test interface. The <code>acceptance/prototype</code> package translates the contract for the game-time engine. A service provider file binds the adapter to the suite.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/lib/src/test" data-source="lib/src/test"><code>lib/src/test</code></a></td>
+<td>Tests of individual components and prototype behavior</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/2f54b8a03f0ce791c0ec618cae3d46645d53dec5/lib/src/prototypeTestSupport" data-source="lib/src/prototypeTestSupport"><code>lib/src/prototypeTestSupport</code></a></td>
+<td>In-memory game-time fixtures shared by the acceptance adapters and unit tests</td>
+</tr>
+</tbody>
+</table>
+<p>Adapters translate fixture data, actions and observations. They must not implement
+missing production rules, fabricate audit events, suppress duplicates or silently
+round times. Time conversions must follow the engine's explicit game-time semantics.
+Fixture setup may provide pre-start stocks; automatic recipe withdrawal belongs to
+engine initialization.</p>
+<p>Assertions read actual engine state or history. Audit assertions inspect emitted
+domain events, not storage writes or events inferred from final balances. Compare
+the fields and effective times stated in the feature, preserving the distinction
+between events from the latest operation and the full scenario history. Collect
+results after the engine operation completes.</p>
+<p>The legacy game behavior suite discovers all features in <code>doc/game-design/scenarios</code>. Both suites execute <code>@shared-extraction</code> cases. The core suite additionally selects <code>@economy-core</code> cases, which the legacy suite excludes.
+When a case is deliberately deferred, mark it with <code>@pending</code> and at least one
+tracking tag such as <code>@issue-18</code>. Feature tags apply to all their scenarios.
+Use a scenario or Examples tag when only part of a feature is deferred. Remove
+the pending and tracking tags when the case is ready to run.</p>
+<p>The CI summary lists deferred cases separately, including each outline example.
+Missing issue tags on deferred cases and missing step bindings on enabled cases
+fail CI.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
