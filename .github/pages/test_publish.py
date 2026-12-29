@@ -94,6 +94,23 @@ class Publication(unittest.TestCase):
                     'pr/293': first['head']['sha'] if result == 'success' else 'previous',
                 })
 
+    def test_plan_reuses_stored_revisions_after_runs_expire(self):
+        # Only #456 is open. The stored #293 must survive full-site redeployment.
+        stored = {'revision.json': dict(sha='c' * 40, build=5),
+                  'pr/293/revision.json': dict(sha='a' * 40),
+                  'pr/456/revision.json': dict(sha='b' * 40)}
+        self.files.return_value = {path: 100 for path in stored}
+        self.api.return_value = dict(workflow_runs=[])
+        pulls = json.dumps(pull('b' * 40, 456)).encode()
+        with (
+            patch.object(subprocess, 'check_output', return_value=pulls),
+            patch.object(p, 'revision', side_effect=lambda files, path: stored[path]),
+        ):
+            p.plan()
+        self.assertEqual(Path('results').read_text().splitlines(), ['previews=[]', 'writes=[]'])
+        self.api.assert_called_once()
+        self.assertIn('branch=main', self.api.call_args.args[0])
+
     def test_older_main_cannot_win_on_retry(self):
         with patch.object(p, 'revision', return_value=dict(build=5)):
             self.assertFalse(p.prepare(dict(number=0, sha='c'*40, build=4)))
@@ -170,9 +187,24 @@ class Branch(unittest.TestCase):
                 path = Path('pr/293/revision.json')
                 path.parent.mkdir(parents=True)
                 path.write_text('{"sha":"abc"}')
+                Path('revision.json').write_text('{"sha":"def","build":5}')
+                site(None, Path('.'))
+                site(None, path.parent)
                 git('add', '.')
                 git('commit', '-qm', 'sample')
                 git('push', '-q', 'origin', 'gh-pages')
+                # An expired hand-off fails the writer. A fresh runner can still
+                # bundle the stored main and a closed PR without any artifacts.
+                expired = subprocess.CalledProcessError(1, 'gh run download')
+                with patch.object(p, 'download', side_effect=expired):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        p.prepare(dict(number=0, sha='e' * 40, build=6))
+            git('clone', '-q', '--branch', 'gh-pages', 'remote', 'bundle')
+            with chdir('bundle'):
                 files = p.branch()
                 self.assertEqual(files[str(path)], path.stat().st_size)
                 self.assertEqual(p.revision(files, str(path)), dict(sha='abc'))
+                self.assertEqual(p.revision(files, 'revision.json'), dict(sha='def', build=5))
+                for root in (Path('.'), path.parent):
+                    self.assertTrue((root / 'index.html').is_file())
+                    self.assertTrue((root / 'storybook/iframe.html').is_file())

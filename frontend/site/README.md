@@ -177,9 +177,12 @@ coalesce, so each plan checks all eligible heads and the latest successful main
 build. Writers run one at a time on fresh runners. JamesIves updates the root
 while protecting `/pr/`, or replaces just `pr/N/`. Each directory records its
 revision in `revision.json`. A corrupt, incomplete or oversized candidate fails
-its own job before writing. A changed head is skipped. Valid siblings can still
-deploy. Main reserves 200 MB, retained previews share 750 MB and the remaining
-margin accommodates packaging. Review storage as the number of previews grows.
+its own job before writing. Before accepting a preview the writer rechecks
+trust, the head SHA and the latest Project site result. A pending or failed
+rerun skips that update and preserves the previous preview. Valid siblings
+can still deploy. Main reserves 200 MB, retained previews share 750 MB and
+the remaining margin accommodates packaging. Review storage as the number
+of previews grows.
 
 A branch push with `GITHUB_TOKEN` does not trigger a Pages build. The workflow
 checks out the complete `gh-pages` tip, uploads a Pages artifact and deploys
@@ -190,8 +193,15 @@ Its Details link opens `/cold-frontier/pr/N/`. Verify the badge before review.
 After merge check the first main run, then the publisher. On draft #293, open
 the check, reload a documentation article and the GameLayout story on a phone,
 then compare both with main. Verify refresh at the same URL on a new commit.
-For recovery, dispatch **Publish project site** on main to reconcile and deploy
-the stored tree. If the main artifact expired, run **Project site** on main first.
+
+The branch records accepted files. A failed deployment can leave it ahead of
+the live site. Check the last successful **deploy** job and its **bundle**
+commit to identify the published revisions. To recover after inactivity,
+dispatch **Publish project site** on main. It reconciles eligible updates and
+repacks the stored tree, including closed PRs, even if all old artifacts expired.
+If a new main build lost its artifact before storage, run **Project site** on
+main again. If the storage branch itself is lost, restore the complete branch
+from a known good copy before resuming. Open PRs alone cannot rebuild it.
 
 There are no automatic comments or deletions. Merge and close leave deep links
 intact. For manual removal, pause publication, wait for writers to finish, remove
