@@ -9,7 +9,7 @@
 
 </head><body>
 <header><nav><a href="./../">← Cold Frontier</a><a href="./">Docs</a>
-<a href="./../storybook/">Storybook</a><a data-source="doc/automated-verification.md" href="https://github.com/bwoester/cold-frontier/blob/d9fcb6f22e711e1eea3a6a49b62b2618beef129e/doc/automated-verification.md">Source ↗</a></nav></header>
+<a href="./../storybook/">Storybook</a><a data-source="doc/automated-verification.md" href="https://github.com/bwoester/cold-frontier/blob/adea8c0b1bc968b92b7b4166c723b84bcc869627/doc/automated-verification.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="./index.html#docs:tree">All documents</a><a href="./automated-verification.html" aria-current="page">Automated verification and quality engineering</a></nav></details>
@@ -38,9 +38,10 @@ menu.addEventListener('toggle', () => {
 </script>
 <article data-pagefind-body data-pagefind-meta="title:Automated verification and quality engineering"><h1 id="automated-verification-and-quality-engineering">Automated verification and quality engineering</h1>
 <h2 id="project-site-checks">Project site checks</h2>
-<p><strong>Implemented.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/d9fcb6f22e711e1eea3a6a49b62b2618beef129e/.github/workflows/pages.yml" data-source=".github/workflows/pages.yml">Project site workflow</a> builds the documentation and static Storybook catalogue. It checks local links, anchors and publication contents, then runs <a href="https://github.com/bwoester/cold-frontier/blob/d9fcb6f22e711e1eea3a6a49b62b2618beef129e/frontend/site/browser.mjs" data-source="frontend/site/browser.mjs">Playwright in Chromium</a> against the combined site. See <a href="https://github.com/bwoester/cold-frontier/blob/d9fcb6f22e711e1eea3a6a49b62b2618beef129e/frontend/site/README.md#local-review" data-source="frontend/site/README.md">local review</a> for commands, including the additional nested-prefix check.</p>
+<p><strong>Implemented.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/adea8c0b1bc968b92b7b4166c723b84bcc869627/.github/workflows/pages.yml" data-source=".github/workflows/pages.yml">Project site workflow</a> builds the documentation and static Storybook catalogue. It checks local links, anchors and publication contents, then runs <a href="https://github.com/bwoester/cold-frontier/blob/adea8c0b1bc968b92b7b4166c723b84bcc869627/frontend/site/browser.mjs" data-source="frontend/site/browser.mjs">Playwright in Chromium</a> against the combined site. See <a href="https://github.com/bwoester/cold-frontier/blob/adea8c0b1bc968b92b7b4166c723b84bcc869627/frontend/site/README.md#local-review" data-source="frontend/site/README.md">local review</a> for commands, including the additional nested-prefix check.</p>
 <ul>
 <li>At desktop and mobile widths the checks open and reload Frosthafen, expand the supply details, verify the explanation, collapse it and return to the hub. Desktop checks also edit the title and change the corner accents.</li>
+<li>In <a href="https://github.com/bwoester/cold-frontier/blob/adea8c0b1bc968b92b7b4166c723b84bcc869627/frontend/README.md#design-system-inventory" data-source="frontend/README.md">Design System → Overview</a> the checks follow an in-page link by keyboard and check the canvas width and reduced-motion starfield. Temporary colour overrides in the story iframe verify that a swatch, its readout, the contrast ratio and a HoloCard title change together. The test removes the overrides afterwards.</li>
 <li>The workflow saves screenshots for inspection. It does not compare pixels against a baseline or run an automated accessibility audit. The <a href="agent-assisted-development.html#component-reuse-and-review">component review workflow</a> describes how to compare revisions.</li>
 <li>These checks cover selected published interactions. The Storybook Vitest addon is absent. A successful site build says nothing about the full application test suite or the accuracy of the mock economy figures.</li>
 </ul>
