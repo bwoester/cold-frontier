@@ -130,7 +130,9 @@ try {
       await page.reload()
       await expect(page.locator('article h1').first()).toContainText(title)
     }
-    for (const query of ['zzznomatchxyz', '"All documents"', '"Back to top"']) {
+    // ADR 0007 mentions "All documents". Match the two sidebar labels together
+    // because Pagefind skips the intervening <nav> when indexing the whole page.
+    for (const query of ['zzznomatchxyz', '"All documents On this page"', '"Back to top"']) {
       await input.fill(query)
       await expect(search.getByText('No results for ' + query, { exact: true })).toBeVisible()
       await expect(search.getByRole('link')).toHaveCount(0)
