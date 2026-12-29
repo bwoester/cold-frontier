@@ -10,6 +10,11 @@
           "name": "Iron Mine",
           "warning": "No static snippet: `entry: entries.find((building) => building.id === 'iron-mine')`, `entries` could not be resolved statically."
         },
+        "encyclopedia-buildings--neutral": {
+          "id": "encyclopedia-buildings--neutral",
+          "name": "Neutral",
+          "warning": "No static snippet: `entry: entries.find((building) => building.id === 'iron-mine')`, `entries` could not be resolved statically."
+        },
         "encyclopedia-buildings--narrow": {
           "id": "encyclopedia-buildings--narrow",
           "name": "Narrow",

@@ -2,14 +2,32 @@
   "components": {
     "navigation-gamenavigation": {
       "id": "navigation-gamenavigation",
-      "name": "GameNavigation",
-      "path": "./src/components/protected/GameNavigation.stories.ts",
+      "name": "ColonyNavigation",
+      "path": "./src/components/protected/ColonyNavigation.stories.ts",
       "jsDocTags": {},
       "vueComponentMeta": {
         "exportName": "default",
-        "displayName": "GameNavigation",
+        "displayName": "ColonyNavigation",
         "type": 1,
         "props": [
+          {
+            "name": "modelValue",
+            "global": false,
+            "default": "colonies[0]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
           {
             "name": "key",
             "global": true,
@@ -251,12 +269,60 @@
             "declarations": []
           }
         ],
-        "events": [],
+        "events": [
+          {
+            "name": "update:modelValue",
+            "description": "",
+            "tags": [],
+            "type": "[value: string]",
+            "signature": "(event: \"update:modelValue\", value: string): void",
+            "schema": [
+              "string"
+            ],
+            "declarations": []
+          }
+        ],
         "slots": [],
         "exposed": [],
-        "sourceFiles": "src/components/protected/GameNavigation.vue"
+        "sourceFiles": "src/components/protected/ColonyNavigation.vue"
       },
-      "argTypes": {},
+      "argTypes": {
+        "modelValue": {
+          "name": "modelValue",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "colonies[0]"
+            },
+            "category": "props"
+          }
+        },
+        "update:modelValue": {
+          "name": "update:modelValue",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "[value: string]"
+          },
+          "table": {
+            "type": {
+              "summary": "[value: string]"
+            },
+            "category": "events"
+          },
+          "control": {
+            "disable": true
+          }
+        }
+      },
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type ColonyNavigationModels = {\n  /** @default colonies[0] */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Events\n\n```\nexport type ColonyNavigationEvents = {\n  \"update:modelValue\": [value: string];\n}\n```",
       "renderer": "vue3"
     }
   }
