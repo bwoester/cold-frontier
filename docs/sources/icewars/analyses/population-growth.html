@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevölkerungswachstum and the FAQ formulas · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/analyses/population-growth.md" href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/analyses/population-growth.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/analyses/index.html">Analyses</a></summary><div><a href="../../../sources/icewars/analyses/population-growth.html" aria-current="page">Bevölkerungswachstum and the FAQ formulas</a></div></details></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#four-readings-of-the-growth-rule">Four readings of the growth rule</a>
+<a class="h2" href="#planet-and-genetics">Planet and genetics</a>
+<a class="h2" href="#sources-of-population-outside-ordinary-growth">Sources of population outside ordinary growth</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Bevölkerungswachstum and the FAQ formulas"><h1 id="bevölkerungswachstum-and-the-faq-formulas">Bevölkerungswachstum and the FAQ formulas</h1>
+<p><strong>One more resident could sharply reduce the displayed growth rate.</strong>
+<em><a href="../resources/bev.html">Bevölkerung</a></em> says larger populations grow faster and directs readers
+to the FAQ. There the rate rises within bands and drops at boundaries.
+The population article also names satisfaction. None of the following
+expressions contains an explicit <em><a href="../resources/zufriedenheit.html">Zufriedenheit</a></em> term. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5067 Z3-5, Z13</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0222 Z21-26</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5193 Z33-42, L95-98</a></p>
+<h2 id="four-readings-of-the-growth-rule">Four readings of the growth rule</h2>
+<p>Let P count residents, L be <em>Lebensbedingungen</em> expressed as a ratio
+(100% = 1), G the stated <em>Gravitation</em> and B the additive
+<em>Bevwachstummodifikator</em>. The symbols and normalization are ours.
+Read each “bis” as including the upper endpoint. The table gives
+divisors for the <strong>whole</strong> population. It reconstructs the written
+rate with room and water available, without assuming when it was
+recomputed, rounded or credited. The witnesses for each version
+follow the table.</p>
+<table>
+<thead>
+<tr>
+<th>FAQ edit</th>
+<th>Rate expression</th>
+<th>P ≤ 1,000</th>
+<th>Through 10,000</th>
+<th>Through 100,000</th>
+<th>Above 100,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dec 2004</td>
+<td>P / d</td>
+<td>20</td>
+<td>50</td>
+<td>Unknown</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>Feb 2005</td>
+<td>P / d</td>
+<td>20</td>
+<td>50</td>
+<td>95</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Jan 2008</td>
+<td>P × L / (d × G)</td>
+<td>20</td>
+<td>50</td>
+<td>95</td>
+<td>190</td>
+</tr>
+<tr>
+<td>May 2011</td>
+<td>P × L / (d × max(1, G)) + B</td>
+<td>20</td>
+<td>50</td>
+<td>100</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The first account prints a question mark above 10,000. The February
+text supplies 95. By June 2005 the FAQ warns that lack of housing
+can explain a fall. The two 7512 layouts preserve that caveat. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0222 Z21-26</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0553 Z24-28</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1030 Z31-38</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1222 Z34-41</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2335 Z34-41</a></li>
+<li>All four 10089 layouts add conditions, gravity and the fourth band.
+The introduction still highlights only two drops. Low gravity would
+help under the literal expression, which is undefined at zero.
+<em>Planetenmerkmale</em> already denied a benefit below one. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2883 Z34-42</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3519 Z34-42</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3657 Z34-42</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3721 Z34-42</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0074 Z19-23</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1368 Z26-28</a></li>
+<li>In 11900 and 11974 the denominator has a floor and the author
+attributes B to research, visible in <em>Produktionsübersicht</em>. The
+text still rules out growth at 0% conditions. With positive B the
+formula alone would give B there. An overriding stop, an inapplicable
+bonus or stale prose are possibilities. The FAQ identifies no
+research values or precedence rule. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4121 Z34-43</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4201 Z34-43</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4882 Z34-43</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5193 Z33-42, L95-98</a></li>
+</ul>
+<p><strong>Calculated probes.</strong> At L = G = 1 and B = 0 the last expression gives
+50 at 1,000 residents and 20.02 at 1,001. At 19,000 the 2008 reading
+gives 200 and the 2011 reading 190. At 500 residents and G = 0.5
+the same two readings yield 50 and 25. Compare otherwise matched
+colonies on both sides of each boundary with spare housing, known
+research, identical mood and sufficient water. Then change mood alone.
+A growth difference could identify a missing input. The rate by itself
+cannot distinguish a direct multiplier from an indirect effect. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2883 Z34-42</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5193 Z33-42, L95-98</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5067 Z3-5, Z13</a></p>
+<p>The 2011 edits predate <a href="../mechanics/research-penalty.html#how-strong-is-the-dating">round XII</a>.
+Captures in August 2013 and March 2014 preserve 11974. They cannot
+establish which expression ran in XII. A separate account remembers
+paying for temporary growth through <em>Freibier</em> under the explicitly
+obsolete <em>Deklarationen</em>. Keep that anecdote outside the FAQ formulas. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4882 Z34-43</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5193 Z33-42, L95-98</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1350 Z1, Z20</a></p>
+<h2 id="planet-and-genetics">Planet and genetics</h2>
+<p>The early spellings <em>Lebensbedinungen</em> and <em>Lebensbedingungen</em>
+describe deaths at negative conditions. Both recommend good sites,
+describe stronger mood buildings and mention terraforming unsettled
+worlds up to 100% and special actions. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0081 Z1-3</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0207 Z1-3</a></p>
+<p>Revision 5224 instead gives a minimum of 0%, normal 100% and possible
+values well above 200%. At zero, growth stops. The advice is to import
+people regularly or improve conditions. The author still describes
+terraforming <strong>unsettled</strong> worlds and warns beginners away from very
+poor sites, leaving the timing of improvement ambiguous. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1672 Z1-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3430 Z1-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4159 Z1-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5095 Z1-15</a></p>
+<p>For mood buildings the same account gives one percent effect change
+per two percentage points away from 100. Its examples imply factors
+1.25 at 150% and 0.80 at 60%. This is a separate relationship from
+the growth rate. The late <em>Genetik</em> edit lists <em><a href="../genetics/ich-will-es-huebsch.html">Ich will es hübsch</a></em>
+for two points. The one-time home planet example goes from 200% to
+250%, consistent with adding 50 percentage points. Moving the capital
+after selection reportedly has no effect. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5095 Z1-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5179 Z47-52</a></p>
+<h2 id="sources-of-population-outside-ordinary-growth">Sources of population outside ordinary growth</h2>
+<ul>
+<li><strong><a href="../features/ureinwohner.html">Ureinwohner</a>.</strong> An early account describes 200 potential workers
+with their own housing, an unnamed special building and 10–40 water
+without ice or energy. Revision 8528 adds 500 ice and water capacity.
+A <em>Kampfbasis</em> gets the water and storage benefits while the people
+stay on the planet. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0513 Z3-12</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1746 Z3-15</a> In 11639 the narrative still mentions
+a spring, yet the figures omit its yield and deny universal pairing
+with <em><a href="../features/natuerliche-quelle.html">Natürliche Quelle</a></em>. Revision 11819 again lists the yield and
+specifies that water only accrues after the colony centre finishes.
+No rule settles extra taxation, drinking or the planet cap for the
+200 people. <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4047 Z3-13</a> <a href="https://github.com/bwoester/cold-frontier/blob/32791d101e4e5eeb4168a8af588c8e3c06c37d2c/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4455 Z9-23</a></li>
+<li>The <a href="../buildings/klonzentrum.html">Klonzentrum</a> command requires a building. The player’s expenditure affects a reported chance, with no established yield.</li>
+</ul>
+<p><a href="../mechanics/population.html">Housing and transport</a> · <a href="../mechanics/water-shortage.html">Water shortage</a> · <a href="../mechanics/strikes.html">Satisfaction and strikes</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Analyses</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="../mechanics/population.html">Bevölkerung, housing and crews</a></li>
+<li><a href="player-help.html">FAQ and Kleine Hilfen as evidence for player actions</a></li>
+<li><a href="../buildings/klonzentrum.html">Klonzentrum</a></li>
+<li><a href="planet-survey.html">Reading a planet before committing a ship</a></li>
+<li><a href="../history/wiki-navigation.html">What can Hauptseite tell us about play?</a></li>
+<li><a href="../mechanics/strikes.html">Zufriedenheit, Streik and Aufstände</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

@@ -1,0 +1,29 @@
+{
+  "components": {
+    "atmosphäre-sternenhimmel": {
+      "id": "atmosphäre-sternenhimmel",
+      "name": "StarsBackground",
+      "path": "./src/components/StarsBackground.stories.ts",
+      "stories": {
+        "atmosphäre-sternenhimmel--sternenfeld": {
+          "id": "atmosphäre-sternenhimmel--sternenfeld",
+          "name": "Sternenfeld",
+          "snippet": "<script lang=\"ts\" setup>\nimport StarsBackground from './StarsBackground.vue';\n</script>\n\n<template>\n  <StarsBackground />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport StarsBackground from './StarsBackground.vue';\n</script>\n\n<template>\n  <StarsBackground",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
