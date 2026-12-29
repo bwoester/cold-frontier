@@ -11,9 +11,9 @@
         "type": 1,
         "props": [
           {
-            "name": "accent",
+            "name": "title",
             "global": false,
-            "default": "'all'",
+            "default": "''",
             "description": "",
             "tags": [],
             "required": false,
@@ -29,9 +29,9 @@
             "declarations": []
           },
           {
-            "name": "title",
+            "name": "accent",
             "global": false,
-            "default": "''",
+            "default": "'all'",
             "description": "",
             "tags": [],
             "required": false,
@@ -305,23 +305,6 @@
         "sourceFiles": "src/components/protected/holoCard/HoloCard.vue"
       },
       "argTypes": {
-        "accent": {
-          "name": "accent",
-          "description": "",
-          "type": {
-            "name": "string",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            },
-            "defaultValue": {
-              "summary": "'all'"
-            },
-            "category": "props"
-          }
-        },
         "title": {
           "name": "title",
           "description": "",
@@ -335,6 +318,23 @@
             },
             "defaultValue": {
               "summary": "''"
+            },
+            "category": "props"
+          }
+        },
+        "accent": {
+          "name": "accent",
+          "description": "",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'all'"
             },
             "category": "props"
           }
@@ -354,7 +354,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type HoloCardProps = {\n  /** @default 'all' */\n  accent?: string;\n  /** @default '' */\n  title?: string;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type HoloCardSlots = {\n  default: {};\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type HoloCardProps = {\n  /** @default '' */\n  title?: string;\n  /** @default 'all' */\n  accent?: string;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type HoloCardSlots = {\n  default: {};\n}\n```",
       "renderer": "vue3"
     }
   }

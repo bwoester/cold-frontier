@@ -2,48 +2,14 @@
   "components": {
     "layout-gamelayout": {
       "id": "layout-gamelayout",
-      "name": "ColonyNavigation",
+      "name": "GameDashboard",
       "path": "./src/components/protected/GameLayout.stories.ts",
       "jsDocTags": {},
       "vueComponentMeta": {
         "exportName": "default",
-        "displayName": "ColonyNavigation",
+        "displayName": "GameDashboard",
         "type": 1,
         "props": [
-          {
-            "name": "variant",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "\"IceWars Modern\" | \"Cold Frontier\"",
-            "schema": {
-              "kind": "enum",
-              "type": "\"IceWars Modern\" | \"Cold Frontier\"",
-              "schema": [
-                "\"IceWars Modern\"",
-                "\"Cold Frontier\""
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "alternating",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": true,
-            "type": "boolean",
-            "schema": {
-              "kind": "enum",
-              "type": "boolean",
-              "schema": [
-                "false",
-                "true"
-              ]
-            },
-            "declarations": []
-          },
           {
             "name": "key",
             "global": true,
@@ -286,71 +252,11 @@
           }
         ],
         "events": [],
-        "slots": [
-          {
-            "name": "default",
-            "type": "{ colony: string; page: string; }",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "object",
-              "type": "{ colony: string; page: string; }"
-            },
-            "declarations": []
-          }
-        ],
+        "slots": [],
         "exposed": [],
-        "sourceFiles": "src/components/protected/ColonyNavigation.vue"
+        "sourceFiles": "src/views/protected/GameDashboard.vue"
       },
-      "argTypes": {
-        "variant": {
-          "name": "variant",
-          "description": "",
-          "type": {
-            "name": "enum",
-            "value": [
-              "IceWars Modern",
-              "Cold Frontier"
-            ],
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "\"IceWars Modern\" | \"Cold Frontier\""
-            },
-            "category": "props"
-          }
-        },
-        "alternating": {
-          "name": "alternating",
-          "description": "",
-          "type": {
-            "name": "boolean",
-            "required": true
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "category": "props"
-          }
-        },
-        "default": {
-          "name": "default",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "{ colony: string; page: string; }"
-          },
-          "table": {
-            "type": {
-              "summary": "{ colony: string; page: string; }"
-            },
-            "category": "slots"
-          }
-        }
-      },
-      "apiDescription": "## Props\n\n```\nexport type ColonyNavigationProps = {\n  variant: \"IceWars Modern\" | \"Cold Frontier\";\n  alternating: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyNavigationSlots = {\n  default: { colony: string; page: string; };\n}\n```",
+      "argTypes": {},
       "renderer": "vue3"
     }
   }

@@ -7,9 +7,9 @@
 
 <script defer src="./pagefind/pagefind-ui.js"></script>
 
-</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #293 · cd7a5e86e588</div>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #293 · 3e40679fca1d</div>
 <header><nav><a href="./../">← Cold Frontier</a><a href="./">Docs</a>
-<a href="./../storybook/">Storybook</a><a data-source="doc/automated-verification.md" href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/automated-verification.md">Source ↗</a></nav></header>
+<a href="./../storybook/">Storybook</a><a data-source="doc/automated-verification.md" href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/automated-verification.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents"><summary>All documents</summary><nav aria-label="Documents"><a href="./index.html">Cold Frontier Knowledge Base</a><details><summary><a href="./architecture/index.html">Architecture</a></summary><div><details><summary><a href="./architecture/adr/index.html">Architecture decision records</a></summary><div><a href="./architecture/adr/0001-isolated-economy-core.html">ADR 0001 — Isolated economy core</a>
@@ -550,7 +550,7 @@ menu.addEventListener('toggle', () => {
 </script>
 <article data-pagefind-body data-pagefind-meta="title:Automated verification and quality engineering"><h1 id="automated-verification-and-quality-engineering">Automated verification and quality engineering</h1>
 <h2 id="project-site-checks">Project site checks</h2>
-<p><strong>Implemented.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/.github/workflows/pages.yml" data-source=".github/workflows/pages.yml">Project site workflow</a> builds the documentation and static Storybook catalogue. It checks local links, anchors and publication contents, then runs <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/frontend/site/browser.mjs" data-source="frontend/site/browser.mjs">Playwright in Chromium</a> against the combined site. See <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/frontend/site/README.md#local-review" data-source="frontend/site/README.md">local review</a> for commands, including the additional nested-prefix check.</p>
+<p><strong>Implemented.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/.github/workflows/pages.yml" data-source=".github/workflows/pages.yml">Project site workflow</a> builds the documentation and static Storybook catalogue. It checks local links, anchors and publication contents, then runs <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/frontend/site/browser.mjs" data-source="frontend/site/browser.mjs">Playwright in Chromium</a> against the combined site. See <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/frontend/site/README.md#local-review" data-source="frontend/site/README.md">local review</a> for commands, including the additional nested-prefix check.</p>
 <ul>
 <li>At desktop and mobile widths the checks open and reload Frosthafen, expand the supply details, verify the explanation, collapse it and return to the hub. Desktop checks also edit the title and change the corner accents.</li>
 <li>The workflow saves screenshots for inspection. It does not compare pixels against a baseline or run an automated accessibility audit. The <a href="agent-assisted-development.html#component-reuse-and-review">component review workflow</a> describes how to compare revisions.</li>

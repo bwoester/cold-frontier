@@ -7,9 +7,9 @@
 
 <script defer src="../../../pagefind/pagefind-ui.js"></script>
 
-</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #293 · cd7a5e86e588</div>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #293 · 3e40679fca1d</div>
 <header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
-<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/scenarios/cold-start.md" href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/scenarios/cold-start.md">Source ↗</a></nav></header>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/scenarios/cold-start.md" href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/scenarios/cold-start.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents"><summary>All documents</summary><nav aria-label="Documents"><a href="../../../index.html">Cold Frontier Knowledge Base</a><details><summary><a href="../../../architecture/index.html">Architecture</a></summary><div><details><summary><a href="../../../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../../../architecture/adr/0001-isolated-economy-core.html">ADR 0001 — Isolated economy core</a>
@@ -552,27 +552,27 @@ three examples from the <a href="../analyses/production-buildings.html">producti
 listed baseline (100%, 30% for ice, no genetics or government bonus).
 Assume full staffing, sufficient space and no other consumers.
 The balances describe sustained operation once inputs are available.
-They give no ordering within the hour. <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+They give no ordering within the hour. <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <ul>
 <li><strong>Power → chemicals → power.</strong> Three small chemical factories draw 15 <a href="../resources/energie.html">Energie</a>
 and make 60 <a href="../resources/chemische-elemente.html">Chemie</a>. One <a href="../buildings/kraftwerk-verbrennung.html">combustion plant</a> uses all 60, yielding 200
 Energie. That leaves <strong>185 Energie</strong> before other uses, with the
 <a href="../mechanics/power-generation.html#which-inputs-can-change-another-production-line">satisfaction cost</a>. Starting with neither resource, this loop
 needs some way to make the first input. Whether half production in
-a <a href="../mechanics/shortages.html">power shortage</a> can supply it is unknown. <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></li>
+a <a href="../mechanics/shortages.html">power shortage</a> can supply it is unknown. <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></li>
 <li><strong>Power → water → power.</strong> Five <a href="../buildings/wasserwerk.html">Wasserwerke</a> take 400 <a href="../resources/eis.html">Eis</a> and either
 200 or 400 Energie to make the 200 <a href="../resources/wasser.html">Wasser</a> used by one
 <a href="../buildings/fernwaermekraftwerk.html">Fernwärmekraftwerk</a>. Its 20,000 Energie leaves <strong>19,800 or 19,600</strong>
 before ice extraction and drinking. Keep both
 <a href="../mechanics/conversion.html#three-chains-and-two-water-bills">water bills</a>.
 The first two Eiscrusher rows also draw power. The third has a dash.
-Empty ice storage can introduce another dependency. <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+Empty ice storage can introduce another dependency. <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
 <li><strong>Two outputs.</strong> The second fuel cell layout also names both products.
 The listed 5 Wasser would exactly meet one <a href="../buildings/kraftwerk-atom.html">nuclear plant</a>'s hourly
 water bill while the cell also generates 950 Energie. Both plants
 still need chemicals. Fusion instead lists a chemical expense with
 power as the sole output. A full water store could matter even for
-energy if the cell must deliver both outputs together. <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4022 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4007 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/cd7a5e86e5884acc137eec19aa72a64dc5cfc9a9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+energy if the cell must deliver both outputs together. <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4022 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4007 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/3e40679fca1d5fdc6e28db1bbe987fc7c14fcd92/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
 </ul>
 <p><strong>Open test.</strong> Compare an empty colony with one receiving a small
 delivery, then steady imports. An operating solar plant could supply
