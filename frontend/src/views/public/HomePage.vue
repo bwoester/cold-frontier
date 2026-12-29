@@ -128,12 +128,12 @@ const gameStories = [
       </AppNavigation>
 
       <!-- Hero Section -->
-      <section class="relative z-10 flex flex-col items-center justify-center text-center px-6 py-24 bg-dark/5">
+      <section class="relative z-10 flex flex-col items-center justify-center text-center px-6 py-24 bg-surface/5">
         <h1
-          class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight bg-gradient-to-r from-light to-primary bg-clip-text text-transparent">
+          class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight bg-gradient-to-r from-foreground to-brand bg-clip-text text-transparent">
           Conquer the Cold Frontier
         </h1>
-        <p class="text-lg max-w-2xl mb-10 text-blue-200 leading-relaxed">
+        <p class="text-lg max-w-2xl mb-10 cf-body text-muted">
           Build your planetary empire, command mighty fleets, and raid rival colonies in this epic
           space strategy game.
           The galaxy awaits your command, commander!
@@ -145,10 +145,10 @@ const gameStories = [
       </section>
 
       <!-- Features Section -->
-      <section id="features" class="relative z-10 px-6 py-24 bg-dark/50">
+      <section id="features" class="relative z-10 px-6 py-24 bg-surface/50">
         <div class="text-center mb-12">
-          <h2 class="text-4xl text-light mb-4">Game Features</h2>
-          <p class="text-blue-200 max-w-2xl mx-auto">
+          <h2 class="text-4xl text-foreground mb-4">Game Features</h2>
+          <p class="text-muted max-w-2xl mx-auto">
             Explore the unique gameplay elements that make Cold Frontier an immersive space strategy
             experience
           </p>
@@ -157,25 +157,25 @@ const gameStories = [
           <div
             v-for="(feature, index) in features"
             :key="index"
-            class="bg-gradient-to-br from-dark/80 to-darker/90 rounded-xl p-8 flex flex-col
-                border border-primary/10 transition-all duration-300
-                hover:transform hover:-translate-y-2.5 hover:shadow-xl hover:shadow-primary/20 hover:border-primary/30"
+            class="bg-gradient-to-br from-surface/80 to-night/90 rounded-xl p-8 flex flex-col
+                border border-brand/10 motion-safe:transition motion-safe:duration-300
+                motion-safe:hover:-translate-y-2.5 hover:shadow-xl hover:shadow-brand/20 hover:border-brand/30"
           >
             <div
-              class="text-4xl mb-6 text-primary h-15 w-15 flex items-center justify-center rounded-xl bg-primary/10">
+              class="text-4xl mb-6 text-brand h-15 w-15 flex items-center justify-center rounded-xl bg-brand/10">
               {{ feature.icon }}
             </div>
-            <h3 class="text-2xl text-light mb-4">{{ feature.title }}</h3>
-            <p class="text-blue-200 leading-relaxed">{{ feature.description }}</p>
+            <h3 class="text-2xl text-foreground mb-4">{{ feature.title }}</h3>
+            <p class="cf-body text-muted">{{ feature.description }}</p>
           </div>
         </div>
       </section>
 
       <!-- Gameplay Section -->
-      <section id="gameplay" class="relative z-10 px-6 py-24 bg-dark/5">
+      <section id="gameplay" class="relative z-10 px-6 py-24 bg-surface/5">
         <div class="text-center mb-12">
-          <h2 class="text-4xl text-light mb-4">Gameplay Highlights</h2>
-          <p class="text-blue-200 max-w-2xl mx-auto">Dive deeper into the Cold Frontier
+          <h2 class="text-4xl text-foreground mb-4">Gameplay Highlights</h2>
+          <p class="text-muted max-w-2xl mx-auto">Dive deeper into the Cold Frontier
             experience</p>
         </div>
         <div class="flex flex-col gap-20 max-w-7xl mx-auto">
@@ -189,18 +189,18 @@ const gameStories = [
           >
             <div
               :class="[
-              'relative rounded-xl overflow-hidden shadow-xl border border-primary/30 h-[350px] bg-dark flex items-center justify-center',
+              'relative rounded-xl overflow-hidden shadow-xl border border-brand/30 h-[350px] bg-surface flex items-center justify-center',
               index % 2 === 0 ? '' : 'md:row-start-1 md:row-end-2 md:col-start-2 md:col-end-3'
             ]">
-              <span class="text-lg text-blue-200 text-center p-4">{{ item.imagePlaceholder }}</span>
+              <span class="text-lg text-muted text-center p-4">{{ item.imagePlaceholder }}</span>
             </div>
             <div
               :class="[ index % 2 === 0 ? '' : 'md:row-start-1 md:row-end-2 md:col-start-1 md:col-end-2' ]">
-              <h3 class="text-3xl text-light mb-6">{{ item.title }}</h3>
-              <p class="text-blue-200 leading-relaxed mb-6">{{ item.description }}</p>
+              <h3 class="text-3xl text-foreground mb-6">{{ item.title }}</h3>
+              <p class="cf-body text-muted mb-6">{{ item.description }}</p>
               <div v-for="(feature, featureIndex) in item.features" :key="featureIndex"
                    class="flex items-center mb-4">
-                <div class="text-secondary mr-3">✓</div>
+                <div class="text-emerald-300 mr-3">✓</div>
                 <div>{{ feature }}</div>
               </div>
             </div>
@@ -209,10 +209,10 @@ const gameStories = [
       </section>
 
       <!-- Story Section -->
-      <section id="story" class="relative z-10 px-6 py-24 bg-dark/50">
+      <section id="story" class="relative z-10 px-6 py-24 bg-surface/50">
         <div class="text-center mb-12">
-          <h2 class="text-4xl text-light mb-4">Tales from the Frontier</h2>
-          <p class="text-blue-200 max-w-2xl mx-auto">
+          <h2 class="text-4xl text-foreground mb-4">Tales from the Frontier</h2>
+          <p class="text-muted max-w-2xl mx-auto">
             Explore the rich narrative universe of Cold Frontier through the eyes of those who've ventured into the deep unknown
           </p>
         </div>
@@ -225,7 +225,7 @@ const gameStories = [
           />
 
           <div class="mt-16 text-center">
-            <p class="text-blue-200 italic mb-6">
+            <p class="text-muted italic mb-6">
               Your story awaits among the stars. What legacy will you forge in the Cold Frontier?
             </p>
             <RouterLink to="/register" class="btn-primary">Begin Your Journey</RouterLink>
@@ -235,10 +235,10 @@ const gameStories = [
 
       <!-- Call to Action -->
       <section
-        class="relative z-10 px-6 py-24 text-center bg-darker/50">
+        class="relative z-10 px-6 py-24 text-center bg-night/50">
         <div class="max-w-3xl mx-auto">
-          <h2 class="text-5xl text-light mb-6">Ready to Claim Your Planet?</h2>
-          <p class="text-blue-200 mb-10 text-lg leading-relaxed">
+          <h2 class="text-5xl text-foreground mb-6">Ready to Claim Your Planet?</h2>
+          <p class="text-muted mb-10 text-lg leading-relaxed">
             Join thousands of commanders already exploring the Cold Frontier. Your empire awaits!
           </p>
           <div class="flex flex-col sm:flex-row justify-center gap-4">

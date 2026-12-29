@@ -28,98 +28,96 @@ See the [design vision](../doc/game-design/frontend-design-vision.md) for visual
 
 ### Shared presentation
 
-Start with [HoloCard](src/components/protected/holoCard/README.md) for a
-titled panel. Use a quieter inset for dense values such as resources or
-construction costs. Keep layout and responsive behavior near the content.
+Start with the task and the [catalogue](#reuse-and-review-a-component). For
+a titled group use [HoloCard](src/components/protected/holoCard/README.md).
+For adjacent stocks use [ResourcePanel](src/components/protected/ResourcePanel.vue).
+For game navigation use [ColonyNavigation](src/components/protected/ColonyNavigation.vue).
+Each already owns its internal spacing and states.
 
-- [frontier.css](src/assets/frontier.css) defines the system font, quarter-rem
-  spacing unit, colors, borders and glow. Use `cf-label` for short uppercase
-  labels, `cf-heading` for section headings, `cf-panel` for the raised surface
-  and `cf-inset` for data. Both surfaces use tabular figures.
-- [theme.css](src/assets/theme.css) is the app and Storybook entry point.
-  It maps the same values to Tailwind. Use `gap-2` for tight groups, `gap-3`
-  for adjacent panels and `p-4` for a standard inset. Use `text-ice` for
-  emphasis, `text-muted` for context and `text-warning` for shortages.
-  Apply `cf-link` to text links on dark panels.
-  [protected.css](src/assets/protected.css) defines recurring game controls,
-  meters and tables. Keep one-off layout choices out of the shared styles.
-- Apply the [gameCanvas](src/components/gameCanvas.ts) decorator to isolated
-  stories. Compare **Frosthafen** under **Kolonie → HoloCard** and
-  **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**
-  with each component's **Neutral** story. Only the starfield changes.
-  The game layout already provides its own stars. Reduced motion stops their
-  twinkle. The [static encyclopedia](site/README.md#building-encyclopedia)
-  loads the shared plain CSS and component styles without Tailwind or the game shell.
+[frontier.css](src/assets/frontier.css) owns the shared values and text and
+surface classes. The [static encyclopedia](site/README.md#building-encyclopedia)
+loads this plain CSS and its component styles without Tailwind or the game
+shell. [theme.css](src/assets/theme.css) maps the same values to utilities for
+the app and Storybook. [protected.css](src/assets/protected.css) and
+[public.css](src/assets/public.css) assemble recurring controls. Components
+own game content and behaviour. Pages own placement and responsive layout.
+
+| Purpose                            | Use                                                              |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| Colony panorama                    | `cf-title` scales with the viewport.                             |
+| Fleet, building or section heading | `cf-heading` keeps more room for content.                        |
+| Prose and short rows               | `cf-body` (also built into `cf-panel`) or `cf-compact` for rows. |
+| Short uppercase caption            | `cf-label`                                                       |
+| Stock and supporting figures       | `cf-quantity` for stock, `cf-figure` for capacity and rates.     |
+| Related panels and dense data      | `cf-panel` for a frame, `cf-inset` for quieter comparisons.      |
+| Tight groups, panels, padding      | `gap-tight`, `gap-panel`, `p-inset`                              |
+| Text link, menu item, game action  | `cf-link`, `game-link`, `game-action`                            |
+| Public actions                     | `btn-primary` or `btn-secondary`                                 |
+
+Use a complete text role for size, weight, line height and tracking.
+Both figure roles align digits in columns. `text-foreground` is the default
+on dark surfaces. Apply `text-muted` for context, `text-gain` for positive rates
+and `text-warning` for deficits. Use `game-warning` for a supply disclosure.
+The shared gap and padding steps are two, three and four quarter-rem units
+(`--cf-tight`, `--cf-gap`, `--cf-pad`). The menu uses the tight step. Comparing
+8, 10 and 12 px at the default font size kept every entry on one line with
+the same hit area. The tight step also groups icons and labels in game actions.
 
 ### Design system inventory
 
-**Observed in the prototype.** [Design System → Overview](src/designSystem/DesignSystem.vue)
-uses the same CSS entry point as the app. The [examples](src/designSystem/examples.ts)
-identify uses, selectors and class combinations. The [readouts](src/designSystem/readouts.ts)
-come from the browser. When changing a component's choice of utilities, check the
-example still represents that role. Never copy resolved values into the examples.
-Resize the canvas, use Tab, hover links, switch between overview and fleet, and
-compare the browser's reduced-motion settings. The contrast samples measure
-opaque sRGB pairs at rest. The normal-text WCAG AA reference does not certify
-text over a panorama, starfield, translucent layer or gradient.
+[Design System → Overview](src/designSystem/DesignSystem.vue) shows the
+recommended roles first. Its [examples](src/designSystem/examples.ts) identify
+uses, classes and source selectors. The [readouts](src/designSystem/readouts.ts)
+come from the browser. Check the embedded originals after markup changes.
+The contrast figures cover opaque sRGB pairs. Check actual text over the
+panorama, starfield, glow, translucent navigation and gradients separately.
+
+**Frosthafen.** Open [Kolonie → Frosthafen](src/components/protected/ColonyOverview.stories.ts)
+in Storybook. Compare **Normalbetrieb**, **Wasserknappheit** and
+[**Angriffsalarm**](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm).
+The same dashboard first shows positive water production, then a six-hour
+shortage, then both shortage and attack. Only an attack on the player's own
+colony uses [AttackAlarm](src/components/protected/AttackAlarm.vue) and
+`--cf-attack`. Keep errors, destructive actions, deficits and selection separate.
+The siren symbol, leading position, heavier type and explicit colony name
+preserve priority in grayscale. A static lit edge draws attention without
+repeated motion. This is sample presentation only. Detection, visibility,
+timers, updates, sound and dismissal remain outside the pilot.
 
 **Deliberate distinctions**
 
-- Plain CSS keeps the [building entry](src/components/buildings/BuildingEncyclopediaEntry.vue)
-  usable in static documentation. Its content wraps by card width. It uses
-  `--cf-pad` for the introduction gap and as a cap on fluid padding. The
-  [HoloCard](src/components/protected/holoCard/HoloCard.vue) uses `--cf-gap`
-  for padding and title separation. Its corners, blur and title glow belong
-  to the frame. Quieter insets keep stock and production easy to compare.
-- [ColonyOverview](src/components/protected/ColonyOverview.vue) gives the landing
-  title room over the landscape. Fleet management uses `cf-heading` and a compact
-  table instead. Keep the alternating groups, phone disclosure, route and focus
-  handling in [ColonyNavigation](src/components/protected/ColonyNavigation.vue).
-  Dense game controls and larger public calls to action serve different tasks.
+- Links, selection and gains share the Ice hue through independent roles.
+  The selected row has a fill and inner edge. The white keyboard focus
+  outline sits outside, even on the selected row. Keep `text-ice` for
+  decorative accents. Public buttons use a dark opaque blue for light text.
+  The lighter `text-brand` serves the wordmark and attributions on dark surfaces.
+- The [building entry](src/components/buildings/BuildingEncyclopediaEntry.vue)
+  wraps by card width and caps fluid padding at `--cf-pad`. HoloCard uses
+  `--cf-gap` around content and beneath its title. Its corner accents, blur
+  and title glow belong to the frame. The alternating navigation groups,
+  mobile disclosure and focus handling belong to ColonyNavigation.
+- Apply the [gameCanvas](src/components/gameCanvas.ts) decorator to isolated
+  stories. Compare **Frosthafen** under **Kolonie → HoloCard** and
+  **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**
+  with each **Neutral** story. The game layout already provides stars. Reduced
+  motion stops twinkling, menu transitions and the public button lift.
 
-**Inconsistencies and open questions**
-
-- The Tailwind aliases for night, muted text, ice, lines, warnings, spacing
-  and font point to `frontier.css`. The body still uses Slate. The
-  [home page](src/views/public/HomePage.vue) mixes a separate OKLCH palette
-  with Blue and Slate. Authentication already combines both families.
-  `primary-dark` and `darkest` have no current app consumer. Which public
-  surfaces need their own identity? Check the primary button's light text
-  and primary-coloured text on dark surfaces before extending either use.
-- `cf-heading`, the clock and public feature titles share a size but differ
-  in weight, line height or tracking. A card label and a compact capacity
-  figure also share a size but serve distinct purposes. System fonts may
-  map nearby weights to the same face. Compare by task before merging roles.
-- The same spacing scale drives recurring panel gaps, field padding and
-  resource rows. The menu's icon gap falls between the common steps.
-  Resource, warning and menu icons also have different local sizes. Check
-  their alignment and target areas before introducing an icon size scale.
-- [Public buttons](src/assets/public.css) still lift on hover with reduced
-  motion. Stars and menu transitions respect that preference. The base focus
-  outline, navigation selection, link text and positive rates all draw on ice.
-  A palette edit can change all four. The native disabled select in the guide
-  exposes the lack of a distinct disabled treatment. Game links have no
-  disabled behaviour.
+**Existing exceptions.** The landing page still has local display sizes,
+quotation styling, green check marks and generous section spacing. Provider
+buttons retain their own colours. The game wordmark, clock and fleet totals
+also remain local examples. Avoid copying these combinations into new screens.
+A clearer disabled select treatment remains open. Game links have no disabled state.
 
 ### Proposed follow-up work
 
-These are review proposals for [#301](https://github.com/bwoester/cold-frontier/issues/301).
-The [design vision](../doc/game-design/frontend-design-vision.md) sets the direction.
-
-1. **Check interaction first.** Review public contrast and motion in context.
-   Decide when focus, interactive text and status need independent semantic
-   roles. Keep shared values in plain CSS and expose them through existing
-   Tailwind aliases. Validate any change in game, Storybook and static cards.
-2. **Test composition across tasks.** For [#191](https://github.com/bwoester/cold-frontier/issues/191)
-   compare supply, Iron Mine and ResourcePanel on both backgrounds. Try a
-   building overview using a heading, HoloCard, ResourcePanel, progress and an
-   action. Extract a UI component when repeated markup needs shared states,
-   semantics or internal spacing. Domain components own game data and labels.
-   Pages own placement, density and responsive layout.
-3. **Trial future agent guidance.** Give an agent only the player task
-   “Find out whether I can afford a mine and see what is still missing”.
-   Record what it discovers, which pieces it reuses and any custom styling.
-   Fix discovery gaps before adopting the following proposed `AGENTS.md` text.
+For [#191](https://github.com/bwoester/cold-frontier/issues/191), compare
+composition across supply, Iron Mine and ResourcePanel in both contexts.
+Try a building overview with a heading, HoloCard, ResourcePanel, progress and
+an action. Broader migration and binding agent instructions remain open in
+[#301](https://github.com/bwoester/cold-frontier/issues/301). Trial the guidance
+with only the player task “Find out whether I can afford a mine and see what
+is still missing”. Record discovery gaps, reuse and custom styling before
+adopting the proposed `AGENTS.md` text below.
 
 > Start from the player task and states. Search the [catalogue and Vue source](#reuse-and-review-a-component)
 > and consult the [design system inventory](#design-system-inventory). Compose

@@ -431,7 +431,15 @@ try {
     const accent = guide.locator('[data-sample="--cf-ice"]')
     const readout = accent.locator('..').locator('code').last()
     await expect(readout).toHaveText(/^#[0-9a-f]{6}$/)
-    await expect(guide.getByText('Nicht messbar')).toHaveCount(0)
+    await expect(guide.getByText(/Nicht messbar|unter AA/)).toHaveCount(0)
+    for (const button of ['.btn-primary', '.btn-secondary']) {
+      const action = guide.locator('#Interaktion ' + button)
+      await action.hover()
+      await expect(action).toHaveCSS('transition-duration', '0s')
+      await expect(action).toHaveCSS('translate', 'none')
+      await expect(action).toHaveCSS('transform', 'none')
+    }
+    await guide.locator('#start').scrollIntoViewIfNeeded()
     await expect(guide.locator('.stars')).toHaveCSS('animation-name', 'none')
     if (mine) await expect(guide.locator('.entry')).toBeVisible()
     expect(await story.locator('html').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
@@ -483,6 +491,33 @@ try {
       })
     }
     await expect(readout).toHaveText(original)
+
+    // The alarm is independent of ordinary warnings, production and menu selection.
+    const attackSwatch = guide.locator('[data-sample="--cf-attack"]')
+    const alarm = guide.locator('.game-attack')
+    const initial = await attackSwatch.evaluate((el) => getComputedStyle(el).backgroundColor)
+    const otherRoles = () =>
+      dashboard
+        .locator('.game-warning, .text-warning, .game-link[aria-current="page"]')
+        .evaluateAll((elements) =>
+          elements.map((el) => {
+            const { color, backgroundColor, boxShadow } = getComputedStyle(el)
+            return [color, backgroundColor, boxShadow]
+          }),
+        )
+    const unchanged = await otherRoles()
+    expect(unchanged).toHaveLength(3)
+    await expect(alarm).toHaveCSS('border-top-color', initial)
+    try {
+      await root.evaluate((el) => el.style.setProperty('--cf-attack', '#cc00ff'))
+      await expect(attackSwatch).toHaveCSS('background-color', 'rgb(204, 0, 255)')
+      await expect(attackSwatch.locator('..')).toContainText('#cc00ff')
+      await expect(alarm).toHaveCSS('border-top-color', 'rgb(204, 0, 255)')
+      expect(await otherRoles()).toEqual(unchanged)
+    } finally {
+      await root.evaluate((el) => el.style.removeProperty('--cf-attack'))
+    }
+    await expect(alarm).toHaveCSS('border-top-color', initial)
     const sections = guide.getByRole('navigation', { name: 'Abschnitte' })
     const back = guide.locator('#Typografie').getByRole('link', { name: 'Nach oben' }).first()
     await sections.getByRole('link', { name: 'Typografie' }).press('Enter')
@@ -502,7 +537,32 @@ try {
       await page.setViewportSize({ width, height: 844 })
     }
     await sections.getByRole('link', { name: 'Interaktion' }).press('Enter')
-    await expect(guide.getByRole('heading', { name: 'Interaktion' })).toBeInViewport()
+    await expect(guide.getByRole('heading', { name: 'Interaktion', exact: true })).toBeInViewport()
+
+    for (const scenario of ['normalbetrieb', 'wasserknappheit', 'angriffsalarm']) {
+      await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
+      await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
+      const warning = story.getByText('Wasser reicht noch 6 Stunden')
+      const attack = story.getByText('Angriff auf Frosthafen')
+      await expect(warning).toHaveCount(scenario === 'normalbetrieb' ? 0 : 1)
+      await expect(attack).toHaveCount(scenario === 'angriffsalarm' ? 1 : 0)
+      if (scenario !== 'angriffsalarm') continue
+      await expect(story.locator('.game-attack')).toHaveCSS('border-top-color', initial)
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expect(story.locator('.game-attack')).toHaveCSS('animation-name', 'none')
+      await expect(story.locator('.game-attack svg')).toBeVisible()
+      await expect(warning).toBeVisible()
+      await expect(attack).toBeVisible()
+      await capture('attack')
+      if (mobile) {
+        await page.setViewportSize({ width: 320, height: 844 })
+        expect(await root.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+      }
+      await story.locator('.game-warning summary').press('Enter')
+      await expect(story.getByText(/Fehlmenge 60/)).toBeVisible()
+      if (mobile) await page.setViewportSize({ width, height: 844 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+    }
     await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
     const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
     const gameLink = (name) => story.getByRole('link', { name, exact: true })

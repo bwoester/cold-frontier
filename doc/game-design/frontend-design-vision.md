@@ -40,6 +40,8 @@ Open **Layout → GameLayout → Cold Frontier** in the [component catalogue](ht
 
 The first shared styles use a system font, tabular figures, a common spacing scale and restrained blue surfaces. Short cyan labels mark sections. Amber draws attention to shortages. HoloCards frame related content with corner accents and a static glow. Resource values use quieter surfaces so adjacent figures remain easy to scan. The starfield belongs to the surrounding layout. Its twinkle stops when the reader requests reduced motion.
 
+In Storybook, compare **Normalbetrieb**, **Wasserknappheit** and **Angriffsalarm** under **Kolonie → Frosthafen**. An attack on the player's own colony should be unmistakable even during a shortage. The [presentation pilot](../../frontend/README.md#design-system-inventory) proposes a steady red edge, a siren symbol and a prominent colony name. The amber supply warning remains available. These examples use sample data and define no attack or notification mechanics.
+
 Compare **Frosthafen** under **Kolonie → HoloCard** and **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**, with their **Neutral** stories. Check legibility and information density on phones and desktops. The static encyclopedia uses the same card on a plain page. See [the presentation review](https://github.com/bwoester/cold-frontier/issues/191) and [browser checks](../automated-verification.md#project-site-checks).
 
 ## Open questions

@@ -21,19 +21,19 @@ const navLinks = props.navLinks || [
 
 <template>
   <nav class="sticky top-0 z-100
-      flex justify-between items-center p-6 max-w-full w-full mx-auto
-      bg-dark/80 backdrop-blur-sm border-b-1 border-primary/20
-      h-24 min-h-24">
-    <RouterLink to="/" class="text-3xl font-bold text-light">COLD<span class="text-primary">FRONTIER</span></RouterLink>
+      flex flex-wrap justify-center sm:justify-between items-center gap-tight p-3 lg:p-6 w-full
+      bg-surface/80 backdrop-blur-sm border-b-1 border-brand/20
+      min-h-24">
+    <RouterLink to="/" class="text-3xl font-bold text-foreground">COLD<span class="text-brand">FRONTIER</span></RouterLink>
 
     <!-- Navigation links (shown on home page) -->
-    <ul v-if="showFullNav" class="hidden md:flex gap-8 list-none">
+    <ul v-if="showFullNav" class="hidden md:flex max-lg:order-last max-lg:w-full justify-center gap-8 list-none">
       <li v-for="(link, index) in navLinks" :key="index">
         <a
           :href="link.href"
-          class="text-light no-underline font-medium py-2 px-0 transition-colors duration-300 relative
-                hover:text-primary after:content-[''] after:absolute after:w-0 after:h-0.5
-                after:bg-primary after:bottom-0 after:left-0 after:transition-width after:duration-300
+          class="text-foreground no-underline font-medium py-2 px-0 motion-safe:transition-colors motion-safe:duration-300 relative
+                hover:text-interactive after:content-[''] after:absolute after:w-0 after:h-0.5
+                after:bg-brand after:bottom-0 after:left-0 motion-safe:after:transition-[width] motion-safe:after:duration-300
                 hover:after:w-full"
         >
           {{ link.text }}
@@ -42,7 +42,7 @@ const navLinks = props.navLinks || [
     </ul>
 
     <!-- Action buttons -->
-    <div class="flex gap-4">
+    <div v-if="$slots.actions" class="flex gap-inset">
       <slot name="actions"></slot>
     </div>
   </nav>

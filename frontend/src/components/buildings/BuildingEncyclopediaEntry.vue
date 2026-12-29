@@ -161,7 +161,7 @@ dl {
   margin: var(--cf-pad) 0;
 }
 dl div {
-  padding: calc(2 * var(--cf-unit)) var(--cf-gap);
+  padding: var(--cf-tight) var(--cf-gap);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
