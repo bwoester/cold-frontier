@@ -259,6 +259,149 @@ class Publication(unittest.TestCase):
             p.prepare(dict(number=293, sha='a'*40))
 
 
+class PublisherRuns(unittest.TestCase):
+    """Keep the accepted Git tree between runs. GitHub responses are fixtures."""
+
+    def git(self, *args):
+        cmd = ['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.org', *args]
+        return subprocess.check_output(cmd, text=True).strip()
+
+    def setUp(self):
+        self.enterContext(chdir(self.enterContext(tempfile.TemporaryDirectory())))
+        self.git('init', '-q', '-b', 'gh-pages', 'site')
+        self.enterContext(chdir('site'))
+        # Fetch the fixture's own tip through the publisher's normal branch reader.
+        self.git('config', 'remote.origin.url', '.')
+        self.enterContext(patch.dict(os.environ, GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1',
+                                     SITE='https://example.org/cold-frontier/'))
+        self.api = self.enterContext(patch.object(p, 'api'))
+        self.enterContext(patch.object(p, 'download', side_effect=site))
+        self.sibling = pull('d' * 40, 456)
+        for directory, sha in [('.', 'e' * 40), ('pr/293', 'a' * 40), ('pr/456', 'd' * 40)]:
+            root = Path(directory)
+            site(None, root)
+            if directory != '.':
+                p.label(root, int(root.name), sha)
+            build = 5 if directory == '.' else None
+            (root / 'revision.json').write_text(json.dumps(dict(sha=sha, build=build)))
+        self.git('add', '.')
+        self.git('commit', '-qm', 'A is live alongside main and a sibling')
+        self.live = self.git('rev-parse', 'HEAD')
+
+    def plan(self, pr, result='success'):
+        pulls = [self.sibling] if pr is None else [pr, self.sibling]
+        original = subprocess.check_output
+
+        def command(cmd, **kwargs):
+            if cmd[0] == 'gh':
+                return '\n'.join(map(json.dumps, pulls)).encode()
+            return original(cmd, **kwargs)
+
+        def runs(path):
+            if 'head_sha=' in path:
+                self.assertIn('head_sha=' + pr['head']['sha'], path)
+                return checks(293, result)
+            return dict(workflow_runs=[])
+
+        outputs = {}
+        self.api.side_effect = runs
+        with (patch.object(subprocess, 'check_output', command),
+              patch.object(p, 'output', outputs.__setitem__)):
+            p.plan()
+        self.assertTrue(outputs['bundle'])
+        return outputs['writes']
+
+    def store(self, writes, pr):
+        item, = writes
+        self.assertEqual(item['target'], 'pr/293')
+        self.api.side_effect = [pr, checks(293)]
+        self.assertTrue(p.prepare(item))
+        # Mirror only the accepted target, as the JamesIves step does.
+        self.git('rm', '-qr', '--ignore-unmatch', item['target'])
+        if item.get('remove'):
+            Path('candidate').rmdir()
+        else:
+            Path('candidate').rename(item['target'])
+        self.git('add', 'pr')
+        self.git('commit', '-qm', 'Update preview')
+        self.assertEqual(self.git('diff', '--name-only', self.live, 'HEAD', '--', '.',
+                                  ':(exclude)pr/293/**'), '')
+        return self.git('rev-parse', 'HEAD')
+
+    def links(self, pr):
+        posted = []
+
+        def api(path, payload=None):
+            if path == 'check-runs':
+                posted.append(payload)
+            elif path.startswith('commits/'):
+                return dict(check_runs=[])
+            else:
+                return {'pulls/293': pr, 'pulls/456': self.sibling}[path]
+
+        with chdir('..'), patch.object(p, 'api', api):
+            p.links()
+        return {check['head_sha']: check['details_url'] for check in posted}
+
+    def test_failed_deployment_then_failed_check_retries_accepted_revision(self):
+        b, c = pull('b' * 40), pull('c' * 40)
+        writes = self.plan(b)
+        accepted = self.store(writes, b)
+        self.api.side_effect = [b, self.sibling]
+        p.verify(accepted, writes)
+
+        # Pages fails after verification. The success gate lives in Actions.
+        workflow = Path(__file__).resolve().parents[1] / 'workflows/publish-site.yml'
+        links = workflow.read_text().split('\n  links:\n')[1].split('    steps:')[0]
+        self.assertIn('needs: [bundle, deploy]', links)
+        condition = next(line.split('if:', 1)[1] for line in links.splitlines() if 'if:' in line)
+        self.assertEqual(condition.strip().strip('"'), "!cancelled() && needs.deploy.result == 'success'")
+        self.assertIn('PR #293 · aaaaaaaaaaaa', self.git('show', self.live + ':pr/293/index.html'))
+
+        # A later reconciliation can deploy B even though C is now the head.
+        writes = self.plan(c, 'failure')
+        self.assertEqual(writes, [])
+        self.api.side_effect = [c, self.sibling]
+        p.verify(accepted, writes)
+        self.assertEqual(p.revision(p.branch(), 'pr/293/revision.json')['sha'], b['head']['sha'])
+        for name in ['index.html', 'docs/index.html', 'storybook/index.html']:
+            self.assertIn('PR #293 · bbbbbbbbbbbb', self.git('show', accepted + ':pr/293/' + name))
+
+        # A successful retry must not advertise B as C's preview.
+        self.assertEqual(self.links(c), {self.sibling['head']['sha']: os.environ['SITE'] + 'pr/456/'})
+
+    def test_reopen_between_stored_removal_and_deployment(self):
+        pr = pull()
+        original_url = self.links(pr)[pr['head']['sha']]
+        removal = self.plan(None)
+        self.api.side_effect = [pr]
+        self.assertFalse(p.prepare(removal[0]))  # Reopened before the write.
+        Path('candidate').rmdir()
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.live)
+
+        removal = self.plan(None)
+        removed = self.store(removal, dict(pr, state='closed'))
+        self.api.side_effect = [pr]  # Reopened after the write.
+        with self.assertRaisesRegex(ValueError, 'PR #293 changed state'):
+            p.verify(removed, removal)
+
+        for result in (None, 'failure'):
+            writes = self.plan(pr, result)
+            self.assertEqual(writes, [])
+            self.api.side_effect = [self.sibling]
+            p.verify(removed, writes)
+            self.assertFalse(Path('pr/293').exists())
+            self.assertNotIn(pr['head']['sha'], self.links(pr))
+
+        writes = self.plan(pr)
+        restored = self.store(writes, pr)
+        self.api.side_effect = [pr, self.sibling]
+        p.verify(restored, writes)
+        self.assertEqual(self.links(pr)[pr['head']['sha']], original_url)
+        self.assertEqual(self.git('rev-parse', restored + '^{tree}'),
+                         self.git('rev-parse', self.live + '^{tree}'))
+
+
 class Branch(unittest.TestCase):
     def test_first_publish_and_existing_tree(self):
         with tempfile.TemporaryDirectory() as d, chdir(d):

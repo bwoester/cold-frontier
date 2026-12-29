@@ -181,34 +181,55 @@ while protecting `/pr/`, or replaces just `pr/N/`. Each directory records its
 revision in `revision.json`. A corrupt, incomplete or oversized candidate fails
 its own job before writing. Before accepting a preview the writer rechecks
 trust, the head SHA and the latest Project site result. A pending or failed
-rerun skips that update and preserves the previous preview. Valid siblings
+rerun skips that update and preserves the accepted preview. Valid siblings
 can still deploy. Main reserves 200 MB, open previews share 750 MB and
 the remaining margin accommodates packaging. Review storage as the number
 of previews grows.
+
+### Accepted and live revisions
+
+For an open PR, **the latest checked build accepted and stored on `gh-pages`
+is the recovery point**. A successful check alone leaves the stored files
+unchanged. If A is live and deployment fails after the writer stores B, A
+remains live and B remains accepted. If C then fails its check, the next
+deployment can serve B, even when another PR triggered the run. The badge
+shows B's revision. Recovery needs no separate live revision record or
+rollback to A.
+
+A branch push with `GITHUB_TOKEN` does not trigger a Pages build. The workflow
+checks out the complete `gh-pages` tip, uploads a Pages artifact and deploys
+it explicitly. Just before deployment it checks the tip and PR states again.
+Only the deploy job receives Pages write and OIDC permissions. Only after a
+successful deployment can the links job add a **Project site preview #N**
+check, and only if the deployed revision still matches the trusted PR head.
+Its Details link opens `/cold-frontier/pr/N/`. Verify the badge before review.
+There are no automated PR comments.
+
+### Closing and reopening
 
 Closing or merging triggers reconciliation immediately, even if the source
 branch survives and no build follows. Each run compares stored preview numbers
 with open PRs to catch missed events. The writer must confirm **closed** for
 the exact PR through the API before mirroring an empty directory into
-`pr/N/`. An API failure never authorizes removal. After deployment the old
-URL and deep links return 404. Reopening and passing checks restores the same
-URL, even at the same SHA. There are no automated PR comments.
+`pr/N/`. An API failure never authorizes removal. Once cleanup deploys, the
+old hub and deep links can return 404. Main and other previews keep their files.
 
-A branch push with `GITHUB_TOKEN` does not trigger a Pages build. The workflow
-checks out the complete `gh-pages` tip, uploads a Pages artifact and deploys
-it explicitly. Just before deployment it checks the tip and PR states again.
-A late close or reopen can stop an obsolete deployment. The next run reconciles
-the current state. Only the deploy job receives Pages write and OIDC permissions.
-The links job adds a **Project site preview #N** check to the deployed PR head.
-Its Details link opens `/cold-frontier/pr/N/`. Verify the badge before review.
+- If the writer sees the PR has reopened, it skips removal.
+- If the final state check detects a reopen after removal was stored, it blocks
+  the stale deployment. The next run starts from the stored tree without
+  that directory. The hub and deep links can then return 404 while checks
+  are pending or failing, even if the original removal never went live.
+  A fresh successful admission restores the same URLs on deployment, including
+  when the head SHA is unchanged.
+
+### Rollout and recovery
 
 After merge check the first main run, then the publisher. On draft #293, open
 the check, reload a documentation article and the GameLayout story on a phone,
 then compare both with main. Verify refresh at the same URL on a new commit.
 
-The branch records accepted files. A failed deployment can leave it ahead of
-the live site. Check the last successful **deploy** job and its **bundle**
-commit to identify the published revisions. To recover after inactivity,
+Check the last successful **deploy** job and its **bundle** commit to identify
+the published revisions. To retry a failed deployment or recover after inactivity,
 dispatch **Publish project site** on main. It reconciles eligible updates and
 repacks main and open previews even if all old artifacts expired. A run with
 no new writes also retries publication from the stored tree.
