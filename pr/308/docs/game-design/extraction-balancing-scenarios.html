@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource Extraction Over a Round: Scenarios and Extreme Cases · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+<link rel="stylesheet" href="../ice/ice.css"><script type="module" src="../ice/ice.js"></script>
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #308 · 85272ee254bd</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/extraction-balancing-scenarios.md" href="https://github.com/bwoester/cold-frontier/blob/85272ee254bdd872d80582b40c89150ba2f00069/doc/game-design/extraction-balancing-scenarios.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/extraction-balancing-scenarios.html" aria-current="page">Resource Extraction Over a Round: Scenarios and Extreme Cases</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#stepwise-ice-mining">Stepwise Ice Mining</a>
+<a class="h3" href="#worked-comparison">Worked comparison</a>
+<a class="h2" href="#historical-proportional-model">Historical proportional model</a>
+<a class="h2" href="#comparison-without-a-fixed-round-length">Comparison Without a Fixed Round Length</a>
+<a class="h2" href="#reading-the-charts-why-the-curves-have-pronounced-kinks">Reading the Charts: Why the Curves Have Pronounced Kinks</a>
+<a class="h2" href="#scenario-a-very-large-medium-and-very-small-deposits">Scenario A: Very Large, Medium, and Very Small Deposits</a>
+<a class="h2" href="#scenario-b-same-deposit-different-expansion-plans">Scenario B: Same Deposit, Different Expansion Plans</a>
+<a class="h3" href="#cumulative-extraction-how-much-has-been-extracted-in-total">Cumulative Extraction: How Much Has Been Extracted in Total?</a>
+<a class="h2" href="#scenario-c-maintaining-throughput-as-yield-declines">Scenario C: Maintaining Throughput as Yield Declines</a>
+<a class="h2" href="#deriving-parameters-from-targets">Deriving Parameters from Targets</a>
+<a class="h3" href="#conversion-to-real-days-scaling-examples">Conversion to Real Days: Scaling Examples</a>
+<a class="h2" href="#open-balancing-assumptions">Open Balancing Assumptions</a>
+<a class="h2" href="#to-do-charts-for-specific-balancing-iterations">To-Do: Charts for Specific Balancing Iterations</a>
+<a class="h2" href="#reproduction-and-verification-scope">Reproduction and Verification Scope</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Resource Extraction Over a Round: Scenarios and Extreme Cases"><small data-pagefind-ignore>status: under-discussion · type: balancing-exploration</small><h1 id="resource-extraction-over-a-round-scenarios-and-extreme-cases">Resource Extraction Over a Round: Scenarios and Extreme Cases</h1>
+<h2 id="stepwise-ice-mining">Stepwise Ice Mining</h2>
+<p><strong>Why does each mine produce less ice over time?</strong> All ice mines on a planet tap the same deposit. As they extract ice, the reserve shrinks and the ice becomes less dense. At lower density, each fully supplied mine produces less ice per hour.</p>
+<p>A new mine increases total output immediately. More active mines draw down the reserve faster, so density and the yield of each mine fall sooner. At the <a href="economy.html#minimum-yield-and-survival-during-absence">minimum density</a>, the reserve stops shrinking. Supplied mines keep producing at a steady rate.</p>
+<p><strong>Try it.</strong> Compare <strong>Ice density</strong> and <strong>Per mine</strong> on the same day. Delay the second mine on planet B and see how that changes the yield of its first mine. The curves are illustrative. Actual dates and yields in the game may differ.</p>
+<div id="ice-expansion" data-pagefind-ignore></div><h3 id="worked-comparison">Worked comparison</h3>
+<p>Every <a href="economy.html#declining-yield-and-time-as-a-resource">starting planet</a> begins at <strong>30% ice density</strong>. In this example, each planet has its own deposit of 72,000 ice and each mine initially produces <strong>30 ice/h</strong>. The deposit size and production rates are illustrative.</p>
+<p>A keeps one mine running. B adds a second on day 50 and a third on day 100. Compare the density and hourly yield of an individual mine just after any activation.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Day</th>
+<th style="text-align:right">A density</th>
+<th style="text-align:right">A per mine (ice/h)</th>
+<th style="text-align:right">B mines</th>
+<th style="text-align:right">B density</th>
+<th style="text-align:right">B per mine (ice/h)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">30</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td style="text-align:right">18.196%</td>
+<td style="text-align:right">18.196</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">18.196%</td>
+<td style="text-align:right">18.196</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">11.036%</td>
+<td style="text-align:right">11.036</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6.694%</td>
+<td style="text-align:right">6.694</td>
+</tr>
+<tr>
+<td style="text-align:right">150</td>
+<td style="text-align:right">6.694%</td>
+<td style="text-align:right">6.694</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1.875%</td>
+<td style="text-align:right">1.875</td>
+</tr>
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">3.674%</td>
+<td style="text-align:right">3.674</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1.875%</td>
+<td style="text-align:right">1.875</td>
+</tr>
+</tbody>
+</table>
+<p>On day 50, B’s second mine doubles total output without changing density at that instant. Over the next 50 days the two mines extract more ice together. By day 100 each mine on B produces only 6.694 ice/h, while A’s mine still produces 11.036 ice/h. B reaches minimum density first.</p>
+<p><strong>Optional comparison on day 150.</strong> Switch between <strong>Gross extracted</strong> (all ice extracted so far) and <strong>Total rate</strong> (all mines combined right now).</p>
+<table>
+<thead>
+<tr>
+<th>Planet</th>
+<th style="text-align:right">Gross extracted (ice)</th>
+<th style="text-align:right">Total rate (ice/h)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">55,934.628</td>
+<td style="text-align:right">6.694</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">68,523.351</td>
+<td style="text-align:right">5.625</td>
+</tr>
+</tbody>
+</table>
+<p>B has extracted more ice overall, even though its mines temporarily produce less per hour in this example. The timing and whether this happens at all depend on the plan and the illustrative settings.</p>
+<p>The example assumes continuous supply, a rated capacity of 100 ice/h per mine, a floor reserve of 4,500 ice and a minimum density of 1.875%. These settings, the schedules and the 365-day window are illustrative. Gross extraction includes unfinished fractions before stock credits, consumption or overflow. Construction, interruptions, upkeep and storage are outside the example.</p>
+<p>For the game’s calculation and verification, see <a href="../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005</a> and the <a href="https://github.com/bwoester/cold-frontier/blob/85272ee254bdd872d80582b40c89150ba2f00069/doc/game-design/scenarios/deposit-extraction.feature" data-source="doc/game-design/scenarios/deposit-extraction.feature">executable scenarios</a>.</p>
+<h2 id="historical-proportional-model">Historical proportional model</h2>
+<p><strong>Balancing goal.</strong> Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. The timing targets and mine capacities remain open.</p>
+<p>The charts below use the <a href="continuous-ice-extraction.html">historical proportional model</a> to explore the effect of different expansion paths and deposit sizes. Apply these scenarios to the <a href="../architecture/adr/0005-quadratic-deposit-density.html">accepted quadratic model</a> when balancing production values. The charts model extraction only and make no prediction about actual player behavior.</p>
+<h2 id="comparison-without-a-fixed-round-length">Comparison Without a Fixed Round Length</h2>
+<p>Normalize time as x = t/T for a round length T still to be defined. For these examples, the deposit starts at R₀ = S and d₀ = 1. All mines use this deposit, are supplied, and can use their extraction capacity. The charts omit minimum yield, alternative deposits, and feedback from storage and consumers. Curves near zero illustrate where the base model falls short of the intended game behavior.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x = t/T</td>
+<td>Elapsed fraction of the round, 0 to 1</td>
+</tr>
+<tr>
+<td>P₀</td>
+<td>Initial capacity at full reference yield, for example in ice/h</td>
+</tr>
+<tr>
+<td>m(x) = P(t)/P₀</td>
+<td>Expansion path as a multiple of that capacity</td>
+</tr>
+<tr>
+<td>α = P₀T/S</td>
+<td>Dimensionless extraction intensity. Larger S means smaller α.</td>
+</tr>
+<tr>
+<td>J(x) = ∫₀ˣ m(v) dv</td>
+<td>Dimensionless cumulative reference extraction</td>
+</tr>
+</tbody>
+</table>
+<p>For the predefined expansion plans:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><mi>J</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><msub><mi>P</mi><mn>0</mn></msub></mfrac><mo>=</mo><mi>m</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><mi>J</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">d(x)=e^{-\alpha J(x)},\qquad \frac{q(x)}{P_0}=m(x)e^{-\alpha J(x)}.
+</annotation></semantics></math></span></p>
+<p>Plans are piecewise constant. Each jump in capacity represents assumed completions or upgrades. Between events, compute extraction directly with the simple interval formula. Sampling points serve only the charts. <strong>The capacity multiplier can include mine types, levels, and technologies</strong> as well as mine count.</p>
+<h2 id="reading-the-charts-why-the-curves-have-pronounced-kinks">Reading the Charts: Why the Curves Have Pronounced Kinks</h2>
+<p><strong>Plotting assumption.</strong> The plans group all expansion into three large capacity changes at 1/4, 1/2, and 3/4 of the round. In the fast plan, for example, P/P₀ rises from 3 to 8 at mid-round. This represents an assumed batch of expansions. Actual players could build more often, in smaller increments.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity shown</th>
+<th>Effect of a completion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference capacity P</td>
+<td>Jumps to the newly assumed value.</td>
+</tr>
+<tr>
+<td>Instantaneous extraction rate q</td>
+<td>Also jumps because more capacity operates at the same remaining density. Further density loss then slows extraction again.</td>
+</tr>
+<tr>
+<td>Remaining deposit R and relative density d</td>
+<td>Remain continuous and decline faster immediately after the expansion. The slopes change without jumps in quantity.</td>
+</tr>
+<tr>
+<td>Cumulative extraction A</td>
+<td>Remains continuous. Its slope rises abruptly with q. Expansion leaves quantities already extracted intact.</td>
+</tr>
+</tbody>
+</table>
+<p>The vertical dashed lines mark <strong>thirds of the round as comparison points</strong>. The pronounced kinks lie at the quarter boundaries of the assumed expansions.</p>
+<p><strong>Purpose of the charts.</strong> Show how expansion, faster density decline, later extraction rates, and cumulative output interact. Scenario A varies deposit size, B varies expansion plans, and C shows idealized compensation. A few large changes make the effects visible and exaggerate individual completions compared with gradual expansion. Timing and grouping also affect depletion and total yield, so the plans do not reproduce a known sequence of actual construction.</p>
+<p><strong>Project owner's working hypothesis (2026-11-08).</strong> In an assumed one-year round, a player might build around 50–100 ice mines, probably toward the high end. This preliminary estimate is independent of the building model, and round length remains open. Distribution across colonies, mine types, and technologies remains open, as does the distinction between mines built over a round and mines operating at the same time. The current charts have no expansion plan based on this estimate.</p>
+<p>Many staggered completions would create more and usually smaller kinks. For similar mines, an extra mine's relative contribution falls as the installed base grows. New mine types or technologies can still have larger effects. Plausible mine counts and timing depend on available buildings, output, infrastructure requirements, competing construction, and build times. For now, the charts show hypothetical model responses. Feasible strategies and the intended player experience still need validation.</p>
+<h2 id="scenario-a-very-large-medium-and-very-small-deposits">Scenario A: Very Large, Medium, and Very Small Deposits</h2>
+<p>All three curves use the same expansion plan:</p>
+<table>
+<thead>
+<tr>
+<th>Fraction of the round</th>
+<th style="text-align:right">0 to 1/4</th>
+<th style="text-align:right">1/4 to 1/2</th>
+<th style="text-align:right">1/2 to 3/4</th>
+<th style="text-align:right">3/4 to end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m = P/P₀</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table>
+<p>The capacity changes are deliberately at quarter boundaries and the comparison markers at thirds, so the target times do not coincide with a capacity jump.</p>
+<p><img src="assets/ice-extraction/round-extremes.svg" alt="Very large to very small deposits, showing efficiency, actual extraction, and detail of the barely visible loss"></p>
+<table>
+<thead>
+<tr>
+<th>Hypothetical parameters</th>
+<th style="text-align:right">α</th>
+<th style="text-align:right">Density at 1/3</th>
+<th style="text-align:right">Density at 2/3</th>
+<th style="text-align:right">Final density</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large deposit, possible iron comparison</td>
+<td style="text-align:right">0.001</td>
+<td style="text-align:right">99.96%</td>
+<td style="text-align:right">99.86%</td>
+<td style="text-align:right">99.63%</td>
+</tr>
+<tr>
+<td>Medium deposit, ice example</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">81.19%</td>
+<td style="text-align:right">49.25%</td>
+<td style="text-align:right">15.34%</td>
+</tr>
+<tr>
+<td>Small deposit, severe scarcity too early</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">18.89%</td>
+<td style="text-align:right">0.35%</td>
+<td style="text-align:right">0.000031%</td>
+</tr>
+</tbody>
+</table>
+<p>In the middle example, matching the throughput of an undepleted deposit takes around <strong>1.23 times the capacity at one-third</strong>, <strong>2.03 times at two-thirds</strong>, and <strong>6.52 times at the end</strong>. These are instantaneous comparisons using 1/d at each point. Adding actual capacity would itself change later density.</p>
+<p><strong>Interpretation.</strong> The model can produce a nearly invisible yield loss for a large deposit and an increasingly important efficiency loss for ice. The intended player experience still needs testing. Actual extraction can increase through expansion even as efficiency falls. A shortage also depends on demand and the evolution of stocks.</p>
+<p>With the large deposit and this plan, the final loss is below 0.4 percentage points. Evaluate whether that is negligible against display resolution and economic impact. Higher expansion can raise the loss. For the small deposit, the base model approaches zero, a region the planned minimum yield will need to handle differently.</p>
+<h2 id="scenario-b-same-deposit-different-expansion-plans">Scenario B: Same Deposit, Different Expansion Plans</h2>
+<p>All curves use α = 0.5 and vary only the predefined expansion:</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th style="text-align:right">First quarter</th>
+<th style="text-align:right">Second quarter</th>
+<th style="text-align:right">Third quarter</th>
+<th style="text-align:right">Last quarter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>Stop expanding at 1/3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<p>The stopped plan follows the medium plan until 1/3. The last completion was at 1/4. Expansion scheduled from 1/2 onward does not occur. Existing mines keep running. Broader effects of player absence and mine shutdowns are outside this scenario.</p>
+<p><img src="assets/ice-extraction/round-growth.svg" alt="Expansion plans and their effects on density and actual extraction"></p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th style="text-align:right">Density at 1/3</th>
+<th style="text-align:right">Density at 2/3</th>
+<th style="text-align:right">Final density</th>
+<th style="text-align:right">Final extraction in units of P₀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow</td>
+<td style="text-align:right">82.90%</td>
+<td style="text-align:right">61.93%</td>
+<td style="text-align:right">39.16%</td>
+<td style="text-align:right">1.175</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align:right">81.19%</td>
+<td style="text-align:right">49.25%</td>
+<td style="text-align:right">15.34%</td>
+<td style="text-align:right">1.227</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td style="text-align:right">77.88%</td>
+<td style="text-align:right">31.14%</td>
+<td style="text-align:right">1.83%</td>
+<td style="text-align:right">0.366</td>
+</tr>
+<tr>
+<td>Stop expanding</td>
+<td style="text-align:right">81.19%</td>
+<td style="text-align:right">58.18%</td>
+<td style="text-align:right">41.69%</td>
+<td style="text-align:right">0.834</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observation.</strong> The fast plan ends below its initial extraction rate despite twenty times the reference capacity. Slower expansion yields more at that point despite having less capacity. The instantaneous rate alone does not establish which player extracted more in total or developed a stronger economy. The next chart compares cumulative extraction. A better final rate alone does not establish a better strategy.</p>
+<p>A deposit sized for the medium plan could become a problem too early under fast expansion. Whether this rewards restraint or penalizes active players depends on reachable responses, quality of information, and actual economic trajectories. Scarcity tied only to the calendar would behave differently from extraction-driven depletion.</p>
+<h3 id="cumulative-extraction-how-much-has-been-extracted-in-total">Cumulative Extraction: How Much Has Been Extracted in Total?</h3>
+<p>The instantaneous rate q gives current extraction per hour. Cumulative A gives total extraction from the deposit since the start of the round. With the assumptions in scenario B and R₀ = S:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>q</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>u</mi><mo>=</mo><mi>S</mi><mo>−</mo><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>S</mi></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><mi>J</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">A(t)=\int_0^t q(u)\,du=S-R(t),\qquad
+\frac{A(x)}{S}=1-e^{-\alpha J(x)}=1-d(x).
+</annotation></semantics></math></span></p>
+<p>The chart shows the amount over a whole round for the same four expansion plans. The left axis gives the extracted share of the original deposit. The right axis expresses the same curves in thousands of units for the <strong>scaling example S = 864,000 units</strong> (T = 180 days, P₀ = 100 units/h, α = 0.5). Round length remains open.</p>
+<p><strong>Reading the chart.</strong> Kinks at 1/4, 1/2, and 3/4 come from the grouped expansions. The slope changes while the cumulative quantity stays continuous. Individual mine completions are not resolved.</p>
+<p><img src="assets/ice-extraction/round-cumulative.svg" alt="Cumulative extraction over the round under slow, medium, and fast expansion and an expansion stop"></p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th style="text-align:right">Extracted by 1/3, share of S</th>
+<th style="text-align:right">Extracted by 2/3, share of S</th>
+<th style="text-align:right">Extracted by round end, share of S</th>
+<th style="text-align:right">Total for example S = 864,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow</td>
+<td style="text-align:right">17.10%</td>
+<td style="text-align:right">38.07%</td>
+<td style="text-align:right">60.84%</td>
+<td style="text-align:right">525,652.74</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align:right">18.81%</td>
+<td style="text-align:right">50.75%</td>
+<td style="text-align:right">84.66%</td>
+<td style="text-align:right">731,501.31</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td style="text-align:right">22.12%</td>
+<td style="text-align:right">68.86%</td>
+<td style="text-align:right">98.17%</td>
+<td style="text-align:right">848,175.29</td>
+</tr>
+<tr>
+<td>Stop expanding</td>
+<td style="text-align:right">18.81%</td>
+<td style="text-align:right">41.82%</td>
+<td style="text-align:right">58.31%</td>
+<td style="text-align:right">503,831.21</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observation.</strong> Fast expansion leads in total quantity despite a lower instantaneous rate at round end. Extra early extraction remains in the total. A declining rate slows cumulative growth without decreasing the total. At mine completion A stays continuous while its slope can change with q. The curve flattens as it approaches S. This base model yields at most the initial quantity from one finite deposit.</p>
+<p><strong>Model property.</strong> Given the same S, initial deposit, and proportional law, A increases with cumulative reference extraction ∫P du. If one plan always has at least as much P as another, its gross cumulative extraction cannot fall behind. The fast, medium, and slow plans are ordered that way here. The stopped and slow plans are not consistently ordered by P, so their cumulative curves can cross. A lower late rate can therefore coexist with higher total extraction. If expansion timings differ, cumulative capacity up to the point of comparison determines the outcome.</p>
+<p><strong>Scope.</strong> A is gross extraction from the deposit. Consumed resources and losses due to storage limits count toward it. Construction costs and displaced build time are not deducted and belong to a separate strategy evaluation. Stocks can fall as A rises. Different extraction laws, minimum yields, or additional deposits may change the ranking.</p>
+<h2 id="scenario-c-maintaining-throughput-as-yield-declines">Scenario C: Maintaining Throughput as Yield Declines</h2>
+<p>This extreme case asks how much capacity would maintain q = P₀. In the calculation, the player can change capacity continuously, without costs or construction time. The curve describes an idealized capacity requirement.</p>
+<p>As long as throughput is fully maintained and no minimum yield applies:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mi>t</mi><mo separator="true">,</mo><mspace width="2em"/><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>x</mi><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><msub><mi>P</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mi>x</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>α</mi><mi>x</mi><mo>&lt;</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">R(t)=S-P_0t,\qquad d(x)=1-\alpha x,\qquad
+\frac{P_{\mathrm{required}}(x)}{P_0}=\frac{1}{1-\alpha x},\quad \alpha x&lt;1.
+</annotation></semantics></math></span></p>
+<p><img src="assets/ice-extraction/round-compensation.svg" alt="Idealized compensation requirement, with linear density decline and increasingly steep growth in required capacity"></p>
+<p>For α = 0.9, the required capacity multipliers are 1.82 at mid-round, 2.5 at two-thirds, and 10 at round end. For α = 1.2, the finite deposit would run out at x = 5/6 if throughput could be maintained that long. Required capacity grows without bound before that point, and real expansion would hit its limits sooner. The chart caps the display at factor 12 and stops at the depletion boundary.</p>
+<p>The asymptotic curve for constant P uses a different capacity path. Here P rises continuously and tends to infinity. The assumption cannot be met at the boundary.</p>
+<p><strong>Connection to gameplay.</strong> Mine types, costs, technologies, and build times determine attainable capacity and displaced construction time. Deriving mine counts or lost research or military development requires those inputs. Growing demand would also change the pressure to compensate.</p>
+<h2 id="deriving-parameters-from-targets">Deriving Parameters from Targets</h2>
+<p>For an assumed expansion plan, derive S from a desired relative density d* at x*:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mi>d</mi><mo lspace="0em" rspace="0em">∗</mo></msub></mrow><mrow><mi>J</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mo lspace="0em" rspace="0em">∗</mo></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mn>0</mn></msub><mi>T</mi><mtext> </mtext><mi>J</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mo lspace="0em" rspace="0em">∗</mo></msub><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mi>d</mi><mo lspace="0em" rspace="0em">∗</mo></msub></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\alpha=\frac{-\ln d_{\ast}}{J(x_{\ast})},\qquad
+S=\frac{P_0T\,J(x_{\ast})}{-\ln d_{\ast}}.
+</annotation></semantics></math></span></p>
+<p>This applies to d₀ = 1, 0 &lt; d* &lt; 1, and positive J(x*). With a different initial density use d*/d₀ in the logarithm. A single target fixes α. Two chosen targets can be met by the same deposit and expansion plan only if:</p>
+<p class='katex-block'><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mi>d</mi><mn>1</mn></msub></mrow><mrow><mi>J</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mi>d</mi><mn>2</mn></msub></mrow><mrow><mi>J</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\frac{-\ln d_1}{J(x_1)}=\frac{-\ln d_2}{J(x_2)}.
+</annotation></semantics></math></span></p>
+<p>For example, the medium plan needs α ≈ 0.536 for 80% density at one-third and α ≈ 0.489 for 50% at two-thirds. The comparison value α = 0.5 is close to both. These percentages illustrate the calculation. The meaning of “noticeable” and “problem” remains open.</p>
+<h3 id="conversion-to-real-days-scaling-examples">Conversion to Real Days: Scaling Examples</h3>
+<p>With the same normalized expansion plan and α = 0.5, choosing an illustrative starting capacity of P₀ = 100 units/h gives:</p>
+<table>
+<thead>
+<tr>
+<th>Assumed round length T</th>
+<th style="text-align:right">One-third</th>
+<th style="text-align:right">Two-thirds</th>
+<th style="text-align:right">Reference quantity S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90 days</td>
+<td style="text-align:right">Day 30</td>
+<td style="text-align:right">Day 60</td>
+<td style="text-align:right">432,000 units</td>
+</tr>
+<tr>
+<td>180 days</td>
+<td style="text-align:right">Day 60</td>
+<td style="text-align:right">Day 120</td>
+<td style="text-align:right">864,000 units</td>
+</tr>
+<tr>
+<td>360 days</td>
+<td style="text-align:right">Day 120</td>
+<td style="text-align:right">Day 240</td>
+<td style="text-align:right">1,728,000 units</td>
+</tr>
+</tbody>
+</table>
+<p>Scaling fixes the expansion plan relative to the round. If absolute build times stay the same, recalculate the expansion plan for each round length to see what players could build. S stays fixed across expansions.</p>
+<h2 id="open-balancing-assumptions">Open Balancing Assumptions</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it changes the curve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How long is a round, and what happens at its end?</td>
+<td>Determines the absolute time scale and intended pace.</td>
+</tr>
+<tr>
+<td>How do mine types, technologies, and build times develop?</td>
+<td>Determines a plausible capacity path in place of arbitrary jumps.</td>
+</tr>
+<tr>
+<td>How much capacity do slow, moderate, and highly active players build?</td>
+<td>Determines the range that balancing must cover.</td>
+</tr>
+<tr>
+<td>How do ice and water demand and stocks evolve?</td>
+<td>Reveals actual supply gaps and warning times.</td>
+</tr>
+<tr>
+<td>When do players reach other deposits, and what minimum densities should each planet type have?</td>
+<td>Determines available responses and the later part of the curve. Eligible mines continue producing at the floor without drawing down the deposit. See the <a href="economy.html#minimum-yield-and-survival-during-absence">minimum-yield rule</a>.</td>
+</tr>
+<tr>
+<td>Do targets apply to round age or colony or player age?</td>
+<td>Late entrants and new colonies need the correct reference time.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proposed measurable criteria.</strong> From around one-third, maintaining output takes a noticeable share of available construction time. From around two-thirds, a shortage is foreseeable unless the player changes sources or substantially reduces investment elsewhere. Define thresholds, warning time, and player types together. The charts alone cannot verify these effects.</p>
+<p>The next balancing iteration needs at least one plausible expansion path with build times and one demand path. Start with ranges so uncertainty in player behavior stays visible.</p>
+<h2 id="to-do-charts-for-specific-balancing-iterations">To-Do: Charts for Specific Balancing Iterations</h2>
+<ul>
+<li>[ ] Generate separate balancing charts for concrete building and planet values when balancing them or starting a first iteration with ad hoc values. Preliminary values can be used if explicitly marked as assumptions. Record building parameters (extraction capacity, build times, and operating needs), planet parameters (deposits and density), round length, and expansion plans per iteration. Produce separate SVGs for density, instantaneous extraction rate, and cumulative extraction across several expansion paths. Record parameter versions and assumptions next to the charts so results can be reproduced and compared across iterations. Model staggered completions at a finer scale. The existing large expansion batches illustrate the relationships in the model.</li>
+</ul>
+<h2 id="reproduction-and-verification-scope">Reproduction and Verification Scope</h2>
+<pre><code class="language-sh">python -m pip install matplotlib
+python doc/game-design/tools/plot_extraction_scenarios.py
+</code></pre>
+<p>The <a href="https://github.com/bwoester/cold-frontier/blob/85272ee254bdd872d80582b40c89150ba2f00069/doc/game-design/tools/plot_extraction_scenarios.py" data-source="doc/game-design/tools/plot_extraction_scenarios.py">script</a> generates the four SVGs and local PNG previews. It checks that the integral, products of interval formulas, and further subdivisions agree for all expansion plans and intensities. It checks a linear increase in capacity and the compensation equation separately. It also verifies cumulative extraction against the sum of exact interval yields and checks monotonicity and material balance. Runtime performance, the Java engine, and the full economy are outside these checks.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

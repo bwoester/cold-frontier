@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Ordering and Concurrent Actions · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #308 · 85272ee254bd</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/architecture/command-ordering.md" href="https://github.com/bwoester/cold-frontier/blob/85272ee254bdd872d80582b40c89150ba2f00069/doc/architecture/command-ordering.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary><a href="../architecture/index.html">Architecture</a></summary><div><a href="../architecture/command-ordering.html" aria-current="page">Command Ordering and Concurrent Actions</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#requirements-and-open-decisions">Requirements and Open Decisions</a>
+<a class="h2" href="#audit-requirements">Audit Requirements</a>
+<a class="h2" href="#test-cases">Test Cases</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Command Ordering and Concurrent Actions"><small data-pagefind-ignore>status: open · type: architecture-notes</small><h1 id="command-ordering-and-concurrent-actions">Command Ordering and Concurrent Actions</h1>
+<p>This open architecture question affects the entire game. A player can act through multiple tabs or devices. Input, server receipt, processing, and effective game time can occur in different orders. The requests alone cannot establish a common click order across all clients.</p>
+<h2 id="requirements-and-open-decisions">Requirements and Open Decisions</h2>
+<ul>
+<li>Determine which input order must be preserved within a client and which order takes precedence across clients.</li>
+<li>Apply an unambiguous and auditable priority rule to competing commands with the same game time. The priority may differ by mechanic.</li>
+<li>Retrying the same request must cause the action to take effect at most once.</li>
+<li>Keep shared stocks and limited slots consistent under concurrent actions. Which actions require a common order and which can be processed independently remains open.</li>
+</ul>
+<h2 id="audit-requirements">Audit Requirements</h2>
+<p>For concurrent actions, the audit trail should show the effective game time, the order used to make the decision, and the priority rule applied. It should include the commands involved and their outcomes. If a command is rejected because of a conflict, the reason should be visible. A retried request must be traceable to the same action. Resulting state changes should be traceable to the command that took effect.</p>
+<p>Server receipt and effectiveness in the game world occur at separate times. Which additional timestamps to record remains open.</p>
+<h2 id="test-cases">Test Cases</h2>
+<ul>
+<li><a href="../game-design/economy.html#s3--two-concurrent-spending-attempts">S3 – Two Concurrent Spending Attempts</a> checks competing access to the same stock.</li>
+<li><a href="../game-design/economy.html#s16--two-colonization-flights-with-one-free-colony-slot">S16 – Two Colonization Flights with One Free Colony Slot</a> checks priority, double allocation, and retried requests.</li>
+</ul>
+<p>The binding order, handling of late requests, and technical implementation remain open.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Encyclopedia · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../buildings.css">
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #308 · 85272ee254bd</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/building-encyclopedia.md" href="https://github.com/bwoester/cold-frontier/blob/85272ee254bdd872d80582b40c89150ba2f00069/doc/game-design/building-encyclopedia.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/building-encyclopedia.html" aria-current="page">Building Encyclopedia</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#iron-mine">Iron Mine</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Building Encyclopedia"><h1 id="building-encyclopedia">Building Encyclopedia</h1>
+<p>These are the current legacy prototype values. They are provisional.
+<a href="economy.html#buildings-and-construction">Construction</a> charges population once.
+<a href="economy.html#population-and-labor">Staffing</a> is a separate design question.
+The fixed hourly bill here differs from
+<a href="../architecture/adr/0006-mining-energy.html">energy per unit of mining work</a>.</p>
+<p>Browse the <a href="../../storybook/?path=/story/encyclopedia-buildings--iron-mine">player preview</a>
+or see the <a href="https://github.com/bwoester/cold-frontier/blob/85272ee254bdd872d80582b40c89150ba2f00069/doc/game-design/catalog.yaml" data-source="doc/game-design/catalog.yaml">selected IDs</a> on GitHub.</p>
+<section class="entry" aria-labelledby="iron-mine" data-v-6a3b4a42><div class="cf-panel holo-card" data-v-6a3b4a42 data-v-7ffb05d8><!--[--><i class="top-left corner-accent" aria-hidden="true" data-v-7ffb05d8></i><i class="top-right corner-accent" aria-hidden="true" data-v-7ffb05d8></i><i class="bottom-left corner-accent" aria-hidden="true" data-v-7ffb05d8></i><i class="bottom-right corner-accent" aria-hidden="true" data-v-7ffb05d8></i><!--]--><!----><!--[--><div class="sheet" data-v-6a3b4a42 data-v-7ffb05d8-s><div class="intro" data-v-6a3b4a42 data-v-7ffb05d8-s><div class="monogram" aria-hidden="true" data-v-6a3b4a42 data-v-7ffb05d8-s>IM</div><div data-v-6a3b4a42 data-v-7ffb05d8-s><h2 id="iron-mine" class="cf-heading" data-v-6a3b4a42 data-v-7ffb05d8-s>Iron Mine</h2><p data-v-6a3b4a42 data-v-7ffb05d8-s>The mine supplies the colony with iron for construction. Its machinery draws energy while it runs.</p></div></div><dl class="cf-inset" data-v-6a3b4a42 data-v-7ffb05d8-s><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Base construction time</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>2 game seconds</dd></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Construction costs</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>1 iron · 1 energy</dd></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Population cost</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>1</dd></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Account credits</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>1</dd></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Production per game hour</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>3,600 iron</dd></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Fixed upkeep per game hour</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>3,600 energy</dd></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><dt data-v-6a3b4a42 data-v-7ffb05d8-s>Added storage capacity</dt><dd data-v-6a3b4a42 data-v-7ffb05d8-s>None</dd></div></dl><p class="lore" data-v-6a3b4a42 data-v-7ffb05d8-s>The first ingot went into a plaque marking the opening of the mine. The second went into a bracket to hold it up.</p><!--[--><div data-v-6a3b4a42 data-v-7ffb05d8-s><!--[--><strong class="cf-label" data-v-6a3b4a42 data-v-7ffb05d8-s>Advisor comments</strong><ol aria-label="Advisor comments" role="list" data-v-6a3b4a42 data-v-7ffb05d8-s><!--[--><li data-v-6a3b4a42 data-v-7ffb05d8-s><b data-v-6a3b4a42 data-v-7ffb05d8-s>Algernon Fiduciary</b> The opening ceremony has consumed our entire commemorative iron budget. I have closed the account.</li><li data-v-6a3b4a42 data-v-7ffb05d8-s><b data-v-6a3b4a42 data-v-7ffb05d8-s>Quentin Quibble</b> We have located iron beneath the plaque.¹ I withdraw my objection to its position. ¹ Also beneath most of the survey team.</li><!--]--></ol><!--]--></div><div data-v-6a3b4a42 data-v-7ffb05d8-s><!--[--><strong class="cf-label" data-v-6a3b4a42 data-v-7ffb05d8-s>Dialogue</strong><ol aria-label="Dialogue" role="list" data-v-6a3b4a42 data-v-7ffb05d8-s><!--[--><li data-v-6a3b4a42 data-v-7ffb05d8-s><b data-v-6a3b4a42 data-v-7ffb05d8-s>Arminius Von Bolt</b> Ambassador! Perimeter secure. One tree remains in sight. Request permission to engage.</li><li data-v-6a3b4a42 data-v-7ffb05d8-s><b data-v-6a3b4a42 data-v-7ffb05d8-s>Elara Vex</b> General, the crew planted that tree. They wanted something from home to look at when they came up.</li><li data-v-6a3b4a42 data-v-7ffb05d8-s><b data-v-6a3b4a42 data-v-7ffb05d8-s>Arminius Von Bolt</b> Understood. Tree under observation. I’ll take first watch.</li><!--]--></ol><!--]--></div><!--]--></div><!--]--></div></section>
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
