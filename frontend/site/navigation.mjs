@@ -52,6 +52,16 @@ export async function checkNavigation(page, story, mobile, capture) {
 
     if (mobile) {
       await page.setViewportSize({ width: 320, height: 480 })
+      // Supply one oversized option without changing the app's sample colonies.
+      const name = 'Frosthafen am Südpol · Forschungsstation Nord'
+      await colony.evaluate((select, label) => select.add(new Option(label)), name)
+      await colony.selectOption(name)
+      const title = story.getByRole('heading', { name })
+      await expect(title).toBeVisible()
+      for (const element of [title, story.locator('aside'), story.locator('main')]) {
+        expect(await element.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+      }
+
       await link('Allianzen').press('Tab')
       await expect(link('Abmelden')).toBeFocused()
       await expect(link('Abmelden')).toBeInViewport({ ratio: 1 })

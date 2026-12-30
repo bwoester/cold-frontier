@@ -32,7 +32,7 @@
   }
 
   .game-field {
-    @apply mt-1 mb-panel min-h-11 rounded-lg bg-surface px-panel text-base md:text-sm;
+    @apply mt-1 mb-panel min-h-11 rounded-lg bg-surface px-panel text-ellipsis text-base md:text-sm;
     border-color: color-mix(in srgb, var(--cf-interactive) 50%, transparent);
   }
 
