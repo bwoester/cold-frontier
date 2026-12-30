@@ -58,6 +58,8 @@ The [historical knowledge base](icewars/README.md) tracks HTML evidence separate
 
 The [resource investigation](https://github.com/bwoester/cold-frontier/issues/202) connects IW-18 to [storage and offline updates](icewars/mechanics/storage.md), [ice depletion](icewars/mechanics/ice-extraction.md), [remote mining](icewars/mechanics/robot-mining.md), [production buildings](icewars/analyses/production-buildings.md) and [conversion](icewars/mechanics/conversion.md). The [iron and steel scenario](icewars/scenarios/iron-and-steel.md) links the individual accounts to the tables.
 
+The [lunar mining investigation](https://github.com/bwoester/cold-frontier/issues/314) compares the [Mondbergwerk](icewars/buildings/mondbergwerk.md) with [surface mines](icewars/analyses/production-buildings.md#what-did-a-moon-unlock). It separates the three listed products from the open question of what happens when only one store fills.
+
 The [power investigation](https://github.com/bwoester/cold-frontier/issues/309) connects [plant requirements](icewars/mechanics/power-generation.md) to [a second fuel payment and a common industrial load](icewars/scenarios/cold-start.md#when-could-the-plant-run-a-second-time). Its separate construction display gives individual quotes with uncertain queue conditions. The wiki rows give operating rates.
 
 The [steel and VV4A investigation](https://github.com/bwoester/cold-frontier/issues/307) follows the [rolling mill prerequisites](icewars/analyses/production-buildings.md#which-building-does-a-prerequisite-name), [conversion controls](icewars/mechanics/conversion.md) and [both intermediate stocks](icewars/scenarios/iron-and-steel.md#how-much-iron-reaches-the-rolling-mill).

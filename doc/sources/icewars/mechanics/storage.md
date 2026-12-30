@@ -233,6 +233,7 @@ were recalculated this way remains open.[^Q4881]
 - [Handelsgesellschaft and the monarch's trade limit](../analyses/trade-storage.md)
 - [Koloniezentrale](../buildings/koloniezentrale.md)
 - [Lager](../buildings/lager.md)
+- [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Produktionsübersicht and Fallen](production-display.md)
 - [Raid losses, protected stock and delivery](../scenarios/raid-stock.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)

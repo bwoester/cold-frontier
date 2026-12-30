@@ -241,6 +241,7 @@ were found in the cited accounts.
 - [Energie](../resources/energie.md)
 - [Evolutionsstufe and Highscore](../analyses/evolution-and-score.md)
 - [From Eisen to Stahl](../scenarios/iron-and-steel.md)
+- [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Produktionsübersicht and Fallen](production-display.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Starting a colony without power or fuel](../scenarios/cold-start.md)

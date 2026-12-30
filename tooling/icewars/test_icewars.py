@@ -4,6 +4,7 @@ from contextlib import redirect_stdout
 import csv
 from io import StringIO
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -617,8 +618,10 @@ class ObjectEvidence(unittest.TestCase):
     def test_plant_inputs_and_joint_outputs(self):
         for plant, amount, resource, target in (
             ("verbrennung", "60", "Chemie", "chemische-elemente"),
+            ("atom", "20", "Chemie", "chemische-elemente"),
             ("atom", "5", "Wasser", "wasser"),
             ("brennstoffzellen", "150", "Chemie", "chemische-elemente"),
+            ("fernwaermekomplex", "200", "Chemie", "chemische-elemente"),
             ("fernwaermekomplex", "500", "Wasser", "wasser"),
         ):
             with self.subTest(plant=plant):
@@ -633,12 +636,35 @@ class ObjectEvidence(unittest.TestCase):
         self.assertIn("The building article explicitly excludes running costs.", orbital)
         self.assertIn("[^Q2289]: [Q2289](../sources.csv) Z60-61", self.pages[Path("genetics/sonnen.md")].splitlines())
 
+    def test_lunar_products_share_one_hourly_charge(self):
+        mine = "buildings/mondbergwerk"
+        budget = self.authored(mine).partition("**What to budget.**")[2].partition("\n\n")[0]
+        budget = " ".join(budget.replace("**", "").split())
+        self.assertIn("40 Eisen, 40 Chemie and 23 Eis together per hour for 20 [Energie](../resources/energie.md)/h.",
+                      budget)
+        for label, slug in (("iron", "eisen"), ("chemicals", "chemische-elemente"), ("ice", "eis")):
+            self.assertIn(f"[{label}](../resources/{slug}.md)", budget)
+            self.assert_link(mine, "resources/" + slug, label)
+        self.assert_link(mine, "research/extraterrestrischer-bergbau", "extraterrestrischer Bergbau")
+        for page in (mine, "research/extraterrestrischer-bergbau"):
+            self.assertIn("[^Q4113]: [Q4113](../sources.csv) Z2, Z13, Z34-35",
+                          self.pages[Path(page + ".md")].splitlines())
+
     def test_second_payment_and_delivered_power(self):
         body = self.authored("scenarios/cold-start")
         restart = " ".join(body.partition("## When could the plant")[2].partition("## ")[0].split())
         self.assertIn("At minute 45 the colony has 50 energy and no chemicals", restart)
+        self.assertIn("Spend 4 energy on the producers alone", restart)
         self.assertIn("At minute 60 it has **46 energy and 15 chemicals**", restart)
-        self.assertIn("paying 4 energy and 15 chemicals and receiving 50 energy and 15 chemicals", restart)
+        interval = re.search(
+            r"Run both sides from (\d+) to (\d+)\. After paying (\d+) energy and (\d+) chemicals "
+            r"and receiving (\d+) energy and (\d+) chemicals,", restart)
+        self.assertIsNotNone(interval)
+        start, end, *amounts = map(int, interval.groups())
+        self.assertEqual((start, end), (60, 75))
+        # Q4113. Three small factories, one small iron mine and one combustion plant.
+        hourly = [3 * 5 + 1, 60, 200, 3 * 20]
+        self.assertEqual([60 * amount for amount in amounts], [(end - start) * rate for rate in hourly])
         self.assertIn("**92 energy and 15 chemicals**", restart)
         self.assertIn("This path requires permission to resume work", restart)
         load = " ".join(body.partition("## How much power reaches the mill?")[2].partition("## ")[0].split())

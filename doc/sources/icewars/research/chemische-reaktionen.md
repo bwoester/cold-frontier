@@ -25,4 +25,4 @@ Listed for [Kleine Chemiefabrik](../buildings/kleine-chemiefabrik.md) at the fir
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z6, Z34-35

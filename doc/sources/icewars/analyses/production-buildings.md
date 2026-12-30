@@ -86,6 +86,12 @@ sources:
   - id: Q4112
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics]
+  - id: Q5094
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2535
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
   - id: Q1948
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -527,9 +533,9 @@ credited production.[^Q1925][^Q3858][^Q4340][^Q3882][^Q5191][^Q5008][^Q4608]
 
 ## What did a moon unlock?
 
-A Mond opens both defence positions and extraction. Keep the two limits separate.
-
-Compare the ownership and construction conditions of the Mondbergwerk before interpreting its simultaneous outputs.
+A [moon](../features/mond.md) can host one defence station and up to
+ten [mines](../buildings/mondbergwerk.md). The station’s planetary and orbital defence
+slots are separate from the mine limit.[^Q1948][^Q5094][^Q2508]
 
 **Cross-check.** *Mond* compares the output with two small iron
 mines, two small chemical factories and a little over one crusher.
@@ -538,7 +544,11 @@ Using the smallest listed ice device gives 23 ÷ 20 = 1.15 in one
 list and 23 ÷ 21 ≈ 1.10 in the other. The comparison fits either.
 It cannot settle which crusher the writer meant.[^Q1948][^Q2508][^Q4113]
 
-The ice debit can still reduce yield. Check the different explanations in the Mondbergwerk account.
+**Could the mix change?** For ordinary mining the [planetary
+concentrations](../mechanics/ice-extraction.md) of iron and chemicals
+stay constant while ice density can fall. Lunar ice counts against
+the planet. The table gives a reference mix, leaving the lunar rates
+at other densities open.[^Q5191][^Q4113][^Q2535]
 
 ## What did a Goldmine pay?
 
@@ -621,7 +631,7 @@ for research or shipyard worlds. Neither requires that use.
 [^Q2775]: [Q2775](../sources.csv) Z10-24
 [^Q3267]: [Q3267](../sources.csv) Z10-24
 [^Q3474]: [Q3474](../sources.csv) Z10-24
-[^Q5191]: [Q5191](../sources.csv) Z29-32
+[^Q5191]: [Q5191](../sources.csv) Z29-34
 [^Q3995]: [Q3995](../sources.csv) Z1, L76
 [^Q2511]: [Q2511](../sources.csv) Z1-8
 [^Q3190]: [Q3190](../sources.csv) Z1-19, Z20-34, Z35-52, L62-102
@@ -633,6 +643,8 @@ for research or shipyard worlds. Neither requires that use.
 [^Q3048]: [Q3048](../sources.csv) Z1, L58
 [^Q4029]: [Q4029](../sources.csv) Z1, L76
 [^Q4112]: [Q4112](../sources.csv) Z1, L76
+[^Q5094]: [Q5094](../sources.csv) Z13-16
+[^Q2535]: [Q2535](../sources.csv) Z13
 [^Q1948]: [Q1948](../sources.csv) Z11-20
 [^Q2473]: [Q2473](../sources.csv) Z2-10, Z11-17, Z18-28
 [^Q3984]: [Q3984](../sources.csv) Z1

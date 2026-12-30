@@ -22,4 +22,4 @@ The [Große Chemiefabrik](../buildings/grosse-chemiefabrik.md) row changes the r
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z6-7, Z34-35

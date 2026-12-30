@@ -215,11 +215,11 @@ site restrictions or count limits for these crushers.[^Q2508][^Q3882]
 
 For example, assuming proportionality and fixed work, the later Design rate of
 21 at 30% becomes 3.5 at 5%. Neither rounding nor energy at reduced
-yield follows. A [Mondbergwerk](../analyses/production-buildings.md#what-did-a-moon-unlock)
+yield follows. A [Mondbergwerk](../buildings/mondbergwerk.md)
 supplies three resources directly to its planet without pickup. Both later accounts explicitly charge its ice
-against **planetary** density. Whether the same slope applies on the
-moon and how one full [store](storage.md) affects the other two
-outputs remain open.[^Q2535][^Q4283]
+against **planetary** density. The [comparison with a crusher](../analyses/production-buildings.md#what-did-a-moon-unlock)
+leaves the lunar slope open, as well as the response of the other
+two outputs to a full [store](storage.md).[^Q2535][^Q4283]
 
 ## Can a shortage stop the crushers?
 

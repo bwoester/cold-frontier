@@ -34,8 +34,8 @@ Research for [Mondbergwerk](../buildings/mondbergwerk.md). The [moon](../feature
 
 <!-- /icewars:links -->
 
-[^Q2473]: [Q2473](../sources.csv) Z2-10, Z11-17, Z18-28
-[^Q2508]: [Q2508](../sources.csv) Z2-18, Z19-28
-[^Q3882]: [Q3882](../sources.csv) Z1-14, Z15-23, Z24-37, L80, L89, L150
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
-[^Q5141]: [Q5141](../sources.csv) Z2-14, Z15-23, Z25-36
+[^Q2473]: [Q2473](../sources.csv) Z2, Z10, Z26-27
+[^Q2508]: [Q2508](../sources.csv) Z2, Z10, Z27-28
+[^Q3882]: [Q3882](../sources.csv) Z2, Z13, Z34-35
+[^Q4113]: [Q4113](../sources.csv) Z2, Z13, Z34-35
+[^Q5141]: [Q5141](../sources.csv) Z2, Z13, Z34-35
