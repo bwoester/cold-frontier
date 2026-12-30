@@ -4,6 +4,7 @@ import { mkdirSync } from 'node:fs'
 
 import players from '../../tooling/generated/players.json' with { type: 'json' }
 import playable from '../../tooling/generated/playable.json' with { type: 'json' }
+import { checkDisplays } from './displays.mjs'
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -49,10 +50,15 @@ try {
   expect(players.map((p) => p.id)).toEqual(mine ? ['iron-mine'] : [])
   await expect(plain.locator('.entry')).toHaveCount(players.length)
   if (mine) {
-    const card = plain.locator('.entry .cf-panel').first()
+    const card = plain.locator('.entry .holo-card').first()
     await expect(card).toBeVisible()
     await expect(card).toHaveCSS('font-variant-numeric', 'tabular-nums')
-    await expect(plain.locator('.stars')).toHaveCount(0)
+    await expect(plain.locator('.stars, .entry .card-title')).toHaveCount(0)
+    await expect(card.locator('dl.cf-inset')).toContainText('Production per game hour')
+    for (const width of [320, 1366]) {
+      await plain.setViewportSize({ width, height: 900 })
+      expect(await card.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+    }
   }
   await plain.close()
 
@@ -428,6 +434,10 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('storybook/?path=/story/design-system--overview')
     const guide = story.getByRole('main')
+    await expect(guide.getByRole('link', { name: 'HoloCard Playground' })).toHaveAttribute(
+      'href',
+      './?path=/story/design-system--holo-card-playground',
+    )
     const accent = guide.locator('[data-sample="--cf-ice"]')
     const readout = accent.locator('..').locator('code').last()
     await expect(readout).toHaveText(/^#[0-9a-f]{6}$/)
@@ -678,6 +688,7 @@ try {
       if (mobile) await page.setViewportSize({ width, height: 844 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }
+    await checkDisplays(page, story, mobile, capture)
     await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
     const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
     const gameLink = (name) => story.getByRole('link', { name, exact: true })

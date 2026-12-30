@@ -3,13 +3,18 @@ import { create } from 'storybook/theming/create'
 
 addons.setConfig({
   layoutCustomisations: {
-    // Leave room for the guide and both dashboard cards in the lighting comparison.
-    showPanel: ({ storyId }, visible) =>
-      storyId === 'design-system--overview' ||
-      storyId === 'kolonie-frosthafen--wasserknappheit' ||
-      storyId?.startsWith('kolonie-frosthafen--angriffsalarm')
-        ? false
-        : visible,
+    showPanel: ({ storyId }, visible) => {
+      if (storyId === 'design-system--holo-card-playground') return true
+      // The comparisons use their own in-canvas controls.
+      if (
+        storyId === 'design-system--overview' ||
+        storyId?.startsWith('kolonie-displayvergleich--') ||
+        storyId === 'kolonie-frosthafen--wasserknappheit' ||
+        storyId?.startsWith('kolonie-frosthafen--angriffsalarm')
+      )
+        return false
+      return visible
+    },
   },
   theme: create({
     base: 'light',

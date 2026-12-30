@@ -31,3 +31,24 @@ The default uses `--cf-ice` at 45% light strength. When a group needs a
 different light, set `--cf-holo-light` to a shared colour and
 `--cf-holo-strength` to a percentage on the common parent. Leave the reason
 for the change with the parent. The card supplies the geometry and falloff.
+
+In [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
+compare two siblings with a reference outside their parent. Select **Attack**
+and set strength to **100%** for peak red. Strength controls the glow.
+At zero the outline and highlights remain. **Auto** uses the card's actual
+padding with or without a title. The other choices use the shared spacing
+steps. Scanline visibility, pulse and period are local story experiments.
+Reduced motion keeps the light steady. **Zurücksetzen** restores the story
+defaults.
+
+For a group of related measurements, wrap the whole group once. The existing
+[ResourcePanel](../ResourcePanel.vue) owns its quiet insets and status colours.
+
+```vue
+<HoloCard>
+  <ResourcePanel :resources="resources" />
+</HoloCard>
+```
+
+See [composing displays](../../../../README.md#composing-displays) for the
+panorama and resource comparisons and the titleless encyclopedia example.

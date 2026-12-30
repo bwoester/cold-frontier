@@ -29,7 +29,7 @@ See the [design vision](../doc/game-design/frontend-design-vision.md) for visual
 ### Shared presentation
 
 Start with the task and the [catalogue](#reuse-and-review-a-component). For
-a titled group use [HoloCard](src/components/protected/holoCard/README.md).
+a major display use [HoloCard](src/components/protected/holoCard/README.md).
 For adjacent stocks use [ResourcePanel](src/components/protected/ResourcePanel.vue).
 For game navigation use [ColonyNavigation](src/components/protected/ColonyNavigation.vue).
 Each already owns its internal spacing and states.
@@ -69,6 +69,37 @@ totals use `cf-heading` with tabular digits. Below the `2xs` container width
 the totals use `text-xl` so the unit still fits beside the count with wider
 system fonts. Keep the queue and supporting labels in `cf-compact`.
 
+### Composing displays
+
+Choose the boundary by what the player needs to read together.
+
+- **Display.** One [HoloCard](src/components/protected/holoCard/README.md)
+  frames a whole instrument such as construction or fleets. Do not frame the
+  page or put another HoloCard inside. The Iron Mine already has a heading,
+  so it uses one titleless display around its description, costs and output.
+- **Quiet group.** Use `cf-inset` where neighbouring sets of figures could
+  be confused. [ResourcePanel](src/components/protected/ResourcePanel.vue)
+  keeps four readings in one description list. Below 8.25rem of content width
+  per group, rates take their own line. The longest sample stock, capacity,
+  gap and rate need about 130px at the default font size.
+- **Plain layout.** Use spacing, type and a divider for related rows, as in
+  the construction queue. The panorama supplies its own visual hierarchy.
+  Keep its existing `cf-panel` for image clipping and a quiet boundary.
+
+[Kolonie → Displayvergleich](http://localhost:6006/?path=/story/kolonie-displayvergleich--ressourcen)
+is a Storybook study. Start with **Raster**, then choose **Display** to place
+one titleless HoloCard around the same ResourcePanel. Toggle the panorama
+separately. **Angriff** changes the light for all framed displays.
+**Display · Eis** keeps the resource frame at its own defaults for comparison.
+Stock meters inside ResourcePanel stay cool in both cases. The overview's
+`panorama` and `resources` slots keep the default game layout and supply data
+in one place. The frame choices stay in the [study](src/components/protected/DisplayComparison.vue).
+
+Use [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
+to inspect the light inherited by two cards and compare it with a third
+outside the group. On phones open Controls with the bottom-right button.
+The readouts use the rendered cards. **Zurücksetzen** resets the story args.
+
 ### Design system inventory
 
 [Design System → Overview](src/designSystem/DesignSystem.vue) shows the
@@ -94,7 +125,7 @@ Compare [ice blue](http://localhost:6006/?path=/story/kolonie-frosthafen--wasser
 [static red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm)
 and the [pulse experiment](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
 with the same six-hour shortage. The [overview](src/components/protected/ColonyOverview.vue)
-sets the inherited light on the two cards together. The projection changes
+sets the inherited light on the dashboard for its two displays. The projection changes
 colour through the frame, surface and controls. The resource display, navigation,
 warning and keyboard focus keep their own colours. Only the
 [Storybook experiment](src/components/protected/ColonyOverview.stories.css)
@@ -128,8 +159,8 @@ A clearer disabled select treatment remains open. Game links have no disabled st
 
 ### Proposed follow-up work
 
-For [#191](https://github.com/bwoester/cold-frontier/issues/191), compare
-composition across supply, Iron Mine and ResourcePanel in both contexts.
+The choice of frames and emergency lighting in the [display study](#composing-displays)
+remains open for [#191](https://github.com/bwoester/cold-frontier/issues/191).
 Try a building overview with a heading, HoloCard, ResourcePanel, progress and
 an action. Broader migration and binding agent instructions remain open in
 [#301](https://github.com/bwoester/cold-frontier/issues/301). Trial the guidance

@@ -20,7 +20,7 @@ defineProps<{
     <div
       v-for="(resource, key) in resources"
       :key="key"
-      class="cf-inset grid items-center gap-x-tight gap-y-1 p-tight sm:grid-cols-[auto_1fr] sm:p-panel"
+      class="cf-inset @container grid items-center gap-x-tight gap-y-1 p-tight sm:grid-cols-[auto_1fr] sm:p-panel"
     >
       <dt class="cf-label sm:col-start-2">{{ resource.name }}</dt>
       <dd
@@ -30,7 +30,10 @@ defineProps<{
         <span v-if="typeof resource.icon === 'string'">{{ resource.icon }}</span>
         <component :is="resource.icon" v-else :size="26" />
       </dd>
-      <dd class="flex flex-wrap items-baseline justify-between gap-x-tight sm:col-start-2">
+      <!-- Below the width of the longest stock, gap and rate, align all rates on a second row. -->
+      <dd
+        class="flex flex-wrap items-baseline justify-between gap-x-tight @max-[8.25rem]:flex-col sm:col-start-2"
+      >
         <span>
           <strong class="cf-quantity">{{ resource.stock.toLocaleString('de-DE') }}</strong>
           <span class="cf-figure text-muted">

@@ -1,16 +1,21 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { TriangleAlert } from '@lucide/vue'
 import { resources } from './colonyResources'
 import AttackAlarm from './AttackAlarm.vue'
 import ResourcePanel from './ResourcePanel.vue'
 import HoloCard from './holoCard/HoloCard.vue'
-import panorama from './frosthafen.svg'
+import ColonyPanorama from './ColonyPanorama.vue'
 
-withDefaults(defineProps<{ colony: string; waterShortage?: boolean; underAttack?: boolean }>(), {
-  waterShortage: true,
-})
+const props = withDefaults(
+  defineProps<{ colony: string; waterShortage?: boolean; underAttack?: boolean }>(),
+  {
+    waterShortage: true,
+  },
+)
 const normalSupply = { ...resources, water: { ...resources.water, production: '+40/h' } }
+const supply = computed(() => (props.waterShortage ? resources : normalSupply))
 const route = useRoute()
 
 const fleets = [
@@ -22,26 +27,21 @@ const fleets = [
 </script>
 
 <template>
-  <div class="space-y-panel">
-    <header v-if="route.name === 'game-dashboard'" class="cf-panel relative overflow-hidden">
-      <img
-        :src="panorama"
-        alt=""
-        class="absolute inset-0 size-full object-cover object-right opacity-40 lg:opacity-100"
-      />
-      <div
-        class="relative px-5 py-9 max-lg:bg-linear-to-r max-lg:from-night/70 max-lg:to-transparent lg:py-12"
-      >
-        <p class="cf-label">Kolonie · Übersicht</p>
-        <h1 class="cf-title mt-1">{{ colony }}</h1>
-      </div>
-    </header>
+  <div
+    class="space-y-panel"
+    :class="{ 'emergency-light': underAttack && route.name === 'game-dashboard' }"
+  >
+    <slot v-if="route.name === 'game-dashboard'" name="panorama">
+      <ColonyPanorama class="cf-panel" :colony="colony" />
+    </slot>
     <header v-else class="flex flex-wrap items-baseline justify-between gap-tight">
       <h1 class="cf-heading">{{ route.meta.title }}</h1>
       <span class="text-ice">{{ colony }}</span>
     </header>
     <AttackAlarm v-if="route.name === 'game-dashboard' && underAttack" :colony="colony" />
-    <ResourcePanel :resources="waterShortage ? resources : normalSupply" />
+    <slot name="resources" :resources="supply">
+      <ResourcePanel :resources="supply" />
+    </slot>
     <template v-if="route.name === 'game-dashboard'">
       <details v-if="waterShortage" class="game-warning">
         <summary class="flex cursor-pointer flex-wrap items-center gap-tight">
@@ -51,7 +51,7 @@ const fleets = [
         </summary>
         <p class="mt-tight text-muted">Zufluss 40/h · Verbrauch 100/h · Fehlmenge 60/h</p>
       </details>
-      <div class="grid gap-inset lg:grid-cols-2" :class="{ 'emergency-light': underAttack }">
+      <div class="grid gap-inset lg:grid-cols-2">
         <HoloCard title="Bauaufträge">
           <div class="flex flex-wrap justify-between gap-tight">
             <strong>Eisförderanlage</strong><span>01:42:08</span>

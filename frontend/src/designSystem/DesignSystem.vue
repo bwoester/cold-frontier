@@ -292,6 +292,18 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
 
     <section id="Flächen" class="space-y-3">
       <h2 class="cf-heading">Flächen und Effekte</h2>
+      <p class="cf-compact text-muted">
+        Im
+        <a class="cf-link" target="_top" href="./?path=/story/design-system--holo-card-playground"
+          >HoloCard Playground</a
+        >
+        beleuchtest du zwei Displays gemeinsam. Im
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-displayvergleich--ressourcen"
+          >Displayvergleich</a
+        >
+        wechselst du zwischen dem ruhigen Raster und einem gemeinsamen Rahmen für alle vier
+        Ressourcen.
+      </p>
       <div
         v-for="context in ['Neutral', 'Sternenhimmel']"
         :key="context"
