@@ -1,4 +1,10 @@
 @layer components {
+  /* The parent sets the scope of an alarm. Each HoloCard resolves its own light. */
+  .emergency-light {
+    --cf-holo-light: var(--cf-attack);
+    --cf-holo-strength: 100%;
+  }
+
   .game-field {
     @apply rounded-md border border-line bg-night p-tight text-sm text-interactive;
     color-scheme: dark;

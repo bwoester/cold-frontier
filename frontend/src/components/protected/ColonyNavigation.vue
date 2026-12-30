@@ -23,7 +23,8 @@ function closeMenu() {
   >
     <header class="flex items-center justify-between gap-2 px-1 py-2">
       <div class="flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
-        <Snowflake class="text-ice" aria-hidden="true" />Cold Frontier
+        <Snowflake class="shrink-0 text-accent" aria-hidden="true" />
+        <div>Cold Frontier<slot name="status" /></div>
       </div>
       <button
         ref="toggle"
@@ -39,7 +40,9 @@ function closeMenu() {
     </header>
     <div :id="menuId" :class="{ 'hidden md:block': !open }">
       <select v-model="colony" aria-label="Kolonie" class="game-field my-2 w-full">
-        <option v-for="name in colonies" :key="name">{{ name }}</option>
+        <option v-for="name in colonies" :key="name" :value="name">
+          <slot name="option" :colony="name">{{ name }}</slot>
+        </option>
       </select>
       <nav aria-label="Spiel">
         <ul

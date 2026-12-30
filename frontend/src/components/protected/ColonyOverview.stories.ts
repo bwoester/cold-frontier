@@ -4,6 +4,7 @@ import GameDashboard from '../../views/protected/GameDashboard.vue'
 import ColonyOverview from './ColonyOverview.vue'
 import ProtectedLayout from './ProtectedLayout.vue'
 import ExampleIndicators from './ExampleIndicators.vue'
+import EmpireNavigationExample from './EmpireNavigationExample.vue'
 import { colonies } from './gameNavigationData'
 import { resources } from './colonyResources'
 import './ColonyNavigation.stories.css'
@@ -64,6 +65,20 @@ export const NavigationA: Story = {
 export const NavigationB: Story = {
   name: 'Navigation B · Lichtkante',
   parameters: { navigation: 'nav-review nav-edge' },
+}
+export const NavigationC: StoryObj<typeof EmpireNavigationExample> = {
+  name: 'Navigation C · Imperium',
+  args: { underAttack: false, ignis: false, pulse: false },
+  argTypes: {
+    underAttack: { name: 'Angriff auf Frosthafen', control: 'boolean' },
+    ignis: { name: 'Angriff auf Ignis Prime', control: 'boolean' },
+    pulse: { name: 'Puls', control: 'boolean' },
+  },
+  render: (args) => ({
+    components: { EmpireNavigationExample },
+    setup: () => ({ args }),
+    template: '<EmpireNavigationExample v-bind="args" />',
+  }),
 }
 export const Lager: Story = {
   name: '12 Vorräte · Eisblau',

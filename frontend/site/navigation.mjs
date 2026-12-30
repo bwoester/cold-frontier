@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test'
+import { expectSynchronousPulse } from './displays.mjs'
 
 export async function checkNavigation(page, story, mobile, capture) {
   const menu = story.getByRole('button', { name: 'Spielmenü' })
@@ -20,10 +21,10 @@ export async function checkNavigation(page, story, mobile, capture) {
     }
   }
 
-  for (const variant of ['navigation-a', 'navigation-b']) {
+  for (const variant of ['navigation-a', 'navigation-b', 'navigation-c']) {
     await page.goto('storybook/?path=/story/kolonie-frosthafen--' + variant)
     await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
-    await expect(story.locator('.holo-card').first()).toBeInViewport({ ratio: 1 })
+    await expect(story.locator('main .holo-card').first()).toBeInViewport({ ratio: 1 })
     await open()
     await expect(link('Übersicht')).toHaveCSS('flex-direction', 'row')
     await expect(link('Flotten')).toHaveCSS('flex-direction', 'row-reverse')
@@ -72,4 +73,47 @@ export async function checkNavigation(page, story, mobile, capture) {
       await page.setViewportSize({ width: 390, height: 844 })
     }
   }
+
+  // Start on a safe colony. The empire is already under attack with the menu closed.
+  await page.goto(
+    'storybook/?path=/story/kolonie-frosthafen--navigation-c&args=ignis:true;pulse:true',
+  )
+  const status = story.getByRole('status')
+  await expect(status).toHaveText('Angriff auf Ignis Prime')
+  await expect(status).toBeInViewport({ ratio: 1 })
+  const cards = story.locator('.holo-card')
+  await expect(cards).toHaveCount(5)
+  await expect(cards.locator('.holo-card')).toHaveCount(0)
+  const lights = () =>
+    cards.evaluateAll((elements) =>
+      elements.map((el) => {
+        const css = getComputedStyle(el)
+        const token = (name) => css.getPropertyValue(name)
+        return {
+          attack: token('--holo-light') === token('--cf-attack'),
+          pulse: getComputedStyle(el, '::before').animationName !== 'none',
+        }
+      }),
+    )
+  const ice = { attack: false, pulse: false }
+  const alarm = { attack: true, pulse: true }
+  // Reduced motion holds the light steady even when the story requests a pulse.
+  expect(await lights()).toEqual([{ attack: true, pulse: false }, ice, ice, ice, ice])
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(lights).toEqual([alarm, ice, ice, ice, ice])
+  await capture('navigation-c-empire')
+  await open()
+  await expect(colony).toHaveValue('Frosthafen')
+  await expect(colony.locator('option')).toHaveText([
+    'Frosthafen',
+    'Ignis Prime · Angriff',
+    'Verdant Echo',
+  ])
+  await colony.selectOption('Ignis Prime')
+  if (mobile) await colony.press('Escape')
+  await expect(story.getByRole('heading', { name: 'Ignis Prime' })).toBeVisible()
+  await expect.poll(lights).toEqual(Array(5).fill(alarm))
+  await expectSynchronousPulse(story.locator('main').locator('..'))
+  await capture('navigation-c-local')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
 }

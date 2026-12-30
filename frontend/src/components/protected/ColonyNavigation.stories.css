@@ -1,13 +1,22 @@
 @reference '../../assets/theme.css';
 
-/* #312 · Both proposals use the same menu, route and space in ProtectedLayout. */
-.nav-review aside {
-  @apply sticky top-0 z-10 flex max-h-dvh flex-col border-b bg-night p-0 md:h-dvh md:border-b-0;
+/* #312 · Keep the header accessible while the list scrolls inside its frame. */
+.nav-review:not(.nav-holo) aside,
+.nav-holo .empire {
+  @apply sticky top-0 z-10;
 
   /* Tabbing past logout must reveal the focused action, even below a full-height menu. */
   &:has(button[aria-expanded='true']):has(+ main :focus-visible) {
     @apply max-md:top-auto;
   }
+}
+
+.nav-review:not(.nav-holo) aside {
+  @apply max-h-dvh border-b bg-night md:h-dvh md:border-b-0;
+}
+
+.nav-review aside {
+  @apply flex flex-col p-0;
 
   header {
     @apply min-h-14 shrink-0 px-panel py-1;
@@ -93,5 +102,33 @@
       var(--cf-glow),
       inset -1px 0 var(--cf-highlight),
       2px 0 var(--cf-tight) var(--cf-highlight);
+  }
+}
+
+/* C · Use the same inset between all five displays and around the layout. */
+.nav-holo main {
+  @apply p-inset max-md:pt-0;
+}
+
+.nav-holo .empire {
+  @apply self-start p-inset md:w-60 md:shrink-0 md:pr-0;
+
+  /* Keep scrolling text out of the translucent mobile menu. Fade in the gap between halos. */
+  @variant max-md {
+    background: linear-gradient(var(--cf-surface) calc(100% - var(--cf-pad)), transparent);
+  }
+
+  /* The menu already provides the card's inner spacing. */
+  > .holo-card {
+    padding: 0;
+  }
+
+  aside {
+    @apply w-full border-0 bg-transparent;
+    max-height: calc(100dvh - 2 * var(--cf-pad) - 2px);
+  }
+
+  header > div {
+    @apply text-accent;
   }
 }

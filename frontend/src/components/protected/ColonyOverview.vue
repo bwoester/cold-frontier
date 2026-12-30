@@ -112,10 +112,3 @@ const fleets = [
     </template>
   </div>
 </template>
-
-<style scoped>
-.emergency-light {
-  --cf-holo-light: var(--cf-attack);
-  --cf-holo-strength: 100%;
-}
-</style>
