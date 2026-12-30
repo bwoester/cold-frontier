@@ -9,6 +9,7 @@ addons.setConfig({
       if (
         storyId === 'design-system--overview' ||
         storyId?.startsWith('kolonie-displayvergleich--') ||
+        storyId?.startsWith('kolonie-ressourcenvergleich--') ||
         storyId === 'kolonie-frosthafen--wasserknappheit' ||
         storyId?.startsWith('kolonie-frosthafen--angriffsalarm')
       )

@@ -108,6 +108,27 @@ to inspect the light inherited by two cards and compare it with a third
 outside the group. On phones open Controls with the bottom-right button.
 The readouts use the rendered cards. **Zurücksetzen** resets the story args.
 
+### Comparing resource summaries
+
+Open [Kolonie → Ressourcenvergleich](http://localhost:6006/?path=/story/kolonie-ressourcenvergleich--dicht).
+On a phone, expand **Vergleich** to change a setting and collapse it to see
+the first screen. These controls belong to the story. They reset when
+you open a new preset.
+
+- Switch **Fläche** between **Einzelfelder** and **Durchgehend**. Both use
+  one HoloCard and the same ResourcePanel description list. In continuous
+  mode the hourly rate sits beside the label, leaving the full line below
+  for stock and capacity. The bars still show storage fill.
+- Choose four or twelve stocks under **Beispieldaten**. **Kennzahlen**
+  adds a separate row for colony and account figures without storage bars.
+  The extra readings are [story fixtures](src/components/protected/ResourceComparison.vue).
+  They define no resources, population rules or production recipes.
+- Switch **Zuerst** to move the panorama before or after the resource
+  summary in reading order. The colony name stays with the stock. The
+  attack banner precedes it and the supply disclosure follows it.
+- Keep **Wasserknappheit** fixed while changing **Beleuchtung**. The
+  shortage changes the water rate independently of the light.
+
 ### Colour roles and review
 
 Choose colours by purpose. The parent sets the light and

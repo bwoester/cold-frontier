@@ -29,18 +29,22 @@ const fleets = [
 <template>
   <div
     :class="[
-      $slots.panorama && $slots.resources ? 'space-y-inset' : 'space-y-panel',
+      ($slots.panorama || $slots.panoramaAfterResources) && $slots.resources
+        ? 'space-y-inset'
+        : 'space-y-panel',
       { 'emergency-light': underAttack && route.name === 'game-dashboard' },
     ]"
   >
-    <slot v-if="route.name === 'game-dashboard'" name="panorama">
-      <ColonyPanorama class="cf-panel" :colony="colony" />
-    </slot>
+    <template v-if="route.name === 'game-dashboard'">
+      <slot v-if="!$slots.panoramaAfterResources" name="panorama">
+        <ColonyPanorama class="cf-panel" :colony="colony" />
+      </slot>
+      <AttackAlarm v-if="underAttack" :colony="colony" />
+    </template>
     <header v-else class="flex flex-wrap items-baseline justify-between gap-tight">
       <h1 class="cf-heading">{{ route.meta.title }}</h1>
       <span class="text-ice">{{ colony }}</span>
     </header>
-    <AttackAlarm v-if="route.name === 'game-dashboard' && underAttack" :colony="colony" />
     <slot name="resources" :resources="supply">
       <ResourcePanel :resources="supply" />
     </slot>
@@ -53,6 +57,7 @@ const fleets = [
         </summary>
         <p class="mt-tight text-muted">Zufluss 40/h · Verbrauch 100/h · Fehlmenge 60/h</p>
       </details>
+      <slot name="panoramaAfterResources" />
       <div class="grid gap-inset lg:grid-cols-2">
         <HoloCard title="Bauaufträge">
           <div class="flex flex-wrap justify-between gap-tight">

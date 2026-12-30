@@ -317,6 +317,14 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           >pulsierendem Alarm</a
         >.
       </p>
+      <p class="cf-compact text-muted">
+        Im
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-ressourcenvergleich--dicht"
+          >Ressourcenvergleich</a
+        >
+        wechselst du zwischen Einzelfeldern und einer durchgehenden Fläche. Vergleiche vier und
+        zwölf Vorräte und wähle, ob das Panorama zuerst erscheint.
+      </p>
       <div
         v-for="context in ['Neutral', 'Sternenhimmel']"
         :key="context"

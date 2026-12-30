@@ -21,6 +21,30 @@ export async function expectSynchronousPulse(group, seconds = 5) {
   expect(high.every((value) => value === 1)).toBe(true)
 }
 
+// Read the actual nested elements, including the SVG and both sides of each progress bar.
+function stockColours(stocks) {
+  return stocks.locator(':scope > div').evaluateAll((groups) =>
+    groups.map((group) => {
+      const style = (selector) => getComputedStyle(group.querySelector(selector))
+      const neutral = {
+        label: style('dt').color,
+        icon: style('svg').color,
+        stock: style('strong').color,
+        capacity: style('.text-muted').color,
+        meter: style('progress').color,
+        track: style('progress').backgroundColor,
+        contour: style('progress').boxShadow,
+      }
+      if (!group.classList.contains('cf-inset')) return neutral
+      return {
+        ...neutral,
+        line: getComputedStyle(group).borderTopColor,
+        fill: getComputedStyle(group).backgroundColor,
+      }
+    }),
+  )
+}
+
 // Use the published manager controls, not a second set of inputs inside the story.
 export async function checkDisplays(page, story, mobile, capture) {
   const cards = story.locator('.holo-card')
@@ -143,24 +167,6 @@ export async function checkDisplays(page, story, mobile, capture) {
   const stocks = story.locator('dl[aria-label="Ressourcen"]')
   await expect(cards).toHaveCount(2)
   const stockText = await stocks.textContent()
-  // Read the actual nested elements, including the SVG and both sides of each progress bar.
-  const stockColours = () =>
-    stocks.locator('.cf-inset').evaluateAll((groups) =>
-      groups.map((group) => {
-        const style = (selector) => getComputedStyle(group.querySelector(selector))
-        return {
-          label: style('dt').color,
-          icon: style('svg').color,
-          stock: style('strong').color,
-          capacity: style('.text-muted').color,
-          meter: style('progress').color,
-          track: style('progress').backgroundColor,
-          contour: style('progress').boxShadow,
-          line: getComputedStyle(group).borderTopColor,
-          fill: getComputedStyle(group).backgroundColor,
-        }
-      }),
-    )
   const statuses = await rates()
   expect(statuses).toHaveLength(4)
   const warning = story.locator('.game-warning')
@@ -172,15 +178,13 @@ export async function checkDisplays(page, story, mobile, capture) {
   await expect(stocks).toHaveText(stockText)
   await expect(cards.locator('.holo-card')).toHaveCount(0)
   expect((await projections())[0]).toEqual(reference)
-  const cool = await stockColours()
+  const cool = await stockColours(stocks)
   await menu('Beleuchtung').selectOption({ label: 'Angriff' })
   await expect(story.locator('.game-attack')).toBeVisible()
   expect((await projections()).map((p) => p.glow)).toEqual([red.glow, red.glow, red.glow])
-  const warm = await stockColours()
+  const warm = await stockColours(stocks)
   expect(warm).toHaveLength(4)
-  warm.forEach((group, i) => {
-    for (const key of Object.keys(group)) expect(group[key], key).not.toBe(cool[i][key])
-  })
+  expectRelit(cool, warm)
   expect(await rates()).toEqual(statuses)
   await expect(warning).toHaveCSS('color', amber)
   if (mobile) {
@@ -203,7 +207,7 @@ export async function checkDisplays(page, story, mobile, capture) {
     attack,
   ])
   await fits()
-  expect(await stockColours()).toEqual(cool)
+  expect(await stockColours(stocks)).toEqual(cool)
   expect(await rates()).toEqual(statuses)
   const pulseGroup = story.locator('.frosthafen-pulse')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -238,7 +242,7 @@ export async function checkDisplays(page, story, mobile, capture) {
         glow: alarm ? red.glow : reference.glow,
         opacity: '1',
       })
-    expect(await stockColours()).toEqual(alarm ? warm : cool)
+    expect(await stockColours(stocks)).toEqual(alarm ? warm : cool)
     const panorama = cards.first()
     await expect(panorama).toHaveCSS('padding', '0px')
     await expect(panorama.locator('.corner-accent')).toHaveCount(4)
@@ -276,4 +280,99 @@ export async function checkDisplays(page, story, mobile, capture) {
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }
   }
+
+  await checkResourceComparison(page, story, mobile, capture)
+}
+
+function expectRelit(cool, warm) {
+  expect(warm).toHaveLength(cool.length)
+  warm.forEach((group, i) => {
+    for (const key of Object.keys(group)) expect(group[key], key).not.toBe(cool[i][key])
+  })
+}
+
+async function checkResourceComparison(page, story, mobile, capture) {
+  await page.goto('storybook/?path=/story/kolonie-ressourcenvergleich--ressourcen')
+  const cards = story.locator('.holo-card')
+  const stocks = cards.locator('dl[aria-label="Ressourcen"]')
+  const rows = stocks.locator(':scope > div')
+  const menu = (name) => story.getByRole('combobox', { name })
+  const toggle = story.getByRole('button', { name: /Vergleich/ })
+  const read = () =>
+    rows.evaluateAll((groups) =>
+      groups.map((group) => {
+        const bar = group.querySelector('progress')
+        return [group.textContent, bar.value, bar.max]
+      }),
+    )
+  const separator = () =>
+    rows.nth(1).evaluate((el) => getComputedStyle(el, '::before').borderInlineStart)
+  const rates = () =>
+    stocks
+      .locator('.text-gain, .text-warning')
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).color))
+  await expect(cards).toHaveCount(4)
+  await expect(cards.first().locator('progress')).toHaveCount(4)
+  await expect(cards.nth(1).locator('header img')).toBeVisible()
+  const original = await read()
+  if (mobile) {
+    await page.setViewportSize({ width: 320, height: 844 })
+    await toggle.tap()
+  }
+  await menu('Beispieldaten').selectOption({ label: '12 Vorräte' })
+  await expect(rows).toHaveCount(12)
+  expect((await read()).slice(0, 4)).toEqual(original)
+  await story.getByLabel('Kennzahlen').check()
+  await story.getByLabel('Wasserknappheit').check()
+  await expect(cards.first().locator('dl')).toHaveCount(3)
+  await expect(cards.first().locator('progress')).toHaveCount(12)
+  const dense = await read()
+  const cool = await stockColours(stocks)
+  const line = await separator()
+  expect(line).toContain('solid')
+  const statuses = await rates()
+  expect(statuses).toHaveLength(12)
+  const continuousHeight = await stocks.evaluate((el) => el.offsetHeight)
+  expect(
+    await rows.evaluateAll((groups) =>
+      groups.every((group) => {
+        const css = getComputedStyle(group)
+        return (
+          css.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+          css.backgroundImage === 'none' &&
+          css.borderWidth === '0px' &&
+          css.borderRadius === '0px' &&
+          group.scrollWidth <= group.clientWidth
+        )
+      }),
+    ),
+  ).toBe(true)
+  await menu('Fläche').selectOption('insets')
+  await expect(stocks.locator('.cf-inset')).toHaveCount(12)
+  expect(await read()).toEqual(dense)
+  expect(await stocks.evaluate((el) => el.offsetHeight)).toBeGreaterThan(continuousHeight)
+  await menu('Zuerst').selectOption('panorama')
+  await expect(cards.first().locator('header img')).toBeVisible()
+  await expect(cards.nth(1).locator('.cf-inset')).toHaveCount(12)
+  await menu('Fläche').selectOption('continuous')
+  await menu('Beleuchtung').selectOption('attack')
+  await expect(story.locator('.game-attack')).toContainText('Frosthafen')
+  expectRelit(cool, await stockColours(stocks))
+  expect(await separator()).not.toBe(line)
+  expect(await rates()).toEqual(statuses)
+  expect(await read()).toEqual(dense)
+  await menu('Zuerst').selectOption('resources')
+  await expect(cards.first().locator('progress')).toHaveCount(12)
+  await expect(cards.nth(1).locator('header img')).toBeVisible()
+  await menu('Beleuchtung').selectOption('pulse')
+  const group = story.locator('.frosthafen-pulse')
+  await expect(group).toHaveCSS('animation-name', 'none')
+  if (mobile) {
+    await toggle.tap()
+    await page.setViewportSize({ width: 390, height: 844 })
+  }
+  await capture('shared-resources')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expectSynchronousPulse(group)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
 }
