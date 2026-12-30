@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Pattern for Simulation Decisions · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #315 · 4f00ac84bdbe</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/architecture/simulation-decision-strategies.md" href="https://github.com/bwoester/cold-frontier/blob/4f00ac84bdbe15f551f0e6ea645d56914c8a1a45/doc/architecture/simulation-decision-strategies.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary><a href="../architecture/index.html">Architecture</a></summary><div><a href="../architecture/simulation-decision-strategies.html" aria-current="page">Strategy Pattern for Simulation Decisions</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#where-the-strategy-fits">Where the strategy fits</a>
+<a class="h3" href="#operating-selection-and-restart-order">Operating selection and restart order</a>
+<a class="h2" href="#starting-with-a-simple-strategy">Starting with a simple strategy</a>
+<a class="h2" href="#candidate-decisions">Candidate decisions</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Strategy Pattern for Simulation Decisions"><small data-pagefind-ignore>status: proposed · type: architecture-notes</small><h1 id="strategy-pattern-for-simulation-decisions">Strategy Pattern for Simulation Decisions</h1>
+<p>Use the Strategy pattern where several valid ways of making the same gameplay decision already exist. This gives each use case room to start with a simple policy and improve it once scenarios show what players need. For example, the first upkeep policy could use a stable order among equally prioritized buildings. Later, it could prefer buildings where shutdown and recovery would cost the player more.</p>
+<h2 id="where-the-strategy-fits">Where the strategy fits</h2>
+<p>The domain rules define when a decision is due, which constraints every outcome must satisfy, and what happens after the decision. The strategy receives the relevant state and constraints and selects a valid outcome. A strategy can rank individual candidates when they are independent or choose a feasible allocation when the candidates share resources. The domain validates and applies the outcome at the effective game time and records the decision and its reason where players or tests need to see it.</p>
+<p>For competing upkeep, every strategy must respect resident priority, causal support, binary eligibility, pooled paid coverage and atomic funding. In one invocation it returns a complete feasible operating selection, considering the resulting supply as well as demand, including changes to production, storage and other services. Newly completed and eligible recovery candidates may displace incumbents. Internal iterative evaluation is permitted without trial side effects. The domain validates the selection and applies actual funding and <a href="resource-simulation-contract.html#building-specific-upkeep-effects">building-specific effects</a>. No requirement to maximize output or minimize shutdowns. Shared conformance tests assert feasibility, deterministic outcomes, timing and no trial effects; strategy-specific tests assert policy choices. Avoiding pointless exchanges and requiring improvement for voluntary redistribution are candidate quality goals, not accepted universal constraints; refine in <a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a>. See <a href="../game-design/economy.html#pooled-upkeep-settlement">accepted upkeep rules</a>.</p>
+<p>For competing recipe funding, a deterministic strategy can assign a feasible discrete bill to any otherwise eligible pool. It may prefer a pool currently unable to work. A feasibility check for actual work still applies to every pool before any elapsed work accrues. If an operating selection under #106 relies on recipe output, its validation must use causally feasible work under the resulting funding choices. The selection cannot count output from a recipe that lacks funding or usable inputs. Trial evaluation has no effect on stock. Funding decisions follow the <a href="../game-design/economy.html#pooled-processing-per-colony-and-recipe">recipe rules</a>. Broader reservation schemes remain a separate decision in <a href="https://github.com/bwoester/cold-frontier/issues/44">#44</a>.</p>
+<p><strong>Ordinary recipe allocation (<a href="https://github.com/bwoester/cold-frontier/issues/130">#130</a>, <a href="https://github.com/bwoester/cold-frontier/blob/4f00ac84bdbe15f551f0e6ea645d56914c8a1a45/economy-core/README.md#sharing-continuous-inputs" data-source="economy-core/README.md">implemented in economy-core</a>).</strong> For a given operating set, the core determines eligible pools, usable supply and priority claims. An interchangeable strategy shares the available continuous inputs. The first strategy uses <a href="../game-design/economy.html#sharing-resources-between-upkeep-and-recipes">joint progressive filling</a>. The core validates the proposed work rates, derives actual withdrawals and production, and checks full upkeep. Use the same allocation policy for trials and settlement. A failed check can require a different operating set even when a different allocation policy could have kept every building running.</p>
+<p>Give each use case an extension point shaped by its own inputs and result. A staffing policy and an upkeep policy can follow the same pattern with separate contracts. Introduce the extension point when there is a concrete choice to vary.</p>
+<h3 id="operating-selection-and-restart-order">Operating selection and restart order</h3>
+<p><strong>Accepted contract for the first iteration.</strong> In one decision the upkeep selection strategy returns the complete proposed operating set and an explicit recovery validation order for the selected automatic restarts. The validation order is a named part of the strategy result. It is independent of the iteration order of the operating set and applies to validation at a single effective game time. Ordered batches must account for exactly the selected recovery count of every type. A type may recur in a sequence such as two pumps, one generator and three more pumps. Keep those batches in order. Continuing operation and first activation have separate eligibility and supply checks even if the same type is also due for recovery.</p>
+<p>The core checks the supplied order against the shared supply available for recovery at the effective boundary. Each step accounts for its claim in the trial. A newly recovering facility contributes its output over the following elapsed interval. Its output cannot fund its own admission or another recovery in the same round. The core validates the resulting operating set, including resident service, shared storage, mixed upkeep and pooled renewal. Only a valid complete proposal commits funding and facility transitions. An invalid proposal fails as a whole. Checking the proposed sequence requires no search for a different recovery order.</p>
+<p>The reusable contract tests cover order and membership, missing, excess or ineligible quantities, competition for the same supply and rejection without side effects. Equivalent candidate iteration orders, replay and checkpoint restore must reproduce both membership and order. A strategy may pick either of two legal orders according to its policy. For a pump and a cooled generator due together at empty water stock, putting the pump first cannot justify the generator. Repeat with sufficient water already delivered to allow both. <a href="https://github.com/bwoester/cold-frontier/issues/123">Selection policy</a> · <a href="https://github.com/bwoester/cold-frontier/issues/124">Core contract tests</a> · <a href="https://github.com/bwoester/cold-frontier/issues/126#accepted-rules-for-the-first-iteration">Recovery rules</a></p>
+<h2 id="starting-with-a-simple-strategy">Starting with a simple strategy</h2>
+<p>A stable order by building type and eligibility or a reproducible draw can serve as a first strategy where the game rules leave candidates equally eligible. Ordering by type can repeatedly favor the same type. A draw can distribute that advantage across decisions, but the same decision must produce the same outcome on replay. Derive the draw from stable simulation inputs, such as the identity of the decision and the effective game time, with candidates in a stable order.</p>
+<p>Given the same initial state, rules, selected strategy, and inputs, evaluate the same decision the same way regardless of candidate iteration order or whether the simulation advances directly or in segments. Compare later strategies on the same scenarios. Keep legality and timing expectations shared. Assert the chosen outcome and explanation for each strategy separately where they differ.</p>
+<h2 id="candidate-decisions">Candidate decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Strategies to compare</th>
+<th>Tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assign available workers to buildings</td>
+<td>Longest-waiting vacancy or preserving the colony's fully staffed production mix</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a> and <a href="https://github.com/bwoester/cold-frontier/issues/48">#48</a></td>
+</tr>
+<tr>
+<td>Choose which facilities to shut down on a pooled shortfall</td>
+<td>Stable ordering, reproducible draw among equally prioritized demands, or preference based on shutdown and recovery costs</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a></td>
+</tr>
+<tr>
+<td>Allocate or reserve inputs for a production restart</td>
+<td>Accumulate unused proportional shares, reserve inputs for the next feasible batch, or plan against future stocks and completion times</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/44">#44</a></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://github.com/bwoester/cold-frontier/issues/43">allocation experiment</a> tracks the comparison of feasible allocation approaches.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

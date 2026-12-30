@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 0005 — Quadratic density for mineable deposits · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../site.css">
+
+
+<script defer src="../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #315 · 4f00ac84bdbe</div>
+<header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/adr/0005-quadratic-deposit-density.md" href="https://github.com/bwoester/cold-frontier/blob/4f00ac84bdbe15f551f0e6ea645d56914c8a1a45/doc/architecture/adr/0005-quadratic-deposit-density.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary><a href="../../architecture/index.html">Architecture</a></summary><div><details open><summary><a href="../../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../../architecture/adr/0005-quadratic-deposit-density.html" aria-current="page">ADR 0005 — Quadratic density for mineable deposits</a></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#context">Context</a>
+<a class="h2" href="#decision">Decision</a>
+<a class="h2" href="#alternative-considered-proportional-to-remaining-deposit">Alternative considered: proportional to remaining deposit</a>
+<a class="h2" href="#worked-examples">Worked examples</a>
+<a class="h2" href="#consequences-and-verification">Consequences and verification</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:ADR 0005 — Quadratic density for mineable deposits"><h1 id="adr-0005--quadratic-density-for-mineable-deposits">ADR 0005 — Quadratic density for mineable deposits</h1>
+<p>Status: Accepted<br>
+Date: 2026-12-07<br>
+Scope: the shared depletion law for mineable planetary deposits. Ice is the first implementation and verification case. <a href="https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7481413134">Owner decision</a></p>
+<h2 id="context">Context</h2>
+<p>Mining should progressively reduce yield per mine. The decline should be apparent in play and remain continuous and nonincreasing under ordinary extraction, including fast expansion and long rounds. Extra capacity can increase total output immediately and accelerate later depletion. With a fixed capacity, a lower density means a lower yield. The <a href="../../game-design/economy.html#minimum-yield-and-survival-during-absence">accepted floor rule</a> keeps supported mining productive at minimum efficiency and stops debiting the deposit at that boundary.</p>
+<p>The core advances in continuous game time. Partitioning, checkpoint restoration and exact ordering of economically consequential events must preserve discrete outcomes. Public time uses <code>Instant</code> and <code>Duration</code> as the preferred types. Internal crossings can fall between public timestamps. See the <a href="../economy-core.html">economy-core guidelines</a> and <a href="../../game-design/colony-phases.html">boundary phases</a>.</p>
+<h2 id="decision">Decision</h2>
+<p>Use the same depletion algorithm for every mineable planetary deposit. Density above the floor is proportional to the <strong>square of the remaining deposit share</strong>. Resource and planet type supply parameters to this shared calculation. A resource and planet type can have different reference deposits, initial densities and minimum densities. Ice requires a positive floor. Floor values and finite exhaustion rules for other resources remain open. With a zero floor, the quadratic law approaches zero but reaches neither zero reserve nor zero yield at a finite exposure. A finite stop would require an explicit rule. Let <code>S</code> be the original reference deposit, <code>R</code> the remaining deposit, <code>d0</code> the density at <code>S</code>, and <code>P</code> the pooled supported capacity before applying density. Above the floor, density is <code>d0 × (R/S)^2</code>, gross rate is <code>P × density</code>, and the deposit decreases by that gross output. Once the floor is reached, retain the deposit and continue ordinary production at floor efficiency.</p>
+<p>Tune the shared law so the decline is noticeable for ice and has little practical impact for other mineable resources over plausible expansion paths and intended round lengths. Keep the distinction in deposit parameters. <a href="https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7481577979">Balancing decision</a></p>
+<p>Use a rational threshold reserve <code>Rf</code> for this law and derive the configured minimum density as <code>d0 × (Rf/S)^2</code>. This preserves an exact crossing with rational settings. If a target percentage gives an irrational reserve, balance against a nearby representable floor. For example, with <code>d0 = 1</code>, choosing <code>Rf/S = 28/125</code> gives 5.0176%. Exact arbitrary floor percentages would require revisiting this parameterization.</p>
+<p>Above the floor, let <code>H = ∫P dt</code> be the accumulated rated capacity over the interval. Integrating gives <code>1/R = 1/R_open + d0 × H / S^2</code>. Invert this relation to find the required exposure for a target reserve <code>R_target &gt; 0</code> as <code>H = (S^2/d0) × (1/R_target − 1/R_open)</code>. A next whole unit above the floor provides a rational reserve target once opening fractional work is accounted for. If it crosses the floor, take the exact work to the floor first and complete the remainder at the floor rate. Rational settings and constant rational rates within each regime give rational reserves, gross work and crossing times. Reciprocal reserve changes compose under addition of exposure. At the floor, work adds linearly. This supports direct advancement and splitting at actual capacity changes, without periodic simulation steps.</p>
+<h2 id="alternative-considered-proportional-to-remaining-deposit">Alternative considered: proportional to remaining deposit</h2>
+<p>The <a href="../../game-design/continuous-ice-extraction.html">earlier proportional model</a> used <code>d0 × R/S</code>. Both models admit direct advancement and give monotone density curves. The proportional model gives exponential reserve decay and logarithmic crossing times. Even rational scenario inputs can produce irrational event times and continuous stock balances. The issue is propagation of those times through the economy, such as a recipe funding immediately on extraction and subsequently changing supply.</p>
+<p>The <a href="https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7478821214">coupled investigation</a> demonstrated symbolic time and quantity expressions, certified interval comparisons, explicit detection of ties, and preservation of symbolic state through a checkpoint. Equal-time credits from distinct deposits can require an algebraic identity. Refining overlapping intervals alone cannot prove equality. Unresolved order needs an explicit failure contract. A rate change at an irrational instant can also introduce exponentials of symbolic exposure and exceed the prototype's supported expression family. Independent findings are recorded in the <a href="https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7478882241">review</a>.</p>
+<p>The quadratic law avoids that extra representation and comparison machinery for this slice. It keeps exact event comparisons and coupled settlement compatible with the existing rational core when inputs and governing rates are rational. This is a reduction in implementation and verification scope. Java performance has yet to be measured.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p><strong>A whole unit funds a recipe.</strong> Start with 100 ice in the deposit, no ice in stock, <code>d0 = 1</code>, and 10 ice/h of supported capacity. The first unit is earned at reserve 99. A funded water operation takes exactly one minute.</p>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>First usable ice, hours from start</th>
+<th>Water operation completes, hours from start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proportional</td>
+<td><code>10 × ln(100/99)</code> ≈ 361.812090726052 seconds</td>
+<td><code>10 × ln(100/99) + 1/60</code> ≈ 421.812090726052 seconds</td>
+</tr>
+<tr>
+<td>Quadratic</td>
+<td><code>10/99</code> ≈ 363.636363636364 seconds</td>
+<td><code>233/1980</code> ≈ 423.636363636364 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Under the proportional law the first completion falls just after 421,812,090,726 ns. Rounding down to that public instant can let a player spend one unit of continuously earned water before it exists. In the quadratic example the corresponding neighboring public instants are 423,636,363,636 and 423,636,363,637 ns. Comparing the exact fraction to both instants preserves the distinction without logarithm bounds. Existing phases decide what a player can use at a proven tie.</p>
+<p><strong>A capacity change and a floor.</strong> In the quadratic fixture, double supported capacity to 20 ice/h at the first credit and set <code>Rf = 20</code>, giving a 4% floor. Before the capacity change the reserve reaches 99 at <code>10/99 h</code>. The next regime takes <code>500 × (1/20 − 1/99) h</code> to reach the floor at <code>1985/99 h</code> from the start. The reserve then stays at 20 while the mines earn <code>4/5 ice/h</code>. A checkpoint before or after the change can retain exact remaining reserve and fractional work. Resuming adds no new earnings for time already settled. With proportional decay, even a capacity change at the first discrete credit moves the next regime's anchor to a logarithmic time.</p>
+<p><strong>Balancing comparison.</strong> On the same medium expansion path with separately tuned deposit parameters, 20% and 50% per-mine loss occur around days 63 and 119 for the proportional law, and 59 and 121 for the quadratic law. The marks are comparison points. With a common illustrative floor of 5% and capacity held constant from day 180 to day 730, the curves reach the floor around days 230 and 365 respectively. The quadratic curve preserves a longer tail at low yield. This timing difference was accepted. These comparisons do not establish production values or when a colony will experience a shortage.</p>
+<h2 id="consequences-and-verification">Consequences and verification</h2>
+<ul>
+<li>Retain the current phase order, fractional extraction progress, and the distinction between gross extraction, deposit debits, spendable stock and overflow. At the floor, gross output continues while deposit debit is zero.</li>
+<li>Verify direct and subdivided advancement, restore, pauses and capacity changes, floor crossing, near-coincident events and exact ties. Keep exact internal comparisons where outcomes depend on order. Define how public timestamps project internal events.</li>
+<li>Check rational number growth and runtime with representative workloads before choosing implementation limits. Keep planet and building values, the timing of player-visible pressure, and production implementation separate from this decision. Revisit if new depletion mechanics or an exact arbitrary floor percentage materially change the arithmetic requirements.</li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
