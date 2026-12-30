@@ -12,27 +12,17 @@
         },
         "kolonie-frosthafen--wasserknappheit": {
           "id": "kolonie-frosthafen--wasserknappheit",
-          "name": "Wasserknappheit",
+          "name": "Eisblau · Wasserknappheit",
           "warning": "No static snippet: the `setup` return value could not be read statically."
         },
         "kolonie-frosthafen--angriffsalarm": {
           "id": "kolonie-frosthafen--angriffsalarm",
-          "name": "A · Angriffsalarm",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
-        },
-        "kolonie-frosthafen--angriffsalarm-dezent": {
-          "id": "kolonie-frosthafen--angriffsalarm-dezent",
-          "name": "B · Dezentes Rot",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
-        },
-        "kolonie-frosthafen--angriffsalarm-stark": {
-          "id": "kolonie-frosthafen--angriffsalarm-stark",
-          "name": "C · Starkes Rot",
+          "name": "Angriffsalarm · Statisches Rot",
           "warning": "No static snippet: the `setup` return value could not be read statically."
         },
         "kolonie-frosthafen--angriffsalarm-puls": {
           "id": "kolonie-frosthafen--angriffsalarm-puls",
-          "name": "D · Langsamer Puls",
+          "name": "Angriffsalarm · Pulsierendes Rot",
           "warning": "No static snippet: the `setup` return value could not be read statically."
         }
       }
