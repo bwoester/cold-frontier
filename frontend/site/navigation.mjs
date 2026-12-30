@@ -119,14 +119,18 @@ export async function checkNavigation(page, story, mobile, capture) {
 
   if (!mobile) {
     // End the local attack first. The global signal must last until the final target clears.
-    const frosthafen = page.locator('#control-underAttack')
-    await frosthafen.press('Space')
+    const frosthafen = page.locator('label[for="control-underAttack"]')
+    await frosthafen.click()
     await expect(status).toHaveText('Angriff auf Frosthafen und Ignis Prime')
-    await page.locator('#control-ignis').press('Space')
+    // The preview and manager update separately. Wait for the shareable URL as well.
+    await expect(page).toHaveURL(/underAttack:/)
+    await page.locator('label[for="control-ignis"]').click()
     await expect(status).toHaveText('Angriff auf Frosthafen')
+    await expect(page).not.toHaveURL(/ignis:/)
     await expect.poll(lights).toEqual([{ attack: true, pulse: false }, ice, ice, ice, ice])
-    await frosthafen.press('Space')
+    await frosthafen.click()
     await expect(status).toBeEmpty()
+    await expect(page).not.toHaveURL(/underAttack:/)
     await expect.poll(lights).toEqual(Array(5).fill(ice))
     await expect(colony).toHaveValue('Ignis Prime')
   }
