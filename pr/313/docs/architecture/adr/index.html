@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture decision records · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../site.css">
+
+
+<script defer src="../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #313 · 111624615fb0</div>
+<header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/adr/README.md" href="https://github.com/bwoester/cold-frontier/blob/111624615fb0d3b43a64a8a42dc6ff328d700ce2/doc/architecture/adr/README.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary><a href="../../architecture/index.html">Architecture</a></summary><div><details open><summary><a href="../../architecture/adr/index.html" aria-current="page">Architecture decision records</a></summary><div><a href="../../architecture/adr/0001-isolated-economy-core.html">ADR 0001 — Isolated economy core</a>
+<a href="../../architecture/adr/0002-colony-stateless-computation.html">ADR 0002 — Colony consistency boundary and stateless computation</a>
+<a href="../../architecture/adr/0003-domain-oriented-encapsulation.html">ADR 0003 — Domain-oriented encapsulation</a>
+<a href="../../architecture/adr/0004-aggregated-state.html">ADR 0004 — Aggregated state and immutable boundary contracts</a>
+<a href="../../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005 — Quadratic density for mineable deposits</a>
+<a href="../../architecture/adr/0006-mining-energy.html">ADR 0006 — Mining energy follows supported work</a>
+<a href="../../architecture/adr/0007-static-documentation-publishing.html">ADR 0007 — Static documentation publishing</a>
+<a href="../../architecture/adr/0008-building-catalog.html">ADR 0008 — Generate separate building catalogs at authoring time</a></div></details></div></details></nav></details>
+
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Architecture decision records"><h1 id="architecture-decision-records">Architecture decision records</h1>
+<p>Records of significant decisions, their context, alternatives and consequences. Status: Proposed, Accepted, Superseded or Rejected. Current cross-cutting guidelines are in <a href="../economy-core.html">Economy core</a>. Detailed discussions remain in linked issues.</p>
+<ul>
+<li><a href="0001-isolated-economy-core.html">ADR 0001 — Isolated economy core</a></li>
+<li><a href="0002-colony-stateless-computation.html">ADR 0002 — Colony consistency boundary and stateless computation</a></li>
+<li><a href="0003-domain-oriented-encapsulation.html">ADR 0003 — Domain-oriented encapsulation</a></li>
+<li><a href="0004-aggregated-state.html">ADR 0004 — Aggregated state and immutable boundary contracts</a></li>
+<li><a href="0005-quadratic-deposit-density.html">ADR 0005 — Quadratic density for mineable deposits</a></li>
+<li><a href="0006-mining-energy.html">ADR 0006 — Mining energy follows supported work</a></li>
+<li><a href="0007-static-documentation-publishing.html">ADR 0007 — Static documentation publishing</a></li>
+<li><a href="0008-building-catalog.html">ADR 0008 — Generate separate building catalogs at authoring time (Proposed)</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

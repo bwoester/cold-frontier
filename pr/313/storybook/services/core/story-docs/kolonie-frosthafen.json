@@ -1,0 +1,32 @@
+{
+  "components": {
+    "kolonie-frosthafen": {
+      "id": "kolonie-frosthafen",
+      "name": "ColonyOverview",
+      "path": "./src/components/protected/ColonyOverview.stories.ts",
+      "stories": {
+        "kolonie-frosthafen--normalbetrieb": {
+          "id": "kolonie-frosthafen--normalbetrieb",
+          "name": "Normalbetrieb",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        },
+        "kolonie-frosthafen--wasserknappheit": {
+          "id": "kolonie-frosthafen--wasserknappheit",
+          "name": "Eisblau · Wasserknappheit",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        },
+        "kolonie-frosthafen--angriffsalarm": {
+          "id": "kolonie-frosthafen--angriffsalarm",
+          "name": "Angriffsalarm · Statisches Rot",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        },
+        "kolonie-frosthafen--angriffsalarm-puls": {
+          "id": "kolonie-frosthafen--angriffsalarm-puls",
+          "name": "Angriffsalarm · Pulsierendes Rot",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

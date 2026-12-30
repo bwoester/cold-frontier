@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-tick retirement coverage · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../site.css">
+
+
+<script defer src="../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #313 · 111624615fb0</div>
+<header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/simulation-baseline/coverage.md" href="https://github.com/bwoester/cold-frontier/blob/111624615fb0d3b43a64a8a42dc6ff328d700ce2/doc/architecture/simulation-baseline/coverage.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary><a href="../../architecture/index.html">Architecture</a></summary><div><details open><summary><a href="../../architecture/simulation-baseline/index.html">Simulation baseline for #68</a></summary><div><a href="../../architecture/simulation-baseline/coverage.html" aria-current="page">Fixed-tick retirement coverage</a></div></details></div></details></nav></details>
+
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Fixed-tick retirement coverage"><h1 id="fixed-tick-retirement-coverage">Fixed-tick retirement coverage</h1>
+<p>The reference implementation and retired tests are available at <a href="https://github.com/bwoester/cold-frontier/tree/9e1273c4d65479ffe8a6fbba236a16feef19fd25">the pre-removal revision</a>. This inventory accompanies <a href="https://github.com/bwoester/cold-frontier/issues/68">#68</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Retired case</th>
+<th>Game-time coverage and differences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supplied mine, including direct and partitioned calls</td>
+<td>The extraction acceptance scenarios cover checkpoints and fractional carry. <code>ColonyGameTimeTest</code> compares direct and subdivided ordered production events, final state and stock. Upkeep now settles separately from production and can trigger shutdown.</td>
+</tr>
+<tr>
+<td>Multiple tick lengths and repeated target</td>
+<td>Exact-time extraction measures the production threshold independently of a step size. The exact construction and mining subdivision test includes a repeated target and compares the full event list.</td>
+</tr>
+<tr>
+<td>Queued mine becomes productive after construction</td>
+<td>The exact construction and mining test and extraction acceptance scenarios verify completion, activation and subsequent production. The supplied mine and facility-phase scenarios cover upkeep and activation. Completion on a tick grid and the initial queue delay are historical behavior.</td>
+</tr>
+<tr>
+<td>Off-grid target rejected</td>
+<td>The game-time coordinator accepts exact targets including those between events. The construction and mining test observes fractional completion and production timestamps.</td>
+</tr>
+<tr>
+<td>Signed production carry, whole iron and player credits</td>
+<td>Extraction acceptance checks retained carry. <code>ColonyStorageCreditTest</code> covers simultaneous iron and player credit routing, nonnegative production validation, and migration of accrued legacy energy demand into upkeep. Signed net production is replaced by output and upkeep.</td>
+</tr>
+<tr>
+<td>Recipe prepayment, shortfall, progress, and storage</td>
+<td>Water and pooled processing acceptance, <code>ColonyGameTimeTest</code> and <code>ColonyStorageCreditTest</code> cover funding from colony stock, completion, prioritization, shortage and restore, and constrained output. Work begins with funded progress at the effective start boundary. Legacy standalone recipe state and tick-level aggregation are retired.</td>
+</tr>
+<tr>
+<td>Progress service completion and consumption</td>
+<td>Progress service unit tests advance exact work and still check one-time consumption. The game-time construction test verifies that a 3-second build with a 1.1 multiplier completes at 3.3 seconds. Legacy whole-second rounding is retired.</td>
+</tr>
+</tbody>
+</table>
+<p><code>GameTimeCoordinator</code> still calls <code>Planet.handleInput</code> and <code>Planet.handleQueuedUnits</code>. The construction queue and progress record, ledger, exact <code>game-time</code> clock, colony state and ordered colony audit continue through the existing game-time path. The retired <code>tick</code> and <code>remainder</code> values were used by the legacy test fixture and had no game-time restore reader. The shared storage envelope is now <code>{&quot;payload&quot;: ...}</code>. NATS watcher notifications still identify their bucket and key, and a deletion carries a null payload. Storage writes can happen outside simulation phases, so their envelope carries only the payload. Colony audit payloads continue to carry their exact effective game time, and checkpoints keep the exact clock and progress in their own payloads. No migration of old event envelopes is required. Input messages also drop their unused tick stamp. The active input phases still process queued messages in the same order.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
