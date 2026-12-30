@@ -75,13 +75,45 @@
         "kolonie-displayvergleich--angriff": {
           "id": "kolonie-displayvergleich--angriff",
           "name": "D · Ressourcendisplay bei Angriff",
-          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison attack framedResources />\n</template>",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison framedResources lighting=\"attack\" />\n</template>",
           "template": [
             "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
             {
               "kind": "attr",
-              "arg": "attack",
-              "text": " attack",
+              "arg": "framedResources",
+              "text": " framedResources",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": " lighting=\"attack\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "framedResources",
+                "lighting"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "kolonie-displayvergleich--normalbetrieb": {
+          "id": "kolonie-displayvergleich--normalbetrieb",
+          "name": "Gesamtansicht · Normalbetrieb",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison framedPanorama framedResources overview />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "attr",
+              "arg": "framedPanorama",
+              "text": " framedPanorama",
               "space": " "
             },
             {
@@ -91,10 +123,109 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview",
+              "space": " "
+            },
+            {
               "kind": "props",
               "except": [
+                "overview",
                 "framedResources",
-                "attack"
+                "framedPanorama"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "kolonie-displayvergleich--alarm": {
+          "id": "kolonie-displayvergleich--alarm",
+          "name": "Gesamtansicht · Statischer Alarm",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison\n    framedPanorama\n    framedResources\n    lighting=\"attack\"\n    overview\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "attr",
+              "arg": "framedPanorama",
+              "text": "\n    framedPanorama",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "framedResources",
+              "text": "\n    framedResources",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"attack\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": "\n    overview",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "overview",
+                "framedResources",
+                "framedPanorama",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-displayvergleich--puls": {
+          "id": "kolonie-displayvergleich--puls",
+          "name": "Gesamtansicht · Pulsierender Alarm",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison framedPanorama framedResources lighting=\"pulse\" overview />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "attr",
+              "arg": "framedPanorama",
+              "text": " framedPanorama",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "framedResources",
+              "text": " framedResources",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": " lighting=\"pulse\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "overview",
+                "framedResources",
+                "framedPanorama",
+                "lighting"
               ],
               "separator": " ",
               "spread": true,

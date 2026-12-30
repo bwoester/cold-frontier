@@ -47,7 +47,26 @@
             "declarations": []
           },
           {
-            "name": "attack",
+            "name": "lighting",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "\"ice\" | \"attack\" | \"pulse\" | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "\"ice\" | \"attack\" | \"pulse\" | undefined",
+              "schema": [
+                "undefined",
+                "\"ice\"",
+                "\"attack\"",
+                "\"pulse\""
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "overview",
             "global": false,
             "description": "",
             "tags": [],
@@ -339,8 +358,27 @@
             "category": "props"
           }
         },
-        "attack": {
-          "name": "attack",
+        "lighting": {
+          "name": "lighting",
+          "description": "",
+          "type": {
+            "name": "enum",
+            "value": [
+              "ice",
+              "attack",
+              "pulse"
+            ],
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "\"ice\" | \"attack\" | \"pulse\""
+            },
+            "category": "props"
+          }
+        },
+        "overview": {
+          "name": "overview",
           "description": "",
           "type": {
             "name": "boolean",
@@ -354,7 +392,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type DisplayComparisonProps = {\n  framedResources?: boolean;\n  framedPanorama?: boolean;\n  attack?: boolean;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type DisplayComparisonProps = {\n  framedResources?: boolean;\n  framedPanorama?: boolean;\n  lighting?: \"ice\" | \"attack\" | \"pulse\";\n  overview?: boolean;\n}\n```",
       "renderer": "vue3"
     }
   }

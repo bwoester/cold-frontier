@@ -1,0 +1,1 @@
+@property --frosthafen-halo{syntax: "<number>"; inherits: true; initial-value: 1;}@media (prefers-reduced-motion: no-preference){.frosthafen-pulse.emergency-light,.holo-pulse{animation:frosthafen-light var(--pulse-period, 5s) ease-in-out infinite}.holo-card:before{opacity:var(--frosthafen-halo, 1)}}@keyframes frosthafen-light{0%,to{--frosthafen-halo: .4}50%{--frosthafen-halo: 1}}
