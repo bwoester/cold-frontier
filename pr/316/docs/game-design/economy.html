@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetary Economy · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+<script src="../mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #316 · 1625e5fff2db</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/economy.md" href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/economy.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/economy.html" aria-current="page">Planetary Economy</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#target-experience-project-goal">Target Experience (Project Goal)</a>
+<a class="h2" href="#distinctions-observed-in-the-current-code">Distinctions Observed in the Current Code</a>
+<a class="h2" href="#production-and-dependencies">Production and Dependencies</a>
+<a class="h3" href="#production-and-upkeep-definitions">Production and upkeep definitions</a>
+<a class="h3" href="#resource-settlement-catalog">Resource settlement catalog</a>
+<a class="h2" href="#declining-yield-and-time-as-a-resource">Declining Yield and Time as a Resource</a>
+<a class="h3" href="#continuous-extraction-between-events">Continuous Extraction Between Events</a>
+<a class="h3" href="#minimum-yield-and-survival-during-absence">Minimum Yield and Survival During Absence</a>
+<a class="h2" href="#population-housing-and-water-supply">Population, Housing, and Water Supply</a>
+<a class="h3" href="#feedback-case-water-production-needs-labor">Feedback Case: Water Production Needs Labor</a>
+<a class="h3" href="#autonomous-starting-habitat-proposal">Autonomous Starting Habitat (Proposal)</a>
+<a class="h3" href="#priority-during-water-shortages">Priority During Water Shortages</a>
+<a class="h3" href="#colony-survival-and-critical-supply">Colony Survival and Critical Supply</a>
+<a class="h3" href="#pooled-upkeep-settlement">Pooled upkeep settlement</a>
+<a class="h3" href="#resource-allocation-audit">Resource Allocation Audit</a>
+<a class="h3" href="#planned-verification">Planned Verification</a>
+<a class="h2" href="#population-and-labor">Population and Labor</a>
+<a class="h3" href="#construction-costs-ongoing-consumption-and-staffing">Construction Costs, Ongoing Consumption, and Staffing</a>
+<a class="h3" href="#allocation-and-productivity-during-understaffing">Allocation and Productivity During Understaffing</a>
+<a class="h2" href="#buildings-and-construction">Buildings and Construction</a>
+<a class="h3" href="#costs-cancellation-and-progress">Costs, Cancellation, and Progress</a>
+<a class="h3" href="#construction-completion-and-production-progress">Construction Completion and Production Progress</a>
+<a class="h3" href="#pooled-extraction-per-colony-and-resource">Pooled Extraction per Colony and Resource</a>
+<a class="h3" href="#pooled-processing-per-colony-and-recipe">Pooled Processing per Colony and Recipe</a>
+<a class="h3" href="#sharing-resources-between-upkeep-and-recipes">Sharing resources between upkeep and recipes</a>
+<a class="h3" href="#delayed-cancellation-and-loss-of-prerequisites">Delayed Cancellation and Loss of Prerequisites</a>
+<a class="h3" href="#queue-surcharges-and-collaboration">Queue Surcharges and Collaboration</a>
+<a class="h2" href="#account-wide-research">Account-Wide Research</a>
+<a class="h2" href="#orbital-shipyards-deferred-feature">Orbital Shipyards (Deferred Feature)</a>
+<a class="h2" href="#storage-and-bunkers">Storage and Bunkers</a>
+<a class="h2" href="#colonization">Colonization</a>
+<a class="h2" href="#mobile-stations-deferred-concepts">Mobile Stations (Deferred Concepts)</a>
+<a class="h2" href="#trade-and-transport">Trade and Transport</a>
+<a class="h3" href="#intergalactic-exchange-idea">Intergalactic Exchange (Idea)</a>
+<a class="h3" href="#fleet-logistics">Fleet Logistics</a>
+<a class="h2" href="#initial-scenarios-expected-values-where-defined">Initial Scenarios (Expected Values Where Defined)</a>
+<a class="h3" href="#s1--energy-shortage">S1 – Energy Shortage</a>
+<a class="h3" href="#s2--depleted-deposit-open-variant-for-other-resources">S2 – Depleted Deposit (Open Variant for Other Resources)</a>
+<a class="h3" href="#s3--two-concurrent-spending-attempts">S3 – Two Concurrent Spending Attempts</a>
+<a class="h3" href="#s4--declining-yield-ties-up-construction-capacity">S4 – Declining Yield Ties Up Construction Capacity</a>
+<a class="h3" href="#s5--minimum-yield-during-a-prolonged-absence">S5 – Minimum Yield During a Prolonged Absence</a>
+<a class="h3" href="#s6--cost-deduction-and-voluntary-cancellation">S6 – Cost Deduction and Voluntary Cancellation</a>
+<a class="h3" href="#s7--impaired-construction-or-research-progress">S7 – Impaired Construction or Research Progress</a>
+<a class="h3" href="#s8--shipyard-destruction-during-construction">S8 – Shipyard Destruction During Construction</a>
+<a class="h3" href="#s9--housing-loss-caps-population">S9 – Housing Loss Caps Population</a>
+<a class="h3" href="#s10--stocks-cover-a-water-deficit">S10 – Stocks Cover a Water Deficit</a>
+<a class="h3" href="#s11--survival-despite-water-and-labor-feedback">S11 – Survival Despite Water and Labor Feedback</a>
+<a class="h3" href="#s12--ice-stock-runs-out-during-water-production">S12 – Ice Stock Runs Out During Water Production</a>
+<a class="h3" href="#s13--unloading-with-limited-storage-capacity">S13 – Unloading with Limited Storage Capacity</a>
+<a class="h3" href="#s14--immediate-loss-when-capacity-drops">S14 – Immediate Loss When Capacity Drops</a>
+<a class="h3" href="#s15--rebuilding-with-resupply">S15 – Rebuilding with Resupply</a>
+<a class="h3" href="#s16--two-colonization-flights-with-one-free-colony-slot">S16 – Two Colonization Flights with One Free Colony Slot</a>
+<a class="h3" href="#s17--two-players-approach-the-same-planet">S17 – Two Players Approach the Same Planet</a>
+<a class="h3" href="#s18--bunker-protection-for-steel-with-unlimited-storage">S18 – Bunker Protection for Steel with Unlimited Storage</a>
+<a class="h2" href="#open-resource-model-decisions">Open resource-model decisions</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Planetary Economy"><small data-pagefind-ignore>status: under-discussion · type: game-design · focus: true</small><h1 id="planetary-economy">Planetary Economy</h1>
+<p><strong>Status.</strong> Design exploration with some explicitly confirmed rules and directions. A complete rules specification has yet to be accepted.</p>
+<p>The <a href="#resource-settlement-catalog">resource settlement catalog</a> and <a href="#pooled-processing-per-colony-and-recipe">pooled recipe rules</a> specify the accepted model. The <a href="#open-resource-model-decisions">open decisions</a> list cases that still need gameplay choices.</p>
+<p>The <a href="project-stages.html">project stages overview</a> gives the planned development scope and discussion status. On this page, each initial version refers to the mechanic being described.</p>
+<h2 id="target-experience-project-goal">Target Experience (Project Goal)</h2>
+<p>The economy should go beyond constant income rates. Buildings produce and consume resources, shortages affect other sectors, and planetary deposits can be depleted. Players should be able to trace causes and effects.</p>
+<h2 id="distinctions-observed-in-the-current-code">Distinctions Observed in the Current Code</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>In the prototype</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Player-wide</td>
+<td><strong>Credits</strong> in <code>UserAccount</code>; <code>ResourceSetMsg</code> contains <code>credits</code></td>
+<td>Available player-wide per project context. Other currency operations remain open.</td>
+</tr>
+<tr>
+<td>Planetary stock</td>
+<td><code>PlanetResourceSetMsg</code>: amounts keyed by <code>ResourceType</code></td>
+<td>Local stock covers resources such as iron, energy, population, ice, and water. The resource list is provisional.</td>
+</tr>
+<tr>
+<td>Planetary deposits</td>
+<td><code>MiningResourcesMsg</code>: <strong>iron, deepIron, chemicals, ice, deepIce</strong></td>
+<td>Deposit structure. Depletion logic is a TODO.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stock</strong> and <strong>deposit</strong> describe different concepts. Whether energy and population should behave like storable consumables also remains open.</p>
+<p>Source code: <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/lib/src/main/java/de/bwoester/coldfrontier/accounting/ResourceSetMsg.java" data-source="lib/src/main/java/de/bwoester/coldfrontier/accounting/ResourceSetMsg.java">ResourceSetMsg</a>, <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/lib/src/main/java/de/bwoester/coldfrontier/accounting/PlanetResourceSetMsg.java" data-source="lib/src/main/java/de/bwoester/coldfrontier/accounting/PlanetResourceSetMsg.java">PlanetResourceSetMsg</a>, <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/lib/src/main/java/de/bwoester/coldfrontier/planet/MiningResourcesMsg.java" data-source="lib/src/main/java/de/bwoester/coldfrontier/planet/MiningResourcesMsg.java">MiningResourcesMsg</a>, <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/lib/src/main/java/de/bwoester/coldfrontier/accounting/UserAccount.java" data-source="lib/src/main/java/de/bwoester/coldfrontier/accounting/UserAccount.java">UserAccount</a>.</p>
+<h2 id="production-and-dependencies">Production and Dependencies</h2>
+<h3 id="production-and-upkeep-definitions">Production and upkeep definitions</h3>
+<p>Players see hourly rates. The building definition explicitly identifies <strong>two production rules</strong> and a separate <strong>upkeep obligation</strong>. The distinction determines what is charged. The <a href="#resource-settlement-catalog">resource catalog</a> separately determines when quantities settle.</p>
+<table>
+<thead>
+<tr>
+<th>Declared kind</th>
+<th>What the definition specifies</th>
+<th>What happens when work stops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#pooled-processing-per-colony-and-recipe">Fixed-ratio conversion</a></td>
+<td>Inputs and outputs per completed operation, plus processing capacity</td>
+<td>Continuous use stops. Discrete inputs can already be committed and stay bound.</td>
+</tr>
+<tr>
+<td><a href="#pooled-extraction-per-colony-and-resource">Extraction</a></td>
+<td>Deposit, rated work per hour and an explicit work cost, either none or energy per unit of work. Density determines yield.</td>
+<td>No work energy is consumed. The deposit retains its remaining reserve.</td>
+</tr>
+<tr>
+<td><a href="#pooled-upkeep-settlement">Fixed upkeep</a></td>
+<td>Resources due per hour of operating service, independent of production</td>
+<td>An operating service still requires coverage even at zero throughput.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Waterworks · confirmed conversion.</strong> One operation converts 1 ice and 2 energy into 1 water. A larger building can increase operations per hour without changing this ratio. At half progress the ice is committed, 1 energy has been used and 0.5 water delivered to the shared flow.</p>
+<p><strong>Mine · illustrative extraction.</strong> At 100 supported work units/h and 1 energy per work unit, the mine draws 100 energy/h. At 50% density its instantaneous gross rate is 50 units/h. At 25% it is 25 units/h for the same power. At half the work rate, both instantaneous rates halve at a given density. These are sample rates, not a balance decision.</p>
+<p><strong>Mining energy (accepted rule, implementation pending).</strong> The <a href="#production-and-upkeep-definitions">extraction definition</a> prices supported work before density reduces yield. <a href="../architecture/adr/0006-mining-energy.html#why-we-chose-b">ADR 0006</a> explains why this lets the simulation allocate power independently of changing density during stable operation. <a href="https://github.com/bwoester/cold-frontier/issues/142">#142</a> tracks implementation and tests.</p>
+<p><strong>Scanner · illustrative service.</strong> A powered scanner pays for operating time even when it detects nothing. Whether a producer may also carry fixed upkeep remains open.</p>
+<p><strong>Current prototype (whole-unit settlement).</strong> The game-time economy pools nonnegative output rates per resource from operating buildings on a planet. It retains fractional production progress and credits finished output within operating storage capacity. Credits generated on the planet go to the owning player account. The iron mine produces iron and draws energy as fixed upkeep.</p>
+<h3 id="resource-settlement-catalog">Resource settlement catalog</h3>
+<p>Every physical resource definition must declare how quantities settle. The declaration governs generic extraction, recipe processing and stock accounting on both sides of any recipe, including newly introduced resources. A name, storage building or place in a recipe cannot supply a missing classification. <a href="https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7426248636">Owner decision in #95</a></p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Settlement</th>
+<th>What becomes available</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iron, steel, VV4A, ice</td>
+<td>Discrete</td>
+<td>Whole goods. Unfinished work toward a good stays with its pool.</td>
+</tr>
+<tr>
+<td>Water, energy, chemical elements</td>
+<td>Continuous</td>
+<td>The quantity actually produced is available as it accrues. Consumption draws the quantity actually used.</td>
+</tr>
+</tbody>
+</table>
+<p>Each additional physical resource needs an explicit decision. Residents requiring water is a gameplay rule about a particular resource. Each recipe still settles all inputs and outputs by their declared properties. Settlement determines neither storage capacity, display precision, permitted order or cargo increments, nor the conditions for paying upkeep. The catalog describes the accepted design. The prototype currently uses whole stock credits and full recipe prepayment.</p>
+<p><strong>Player order quantities (#108).</strong> Player-specified physical resource quantities in orders, trade offers and cargo requests are whole units irrespective of settlement mode. Reject fractional requests rather than rounding or reducing them; check affordability against actual spendable stock. With 10.75 water, a request for 10 can succeed, 10.5 is invalid and 11 is unaffordable. This does not quantize continuous stock or automatic resource movements; fees, refunds, losses and other derived amounts follow their mechanic-specific rules and the applicable resource semantics. Display precision is a separate deferred UX choice: show spendable quantities unambiguously and make slow economic progress visible, potentially through context-sensitive decimals or progress indicators. Distinguish continuous fractional stock from unfinished discrete work. No numeric representation is prescribed.</p>
+<p><strong>Other economic quantities (#108).</strong> Credits accrue continuously in the account-wide balance and cannot be looted. They are not physical colony or fleet stock; their scope resembles account-wide research progress, but their use differs. Do not require integration into the physical resource model or a shared abstraction with research points. Account-wide settlement, credit transfers and coordination remain to be specified separately. Population follows its own demographic rules for growth, decline, housing, drinking water and whole-person eligibility rather than generic commodity settlement. Mathematical mechanisms may be reused where justified.</p>
+<h2 id="declining-yield-and-time-as-a-resource">Declining Yield and Time as a Resource</h2>
+<p><strong>Status.</strong> The quadratic density law for mineable planetary deposits and the positive minimum-density rule for ice are accepted. Historical IceWars values are documented separately in <a href="icewars-references.html#player-recollection--ice-extraction-and-competing-construction-priorities">the IceWars account of ice extraction and competing construction priorities</a>.</p>
+<p><strong>Starting planets (<a href="https://github.com/bwoester/cold-frontier/issues/148">#148</a>).</strong> Every planet on which a player starts the game has <strong>30% initial ice density</strong> at game start, before extraction. This decision leaves later colonies, other planets, deposit sizes, minimum densities and mine capacities open. See the <a href="extraction-balancing-scenarios.html#stepwise-ice-mining">worked expansion example</a>.</p>
+<p><strong>Confirmed depletion rule.</strong> Above the configured minimum density, actual extraction reduces the planetary deposit, including output discarded because storage is full or unavailable. Storage acceptance affects only the stock credited to the colony. At the minimum density, the <a href="#minimum-yield-and-survival-during-absence">minimum-yield rule</a> applies. <a href="https://github.com/bwoester/cold-frontier/issues/76#issuecomment-7315275944">Storage decision in #76</a></p>
+<p><strong>Verification.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/deposit-extraction.feature" data-source="doc/game-design/scenarios/deposit-extraction.feature">economy-core scenarios</a> exercise depletion and continued extraction at the floor with different storage limits. Their deposits and capacities are test fixtures.</p>
+<p>Declining deposit yields should increase the effort required to maintain supply. Additional extraction facilities compete with research, military, and other economic buildings for limited construction capacity. Technologies can temporarily ease that pressure. Alternative sources should restore room for long-term development.</p>
+<p><strong>Time as a resource</strong> refers to the limited ability to put up buildings over a given period. Even with enough materials, a player cannot build hundreds of additional mines in a short time. Compensating for declining yield delays other projects. The number of construction queues and whether to model time as a storable resource remain open.</p>
+<ul>
+<li><strong>Design intent.</strong> Encourage adaptation and forward planning for supply, and use humor to communicate the consequences of overexploitation.</li>
+<li><strong>Short-term options.</strong> Alternative technologies or extraction methods should offer initial relief. Their exact effects remain open.</li>
+<li><strong>Strategic alternatives.</strong> Colonization or large-scale mining. The latter is a separate destructive mechanic whose rules and interactions still need design.</li>
+<li><strong>Implication.</strong> A positive minimum yield can still provide meaningful pressure to adapt. Building more mines may be technically possible while their build time and the development they displace make a new source strategically necessary.</li>
+<li><strong>Open question.</strong> How early do players notice the pressure, and which responses remain within reach? Avoid a downward spiral that players notice too late to recover from.</li>
+</ul>
+<h3 id="continuous-extraction-between-events">Continuous Extraction Between Events</h3>
+<p>For mineable planetary deposits, density above the minimum is proportional to the square of the remaining deposit share. Resource and planet type determine the deposit parameters. Ice is the first implementation and verification case. <a href="../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005</a> gives the arithmetic, decision rationale and worked examples. The preliminary balancing direction is for ice depletion to become noticeable around one-third of a round and strategically relevant around two-thirds. For other mineable resources, tune the same quadratic law so yield loss has little practical effect across the intended round length and plausible expansion paths, including fast expansion. Round duration, representative expansion and demand, and the remaining balancing values are open.</p>
+<p><strong>Player-facing explanation.</strong> Explain declining yield and its cause in the mine or planet view. Show the current per-mine yield or a qualitative trend, and indicate when yield has stabilized. Keep exact underground reserves, curve parameters and predicted dates out of the explanation. Suggested copy: “The richest ice layers have already been mined. Each mine now recovers less ice in the same time. As the easily accessible ice dwindles, the yield settles at a lower, steady level.” Qualitative feedback should distinguish declining density from staffing, power or storage problems.</p>
+<h3 id="minimum-yield-and-survival-during-absence">Minimum Yield and Survival During Absence</h3>
+<p><strong>Accepted survival goal.</strong> During a prolonged absence, each previously inhabited colony under the S11 conditions must retain an independently supported path to enough drinking water for a viable population. An autonomous headquarters is a proposed way to supply that water even when the ordinary ice-to-water chain stops. Its capacity and the viable population remain open. <a href="#colony-survival-and-critical-supply">Colony survival</a> · <a href="https://github.com/bwoester/cold-frontier/issues/30">#30</a></p>
+<p><strong>Accepted minimum-density rule.</strong> Ice retains a positive minimum effective resource density and thus a positive potential extraction yield under otherwise supported operating conditions. The headquarters is not a substitute for this long-term economic supply. Minimum resource density is differentiated by planet type and resource, so planet types can retain distinct economic advantages into the endgame; ice worlds are an intended example for ice extraction. This does not guarantee actual output without staffing, power or other required inputs, or refill colony stocks. When density reaches its configured minimum, the remaining deposit stops decreasing. Eligible mines continue producing the resource at that efficiency without further deposit debits. In an interval that crosses the threshold, only extraction earned before the threshold reduces the deposit. Ordinary stock and overflow rules apply throughout. Exact minimum densities and which other resources have positive floors remain open in <a href="https://github.com/bwoester/cold-frontier/issues/80">#80</a>. <a href="https://github.com/bwoester/cold-frontier/issues/80#issuecomment-7476643176">Decision on deposit accounting at the floor</a></p>
+<h2 id="population-housing-and-water-supply">Population, Housing, and Water Supply</h2>
+<p><strong>Source and status.</strong> The rules and protection goal were explicitly confirmed in the project discussion on 2026-11-02. No formulas were carried over from IceWars sources.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Confirmed behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free housing and sufficient water</td>
+<td>The population grows. The growth rate and exact conditions remain open.</td>
+</tr>
+<tr>
+<td>Housing is lost</td>
+<td>The population immediately drops to remaining housing capacity if it exceeds it. Losing unused capacity leaves the population intact.</td>
+</tr>
+<tr>
+<td>Water production falls below consumption while stocks still cover demand</td>
+<td>The stock covers demand. The production deficit alone causes no population loss.</td>
+</tr>
+<tr>
+<td>The stock can no longer meet water demand</td>
+<td>The population shrinks over time until supply is sufficient for the remaining population. Actual service can be partial. The initial strategy to investigate scales population-proportional decline by the uncovered share. Its parameters and behavior at marginal supply remain open.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Confirmed protection goal.</strong> A previously inhabited world should retain a viable population without player intervention despite a water shortage and the resulting feedback between production and labor. Protection applies per planet. The survival of a separate colony does not satisfy it.</p>
+<p><strong>Scope.</strong> The protection goal concerns supply and leaves the confirmed housing cap in force. Whether it applies when all housing is lost, facilities are destroyed, or the planet suffers military annihilation is a separate open rule. The primary test case assumes positive housing capacity and existing supply facilities.</p>
+<h3 id="feedback-case-water-production-needs-labor">Feedback Case: Water Production Needs Labor</h3>
+<p><strong>Risk to evaluate in simulation.</strong> A water shortage reduces population. A smaller population can mean fewer workers and lower ice or water production. Declining supply could then cause additional losses. Prioritization alone cannot guarantee stability when total supply capacity shrinks with the population.</p>
+<p><strong>Two proposed approaches:</strong></p>
+<ol>
+<li><strong>Autonomous ice and water production.</strong> These facilities require no population as labor. This removes the labor dependency. Other dependencies, such as energy or inputs, still need consideration.</li>
+<li><strong>Guaranteed basic supply.</strong> A supply mechanism to be defined sustains at least a viable remaining population. Scope, triggers, dependencies, costs, and interaction with regular production are open.</li>
+</ol>
+<p>Other options or combinations remain possible. Include labor demand for energy supply and other inputs in the evaluation. Positive minimum ice density alone does not establish that the protection goal is met.</p>
+<p><strong>Domain test criteria to define.</strong> What remaining population is viable? Can it sustain its basic needs indefinitely and grow again when conditions improve? A mathematically positive population that approaches zero or becomes unable to act because of rounding is insufficient. A numerical population floor or a free production bonus has yet to be decided.</p>
+<h3 id="autonomous-starting-habitat-proposal">Autonomous Starting Habitat (Proposal)</h3>
+<p><strong>Historical distinction.</strong> The <a href="icewars-references.html#historical-buildings-and-headquarters">IceWars headquarters</a> relocated the player's home planet; it is not evidence for the proposed autonomous starting habitat.</p>
+<p><strong>Proposed design (2026-11-24).</strong> At founding, the colony ship becomes an indestructible colony headquarters. It provides shelter and housing, and it produces basic drinking water without external deliveries, stocked inputs, power, or staffing. The basic service would be permanently available so the player cannot remove the last independent source. The scope of shelter and protection for stored materials remains open.</p>
+<p><strong>Minimum service.</strong> With other water production stopped and water stocks empty, the headquarters must deliver water in time to sustain a viable remaining population. Competing consumers cannot take the residents' share. Dimension the protected population and effective water output using the confirmed drinking-water rate below (#41). An average rate that meets demand is necessary. The timed scenario also has to account for when usable flow begins and how population changes before it covers demand.</p>
+<p><strong>Balancing candidates.</strong> Housing for 200 and slow growth starting from a surviving population of at least two, given spare housing and sufficient water. These figures are provisional. Housing capacity and the population that the water output can sustain are separate. If two residents can survive on the basic output, growth beyond two also requires water for the additional population.</p>
+<p><strong>Recovery scope.</strong> Basic water production can restore drinking-water service directly while the regular waterworks is offline. The player is responsible for providing any additional infrastructure and inputs that the regular waterworks needs. The headquarters does not need to provide startup energy to meet its basic service requirement. The first construction materials arrive as a one-time shipment on the colony ship. Rebuilding may require a transport with missing materials.</p>
+<h3 id="priority-during-water-shortages">Priority During Water Shortages</h3>
+<p><strong>Confirmed rule (2026-11-03).</strong> Available water first meets the drinking water needs of the entire current population. Other consumers can use the remainder. If the water is insufficient for the population, apply the stock and population decline rules.</p>
+<p><strong>Accepted timing.</strong> Residents continuously receive available water up to actual demand. Stock covers a flow deficit until it runs out. At empty stock, supply of 2 water/h against demand of 4 water/h leaves half the demand uncovered immediately. A shortage ends when current supply covers current demand. Later production does not pay missed drinks. The prototype serves explicitly supplied demand at boundaries. The economy core settles elapsed demand for a fixed resident population. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/drinking-water-timing.feature" data-source="doc/game-design/scenarios/drinking-water-timing.feature">Drinking-water examples</a> · <a href="https://github.com/bwoester/cold-frontier/issues/74">#74</a> · <a href="https://github.com/bwoester/cold-frontier/issues/30">#30</a></p>
+<p>A shortage has different consequences for <a href="#pooled-upkeep-settlement">fixed upkeep</a> and <a href="#sharing-resources-between-upkeep-and-recipes">recipe work</a>. A facility needs full upkeep to operate. An eligible recipe can slow down or wait for water. Additional effects such as cooling damage remain proposals.</p>
+<p><strong>Test case for S11.</strong> With 300 residents, an empty store and production sufficient for 200, residents receive all available water. None remains for other consumers.</p>
+<h3 id="colony-survival-and-critical-supply">Colony Survival and Critical Supply</h3>
+<p><strong>Game rule.</strong> Each colony automatically prioritizes sustaining its own population during a shortage. Drinking water is the currently defined ongoing survival need. Available drinking water goes to the entire current population first. Upstream production gets priority when ordinary allocation would leave actual drinking demand uncovered. An ongoing deficit can still exhaust stocks and cause population decline. <a href="#s11--survival-despite-water-and-labor-feedback">S11</a> defines the goal of sustaining a viable remaining population.</p>
+<p><strong>Confirmed requirement (2026-11-24).</strong> The player must retain the colony's last independent recovery path for essential supply. An independent path can use the colony's own stocks and operable infrastructure without a new shipment, construction order, or manual restart. The <a href="#autonomous-starting-habitat-proposal">headquarters proposal</a> would meet the minimum drinking-water requirement directly. The guarantee covers the survival needs of a viable remaining population. Beyond that minimum, the player is responsible for designing and sizing the colony's production chains. Restart and full utilization of ordinary facilities depend on their actual supply, staffing, and operating conditions.</p>
+<p><strong>Demand.</strong> Drinking water is an ongoing consumption process with water as its input and no material output. Staffing does not exempt a resident from this demand. <strong>Confirmed initial balancing (<a href="https://github.com/bwoester/cold-frontier/issues/41">#41</a>): 1 unit of drinking water per 50 residents per game hour.</strong> This is a proportional continuous rate, not a requirement for complete groups of 50 residents. Smaller populations also consume water. For example, 150 residents require 3 water per hour and 200 require 4. Use this ratio in player-facing communication and documentation; fractional values may be used where they clarify an example. The rate adopts the historically supported interpretation of the <a href="icewars-references.html#drinking-water-and-population">IceWars wiki evidence</a>. It is an initial balancing value, not a claim about a fixed real-world volume or an immutable game constant. The economy core implements this rate for fixed populations (#74). Shortage effects and survival sizing remain in #30.</p>
+<pre class="mermaid" data-pagefind-ignore>flowchart LR
+    Mine[&quot;Ice extraction&quot;] --&gt;|Ice| Waterworks[&quot;Waterworks&quot;]
+    Power[&quot;Power generation&quot;] --&gt;|Energy| Waterworks
+    Waterworks --&gt;|Water| Residents[&quot;Residents&quot;]
+    Waterworks --&gt;|Water| Cooling[&quot;Industrial cooling&quot;]
+</pre><p><strong>Reactive protection.</strong> Use ordinary allocation while usable water stock covers any deficit. If ordinary service would fall short, protect a causally supported supply path up to current drinking demand. Keep that preference while it is needed. Release it when ordinary allocation can sustain both the established path and resident service, even at the same effective time. Whole crews and binary upkeep still apply. <a href="#sharing-resources-between-upkeep-and-recipes">Ordinary industrial claims</a> have no equivalent upstream protection.</p>
+<p>A running loop may continue while its gross inputs, eligibility and higher-priority claims are supported. After collapse, a restart needs usable stock, independent production or imports from outside the loop. A static balance around a waterworks and a cooled generator cannot start either from empty stocks by itself. The outcome under partial support remains open. <a href="https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7416963726">Allocation and release decision</a> · <a href="https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7417660140">Owner clarification</a></p>
+<p><strong>Example for #30.</strong> Residents need 2 water/h. A funded waterworks uses 4 energy/h to make 2 water/h at full capacity. Ice is sufficient. A steel recipe requests 2 energy/h. With 4 energy/h supplied, no stored energy and no other claims, ordinary sharing gives each pool two thirds of capacity. The waterworks makes 4/3 water/h. One stored water covers the deficit for exactly 90 minutes. At exhaustion all 4 energy/h go to the waterworks. The steel recipe waits. If the competing 2 energy/h are instead a building's fixed upkeep, releasing them requires a <a href="https://github.com/bwoester/cold-frontier/issues/129">building decision</a>. If the available ice supports only 1 water/h after exhaustion, residents receive that amount and the remaining demand goes unmet.</p>
+<p><strong>Power example.</strong> Self-sufficient power generation is a design direction. Solar panels or solar power plants are candidates that can produce energy once built without ongoing supplies such as cooling water. The player can choose water-cooled generation instead. If the colony runs out of power and its only water is needed for drinking, its water-cooled plant and regular waterworks can remain idle while the protected supply keeps residents alive. An installed, operable independent power source can help restart the regular chain if it supplies enough energy and the waterworks also has ice and staffing. See #30 for the recovery scenarios.</p>
+<p><strong>Industrial example.</strong> Test values: A steelworks needs 10 iron per hour at full capacity. Its mines supply 6 per hour and no stock or delivery makes up the gap. The colony can operate only within that input budget over time. The player can add extraction capacity, arrange imports, or accept idle time. The exact timing and output depend on whole-unit starts and the effective recipes.</p>
+<p><strong>Accepted upkeep rules.</strong> Service eligibility is binary. At the effective time of shutdown the affected function stops providing its service and stops accruing the upkeep associated with that operation. Missed payments create no arrears, and amounts actually paid for earlier operation stay spent. Building-specific rules determine further consequences and recovery conditions. For example, a research facility loses its contribution to the research rate while the player keeps progress already earned.</p>
+<p><strong>Automatic recovery.</strong> The policy for requesting recovery of upkeep-disabled facilities is interchangeable. Each facility's first automatic attempt is due eight elapsed game hours after its shutdown. An unsuccessful attempt schedules that facility's next opportunity eight hours later. Facilities due at the same instant share the available supply. A retry requires full current upkeep support for a positive interval. There is no minimum operating duration or stock reservation. Output from facilities recovering at that instant becomes available to actual work during the ensuing interval and cannot support another admission in the same retry round. A retry applies ordinary supply, staffing, allocation and building-specific eligibility checks. Only success restores the service. An optional manual request uses the same checks. A recipe paused solely for lack of an input can resume as soon as its supported work can continue. <a href="https://github.com/bwoester/cold-frontier/issues/96">Recovery policy</a></p>
+<h3 id="pooled-upkeep-settlement">Pooled upkeep settlement</h3>
+<p><strong>Accepted target (#106).</strong> Aggregate applicable upkeep rates per colony and resource, according to the actual operating states. Use each resource's declared settlement property, not its identity. An idle recipe does not waive fixed upkeep. Apply <a href="#sharing-resources-between-upkeep-and-recipes">resource priority</a> to each proposed set.</p>
+<ul>
+<li><strong>Continuous resources:</strong> Consume actual upkeep throughout supported operation. Available stock bridges a deficit between supported inflow and demand. At empty stock, full ongoing demand must be supported by flow; otherwise the affected operation cannot continue. For example, 1 energy in stock, 10 energy/h upkeep and 8 energy/h independent supply support full operation for 30 minutes. At exhaustion, shut down unless supply at that effective boundary restores full coverage.</li>
+<li><strong>Discrete resources:</strong> Withdraw a whole unit into a paid upkeep pool before uncovered positive demand starts or paid coverage expires. Consume the paid balance at the aggregate applicable rate. One unit supports all contributors to that resource pool for the corresponding duration, not one unit per facility. Paid coverage is not spendable or transportable stock, does not occupy ordinary storage, and is never refunded. Retain the unused balance through changes of rate, shutdown, destruction of all contributing buildings and subsequent recovery. At zero demand, consumption of coverage stops. No reset grants free operation.</li>
+<li><strong>Mixed upkeep:</strong> Commit discrete funding only for a configuration with supported positive operation, including full continuous upkeep and all other applicable eligibility conditions. No forecast or reserve covering the entire prepaid period is required. A discrete pool consuming 2/h prepays one unit; if continuous support fails after 6 minutes, 0.8 paid units remain for future use. If continuous support is absent from the outset, do not buy a discrete unit merely to attempt activation.</li>
+<li><strong>Atomic funding:</strong> At the effective boundary assess the whole proposed operating set after resident priority, including existing paid coverage and all required new discrete units. If any requirement cannot be supported, make no new discrete debit for that failed assessment. A separate strategy returns a complete feasible shutdown/activation selection together with the proposed order for checking the selected automatic restarts in one invocation. Reevaluate the resulting supply and demand, including lost or gained operating contributions and causal support, at the same effective time. Validate the result and commit the required new discrete funding atomically for the supported set. Trial selections do not debit stock, consume coverage, advance work or trigger actual building consequences. Already earned work and actual elapsed payments are not reversed.</li>
+<li><strong>Activation and recovery:</strong> Newly completed buildings and eligible recovery candidates may compete with existing operating buildings; there is no unconditional incumbent protection. Individual activation prerequisites, resident priority and causal support still apply. A rejected or disabled facility provides no operating benefits. The strategy need not optimize output or minimize shutdowns; the returned set must be fully supportable. The exact policy and proposed quality goals (including avoiding pointless exchanges) are tracked in <a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a>. Newly disabled buildings cannot automatically retry at the same instant.</li>
+</ul>
+<p><strong>Example of pooled coverage.</strong> Two buildings together need 2 discrete units/h. One unit is prepaid at opening. After 15 minutes one building is destroyed; the remaining 0.5 paid units support the surviving 1/h demand until minute 45. If all contributors disappear instead, the balance remains until eligible demand resumes.</p>
+<p><strong>Current prototype (#53, #67, #70; superseded settlement).</strong> The engine instead accrues demand retrospectively and pools whole amounts due into one atomic bill. It retains fractional unpaid carry, and its initial selection policy uses newest eligible contributors. These are implementation facts, not the target prepayment rules. The existing bound tests document that behavior until the target is implemented.</p>
+<p><strong>Shutdown effects.</strong> Apply the validated selection at the effective boundary before new work. Stop the affected services and their associated upkeep; retain paid coverage and earned progress according to the rules above.</p>
+<ul>
+<li>
+<p><strong>Extraction.</strong> A stopped building ends its contribution to shared extraction.
+Earned quantities settle according to the resource definition and storage rules.</p>
+</li>
+<li>
+<p><strong>Recipe processing.</strong> A stopped building ends its contribution to shared
+processing. Other operating buildings can finish the funded unit while its continuous inputs are supported. If capacity
+falls to zero, the operation retains its committed discrete ingredients and progress. Work can resume only with supported continuous inputs.</p>
+</li>
+<li>
+<p><strong>Activation boundary (decided gameplay rule; partial implementation, #75).</strong> Construction completion establishes physical existence, not operational benefits. All operational effects, including storage capacity and scanner range, require operational status after supply and shutdown evaluation. A newly completed building selected for shutdown never grants its benefits. The rule is independent of the ordering of earned-work substeps; completing construction last is a readability convention. See <a href="colony-phases.html">colony phases</a>.</p>
+</li>
+<li>
+<p><strong>Building-specific effects (not implemented).</strong> Research capacity and recovery follow the <a href="#account-wide-research">decided research rules</a>. Orbital shipyards are a <a href="#orbital-shipyards-deferred-feature">deferred feature concept</a>; their earlier agreed upkeep effects remain useful context, but pooled shipbuilding is still a proposal.</p>
+</li>
+</ul>
+<p>The <a href="colony-phases.html">colony phase order</a> and
+<a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/mixed-upkeep.feature" data-source="doc/game-design/scenarios/mixed-upkeep.feature">accepted upkeep scenarios</a> specify target behavior; <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/fixed-upkeep.feature" data-source="doc/game-design/scenarios/fixed-upkeep.feature">fixed upkeep prototype regressions</a> preserve the earlier implementation expectations.</p>
+<h3 id="resource-allocation-audit">Resource Allocation Audit</h3>
+<p>For the same inputs and effective times, direct and subdivided advancement must preserve which decisions took effect, their causes, and their consequences. Record layout, aggregation, retention and historical replay are separate questions in <a href="https://github.com/bwoester/cold-frontier/issues/78">#78</a>.</p>
+<ul>
+<li><strong>Drinking-water priority.</strong> When it is triggered, record what the normal allocation would have produced or supplied, the projected shortfall that triggered the change, the strategy chosen, and its effect on supply and affected operations. In the steelworks example, show the competing energy demand, the energy redirected to the waterworks, and the change in drinking-water output.</li>
+<li><strong>Fixed upkeep.</strong> Record the demand, the amount paid, and any shortfall. Record the eligible stock for a failed bill, the buildings selected for shutdown, and any building-specific transition that follows. For the future orbital shipyard feature, this would include the controlled descent and loss of that yard's capacity. Colony-level totals can summarize demand, payment, and unmet upkeep by resource.</li>
+<li><strong>Mining and recipes.</strong> Show what mining and recipes do with the remaining eligible stock and operational infrastructure, including relevant output, recipe starts or blocks, and their effective order when they share a game time.</li>
+</ul>
+<h3 id="planned-verification">Planned Verification</h3>
+<p>S9–S11 below are domain test specifications. Once production, consumption, labor, and population rules are defined, implement S11 in particular as an automated simulation regression test. <strong>Documented, awaiting simulation.</strong> The necessary formulas and protection mechanism remain open. An example implementation now would have to invent undecided game rules.</p>
+<h2 id="population-and-labor">Population and Labor</h2>
+<p><strong>Clarified by the project owner on 2026-11-02:</strong></p>
+<ul>
+<li>Every citizen is available to work in principle. The initial design has no separate labor participation rate or population groups.</li>
+<li>Buildings create ongoing labor demand. Economic work does not consume citizens as a material.</li>
+<li>If population exceeds ongoing staffing needs, the surplus is <strong>free population</strong>. It enables orders with a population cost.</li>
+<li>If population falls below staffing needs, the economy is understaffed. Release whole crews as needed. The choice among competing jobs remains open.</li>
+<li>Whether individual construction and research orders need ongoing staff or only their operating buildings do remains open.</li>
+</ul>
+<p><strong>Terms.</strong> For population P and total ongoing building staffing demand D, the surplus is max(0, P − D) and the shortfall max(0, D − P). These figures describe demand and leave staffing order and productivity formulas open. With demand of 1,000 and 800 citizens, the shortfall is 200 workers.</p>
+<h3 id="construction-costs-ongoing-consumption-and-staffing">Construction Costs, Ongoing Consumption, and Staffing</h3>
+<p><strong>Confirmed distinction, 2026-11-02.</strong> Buildings and vehicles can have construction costs and ongoing operating costs. Define which costs apply to each type.</p>
+<table>
+<thead>
+<tr>
+<th>Cost or requirement</th>
+<th>Unit and meaning</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construction cost</td>
+<td>One-time resource amount, optionally including population</td>
+<td>Deducted from the respective stock. Cancellation refunds follow the separately defined refund rule.</td>
+</tr>
+<tr>
+<td>Ongoing resource consumption</td>
+<td>Amount per unit of time, likely shown per hour according to the project owner</td>
+<td>The stock falls by the amount actually consumed during operation. Exact rates, partial operation, and behavior during shortages remain open.</td>
+</tr>
+<tr>
+<td>Ongoing staffing demand</td>
+<td>Number of citizens assigned at the same time</td>
+<td>Citizens remain part of the population and are unavailable for other work or as free population while assigned. There is no repeated hourly deduction.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Population as a construction cost.</strong> A one-time population cost removes citizens from the population stock being charged. Ongoing staffing ties up citizens without consuming them. Both may apply to the same type. A fleet crew system remains open. The narrative explanation for spending population, such as assignment to a crew, does not establish that the citizens died.</p>
+<p><strong>Example to clarify the terms.</strong> With 1,000 residents and a staffing need of 800, 200 are free. A one-time population cost of 100 reduces the population to 900 and leaves 100 free if demand stays the same. An additional ongoing staffing need of 100 leaves 1,000 residents and raises demand to 900, also leaving 100 free. Those assigned in the second case still count toward water and housing demand. Any separate supply for the people removed from the planet's stock in the first case remains undefined.</p>
+<p><strong>Still open.</strong> Releasing staff when facilities close, casualties from destruction, refunding one-time population costs on cancellation, and assigning population stocks to vehicles. Ongoing staffing does not automatically reserve people for queued construction orders.</p>
+<p><strong>Deferred ideas:</strong></p>
+<ul>
+<li>Model fleet personnel separately or solely through population construction costs.</li>
+<li>Reassign staff between the economy and fleet, and temporarily deactivate ships.</li>
+<li>These options remain open. Fleet crew management is outside the scope of the first economy model.</li>
+</ul>
+<h3 id="allocation-and-productivity-during-understaffing">Allocation and Productivity During Understaffing</h3>
+<p><strong>Accepted direction.</strong> Assign whole crews. A building function is either eligible or ineligible. When the available workforce falls below occupied jobs, release whole crews immediately. Workers reassigned elsewhere retain those jobs on recovery. A crew assigned to an eligible facility remains part of resident water demand. Actual throughput still depends on supported inputs and pooled capacity. Losing one of two identical crews can reduce the pool's capacity without making either crew fractional. <a href="../resource-model-study.html#gameplay-requirements-and-model-status">Staffing decision and study</a></p>
+<p><strong>Open.</strong> Which whole crew is released when several jobs compete, and what happens exactly at a population threshold? Selectable priority profiles and manual assignment are possible future controls. The exact allocation policy must preserve critical supply, worker exclusivity and reproducibility.</p>
+<p><strong>Specialization idea.</strong> Genetics could support economic specialization and reward collaboration. See <a href="icewars-references.html#player-recollection--specialization-through-genetics">the IceWars account of genetic specializations</a>. A switchable allocation profile and a permanent specialization bonus have different effects. Their integration, costs, and whether specializations can change remain open.</p>
+<p>Verify that splitting an advance around a crew release preserves its effective time and that adding workers cannot make unsupported production feasible.</p>
+<h2 id="buildings-and-construction">Buildings and Construction</h2>
+<p><strong>Confirmed general rule.</strong> Players cannot voluntarily demolish completed stationary buildings. Construction cancellation is a separate operation. Reversible deployment of <a href="#mobile-stations-deferred-concepts">mobile stations</a> is not building demolition.</p>
+<p><strong>Confirmed initial combat scope.</strong> Players cannot select individual buildings for destruction in an attack. Ordinary raids fight defending ships and defensive structures and leave ordinary buildings outside the set of targets. Ordinary buildings can be destroyed only if the attacker explicitly chooses to attack infrastructure instead of raiding for resources and the fleet includes bombers or other ship classes capable of attacking infrastructure. Combat resolution determines which eligible buildings are lost. The exact selection method remains open.</p>
+<p><strong>Deferred idea.</strong> Let players manually mothball individual buildings. The effects on operating benefits and upkeep would need a separate decision if this is revisited.</p>
+<p><strong>Current code.</strong> The enum includes an iron mine, a solar cell, solar, coal, and nuclear power plants, a steelworks, an observatory, energy storage, housing, a bunker, a town center, a defense platform, and a shipyard. A construction queue and construction progress exist. The building list remains provisional.</p>
+<h3 id="costs-cancellation-and-progress">Costs, Cancellation, and Progress</h3>
+<p><strong>Source and status.</strong> The project owner clarified these points on 2026-11-02. The table identifies confirmed rules and design directions.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Documented behavior</th>
+<th>Status and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construction costs</td>
+<td>Deduct costs when the order enters the queue, even if it must wait.</td>
+<td>Confirmed rule. The point at which research costs are deducted has not been separately confirmed.</td>
+</tr>
+<tr>
+<td>Voluntary construction cancellation</td>
+<td>The player receives only part of the resources spent, even for an order that is still waiting.</td>
+<td>Confirmed rule. A fixed share applies regardless of progress. The share, rounding, and affected resources remain open.</td>
+</tr>
+<tr>
+<td>Purpose of cancellation losses</td>
+<td>Construction slots should not provide lossless protection against raids.</td>
+<td>Confirmed design intent. Partial refunds alone might still leave profitable protection strategies.</td>
+</tr>
+<tr>
+<td>Buildings and research under impaired conditions</td>
+<td>Progress should slow, for example when power is scarce.</td>
+<td>Confirmed design direction. Define triggers, severity, combined effects, and recovery. The preliminary preference is to avoid a complete stop. Research with zero research capacity pauses under the confirmed upkeep rule. No general loss of existing progress has been established.</td>
+</tr>
+<tr>
+<td>Orbital shipyards</td>
+<td>Earlier yard-local rule: destruction also destroys ships being built there; waiting orders are treated as voluntarily canceled.</td>
+<td>Previously agreed in the yard-local model; revisit against the later pooled shipbuilding proposal. See <a href="#orbital-shipyards-deferred-feature">deferred orbital shipyard concept</a>.</td>
+</tr>
+<tr>
+<td>Different order types</td>
+<td>Conditions and consequences can differ for construction, research, and shipbuilding. Other rules can follow.</td>
+<td>Game design flexibility. There is no requirement for a universal job framework or plugin system.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and costs.</strong> Prepaid construction costs and progress over time are separate domain quantities. Limited construction capacity makes time strategically valuable without requiring a shared account that spends both time and materials. The earlier model of consuming time continuously as a resource is historical design work. Ongoing staffing is defined as an assigned number of people. Consumable operating inputs are expressed as amounts per unit of time. Specific energy, consumption, and progress rules remain open.</p>
+<p><strong>Open edge cases and checks on design intent:</strong></p>
+<ul>
+<li><strong>Queue.</strong> Costs are deducted when the order is queued. Starting the work later does not charge it again.</li>
+<li><strong>Refunds.</strong> The same fixed share applies to active and waiting construction orders, based on the price actually paid including the queue surcharge. The share is independent of progress. Its size, rounding, and storage limits when crediting the refund remain open.</li>
+<li><strong>Correction window (proposal).</strong> Players might be able to reverse a mistaken order within a few minutes without loss. This must not provide extra protection against raids. Test queuing construction shortly before an attack, reversing the order before or during the attack, and receiving a full refund afterward. Also test repeated queuing and reversal. Duration and exact rules remain open.</li>
+<li><strong>Resource protection.</strong> Even with losses, investing resources in construction orders can pay off if the expected refund exceeds the stock that would survive an attack. Test whether this happens under the rules.</li>
+<li><strong>Cancellation, incidents, and destruction.</strong> The partial refund applies to voluntary construction cancellation. Destroyed shipyards lose ships under construction per S8. Refunds after destruction remain open.</li>
+<li><strong>Progress.</strong> Specific slowdown triggers, a possible zero rate, resumption, and the order of other simultaneous events remain open. The timing boundary is documented under <a href="#construction-completion-and-production-progress">Construction Completion and Production Progress</a>.</li>
+<li><strong>Free construction minutes.</strong> The <a href="icewars-references.html#player-recollection--free-construction-minutes">historical acceleration mechanic</a> is separate from the rules for Cold Frontier.</li>
+</ul>
+<h3 id="construction-completion-and-production-progress">Construction Completion and Production Progress</h3>
+<p><strong>Confirmed rules (2026-11-17):</strong></p>
+<ol>
+<li>Until the effective completion time, calculate production with the facilities that were already in place. The construction site contributes no production.</li>
+<li>At the effective time, account for the new building as complete. Completion itself creates no resources and does not change production retroactively during the construction period.</li>
+<li>An eligible completed building contributes from operational activation onward. A tick or advancement call must not introduce an additional delay.</li>
+</ol>
+<p>This sequence defines when the gameplay effects apply. The current implementation uses the colony gameplay phases. Other actions that can take effect at the same time still need their own priority rules.</p>
+<p><strong>Rates and availability.</strong> Hourly rates apply over elapsed game time under actual operating conditions. Discrete production retains unfinished progress until a whole good becomes available. Continuous output is available as earned. Additional queries, shorter advances and construction completion preserve both stock and unfinished work. A newly activated building contributes only from activation onward.</p>
+<p><strong>Discrete iron example.</strong> A new operating mine starts from zero with sufficient storage. Each of two consecutive intervals yields half an iron.</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th style="text-align:right">Total produced</th>
+<th style="text-align:right">Available for player actions</th>
+<th style="text-align:right">Remaining fractional progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At completion</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>After the first interval</td>
+<td style="text-align:right">0.5</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>After the second interval</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Advancing directly across both intervals must yield the same state and effective time of availability. Evaluating the same game time again creates no further production. The duration of each interval follows from the rate and operating conditions in the test and establishes no general rule.</p>
+<h3 id="pooled-extraction-per-colony-and-resource">Pooled Extraction per Colony and Resource</h3>
+<p><strong>Confirmed rule (2026-11-17).</strong> Pool all amounts of the same extracted resource within a colony, including fractions. For a discrete resource, whole units of the total are available and the remainder is shared extraction progress. For a continuous resource, the pooled yield enters stock as extracted, subject to consumption and storage. Individual mines need not complete whole units. Keep resources and colonies separate.</p>
+<p>Each building contributes according to its actual operating time and output. A new building adds extraction from operational activation onward. The pool retains the progress it earned before activation. The same total extraction under the same conditions yields the same available quantities and remaining progress, regardless of the distribution across buildings. Use effective rates so pooling accounts for actual shortages and operating conditions.</p>
+<p><strong>Player experience.</strong> Availability follows the colony's total extraction. Many slow mines together regularly yield usable units without waiting for individual mines to finish.</p>
+<p>The <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/pooled-extraction.feature" data-source="doc/game-design/scenarios/pooled-extraction.feature">pooled extraction Gherkin scenarios</a> explicitly compare one mine at 6 iron per hour with two mines at 3 iron per hour each. They also test retention of the shared remainder and completing a new mine when fractional progress already exists. All rates and times are test values.</p>
+<h3 id="pooled-processing-per-colony-and-recipe">Pooled Processing per Colony and Recipe</h3>
+<p>Buildings in one colony running the same effective recipe contribute their supported rates to one shared operation. Different recipes and colonies retain separate progress even when their outputs coincide. At an effective boundary, earned extraction settles before eligible recipe funding. An operationally eligible pool can fund one operation from shared spendable stock. A funded operation at zero progress occupies that same position in the pool.</p>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Discrete resources</th>
+<th>Continuous resources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funding</td>
+<td>An eligible pool with no funded operation commits its complete discrete bill together once if all items are available. An incomplete bill leaves all items in stock.</td>
+<td>Funding uses no continuous inputs. It can occur with zero continuous supply.</td>
+</tr>
+<tr>
+<td>During work</td>
+<td>Committed inputs stay with the operation. Discrete outputs are still unavailable.</td>
+<td>For each increment of actual work, debit each continuous input and credit each continuous output in recipe proportions, subject to storage and priority.</td>
+</tr>
+<tr>
+<td>Interruption and restart</td>
+<td>Retain commitments and progress. On resumption use the remaining work, with no second start payment.</td>
+<td>While work is paused, the recipe draws and produces zero. Previously earned output and actual consumption stand.</td>
+</tr>
+<tr>
+<td>Completion</td>
+<td>Credit each discrete output once. Evaluate funding for the next operation at the same instant, even if the completed operation exhausted a continuous input.</td>
+<td>Only the final increment of work earns flow. Completion adds no second credit.</td>
+</tr>
+</tbody>
+</table>
+<p>Determine actual work for the following elapsed interval from eligible capacity and causally usable supply, with resident priority. Funding takes zero game time and establishes no work, output or causal support. With zero work there are no continuous debits or credits. Funded operations retain their discrete inputs even if they have never worked. There is no automatic expiration, release or reassignment of those inputs.</p>
+<p><strong>Shared continuous ingredients (<a href="https://github.com/bwoester/cold-frontier/issues/130">#130</a>, accepted target).</strong> Different recipe pools can draw the same continuous resource from one colony stock at the same time. Each pool keeps its own progress and discrete commitments. Charge the shared stock for the sum of actual withdrawals, including any fixed upkeep. When available supply covers every claim, all otherwise eligible pools work at their supported rates. If stock bridges a deficit, calculate exhaustion from the combined net draw and reassess all affected rates at that instant. See <a href="#sharing-resources-between-upkeep-and-recipes">sharing resources between upkeep and recipes</a> for the initial allocation strategy.</p>
+<p><strong>Energy example.</strong> A waterworks consumes 4 energy/h and a steelworks consumes 2 energy/h at full output. With 6 stored energy, no inflow and no other claims, both run for one hour. After 30 minutes the waterworks has used 2 energy and the steelworks 1, leaving 3. With only 3 energy at opening, both instead reach exhaustion at minute 30. Discrete ingredients for the next operation can still be committed then. Further work needs energy. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/resource-settlement.feature" data-source="doc/game-design/scenarios/resource-settlement.feature">Shared input scenarios</a></p>
+<p>When eligible pools compete for discrete inputs, the deterministic funding strategy may choose a pool with no currently usable continuous input. For example, it may give the last ice to a waterworks without energy while a second recipe could otherwise use it immediately. This is a valid outcome. Actual work still obeys capacity, priority and supply constraints. <a href="https://github.com/bwoester/cold-frontier/issues/105#issuecomment-7460992027">Funding decision</a> · <a href="https://github.com/bwoester/cold-frontier/issues/47">Allocation #47</a> · <a href="https://github.com/bwoester/cold-frontier/issues/44">Broader reservation question #44</a></p>
+<p><strong>Waterworks example.</strong> At 10 operations/h, an eligible plant commits 1 ice at minute 0. With adequate energy, by minute 3 it has used 1 energy and supplied 0.5 water. If a second identical plant activates then and all inputs remain supported, they finish the remaining half in 1.5 minutes. The operation has used 1 ice and 2 energy and supplied 1 water in total. With no more ice, another operation cannot start. A pause at minute 3 would instead preserve half an operation and its committed ice.</p>
+<p>The same rules apply to any mixture of ingredients and products, including recipes with only one settlement mode. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/resource-settlement.feature" data-source="doc/game-design/scenarios/resource-settlement.feature">Mixed-resource acceptance examples</a> · <a href="colony-phases.html">Effective-time phases</a></p>
+<h3 id="sharing-resources-between-upkeep-and-recipes">Sharing resources between upkeep and recipes</h3>
+<p><strong>Accepted priority.</strong> After <a href="#colony-survival-and-critical-supply">drinking-water protection</a>, fixed upkeep has priority over ordinary recipes drawing <strong>the same resource</strong>. A building that needs cooling water takes water before ordinary water-consuming recipes. The waterworks still competes for energy on equal terms with other ordinary producers. This rule applies to all resources. The <a href="#pooled-upkeep-settlement">upkeep</a> and <a href="#pooled-processing-per-colony-and-recipe">recipe funding</a> rules still govern whole-unit commitments.</p>
+<p><strong>First strategy for ordinary work (<a href="https://github.com/bwoester/cold-frontier/issues/130#issuecomment-7672017928">#130</a>).</strong> Share scarce continuous inputs by joint progressive filling. Raise the utilization of all eligible, funded pools by equal percentage points. When the available flow of an input is fully allocated, hold each pool using it at the rate reached. Handle simultaneous limits together. Continue raising the others with the remaining supply. A pool blocked on one input leaves the other inputs it cannot use available to its peers.</p>
+<table>
+<thead>
+<tr>
+<th>Example with empty, usable stores</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 energy/h available, 2 energy/h fixed upkeep. Two recipes request 4 and 2 energy/h.</td>
+<td>Upkeep receives 2. Both pools reach 50% utilization, drawing 2 and 1 energy/h.</td>
+</tr>
+<tr>
+<td>2 energy/h available. A pump and an industrial recipe each request 2 energy/h. Each unit of energy used by the pump yields one water. A facility needs 2 water/h as fixed upkeep. No other water supply or residents.</td>
+<td>Each pool draws 1 energy/h. The pump supplies only 1 water/h, so this operating set fails the upkeep check. With the competing recipe capacity removed, the pump can cover the full claim.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check the whole operating set.</strong> Count the actual continuous output of supported recipes through shared stock, including at zero balance with positive capacity. A usable reserve can cover a deficit until its exact exhaustion. If the chosen rates leave any fixed claim unsupported, reassess a complete operating selection at that instant. Another split might have avoided a shutdown. The colony has no obligation to search all such splits. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/shared-input-allocation.feature" data-source="doc/game-design/scenarios/shared-input-allocation.feature">Allocation scenarios</a> · <a href="https://github.com/bwoester/cold-frontier/issues/123">Selection policy</a></p>
+<p><strong>Single water producer.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/shared-input-allocation.feature" data-source="doc/game-design/scenarios/shared-input-allocation.feature">drinking-water regression example</a> tests a minimum share for a single waterworks. Count protected work toward its utilization at the original full capacity. With empty, usable stores, residents need 2 water/h. The waterworks can convert 4 energy/h into 4 water/h and industry requests 8 energy/h. At 4 energy/h supply the waterworks must run at 50% to serve residents. The remaining 2 energy/h bring industry to 25%. At 9 energy/h ordinary sharing supports 75% for both, so protection ends and the waterworks makes 3 water/h.</p>
+<p><strong>Scope.</strong> In #130, continuous recipe inputs come from usable stock or supply independent of recipe work for the proposed set. A supported recipe can supply fixed upkeep through shared stock. Using that product as a continuous recipe ingredient is a <a href="https://github.com/bwoester/cold-frontier/issues/131">separate case</a>.</p>
+<h3 id="delayed-cancellation-and-loss-of-prerequisites">Delayed Cancellation and Loss of Prerequisites</h3>
+<p><strong>Clarified by the project owner on 2026-11-02:</strong></p>
+<ul>
+<li><strong>Confirmed rule for voluntary cancellation.</strong> When cancellation is accepted, an active or waiting construction order moves to <strong>“canceling”</strong>. Active progress stops immediately. A waiting order cannot start in that state even if a construction slot opens. The construction or waiting slot stays occupied until cancellation finishes. Then the partial refund is credited and the slot is freed. <strong>5 minutes</strong> remains a preliminary balancing value.</li>
+<li><strong>Open cancellation questions.</strong> Can cancellation be withdrawn? How do attacks, destroyed construction slots, or storage limits affect a cancellation in progress?</li>
+<li><strong>Operating conditions.</strong> Power and free population are initial candidates. Other conditions can be added, and the list remains open. Free population is the surplus above ongoing building staffing needs. See <a href="economy.html#population-and-labor">Population and Labor</a>. Its use in orders remains open.</li>
+<li><strong>Preliminary preference to avoid standstill.</strong> The project owner would initially prefer to avoid complete standstill during shortages so accounts cannot become entirely stuck. Minimum progress and its rationale and limits remain open. A positive rate without power or population has not been specified.</li>
+<li><strong>Proposed pooled ship construction.</strong> The colony owns ship construction work. Operating shipyards contribute to throughput, like mines contributing to extraction. Losing a shipyard reduces subsequent throughput. Funded work retains its progress and pauses if there is no remaining capacity.</li>
+<li><strong>Design tension.</strong> Losing a prerequisite could wipe out weeks of saved-up investment. The historical frequency of such cases is unknown. Assuming they are rare does not establish that the loss is acceptable.</li>
+</ul>
+<p><strong>Proposed distinction.</strong> Consider start prerequisites such as unlocks, operating conditions that affect progress, and the physical facility that carries out an order separately. Losing a research prerequisite can have different consequences from losing a shipyard’s contribution to pooled construction. Classify each prerequisite in the context of its mechanic. A general cancellation rule for all prerequisite losses remains open.</p>
+<p><strong>Additional check for blocked progress.</strong> If delayed cancellation holds a construction slot until it completes, determine whether lack of power or staff can also slow cancellation. One proposal keeps voluntary cancellation available as a time-bounded way out. The rule remains open.</p>
+<h3 id="queue-surcharges-and-collaboration">Queue Surcharges and Collaboration</h3>
+<p><strong>Timing for construction modifiers.</strong> An order retains the queue time factor set on entry. At actual construction start, the other modifiers in effect at that time apply. If they change during construction, the default is to apply them to the remaining work from their effective game time. Existing progress is retained. Sources may include research, genetics, planet attributes changed through terraforming, and operating conditions. The applicable modifiers remain open.</p>
+<p><strong>Proposed combination.</strong> Multiply simultaneous speed factors. A 20% speed increase and a 25% speed decrease yield 1.20 × 0.75 = 0.90. The queue factor increases the work required. If the surcharge is represented through speed, a time factor of 1.21 corresponds to a speed factor of 1 / 1.21. Apply the surcharge exactly once. Changes affect remaining work from their respective effective times.</p>
+<p><strong>Model requirement.</strong> Calculate progress from effective influences and their timestamps regardless of their source. It should be possible to add sources without tailoring progress rules to each one.</p>
+<p><strong>Test case.</strong> An order enters waiting slot 2 with a time factor of 1.21. Before construction starts, research affecting build time takes effect. At the start, use both the stored factor of 1.21 and the new research modifier. Moving up the queue leaves the stored factor intact.</p>
+<p><strong>Test case for construction in progress.</strong> An order takes two hours under initial conditions. After one hour, half the work is done and build speed increases by 20%. With all else equal, the remaining work takes 50 minutes. The same effective speed change yields the same result whether it comes from research, genetics, or terraforming. The queue factor stays in effect.</p>
+<p><strong>Confirmed design direction, 2026-11-02.</strong> The project owner wants to retain the queue surcharge. Time and limited construction capacity should remain strategically valuable. Planning ahead can cost more than submitting orders promptly by hand. Brief logins without meaningful decisions are not a goal.</p>
+<p><strong>Additional design intent, 2026-11-08.</strong> Players can pay queue surcharges to take longer breaks when needed. Timely manual orders cost less and reward active play, and planning ahead allows longer absences. Players can switch between the two as needed. Together with longer build times later in the game, this reduces the demands on players. The resource and time surcharges remain balancing questions. See <a href="evolution-and-balancing.html#4-construction-time-and-a-less-demanding-play-rhythm">Evolution and Play Rhythm</a>.</p>
+<p><strong>Confirmed rule.</strong> Each planet has its own building construction queue. Initially, exactly one building order can wait in addition to the active order. A queued order costs more and takes longer to build. The preliminary balancing value is a multiplicative 10% surcharge per waiting slot on cost and time. Slot 1 has factor 1.1, and slot 2 has 1.1 × 1.1 = 1.21. Deduct the increased cost on entry. The time surcharge determined by the slot on entry remains in effect when the order moves up and starts. A second waiting slot can be unlocked later, for example through optional genetics.</p>
+<p><strong>Construction duration.</strong> Apply the time multiplier in effect at construction start to the base duration. Construction reaches one whole building at the resulting effective time, including fractional game seconds. For a 10-second base duration, factors of 1.24, 1.25, and 1.26 give 12.4, 12.5, and 12.6 game seconds. Mid-construction speed changes and rounding of costs and refunds are separate rules.</p>
+<p><strong>Open.</strong> Affected resources, interaction with free construction minutes (BFM), and the unlock mechanism.</p>
+<p><strong>Possible relief.</strong> Delegating account care could reduce individual time pressure and reward collaboration and coordination. Historical inspiration comes from the <a href="icewars-references.html#player-recollection--sitter-login">restricted sitter login</a>. Cold Frontier has yet to decide on specific permissions or sitter rules.</p>
+<p><strong>Analysis.</strong> Restricting direct interactions with other accounts limits direct resource funneling through these permissions. Multi-account use and indirect benefits can still be possible. Define allowed actions and limits on delegated account care before choosing technical protections.</p>
+<p>Historical inspiration: <a href="icewars-references.html#player-recollection--planetary-construction-queues">the account of planetary construction queues</a>.</p>
+<p><strong>Further open questions.</strong> Which queue and concurrency rules apply to shipbuilding? Which other prerequisites must hold only at the start of research or shipbuilding, and which until completion?</p>
+<h2 id="account-wide-research">Account-Wide Research</h2>
+<p><strong>Maturity:</strong> Decided rules, not implemented. Candidate for near-term development once the economy and a running prototype are ready. Follow-up: <a href="https://github.com/bwoester/cold-frontier/issues/72">#72</a>.</p>
+<p><strong>Confirmed rules.</strong> A player can have one research topic in progress across the entire account. Research has no waiting queue. An otherwise eligible topic can start with zero research points per hour if the account has no topic in progress. It occupies the account's research slot immediately and begins to accumulate progress automatically when capacity becomes positive. A paused topic still occupies the slot. The next topic needs its own start order once the slot is free. Other start prerequisites and research costs remain open.</p>
+<p><strong>Example.</strong> A player's research facilities contribute zero points per hour because their upkeep is unpaid. The player starts a topic while a resupply transport is en route. A second start order from another colony is refused because the first topic already occupies the account's slot. When the supplies arrive and upkeep is covered, the first topic starts gaining progress automatically. The player does not need to return to issue another order.</p>
+<p><strong>Capacity and recovery (decided).</strong> Operating research facilities contribute to the account-wide rate. An unpaid upkeep shutdown removes the affected contribution at its effective game time. Remaining capacity continues work; zero capacity pauses the topic without losing earned points. Contributions resume once the facilities are supplied and meet their other operating requirements, without arrears or a new research order. The concrete facility recovery trigger, costs, prerequisites, unlock lifetime and cross-colony coordination remain open.</p>
+<p><strong>Same-time eligibility (decided example, not implemented).</strong> An action evaluated in the player phase cannot use a research unlock that becomes available later at the same time. A completing facility that is selected for shutdown does not grant its operating unlock; a surviving facility can grant it after settlement. Start eligibility is distinct from research progress capacity. See the <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/colony-phases.feature" data-source="doc/game-design/scenarios/colony-phases.feature">phase scenarios</a> and <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/fixed-upkeep.feature" data-source="doc/game-design/scenarios/fixed-upkeep.feature">upkeep scenarios</a>.</p>
+<h2 id="orbital-shipyards-deferred-feature">Orbital Shipyards (Deferred Feature)</h2>
+<p><strong>Maturity:</strong> Deferred feature concept; not implemented. Earlier agreed design context is retained here, not a commitment to implement or refine it now. Follow-up: <a href="https://github.com/bwoester/cold-frontier/issues/73">#73</a>.</p>
+<p><strong>Earlier agreed design.</strong> Planetary and orbital yards of different sizes support different ship classes. Orbital construction is faster and less expensive. Orbital yards require continuous fuel upkeep. When selected for shutdown after a pooled shortfall, a yard makes a controlled descent, lands undamaged, loses its contribution to shipbuilding and incurs no orbital upkeep while grounded. The player can order ascent by paying a one-time fuel cost at order entry; ascent takes time and occupies the colony building construction queue. The yard contributes again once in orbit and supplied. No automatic ascent; no loss of earned work merely due to upkeep shutdown.</p>
+<p><strong>Proposal / unresolved conflict.</strong> The original yard-local model lost ships under construction when their yard was destroyed and treated waiting orders as voluntarily canceled. The later pooled shipbuilding proposal instead retains funded shared progress and reduces capacity, pausing if none remains. Reconcile these models when shipbuilding is designed; the two-yard 40% scenario is provisional. The scope of queues, capacity, ascent/descent timing, destruction consequences and balancing values remains open. See <a href="https://github.com/bwoester/cold-frontier/issues/49">#49</a> for historical context; its earlier per-building payment model was superseded by pooled upkeep in #53/#67.</p>
+<h2 id="storage-and-bunkers">Storage and Bunkers</h2>
+<p><strong>Confirmed rules.</strong> Each colony keeps one shared stock per resource. Producers credit that stock and consumers withdraw from it. Every transfer of discrete goods or continuous resources between buildings goes through this stock. Storage facilities increase capacity. Bunkers protect a fixed quantity per supported resource and can add storage capacity. The colony can spend protected stock. <a href="https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7356027001">Storage decision</a></p>
+<p><strong>Capacity source (decided 2026-12-01, implementation tracked in #75).</strong> For each resource requiring storage, capacity is the sum of contributions of operational buildings only. There is no separate intrinsic colony base capacity; the headquarters can supply starting capacity through its ordinary building definition. Distinguish unlimited storage from limited storage with zero available capacity. Ordinary passive storage is the current design preference, not a restriction: future storage buildings may require upkeep.</p>
+<p>For resources that require storage, capacity caps stock regardless of resource origin. Consistent enforcement across extraction, recipe output and other credits is tracked in <a href="https://github.com/bwoester/cold-frontier/issues/76">#76</a>. Full storage does not throttle otherwise supported work. Consumption can absorb concurrent production at positive capacity. Discard surplus that cannot fit after eligible uses. Storage facilities and bunkers can support one or more resources. Capacity applies separately to each supported type. An ice and water store with capacity 100 holds 100 ice and 100 water at the same time. Free ice space cannot add water capacity. Energy has its own storage. Bunker protection applies separately per supported resource in the same way.</p>
+<p>For the initial storage rules, chemical elements and energy each provisionally have their own storage. Ice and water share a building with separate capacity for each. Iron, steel, and VV4A can be stored without limit on the surface. Housing caps population.</p>
+<p><strong>Configurability requirement.</strong> Resource types, whether they require storage, and building contributions to storage and protection should be configurable in game data within the supported rules. It should be possible to add resources or change assignments without changing the simulation.</p>
+<p><strong>Deferred architecture idea (2026-12-01).</strong> A resource definition could declare whether the resource requires storage, allowing new resource types and storage assignments to be introduced through game data. A later extension could make that rule depend on planet type: for example, iron and steel can be piled up on a solid planet, whereas a hypothetical colony on a gas giant might need dedicated storage for them. Gas-giant colonization and its storage rules are illustrative ideas, not decided gameplay. The existing configurability goal does not prescribe a resource registry, rule hierarchy, dynamic resource loading or planet-specific override mechanism. These ideas are explicitly outside #75 and are not required for #76; revisit when justified by game design.</p>
+<p><strong>Confirmed rule for initial bunkers.</strong> Bunkers can also protect iron, steel, and VV4A up to a fixed amount per resource. For these resources with unlimited storage, bunkers provide protection capacity. The protected quantity is independent of storage capacity.</p>
+<p><strong>During elapsed time (<a href="https://github.com/bwoester/cold-frontier/issues/107">#107</a>).</strong> Enforce actual capacity throughout the interval. At positive capacity, supported inflow and withdrawals can occur together through shared stock, even when it starts empty. For example, with 6 energy/h arriving and 6 energy/h consumed, stock can stay at zero. At zero capacity the same inflow is lost and consumers receive zero. Record overflow when it occurs. A later withdrawal cannot recover it. A <a href="#colony-survival-and-critical-supply">collapsed loop</a> needs independently usable supply to restart.</p>
+<p><strong>At one effective instant.</strong> Credit earned goods and authorized deliveries to common stock in <a href="colony-phases.html">phase order</a>. Defer the capacity limit until after eligible instantaneous claims, including discrete upkeep and recipe funding. Even at zero opening and final ice capacity, a delivered ice unit can enter stock and fund an eligible waterworks at that instant. No game time passes, so the waterworks consumes no energy and produces no water during settlement. Discard only the spendable surplus above final operational capacity. If this final step discards any surplus, the closing stock equals the final capacity. A pending building contributes capacity only upon activation. Paid upkeep coverage and committed ingredients are outside spendable stock. These rules apply with or without a headquarters. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/storage-settlement.feature" data-source="doc/game-design/scenarios/storage-settlement.feature">Boundary cases</a> · <a href="https://github.com/bwoester/cold-frontier/issues/107#issuecomment-7437826700">Decision on zero capacity</a></p>
+<p>The <a href="colony-phases.html#storage-loss-and-balancing-considerations">legacy prototype</a> clips incoming credits immediately and drops excess stock upon shutdown.</p>
+<p><strong>Gross movements and losses.</strong> Quantities of the same resource in the common stock are interchangeable. Record gross extraction/production, individual completed delivery quantities, actual withdrawals or funding, and aggregate storage losses per resource. Do not assign consumption or loss to particular incoming units or original stock. For example, 90 opening ice + 5 extraction + 15 delivery − 4 recipe funding − 6 overflow = 100 closing ice. Meaningful contribution breakdowns and explanations are desirable; exact reporting granularity and representation remain <a href="https://github.com/bwoester/cold-frontier/issues/78">#78</a>. <a href="https://github.com/bwoester/cold-frontier/issues/95#issuecomment-7356996140">Storage decision</a> · <a href="colony-phases.html#storage-loss-and-balancing-considerations">Replacement example</a></p>
+<p><strong>Confirmed balancing direction.</strong> Upgrade costs rise more than proportionally for storage and even more steeply for bunkers. Bunkers should protect only a small emergency reserve relative to normal stocks. Protection per resource and level is a balancing value. Small storage buildings should be cheap, level 5 should already cost much more, and level 10 should require longer saving. Level 15 should be practically unaffordable. Prices and capacity curves remain open. Capacity may grow nonlinearly.</p>
+<p><strong>Pace of development.</strong> Storage capacity should limit milestones such as building a colony ship. If its costs for resources that require storage must all be paid at once from the local pool, the required capacity can follow directly from those costs. Check each such cost against available capacity for that resource. Whether to add a specific minimum storage level remains open.</p>
+<p><strong>Test case.</strong> A colony ship should be affordable with the intended storage capacity. The required storage upgrade must itself be affordable from the stock available before it. At smaller storage levels, test whether bunker upgrades or combining storage buildings affects the milestone as intended.</p>
+<h2 id="colonization">Colonization</h2>
+<p><strong>Confirmed rule.</strong> The level of the colonization center determines how many colonies a player can found. The limit per level remains open.</p>
+<p>Colonization flights occupy no colony slot en route. On arrival, check the colony limit and destination availability. A founding in progress already counts against the limit. From its start, it occupies the target planet exclusively. At most one founding can be in progress on a planet. Check and allocate together for simultaneous arrivals so that a free slot is occupied at most once. Founding takes time. 15 minutes is a preliminary balancing value. If the ship cannot start founding on arrival, it stays in orbit regardless of fuel and waits for a new command. This includes a blocked destination or a reached colony limit. Follow-up commands remain open.</p>
+<p><strong>Crew proposal.</strong> Building a colony ship costs a fixed number of people from the construction planet's population stock, for example 20. They form the crew and count toward the initial population at founding. The player can take additional settlers at departure. Only those additional people are deducted from the origin planet at that time. Crew size is a balancing example. Crew and settlers share the ship's passenger capacity. In the initial version of colonization, the starting habitat's housing equals that total capacity. The fixed crew remains aboard at departure. The player chooses only the number of additional settlers. Departure without the required crew is invalid. For example, 200 places and a crew of 20 allow 0 to 180 additional settlers. What happens to the crew on construction cancellation remains open.</p>
+<p><strong>Loading at departure.</strong> The player chooses settlers and construction materials for the colony ship. Settlers come from the origin planet's free population, and cargo comes from its resource pool. At effective departure, the chosen amounts move aboard and are no longer available on the origin planet. At successful founding, settlers join the initial population and materials become the colony's one-time starting cargo. While the ship waits in orbit, both stay aboard.</p>
+<p><strong>Starting cargo limits.</strong> The selected cargo must fit the ship's cargo capacity at departure. For each resource that requires storage, it must also fit the target colony's initial capacity for that resource. Valid starting cargo therefore fits in the new resource pool in full if founding succeeds.</p>
+<p><strong>Quality criterion for ship types.</strong> Match cargo capacity and initial storage capacities so usable starting cargo supports the intended start for the colony. Capacities per ship type remain balancing values.</p>
+<p><strong>Initial version of colonization.</strong> Each founding that begins completes successfully after the founding duration. Interruptions or failure during founding and the resulting release of the planet and colony slot are ideas for later.</p>
+<p><strong>Proposal.</strong> A small number of colony ship types could differ in range and starting cargo. Whether to tie their capacity to the colonization center level remains open.</p>
+<p><strong>Idea for later review.</strong> A purpose-specific fleet order could combine destination, flight, and action on arrival. A dedicated mission system remains an open design idea.</p>
+<h2 id="mobile-stations-deferred-concepts">Mobile Stations (Deferred Concepts)</h2>
+<p>Combat bases and robot mining installations are mobile game objects between ships and buildings. They fly to planets, deploy as temporary stations, and can be packed up and converted back into ships after use. This reversible lifecycle is a distinct gameplay operation, not an exception allowing demolition of stationary buildings.</p>
+<ul>
+<li><strong>Combat bases:</strong> fleet logistics hubs; planetary blockade is a possible additional role, not an agreed mechanic.</li>
+<li><strong>Robot mining:</strong> orbital extraction with very high short-term output but extremely poor utilization of planetary deposits. The intended trade-off is rapid gain at the expense of severe deposit depletion and lasting economic damage to planets over weeks. Exact yield, depletion rates and duration remain balancing questions.</li>
+</ul>
+<p>Deployment, packing, operating conditions, destruction, cargo continuity, mining competition and interactions with the protected survival path remain to be designed in <a href="https://github.com/bwoester/cold-frontier/issues/88">#88</a>. No shared technical abstraction or implementation is decided.</p>
+<h2 id="trade-and-transport">Trade and Transport</h2>
+<h3 id="intergalactic-exchange-idea">Intergalactic Exchange (Idea)</h3>
+<p><strong>Status.</strong> Later feature idea. Market access, the unlocking research, and the role of an exchange building still need design. The <a href="icewars-references.html#historical-reference--resource-trading-and-its-unlocks">IceWars research and trading records</a> provide historical context.</p>
+<p><strong>Access variants.</strong> Research and construction could grant a permanent trading license. Alternatively, an operational exchange facility could be required to submit orders. For continuing access, decide whether one operational facility grants access across the account or only to the colony it serves.</p>
+<p><strong>Candidate for a loss of access.</strong> Refuse new orders while access is unavailable. Already accepted orders remain eligible for settlement and can be canceled under the usual rules. Compare this with requiring continuing access for outstanding orders as well.</p>
+<p><strong>Timing example.</strong> An exchange accepts a sale at 11:59. The supplying facility loses access for unpaid upkeep at 12:00. Under the candidate rule, the sale can still settle at 12:02, while a new order at 12:01 is refused. Decide what happens to an order effective at exactly 12:00 or at restoration, and whether an operational facility on a second colony keeps access available. Once those rules are decided, <a href="https://github.com/bwoester/cold-frontier/issues/38">#38</a> can use them to specify how the colony, account, and market coordinate.</p>
+<h3 id="fleet-logistics">Fleet Logistics</h3>
+<p><strong>Destination and expected recipient.</strong> A shipment order records its destination and the expected recipient, such as a colony's owner when the order is placed. On arrival, the destination must still belong to the expected recipient and allow unloading. If ownership has changed, unloading does not start. The ship waits in orbit with its cargo for a new order. The same requirement is recorded for future destinations such as mobile orbital bases.</p>
+<p><strong>Check at unloading completion.</strong> Recheck the expected recipient and permission to unload immediately before transfer. If the check fails, all cargo remains aboard. The ship waits in orbit for a new order. The audit records the failed transfer and its reason.</p>
+<p><strong>Sending cargo.</strong> When a shipment order takes effect, load the selected cargo immediately from the origin planet's resource pool. In the initial shipment rules, the ship departs at the same game time.</p>
+<p><strong>Pickup as a later idea.</strong> A dedicated pickup order is intended for a later transport version. Consider landing, unloading or loading, and departing again for that version. Timing and rules for these phases remain open.</p>
+<p>Production and consumption on a planet directly affect its resource pool. Transports travel between planets.</p>
+<p><strong>Confirmed initial rule.</strong> Unloading from orbit takes 15 minutes. On completion, cargo moves to the destination pool. The gross transferred quantities enter the common stock. Reconcile remaining stock against final eligible capacity after subsequent claims. Record the effective completion time, transport, destination and gross quantities per resource; storage overflow is a separate aggregate loss.</p>
+<p><strong>Decided phase placement (2026-11-30, #36; not implemented).</strong> Successful unloading settles as earned work after player actions and before resident supply, upkeep and new recipe starts. Cargo is unavailable to player actions at that instant; those actions can free storage before the transfer. Recheck recipient and permission. On successful unloading, credit the gross authorized cargo to the common stock and remove it from the fleet. Later eligible claims can use it; only the remaining stock is reconciled against final capacity under the <a href="#storage-and-bunkers">storage rules</a>. No loss is attributed to a particular delivery. A valid cancellation effective at or before unloading completion prevents the transfer and leaves the cargo aboard; later cancellation cannot undo completion. Same-phase credits are additive; loss attribution does not depend on credit order. The decided order is extraction, recipes, deliveries, then construction completion (#27, #75). Newly completed storage does not increase capacity until activation. See <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/delivery-completion.feature" data-source="doc/game-design/scenarios/delivery-completion.feature">delivery scenarios</a>.</p>
+<p><strong>After successful unloading.</strong> With a delivery-only order, the transport waits in destination orbit for instructions. If the player included a return flight or onward leg, it follows successful unloading. Fuel for every leg specified in the order is loaded at the first departure, including a planned return flight or a route with several stops.</p>
+<p><strong>Fuel for waiting fleets.</strong> A stranded ship should be able to fly again even at an uninhabited or foreign planet in the initial version of fleet logistics. Which supply and transfer operations in orbit are supported remains open.</p>
+<p><strong>Orbital fleet management proposal.</strong> Fleets in the same orbit are listed separately. Players can merge individual ships or an entire fleet into another fleet and split ships off into a new fleet. The initial discussion considers the player's own waiting fleets in the same orbit. Other eligible fleets and order states remain open.</p>
+<p><strong>Confirmed cargo distribution rule.</strong> Cargo is a shared stock per fleet. When fleets merge completely, add their stocks per resource. When splitting, the player chooses the distribution per resource across the resulting fleets. Total cargo is preserved and must fit the respective cargo capacities. The client could optionally leave a new fleet empty, fill it, or distribute cargo proportionally. How to fit mixed cargo remains open.</p>
+<p><strong>Confirmed propulsion direction.</strong> Propulsion resources come from shared fleet cargo and occupy the same space as the delivery cargo. Load the requirements for all ordered legs at the first departure. Before the first departure, verify onboard stock covers the entire ordered route. Deduct the full requirement for each leg from cargo when that leg's departure takes effect. Unused resources for a later leg remain aboard if it is canceled. If a longer route needs more propulsion resources, maximum delivery capacity falls. If the same resource is also delivery cargo, distinguish delivery and flight amounts in planning. For example, load 100 chemical elements to deliver 80 and consume 10 on each of the outbound and return legs. Unload 80 after the outbound leg and keep 10 aboard for the return.</p>
+<p><strong>Selectable flight speed.</strong> The player chooses fleet speed and thereby influences arrival time. Flying slower can save propulsion resources. Permitted speeds, consumption curves, and possible input by desired arrival time remain open.</p>
+<p><strong>Propulsion by ship type.</strong> The propulsion resource depends on ship class and technology level. Early solid boosters are intended to use chemical elements. Later ships can run entirely on energy. Hybrid drives remain an idea. Whether they require both resources or can switch between them remains open.</p>
+<p><strong>Confirmed rule for mixed fleets.</strong> All ships flying under their own power use the selected common speed. The lowest top speed among them caps the available options. Sum their propulsion requirements by resource at the chosen speed and draw them from the shared cargo stock. A solid-booster freighter and an electric escort therefore need chemical elements and energy. If the freighter is slower, it caps the common speed.</p>
+<p><strong>Confirmed carrier rule.</strong> The fleet automatically uses as much carrier capacity as possible for eligible ships. Carried ships consume no propulsion resources of their own and their top speeds do not limit fleet speed. Determine consumption and attainable speed based on self-powered ships and carrier assignments. Whether and how loading affects carrier stats remains open.</p>
+<p><strong>Departure check per leg.</strong> Before departure, every ship flying under its own power must meet the leg's prerequisites. A ship that cannot leave a galaxy under its own power can ride aboard a suitable carrier. If a ship unable to fly the leg has no carrier slot, the fleet in that configuration cannot depart. In the first carrier version, each carrier type has a fixed number of slots for eligible small ships. Each eligible ship takes one slot. Eligible types remain open. Size classes and multi-slot ships can be added later when needed.</p>
+<p><strong>Automatic carrier assignments.</strong> The game suggests a valid assignment for the planned flight if one exists. Prioritize ships that need a carrier to fly the leg. Among valid assignments, the suggestion uses as much capacity as possible. Departure remains blocked if there is no valid assignment.</p>
+<p><strong>Optional optimization and manual changes.</strong> Players should be able to adjust the suggested assignment, subject to the same departure check. Goals such as shorter flight time or lower consumption could be saved preferences or one-click actions when dispatching. Default objective, interaction, and iteration remain open.</p>
+<p><strong>Test case.</strong> A carrier has one free slot. A fighter can cross between galaxies only aboard the carrier, and a slow freighter can fly under its own power. The game suggests carrying the fighter. A manual assignment carrying the freighter is invalid for this flight.</p>
+<p>General chains of fleet orders remain an idea for later. Actual cargo can differ from the plan on pickup. How follow-up orders handle that remains open, as do ownership in transit, trade rules, credit transfers, and attacks on convoys.</p>
+<h2 id="initial-scenarios-expected-values-where-defined">Initial Scenarios (Expected Values Where Defined)</h2>
+<h3 id="s1--energy-shortage">S1 – Energy Shortage</h3>
+<p><strong>Given</strong> two mines each need energy and the power plant supplies less than their combined demand.<br>
+<strong>When</strong> a production interval elapses.<br>
+<strong>Then decide</strong> how much energy each mine receives. Is supply proportional, prioritized, or is partial operation unavailable? What does the player see?</p>
+<h3 id="s2--depleted-deposit-open-variant-for-other-resources">S2 – Depleted Deposit (Open Variant for Other Resources)</h3>
+<p>Ice retains a positive minimum density. Finite exhaustion for other resources remains open in <a href="https://github.com/bwoester/cold-frontier/issues/80">#80</a>. S5 examines survival during absence.</p>
+<p><strong>Given</strong> a mine extracts iron from a finite deposit.<br>
+<strong>When</strong> it empties before the end of the production interval.<br>
+<strong>Then decide</strong> the exact depletion time, partial extraction, reopening, and effects on dependent facilities.</p>
+<h3 id="s3--two-concurrent-spending-attempts">S3 – Two Concurrent Spending Attempts</h3>
+<p><strong>Given</strong> two construction orders need the same planetary resources.<br>
+<strong>When</strong> both arrive almost simultaneously.<br>
+<strong>Then the candidate invariant is</strong> that the same stock cannot be spent twice. Ordering, rejection, and player feedback remain open.</p>
+<h3 id="s4--declining-yield-ties-up-construction-capacity">S4 – Declining Yield Ties Up Construction Capacity</h3>
+<p><strong>Given</strong> declining ice density reduces extraction on a developed planet. Research, military, and economic development also need construction.<br>
+<strong>When</strong> the player builds additional ice mines to maintain the previous yield.<br>
+<strong>Then the design direction is</strong> for expansion to take time and compete with other construction, and for alternative supplies to free up room for development.<br>
+<strong>Still to determine</strong> construction capacity, compensation time, attainable responses, and clear advance warnings. This assumes no particular queue model.</p>
+<h3 id="s5--minimum-yield-during-a-prolonged-absence">S5 – Minimum Yield During a Prolonged Absence</h3>
+<p><strong>Given</strong> a planet has a working ice and water supply and its player is absent for a long time.<br>
+<strong>When</strong> initial rich ice deposits decline to their minimum density and stocks run low.<br>
+<strong>Then</strong> verify that otherwise supported ice extraction retains a positive potential yield and that actual water service can sustain a viable population without player intervention. Verify the survival path separately; a density floor does not by itself ensure service.<br>
+<strong>Still to determine</strong> duration, initial conditions, minimum supply, energy and workforce dependencies, consumer priorities, and behavior during shortages. Compare two planet types with different configured minimum ice densities and identical supported mining capacity; the higher floor must preserve a long-term yield advantage. The precise balancing values remain open.</p>
+<h3 id="s6--cost-deduction-and-voluntary-cancellation">S6 – Cost Deduction and Voluntary Cancellation</h3>
+<p><strong>Given</strong> the player has the resources for an order.<br>
+<strong>When</strong> the player queues it while the construction slot is occupied.<br>
+<strong>Then</strong> deduct the construction cost immediately (confirmed rule).<br>
+<strong>When</strong> the player cancels while the order is waiting or active.<br>
+<strong>Then</strong> the order becomes “canceling”. Progress stops and it cannot start from the queue. Only when cancellation completes is the partial refund credited and the respective slot freed. If the previously expected completion falls within the cancellation phase, construction does not complete.
+<strong>Still to determine</strong> duration and its modifiers, fixed refund share, rounding, and treatment of different cost types.</p>
+<h3 id="s7--impaired-construction-or-research-progress">S7 – Impaired Construction or Research Progress</h3>
+<p><strong>Given</strong> construction or research is in progress.<br>
+<strong>When</strong> a condition that affects the rate, such as power supply, is impaired.<br>
+<strong>Then the design direction is</strong> for progress to slow. Slowdown alone has no agreed automatic failure rule.<br>
+<strong>Still to determine</strong> exact triggers, minimum rate, combined shortages, and recovery. Power and free population are initial candidates. The preliminary preference is to avoid a full stop that blocks account development. A minimum speed is not guaranteed yet.</p>
+<p><strong>Research upkeep example.</strong> Two supplied facilities contribute 10 and 5 research points per hour to a player with no other research capacity. When upkeep for the first facility goes unpaid, capacity falls from 15 to 5 and ongoing research progresses more slowly. If both facilities go unpaid, capacity falls to zero and progress pauses. When the first facility becomes fully supplied again and can operate, research advances from its retained progress at 10 points per hour as long as the second facility remains unpaid. The rates are test values.</p>
+<h3 id="s8--shipyard-destruction-during-construction">S8 – Shipyard Destruction During Construction</h3>
+<p>Under the pooled shipbuilding proposal, destroying an orbital shipyard reduces
+the colony's shipbuilding throughput. Funded ship construction retains its
+progress and pauses if the colony loses all contributing capacity. Rules for
+damaged facilities and voluntary order cancellation remain separate.</p>
+<p><strong>Later idea from IceWars recollections.</strong> Salvaging and reusing space debris could soften costly losses. Whether shipyards generate debris on destruction, how much, who can salvage it, and what materials are recovered remain open.</p>
+<h3 id="s9--housing-loss-caps-population">S9 – Housing Loss Caps Population</h3>
+<p><strong>Given</strong> 1,000 residents and housing for 1,200.<br>
+<strong>When</strong> 400 housing places are lost.<br>
+<strong>Then</strong> there are immediately 800 residents and 800 housing places.<br>
+<strong>Cross-check.</strong> If only 100 unused places are lost, 1,000 residents and 1,100 places remain. These are confirmed example values and leave planet size balancing open.</p>
+<h3 id="s10--stocks-cover-a-water-deficit">S10 – Stocks Cover a Water Deficit</h3>
+<p><strong>Given</strong> water consumption exceeds production and stock still covers actual demand fully.<br>
+<strong>When</strong> this lasts for an interval.<br>
+<strong>Then</strong> stocks fall by the deficit and the population remains supplied. Ordinary allocation can continue while stock covers actual demand.<br>
+<strong>When</strong> available stock can no longer meet demand.<br>
+<strong>Then</strong> a water shortage and population decline begin at the effective time when eligible supply falls short of current demand. The decline rate remains open.</p>
+<h3 id="s11--survival-despite-water-and-labor-feedback">S11 – Survival Despite Water and Labor Feedback</h3>
+<p><strong>Given</strong> an inhabited planet with positive housing capacity, existing ice and water facilities, and low water supply. The test specifies production, consumption, and population rules, including labor requirements if the production chain needs workers.<br>
+<strong>When</strong> water stocks run out, population declines, and the simulation advances a long time without player intervention.<br>
+<strong>Then the confirmed protection goal is</strong> that the feedback loop leaves a viable population under criteria still to be defined. Normal supply or protected basic supply can sustain it indefinitely.<br>
+<strong>Still open</strong> the floor, time to equilibrium, growth and decline formulas, and protection mechanism.</p>
+<table>
+<thead>
+<tr>
+<th>Test variant</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very low population, empty water stock</td>
+<td>Protection takes effect in time to prevent labor shortages from collapsing the entire chain.</td>
+</tr>
+<tr>
+<td>Ice extraction at minimum yield</td>
+<td>Verify the actual water supply even when some ice remains.</td>
+</tr>
+<tr>
+<td>Energy supply also requires workers</td>
+<td>Autonomous water facilities must not merely move the feedback loop to power generation.</td>
+</tr>
+<tr>
+<td>No available energy and empty water stock</td>
+<td>Test whether the proposed headquarters can keep a viable population supplied while the regular waterworks is stopped.</td>
+</tr>
+<tr>
+<td>Attempt to disable the last independent recovery path</td>
+<td>The colony retains that path. The headquarters proposal makes basic supply permanent.</td>
+</tr>
+<tr>
+<td>Only water-cooled generation and the regular waterworks has stalled</td>
+<td>Residents receive the protected drinking-water supply. The regular chain may stay idle until it has the means to restart.</td>
+</tr>
+<tr>
+<td>An independent power source is available</td>
+<td>The ordinary waterworks can resume once sufficient energy, ice, and effective operating capacity are available.</td>
+</tr>
+<tr>
+<td>Repeated short steps and a long advance</td>
+<td>Step size or skipped shortage thresholds do not bypass protection or affect the balance. Compare within defined numerical tolerances.</td>
+</tr>
+<tr>
+<td>Small quantities and rounding near zero</td>
+<td>Rounding or the order of production, consumption, and decline does not wipe out the population.</td>
+</tr>
+<tr>
+<td>Supply improves again</td>
+<td>With spare housing and sufficient water, growth can resume. The surviving population does not stay permanently stuck.</td>
+</tr>
+<tr>
+<td>Long absence / repeated advancement</td>
+<td>The surviving population remains supplied indefinitely. Merely delaying extinction is insufficient.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Traceability for development and support.</strong> Given the initial state, active rules and effective interventions, the labor allocation, water balance and consequential transitions must be reproducible. The <a href="#resource-allocation-audit">resource allocation audit</a> explains which allocation decisions affected the outcome. Event sourcing and storage of every intermediate state remain open.</p>
+<h3 id="s12--ice-stock-runs-out-during-water-production">S12 – Ice Stock Runs Out During Water Production</h3>
+<p><strong>Waterworks example.</strong> Under the <a href="#pooled-processing-per-colony-and-recipe">general recipe processing rules</a>, a waterworks with no ice in stock cannot start another unit and withdraws no energy for it. An already funded operation can finish while both its pooled capacity and its continuous energy input remain supported.</p>
+<p><strong>Test example.</strong> The <a href="../architecture/resource-simulation-contract.html#inputs-for-a-unit-in-progress">settlement contract</a> gives the accepted minute-by-minute balances. The <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/water-production.feature" data-source="doc/game-design/scenarios/water-production.feature">prototype regression</a> checks its earlier whole-unit behavior.</p>
+<p>The example rates are test values. Building parameters remain open. The time resolution should capture the transition when stock runs out. Time unit, rounding, and technical advancement remain open.</p>
+<p><strong>Audit requirement.</strong> If the water plant cannot start another unit after completion because ice is missing, the shortage must be traceable to its effective game time, affected colony and missing resource. The scenario's time applies even if the simulation processes the event later. The explanation should connect the blocked start to its effect on recipe energy use and to any observed changes in other consumers. Possible reallocation alone is not an observed change. Event structure, retention, and persistence remain architecture questions.</p>
+<h3 id="s13--unloading-with-limited-storage-capacity">S13 – Unloading with Limited Storage Capacity</h3>
+<p>A transport unloads 30 ice from orbit. After 15 minutes the destination has 90 ice and capacity for 100. On completion, all 30 ice enter the common pool and none remains aboard. With unchanged capacity and no other claims, final stock is 100 and aggregate ice loss is 20. Record the gross delivery of 30 separately from aggregate loss. Changes in stock, eligible claims or capacity at settlement can change the final balance.</p>
+<h3 id="s14--immediate-loss-when-capacity-drops">S14 – Immediate Loss When Capacity Drops</h3>
+<p>A colony has 90 ice, capacity for 100, and bunker protection for 20 ice. If ordinary storage with capacity for 20 is lost, 10 ice is lost immediately. Of the remaining 80 ice, 20 stays protected. If a bunker with capacity for 20 can be destroyed and is lost, 10 ice is likewise lost immediately and the protection disappears. A subsequent raid can therefore loot up to 80 ice. The second variant assumes bunker loss. Whether the game allows it remains open.</p>
+<h3 id="s15--rebuilding-with-resupply">S15 – Rebuilding with Resupply</h3>
+<p>After an explicitly ordered infrastructure attack by a fleet with eligible ships, combat resolution destroys the mine. The proposed habitat supplies the remaining population. Construction stock cannot pay for rebuilding the mine, so the colony needs a transport with the missing materials. After unloading, the usual construction prerequisites apply. In the resource-raid variant, the mine survives even if the fleet includes bombers. The mine also survives an attempted infrastructure attack by a fleet with no ships capable of attacking infrastructure. How the game handles such an order remains open.</p>
+<h3 id="s16--two-colonization-flights-with-one-free-colony-slot">S16 – Two Colonization Flights with One Free Colony Slot</h3>
+<p>A player has one free colony slot and sends two colony ships to different candidates. Both can depart. If the first destination is blocked on arrival, that approach occupies no slot. If the second ship can found a colony, it occupies the slot when founding begins. If the first ship starts founding, the slot is occupied throughout the process. The second ship then cannot begin another founding. If the arrivals share a game time, the ship dispatched first has priority if it meets the founding prerequisites. If it occupies the last free slot, the second ship stays in orbit. It waits for a new player order regardless of fuel. Ordering for identical departure times and other actions in orbit remain open.</p>
+<p>The <a href="../architecture/command-ordering.html">cross-cutting architecture question on command ordering</a> also applies to this case.</p>
+<p><strong>Proposal for S16.</strong> With equal arrival times, earlier effective departure has priority. With identical departure times, a binding order of commands that can be traced in the audit decides. How to establish that order, combine commands from different tabs, and handle retries remains open.</p>
+<p><strong>Test case.</strong> Two tabs send separate founding orders for one player. Both departures have the same game time and both arrivals have the same game time. Only one colony slot is free. Requests can arrive in any order and be retried. Once the ordering rule is defined, verify which command has priority, that the slot is occupied at most once, and that retrying does not launch an additional flight.</p>
+<h3 id="s17--two-players-approach-the-same-planet">S17 – Two Players Approach the Same Planet</h3>
+<p>Player A begins founding on a free planet. Player B arrives during the founding period. The planet is already occupied. B cannot start founding and waits in orbit for a new order. In the initial colonization rules, A finishes founding successfully. The finished colony keeps the planet occupied.</p>
+<h3 id="s18--bunker-protection-for-steel-with-unlimited-storage">S18 – Bunker Protection for Steel with Unlimited Storage</h3>
+<p>A colony holds 5,000 steel and has bunker protection for 1,000. At most 4,000 steel can be looted. If protection is lost, all 5,000 steel remains in stock and can be looted. The quantities are test values.</p>
+<h2 id="open-resource-model-decisions">Open resource-model decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Decision still needed</th>
+<th>Example that distinguishes possible rules</th>
+<th>Tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource display UX</td>
+<td>Context-sensitive decimals or progress indicators should explain spendable whole units and slow economic progress without confusing stock with unfinished work.</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/108">#108</a></td>
+</tr>
+<tr>
+<td>Upkeep selection and recovery details</td>
+<td>Which supported operating set is preferred when a new facility competes with an incumbent? How do optional manual attempts interact with the automatic retry timer?</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a>, <a href="https://github.com/bwoester/cold-frontier/issues/96">#96</a></td>
+</tr>
+<tr>
+<td>Growth at marginal supply and viable recovery</td>
+<td>With empty stock, spare housing and supply for 150 residents, does a growing colony reach 150 in finite time and hold, or slow as its water margin vanishes? What independent supply sustains the viable population?</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/30">#30</a>, <a href="https://github.com/bwoester/cold-frontier/issues/74">#74</a></td>
+</tr>
+<tr>
+<td>Coupled production and startup</td>
+<td>After protecting drinking water, how should spare energy be shared when extra water could start a cooled power plant? Which supply paths should receive protection when several compete?</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/131">#131</a>, <a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a></td>
+</tr>
+<tr>
+<td>Partial continuation and collapse</td>
+<td>If cooling scales with work, which reduced rate can a running generator maintain after a supply loss? What support survives a change and when is independent restart required?</td>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/131">#131</a>, <a href="https://github.com/bwoester/cold-frontier/issues/47">#47</a></td>
+</tr>
+</tbody>
+</table>
+<p>Generic settlement and verification of accepted examples are tracked in <a href="https://github.com/bwoester/cold-frontier/issues/105">#105</a>. Deposit depletion implementation and balancing, including planet-type/resource minimum-density values, are tracked in <a href="https://github.com/bwoester/cold-frontier/issues/80">#80</a>. Bunker protection levels, workforce thresholds and cross-mechanic command ordering also need their own gameplay examples. The <a href="../resource-model-study.html">mathematical study</a> records evidence and fixture assumptions. Audit history and retrieval remain with <a href="https://github.com/bwoester/cold-frontier/issues/78">#78</a>.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

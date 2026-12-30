@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Stages and Design Status · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+<script src="../mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #316 · 1625e5fff2db</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/project-stages.md" href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/project-stages.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/project-stages.html" aria-current="page">Project Stages and Design Status</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#sequence">Sequence</a>
+<a class="h2" href="#initial-scope-for-stage-1">Initial Scope for Stage 1</a>
+<a class="h2" href="#design-status-mind-map">Design Status Mind Map</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Project Stages and Design Status"><h1 id="project-stages-and-design-status">Project Stages and Design Status</h1>
+<p>A <strong>project stage</strong> describes a verifiable development milestone for the entire game. The <strong>initial version of a mechanic</strong> describes its simplest intended scope when introduced. Defining that scope leaves the introduction date open.</p>
+<h2 id="sequence">Sequence</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Scope</th>
+<th>Test case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Resource simulation</td>
+<td>One planet with predefined facilities. Production and consumption change stocks over game time.</td>
+<td>A water plant uses ice and energy. When the ice stock is depleted, water production stops at the time specified by the rules.</td>
+</tr>
+<tr>
+<td>2 · Building construction</td>
+<td>The player spends resources and changes production on the same planet by completing a building.</td>
+<td>A new mine increases extraction from the time it completes. This creates the first playable loop of production and investment.</td>
+</tr>
+<tr>
+<td>3 · Research</td>
+<td>An initial research project changes the economy or unlocks a building. The gameplay stays on one planet.</td>
+<td>Completing research has a visible effect on further development.</td>
+</tr>
+<tr>
+<td>4 · Solar system and probes</td>
+<td>Other planets become destinations. A probe gathers information about a target planet.</td>
+<td>A probe provides information that can later help choose a colony site.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="initial-scope-for-stage-1">Initial Scope for Stage 1</h2>
+<p><strong>For discussion.</strong> The <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/game-design/scenarios/water-production.feature" data-source="doc/game-design/scenarios/water-production.feature">water production Gherkin scenario</a> describes the acceptance case for stage 1. The game rule and audit context are documented in <a href="economy.html#s12--ice-stock-runs-out-during-water-production">S12 in the economy documentation</a>.</p>
+<p>This chain tests stock changes, a shortage, and the effective time of an event together. The facilities and initial stocks come from the scenario. More buildings, population dynamics, and mechanics spanning multiple planets can follow. The time unit, rounding, and advancement strategy remain open.</p>
+<p>Feature files follow the <a href="../gherkin-conventions.html">Gherkin conventions</a>.</p>
+<h2 id="design-status-mind-map">Design Status Mind Map</h2>
+<p>Branches follow the game systems. Each node gives the <strong>depth of discussion · decision status · earliest planned use</strong>. “Core rules” and “edge cases” indicate how far discussion has progressed. The ratings are a snapshot of the <a href="economy.html">economy documentation</a> and the <a href="../architecture/command-ordering.html">open architecture question on command ordering</a>.</p>
+<pre class="mermaid" data-pagefind-ignore>mindmap
+  root((Cold Frontier))
+    Economy
+      &quot;Resource flow · core rules · time resolution open · 1&quot;
+      &quot;Population and staffing · core rules · partial operation open · open&quot;
+      &quot;Storage and bunkers · edge cases · core rules confirmed · open&quot;
+    Development
+      &quot;Building construction · edge cases · core rules confirmed · 2&quot;
+      &quot;Research · idea · workflow open · 3&quot;
+    Spaceflight
+      &quot;Probes · idea · workflow open · 4&quot;
+      &quot;Colonization · edge cases · core rules confirmed · after 4&quot;
+      &quot;Transport and carriers · edge cases · core rules confirmed · after 4&quot;
+    &quot;Trade · idea · workflow open · open&quot;
+    &quot;Command ordering · edge cases · priority rules open · as needed&quot;
+</pre><p>The stage number marks the earliest planned scope for a node. For example, stage 2 introduces initial building construction. The timing for queues, cancellation, and additional construction rules remains open.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

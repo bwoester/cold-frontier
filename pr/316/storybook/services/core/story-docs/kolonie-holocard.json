@@ -1,0 +1,137 @@
+{
+  "components": {
+    "kolonie-holocard": {
+      "id": "kolonie-holocard",
+      "name": "HoloCard",
+      "path": "./src/components/protected/holoCard/HoloCard.stories.ts",
+      "stories": {
+        "kolonie-holocard--frosthafen": {
+          "id": "kolonie-holocard--frosthafen",
+          "name": "Frosthafen",
+          "snippet": "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard accent=\"all\" title=\"Frosthafen\">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard",
+            {
+              "kind": "attr",
+              "arg": "accent",
+              "text": " accent=\"all\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Frosthafen\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "accent",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>"
+          ]
+        },
+        "kolonie-holocard--neutral": {
+          "id": "kolonie-holocard--neutral",
+          "name": "Neutral",
+          "snippet": "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard accent=\"all\" title=\"Frosthafen\">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard",
+            {
+              "kind": "attr",
+              "arg": "accent",
+              "text": " accent=\"all\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Frosthafen\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "accent",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>"
+          ]
+        },
+        "kolonie-holocard--ohne-eckakzente": {
+          "id": "kolonie-holocard--ohne-eckakzente",
+          "name": "Ohne Eckakzente",
+          "snippet": "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard accent=\"none\" title=\"Frosthafen\">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard",
+            {
+              "kind": "attr",
+              "arg": "accent",
+              "text": " accent=\"none\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Frosthafen\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "title",
+                "accent",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>"
+          ]
+        },
+        "kolonie-holocard--ohne-titel": {
+          "id": "kolonie-holocard--ohne-titel",
+          "name": "Ohne Titel",
+          "snippet": "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard accent=\"all\">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport { resources } from \"../colonyResources\";\nimport HoloCard from './HoloCard.vue';\nimport ResourcePanel from '../ResourcePanel.vue';\n</script>\n\n<template>\n  <HoloCard",
+            {
+              "kind": "attr",
+              "arg": "accent",
+              "text": " accent=\"all\"",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "accent",
+                "default"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            ">\n    <ResourcePanel :resources=\"resources\" />\n  </HoloCard>\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

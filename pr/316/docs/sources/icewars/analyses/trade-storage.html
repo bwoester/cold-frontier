@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handelsgesellschaft and the monarch's trade limit · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #316 · 1625e5fff2db</div>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/analyses/trade-storage.md" href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/analyses/trade-storage.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/analyses/index.html">Analyses</a></summary><div><a href="../../../sources/icewars/analyses/trade-storage.html" aria-current="page">Handelsgesellschaft and the monarch's trade limit</a></div></details></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#change-the-capacity-then-follow-the-stock">Change the capacity, then follow the stock</a>
+<a class="h2" href="#does-the-published-total-add-up">Does the published total add up?</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Handelsgesellschaft and the monarch's trade limit"><h1 id="handelsgesellschaft-and-the-monarchs-trade-limit">Handelsgesellschaft and the monarch's trade limit</h1>
+<p><strong>What can I sell right now?</strong> The <em><a href="../buildings/handelsgesellschaft.html">Handelsgesellschaft</a></em> (HG) trades
+resources for credits. Its <em><a href="../buildings/handelslager.html">Handelslager</a></em> limits trades per resource.
+The filled portion is available to <strong>buy</strong>, empty space to <strong>sell</strong>.
+Read <em>Ankauf</em> from the HG side. Supply and demand move prices, so the
+author cautions against reliance on one export. A trade costs 100 credits
+plus 4% of its value. Selling cheap energy could cost more than it
+earns. The prices and fee rounding are not specified here. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0005 Z1-7</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1014 Z1-6, Z8-14</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1079 Z1-6, Z8-14</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1236 Z1-6, Z8-14</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1440 Z1-6, Z8-14</a></p>
+<h2 id="change-the-capacity-then-follow-the-stock">Change the capacity, then follow the stock</h2>
+<p>Initially half full, a 5,000-unit market accepts a sale of 1,000,
+leaving 3,500 to buy and 1,500 to sell. It moves towards the midpoint
+by 3% of <strong>total capacity</strong> per hour. This explains the printed 150
+per hour. The text gives no schedule for the individual adjustments. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0005 Z1-7</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4154 Z2, Z8-15</a></p>
+<p><a href="../mechanics/government.html">Monarchie</a> adds 50% to this limit.
+A fresh 7,500-unit market starts with 3,750 on each side.
+<strong>Calculation</strong> under the same return rule gives 225 per hour.
+After the same sale and one full hour without trades it would hold
+4,525, leaving 2,975 to sell. If the player chose government only
+after trading, neither rescaling nor preservation of existing stock
+is specified. No extra <a href="../mechanics/storage.html">colony storage</a> follows. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4126 Z13-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0005 Z1-7</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5057 Z2, Z8-15</a></p>
+<h2 id="does-the-published-total-add-up">Does the published total add up?</h2>
+<ul>
+<li>An early list adds 5, 10, 20, 30, 40 and 50 thousand. Another
+replaces the last three with 40, 80 and 120 thousand. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0336 Z2, Z7-9</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0695 Z2, Z7-9</a></li>
+<li>The latter series sums to 275,000 at level six. The articles' half
+stock of 137,500 and royal limit of 412,500 agree. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1578 Z8-14</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2784 Z8-14</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3231 Z8-14</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3312 Z8-14</a></li>
+<li>The seventh increment of 240,000 brings the base to 515,000.
+Multiplying by 1.5 gives <strong>772,500</strong>. The versions listing that
+increment print <strong>765,000</strong>. Check a level-seven market before
+choosing between a sum error, a different increment and an
+undocumented limit. <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3787 Z2, Z8-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4154 Z2, Z8-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4330 Z2, Z8-15</a> <a href="https://github.com/bwoester/cold-frontier/blob/1625e5fff2db8c40138f9913920eddb032796ea7/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5057 Z2, Z8-15</a></li>
+</ul>
+<p><a href="../mechanics/trade-orders.html">Orders and fees</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Analyses</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="../mechanics/trade-orders.html">Handel, ship sales and the destination of payment</a></li>
+<li><a href="../buildings/handelsgesellschaft.html">Handelsgesellschaft</a></li>
+<li><a href="../buildings/handelslager.html">Handelslager</a></li>
+<li><a href="../strategies/opening-strategies.html">Opening choices under Noobschutz</a></li>
+<li><a href="../mechanics/government.html">Staatsform and the limits of specialisation</a></li>
+<li><a href="resource-quantities.html">What counted as a resource in IceWars?</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
