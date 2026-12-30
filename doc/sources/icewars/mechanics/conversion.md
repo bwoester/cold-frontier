@@ -101,16 +101,33 @@ sources:
   - id: Q3234
     resource: ../sources.csv
     x-cf-aspects: [buildings]
+  - id: Q5123
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
+  - id: Q5315
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
+  - id: Q5246
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Umwandlung from input to output
 
-**A building gives capacity.** The FAQ answers a player still losing
-water or steel after construction. Set a quantity under *Umwandlung*
-in the building menu. The later text also points to the start page.
-Energy is required as well as material.[^Q0006][^Q5193] There is a separate
-sitter permission for changing quantities.[^Q0148] *Die ersten Stunden*
-advises leaving the setting alone at one early step, whereas *Ressourcen*
-usually recommends maximum steel. Neither establishes the default.[^Q1424][^Q5252]
+**Why am I still losing steel after building a steelworks?** Open
+*Umwandlung* in the building menu. The later FAQ also points to the
+start page beside the notepad. It describes choosing how much iron to
+turn into steel. Rolling needs its own adjustment. A sitter can change
+both quantities with the appropriate permission. A red minus on the
+[start page](production-display.md) can reflect excessive conversion
+as well as other expenses.[^Q0006][^Q5193][^Q5252][^Q0148][^Q5123][^Q5315]
+
+*Die ersten Stunden* advises leaving the setting alone at one early
+step. *Ressourcen* generally recommends maximum steel. To reduce steel,
+the shortage guide tells players to turn off automatic maximum first.
+This distinguishes a continuing option from choosing an amount once.
+It leaves the default, numerical field and time unit, increments,
+individual versus pooled controls, response to new capacity and any
+equivalent automatic VV4A option open.[^Q1424][^Q5252][^Q3468]
 
 ## Three chains and two water bills
 
@@ -123,7 +140,7 @@ plant can convert at maximum. Keep the [ice yield](ice-extraction.md)
 of the mine separate.[^Q2508][^Q3882]
 
 - **[Eisen](../resources/eisen.md) → [Stahl](../resources/stahl.md).** Two iron and one energy per steel. Compare [Kleines Stahlwerk](../buildings/kleines-stahlwerk.md), [Großes Stahlwerk](../buildings/grosses-stahlwerk.md) and [Kleiner Stahlkomplex](../buildings/kleiner-stahlkomplex.md) against the [mine supply calculation](../scenarios/iron-and-steel.md) and the third-tier account.[^Q5252][^Q3882][^Q3996]
-- **Stahl → VV4A.** Compare [VV4A-Walzwerk](../buildings/walzwerk.md) and [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md). With no inventory draw or bonuses, four iron and three conversion energy cover one unit excluding extraction. Equal small tiers alone cannot run both at full speed. One small mill draws 40 steel/h.[^Q3187][^Q3994][^Q3882][^Q5252]
+- **Stahl → VV4A.** Two steel and one energy per VV4A in both the [VV4A-Walzwerk](../buildings/walzwerk.md) and the [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md). With no inventory draw or bonuses, four iron and three conversion energy cover one unit excluding extraction. One small steelworks covers only half the steel needed by one small rolling mill. Follow [both stocks through an hour](../scenarios/iron-and-steel.md#how-much-iron-reaches-the-rolling-mill).[^Q3187][^Q3994][^Q3882][^Q5252]
 - **[Eis](../resources/eis.md) → [Wasser](../resources/wasser.md).** [Tauchsieder MkIV](../buildings/tauchsieder-mkiv.md) and [Wasserwerk](../buildings/wasserwerk.md) have two competing [Energie](../resources/energie.md) figures for the same ice and water flows. The [Eisschmelzanlage AlphaEins](../buildings/eisschmelzanlage-alphaeins.md) article names the materials and product. Only the list quantifies them. See the [unit costs and scale comparison](../analyses/production-buildings.md#how-much-energy-did-water-cost).[^Q3423][^Q4008][^Q2508][^Q3882][^Q4003][^Q4112]
 
 **What gets debited?** The [production display](production-display.md)
@@ -139,7 +156,7 @@ change water output.[^Q2508][^Q3882]
 Compare one enabled plant at zero, intermediate and maximum settings
 against an otherwise identical colony without it. Keep stocks ample,
 storage space available and other flows and modifiers fixed. Record
-the selected quantity, credited water, input stocks and expenses over
+the selected quantity, credited product, input stocks and expenses over
 the same update interval. A debit at zero would separate standing consumption
 from a purely proportional bill. A second positive rate tests whether
 the remaining cost scales with actual output.
@@ -149,7 +166,11 @@ the remaining cost scales with actual output.
 [Genetik](genetics.md#compare-like-quantities) illustrates *[Meister der Umwandlung](../genetics/meister-der-umwandlung.md)* at +5% with a small
 works moving from 20 to 21 steel/h **and** from 40 to 42 iron/h.
 That raises maximum throughput at the same material ratio. The example
-does not price energy.[^Q0691][^Q5179] Revision 12916 lists *[Meister des Buddelns](../genetics/meister-des-buddelns.md)*
+does not price energy. It cannot establish the bill for a boosted
+rolling mill. The colony display distinguishes local building effects,
+global effects such as government and the combined modifier.[^Q0691][^Q5179][^Q5246]
+
+Revision 12916 lists *[Meister des Buddelns](../genetics/meister-des-buddelns.md)*
 up to +20% and conversion up to +10%, with a +15% option for a Diktator.
 The May 2013 edit lies in the [last round window](research-penalty.md#how-strong-is-the-dating).
 The +15% option already appears in revision 7538. Its neighbouring
@@ -200,7 +221,8 @@ or ice. Does work wait, run proportionally or cancel? Restore one input
 mid-operation, then repeat against a full water store. The rates above
 cannot tell us when material is debited, whether energy still flows,
 whether progress survives, when output appears or whether restart is
-automatic. Compare the [last-slot probes](storage.md).
+automatic. Compare the [last-slot probes](storage.md) and
+[the same output with different settings](../scenarios/iron-and-steel.md#what-if-the-steel-runs-out).
 
 ## Water without ice
 
@@ -277,3 +299,6 @@ automatic. Compare the [last-slot probes](storage.md).
 [^Q4455]: [Q4455](../sources.csv) Z16-23
 [^Q4971]: [Q4971](../sources.csv) Z62-65
 [^Q3234]: [Q3234](../sources.csv) Z10
+[^Q5123]: [Q5123](../sources.csv) Z16-21
+[^Q5315]: [Q5315](../sources.csv) Z2
+[^Q5246]: [Q5246](../sources.csv) Z17-21

@@ -514,6 +514,38 @@ class Pilot(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no longer balances"):
             navigation(ROOT, pages)
 
+    def test_steel_balances_keep_their_operands_and_source_rows(self):
+        pages = navigation(ROOT, read_pages(ROOT))
+        for path, locator, calculation in (
+            (SCENARIO, "Z2-4, Z25-27, Z29, Z34-35", "2 × 1 + 20 = **22 Energie**"),
+            (COMPARISON, "Z2-4, Z25-27, Z34-35", "2 × 5 + 80 = **90 Energie**"),
+        ):
+            with self.subTest(page=path):
+                body = pages[path].partition("<!-- icewars:links -->")[0]
+                intro, _, steps = body.partition("<!-- icewars:calculation -->")
+                self.assertIn("revision 11338", intro)
+                self.assertIn(calculation, steps.partition("<!-- /icewars:calculation -->")[0])
+                self.assertIn(f"[^Q3882]: [Q3882](../sources.csv) {locator}", pages[path].splitlines())
+        works = pages[Path("buildings/grosses-stahlwerk.md")]
+        self.assertIn("[^Q3882]: [Q3882](../sources.csv) Z25-27, Z34-35", works.splitlines())
+        balance = pages[SCENARIO].split("<!-- /icewars:calculation -->")[1].partition("## ")[0]
+        self.assertIn("net change in iron stock is zero", " ".join(balance.split()))
+
+    def test_rolling_example_distinguishes_steel_draw_from_final_output(self):
+        pages = navigation(ROOT, read_pages(ROOT))
+        body = pages[SCENARIO].partition("<!-- icewars:links -->")[0]
+        full = " ".join(body.partition("## How much iron")[2].partition("## ")[0].split())
+        self.assertIn("[VV4A-Walzwerk](../buildings/walzwerk.md)", full)
+        self.assertIn("4 × 20 = 80 iron for 4 × 1 = 4 energy", full)
+        self.assertIn("2 × 40 = 80 iron and deliver 2 × 20 = 40 steel for 2 × 20 = 40 energy", full)
+        self.assertIn("40 steel and delivers 20 VV4A for 20 energy", full)
+        self.assertIn("**Closing stocks** are 80 iron, 40 steel, 20 VV4A and zero energy", full)
+        self.assertIn("4 + 40 + 20 = **64 energy**", full)
+        limited = " ".join(body.partition("## What if the steel runs out?")[2].partition("## ")[0].split())
+        self.assertIn("20 + 20 − 40 = 0", limited)
+        self.assertIn("2 + 20 + 20 = 42 energy", limited)
+        self.assertIn("2 + 20 + 10 = 32 energy/h", limited)
+
 class ObjectEvidence(unittest.TestCase):
     """Independently reviewed values on the owning pages, even after regenerating links."""
 

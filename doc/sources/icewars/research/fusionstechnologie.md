@@ -13,7 +13,7 @@ sources:
 
 Used for [Kraftwerk (Fusionsreaktor)](../buildings/kraftwerk-fusionsreaktor.md). Compare the separate rolling mill requirement.[^Q4113]
 
-The later tier [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md) lists this alongside a Stahlwerk.[^Q3882]
+The [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md) row also requires a Stahlwerk.[^Q3882]
 
 **Context** · [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md) · [Umwandlung from input to output](../mechanics/conversion.md)
 

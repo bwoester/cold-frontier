@@ -94,22 +94,22 @@ sources:
     x-cf-aspects: [buildings, mechanics]
   - id: Q3984
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5140
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2538
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3191
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3348
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3365
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1935
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics]
@@ -215,6 +215,9 @@ sources:
   - id: Q3997
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4333
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Reading the Liste von Förderungsgebäuden
 
@@ -269,9 +272,43 @@ The later production list explicitly adds the belt condition. See
 
 ## Which building does a prerequisite name?
 
-**Can either steelworks supply a rolling mill?** Compare the class descriptions of *Stahlwerk* and *[VV4A Walzwerk](../buildings/walzwerk.md)* with the hyphenated VV4A-Walzwerk. Its bill matches the smaller row across both layouts of 10310 and an undated witness (Q3191 lacks a revision).[^Q3984][^Q5140][^Q2538][^Q3191][^Q3348][^Q3365]
+**Which rolling mill?** The spaced *VV4A Walzwerk* defines a class.
+The [hyphenated entry](../buildings/walzwerk.md) matches the smaller
+row. Q3187 links the three resources directly. The other two layouts
+of 10310 mark those links as redirects. Q3365 has no edit time.
+Q3191 has neither an edit time nor a revision. All four structures
+give the same amounts.[^Q2538][^Q3187][^Q3348][^Q3365][^Q3191]
 
-Both rows require the **building** *Stahlwerk*. The **research** changes from [VV4A](../research/vv4a.md) to [Fusionstechnologie](../research/fusionstechnologie.md) for [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md). The list leaves the eligible steelworks tier open. The [mine example](../mechanics/steelworks.md) shows why that matters. Players adjust conversion. The rates alone cannot settle when inputs are charged or what happens at full storage.[^Q1935][^Q2508]
+**What could the player build?** The first three lists spell the rolling
+names with spaces around a hyphen. In 9425 both names link to editing
+missing pages. They already have rates and prerequisites. By 11338 the
+names link to articles and the [steel complex](../buildings/kleiner-stahlkomplex.md)
+has a row too. These are changes to the record. They cannot date
+availability in play.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882]
+
+In 11338 both rolling rows link the [building class](../mechanics/steelworks.md)
+*Stahlwerk*. The prerequisite column links *Forschung* itself,
+leaving the research names as text. The linked VV4A in the output
+column is the [material](../resources/vv4a.md). The five labelled columns
+give name, construction time, hourly benefit, hourly expense and
+prerequisites. The extra empty cells after prerequisites
+in 9425 add no field.[^Q3984][^Q5140][^Q2508][^Q3882]
+
+Across the four early and four later states, each recurring steelworks
+or rolling row keeps its build time, requirements and hourly amounts.
+Only the later heading explicitly includes conversion. None of these
+rows gives a construction bill, staffing level, site restriction, count
+limit or exclusion. The [opening order](../buildings/kleines-stahlwerk.md#is-the-opening-price-known)
+is a different kind of evidence.[^Q1935][^Q2473][^Q2490][^Q2508][^Q3882][^Q4026][^Q4113][^Q5141]
+
+**Cross-check the names.** Player shorthand distinguishes *klst*,
+*grst* and *stk* from *vw* and *grvw*. In the [community diagrams](../../icewars-catalog.md#inventory),
+IW-12 groups the rolling mill and large works under [VV4A research](../research/vv4a.md).
+IW-14 abbreviates the apparent [large rolling mill](../buildings/grosses-vv4a-walzwerk.md)
+under [Fusionstechnologie](../research/fusionstechnologie.md).
+IW-15 places the small steel complex under *Größe macht doch was aus*.
+The associations fit the later list. The diagrams supply no common
+effective round with it.[^Q4196][^Q3882]
 
 **Two uses for one mountain.** The September 2007 *Ein Berg* and
 *[Ein Loch](../buildings/ein-loch.md)* jokes each require prior research, respectively where to put
@@ -314,10 +351,11 @@ the small model.
   deliberately withheld late research remain. A dash alone does not
   resolve an expense or an unlock.[^Q3882][^Q4026]
 - Both 11652 layouts add the [Mond](../features/mond.md) and [Asteroidengürtel](../features/asteroidenguertel.md) conditions
-  and drop that research note. One arrival is via *Förderungsgebäude*,
-  as in Q4026. The table still gives the same [conversion bills](../mechanics/conversion.md)
+  and drop that research note. Q4333 and Q5141 come via *Förderungsgebäude*,
+  as in Q4026. Q4333 shares its state with the direct Q4113.
+  The table still gives the same [conversion bills](../mechanics/conversion.md)
   including the disputed water power cost. A redirect supplies another
-  path to the claim.[^Q4113][^Q5141][^Q4026]
+  path to the claim.[^Q4113][^Q4333][^Q5141][^Q4026]
 
 ## How much energy did water cost?
 
@@ -630,7 +668,7 @@ for research or shipyard worlds. Neither requires that use.
 [^Q4003]: [Q4003](../sources.csv) Z1
 [^Q3187]: [Q3187](../sources.csv) Z1
 [^Q3994]: [Q3994](../sources.csv) Z1
-[^Q4196]: [Q4196](../sources.csv) Z37, Z117, Z130, L117, L197, L210
+[^Q4196]: [Q4196](../sources.csv) Z37, Z51-52, Z66, Z114, Z117, Z127, Z130, L117, L197, L210
 [^Q2790]: [Q2790](../sources.csv) Z10, Z20, Z35
 [^Q4394]: [Q4394](../sources.csv) Z1, Z9, Z12
 [^Q3379]: [Q3379](../sources.csv) Z1-11
@@ -638,3 +676,4 @@ for research or shipyard worlds. Neither requires that use.
 [^Q3973]: [Q3973](../sources.csv) Z1
 [^Q3977]: [Q3977](../sources.csv) Z1
 [^Q3997]: [Q3997](../sources.csv) Z1
+[^Q4333]: [Q4333](../sources.csv) Z24-35

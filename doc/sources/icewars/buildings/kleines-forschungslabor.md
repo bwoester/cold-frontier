@@ -44,6 +44,7 @@ Check [Demokratie](../governments/demokratie.md) before applying unmodified cost
 
 - [Energiemangel and other supply failures](../mechanics/shortages.md)
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
+- [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->
 

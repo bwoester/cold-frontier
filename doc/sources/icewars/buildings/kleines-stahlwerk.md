@@ -13,25 +13,25 @@ sources:
     x-cf-aspects: [buildings, mechanics, resources, research]
   - id: Q3878
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3929
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4374
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5139
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q1424
     resource: ../sources.csv
     x-cf-aspects: [buildings, resources]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Kleines Stahlwerk
 
@@ -76,6 +76,7 @@ nor a link settles the exact price or staffing.[^Q1424][^Q3882]
 - [Großes Forschungslabor](grosses-forschungslabor.md)
 - [Kleine Eisenmine](kleine-eisenmine.md)
 - [Kleines Forschungslabor](kleines-forschungslabor.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 - [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
