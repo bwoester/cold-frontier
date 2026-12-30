@@ -35,7 +35,7 @@ export const pairs = [
 
 export const typography = {
   'Empfohlen · gemeinsame Rollen': [
-    ['Kolonietitel', 'Frosthafen', 'cf-title', 'header.cf-panel h1'],
+    ['Kolonietitel', 'Frosthafen', 'cf-title', '.holo-card header h1'],
     ['Bereich & Gebäude', 'Eisenmine', 'cf-heading'],
     ['Kartentext', 'Zufluss 40/h', 'cf-body'],
     ['Kompakte Zeile', 'In Warteschlange', 'cf-compact'],
@@ -43,18 +43,18 @@ export const typography = {
     ['HoloCard-Titel', '« Bauaufträge »', null, '.holo-card .card-title'],
     ['Lagermenge', '4.820', 'cf-quantity'],
     ['Kapazität', '/ 1.200', 'cf-figure text-muted'],
-    ['Gewinnrate', '+120/h', 'cf-figure text-gain'],
-    ['Verlustrate', '−60/h', 'cf-figure text-warning'],
+    ['Gewinnrate', '+120/h', null, 'dl[aria-label=Ressourcen] .text-accent.cf-figure'],
+    ['Verlustrate', '−60/h', null, 'dl[aria-label=Ressourcen] .text-warning.cf-figure'],
     ['Link', 'Zur Übersicht', 'cf-link'],
   ],
   'Spiel · lokale Ausprägungen und Bedienelemente': [
     ['Uhr', '03:17:04', 'text-2xl tabular-nums'],
-    ['Flottensumme', '12 Schiffe', null, '.holo-card dd'],
+    ['Flottensumme', '12 Schiffe', null, '.holo-card:has(> .card-title) dd'],
     ['Versorgungswarnung', 'Versorgung prüfen', null, '.game-warning summary span:last-child'],
     ['Wortmarke', 'Cold Frontier', null, 'aside header > div'],
     ['Menüeintrag', 'Schiffbau', 'game-link'],
-    ['Aktiver Bauauftrag', 'Eisförderanlage', null, '.holo-card strong'],
-    ['Bauzeit', '01:42:08', null, '.holo-card strong + span'],
+    ['Aktiver Bauauftrag', 'Eisförderanlage', null, '.holo-card:has(> .card-title) strong'],
+    ['Bauzeit', '01:42:08', null, '.holo-card:has(> .card-title) strong + span'],
     ['Bauauftrag in Warteschlange', 'Wohnkomplex', null, '.holo-card progress + div'],
   ],
   'Öffentlicher Bereich · Bestand, keine zusätzliche Schriftskala': [

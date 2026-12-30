@@ -22,7 +22,7 @@
 
 ## Frontend components
 
-- Use [shared colour roles](frontend/README.md#colour-roles-and-review) for new and changed UI. HoloCard maps the parent's light to local roles. Keep reusable children independent of the frame and attack state. Preserve dedicated status, selection and focus colours.
+- Use [shared colour roles](frontend/README.md#colour-roles-and-review) for new and changed UI. HoloCard maps the parent's light to local roles. Keep reusable children independent of the frame and attack state. Use ProductionRate for hourly readings. Positive rates follow the local accent, zero follows muted text and deficits stay amber. Preserve unrelated status, selection and focus colours.
 - When changing or reviewing display content, compare the rendered component under ice and attack lighting with the same data. Flag fixed hues on neutral content, lighting logic in children and changes leaking outside the display. Report the story, states checked and any justified exceptions or gaps.
 
 ## GitHub workflow

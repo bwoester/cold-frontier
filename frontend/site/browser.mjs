@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs'
 
 import players from '../../tooling/generated/players.json' with { type: 'json' }
 import playable from '../../tooling/generated/playable.json' with { type: 'json' }
-import { checkDisplays, expectSynchronousPulse } from './displays.mjs'
+import { checkDisplays, checkProjection, expectRelit, expectSynchronousPulse } from './displays.mjs'
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -463,6 +463,8 @@ try {
     // Locate the originals by content, independently of the guide's source selectors.
     const dashboard = guide.locator('#Interaktion')
     for (const [role, label] of [
+      ['Kolonietitel', 'Frosthafen'],
+      ['Gewinnrate', '+120/h'],
       ['HoloCard-Titel', '« Bauaufträge »'],
       ['Aktiver Bauauftrag', 'Eisförderanlage'],
       ['Bauzeit', '01:42:08'],
@@ -471,7 +473,10 @@ try {
       ['Versorgungswarnung', 'Versorgung prüfen'],
       ['Link', 'Zur Übersicht'],
     ]) {
-      const source = dashboard.getByText(label)
+      const source =
+        role === 'Kolonietitel'
+          ? dashboard.getByRole('heading', { name: label })
+          : dashboard.getByText(label, { exact: true })
       const sample = guide.locator(`#Typografie [data-sample="${role}"]`)
       await expect(source).toBeVisible()
       await expect(sample).toHaveText(label)
@@ -506,7 +511,7 @@ try {
     }
     await expect(readout).toHaveText(original)
 
-    // The alarm is independent of ordinary warnings, production and menu selection.
+    // Changing the alarm token must leave deficits, warnings and menu selection alone.
     const attackSwatch = guide.locator('[data-sample="--cf-attack"]')
     const alarm = guide.locator('.game-attack')
     const initial = await attackSwatch.evaluate((el) => getComputedStyle(el).backgroundColor)
@@ -561,7 +566,7 @@ try {
         await spacing('--cf-gap'),
       )
     const inset = await spacing('--cf-pad')
-    const cards = story.locator('.holo-card')
+    const cards = story.locator('.holo-card:has(> .card-title)')
     const checkCardLayout = async () => {
       await expect(cards.first().locator('..')).toHaveCSS('gap', inset)
       for (const card of await cards.all()) {
@@ -599,7 +604,7 @@ try {
           return [color, backgroundColor, borderTopColor, boxShadow]
         }),
       )
-    let blue, red, unchangedRoles, blueContent, redContent
+    let blue, red, unchangedRoles, blueContent, redContent, cool, warm
     for (const scenario of [
       'normalbetrieb',
       'wasserknappheit',
@@ -614,6 +619,14 @@ try {
       await expect(warning).toHaveCount(scenario === 'normalbetrieb' ? 0 : 1)
       await expect(attack).toHaveCount(hasAttack ? 1 : 0)
       await expect(cards).toHaveCount(2)
+      const projection = await checkProjection(story, 4)
+      if (hasAttack) await expect(story.locator('.game-attack + .holo-card dl')).toHaveCount(1)
+      if (scenario === 'wasserknappheit') cool = projection
+      if (scenario === 'angriffsalarm') {
+        warm = projection
+        expectRelit(cool, warm)
+      }
+      if (scenario === 'angriffsalarm-puls') expect(projection).toEqual(warm)
       // Start with reduced motion. The experiment must match static red at full intensity.
       const [frame, fleetFrame] = await cardFrames()
       expect(fleetFrame).toEqual(frame)
@@ -622,11 +635,9 @@ try {
         blue = frame
         continue
       }
-      const roles = await colours(
-        '.game-warning, .game-link, .cf-inset .game-meter, .text-gain, .text-warning, .cf-quantity',
-      )
+      const roles = await colours('.game-warning, .game-link, .text-warning')
       const contentStyles = await colours(
-        '.holo-card .game-meter, .holo-card .border-line, .game-action, .holo-card strong, .holo-card dd, .holo-card .text-muted',
+        '.holo-card:has(> .card-title) :is(.game-meter, .border-line, .game-action, strong, dd, .text-muted)',
       )
       expect(contentStyles).toHaveLength(9)
       if (!hasAttack) {
@@ -653,7 +664,7 @@ try {
       }
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       if (pulse) {
-        await expectSynchronousPulse(story.locator('.frosthafen-pulse'))
+        await expectSynchronousPulse(story.locator('.holo-pulse'))
       } else {
         expect(await cardFrames()).toEqual([frame, frame])
       }
@@ -674,11 +685,14 @@ try {
       await page.keyboard.press('Enter')
       await expect(story.getByRole('table', { name: 'Flottenbewegungen' })).toBeVisible()
       expect(await cardFrames()).toEqual([blue])
+      await expect(story.locator('.holo-pulse, .emergency-light, .game-attack')).toHaveCount(0)
+      await expect(story.locator('dl[aria-label="Ressourcen"] .cf-inset')).toHaveCount(4)
+      await expect(story.locator('.holo-card')).toHaveCount(1)
       if (mobile) await page.setViewportSize({ width, height: 844 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }
     await checkDisplays(page, story, mobile, capture)
-    await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
+    await page.goto('storybook/?path=/story/kolonie-frosthafen--wasserknappheit')
     const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
     const gameLink = (name) => story.getByRole('link', { name, exact: true })
     await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
@@ -702,6 +716,7 @@ try {
     await expect(gameLink('Flotten')).toHaveAttribute('aria-current', 'page')
     await gameLink('Übersicht').click()
     await expect(story.getByRole('heading', { name: 'Ignis Prime' })).toBeVisible()
+    await expect(story.locator('.holo-card').first().getByText('Ignis Prime · Lager')).toBeVisible()
     if (mobile) await expect(gameMenu).toHaveAttribute('aria-expanded', 'false')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('storybook/?path=/story/kolonie-holocard--frosthafen')

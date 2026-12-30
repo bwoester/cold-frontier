@@ -40,6 +40,43 @@ the project hub. It refreshes main and one PR while retaining the other.
 It also checks 404s after removal and the same URLs after reopening.
 It does not publish or test GitHub permissions or build ordering.
 
+## Profile the halo pulse
+
+Use the [manual Chromium probe](profile-pulse.mjs) to isolate the animation
+strategy on one built twelve-stock attack story. Run from `frontend/` with
+Node 24. Use a checkout containing the reviewed revision of PR #305.
+Set `CHROMIUM` to an installed browser or install Playwright's Chromium.
+Keep other workloads off the machine during capture.
+
+```sh
+npm run build-storybook
+python3 -m http.server 6006 --bind 127.0.0.1 --directory storybook-static
+```
+
+In another terminal, extract the previous animation from Git. The probe loads
+it into the test page alone. The old styles are absent from the shipped app.
+
+```sh
+git show 9ff830d98425dcac865309c7c20c4762cfd591c5:frontend/src/components/protected/ColonyOverview.stories.css > /tmp/pulse-before.css
+node site/profile-pulse.mjs http://127.0.0.1:6006/ /tmp/pulse-before.css
+TRACE=1 node site/profile-pulse.mjs http://127.0.0.1:6006/ /tmp/pulse-before.css
+```
+
+Headless Chromium uses a 390 × 844 viewport and `--disable-gpu`. The same
+page, readings, red light and twinkling stars stay mounted. The script rotates
+three conditions across three runs. **steady** disables the halo animation,
+**before** enables the previous inherited CSS animation and **after** runs
+the production opacity animation. Each sample settles for one second before
+measuring three five-second cycles. Scrolling traverses the available range
+and back every 2.5 seconds using `requestAnimationFrame`.
+
+Report the median for each condition and activity. CDP style duration is part
+of main-thread task duration. Frame callback counts and p95 gaps describe
+scheduling. The separate trace pass counts paint, layer and draw events once
+per case. Event availability varies by Chromium version. Neither measurement
+establishes physical frame presentation, touch latency, GPU load or battery
+cost. Avoid absolute timing thresholds in CI.
+
 ## Building encyclopedia
 
 [Regenerate the catalog](../../tooling/README.md) after editing building content.

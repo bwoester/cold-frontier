@@ -11,6 +11,20 @@ const props = defineProps({
   },
 })
 
+// All halos use the document timeline, even when a card appears mid-cycle.
+// Align each CSS animation once. No frame-by-frame work in Vue or inherited styles.
+function alignHalo(event: AnimationEvent) {
+  if (event.pseudoElement !== '::before') return
+  const card = event.currentTarget as HTMLElement
+  const halo = card
+    .getAnimations({ subtree: true })
+    .find(
+      (animation) =>
+        animation instanceof CSSAnimation && animation.animationName === event.animationName,
+    )
+  if (halo) halo.startTime = 0
+}
+
 const corners = computed(() =>
   ['top-left', 'top-right', 'bottom-left', 'bottom-right'].filter(
     (corner) => props.accent === 'all' || corner.split('-').includes(props.accent),
@@ -19,7 +33,7 @@ const corners = computed(() =>
 </script>
 
 <template>
-  <div class="cf-panel holo-card" :class="{ flush }">
+  <div class="cf-panel holo-card" :class="{ flush }" @animationstart.self="alignHalo">
     <i
       v-for="corner in corners"
       :key="corner"
@@ -90,6 +104,22 @@ const corners = computed(() =>
     inset 0 0 6px var(--holo-glow),
     inset 0 0 18px var(--holo-glow);
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holo-pulse .holo-card::before {
+    animation: halo var(--pulse-period, 5s) ease-in-out infinite;
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .holo-card:has(> .card-title) {

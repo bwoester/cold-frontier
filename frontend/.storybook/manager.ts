@@ -5,14 +5,7 @@ addons.setConfig({
   layoutCustomisations: {
     showPanel: ({ storyId }, visible) => {
       if (storyId === 'design-system--holo-card-playground') return true
-      // The comparisons use their own in-canvas controls.
-      if (
-        storyId === 'design-system--overview' ||
-        storyId?.startsWith('kolonie-displayvergleich--') ||
-        storyId?.startsWith('kolonie-ressourcenvergleich--') ||
-        storyId === 'kolonie-frosthafen--wasserknappheit' ||
-        storyId?.startsWith('kolonie-frosthafen--angriffsalarm')
-      )
+      if (storyId === 'design-system--overview' || storyId?.startsWith('kolonie-frosthafen--'))
         return false
       return visible
     },

@@ -1,48 +1,157 @@
 import { expect } from '@playwright/test'
 
-// Seek the shared clock, so a late joiner or an out-of-phase display fails deterministically.
+// A single CSS opacity animation per halo, with no clock on the parent or content.
 export async function expectSynchronousPulse(group, seconds = 5) {
-  await expect(group).toHaveCSS('animation-duration', seconds + 's')
-  const levels = await group.evaluate(async (el) => {
-    const [clock] = el.getAnimations()
-    await clock.ready
-    clock.pause()
+  const count = await group.locator('.holo-card').count()
+  expect(count).toBeGreaterThan(1)
+  const aligned = () =>
+    group.evaluate(
+      (el) => el.getAnimations({ subtree: true }).filter((a) => a.startTime === 0).length,
+    )
+  await expect.poll(aligned).toBe(count)
+  // Reinsert an existing card with its Vue listeners, after the others have started.
+  await group.evaluate(async (el) => {
+    const card = el.querySelector('.holo-card')
+    const anchor = document.createComment('late display')
+    card.replaceWith(anchor)
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    anchor.replaceWith(card)
+  })
+  await expect.poll(aligned).toBe(count)
+  const { animations, levels } = await group.evaluate((el) => {
+    const all = el.getAnimations({ subtree: true })
+    const animations = all.map((a) => ({
+      pseudo: a.effect.pseudoElement,
+      duration: a.effect.getTiming().duration,
+      properties: Object.keys(a.effect.getKeyframes()[0]).filter(
+        (key) => !['offset', 'computedOffset', 'easing', 'composite'].includes(key),
+      ),
+    }))
     const cards = [...el.querySelectorAll('.holo-card')]
-    return [0, 0.25, 0.5].map((stage) => {
-      clock.currentTime = clock.effect.getTiming().duration * stage
+    const levels = [0, 0.25, 0.5].map((stage) => {
+      for (const a of all) {
+        a.pause()
+        a.currentTime = a.effect.getTiming().duration * stage
+      }
       return cards.map((card) => Number(getComputedStyle(card, '::before').opacity))
     })
+    return { animations, levels }
   })
-  const [low, middle, high] = levels
-  expect(low.length).toBeGreaterThan(1)
-  expect(low.every((value) => value === 0.4)).toBe(true)
-  expect(middle[0]).toBeCloseTo(0.7)
-  expect(new Set(middle).size).toBe(1)
-  expect(high.every((value) => value === 1)).toBe(true)
+  expect(animations).toEqual(
+    Array(count).fill({ pseudo: '::before', duration: seconds * 1000, properties: ['opacity'] }),
+  )
+  for (const [i, level] of [0.4, 0.7, 1].entries()) {
+    for (const opacity of levels[i]) expect(opacity).toBeCloseTo(level)
+  }
 }
 
-// Read the actual nested elements, including the SVG and both sides of each progress bar.
-function stockColours(stocks) {
-  return stocks.locator(':scope > div').evaluateAll((groups) =>
+// Read real descendants, including both sides of each progress bar and the divider.
+export async function checkProjection(story, count) {
+  const cards = story.locator('.holo-card')
+  await expect(cards).toHaveCount(4)
+  await expect(cards.locator('.holo-card')).toHaveCount(0)
+  await expect(cards.first().getByText('Frosthafen · Lager')).toBeVisible()
+  const stocks = cards.first().locator('dl[aria-label="Ressourcen"]')
+  const rows = stocks.locator(':scope > div')
+  await expect(rows).toHaveCount(count)
+  await expect(cards.locator('.card-title')).toHaveText(['« Bauaufträge »', '« Flotten »'])
+  const panorama = cards.nth(1)
+  await expect(panorama).toHaveCSS('padding', '0px')
+  await expect(panorama.locator('.corner-accent')).toHaveCount(4)
+  await expect(panorama.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
+  const image = panorama.locator('header img')
+  await expect.poll(() => image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0)
+  const overlay = await panorama.evaluate((el) => {
+    const img = el.querySelector('img')
+    const filter = getComputedStyle(img.parentElement, '::after')
+    const corners = getComputedStyle(el.querySelector('.corner-accent'))
+    return {
+      flush: img.offsetWidth === el.clientWidth && img.offsetHeight === el.clientHeight,
+      cornersAbove: Number(corners.zIndex) > 0 && corners.pointerEvents === 'none',
+      lines: filter.backgroundImage,
+      tint: filter.backgroundColor,
+    }
+  })
+  expect(overlay).toMatchObject({ flush: true, cornersAbove: true })
+  expect(overlay.lines).toContain('repeating-linear-gradient')
+  expect(overlay.tint).not.toBe('rgba(0, 0, 0, 0)')
+  const frames = await cards.evaluateAll((els) =>
+    els.map((el) => {
+      const css = getComputedStyle(el)
+      const halo = getComputedStyle(el, '::before')
+      return [
+        css.getPropertyValue('--holo-light'),
+        css.borderTopColor,
+        halo.boxShadow,
+        halo.animationName,
+        halo.opacity,
+      ]
+    }),
+  )
+  expect(frames).toEqual(Array(4).fill(frames[0]))
+  expect(frames[0].slice(-2)).toEqual(['none', '1'])
+
+  const readings = await rows.evaluateAll((groups) =>
     groups.map((group) => {
+      const css = getComputedStyle(group)
+      const label = group.querySelector('dt')
+      const rate = group.querySelector('dd > .cf-figure')
+      const bar = group.querySelector('progress')
       const style = (selector) => getComputedStyle(group.querySelector(selector))
-      const neutral = {
-        label: style('dt').color,
-        icon: style('svg').color,
-        stock: style('strong').color,
-        capacity: style('.text-muted').color,
-        meter: style('progress').color,
-        track: style('progress').backgroundColor,
-        contour: style('progress').boxShadow,
-      }
-      if (!group.classList.contains('cf-inset')) return neutral
       return {
-        ...neutral,
-        line: getComputedStyle(group).borderTopColor,
-        fill: getComputedStyle(group).backgroundColor,
+        name: label.textContent,
+        rate: rate.textContent,
+        rateColour: getComputedStyle(rate).color,
+        value: [group.textContent, bar.value, bar.max],
+        light: {
+          label: style('dt').color,
+          icon: style('svg').color,
+          stock: style('strong').color,
+          capacity: style('.text-muted').color,
+          meter: style('progress').color,
+          track: style('progress').backgroundColor,
+          contour: style('progress').boxShadow,
+        },
+        gain: css.getPropertyValue('--cf-gain'),
+        unframed:
+          css.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+          css.backgroundImage === 'none' &&
+          css.borderWidth === '0px' &&
+          css.borderRadius === '0px',
+        overflow: group.scrollWidth - group.clientWidth,
+        lines: Math.round(label.offsetHeight / parseFloat(getComputedStyle(label).lineHeight)),
+        y: bar.getBoundingClientRect().y,
       }
     }),
   )
+  const divider = await rows
+    .nth(1)
+    .evaluate((el) => getComputedStyle(el, '::before').borderInlineStart)
+  expect(divider).toContain('solid')
+  for (const [i, row] of readings.entries()) {
+    expect(row, row.name).toMatchObject({ unframed: true, overflow: 0, lines: 1 })
+    if (i % 2) expect(row.y).toBeCloseTo(readings[i - 1].y)
+    if (row.rate.startsWith('-')) {
+      await expect(stocks.getByText(row.rate, { exact: true })).toHaveClass(/text-warning/)
+    }
+    if (row.rate.startsWith('+')) expect(row.rateColour).toBe(row.light.label)
+    if (row.rate === '0/h') expect(row.rateColour).toBe(row.light.capacity)
+  }
+  return { readings, divider, overlay, frames }
+}
+
+export function expectRelit(cool, warm) {
+  expect(warm.divider).not.toBe(cool.divider)
+  expect(warm.overlay.tint).not.toBe(cool.overlay.tint)
+  expect(warm.readings.map((row) => row.value)).toEqual(cool.readings.map((row) => row.value))
+  warm.readings.forEach((row, i) => {
+    const original = cool.readings[i]
+    for (const key of Object.keys(row.light))
+      expect(row.light[key], key).not.toBe(original.light[key])
+    expect(row.gain).toBe(original.gain)
+    if (row.rate.startsWith('-')) expect(row.rateColour).toBe(original.rateColour)
+    else expect(row.rateColour).not.toBe(original.rateColour)
+  })
 }
 
 // Use the published manager controls, not a second set of inputs inside the story.
@@ -80,7 +189,7 @@ export async function checkDisplays(page, story, mobile, capture) {
   const standard = await readouts.last().innerText()
   const rates = () =>
     story
-      .locator('.text-gain, .text-warning')
+      .locator('span.cf-compact.text-accent, span.cf-compact.text-warning')
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).color))
   const originalRates = await rates()
   expect(originalRates).toHaveLength(3)
@@ -123,7 +232,9 @@ export async function checkDisplays(page, story, mobile, capture) {
   expect(red.glow).not.toBe(reference.glow)
   const reading = [attack, red.strength, red.padding].join(' · ')
   await expect(readouts).toHaveText([reading, reading, standard])
-  expect(await rates()).toEqual(originalRates)
+  const changedRates = await rates()
+  expect(changedRates[1]).not.toBe(originalRates[1])
+  expect([changedRates[0], changedRates[2]]).toEqual([originalRates[0], originalRates[2]])
   await action.press('Enter')
   await expect(action).toHaveCSS('outline', focus)
   await action.press('Enter')
@@ -163,223 +274,31 @@ export async function checkDisplays(page, story, mobile, capture) {
     for (const card of await projections()) expect(card.light).toBe(reference.light)
   }
 
-  await page.goto('storybook/?path=/story/kolonie-displayvergleich--raster')
-  const stocks = story.locator('dl[aria-label="Ressourcen"]')
-  await expect(cards).toHaveCount(2)
-  const stockText = await stocks.textContent()
-  const statuses = await rates()
-  expect(statuses).toHaveLength(4)
-  const warning = story.locator('.game-warning')
-  const amber = await warning.evaluate((el) => getComputedStyle(el).color)
-  const menu = (name) => story.getByRole('combobox', { name })
-  await menu('Ressourcen').selectOption('shared')
-  await expect(cards).toHaveCount(3)
-  await expect(cards.first().locator('.cf-inset')).toHaveCount(4)
-  await expect(stocks).toHaveText(stockText)
-  await expect(cards.locator('.holo-card')).toHaveCount(0)
-  expect((await projections())[0]).toEqual(reference)
-  const cool = await stockColours(stocks)
-  await menu('Beleuchtung').selectOption({ label: 'Angriff' })
-  await expect(story.locator('.game-attack')).toBeVisible()
-  expect((await projections()).map((p) => p.glow)).toEqual([red.glow, red.glow, red.glow])
-  const warm = await stockColours(stocks)
-  expect(warm).toHaveLength(4)
-  expectRelit(cool, warm)
-  expect(await rates()).toEqual(statuses)
-  await expect(warning).toHaveCSS('color', amber)
-  if (mobile) {
-    const heights = await stocks
-      .locator('dd:has(.cf-quantity)')
-      .evaluateAll((rows) => rows.map((el) => el.offsetHeight))
-    expect(heights).toHaveLength(4)
-    expect(new Set(heights).size).toBe(1)
-  }
-  await fits()
-  await menu('Ressourcen').selectOption('ice')
-  await menu('Panorama').selectOption({ label: 'Display' })
-  await menu('Hintergrund').selectOption({ label: 'Neutral' })
-  await expect(story.locator('.stars')).toHaveCount(0)
-  await expect(cards.first().getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
-  expect((await projections()).map((p) => p.light)).toEqual([
-    attack,
-    reference.light,
-    attack,
-    attack,
-  ])
-  await fits()
-  expect(await stockColours(stocks)).toEqual(cool)
-  expect(await rates()).toEqual(statuses)
-  const pulseGroup = story.locator('.frosthafen-pulse')
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await menu('Beleuchtung').selectOption('pulse')
-  await pulseGroup.evaluate((el) => {
-    const [clock] = el.getAnimations()
-    clock.pause()
-    clock.currentTime = 0
-  })
-  const opacities = async () => (await projections()).map((p) => p.opacity)
-  expect(await opacities()).toEqual(['0.4', '1', '0.4', '0.4'])
-  await menu('Panorama').selectOption({ label: 'Panel' })
-  await menu('Ressourcen').selectOption('shared')
-  await menu('Panorama').selectOption({ label: 'Display' })
-  expect(await opacities()).toEqual(['0.4', '0.4', '0.4', '0.4'])
-  await expectSynchronousPulse(pulseGroup)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  if (mobile) await page.setViewportSize({ width: 390, height: 844 })
-
-  let iceTint, staticAlarm
-  for (const scenario of ['normalbetrieb', 'alarm', 'puls']) {
-    await page.goto('storybook/?path=/story/kolonie-displayvergleich--' + scenario)
+  let ice
+  for (const scenario of ['lager', 'lager-puls', 'kennzahlen']) {
+    await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
     await expect(cards).toHaveCount(4)
-    const alarm = scenario !== 'normalbetrieb'
-    await expect(story.locator('.game-attack')).toHaveCount(alarm ? 1 : 0)
-    await expect(warning).toHaveCount(alarm ? 1 : 0)
-    await expect(cards.locator('.card-title')).toHaveText(['« Bauaufträge »', '« Flotten »'])
-    const frames = await projections()
-    for (const frame of frames)
-      expect(frame).toMatchObject({
-        light: alarm ? attack : reference.light,
-        glow: alarm ? red.glow : reference.glow,
-        opacity: '1',
-      })
-    expect(await stockColours(stocks)).toEqual(alarm ? warm : cool)
-    const panorama = cards.first()
-    await expect(panorama).toHaveCSS('padding', '0px')
-    await expect(panorama.locator('.corner-accent')).toHaveCount(4)
-    await expect(panorama.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
-    const illustration = panorama.locator('img')
-    await expect.poll(() => illustration.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0)
-    const overlay = await panorama.evaluate((el) => {
-      const img = el.querySelector('img')
-      const filter = getComputedStyle(img.parentElement, '::after')
-      const corners = getComputedStyle(el.querySelector('.corner-accent'))
-      return {
-        flush: img.offsetWidth === el.clientWidth && img.offsetHeight === el.clientHeight,
-        cornersAbove: Number(corners.zIndex) > 0 && corners.pointerEvents === 'none',
-        lines: filter.backgroundImage,
-        tint: filter.backgroundColor,
-      }
-    })
-    expect(overlay).toMatchObject({ flush: true, cornersAbove: true })
-    expect(overlay.lines).toContain('repeating-linear-gradient')
-    expect(overlay.tint).not.toBe('rgba(0, 0, 0, 0)')
-    if (!alarm) iceTint = overlay.tint
-    else expect(overlay.tint).not.toBe(iceTint)
-    if (scenario === 'alarm') staticAlarm = { frames, overlay }
-    await fits()
-    await capture('displays-' + scenario)
-    if (scenario === 'puls') {
-      expect({ frames, overlay }).toEqual(staticAlarm)
-      await expect(pulseGroup).toHaveCSS('animation-name', 'none')
-      await page.emulateMedia({ reducedMotion: 'no-preference' })
-      await expectSynchronousPulse(pulseGroup)
-      await story.locator('.game-action').press('Enter')
-      await expect(cards).toHaveCount(1)
-      await expect(pulseGroup).toHaveCSS('animation-name', 'none')
-      expect((await projections())[0]).toMatchObject({ light: reference.light, opacity: '1' })
-      await page.emulateMedia({ reducedMotion: 'reduce' })
+    if (mobile) await page.setViewportSize({ width: 320, height: 844 })
+    const projection = await checkProjection(story, 12)
+    const rates = projection.readings.map((row) => row.rate)
+    expect(rates).toEqual(expect.arrayContaining(['+40/h', '+120/h', '0/h', '-12/h']))
+    await expect(story.locator('.game-warning')).toHaveCount(0)
+    await expect(story.locator('.game-attack')).toHaveCount(scenario === 'lager-puls' ? 1 : 0)
+    await expect(cards.first().locator('progress')).toHaveCount(12)
+    for (const title of ['Kolonie', 'Spielerkonto']) {
+      await expect(cards.first().locator('dl[aria-label="' + title + '"]')).toHaveCount(
+        scenario === 'kennzahlen' ? 1 : 0,
+      )
     }
+    await fits()
+    if (scenario === 'lager') ice = projection
+    else if (scenario === 'lager-puls') {
+      expectRelit(ice, projection)
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expectSynchronousPulse(story.locator('.holo-pulse'))
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+    } else expect(projection).toEqual(ice)
+    await capture(scenario)
+    if (mobile) await page.setViewportSize({ width: 390, height: 844 })
   }
-
-  await checkResourceComparison(page, story, mobile, capture)
-}
-
-function expectRelit(cool, warm) {
-  expect(warm).toHaveLength(cool.length)
-  warm.forEach((group, i) => {
-    for (const key of Object.keys(group)) expect(group[key], key).not.toBe(cool[i][key])
-  })
-}
-
-async function checkResourceComparison(page, story, mobile, capture) {
-  await page.goto('storybook/?path=/story/kolonie-ressourcenvergleich--ressourcen')
-  const cards = story.locator('.holo-card')
-  const stocks = cards.locator('dl[aria-label="Ressourcen"]')
-  const rows = stocks.locator(':scope > div')
-  const menu = (name) => story.getByRole('combobox', { name })
-  const toggle = story.getByRole('button', { name: /Vergleich/ })
-  const read = () =>
-    rows.evaluateAll((groups) =>
-      groups.map((group) => {
-        const bar = group.querySelector('progress')
-        return [group.textContent, bar.value, bar.max]
-      }),
-    )
-  const separator = () =>
-    rows.nth(1).evaluate((el) => getComputedStyle(el, '::before').borderInlineStart)
-  const rates = () =>
-    stocks
-      .locator('.text-gain, .text-warning')
-      .evaluateAll((els) => els.map((el) => getComputedStyle(el).color))
-  await expect(cards).toHaveCount(4)
-  await expect(cards.first().locator('progress')).toHaveCount(4)
-  await expect(cards.nth(1).locator('header img')).toBeVisible()
-  const original = await read()
-  if (mobile) {
-    await page.setViewportSize({ width: 320, height: 844 })
-    await toggle.tap()
-  }
-  await menu('Beispieldaten').selectOption({ label: '12 Vorräte' })
-  await expect(rows).toHaveCount(12)
-  expect((await read()).slice(0, 4)).toEqual(original)
-  await story.getByLabel('Kennzahlen').check()
-  await story.getByLabel('Wasserknappheit').check()
-  await expect(cards.first().locator('dl')).toHaveCount(3)
-  await expect(cards.first().locator('progress')).toHaveCount(12)
-  const dense = await read()
-  const cool = await stockColours(stocks)
-  const line = await separator()
-  expect(line).toContain('solid')
-  const statuses = await rates()
-  expect(statuses).toHaveLength(12)
-  const continuousHeight = await stocks.evaluate((el) => el.offsetHeight)
-  const readings = await rows.evaluateAll((groups) =>
-    groups.map((group) => {
-      const css = getComputedStyle(group)
-      const label = group.querySelector('dt')
-      return {
-        name: label.textContent,
-        unframed:
-          css.backgroundColor === 'rgba(0, 0, 0, 0)' &&
-          css.backgroundImage === 'none' &&
-          css.borderWidth === '0px' &&
-          css.borderRadius === '0px',
-        overflow: group.scrollWidth - group.clientWidth,
-        lines: Math.round(label.offsetHeight / parseFloat(getComputedStyle(label).lineHeight)),
-      }
-    }),
-  )
-  for (const { name, unframed, overflow, lines } of readings) {
-    expect(unframed, name).toBe(true)
-    expect(overflow, name).toBe(0)
-    expect(lines, name).toBe(1)
-  }
-  await menu('Fläche').selectOption('insets')
-  await expect(stocks.locator('.cf-inset')).toHaveCount(12)
-  expect(await read()).toEqual(dense)
-  expect(await stocks.evaluate((el) => el.offsetHeight)).toBeGreaterThan(continuousHeight)
-  await menu('Zuerst').selectOption('panorama')
-  await expect(cards.first().locator('header img')).toBeVisible()
-  await expect(cards.nth(1).locator('.cf-inset')).toHaveCount(12)
-  await menu('Fläche').selectOption('continuous')
-  await menu('Beleuchtung').selectOption('attack')
-  await expect(story.locator('.game-attack')).toContainText('Frosthafen')
-  expectRelit(cool, await stockColours(stocks))
-  expect(await separator()).not.toBe(line)
-  expect(await rates()).toEqual(statuses)
-  expect(await read()).toEqual(dense)
-  await menu('Zuerst').selectOption('resources')
-  await expect(cards.first().locator('progress')).toHaveCount(12)
-  await expect(cards.nth(1).locator('header img')).toBeVisible()
-  await menu('Beleuchtung').selectOption('pulse')
-  const group = story.locator('.frosthafen-pulse')
-  await expect(group).toHaveCSS('animation-name', 'none')
-  if (mobile) {
-    await toggle.tap()
-    await page.setViewportSize({ width: 390, height: 844 })
-  }
-  await capture('shared-resources')
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await expectSynchronousPulse(group)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
 }

@@ -1,19 +1,8 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
+import type { Stocks } from './colonyResources'
+import ProductionRate from './ProductionRate.vue'
 
-defineProps<{
-  continuous?: boolean
-  resources: Record<
-    string,
-    {
-      name: string
-      stock: number
-      capacity: number
-      production: string
-      icon: string | Component
-    }
-  >
-}>()
+defineProps<{ continuous?: boolean; resources: Stocks }>()
 </script>
 
 <template>
@@ -58,15 +47,11 @@ defineProps<{
             / {{ resource.capacity.toLocaleString('de-DE') }}</span
           >
         </span>
-        <span
+        <ProductionRate
+          :rate="resource.production"
           class="cf-figure"
-          :class="[
-            resource.production.startsWith('-') ? 'text-warning' : 'text-gain',
-            { '-col-start-2 row-start-1 text-right': continuous },
-          ]"
-        >
-          {{ resource.production }}
-        </span>
+          :class="{ '-col-start-2 row-start-1 text-right': continuous }"
+        />
       </dd>
       <dd class="sm:col-start-2" :class="{ 'col-span-2': continuous }">
         <progress

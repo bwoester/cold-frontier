@@ -4,7 +4,7 @@ import { RotateCcw } from '@lucide/vue'
 import StarsBackground from '../components/StarsBackground.vue'
 import { resources } from '../components/protected/colonyResources'
 import HoloCard from '../components/protected/holoCard/HoloCard.vue'
-import '../components/protected/ColonyOverview.stories.css'
+import ProductionRate from '../components/protected/ProductionRate.vue'
 
 const props = defineProps<{
   title: string
@@ -90,11 +90,7 @@ watch(props, measure, { flush: 'post' })
               <div class="flex items-center gap-tight">
                 <component :is="item.icon" aria-hidden="true" class="text-accent" :size="22" />
                 <strong>{{ item.name }}</strong>
-                <span
-                  class="ml-auto cf-compact"
-                  :class="item.production.startsWith('-') ? 'text-warning' : 'text-gain'"
-                  >{{ item.production }}</span
-                >
+                <ProductionRate class="ml-auto cf-compact" :rate="item.production" />
               </div>
               <p class="mt-tight">
                 <span class="cf-heading">{{ item.stock.toLocaleString('de-DE') }}</span>
@@ -128,8 +124,8 @@ watch(props, measure, { flush: 'post' })
           <span>Innenabstand in Pixeln</span>
         </p>
         <p>
-          Rahmen, Schrift, Symbole, Balken und Aktionen übernehmen die Lichtfarbe. Die Raten für
-          Verbrauch und Zuwachs sowie der weiße Tastaturfokus behalten ihre eigenen Farben.
+          Rahmen, Schrift, Symbole, Balken, Aktionen und positive Raten übernehmen das Licht. Bei
+          Null ist die Rate gedämpft. Defizite bleiben bernsteinfarben, der Tastaturfokus weiß.
         </p>
       </div>
     </div>

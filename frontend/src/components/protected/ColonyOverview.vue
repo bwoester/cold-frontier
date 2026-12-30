@@ -2,21 +2,27 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { TriangleAlert } from '@lucide/vue'
-import { resources } from './colonyResources'
+import { normalSupply, resources, type Stocks } from './colonyResources'
 import AttackAlarm from './AttackAlarm.vue'
 import ResourcePanel from './ResourcePanel.vue'
 import HoloCard from './holoCard/HoloCard.vue'
 import ColonyPanorama from './ColonyPanorama.vue'
 
 const props = withDefaults(
-  defineProps<{ colony: string; waterShortage?: boolean; underAttack?: boolean }>(),
+  defineProps<{
+    colony: string
+    waterShortage?: boolean
+    underAttack?: boolean
+    pulse?: boolean
+    stocks?: Stocks
+  }>(),
   {
     waterShortage: true,
   },
 )
-const normalSupply = { ...resources, water: { ...resources.water, production: '+40/h' } }
-const supply = computed(() => (props.waterShortage ? resources : normalSupply))
 const route = useRoute()
+const overview = computed(() => route.name === 'game-dashboard')
+const supply = computed(() => (props.waterShortage ? resources : normalSupply))
 
 const fleets = [
   ['Nordlicht', '12', 'Frosthafen', 'Im Orbit', '–'],
@@ -29,26 +35,23 @@ const fleets = [
 <template>
   <div
     :class="[
-      ($slots.panorama || $slots.panoramaAfterResources) && $slots.resources
-        ? 'space-y-inset'
-        : 'space-y-panel',
-      { 'emergency-light': underAttack && route.name === 'game-dashboard' },
+      overview ? 'space-y-inset' : 'space-y-panel',
+      {
+        'emergency-light': overview && underAttack,
+        'holo-pulse': overview && underAttack && pulse,
+      },
     ]"
   >
-    <template v-if="route.name === 'game-dashboard'">
-      <slot v-if="!$slots.panoramaAfterResources" name="panorama">
-        <ColonyPanorama class="cf-panel" :colony="colony" />
-      </slot>
+    <template v-if="overview">
       <AttackAlarm v-if="underAttack" :colony="colony" />
-    </template>
-    <header v-else class="flex flex-wrap items-baseline justify-between gap-tight">
-      <h1 class="cf-heading">{{ route.meta.title }}</h1>
-      <span class="text-ice">{{ colony }}</span>
-    </header>
-    <slot name="resources" :resources="supply">
-      <ResourcePanel :resources="supply" />
-    </slot>
-    <template v-if="route.name === 'game-dashboard'">
+      <HoloCard>
+        <div class="mb-tight flex flex-wrap items-baseline justify-between gap-x-tight">
+          <strong class="cf-quantity">{{ colony }} · Lager</strong>
+          <span class="cf-figure text-muted">Bestand / Kapazität</span>
+        </div>
+        <ResourcePanel :resources="stocks ?? supply" continuous />
+        <slot name="indicators" />
+      </HoloCard>
       <details v-if="waterShortage" class="game-warning">
         <summary class="flex cursor-pointer flex-wrap items-center gap-tight">
           <TriangleAlert :size="18" aria-hidden="true" />
@@ -57,7 +60,9 @@ const fleets = [
         </summary>
         <p class="mt-tight text-muted">Zufluss 40/h · Verbrauch 100/h · Fehlmenge 60/h</p>
       </details>
-      <slot name="panoramaAfterResources" />
+      <HoloCard flush>
+        <ColonyPanorama :colony="colony" />
+      </HoloCard>
       <div class="grid gap-inset lg:grid-cols-2">
         <HoloCard title="Bauaufträge">
           <div class="flex flex-wrap justify-between gap-tight">
@@ -85,32 +90,39 @@ const fleets = [
         </HoloCard>
       </div>
     </template>
-    <HoloCard v-else-if="route.name === 'fleet'" title="Flottenbewegungen">
-      <div class="overflow-x-auto">
-        <table class="game-table" aria-label="Flottenbewegungen">
-          <thead>
-            <tr>
-              <th
-                v-for="title in ['Flotte', 'Schiffe', 'Position / Ziel', 'Auftrag', 'Restzeit']"
-                :key="title"
-                scope="col"
-              >
-                {{ title }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in fleets" :key="row[0]">
-              <td v-for="(cell, index) in row" :key="index">{{ cell }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </HoloCard>
-    <HoloCard v-else>
-      <p class="cf-compact">Dieser Bereich ist noch nicht verfügbar.</p>
-      <RouterLink class="game-action mt-panel" to="/game">Zur Übersicht →</RouterLink>
-    </HoloCard>
+    <template v-else>
+      <header class="flex flex-wrap items-baseline justify-between gap-tight">
+        <h1 class="cf-heading">{{ route.meta.title }}</h1>
+        <span class="text-ice">{{ colony }}</span>
+      </header>
+      <ResourcePanel :resources="supply" />
+      <HoloCard v-if="route.name === 'fleet'" title="Flottenbewegungen">
+        <div class="overflow-x-auto">
+          <table class="game-table" aria-label="Flottenbewegungen">
+            <thead>
+              <tr>
+                <th
+                  v-for="title in ['Flotte', 'Schiffe', 'Position / Ziel', 'Auftrag', 'Restzeit']"
+                  :key="title"
+                  scope="col"
+                >
+                  {{ title }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in fleets" :key="row[0]">
+                <td v-for="(cell, index) in row" :key="index">{{ cell }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </HoloCard>
+      <HoloCard v-else>
+        <p class="cf-compact">Dieser Bereich ist noch nicht verfügbar.</p>
+        <RouterLink class="game-action mt-panel" to="/game">Zur Übersicht →</RouterLink>
+      </HoloCard>
+    </template>
   </div>
 </template>
 

@@ -74,9 +74,9 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
     <section id="Farben" class="space-y-4">
       <h2 class="cf-heading">Farben</h2>
       <p class="cf-body text-muted">
-        Links, Auswahl und Zuwachs teilen den Eiston. Die aktive Seite hat eine gefüllte Fläche, der
-        Tastaturfokus einen weißen Außenring. Öffentliche Hauptaktionen zeigen hellen Text auf
-        kräftigem Blau. Die Wortmarke nutzt helles Blau auf dunklem Grund.
+        Links, Auswahl und Zuwachs teilen im Grundzustand den Eiston. Die aktive Seite hat eine
+        gefüllte Fläche, der Tastaturfokus einen weißen Außenring. Öffentliche Hauptaktionen zeigen
+        hellen Text auf kräftigem Blau. Die Wortmarke nutzt helles Blau auf dunklem Grund.
       </p>
       <div v-for="(colors, title) in palettes" :key="title">
         <h3 class="cf-label mb-2">{{ title }}</h3>
@@ -122,7 +122,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             class="cf-link"
             target="_top"
             href="./?path=/story/kolonie-frosthafen--angriffsalarm-puls"
-            >Puls-Experiment</a
+            >Pulsmodus</a
           >. Im
           <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
             >Normalbetrieb</a
@@ -297,33 +297,20 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         <a class="cf-link" target="_top" href="./?path=/story/design-system--holo-card-playground"
           >HoloCard Playground</a
         >
-        beleuchtest du zwei Displays gemeinsam. Im
-        <a class="cf-link" target="_top" href="./?path=/story/kolonie-displayvergleich--ressourcen"
-          >Displayvergleich</a
+        beleuchtest du zwei Displays gemeinsam. Die Kolonieübersicht zeigt erst die Vorräte auf
+        einer durchgehenden Fläche und dann das Panorama. Vergleiche
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--lager"
+          >zwölf Vorräte</a
         >
-        wechselst du zwischen dem ruhigen Raster und einem gemeinsamen Rahmen für alle vier
-        Ressourcen. Vergleiche alle vier Displays mit Panorama im
-        <a
-          class="cf-link"
-          target="_top"
-          href="./?path=/story/kolonie-displayvergleich--normalbetrieb"
-          >Normalbetrieb</a
-        >, bei
-        <a class="cf-link" target="_top" href="./?path=/story/kolonie-displayvergleich--alarm"
-          >statischem Alarm</a
+        mit denselben Werten
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--lager-puls"
+          >bei Angriff</a
         >
-        und bei
-        <a class="cf-link" target="_top" href="./?path=/story/kolonie-displayvergleich--puls"
-          >pulsierendem Alarm</a
-        >.
-      </p>
-      <p class="cf-compact text-muted">
-        Im
-        <a class="cf-link" target="_top" href="./?path=/story/kolonie-ressourcenvergleich--dicht"
-          >Ressourcenvergleich</a
+        oder mit
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--kennzahlen"
+          >Beispielkennzahlen</a
         >
-        wechselst du zwischen Einzelfeldern und einer durchgehenden Fläche. Vergleiche vier und
-        zwölf Vorräte und wähle, ob das Panorama zuerst erscheint.
+        für Kolonie und Spielerkonto.
       </p>
       <div
         v-for="context in ['Neutral', 'Sternenhimmel']"
@@ -368,8 +355,9 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             Innenabstand {{ styles[key]?.paddingTop }} · Feine Scanlinien auf dunkler Fläche. Die
             Kontur strahlt nach innen und außen. <code>--cf-holo-light</code> und
             <code>--cf-holo-strength</code> steuern das Licht der Kartengruppe. Jede Karte gibt die
-            Lichtfarbe an Beschriftungen, Zahlen, Symbole, Balken und Flächen weiter.
-            Produktionsraten, Warnungen und Fokusring behalten ihre eigene Farbe.
+            Lichtfarbe an Beschriftungen, Zahlen, Symbole, Balken und Flächen weiter. Positive Raten
+            folgen der Lichtfarbe. Bei Null ist die Rate gedämpft. Defizite und Versorgungswarnungen
+            bleiben bernsteinfarben, der Fokusring weiß.
           </dd>
           <dd v-if="key === '.card-title'">
             Abstand zur ersten Zeile {{ styles[key]?.marginBottom }} · Farbe

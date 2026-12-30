@@ -35,9 +35,9 @@ An unframed sibling keeps the document palette.
 - Use `border-line`, `cf-inset`, `game-meter` and `game-action`. Their
   surfaces, outlines and controls resolve the same roles through any
   number of nested components. No slot selectors or state props are needed.
-- Keep semantic roles separate. Positive rates, deficits, selection and
-  keyboard focus keep their colours. Mapping `--cf-accent` locally leaves
-  the base `--cf-ice` and the roles based on it intact.
+- Use [ProductionRate](../ProductionRate.vue) for hourly values. Positive
+  values follow the local accent, zero follows muted text and negative
+  values stay amber. Keep unrelated gains, selection and focus independent.
 
 In [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
 compare two siblings with a reference outside their parent. Select **Attack**
@@ -48,14 +48,26 @@ steps. Scanline visibility, pulse and period are local story experiments.
 Reduced motion keeps the light steady. **Zurücksetzen** restores the story
 defaults.
 
+## Motion
+
+Apply `holo-pulse` to an ancestor. Each `::before` animates only its opacity
+between 0.4 and 1 over five seconds. The playground can set `--pulse-period`.
+Colour and strength stay static. Animating an inherited custom property
+makes the browser recompute descendant styles every frame.
+
+At animation start, the card sets the halo's Web Animations start time to
+the document timeline origin. Cards mounted later join the same phase without
+a JavaScript frame loop. With reduced motion there is no animation to align.
+The static encyclopedia needs neither JavaScript nor a pulse class.
+
 ## Composition
 
 For a group of related measurements, wrap the whole group once. The existing
-[ResourcePanel](../ResourcePanel.vue) owns its quiet insets and status colours.
+[ResourcePanel](../ResourcePanel.vue) can share one surface using fine dividers.
 
 ```vue
 <HoloCard>
-  <ResourcePanel :resources="resources" />
+  <ResourcePanel :resources="resources" continuous />
 </HoloCard>
 ```
 
@@ -71,4 +83,4 @@ separate layer and place any interactive controls clear of the clipped edge.
 ```
 
 See [composing displays](../../../../README.md#composing-displays) for the
-panorama and resource comparisons and the titleless encyclopedia example.
+colony overview and the titleless encyclopedia example.

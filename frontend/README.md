@@ -12,7 +12,7 @@ to compare the current styles. For individual controls, select **Kolonie → Hol
 Change the title and corner accents in Controls and expand the supply details.
 The figures are illustrative. No backend or account is required.
 
-Open **Layout → GameLayout → Cold Frontier** for the game dashboard.
+Open **Kolonie → Frosthafen → Eisblau · Wasserknappheit** for the game dashboard.
 **Navigation → ColonyNavigation → Cold Frontier** isolates the same menu.
 The three groups alternate left, right and left. On phones, use **Spielmenü**
 and press Escape to close it. Select Ignis Prime, expand **Versorgung prüfen**
@@ -56,8 +56,9 @@ own game content and behaviour. Pages own placement and responsive layout.
 
 Use a complete text role for size, weight, line height and tracking.
 Both figure roles align digits in columns. `text-foreground` is the default
-on dark surfaces. Apply `text-muted` for context, `text-gain` for positive rates
-and `text-warning` for deficits. Use `game-warning` for a supply disclosure.
+on dark surfaces. Apply `text-muted` for context. Reuse
+[ProductionRate](src/components/protected/ProductionRate.vue) for signed
+hourly rates and `text-warning` for deficits. Use `game-warning` for a supply disclosure.
 The shared gap and padding steps are two, three and four quarter-rem units
 (`--cf-tight`, `--cf-gap`, `--cf-pad`). The menu uses the tight step. Comparing
 8, 10 and 12 px at the default font size kept every entry on one line with
@@ -79,9 +80,8 @@ Choose the boundary by what the player needs to read together.
   so it uses one titleless display around its description, costs and output.
 - **Quiet group.** Use `cf-inset` where neighbouring sets of figures could
   be confused. [ResourcePanel](src/components/protected/ResourcePanel.vue)
-  keeps four readings in one description list. Below 8.25rem of content width
-  per group, rates take their own line. The longest sample stock, capacity,
-  gap and rate need about 130px at the default font size.
+  uses quiet insets in the unframed grid on management pages. Below
+  8.25rem of content width per group, rates take their own line.
 - **Plain layout.** Use spacing, type and a divider for related rows, as in
   the construction queue.
 - **Illustration.** Use a plain `cf-panel` for a quiet image or compose
@@ -89,71 +89,50 @@ Choose the boundary by what the player needs to read together.
   to project it to the inner edge. Place `cf-illustration` on the positioned
   image layer. Keep the caption above it so scanlines only cross the scene.
 
-[Kolonie → Displayvergleich](http://localhost:6006/?path=/story/kolonie-displayvergleich--ressourcen)
-is a Storybook study. The [four presets](src/components/protected/DisplayComparison.stories.ts)
-let you switch the resource frame, panorama, lighting and backdrop independently.
-**Display · Eis** resets the resource display to its defaults even in an attack.
-The overview's `panorama` and `resources` slots keep the default game layout
-and supply data in one place. The frame choices stay in the
-[study](src/components/protected/DisplayComparison.vue).
+[ColonyOverview](src/components/protected/ColonyOverview.vue) puts a named
+attack banner above the colony's stock when needed. One HoloCard holds the
+colony name and a continuous ResourcePanel. The description list aligns rates
+with labels and reserves a full line for stock and capacity. Each meter shows
+storage fill. Thin dividers sit in the column gaps. Narrow columns use normal
+case and spacing so wider system fonts leave room for the rate. A supply
+warning follows the stocks when needed, then the full-bleed panorama,
+construction and fleets.
 
-Compare all four displays in [normal operation](http://localhost:6006/?path=/story/kolonie-displayvergleich--normalbetrieb),
-[static alarm](http://localhost:6006/?path=/story/kolonie-displayvergleich--alarm)
-and [pulsing alarm](http://localhost:6006/?path=/story/kolonie-displayvergleich--puls).
-These views vary the supply situation as well as the light. To isolate
-the effect of lighting, follow the [colour review](#colour-roles-and-review).
+The [Frosthafen stories](src/components/protected/ColonyOverview.stories.ts)
+use the same composition as the game. Compare [four stocks](http://localhost:6006/?path=/story/kolonie-frosthafen--normalbetrieb)
+with [twelve](http://localhost:6006/?path=/story/kolonie-frosthafen--lager).
+The [indicators example](http://localhost:6006/?path=/story/kolonie-frosthafen--kennzahlen)
+fills the optional `indicators` slot with colony and account figures.
+Only the stories supply extra readings. They define no gameplay rules.
 
 Use [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
 to inspect the light inherited by two cards and compare it with a third
 outside the group. On phones open Controls with the bottom-right button.
 The readouts use the rendered cards. **Zurücksetzen** resets the story args.
 
-### Comparing resource summaries
-
-Open [Kolonie → Ressourcenvergleich](http://localhost:6006/?path=/story/kolonie-ressourcenvergleich--dicht).
-On a phone, expand **Vergleich** to change a setting and collapse it to see
-the first screen. These controls belong to the story. They reset when
-you open a new preset.
-
-- Switch **Fläche** between **Einzelfelder** and **Durchgehend**. Both use
-  one HoloCard and the same ResourcePanel description list. In continuous
-  mode the hourly rate sits beside the label, leaving the full line below
-  for stock and capacity. The bars still show storage fill.
-- Choose four or twelve stocks under **Beispieldaten**. **Kennzahlen**
-  adds a separate row for colony and account figures without storage bars.
-  The extra readings are [story fixtures](src/components/protected/ResourceComparison.vue).
-  They define no resources, population rules or production recipes.
-- Switch **Zuerst** to move the panorama before or after the resource
-  summary in reading order. The colony name stays with the stock. The
-  attack banner precedes it and the supply disclosure follows it.
-- Keep **Wasserknappheit** fixed while changing **Beleuchtung**. The
-  shortage changes the water rate independently of the light.
-
 ### Colour roles and review
 
 Choose colours by purpose. The parent sets the light and
 [HoloCard](src/components/protected/holoCard/README.md#local-lighting)
-maps it to shared roles throughout the subtree. For example, a resource
-icon uses `text-accent` and SVG `currentColor`. A positive rate uses
-`text-gain`. Both can look blue by default, but only the icon follows
-the light. In plain CSS the corresponding roles are `--cf-accent` and
-`--cf-gain`.
+maps it to shared roles throughout the subtree. Icons and positive hourly
+rates use `text-accent` (ice blue or light coral), zero uses `text-muted`
+and a deficit uses `text-warning`. Preserve the sign. Leave the independent
+`text-gain` role for other gains unchanged.
 
 Use this checklist when implementing or reviewing display content.
 
 1. **Check the source.** Use shared roles and controls such as `cf-label`
-   and `game-meter`. Flag fixed colours, `text-ice` or `--cf-ice` on
-   neutral content, selectors that reach into child markup for lighting,
-   and attack props used only for styling. Explain any fixed decoration.
-2. **Change only the light.** Render the affected component inside a card
-   with the same data in both states. In [Displayvergleich → B](http://localhost:6006/?path=/story/kolonie-displayvergleich--ressourcen)
-   switch **Beleuchtung** from **Eisblau** to **Angriff**. Check labels,
-   icons, quantities, progress bars, borders and surfaces, including those
-   inside nested components. A changing frame alone is insufficient.
-3. **Check what stays stable.** Gains, deficits, warnings, selection and
-   visible keyboard focus keep their own colours. An unframed sibling
-   stays unchanged. In B, **Ressourcen → Display · Eis** also lets you
-   reset just the resource display while the other cards stay red.
+   and `game-meter`. Flag fixed hues, `text-ice` or `--cf-ice` on neutral
+   content, selectors that reach into child markup for lighting, and attack
+   props used only for styling. Explain any fixed decoration.
+2. **Change only the light.** Compare the same twelve stocks in
+   [ice blue](http://localhost:6006/?path=/story/kolonie-frosthafen--lager)
+   and [attack lighting](http://localhost:6006/?path=/story/kolonie-frosthafen--lager-puls).
+   Check labels, icons, quantities, meters, borders, surfaces and hourly
+   rates, including water (+40/h), ice (+120/h), chips (0/h) and tools (−12/h).
+3. **Check what stays stable.** Deficits, warnings, selection and keyboard
+   focus retain their colours. Check an independent sibling in the playground.
+   Follow the fleet link to confirm the management view has its own palette.
 
 In the PR, link the story you checked and record what changed, what stayed
 stable and any gaps. For regressions, follow the [browser checks](site/displays.mjs)
@@ -182,14 +161,11 @@ timers, updates, sound and dismissal remain outside the pilot.
 
 Compare [ice blue](http://localhost:6006/?path=/story/kolonie-frosthafen--wasserknappheit),
 [static red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm)
-and the [pulse experiment](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
-with the same six-hour shortage. In this layout construction and fleets
-share the emergency light. The unframed resources, navigation, warning
-and keyboard focus keep their own colours. Only the
-[Storybook experiment](src/components/protected/ColonyOverview.stories.css)
-varies halo opacity over five seconds. One animated property on the group
-keeps displays in sync even when a frame is added mid-cycle. Its peak and
-reduced-motion state match static red. The choice of alarm presentation remains open.
+and [pulsing red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
+with the same six-hour shortage. All four displays share the light. Only
+the halos pulse. Reduced motion keeps the peak intensity and stops the stars.
+See [synchronisation](src/components/protected/holoCard/README.md#motion)
+and [manual profiling](site/README.md#profile-the-halo-pulse).
 
 **Deliberate distinctions**
 
@@ -218,8 +194,7 @@ A clearer disabled select treatment remains open. Game links have no disabled st
 
 ### Proposed follow-up work
 
-The choice of frames and emergency lighting in the [display study](#composing-displays)
-remains open for [#191](https://github.com/bwoester/cold-frontier/issues/191).
+Review the two alarm presentations and use of frames on other screens in [#191](https://github.com/bwoester/cold-frontier/issues/191).
 Try a building overview with a heading, HoloCard, ResourcePanel, progress and
 an action. The [colour rules](../AGENTS.md#frontend-components) already apply.
 Broader migration and the proposed component discovery workflow remain open in
