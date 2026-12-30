@@ -9,14 +9,15 @@ See [publishing and local review](site/README.md) for the documentation and Stor
 From this directory with Node 22.12+ or 24, run `npm ci` and `npm run storybook`.
 Open [Design System → Overview](http://localhost:6006/?path=/story/design-system--overview)
 to compare the current styles. For individual controls, select **Kolonie → HoloCard → Frosthafen**.
-Change the title and corner accents in Controls and expand the supply details.
+Change the title and corner accents in Controls. Compare the same stocks
+without a frame under **Kolonie → ResourcePanel → Frosthafen**.
 The figures are illustrative. No backend or account is required.
 
-Open **Kolonie → Frosthafen → Eisblau · Wasserknappheit** for the game dashboard.
+Open **Kolonie → Frosthafen → Normalbetrieb** for the game dashboard.
 **Navigation → ColonyNavigation → Cold Frontier** isolates the same menu.
 The three groups alternate left, right and left. On phones, use **Spielmenü**
-and press Escape to close it. Select Ignis Prime, expand **Versorgung prüfen**
-and open **Flotten verwalten** for the compact table. The other destinations
+and press Escape to close it. Select Ignis Prime and open
+**Flotten verwalten** for the compact table. The other destinations
 are placeholders. Storybook uses in-memory routing. In the app, open `/game`
 or `/game/fleet` directly. Colony selection lasts while the dashboard is mounted.
 The prototype uses sample data. Logout returns to the start page in the app
@@ -58,7 +59,7 @@ Use a complete text role for size, weight, line height and tracking.
 Both figure roles align digits in columns. `text-foreground` is the default
 on dark surfaces. Apply `text-muted` for context. Reuse
 [ProductionRate](src/components/protected/ProductionRate.vue) for signed
-hourly rates and `text-warning` for deficits. Use `game-warning` for a supply disclosure.
+hourly rates and `text-warning` for deficits.
 The shared gap and padding steps are two, three and four quarter-rem units
 (`--cf-tight`, `--cf-gap`, `--cf-pad`). The menu uses the tight step. Comparing
 8, 10 and 12 px at the default font size kept every entry on one line with
@@ -79,9 +80,7 @@ Choose the boundary by what the player needs to read together.
   page or put another HoloCard inside. The Iron Mine already has a heading,
   so it uses one titleless display around its description, costs and output.
 - **Quiet group.** Use `cf-inset` where neighbouring sets of figures could
-  be confused. [ResourcePanel](src/components/protected/ResourcePanel.vue)
-  uses quiet insets in the unframed grid on management pages. Below
-  8.25rem of content width per group, rates take their own line.
+  be confused, as in the Iron Mine entry.
 - **Plain layout.** Use spacing, type and a divider for related rows, as in
   the construction queue.
 - **Illustration.** Use a plain `cf-panel` for a quiet image or compose
@@ -89,14 +88,16 @@ Choose the boundary by what the player needs to read together.
   to project it to the inner edge. Place `cf-illustration` on the positioned
   image layer. Keep the caption above it so scanlines only cross the scene.
 
-[ColonyOverview](src/components/protected/ColonyOverview.vue) puts a named
-attack banner above the colony's stock when needed. One HoloCard holds the
-colony name and a continuous ResourcePanel. The description list aligns rates
-with labels and reserves a full line for stock and capacity. Each meter shows
-storage fill. Thin dividers sit in the column gaps. Narrow columns use normal
-case and spacing so wider system fonts leave room for the rate. A supply
-warning follows the stocks when needed, then the full-bleed panorama,
-construction and fleets.
+[ResourcePanel](src/components/protected/ResourcePanel.vue) always shows a
+single continuous group. It aligns hourly rates with labels, reserves a full
+line for stock and capacity, and shows storage fill on each meter. Fine
+dividers sit in the column gaps. Narrow columns use normal case and spacing
+so wider system fonts leave room for the rate.
+
+The parent chooses the frame. [ColonyOverview](src/components/protected/ColonyOverview.vue)
+places one HoloCard around the colony name and ResourcePanel, followed by
+the full-bleed panorama, construction and fleets. Management pages put the
+same ResourcePanel directly below the page heading without a HoloCard.
 
 The [Frosthafen stories](src/components/protected/ColonyOverview.stories.ts)
 use the same composition as the game. Compare [four stocks](http://localhost:6006/?path=/story/kolonie-frosthafen--normalbetrieb)
@@ -147,23 +148,13 @@ come from the browser. Check the embedded originals after markup changes.
 The contrast figures cover opaque sRGB pairs. Check actual text over the
 panorama, starfield, glow, translucent navigation and gradients separately.
 
-**Frosthafen.** Open [Kolonie → Frosthafen](src/components/protected/ColonyOverview.stories.ts)
-in Storybook. Compare **Normalbetrieb**, **Wasserknappheit** and
-[**Angriffsalarm**](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm).
-The same dashboard first shows positive water production, then a six-hour
-shortage, then both shortage and attack. Only an attack on the player's own
-colony uses [AttackAlarm](src/components/protected/AttackAlarm.vue) and
-`--cf-attack`. Keep errors, destructive actions, deficits and selection separate.
-The siren symbol, leading position, heavier type and explicit colony name
-preserve priority in grayscale. A static lit edge draws attention without
-repeated motion. This is sample presentation only. Detection, visibility,
-timers, updates, sound and dismissal remain outside the pilot.
-
-Compare [ice blue](http://localhost:6006/?path=/story/kolonie-frosthafen--wasserknappheit),
+**Frosthafen.** Compare [normal operation](http://localhost:6006/?path=/story/kolonie-frosthafen--normalbetrieb),
 [static red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm)
 and [pulsing red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
-with the same six-hour shortage. All four displays share the light. Only
-the halos pulse. Reduced motion keeps the peak intensity and stops the stars.
+with the same four readings. Water stays at −60/h in the warning colour.
+Reserve `--cf-attack` for an attack on the player's own colony. The four
+displays share the light. Only the halos pulse. Reduced motion keeps the
+peak intensity and stops the stars.
 See [synchronisation](src/components/protected/holoCard/README.md#motion)
 and [manual profiling](site/README.md#profile-the-halo-pulse).
 
@@ -224,10 +215,10 @@ Neither an account nor an agent plugin is needed. From `frontend/`:
    `top`, `bottom`, `left` and `right`.
 2. Read `npx storybook skills write-stories`. Reuse the adjacent story's
    typed meta and render function. For example, `OhneTitel` sets
-   `args: { title: '' }` to exercise the missing heading with the same mock
-   supply details. Preserve existing exports for stable links.
-3. In `npm run storybook`, edit Frosthafen's title and accent and toggle
-   **Versorgung prüfen** twice. A story's `play` can use its `canvas` and
+   `args: { title: '' }` to exercise the missing heading with the same
+   ResourcePanel. Preserve existing exports for stable links.
+3. In `npm run storybook`, edit Frosthafen's title and accent and check
+   the resource readings. A story's `play` can use its `canvas` and
    `userEvent` context with `expect` imported from `storybook/test`.
    It runs on opening the story. Keep the published interaction regression
    in [the site checks](site/README.md#local-review). Compare captures from

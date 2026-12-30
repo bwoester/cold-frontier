@@ -8,7 +8,7 @@ export type Stocks = Record<
     stock: number
     capacity: number
     production: number
-    icon: string | Component
+    icon: Component
   }
 >
 
@@ -19,5 +19,3 @@ export const resources = {
   iron: { name: 'Eisen', stock: 1240, production: 80, capacity: 3000, icon: Mountain },
   silicon: { name: 'Silizium', stock: 790, production: 15, capacity: 1500, icon: Gem },
 }
-
-export const normalSupply = { ...resources, water: { ...resources.water, production: 40 } }

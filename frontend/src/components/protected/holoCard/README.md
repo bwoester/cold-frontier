@@ -63,11 +63,11 @@ The static encyclopedia needs neither JavaScript nor a pulse class.
 ## Composition
 
 For a group of related measurements, wrap the whole group once. The existing
-[ResourcePanel](../ResourcePanel.vue) can share one surface using fine dividers.
+[ResourcePanel](../ResourcePanel.vue) uses fine dividers with or without a frame.
 
 ```vue
 <HoloCard>
-  <ResourcePanel :resources="resources" continuous />
+  <ResourcePanel :resources="resources" />
 </HoloCard>
 ```
 

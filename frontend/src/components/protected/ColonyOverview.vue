@@ -1,28 +1,24 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { TriangleAlert } from '@lucide/vue'
-import { normalSupply, resources, type Stocks } from './colonyResources'
-import AttackAlarm from './AttackAlarm.vue'
+import { resources, type Stocks } from './colonyResources'
 import ResourcePanel from './ResourcePanel.vue'
 import HoloCard from './holoCard/HoloCard.vue'
 import ColonyPanorama from './ColonyPanorama.vue'
 
-const props = withDefaults(
-  defineProps<{
-    colony: string
-    waterShortage?: boolean
-    underAttack?: boolean
-    pulse?: boolean
-    stocks?: Stocks
-  }>(),
-  {
-    waterShortage: true,
-  },
-)
+const {
+  colony,
+  stocks = resources,
+  underAttack,
+  pulse,
+} = defineProps<{
+  colony: string
+  stocks?: Stocks
+  underAttack?: boolean
+  pulse?: boolean
+}>()
 const route = useRoute()
 const overview = computed(() => route.name === 'game-dashboard')
-const supply = computed(() => (props.waterShortage ? resources : normalSupply))
 
 const fleets = [
   ['Nordlicht', '12', 'Frosthafen', 'Im Orbit', '–'],
@@ -43,23 +39,14 @@ const fleets = [
     ]"
   >
     <template v-if="overview">
-      <AttackAlarm v-if="underAttack" :colony="colony" />
       <HoloCard>
         <div class="mb-tight flex flex-wrap items-baseline justify-between gap-x-tight">
           <strong class="cf-quantity">{{ colony }} · Lager</strong>
           <span class="cf-figure text-muted">Bestand / Kapazität</span>
         </div>
-        <ResourcePanel :resources="stocks ?? supply" continuous />
+        <ResourcePanel :resources="stocks" />
         <slot name="indicators" />
       </HoloCard>
-      <details v-if="waterShortage" class="game-warning">
-        <summary class="flex cursor-pointer flex-wrap items-center gap-tight">
-          <TriangleAlert :size="18" aria-hidden="true" />
-          <span>Wasser reicht noch 6 Stunden</span>
-          <span class="ml-auto underline underline-offset-4">Versorgung prüfen</span>
-        </summary>
-        <p class="mt-tight text-muted">Zufluss 40/h · Verbrauch 100/h · Fehlmenge 60/h</p>
-      </details>
       <HoloCard flush>
         <ColonyPanorama :colony="colony" />
       </HoloCard>
@@ -95,7 +82,7 @@ const fleets = [
         <h1 class="cf-heading">{{ route.meta.title }}</h1>
         <span class="text-ice">{{ colony }}</span>
       </header>
-      <ResourcePanel :resources="supply" />
+      <ResourcePanel :resources="stocks" />
       <HoloCard v-if="route.name === 'fleet'" title="Flottenbewegungen">
         <div class="overflow-x-auto">
           <table class="game-table" aria-label="Flottenbewegungen">

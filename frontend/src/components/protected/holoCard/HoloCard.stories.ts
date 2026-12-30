@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import HoloCard from './HoloCard.vue'
+import ResourcePanel from '../ResourcePanel.vue'
+import { resources } from '../colonyResources'
 import { gameCanvas } from '../../gameCanvas'
 
 const meta = {
@@ -11,22 +13,12 @@ const meta = {
     accent: { control: 'select', options: ['all', 'none', 'top', 'bottom', 'left', 'right'] },
   },
   render: (args) => ({
-    components: { HoloCard },
-    setup: () => ({ args }),
+    components: { HoloCard, ResourcePanel },
+    setup: () => ({ args, resources }),
     template: `
-      <div class="mx-auto max-w-md">
-          <HoloCard v-bind="args">
-            <div class="flex justify-between gap-4">
-              <span>Wasservorrat</span>
-              <strong class="tabular-nums">360</strong>
-            </div>
-            <details class="mt-4 border-t border-line pt-3">
-              <summary class="cf-link">Versorgung prüfen</summary>
-              <p class="mt-3">Zufluss 40/h · Verbrauch 100/h</p>
-              <p class="text-warning">Bei gleichbleibendem Verbrauch und Zufluss reicht der Vorrat noch 6 Stunden.</p>
-            </details>
-          </HoloCard>
-      </div>`,
+      <HoloCard v-bind="args">
+        <ResourcePanel :resources="resources" />
+      </HoloCard>`,
   }),
 } satisfies Meta<typeof HoloCard>
 

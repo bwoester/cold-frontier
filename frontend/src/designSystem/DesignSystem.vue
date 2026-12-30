@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { Snowflake } from '@lucide/vue'
 import StarsBackground from '../components/StarsBackground.vue'
-import AttackAlarm from '../components/protected/AttackAlarm.vue'
 import ColonyNavigation from '../components/protected/ColonyNavigation.vue'
 import HoloCard from '../components/protected/holoCard/HoloCard.vue'
 import ColonyOverview from '../components/protected/ColonyOverview.vue'
@@ -27,7 +26,6 @@ const metrics = {
 } as const
 const guide = ref<HTMLElement | null>(null)
 const styles = useReadouts(guide)
-const alarmContrast = computed(() => contrast(styles.value.alarm))
 const contrasts = computed(() =>
   pairs.map(([sample, classes]) => ({
     sample,
@@ -96,40 +94,23 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         </div>
       </div>
 
-      <div class="grid items-center gap-panel lg:grid-cols-2">
-        <div>
-          <AttackAlarm colony="Frosthafen" data-sample="alarm" />
-          <p class="cf-compact mt-tight text-muted">
-            <code>AttackAlarm</code> · Text auf Grundfarbe
-            <span v-if="alarmContrast" :class="{ 'text-warning': alarmContrast < 4.5 }">
-              {{ alarmContrast.toFixed(2) }} : 1 {{ alarmContrast < 4.5 ? '· unter AA' : '' }}
-            </span>
-            <span v-else>Nicht messbar</span>
-          </p>
-        </div>
-        <p class="cf-compact">
-          Rot bleibt dem Angriff auf die eigene Kolonie vorbehalten. Sirene, Fettdruck und
-          Koloniename machen die Gefahr auch ohne Farbe erkennbar. Knappheit bleibt bernsteinfarben.
-          Vergleiche die Karten bei gleicher Wasserknappheit in
-          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--wasserknappheit"
-            >Eisblau</a
-          >, bei
-          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--angriffsalarm"
-            >Angriffsalarm</a
-          >
-          und im
-          <a
-            class="cf-link"
-            target="_top"
-            href="./?path=/story/kolonie-frosthafen--angriffsalarm-puls"
-            >Pulsmodus</a
-          >. Im
-          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
-            >Normalbetrieb</a
-          >
-          wächst der Wasservorrat.
-        </p>
-      </div>
+      <p class="cf-compact">
+        Rot ist dem Angriff auf die eigene Kolonie vorbehalten. Vergleiche dieselben Vorräte im
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
+          >Normalbetrieb</a
+        >, bei
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--angriffsalarm"
+          >statischer Alarmbeleuchtung</a
+        >
+        und mit
+        <a
+          class="cf-link"
+          target="_top"
+          href="./?path=/story/kolonie-frosthafen--angriffsalarm-puls"
+          >pulsierenden Rändern</a
+        >. Die positive Eisrate wechselt von Eisblau zu Koralle, das Wasserdefizit bleibt
+        bernsteinfarben.
+      </p>
       <div class="cf-inset space-y-panel p-inset">
         <h3 class="cf-label">Textkontrast · sRGB</h3>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -297,8 +278,13 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         <a class="cf-link" target="_top" href="./?path=/story/design-system--holo-card-playground"
           >HoloCard Playground</a
         >
-        beleuchtest du zwei Displays gemeinsam. Die Kolonieübersicht zeigt erst die Vorräte auf
-        einer durchgehenden Fläche und dann das Panorama. Vergleiche
+        beleuchtest du zwei Displays gemeinsam. Das
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-resourcepanel--frosthafen"
+          >ResourcePanel</a
+        >
+        trennt die Vorräte durch feine Linien. Die Übersicht setzt eine HoloCard um die gesamte
+        Gruppe. In der Flottenansicht steht dieselbe Gruppe direkt auf dem Seitenhintergrund.
+        Vergleiche
         <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--lager"
           >zwölf Vorräte</a
         >
@@ -356,8 +342,8 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             Kontur strahlt nach innen und außen. <code>--cf-holo-light</code> und
             <code>--cf-holo-strength</code> steuern das Licht der Kartengruppe. Jede Karte gibt die
             Lichtfarbe an Beschriftungen, Zahlen, Symbole, Balken und Flächen weiter. Positive Raten
-            folgen der Lichtfarbe. Bei Null ist die Rate gedämpft. Defizite und Versorgungswarnungen
-            bleiben bernsteinfarben, der Fokusring weiß.
+            folgen der Lichtfarbe. Bei Null ist die Rate gedämpft. Defizite bleiben bernsteinfarben,
+            der Fokusring weiß.
           </dd>
           <dd v-if="key === '.card-title'">
             Abstand zur ersten Zeile {{ styles[key]?.marginBottom }} · Farbe
@@ -382,9 +368,6 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           <ColonyOverview :colony="colony" />
           <p class="text-sm text-muted">
             Lucide · Ressourcen {{ styles['dl svg']?.width }} ab sm, auf dem Telefon ausgeblendet.
-            <template v-if="styles['.game-warning svg']"
-              >Warnung {{ styles['.game-warning svg'].width }}.</template
-            >
             Menü {{ styles['nav .game-link svg']?.width }}. Die Ressourcen verwenden tabellarische
             Ziffern und native Fortschrittsbalken.
           </p>
@@ -417,9 +400,8 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             </div>
             <p class="text-sm text-muted">
               <code>btn-primary</code> und <code>btn-secondary</code> heben sich bei Hover nur an,
-              wenn Bewegung erlaubt ist. Das Alarmbanner bleibt statisch. Nur im
-              Storybook-Experiment pulsiert das Licht an beiden Kartenrändern im Fünf-Sekunden-Takt.
-              Bei reduzierter Bewegung leuchten sie durchgehend rot.
+              wenn Bewegung erlaubt ist. Im Pulsmodus leuchten die Ränder der vier HoloCards
+              synchron im Fünf-Sekunden-Takt. Bei reduzierter Bewegung leuchten sie durchgehend rot.
             </p>
           </div>
           <div class="cf-inset p-3">

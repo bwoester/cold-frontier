@@ -5,11 +5,12 @@ import ColonyOverview from './ColonyOverview.vue'
 import ProtectedLayout from './ProtectedLayout.vue'
 import ExampleIndicators from './ExampleIndicators.vue'
 import { colonies } from './gameNavigationData'
-import { normalSupply } from './colonyResources'
+import { resources } from './colonyResources'
 
 // Sample data only. Include a balanced rate and a deficit under both lights.
 const dense = {
-  ...normalSupply,
+  ...resources,
+  water: { ...resources.water, production: 40 },
   steel: { name: 'Stahl', stock: 2160, production: 36, capacity: 4000, icon: Anvil },
   copper: { name: 'Kupfer', stock: 640, production: 28, capacity: 2000, icon: Cable },
   titanium: { name: 'Titan', stock: 320, production: 12, capacity: 1500, icon: Box },
@@ -23,7 +24,7 @@ const dense = {
 const meta = {
   title: 'Kolonie/Frosthafen',
   component: ColonyOverview,
-  args: { colony: colonies[0], waterShortage: true, underAttack: false },
+  args: { colony: colonies[0], underAttack: false },
   argTypes: { colony: { table: { disable: true } }, stocks: { table: { disable: true } } },
   render: (args, { parameters }) => ({
     components: { ColonyOverview, ProtectedLayout, ExampleIndicators },
@@ -43,10 +44,7 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-export const Normalbetrieb: Story = { args: { waterShortage: false } }
-// Exercise the actual /game entry point for the default shortage scenario.
-export const Wasserknappheit: Story = {
-  name: 'Eisblau · Wasserknappheit',
+export const Normalbetrieb: Story = {
   render: () => ({ components: { GameDashboard }, template: '<GameDashboard />' }),
 }
 export const Angriffsalarm: Story = {
@@ -59,16 +57,14 @@ export const AngriffsalarmPuls: Story = {
 }
 export const Lager: Story = {
   name: '12 Vorräte · Eisblau',
-  args: { waterShortage: false },
   parameters: { dense: true },
 }
 export const LagerPuls: Story = {
   name: '12 Vorräte · Angriff mit Puls',
-  args: { waterShortage: false, underAttack: true, pulse: true },
+  args: { underAttack: true, pulse: true },
   parameters: { dense: true },
 }
 export const Kennzahlen: Story = {
   name: '12 Vorräte · Beispielkennzahlen',
-  args: { waterShortage: false },
   parameters: { dense: true, indicators: true },
 }

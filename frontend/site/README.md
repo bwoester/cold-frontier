@@ -276,7 +276,7 @@ old hub and deep links can return 404. Main and other previews keep their files.
 
 After a merge, check the main run and the publisher. On an open PR, follow
 the preview check, reload a documentation article and the Frosthafen
-water shortage story on a phone, then compare both with main. Verify that
+**Normalbetrieb** story on a phone, then compare both with main. Verify that
 a new commit refreshes the same URL.
 
 Check the last successful **deploy** job and its **bundle** commit to identify

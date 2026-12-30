@@ -19,10 +19,6 @@
     text-shadow: 0 0 6px var(--cf-control-light, transparent);
   }
 
-  .game-warning {
-    @apply rounded-lg border border-warning/50 bg-warning/5 px-inset py-panel text-sm text-warning;
-  }
-
   .game-table {
     @apply w-full text-left text-sm whitespace-nowrap tabular-nums;
   }

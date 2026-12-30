@@ -46,14 +46,14 @@ export async function expectSynchronousPulse(group, seconds = 5) {
 }
 
 // Read real descendants, including both sides of each progress bar and the divider.
-export async function checkProjection(story, count) {
+export async function checkProjection(story, count, attack) {
   const cards = story.locator('.holo-card')
   await expect(cards).toHaveCount(4)
   await expect(cards.locator('.holo-card')).toHaveCount(0)
   await expect(cards.first().getByText('Frosthafen · Lager')).toBeVisible()
-  const stocks = cards.first().locator('dl[aria-label="Ressourcen"]')
-  const rows = stocks.locator(':scope > div')
-  await expect(rows).toHaveCount(count)
+  // The stocks lead straight into the panorama, with no separate notice or disclosure.
+  await expect(story.locator('.holo-card:first-child + .holo-card.flush')).toHaveCount(1)
+  await expect(story.locator('main details, main [role="alert"]')).toHaveCount(0)
   await expect(cards.locator('.card-title')).toHaveText(['« Bauaufträge »', '« Flotten »'])
   const panorama = cards.nth(1)
   await expect(panorama).toHaveCSS('padding', '0px')
@@ -91,6 +91,21 @@ export async function checkProjection(story, count) {
   expect(frames).toEqual(Array(4).fill(frames[0]))
   expect(frames[0].slice(-2)).toEqual(['none', '1'])
 
+  const light = await story
+    .locator('html')
+    .evaluate(
+      (el, token) => getComputedStyle(el).getPropertyValue(token),
+      attack ? '--cf-attack' : '--cf-ice',
+    )
+  expect(frames[0][0]).toBe(light)
+  return { ...(await checkStocks(cards.first(), count)), overlay, frames }
+}
+
+// Inspect the same readings with and without a surrounding HoloCard.
+export async function checkStocks(scope, count) {
+  const stocks = scope.locator('dl[aria-label="Ressourcen"]')
+  const rows = stocks.locator(':scope > div')
+  await expect(rows).toHaveCount(count)
   const readings = await rows.evaluateAll((groups) =>
     groups.map((group) => {
       const css = getComputedStyle(group)
@@ -137,7 +152,7 @@ export async function checkProjection(story, count) {
     if (row.rate.startsWith('+')) expect(row.rateColour).toBe(row.light.label)
     if (row.rate === '0/h') expect(row.rateColour).toBe(row.light.capacity)
   }
-  return { readings, divider, overlay, frames }
+  return { readings, divider }
 }
 
 export function expectRelit(cool, warm) {
@@ -279,11 +294,9 @@ export async function checkDisplays(page, story, mobile, capture) {
     await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
     await expect(cards).toHaveCount(4)
     if (mobile) await page.setViewportSize({ width: 320, height: 844 })
-    const projection = await checkProjection(story, 12)
+    const projection = await checkProjection(story, 12, scenario === 'lager-puls')
     const rates = projection.readings.map((row) => row.rate)
     expect(rates).toEqual(expect.arrayContaining(['+40/h', '+120/h', '0/h', '-12/h']))
-    await expect(story.locator('.game-warning')).toHaveCount(0)
-    await expect(story.locator('.game-attack')).toHaveCount(scenario === 'lager-puls' ? 1 : 0)
     await expect(cards.first().locator('progress')).toHaveCount(12)
     for (const title of ['Kolonie', 'Spielerkonto']) {
       await expect(cards.first().locator('dl[aria-label="' + title + '"]')).toHaveCount(
