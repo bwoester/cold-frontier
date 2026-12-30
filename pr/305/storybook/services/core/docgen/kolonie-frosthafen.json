@@ -21,20 +21,19 @@
             "declarations": []
           },
           {
-            "name": "waterShortage",
+            "name": "stocks",
             "global": false,
-            "default": "true",
+            "default": "resources",
             "description": "",
             "tags": [],
             "required": false,
-            "type": "boolean | undefined",
+            "type": "Stocks | undefined",
             "schema": {
               "kind": "enum",
-              "type": "boolean | undefined",
+              "type": "Stocks | undefined",
               "schema": [
                 "undefined",
-                "false",
-                "true"
+                "Stocks"
               ]
             },
             "declarations": []
@@ -71,23 +70,6 @@
                 "undefined",
                 "false",
                 "true"
-              ]
-            },
-            "declarations": []
-          },
-          {
-            "name": "stocks",
-            "global": false,
-            "description": "",
-            "tags": [],
-            "required": false,
-            "type": "Stocks | undefined",
-            "schema": {
-              "kind": "enum",
-              "type": "Stocks | undefined",
-              "schema": [
-                "undefined",
-                "Stocks"
               ]
             },
             "declarations": []
@@ -365,19 +347,20 @@
             "category": "props"
           }
         },
-        "waterShortage": {
-          "name": "waterShortage",
+        "stocks": {
+          "name": "stocks",
           "description": "",
           "type": {
-            "name": "boolean",
+            "name": "other",
+            "value": "Stocks | undefined",
             "required": false
           },
           "table": {
             "type": {
-              "summary": "boolean"
+              "summary": "Stocks"
             },
             "defaultValue": {
-              "summary": "true"
+              "summary": "resources"
             },
             "category": "props"
           }
@@ -410,21 +393,6 @@
             "category": "props"
           }
         },
-        "stocks": {
-          "name": "stocks",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "Stocks | undefined",
-            "required": false
-          },
-          "table": {
-            "type": {
-              "summary": "Stocks"
-            },
-            "category": "props"
-          }
-        },
         "indicators": {
           "name": "indicators",
           "description": "",
@@ -440,7 +408,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type ColonyOverviewProps = {\n  colony: string;\n  /** @default true */\n  waterShortage?: boolean;\n  underAttack?: boolean;\n  pulse?: boolean;\n  stocks?: Stocks;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyOverviewSlots = {\n  indicators: {};\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type ColonyOverviewProps = {\n  colony: string;\n  /** @default resources */\n  stocks?: Stocks;\n  underAttack?: boolean;\n  pulse?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyOverviewSlots = {\n  indicators: {};\n}\n```",
       "renderer": "vue3"
     }
   }
