@@ -154,7 +154,7 @@ and the taper after 72 idle hours are traced in [Baufreiminuten](../mechanics/co
 
 - **With Der Lehrling von Ikea (Q5179 Z66–92).** Open uses for existing local time with [Stroand](../genetics/baugruppe-stroand.md), [Loook](../genetics/baugruppe-loook.md), [Resorasch](../genetics/baugruppe-resorasch.md), [Guck](../genetics/baugruppe-guck.md), [Loager](../genetics/baugruppe-loager.md), [Bedfor](../genetics/baugruppe-bedfor.md), [Skon](../genetics/baugruppe-skon.md) and [Bumms](../genetics/baugruppe-bumms.md). [Einführung von Montageanleitungen](../genetics/anleitungen.md) affects the idle clock.[^Q5179]
 - **With Meister des Ikea (Q5179 Z93–104).** [IKEA Club Card](../genetics/ikea-club-card.md) → [IKEA Master Club Card](../genetics/ikea-master-club-card.md) → [IKEA Platin Goldkettchen Club Card](../genetics/ikea-platin-goldkettchen-club-card.md). The endpoints imply increases of 5, 5 and 10 percentage points. Both the cards and the taper upgrade warn of losing accrual on idle planets on activation.[^Q5179]
-- **Construction.** [Ich will noch mehr Zeit](../genetics/mehr.md) and [Und noch viel mehr Zeit](../genetics/noch-mehr.md) follow the first queue increase. See [the disputed waiver prerequisite](construction-modifiers.md). [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes an [orbital solar](../buildings/kraftwerk-solar-orbital.md) limit instead.[^Q1045][^Q2289][^Q5179]
+- **Construction.** [Ich will noch mehr Zeit](../genetics/mehr.md) is the second queue increase.[^Q1045][^Q2289] Revision 12916 also lists [Und noch viel mehr Zeit](../genetics/noch-mehr.md) as a third.[^Q5179] See [the disputed waiver prerequisite](construction-modifiers.md). [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes an [orbital solar](../buildings/kraftwerk-solar-orbital.md) limit instead.[^Q1045][^Q2289][^Q5179]
 - **Other choices.** Compare the [change interval](../mechanics/genetics.md#what-survives-a-change) under [Änderfix](../genetics/aenderfix.md) with the [centre discount](../mechanics/artifacts.md) and additional level under [Artefakte sind mein Leben](../genetics/artefakte.md).[^Q3343][^Q5179]
 
 ## Chains crossing into Genetik V2
@@ -295,7 +295,7 @@ Check the retired [Duck and Cover](../genetics/duck.md) option separately from c
 [^Q1490]: [Q1490](../sources.csv) Z18-22, Z84-85
 [^Q1602]: [Q1602](../sources.csv) Z45-47, Z84-85
 [^Q2611]: [Q2611](../sources.csv) Z25-32, Z57-62, Z155-157
-[^Q2289]: [Q2289](../sources.csv) Z49-59, Z95-104
+[^Q2289]: [Q2289](../sources.csv) Z49-61, Z95-104
 [^Q3343]: [Q3343](../sources.csv) Z133-134
 [^Q2544]: [Q2544](../sources.csv) Z11
 [^Q3256]: [Q3256](../sources.csv) Z11

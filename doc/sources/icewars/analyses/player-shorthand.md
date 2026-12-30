@@ -267,6 +267,7 @@ defending a planet. Those claims require different evidence.[^Q2686]
 - [Diplomatie, Nichtangriffspakt and Verteidigungsbündnis](../mechanics/diplomacy.md)
 - [Reading the Liste von Förderungsgebäuden](production-buildings.md)
 - [Registration, logins and switching accounts](../mechanics/account-access.md)
+- [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 - [What can Hauptseite tell us about play?](../history/wiki-navigation.md)
 
 <!-- /icewars:links -->

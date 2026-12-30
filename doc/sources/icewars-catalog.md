@@ -58,6 +58,8 @@ The [historical knowledge base](icewars/README.md) tracks HTML evidence separate
 
 The [resource investigation](https://github.com/bwoester/cold-frontier/issues/202) connects IW-18 to [storage and offline updates](icewars/mechanics/storage.md), [ice depletion](icewars/mechanics/ice-extraction.md), [remote mining](icewars/mechanics/robot-mining.md), [production buildings](icewars/analyses/production-buildings.md) and [conversion](icewars/mechanics/conversion.md). The [iron and steel scenario](icewars/scenarios/iron-and-steel.md) links the individual accounts to the tables.
 
+The [power investigation](https://github.com/bwoester/cold-frontier/issues/309) connects [plant requirements](icewars/mechanics/power-generation.md) to [a second fuel payment and a common industrial load](icewars/scenarios/cold-start.md#when-could-the-plant-run-a-second-time). Its separate construction display gives individual quotes with uncertain queue conditions. The wiki rows give operating rates.
+
 The [steel and VV4A investigation](https://github.com/bwoester/cold-frontier/issues/307) follows the [rolling mill prerequisites](icewars/analyses/production-buildings.md#which-building-does-a-prerequisite-name), [conversion controls](icewars/mechanics/conversion.md) and [both intermediate stocks](icewars/scenarios/iron-and-steel.md#how-much-iron-reaches-the-rolling-mill).
 
 The [iron and chemicals investigation](https://github.com/bwoester/cold-frontier/issues/296) compares [equal output across tiers](icewars/analyses/production-buildings.md#which-producers-could-replace-each-other), [half output under power shortage](icewars/mechanics/shortages.md#which-output-was-halved) and [starting a chemical power loop](icewars/scenarios/cold-start.md#could-the-factories-power-a-mine-too).
@@ -156,6 +158,8 @@ The originals declare ISO-8859-1 encoding. The connector sometimes appended a mi
 ### Community Tech Trees (IW-04 to IW-15)
 
 Keep the two series distinct. “Grundlagen Terraformen” (terraforming basics) appears in IW-05 (evo1.png) with 30,000 research points and in IW-13 (IceWars-Techtree-Evo3.png) with 500,000. The discrepancies are documented and the exact versions remain open.
+
+IW-04 shows solar, combustion and nuclear plants under their respective technologies. IW-05 and IW-11 associate *Mikrowellen* with orbital solar. IW-12 shows fuel cells under *alternative Energiekonzepte* and IW-14 shows fusion power under *Fusionstechnologie*. IW-05 also shows a separate 10% energy production bonus. Its scope and compatibility with the [wiki rates](icewars/mechanics/power-generation.md) remain open.
 
 IW-11 labels the large iron mine under *Robotik* as *gr.Eisenmine*. See the [crusher comparison](icewars/analyses/production-buildings.md#which-building-does-a-prerequisite-name) for the ice labels in IW-06 and IW-12. The IW-13 legend distinguishes research points, resource, research, and building prerequisites, as well as evolution and cross-Evo unlocks. The [research mapping](icewars-ship-research.md) records unit nodes from B1–B5, selected findings from the older A1 and A2, and the resolution and version limits of the other diagrams. The rest of the Tech Tree mechanics have yet to be fully reviewed.
 

@@ -14,7 +14,8 @@ sources:
 ---
 # Ich will noch mehr Zeit
 
-Six points buy another queue place after [Ich will mehr Zeit](ich-will-mehr-zeit.md). Check the waiver condition separately.[^Q1045][^Q2289][^Q5179]
+Six points buy another queue place. The early list gives both prices.[^Q1045]
+Revision 8768 explicitly requires [Ich will mehr Zeit](ich-will-mehr-zeit.md). The later list keeps that order. Check the waiver condition separately.[^Q2289][^Q5179]
 
 **Context** · [Permanent Genetik choices and one-time grants](../analyses/genetic-unlocks.md)
 
@@ -30,6 +31,6 @@ Six points buy another queue place after [Ich will mehr Zeit](ich-will-mehr-zeit
 
 <!-- /icewars:links -->
 
-[^Q1045]: [Q1045](../sources.csv) Z8-13, Z27-34, Z43-54
-[^Q2289]: [Q2289](../sources.csv) Z49-59, Z95-104
-[^Q5179]: [Q5179](../sources.csv) Z3, Z17-24, Z25-35, Z36-46, Z47-57, Z62-89, Z90-104, Z105-113, Z114-130, Z150-155, Z156-173, Z174-181, Z182-194, Z284-299
+[^Q1045]: [Q1045](../sources.csv) Z49-52
+[^Q2289]: [Q2289](../sources.csv) Z55-59
+[^Q5179]: [Q5179](../sources.csv) Z105-111

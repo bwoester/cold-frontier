@@ -4,19 +4,19 @@ title: Fernwärmekraftwerk
 sources:
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3873
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3954
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2530
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
   - id: Q3882
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Fernwärmekraftwerk
 

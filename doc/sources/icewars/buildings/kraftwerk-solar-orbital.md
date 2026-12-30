@@ -4,10 +4,10 @@ title: Kraftwerk (Solar) (orbital)
 sources:
   - id: Q4020
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q5179
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
@@ -16,13 +16,13 @@ sources:
     x-cf-aspects: [mechanics]
   - id: Q3882
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4026
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Kraftwerk (Solar) (orbital)
 
@@ -54,5 +54,5 @@ The label changes from *Microwellen* (9425) to *Microwelle* (11338) and *Mikrowe
 [^Q5179]: [Q5179](../sources.csv) Z125-126, Z132-139
 [^Q1045]: [Q1045](../sources.csv) Z53-54
 [^Q3882]: [Q3882](../sources.csv) Z2, Z17, Z34-35
-[^Q4026]: [Q4026](../sources.csv) Z2-6, Z12-17, Z25-37, L89
+[^Q4026]: [Q4026](../sources.csv) Z2, Z17, Z34-35
 [^Q2508]: [Q2508](../sources.csv) Z2, Z14, Z27-28

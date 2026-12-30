@@ -93,6 +93,7 @@ tiers. The linked comparison covers operation alone.
 **Referenced by**
 
 - [Small or large steelworks?](../analyses/steel-at-scale.md)
+- [Starting a colony without power or fuel](cold-start.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 
 <!-- /icewars:links -->

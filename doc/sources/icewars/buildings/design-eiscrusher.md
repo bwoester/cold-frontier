@@ -57,6 +57,7 @@ At 30% density without bonuses the listed output changes from 20 to 21 Eis/h acr
 - [Eisabbau and changing Eisdichte](../mechanics/ice-extraction.md)
 - [KISS-01](../ships/kiss-01.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Starting a colony without power or fuel](../scenarios/cold-start.md)
 
 <!-- /icewars:links -->
 

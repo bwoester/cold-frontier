@@ -35,7 +35,7 @@ Revision 9425 prints *Microwellen*, 11338 *Microwelle* and 11618 *Mikrowelle*. T
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z17
-[^Q3882]: [Q3882](../sources.csv) Z17
-[^Q4026]: [Q4026](../sources.csv) Z2-6, Z12-17, Z25-37, L89
-[^Q2508]: [Q2508](../sources.csv) Z14
+[^Q4113]: [Q4113](../sources.csv) Z2, Z17, Z34-35
+[^Q3882]: [Q3882](../sources.csv) Z2, Z17, Z34-35
+[^Q4026]: [Q4026](../sources.csv) Z2, Z17, Z34-35
+[^Q2508]: [Q2508](../sources.csv) Z2, Z14, Z27-28

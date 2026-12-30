@@ -4,19 +4,19 @@ title: Kraftwerk (Atom)
 sources:
   - id: Q3974
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2790
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Kraftwerk (Atom)
 
@@ -24,6 +24,8 @@ sources:
 
 Requires [Atomkraft](../research/atomkraft.md). At the listed rate, 20 [Chemie](../resources/chemische-elemente.md)/h and
 5 [Wasser](../resources/wasser.md)/h supply 400 [Energie](../resources/energie.md)/h.[^Q3974][^Q4113]
+
+The satisfaction table allows any number of these plants (*beliebig*).[^Q2790]
 
 The production list places −0.2 [Zufriedenheit](../resources/zufriedenheit.md) under hourly costs.
 The satisfaction table places it under effects. The [timing](../mechanics/strikes.md#does-a-plant-change-the-level-or-the-hourly-trend)

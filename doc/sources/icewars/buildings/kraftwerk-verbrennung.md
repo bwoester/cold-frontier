@@ -4,19 +4,19 @@ title: Kraftwerk (Verbrennung)
 sources:
   - id: Q3999
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q2790
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Kraftwerk (Verbrennung)
 
@@ -25,6 +25,8 @@ sources:
 Requires [Verbrennungstechnik](../research/verbrennungstechnik.md). At the listed rate, 60 [Chemie](../resources/chemische-elemente.md)/h
 supply 200 [Energie](../resources/energie.md)/h. The building article also names a
 [Zufriedenheit](../resources/zufriedenheit.md) cost without giving its timing.[^Q3999][^Q4113]
+
+The satisfaction table gives no numerical limit on the number of these plants (*beliebig*).[^Q2790]
 
 **Satisfaction.** The production list puts −0.1 in the hourly cost
 column. The satisfaction table puts it alongside energy under effects

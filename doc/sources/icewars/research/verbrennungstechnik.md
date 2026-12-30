@@ -22,4 +22,4 @@ The generation table pairs this with [Kraftwerk (Verbrennung)](../buildings/kraf
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z18, Z34-35

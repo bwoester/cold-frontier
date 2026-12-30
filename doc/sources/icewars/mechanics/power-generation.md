@@ -53,12 +53,53 @@ sources:
   - id: Q5252
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q4196
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4393
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5305
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3572
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5306
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q5291
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q4318
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q2508
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Stromerzeugung and the limits of each Kraftwerk
 
 Read the [production tables](../analyses/production-buildings.md) alongside the
 individual accounts. A plant can depend on the very factories it powers.
 [Test the starting conditions](../scenarios/cold-start.md).
+
+## What could supply the first energy?
+
+The automatic [Koloniezentrale](../buildings/koloniezentrale.md) contributes some power.
+The founding account gives storage limits and distinguishes ship equipment,
+but gives no rate for the centre. Unpacking an imperial energy crate adds
+1,000 energy once. Either source could change the first payment.[^Q5305][^Q3572]
+
+Separate [placing an order](construction-orders.md) from running a plant.
+The queue account charges materials on selection, even for the waiting
+order, and describes a possible 10% surcharge on cost and time.
+Production and operating costs begin on completion. A menu quote alone
+cannot establish a base price, a permanent staff assignment or an
+extra ignition charge.[^Q5306][^Q5291]
 
 ## Which inputs can change another production line?
 
@@ -77,7 +118,19 @@ the generation rows (Z15–23), grouped by technology.[^Q4113]
 - Compare the joint outputs of [Kraftwerk (Brennstoffzellen)](../buildings/kraftwerk-brennstoffzellen.md) with [Kraftwerk (Fusionsreaktor)](../buildings/kraftwerk-fusionsreaktor.md).[^Q4006][^Q4113]
 - [Fernwärmekraftwerk](../buildings/fernwaermekraftwerk.md) and [Kraftwerk (Fernwärmekomplex)](../buildings/kraftwerk-fernwaermekomplex.md) depend on the water supply. The complex adds chemicals.[^Q4113]
 
+Read *spl*, *skw* and *oskw* as panels, ground solar and orbital solar.
+The same list uses *vkw*, *akw* and *bkw* for combustion, nuclear and
+fuel cells. The demolition example uses *Verbrennungskraftwerk*.
+Check the [date of *fkw*](../analyses/player-shorthand.md#which-fuel-did-fkw-need)
+before inferring a fuel.[^Q4196][^Q4393]
+
 ## Which plant can run here?
+
+Revision 9425 points the building names to edit forms. In 11338 the
+rows link to articles. The research link goes to *Forschung* and the
+feature link to *Besonderheiten*. Read the specific requirement from
+the text beside the link. A construction prerequisite alone cannot
+establish an ongoing research cost or a shutdown condition.[^Q2508][^Q3882]
 
 Separate the price warning after panel ten from the orbital plant limit. [Sonnenschein ohh du mein Sonnenschein](../genetics/sonnen.md) changes the latter, with no stated change to output per plant. The option appears in October 2005 and in revision 12916 in the [final round window](research-penalty.md#how-strong-is-the-dating).[^Q2786][^Q3477][^Q5252][^Q4113][^Q1045][^Q5179]
 
@@ -88,7 +141,9 @@ in *Genetik* and *Staatsform* could change fuel supply. No direct
 generator multiplier, throttle, staffing rule or own power draw
 appears in these rows.[^Q2941][^Q2790][^Q5179][^Q4126][^Q4113]
 
-The [Instabiler Kern](../features/instabiler-kern.md) requirement distinguishes the complex from ordinary district heating. Its research penalty matters even when power is abundant.
+The [Instabiler Kern](../features/instabiler-kern.md) requirement distinguishes the complex from ordinary district heating. The feature halves research on that planet. This is a site effect.
+There is no stated reduction in electricity per plant or evidence that a
+second complex would halve research again.[^Q4318]
 
 <!-- icewars:links -->
 
@@ -143,3 +198,12 @@ The [Instabiler Kern](../features/instabiler-kern.md) requirement distinguishes 
 [^Q5179]: [Q5179](../sources.csv) Z125-126, Z132-139
 [^Q4126]: [Q4126](../sources.csv) Z9-14
 [^Q5252]: [Q5252](../sources.csv) Z35-37, Z84-88, Z103-105
+[^Q4196]: [Q4196](../sources.csv) Z15, Z26, Z40-41, Z45, Z98, Z109, Z111, Z126
+[^Q4393]: [Q4393](../sources.csv) Z8-14
+[^Q5305]: [Q5305](../sources.csv) Z27-32
+[^Q3572]: [Q3572](../sources.csv) Z2-8
+[^Q5306]: [Q5306](../sources.csv) Z12-17, Z39-44
+[^Q5291]: [Q5291](../sources.csv) Z16
+[^Q4318]: [Q4318](../sources.csv) Z2-9
+[^Q2508]: [Q2508](../sources.csv) Z2, Z12-18, Z27-28
+[^Q3882]: [Q3882](../sources.csv) Z2, Z15-23, Z34-35

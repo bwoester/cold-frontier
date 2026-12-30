@@ -29,5 +29,5 @@ The [Großes VV4A-Walzwerk](../buildings/grosses-vv4a-walzwerk.md) row also requ
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z21, Z30, Z34-35
 [^Q3882]: [Q3882](../sources.csv) Z2-4, Z25-37, L150-171
