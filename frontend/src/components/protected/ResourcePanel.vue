@@ -29,11 +29,11 @@ defineProps<{
     <div
       v-for="(resource, key) in resources"
       :key="key"
-      class="grid items-center"
+      class="@container grid items-center"
       :class="
         continuous
           ? 'relative grid-cols-[1fr_auto] gap-x-1 gap-y-0.5 sm:grid-cols-[auto_1fr_auto] sm:gap-x-tight sm:gap-y-1'
-          : 'cf-inset @container gap-x-tight gap-y-1 p-tight sm:grid-cols-[auto_1fr] sm:p-panel'
+          : 'cf-inset gap-x-tight gap-y-1 p-tight sm:grid-cols-[auto_1fr] sm:p-panel'
       "
     >
       <dt class="cf-label sm:col-start-2">{{ resource.name }}</dt>
@@ -81,6 +81,15 @@ defineProps<{
 </template>
 
 <style scoped>
+/* Leave room for the rate with wider system fonts in narrow columns. */
+@container (width < 9rem) {
+  .continuous dt {
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Place separators in the column gaps so every reading has the same width. */
 .continuous > :nth-child(even)::before,
 .continuous > :nth-child(4n + 3)::before {

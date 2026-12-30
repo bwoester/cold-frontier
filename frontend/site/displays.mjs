@@ -333,20 +333,27 @@ async function checkResourceComparison(page, story, mobile, capture) {
   const statuses = await rates()
   expect(statuses).toHaveLength(12)
   const continuousHeight = await stocks.evaluate((el) => el.offsetHeight)
-  expect(
-    await rows.evaluateAll((groups) =>
-      groups.every((group) => {
-        const css = getComputedStyle(group)
-        return (
+  const readings = await rows.evaluateAll((groups) =>
+    groups.map((group) => {
+      const css = getComputedStyle(group)
+      const label = group.querySelector('dt')
+      return {
+        name: label.textContent,
+        unframed:
           css.backgroundColor === 'rgba(0, 0, 0, 0)' &&
           css.backgroundImage === 'none' &&
           css.borderWidth === '0px' &&
-          css.borderRadius === '0px' &&
-          group.scrollWidth <= group.clientWidth
-        )
-      }),
-    ),
-  ).toBe(true)
+          css.borderRadius === '0px',
+        overflow: group.scrollWidth - group.clientWidth,
+        lines: Math.round(label.offsetHeight / parseFloat(getComputedStyle(label).lineHeight)),
+      }
+    }),
+  )
+  for (const { name, unframed, overflow, lines } of readings) {
+    expect(unframed, name).toBe(true)
+    expect(overflow, name).toBe(0)
+    expect(lines, name).toBe(1)
+  }
   await menu('Fläche').selectOption('insets')
   await expect(stocks.locator('.cf-inset')).toHaveCount(12)
   expect(await read()).toEqual(dense)
