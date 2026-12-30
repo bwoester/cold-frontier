@@ -11,6 +11,24 @@
         "type": 1,
         "props": [
           {
+            "name": "flush",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "title",
             "global": false,
             "default": "''",
@@ -305,6 +323,20 @@
         "sourceFiles": "src/components/protected/holoCard/HoloCard.vue"
       },
       "argTypes": {
+        "flush": {
+          "name": "flush",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "props"
+          }
+        },
         "title": {
           "name": "title",
           "description": "",
@@ -354,7 +386,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type HoloCardProps = {\n  /** @default '' */\n  title?: string;\n  /** @default 'all' */\n  accent?: string;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type HoloCardSlots = {\n  default: {};\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type HoloCardProps = {\n  flush?: boolean;\n  /** @default '' */\n  title?: string;\n  /** @default 'all' */\n  accent?: string;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type HoloCardSlots = {\n  default: {};\n}\n```",
       "renderer": "vue3"
     }
   }

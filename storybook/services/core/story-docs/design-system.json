@@ -21,6 +21,11 @@
             },
             " />\n</template>"
           ]
+        },
+        "design-system--holo-card-playground": {
+          "id": "design-system--holo-card-playground",
+          "name": "HoloCard Playground",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
         }
       }
     }

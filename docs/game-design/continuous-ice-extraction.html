@@ -9,7 +9,7 @@
 
 </head><body>
 <header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
-<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/continuous-ice-extraction.md" href="https://github.com/bwoester/cold-frontier/blob/a51c7cb200474f8c13a920a90105c5be8a7aa97c/doc/game-design/continuous-ice-extraction.md">Source ↗</a></nav></header>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/continuous-ice-extraction.md" href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/game-design/continuous-ice-extraction.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/continuous-ice-extraction.html" aria-current="page">Continuous Ice Extraction Between Events</a></div></details></nav></details>
@@ -366,7 +366,7 @@ R(t_n)=R(t_0)\exp\left(-\frac{1}{S}\sum_{i=0}^{n-1}P_i\Delta t_i\right).
 <p>Downstream facilities can have intermediate transitions even when P stays constant. Calculating extraction in one expression does not justify advancing the whole planetary economy to the next external event without checking for those transitions.</p>
 <h2 id="numerics-verification-and-reproduction">Numerics, Verification, and Reproduction</h2>
 <p>For small kτ, 1 − exp(−kτ) is numerically unstable. A future implementation can compute extraction stably as <code>A = -R0 * expm1(-k * duration)</code>. Preserve fractions internally and round for display only. Numeric representation, time quantization, and reproducibility remain architecture questions.</p>
-<p>Reproduce the charts and example values with <a href="https://github.com/bwoester/cold-frontier/blob/a51c7cb200474f8c13a920a90105c5be8a7aa97c/doc/game-design/tools/plot_ice_extraction.py" data-source="doc/game-design/tools/plot_ice_extraction.py">plot_ice_extraction.py</a>:</p>
+<p>Reproduce the charts and example values with <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/game-design/tools/plot_ice_extraction.py" data-source="doc/game-design/tools/plot_ice_extraction.py">plot_ice_extraction.py</a>:</p>
 <pre><code class="language-sh">python -m pip install matplotlib
 python doc/game-design/tools/plot_ice_extraction.py
 </code></pre>

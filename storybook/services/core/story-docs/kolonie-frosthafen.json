@@ -8,12 +8,11 @@
         "kolonie-frosthafen--normalbetrieb": {
           "id": "kolonie-frosthafen--normalbetrieb",
           "name": "Normalbetrieb",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
-        },
-        "kolonie-frosthafen--wasserknappheit": {
-          "id": "kolonie-frosthafen--wasserknappheit",
-          "name": "Eisblau · Wasserknappheit",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "snippet": "<script lang=\"ts\" setup>\nimport GameDashboard from '../../views/protected/GameDashboard.vue';\n</script>\n\n<template>\n  <GameDashboard />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport GameDashboard from '../../views/protected/GameDashboard.vue';\n</script>\n\n<template>\n  <GameDashboard />\n</template>"
+          ],
+          "warning": "Incomplete snippet: `colony: colonies[0]` could not be resolved statically."
         },
         "kolonie-frosthafen--angriffsalarm": {
           "id": "kolonie-frosthafen--angriffsalarm",
@@ -23,6 +22,21 @@
         "kolonie-frosthafen--angriffsalarm-puls": {
           "id": "kolonie-frosthafen--angriffsalarm-puls",
           "name": "Angriffsalarm · Pulsierendes Rot",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        },
+        "kolonie-frosthafen--lager": {
+          "id": "kolonie-frosthafen--lager",
+          "name": "12 Vorräte · Eisblau",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        },
+        "kolonie-frosthafen--lager-puls": {
+          "id": "kolonie-frosthafen--lager-puls",
+          "name": "12 Vorräte · Angriff mit Puls",
+          "warning": "No static snippet: the `setup` return value could not be read statically."
+        },
+        "kolonie-frosthafen--kennzahlen": {
+          "id": "kolonie-frosthafen--kennzahlen",
+          "name": "12 Vorräte · Beispielkennzahlen",
           "warning": "No static snippet: the `setup` return value could not be read statically."
         }
       }
