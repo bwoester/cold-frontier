@@ -274,9 +274,10 @@ old hub and deep links can return 404. Main and other previews keep their files.
 
 ### Rollout and recovery
 
-After merge check the first main run, then the publisher. On draft #293, open
-the check, reload a documentation article and the GameLayout story on a phone,
-then compare both with main. Verify refresh at the same URL on a new commit.
+After a merge, check the main run and the publisher. On an open PR, follow
+the preview check, reload a documentation article and the Frosthafen
+water shortage story on a phone, then compare both with main. Verify that
+a new commit refreshes the same URL.
 
 Check the last successful **deploy** job and its **bundle** commit to identify
 the published revisions. To retry a failed deployment or recover after inactivity,

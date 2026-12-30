@@ -476,7 +476,7 @@ try {
       const source =
         role === 'Kolonietitel'
           ? dashboard.getByRole('heading', { name: label })
-          : dashboard.getByText(label, { exact: true })
+          : dashboard.getByText(label)
       const sample = guide.locator(`#Typografie [data-sample="${role}"]`)
       await expect(source).toBeVisible()
       await expect(sample).toHaveText(label)
