@@ -57,7 +57,10 @@ try {
     await expect(card.locator('dl.cf-inset')).toContainText('Production per game hour')
     for (const width of [320, 1366]) {
       await plain.setViewportSize({ width, height: 900 })
-      expect(await card.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+      // The card's halo extends over its border. Check the content and the enclosing entry.
+      for (const box of [plain.locator('.entry').first(), card.locator('.sheet')]) {
+        expect(await box.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+      }
     }
   }
   await plain.close()
