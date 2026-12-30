@@ -38,6 +38,8 @@ const corners = computed(() =>
   position: relative;
   min-width: 0;
   padding: var(--cf-gap);
+  border-color: var(--cf-holo-edge, var(--cf-line));
+  box-shadow: var(--cf-holo-glow, var(--cf-glow));
   backdrop-filter: blur(12px);
 }
 
@@ -51,8 +53,7 @@ const corners = computed(() =>
   position: absolute;
   width: 1.75rem;
   height: 1.75rem;
-  border: 0 solid var(--cf-ice);
-  opacity: 0.45;
+  border: 0 solid var(--cf-holo-corner, color-mix(in srgb, var(--cf-ice) 45%, transparent));
   pointer-events: none;
 }
 

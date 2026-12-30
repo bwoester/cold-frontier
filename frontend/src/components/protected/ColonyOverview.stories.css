@@ -1,0 +1,29 @@
+/* Only the comparison dashboard with its banner present, even after navigation. */
+[data-frosthafen-light]:has(> .game-attack) {
+  --cf-holo-corner: var(--cf-attack);
+  --cf-holo-edge: color-mix(in srgb, var(--cf-attack) 35%, transparent);
+  --cf-holo-glow:
+    0 0 6px color-mix(in srgb, var(--cf-attack) 16%, transparent),
+    0 0 20px color-mix(in srgb, var(--cf-attack) 14%, transparent), var(--cf-glow);
+  --strong-glow:
+    0 0 6px color-mix(in srgb, var(--cf-attack) 50%, transparent),
+    0 0 20px color-mix(in srgb, var(--cf-attack) 42%, transparent), var(--cf-glow);
+
+  &[data-frosthafen-light='strong'] {
+    --cf-holo-edge: color-mix(in srgb, var(--cf-attack) 80%, transparent);
+    --cf-holo-glow: var(--strong-glow);
+  }
+
+  /* Both cards start together. Keep the subtle edge and interpolate only the light. */
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-frosthafen-light='pulse'] .holo-card {
+      animation: frosthafen-light 5s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes frosthafen-light {
+  50% {
+    box-shadow: var(--strong-glow);
+  }
+}

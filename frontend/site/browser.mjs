@@ -539,27 +539,90 @@ try {
     await sections.getByRole('link', { name: 'Interaktion' }).press('Enter')
     await expect(guide.getByRole('heading', { name: 'Interaktion', exact: true })).toBeInViewport()
 
-    for (const scenario of ['normalbetrieb', 'wasserknappheit', 'angriffsalarm']) {
+    const cards = story.locator('.holo-card')
+    const cardFrames = () =>
+      cards.evaluateAll((elements) =>
+        elements.map((el) => {
+          const { borderTopColor: edge, boxShadow: glow, animationName } = getComputedStyle(el)
+          const corner = getComputedStyle(el.querySelector('.corner-accent')).borderTopColor
+          return { corner, edge, glow, animationName }
+        }),
+      )
+    let blue, subtle, referenceColours
+    for (const scenario of [
+      'normalbetrieb',
+      'wasserknappheit',
+      'angriffsalarm',
+      'angriffsalarm-dezent',
+      'angriffsalarm-stark',
+      'angriffsalarm-puls',
+    ]) {
       await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
       await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
       const warning = story.getByText('Wasser reicht noch 6 Stunden')
       const attack = story.getByText('Angriff auf Frosthafen')
+      const hasAttack = scenario.startsWith('angriffsalarm')
       await expect(warning).toHaveCount(scenario === 'normalbetrieb' ? 0 : 1)
-      await expect(attack).toHaveCount(scenario === 'angriffsalarm' ? 1 : 0)
-      if (scenario !== 'angriffsalarm') continue
+      await expect(attack).toHaveCount(hasAttack ? 1 : 0)
+      await expect(cards).toHaveCount(2)
+      // Start with reduced motion. Both cards must be static and D must match B exactly.
+      const [frame, fleetFrame] = await cardFrames()
+      expect(fleetFrame).toEqual(frame)
+      expect(frame.animationName).toBe('none')
+      if (scenario === 'normalbetrieb') blue = frame
+      if (!hasAttack || scenario === 'angriffsalarm') expect(frame).toEqual(blue)
+      if (!hasAttack) continue
+      const colours = await story
+        .locator(
+          '.game-attack, .game-warning, .game-link, .game-action, .text-gain, .text-warning, .cf-quantity, .card-title, .holo-card',
+        )
+        .evaluateAll((elements) =>
+          elements.map((el) => {
+            const { color, backgroundColor, backgroundImage } = getComputedStyle(el)
+            return [color, backgroundColor, backgroundImage]
+          }),
+        )
+      if (scenario === 'angriffsalarm') referenceColours = colours
+      else {
+        expect(colours).toEqual(referenceColours)
+        expect(frame.corner).toBe(initial)
+        expect(frame.edge).not.toBe(blue.edge)
+        expect(frame.glow).not.toBe(blue.glow)
+      }
+      if (scenario === 'angriffsalarm-dezent') subtle = frame
+      if (scenario === 'angriffsalarm-stark') {
+        expect(frame.edge).not.toBe(subtle.edge)
+        expect(frame.glow).not.toBe(subtle.glow)
+      }
+      const pulse = scenario === 'angriffsalarm-puls'
+      if (pulse) expect(frame).toEqual(subtle)
       await expect(story.locator('.game-attack')).toHaveCSS('border-top-color', initial)
       await page.emulateMedia({ reducedMotion: 'no-preference' })
+      if (pulse) {
+        await expect(cards.first()).toHaveCSS('animation-duration', '5s')
+        const starts = await cards.evaluateAll((elements) =>
+          Promise.all(elements.map(async (el) => (await el.getAnimations()[0].ready).startTime)),
+        )
+        expect(starts[0]).toEqual(starts[1])
+      } else await expect(cards.first()).toHaveCSS('animation-name', 'none')
       await expect(story.locator('.game-attack')).toHaveCSS('animation-name', 'none')
       await expect(story.locator('.game-attack svg')).toBeVisible()
       await expect(warning).toBeVisible()
       await expect(attack).toBeVisible()
-      await capture('attack')
+      await capture(scenario === 'angriffsalarm' ? 'attack' : scenario)
       if (mobile) {
         await page.setViewportSize({ width: 320, height: 844 })
         expect(await root.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
       }
-      await story.locator('.game-warning summary').press('Enter')
+      const summary = story.locator('.game-warning summary')
+      await summary.press('Enter')
       await expect(story.getByText(/Fehlmenge 60/)).toBeVisible()
+      await summary.press('Enter')
+      await page.keyboard.press('Tab')
+      await expect(story.locator('.game-action')).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(story.getByRole('table', { name: 'Flottenbewegungen' })).toBeVisible()
+      expect(await cardFrames()).toEqual([blue])
       if (mobile) await page.setViewportSize({ width, height: 844 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }

@@ -84,6 +84,14 @@ preserve priority in grayscale. A static lit edge draws attention without
 repeated motion. This is sample presentation only. Detection, visibility,
 timers, updates, sound and dismissal remain outside the pilot.
 
+For the [lighting comparison](src/components/protected/ColonyOverview.stories.css),
+keep the same static banner, shortage and camera framing. **A** keeps the ice-blue
+cards. **B** gives both cards red corners, a faint edge and a soft glow. **C**
+strengthens the edge and glow. **D** keeps B's edge and varies only the glow
+between B and C in a shared five-second cycle. Reduced motion gives D the
+static B treatment. These alternatives are confined to Storybook. The shared
+alarm stays static and the cards keep their usual surfaces and content colours.
+
 **Deliberate distinctions**
 
 - Links, selection and gains share the Ice hue through independent roles.
