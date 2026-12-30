@@ -9,12 +9,14 @@
 
 </head><body>
 <header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
-<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/scenarios/cold-start.md" href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/scenarios/cold-start.md">Source ↗</a></nav></header>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/scenarios/cold-start.md" href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/scenarios/cold-start.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/scenarios/index.html">Scenarios</a></summary><div><a href="../../../sources/icewars/scenarios/cold-start.html" aria-current="page">Starting a colony without power or fuel</a></div></details></div></details></div></details></nav></details>
 <details open><summary>On this page</summary><a class="h2" href="#can-a-colony-start-from-nothing">Can a colony start from nothing?</a>
-<a class="h2" href="#could-the-factories-power-a-mine-too">Could the factories power a mine too?</a></details>
+<a class="h2" href="#could-the-factories-power-a-mine-too">Could the factories power a mine too?</a>
+<a class="h2" href="#when-could-the-plant-run-a-second-time">When could the plant run a second time?</a>
+<a class="h2" href="#how-much-power-reaches-the-mill">How much power reaches the mill?</a></details>
 </aside>
 <script>
 addEventListener('DOMContentLoaded', () => new PagefindUI({
@@ -41,27 +43,27 @@ three examples from the <a href="../analyses/production-buildings.html">producti
 listed baseline (100%, 30% for ice, no genetics or government bonus).
 Assume full staffing, sufficient space and no other consumers.
 The balances describe sustained operation once inputs are available.
-They give no ordering within the hour. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+They give no ordering within the hour. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <ul>
 <li><strong>Power → chemicals → power.</strong> Three small chemical factories draw 15 <a href="../resources/energie.html">Energie</a>
 and make 60 <a href="../resources/chemische-elemente.html">Chemie</a>. One <a href="../buildings/kraftwerk-verbrennung.html">combustion plant</a> uses all 60, yielding 200
 Energie. That leaves <strong>185 Energie</strong> before other uses. The
 <a href="../buildings/kraftwerk-verbrennung.html">satisfaction penalty</a> has uncertain timing.
 The <a href="#could-the-factories-power-a-mine-too">startup comparison</a> tests whether the
-first fuel payment could come from unpowered production. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></li>
+first fuel payment could come from unpowered production. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></li>
 <li><strong>Power → water → power.</strong> Five <a href="../buildings/wasserwerk.html">Wasserwerke</a> take 400 <a href="../resources/eis.html">Eis</a> and either
 200 or 400 Energie to make the 200 <a href="../resources/wasser.html">Wasser</a> used by one
 <a href="../buildings/fernwaermekraftwerk.html">Fernwärmekraftwerk</a>. Its 20,000 Energie leaves <strong>19,800 or 19,600</strong>
 before ice extraction and drinking. Keep both
 <a href="../mechanics/conversion.html#three-chains-and-two-water-bills">water bills</a>.
 The first two Eiscrusher rows also draw power. The third has a dash.
-Empty ice storage can introduce another dependency. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+Empty ice storage can introduce another dependency. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
 <li><strong>Two outputs.</strong> The second fuel cell layout also names both products.
 The listed 5 Wasser would exactly meet one <a href="../buildings/kraftwerk-atom.html">nuclear plant</a>'s hourly
 water bill while the cell also generates 950 Energie. Both plants
 still need chemicals. Fusion instead lists a chemical expense with
 power as the sole output. A full water store could matter even for
-energy if the cell must deliver both outputs together. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4022 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4007 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
+energy if the cell must deliver both outputs together. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4022 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4007 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></li>
 </ul>
 <p><strong>Include the ice bill.</strong> Five <a href="../buildings/glace.html">Glace units</a>
 supply 420 ice/h for 25 energy/h. With the five waterworks and
@@ -69,14 +71,14 @@ district heating plant above, that leaves <strong>20 ice/h, no spare water
 and 19,775 or 19,575 energy/h</strong> before other uses. The first balance
 substitutes the Wasserwerk article for the list expense. These are
 conditional balances across accounts. They assume the surplus fits
-and say nothing about which plant starts first. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+and say nothing about which plant starts first. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <p><strong>Vary the scan.</strong> If <a href="../mechanics/ice-extraction.html#what-is-the-rate-measured-against">yield scales with density</a>
 at fixed work, five Glace units just cover 400 ice/h at
 <code>30% × 400 / 420 ≈ 28.57%</code>. At 15% they supply 210 ice/h.
 At 5% they supply 70. Even with ample energy those flows support
 only 105 or 35 water/h at the same input ratio without stored or
 imported ice. Whether the plants can run at either reduced rate
-remains open. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+remains open. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4008 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <h2 id="could-the-factories-power-a-mine-too">Could the factories power a mine too?</h2>
 <p><strong>Running.</strong> Add one <a href="../buildings/kleine-eisenmine.html">small iron mine</a> to the three
 <a href="../buildings/kleine-chemiefabrik.html">small factories</a> and the combustion plant above.
@@ -85,10 +87,10 @@ has uncertain timing and is excluded from the hourly balance.
 The mine adds 20 iron/h. The energy surplus falls to <strong>184 per hour</strong>
 (200 − 15 − 1). The inverse check is 60 ÷ 20 = 3 factories per plant.
 This assumes simultaneous full operation, available inputs and room
-for the surplus. Filling a store could break that assumption. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></p>
+for the surplus. Filling a store could break that assumption. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></p>
 <p><strong>Starting.</strong> Try a hypothetical quarter-hour with inputs prepaid and
 products available only at the end. Include the mine whenever the
-factories run. Ignore construction, other loads and mood feedback. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+factories run. Ignore construction, other loads and mood feedback. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <ul>
 <li>With both stores empty, neither side can pay first under this
 convention. A positive running balance cannot establish a cold start.</li>
@@ -100,7 +102,7 @@ needs both opening inputs under this convention and nets 46 in
 <strong>one quarter-hour</strong>. Neither seed is a historical minimum.</li>
 <li>One operating <a href="../buildings/solarplatten.html">solar panel</a> supplies 5 energy in a quarter-hour.
 Its first payment can fund all four producers in the next interval,
-leaving one energy before the next solar credit. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3477 Z1</a></li>
+leaving one energy before the next solar credit. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3477 Z1</a></li>
 </ul>
 <p><strong>Alternative under the <a href="../mechanics/shortages.html#what-if-no-power-arrives">owner’s zero-supply hypothesis</a>.</strong> Keep both
 stores empty at the start. Allow the staffed producers to deliver
@@ -112,14 +114,14 @@ other withdrawals, the first 15 chemicals are available at minute 30.
 A plant able to start on fuel alone could then run from minute 30
 to 45 and credit 50 energy at minute 45. Under the same hypothesis
 the mine gives 10 iron/h while unpowered. Its output cannot fuel
-the plant. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+the plant. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <p><strong>Restart conditions.</strong> That credit could fund the next 4 energy
 for factories and mine if usable and unclaimed. The first plant
 interval uses the entire seed. A second needs another 15 chemicals.
 Neither simultaneous restart nor automatic recovery follows. Check
 start permissions, staff, available storage, competing loads and any
 deferred bill. The wiki leaves the work and
-energy charges during the hypothesized mode open. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></p>
+energy charges during the hypothesized mode open. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a> <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3999 Z1</a></p>
 <p><strong>Stress test.</strong> If the factories delivered half the listed yield
 at unchanged work, their combined 30 chemicals/h would leave a
 30/h fuel gap. With 15 chemicals saved and continuous settlement
@@ -127,7 +129,7 @@ that buffer lasts half an hour at full plant load. After that, a
 proportional plant could supply 100 energy/h. A plant requiring a
 funded batch might wait instead. Compare the first debit and credit
 with and without the mine. The <a href="../mechanics/shortages.html#which-output-was-halved">shortage account</a>
-does not tell us whether either side works without its input. <a href="https://github.com/bwoester/cold-frontier/blob/8064f44b9fe9dc4193dd0a9ad5fb36400b950be9/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+does not tell us whether either side works without its input. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
 <p><strong>Open test.</strong> Compare an empty colony with one receiving a small
 delivery, then steady imports. An operating solar plant could supply
 the first energy. A <a href="../mechanics/conversion.html#water-without-ice">special water source</a>
@@ -135,6 +137,47 @@ could supply the first water. Check whether each plant starts, what
 remains after household demand and which output stops when only one
 store fills. No minimum input, payment order, automatic start or rule
 for a blocked co-product follows from these balances.</p>
+<h2 id="when-could-the-plant-run-a-second-time">When could the plant run a second time?</h2>
+<p><strong>Continue the prepaid example.</strong> Suppose the producers wait from
+minute 30 to 45. At minute 45 the colony has 50 energy and no chemicals.
+Spend 4 energy on the producers alone. At minute 60 it has <strong>46 energy
+and 15 chemicals</strong>. Only now can the plant pay again. Run both sides
+from 60 to 75. After paying 4 energy and 15 chemicals and receiving
+50 energy and 15 chemicals, it has <strong>92 energy and 15 chemicals</strong>.
+The mine adds 5 iron in each powered interval. This path requires
+permission to resume work, available staff and space, no competing
+withdrawals and no outstanding energy charge. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-14, Z15-23, Z24-36, L89</a></p>
+<p><strong>Change just the delivery time.</strong> Start with no chemicals and bring
+in 15 per quarter-hour. End credits leave the first burn unfunded.
+Matching deliveries to use within the interval could fund it immediately.
+At half that inflow an opening 15 pays once and leaves only 7.5 for
+the second burn. The timing of payment matters even at zero net flow.</p>
+<h2 id="how-much-power-reaches-the-mill">How much power reaches the mill?</h2>
+<p><strong>One hour, one load.</strong> Use revision 11338 at the same baseline.
+The <a href="iron-and-steel.html#how-much-iron-reaches-the-rolling-mill">rolling chain</a>
+already includes four mines. Reserve <strong>64 energy</strong> for all seven buildings.
+Assume unlocked, built and staffed plants, opening stocks for all inputs
+and room for every output. Run whole buildings at the listed rates.
+Exclude construction, other consumers and any mood feedback. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z2-3, Z6, Z9, Z15-23, Z25-26, Z29, Z31, Z34-35</a></p>
+<ul>
+<li>Four panels leave 4 × 20 − 64 = <strong>16 energy</strong>. Three fall short by 4.</li>
+<li>One combustion plant with three small factories leaves
+200 − 15 − 64 = <strong>121 energy</strong> and no spare chemicals.</li>
+<li>For one nuclear plant use one small factory, one <a href="../buildings/design-eiscrusher.html">Design Eiscrusher</a>
+and one <a href="../buildings/tauchsieder-mkiv.html">Tauchsieder</a>. The crusher supplies 21 ice.
+The heater takes 20 ice and 20 energy for 10 water. With the full list
+expense the balance is 400 − 5 − 1 − 20 − 64 = <strong>310 energy</strong>,
+1 ice, 5 water and no spare chemicals. A sixth unit of household water
+would draw down a buffer. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z2-3, Z6, Z9, Z15-23, Z25-26, Z29, Z31, Z34-35</a></li>
+<li>One fuel cell with eight small factories leaves
+950 − 40 − 64 = <strong>846 energy</strong>, 10 chemicals and 5 water.
+With no room for water, discarding the excess would preserve the
+energy balance. Stopping joint production would remove the entire
+950 and could leave the factories without power. <a href="https://github.com/bwoester/cold-frontier/blob/89caac25ebe9f2ce4e3a448023c9f85172720eb3/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3882 Z2-3, Z6, Z9, Z15-23, Z25-26, Z29, Z31, Z34-35</a></li>
+</ul>
+<p>These surpluses can fill storage. Repeating the hour requires a use
+for the excess or a rule for what happens at the limit. The calculation
+gives no automatic adjustment to demand.</p>
 <p><a href="../mechanics/storage.html">Storage and timing</a></p>
 <p><a href="../index.html">IceWars</a> › <a href="index.html">Scenarios</a></p>
 <p><strong>Referenced by</strong></p>
