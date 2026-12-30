@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="../ice/ice.css"><script type="module" src="../ice/ice.js"></script>
 <script defer src="../pagefind/pagefind-ui.js"></script>
 
-</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #315 · 113e4ae01be5</div>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #315 · 28927de08c47</div>
 <header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
-<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/extraction-balancing-scenarios.md" href="https://github.com/bwoester/cold-frontier/blob/113e4ae01be5bd073fd5b14066140323e2c9709c/doc/game-design/extraction-balancing-scenarios.md">Source ↗</a></nav></header>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/extraction-balancing-scenarios.md" href="https://github.com/bwoester/cold-frontier/blob/28927de08c47cef77b7865725a80e39da8c7dd7b/doc/game-design/extraction-balancing-scenarios.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/extraction-balancing-scenarios.html" aria-current="page">Resource Extraction Over a Round: Scenarios and Extreme Cases</a></div></details></nav></details>
@@ -131,7 +131,7 @@ menu.addEventListener('toggle', () => {
 </table>
 <p>B has extracted more ice overall, even though its mines temporarily produce less per hour in this example. The timing and whether this happens at all depend on the plan and the illustrative settings.</p>
 <p>The example assumes continuous supply, a rated capacity of 100 ice/h per mine, a floor reserve of 4,500 ice and a minimum density of 1.875%. These settings, the schedules and the 365-day window are illustrative. Gross extraction includes unfinished fractions before stock credits, consumption or overflow. Construction, interruptions, upkeep and storage are outside the example.</p>
-<p>For the game’s calculation and verification, see <a href="../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005</a> and the <a href="https://github.com/bwoester/cold-frontier/blob/113e4ae01be5bd073fd5b14066140323e2c9709c/doc/game-design/scenarios/deposit-extraction.feature" data-source="doc/game-design/scenarios/deposit-extraction.feature">executable scenarios</a>.</p>
+<p>For the game’s calculation and verification, see <a href="../architecture/adr/0005-quadratic-deposit-density.html">ADR 0005</a> and the <a href="https://github.com/bwoester/cold-frontier/blob/28927de08c47cef77b7865725a80e39da8c7dd7b/doc/game-design/scenarios/deposit-extraction.feature" data-source="doc/game-design/scenarios/deposit-extraction.feature">executable scenarios</a>.</p>
 <h2 id="historical-proportional-model">Historical proportional model</h2>
 <p><strong>Balancing goal.</strong> Ice yield loss should become noticeable around the first third of the round and strategically relevant around the second third. These timings remain preliminary. For other mineable resources, tune the common quadratic law so the yield decline has little practical impact over the intended round length, including plausible fast expansion. For both goals, compare per-mine yield, supply against demand and the capacity needed to compensate. The timing targets and mine capacities remain open.</p>
 <p>The charts below use the <a href="continuous-ice-extraction.html">historical proportional model</a> to explore the effect of different expansion paths and deposit sizes. Apply these scenarios to the <a href="../architecture/adr/0005-quadratic-deposit-density.html">accepted quadratic model</a> when balancing production values. The charts model extraction only and make no prediction about actual player behavior.</p>
@@ -501,6 +501,6 @@ S=\frac{P_0T\,J(x_{\ast})}{-\ln d_{\ast}}.
 <pre><code class="language-sh">python -m pip install matplotlib
 python doc/game-design/tools/plot_extraction_scenarios.py
 </code></pre>
-<p>The <a href="https://github.com/bwoester/cold-frontier/blob/113e4ae01be5bd073fd5b14066140323e2c9709c/doc/game-design/tools/plot_extraction_scenarios.py" data-source="doc/game-design/tools/plot_extraction_scenarios.py">script</a> generates the four SVGs and local PNG previews. It checks that the integral, products of interval formulas, and further subdivisions agree for all expansion plans and intensities. It checks a linear increase in capacity and the compensation equation separately. It also verifies cumulative extraction against the sum of exact interval yields and checks monotonicity and material balance. Runtime performance, the Java engine, and the full economy are outside these checks.</p>
+<p>The <a href="https://github.com/bwoester/cold-frontier/blob/28927de08c47cef77b7865725a80e39da8c7dd7b/doc/game-design/tools/plot_extraction_scenarios.py" data-source="doc/game-design/tools/plot_extraction_scenarios.py">script</a> generates the four SVGs and local PNG previews. It checks that the integral, products of interval formulas, and further subdivisions agree for all expansion plans and intensities. It checks a linear increase in capacity and the compensation equation separately. It also verifies cumulative extraction against the sum of exact interval yields and checks monotonicity and material balance. Runtime performance, the Java engine, and the full economy are outside these checks.</p>
 
 <a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
