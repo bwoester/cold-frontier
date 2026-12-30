@@ -11,6 +11,24 @@
         "type": 1,
         "props": [
           {
+            "name": "continuous",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "resources",
             "global": false,
             "description": "",
@@ -267,6 +285,20 @@
         "sourceFiles": "src/components/protected/ResourcePanel.vue"
       },
       "argTypes": {
+        "continuous": {
+          "name": "continuous",
+          "description": "",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "props"
+          }
+        },
         "resources": {
           "name": "resources",
           "description": "",
@@ -283,7 +315,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type ResourcePanelProps = {\n  resources: Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type ResourcePanelProps = {\n  continuous?: boolean;\n  resources: Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>;\n}\n```",
       "renderer": "vue3"
     }
   }

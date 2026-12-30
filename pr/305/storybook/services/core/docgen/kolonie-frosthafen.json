@@ -321,6 +321,17 @@
               "type": "{ resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; }"
             },
             "declarations": []
+          },
+          {
+            "name": "panoramaAfterResources",
+            "type": "{}",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{}"
+            },
+            "declarations": []
           }
         ],
         "exposed": [],
@@ -399,9 +410,23 @@
             },
             "category": "slots"
           }
+        },
+        "panoramaAfterResources": {
+          "name": "panoramaAfterResources",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{}"
+          },
+          "table": {
+            "type": {
+              "summary": "{}"
+            },
+            "category": "slots"
+          }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type ColonyOverviewProps = {\n  colony: string;\n  /** @default true */\n  waterShortage?: boolean;\n  underAttack?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyOverviewSlots = {\n  panorama: {};\n  resources: { resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; };\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type ColonyOverviewProps = {\n  colony: string;\n  /** @default true */\n  waterShortage?: boolean;\n  underAttack?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyOverviewSlots = {\n  panorama: {};\n  resources: { resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; };\n  panoramaAfterResources: {};\n}\n```",
       "renderer": "vue3"
     }
   }

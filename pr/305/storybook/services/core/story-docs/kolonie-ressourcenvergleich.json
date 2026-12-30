@@ -1,0 +1,492 @@
+{
+  "components": {
+    "kolonie-ressourcenvergleich": {
+      "id": "kolonie-ressourcenvergleich",
+      "name": "ResourceComparison",
+      "path": "./src/components/protected/ResourceComparison.stories.ts",
+      "stories": {
+        "kolonie-ressourcenvergleich--ressourcen": {
+          "id": "kolonie-ressourcenvergleich--ressourcen",
+          "name": "4 · Ressourcen zuerst",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"4\"\n    first=\"resources\"\n    lighting=\"ice\"\n    :metrics=\"false\"\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"4\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"resources\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"ice\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--panorama": {
+          "id": "kolonie-ressourcenvergleich--panorama",
+          "name": "4 · Panorama zuerst",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"4\"\n    first=\"panorama\"\n    lighting=\"ice\"\n    :metrics=\"false\"\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"4\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"panorama\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"ice\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--dicht": {
+          "id": "kolonie-ressourcenvergleich--dicht",
+          "name": "12 · Durchgehend",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"12\"\n    first=\"resources\"\n    lighting=\"ice\"\n    :metrics=\"false\"\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"12\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"resources\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"ice\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--dicht-panorama": {
+          "id": "kolonie-ressourcenvergleich--dicht-panorama",
+          "name": "12 · Panorama zuerst",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"12\"\n    first=\"panorama\"\n    lighting=\"ice\"\n    :metrics=\"false\"\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"12\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"panorama\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"ice\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--felder": {
+          "id": "kolonie-ressourcenvergleich--felder",
+          "name": "12 · Einzelfelder",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"12\"\n    first=\"resources\"\n    lighting=\"ice\"\n    :metrics=\"false\"\n    surface=\"insets\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"12\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"resources\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"ice\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"insets\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--kennzahlen": {
+          "id": "kolonie-ressourcenvergleich--kennzahlen",
+          "name": "12 + Kennzahlen",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"12\"\n    first=\"resources\"\n    lighting=\"ice\"\n    metrics\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"12\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"resources\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"ice\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    metrics",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--alarm": {
+          "id": "kolonie-ressourcenvergleich--alarm",
+          "name": "12 · Angriff",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"12\"\n    first=\"resources\"\n    lighting=\"attack\"\n    :metrics=\"false\"\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"12\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"resources\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"attack\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        },
+        "kolonie-ressourcenvergleich--puls": {
+          "id": "kolonie-ressourcenvergleich--puls",
+          "name": "12 · Angriff mit Puls",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison\n    :count=\"12\"\n    first=\"resources\"\n    lighting=\"pulse\"\n    :metrics=\"false\"\n    surface=\"continuous\"\n    :waterShortage=\"false\"\n  />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResourceComparison from './ResourceComparison.vue';\n</script>\n\n<template>\n  <ResourceComparison",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    :count=\"12\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "first",
+              "text": "\n    first=\"resources\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lighting",
+              "text": "\n    lighting=\"pulse\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    :metrics=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": "\n    surface=\"continuous\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "waterShortage",
+              "text": "\n    :waterShortage=\"false\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "surface",
+                "count",
+                "metrics",
+                "waterShortage",
+                "first",
+                "lighting"
+              ],
+              "separator": "\n    ",
+              "spread": true,
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

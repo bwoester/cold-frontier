@@ -7,9 +7,9 @@
 
 <script defer src="../pagefind/pagefind-ui.js"></script>
 
-</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 472cfce6a96b</div>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 9ff830d98425</div>
 <header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
-<a href="../../storybook/">Storybook</a><a data-source="doc/architecture/current-state.md" href="https://github.com/bwoester/cold-frontier/blob/472cfce6a96bca9def30d89cb0071d7ddc878447/doc/architecture/current-state.md">Source ↗</a></nav></header>
+<a href="../../storybook/">Storybook</a><a data-source="doc/architecture/current-state.md" href="https://github.com/bwoester/cold-frontier/blob/9ff830d98425dcac865309c7c20c4762cfd591c5/doc/architecture/current-state.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary><a href="../architecture/index.html">Architecture</a></summary><div><a href="../architecture/current-state.html" aria-current="page">Current Technical State of the Prototype</a></div></details></nav></details>
@@ -42,7 +42,7 @@ menu.addEventListener('toggle', () => {
 <li><code>Value&lt;T&gt;</code>: State-oriented access with in-memory and NATS KV implementations. A value with history does not automatically constitute a domain event.</li>
 <li><code>AccountingService</code>: Checks and updates player and planet accounts. Multiple writes in the observed flow are not protected by a shared transaction.</li>
 <li><code>backend/</code>: Quarkus prototype with REST and OIDC dependencies.</li>
-<li><code>frontend/</code> contains the Vue SPA prototype with public and protected pages and game navigation. <a href="https://github.com/bwoester/cold-frontier/blob/472cfce6a96bca9def30d89cb0071d7ddc878447/frontend/README.md#storybook" data-source="frontend/README.md">Storybook</a> renders selected components in isolation with mock data and in-memory navigation. The <a href="https://github.com/bwoester/cold-frontier/blob/472cfce6a96bca9def30d89cb0071d7ddc878447/frontend/site/README.md#publication-boundary" data-source="frontend/site/README.md">project site</a> publishes the catalogue alongside the rendered Markdown on GitHub Pages. It does not deploy the game client or backend.</li>
+<li><code>frontend/</code> contains the Vue SPA prototype with public and protected pages and game navigation. <a href="https://github.com/bwoester/cold-frontier/blob/9ff830d98425dcac865309c7c20c4762cfd591c5/frontend/README.md#storybook" data-source="frontend/README.md">Storybook</a> renders selected components in isolation with mock data and in-memory navigation. The <a href="https://github.com/bwoester/cold-frontier/blob/9ff830d98425dcac865309c7c20c4762cfd591c5/frontend/site/README.md#publication-boundary" data-source="frontend/site/README.md">project site</a> publishes the catalogue alongside the rendered Markdown on GitHub Pages. It does not deploy the game client or backend.</li>
 </ul>
 <h2 id="prototype-game-time">Prototype Game Time</h2>
 <p><code>ColdFrontier.create()</code> initializes the game-time coordinator.</p>
