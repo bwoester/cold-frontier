@@ -9,7 +9,7 @@
 
 </head><body>
 <header><nav><a href="./../">← Cold Frontier</a><a href="./">Docs</a>
-<a href="./../storybook/">Storybook</a><a data-source="doc/gherkin-conventions.md" href="https://github.com/bwoester/cold-frontier/blob/adea8c0b1bc968b92b7b4166c723b84bcc869627/doc/gherkin-conventions.md">Source ↗</a></nav></header>
+<a href="./../storybook/">Storybook</a><a data-source="doc/gherkin-conventions.md" href="https://github.com/bwoester/cold-frontier/blob/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/doc/gherkin-conventions.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="./index.html#docs:tree">All documents</a><a href="./gherkin-conventions.html" aria-current="page">Gherkin feature convention</a></nav></details>
@@ -56,7 +56,7 @@ menu.addEventListener('toggle', () => {
 </tr>
 </tbody>
 </table>
-<p>Game behavior features belong in <a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/doc/game-design/scenarios" data-source="doc/game-design/scenarios">game-design/scenarios</a>. They describe expectations that apply across engine implementations. Module-specific features belong with the module's tests. Use a characterization feature to verify observed behavior that has no agreed game rule or technical guarantee behind it.</p>
+<p>Game behavior features belong in <a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/doc/game-design/scenarios" data-source="doc/game-design/scenarios">game-design/scenarios</a>. They describe expectations that apply across engine implementations. Module-specific features belong with the module's tests. Use a characterization feature to verify observed behavior that has no agreed game rule or technical guarantee behind it.</p>
 <p>If the same situation matters at both levels, use separate features for the game rule and the implementation-specific expectation. An executable feature can both specify and verify behavior within its scope.</p>
 <h2 id="explicit-comparable-acceptance-cases">Explicit, comparable acceptance cases</h2>
 <p>For game behavior scenarios, make all outcome-relevant initial values, actions,
@@ -96,27 +96,27 @@ or a cross-language protocol.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/doc/game-design/scenarios" data-source="doc/game-design/scenarios"><code>doc/game-design/scenarios</code></a></td>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/doc/game-design/scenarios" data-source="doc/game-design/scenarios"><code>doc/game-design/scenarios</code></a></td>
 <td>Game rules and expected outcomes shared across engines</td>
 </tr>
 <tr>
-<td><a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/acceptance-support" data-source="acceptance-support"><code>acceptance-support/src</code></a></td>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/acceptance-support" data-source="acceptance-support"><code>acceptance-support/src</code></a></td>
 <td>Engine-independent extraction steps and test contract compiled into both suites.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/economy-core/src/acceptanceTest" data-source="economy-core/src/acceptanceTest"><code>economy-core/src/acceptanceTest</code></a></td>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/economy-core/src/acceptanceTest" data-source="economy-core/src/acceptanceTest"><code>economy-core/src/acceptanceTest</code></a></td>
 <td>Core-specific steps and adapters for the public colony simulation.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/lib/src/acceptanceTest" data-source="lib/src/acceptanceTest"><code>lib/src/acceptanceTest</code></a></td>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/lib/src/acceptanceTest" data-source="lib/src/acceptanceTest"><code>lib/src/acceptanceTest</code></a></td>
 <td>Cucumber steps and the test interface. The <code>acceptance/prototype</code> package translates the contract for the game-time engine. A service provider file binds the adapter to the suite.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/lib/src/test" data-source="lib/src/test"><code>lib/src/test</code></a></td>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/lib/src/test" data-source="lib/src/test"><code>lib/src/test</code></a></td>
 <td>Tests of individual components and prototype behavior</td>
 </tr>
 <tr>
-<td><a href="https://github.com/bwoester/cold-frontier/tree/adea8c0b1bc968b92b7b4166c723b84bcc869627/lib/src/prototypeTestSupport" data-source="lib/src/prototypeTestSupport"><code>lib/src/prototypeTestSupport</code></a></td>
+<td><a href="https://github.com/bwoester/cold-frontier/tree/caf5a7adc1642890a31e3bd86e2cbc1b18531a72/lib/src/prototypeTestSupport" data-source="lib/src/prototypeTestSupport"><code>lib/src/prototypeTestSupport</code></a></td>
 <td>In-memory game-time fixtures shared by the acceptance adapters and unit tests</td>
 </tr>
 </tbody>
