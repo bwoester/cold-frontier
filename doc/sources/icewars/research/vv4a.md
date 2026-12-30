@@ -9,7 +9,7 @@ sources:
 # VV4A research
 
 The [Großes Stahlwerk](../buildings/grosses-stahlwerk.md) row names
-*VV4A* in the research column. The smaller works has no such entry.
+*VV4A* as research in the prerequisites column. The smaller works has no such entry.
 The list also names this research for the [smaller rolling mill](../buildings/walzwerk.md). It
 does not state a date of availability or a research price.[^Q3882]
 

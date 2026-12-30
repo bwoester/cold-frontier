@@ -11,7 +11,7 @@ sources:
 ---
 # 24h Pizzadienst research
 
-The research column reads *24h Pizzadienst* even where the
+The prerequisites column names *24h Pizzadienst* as research even where the
 [building](../buildings/pizzadienst.md) is called *24h Pizza Service*.[^Q2790][^Q4394]
 
 <!-- icewars:links -->
@@ -24,5 +24,5 @@ The research column reads *24h Pizzadienst* even where the
 
 <!-- /icewars:links -->
 
-[^Q2790]: [Q2790](../sources.csv) Z17
-[^Q4394]: [Q4394](../sources.csv) Z6
+[^Q2790]: [Q2790](../sources.csv) Z10, Z17
+[^Q4394]: [Q4394](../sources.csv) Z1, Z6
