@@ -298,7 +298,10 @@ export async function checkDisplays(page, story, mobile, capture) {
       await expectSynchronousPulse(story.locator('.holo-pulse'))
       await page.emulateMedia({ reducedMotion: 'reduce' })
     } else expect(projection).toEqual(ice)
+    if (mobile) {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await fits()
+    }
     await capture(scenario)
-    if (mobile) await page.setViewportSize({ width: 390, height: 844 })
   }
 }
