@@ -24,7 +24,7 @@ export const palettes = {
 export const pairs = [
   ['Wasservorrat', 'text-foreground bg-night'],
   ['Lagerkapazität', 'text-muted bg-night'],
-  ['Kartentitel', 'text-ice bg-night'],
+  ['Ressourcenlabel', 'text-ice bg-night'],
   ['Zur Übersicht', 'text-interactive bg-night'],
   ['−60/h', 'text-warning bg-night'],
   ['Register', 'btn-primary'],

@@ -11,10 +11,10 @@ const meta = {
   argTypes: { colony: { table: { disable: true } } },
   render: (args, { parameters }) => ({
     components: { ColonyOverview, ProtectedLayout },
-    setup: () => ({ args, lighting: parameters.lighting }),
+    setup: () => ({ args, pulse: parameters.pulse }),
     template: `
       <ProtectedLayout v-slot="{ colony }">
-        <ColonyOverview v-bind="args" :colony="colony" :data-frosthafen-light="lighting" />
+        <ColonyOverview v-bind="args" :colony="colony" :class="{ 'frosthafen-pulse': pulse }" />
       </ProtectedLayout>`,
   }),
 } satisfies Meta<typeof ColonyOverview>
@@ -22,25 +22,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Normalbetrieb: Story = { args: { waterShortage: false } }
-export const Wasserknappheit: Story = {}
-
-// Keep the original export for existing links to the reference.
+export const Wasserknappheit: Story = { name: 'Eisblau · Wasserknappheit' }
 export const Angriffsalarm: Story = {
-  name: 'A · Angriffsalarm',
+  name: 'Angriffsalarm · Statisches Rot',
   args: { underAttack: true },
-}
-export const AngriffsalarmDezent: Story = {
-  name: 'B · Dezentes Rot',
-  args: { underAttack: true },
-  parameters: { lighting: 'subtle' },
-}
-export const AngriffsalarmStark: Story = {
-  name: 'C · Starkes Rot',
-  args: { underAttack: true },
-  parameters: { lighting: 'strong' },
 }
 export const AngriffsalarmPuls: Story = {
-  name: 'D · Langsamer Puls',
+  name: 'Angriffsalarm · Pulsierendes Rot',
   args: { underAttack: true },
-  parameters: { lighting: 'pulse' },
+  parameters: { pulse: true },
 }

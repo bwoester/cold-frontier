@@ -110,18 +110,24 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         <p class="cf-compact">
           Rot bleibt dem Angriff auf die eigene Kolonie vorbehalten. Sirene, Fettdruck und
           Koloniename machen die Gefahr auch ohne Farbe erkennbar. Knappheit bleibt bernsteinfarben.
-          Vergleiche
-          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
-            >Normalbetrieb</a
-          >,
+          Vergleiche die Karten bei gleicher Wasserknappheit in
           <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--wasserknappheit"
-            >Wasserknappheit</a
-          >
-          und
+            >Eisblau</a
+          >, bei
           <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--angriffsalarm"
             >Angriffsalarm</a
           >
-          unter Kolonie → Frosthafen.
+          und im
+          <a
+            class="cf-link"
+            target="_top"
+            href="./?path=/story/kolonie-frosthafen--angriffsalarm-puls"
+            >Puls-Experiment</a
+          >. Im
+          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
+            >Normalbetrieb</a
+          >
+          wächst der Wasservorrat.
         </p>
       </div>
       <div class="cf-inset space-y-panel p-inset">
@@ -321,10 +327,13 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             Schatten und Licht · <code>{{ styles[key]?.boxShadow }}</code>
           </dd>
           <dd v-if="key === 'holo'">
-            Wie cf-panel mit Ecken und {{ styles[key]?.backdropFilter }}
+            Feine Scanlinien auf dunkler Fläche. Die Kontur strahlt nach innen und außen.
+            <code>--cf-holo-light</code> und <code>--cf-holo-strength</code> steuern das Licht der
+            Kartengruppe. Zahlen und Fokusring behalten ihre Farbe.
           </dd>
           <dd v-if="key === '.card-title'">
-            Licht · <code>{{ styles[key]?.textShadow }}</code>
+            Farbe <code>{{ swatchValue(styles[key]?.color) }}</code> · Licht
+            <code>{{ styles[key]?.textShadow }}</code>
           </dd>
         </div>
       </dl>
@@ -379,7 +388,9 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             </div>
             <p class="text-sm text-muted">
               <code>btn-primary</code> und <code>btn-secondary</code> heben sich bei Hover nur an,
-              wenn Bewegung erlaubt ist. Der Angriffsalarm bleibt immer statisch.
+              wenn Bewegung erlaubt ist. Das Alarmbanner bleibt statisch. Nur im
+              Storybook-Experiment pulsiert das Licht an beiden Kartenrändern im Fünf-Sekunden-Takt.
+              Bei reduzierter Bewegung leuchten sie durchgehend rot.
             </p>
           </div>
           <div class="cf-inset p-3">

@@ -51,7 +51,7 @@ const fleets = [
         </summary>
         <p class="mt-tight text-muted">Zufluss 40/h · Verbrauch 100/h · Fehlmenge 60/h</p>
       </details>
-      <div class="grid gap-panel lg:grid-cols-2">
+      <div class="grid gap-panel lg:grid-cols-2" :class="{ 'emergency-light': underAttack }">
         <HoloCard title="Bauaufträge">
           <div class="flex justify-between gap-tight cf-compact">
             <strong>Eisförderanlage</strong><span>01:42:08</span>
@@ -106,3 +106,10 @@ const fleets = [
     </HoloCard>
   </div>
 </template>
+
+<style scoped>
+.emergency-light {
+  --cf-holo-light: var(--cf-attack);
+  --cf-holo-strength: 100%;
+}
+</style>

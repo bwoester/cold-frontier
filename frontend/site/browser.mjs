@@ -477,10 +477,8 @@ try {
       })
       await expect(accent).toHaveCSS('background-color', 'rgb(255, 255, 255)')
       await expect(readout).toHaveText('#ffffff')
-      await expect(guide.locator('.holo-card .card-title').first()).toHaveCSS(
-        'color',
-        'rgb(255, 255, 255)',
-      )
+      // The title readout resolves the mixed highlight from the rendered HoloCard.
+      await expect(guide.locator('#Flächen').getByText('#ffffff', { exact: true })).toBeVisible()
       await expect(guide.locator('[data-sample="text-ice bg-night"]').locator('..')).toContainText(
         '21.00 : 1',
       )
@@ -543,18 +541,24 @@ try {
     const cardFrames = () =>
       cards.evaluateAll((elements) =>
         elements.map((el) => {
-          const { borderTopColor: edge, boxShadow: glow, animationName } = getComputedStyle(el)
-          const corner = getComputedStyle(el.querySelector('.corner-accent')).borderTopColor
-          return { corner, edge, glow, animationName }
+          const { borderTopColor: edge, background } = getComputedStyle(el)
+          const { boxShadow: glow, animationName, opacity } = getComputedStyle(el, '::before')
+          const title = getComputedStyle(el.querySelector('.card-title')).color
+          return { edge, background, glow, title, animationName, opacity }
         }),
       )
-    let blue, subtle, referenceColours
+    const colours = (selector) =>
+      story.locator(selector).evaluateAll((elements) =>
+        elements.map((el) => {
+          const { color, backgroundColor, borderTopColor, boxShadow } = getComputedStyle(el)
+          return [color, backgroundColor, borderTopColor, boxShadow]
+        }),
+      )
+    let blue, red, unchangedRoles, blueControls, redControls
     for (const scenario of [
       'normalbetrieb',
       'wasserknappheit',
       'angriffsalarm',
-      'angriffsalarm-dezent',
-      'angriffsalarm-stark',
       'angriffsalarm-puls',
     ]) {
       await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
@@ -565,50 +569,65 @@ try {
       await expect(warning).toHaveCount(scenario === 'normalbetrieb' ? 0 : 1)
       await expect(attack).toHaveCount(hasAttack ? 1 : 0)
       await expect(cards).toHaveCount(2)
-      // Start with reduced motion. Both cards must be static and D must match B exactly.
+      // Start with reduced motion. The experiment must match static red at full intensity.
       const [frame, fleetFrame] = await cardFrames()
       expect(fleetFrame).toEqual(frame)
-      expect(frame.animationName).toBe('none')
-      if (scenario === 'normalbetrieb') blue = frame
-      if (!hasAttack || scenario === 'angriffsalarm') expect(frame).toEqual(blue)
-      if (!hasAttack) continue
-      const colours = await story
-        .locator(
-          '.game-attack, .game-warning, .game-link, .game-action, .text-gain, .text-warning, .cf-quantity, .card-title, .holo-card',
-        )
-        .evaluateAll((elements) =>
-          elements.map((el) => {
-            const { color, backgroundColor, backgroundImage } = getComputedStyle(el)
-            return [color, backgroundColor, backgroundImage]
-          }),
-        )
-      if (scenario === 'angriffsalarm') referenceColours = colours
-      else {
-        expect(colours).toEqual(referenceColours)
-        expect(frame.corner).toBe(initial)
-        expect(frame.edge).not.toBe(blue.edge)
-        expect(frame.glow).not.toBe(blue.glow)
+      expect(frame).toMatchObject({ animationName: 'none', opacity: '1' })
+      if (scenario === 'normalbetrieb') {
+        blue = frame
+        continue
       }
-      if (scenario === 'angriffsalarm-dezent') subtle = frame
-      if (scenario === 'angriffsalarm-stark') {
-        expect(frame.edge).not.toBe(subtle.edge)
-        expect(frame.glow).not.toBe(subtle.glow)
+      const roles = await colours(
+        '.game-warning, .game-link, .cf-inset .game-meter, .text-gain, .text-warning, .cf-quantity, .holo-card strong, .holo-card dd',
+      )
+      const controls = await colours(
+        '.holo-card .game-meter, .holo-card .border-line, .game-action',
+      )
+      expect(controls).toHaveLength(3)
+      if (!hasAttack) {
+        expect(frame).toEqual(blue)
+        unchangedRoles = roles
+        blueControls = controls
+      } else {
+        expect(roles).toEqual(unchangedRoles)
+        await expect(story.locator('.game-attack')).toHaveCSS('border-top-color', initial)
+        await expect(story.locator('.game-attack svg')).toBeVisible()
+        await expect(attack).toBeVisible()
+      }
+      if (scenario === 'angriffsalarm') {
+        red = frame
+        redControls = controls
+        for (const key of ['edge', 'background', 'glow', 'title'])
+          expect(red[key]).not.toBe(blue[key])
+        controls.forEach((value, i) => expect(value).not.toEqual(blueControls[i]))
       }
       const pulse = scenario === 'angriffsalarm-puls'
-      if (pulse) expect(frame).toEqual(subtle)
-      await expect(story.locator('.game-attack')).toHaveCSS('border-top-color', initial)
+      if (pulse) {
+        expect(frame).toEqual(red)
+        expect(controls).toEqual(redControls)
+      }
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       if (pulse) {
-        await expect(cards.first()).toHaveCSS('animation-duration', '5s')
-        const starts = await cards.evaluateAll((elements) =>
-          Promise.all(elements.map(async (el) => (await el.getAnimations()[0].ready).startTime)),
+        const animations = await cards.evaluateAll((elements) =>
+          Promise.all(
+            elements.map(async (el) => {
+              const [animation] = el.getAnimations({ subtree: true })
+              await animation.ready
+              return [
+                animation.startTime,
+                animation.effect.getTiming().duration,
+                animation.effect.pseudoElement,
+              ]
+            }),
+          ),
         )
-        expect(starts[0]).toEqual(starts[1])
-      } else await expect(cards.first()).toHaveCSS('animation-name', 'none')
-      await expect(story.locator('.game-attack')).toHaveCSS('animation-name', 'none')
-      await expect(story.locator('.game-attack svg')).toBeVisible()
+        expect(animations[0]).toEqual([expect.any(Number), 5000, '::before'])
+        expect(animations[0]).toEqual(animations[1])
+      } else {
+        expect(await cardFrames()).toEqual([frame, frame])
+      }
+      if (hasAttack) await expect(story.locator('.game-attack')).toHaveCSS('animation-name', 'none')
       await expect(warning).toBeVisible()
-      await expect(attack).toBeVisible()
       await capture(scenario === 'angriffsalarm' ? 'attack' : scenario)
       if (mobile) {
         await page.setViewportSize({ width: 320, height: 844 })

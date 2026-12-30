@@ -16,7 +16,12 @@ selects the highlighted corners. It accepts `all` (default), `none`, `top`,
 for typography, spacing, surface color and glow. The parent supplies the
 background. Avoid an opaque wrapper around the card.
 
-To light several frames together, set inherited `--cf-holo-corner` and
-`--cf-holo-edge` colours and a `--cf-holo-glow` box shadow on their common
-parent. Leave them unset for the standard ice corners, line and panel glow.
-The frame settings leave the surface, title and slotted content unchanged.
+The card derives its fine outline, curved highlights, inner and outer glow,
+scanlines and title from one light colour. Direct slot children using
+`border-line`, `game-meter` or `game-action` pick up the same light. Keep
+figures, semantic statuses and the focus outline in their shared roles.
+
+The default uses `--cf-ice` at 45% light strength. When a group needs a
+different light, set `--cf-holo-light` to a shared colour and
+`--cf-holo-strength` to a percentage on the common parent. Leave the reason
+for the change with the parent. The card supplies the geometry and falloff.

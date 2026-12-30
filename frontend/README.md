@@ -84,13 +84,16 @@ preserve priority in grayscale. A static lit edge draws attention without
 repeated motion. This is sample presentation only. Detection, visibility,
 timers, updates, sound and dismissal remain outside the pilot.
 
-For the [lighting comparison](src/components/protected/ColonyOverview.stories.css),
-keep the same static banner, shortage and camera framing. **A** keeps the ice-blue
-cards. **B** gives both cards red corners, a faint edge and a soft glow. **C**
-strengthens the edge and glow. **D** keeps B's edge and varies only the glow
-between B and C in a shared five-second cycle. Reduced motion gives D the
-static B treatment. These alternatives are confined to Storybook. The shared
-alarm stays static and the cards keep their usual surfaces and content colours.
+Compare [ice blue](http://localhost:6006/?path=/story/kolonie-frosthafen--wasserknappheit),
+[static red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm)
+and the [pulse experiment](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
+with the same six-hour shortage. The [overview](src/components/protected/ColonyOverview.vue)
+sets the inherited light on the two cards together. The projection changes
+colour through the frame, surface and controls. The resource display, navigation,
+warning and keyboard focus keep their own colours. Only the
+[Storybook experiment](src/components/protected/ColonyOverview.stories.css)
+varies the halo opacity over five seconds. Its peak and reduced-motion state
+match static red.
 
 **Deliberate distinctions**
 
@@ -101,8 +104,8 @@ alarm stays static and the cards keep their usual surfaces and content colours.
   The lighter `text-brand` serves the wordmark and attributions on dark surfaces.
 - The [building entry](src/components/buildings/BuildingEncyclopediaEntry.vue)
   wraps by card width and caps fluid padding at `--cf-pad`. HoloCard uses
-  `--cf-gap` around content and beneath its title. Its corner accents, blur
-  and title glow belong to the frame. The alternating navigation groups,
+  `--cf-gap` around content and beneath its title. Its corner accents, scanlines
+  and glow belong to the frame. The alternating navigation groups,
   mobile disclosure and focus handling belong to ColonyNavigation.
 - Apply the [gameCanvas](src/components/gameCanvas.ts) decorator to isolated
   stories. Compare **Frosthafen** under **Kolonie → HoloCard** and
