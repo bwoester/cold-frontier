@@ -12,7 +12,7 @@ defineProps<{ colony: string }>()
       class="absolute inset-0 size-full object-cover object-right opacity-40 lg:opacity-100"
     />
     <div
-      class="relative px-5 py-9 max-lg:bg-linear-to-r max-lg:from-night/70 max-lg:to-transparent lg:py-12"
+      class="relative px-5 py-9 max-xl:bg-linear-to-r max-xl:from-night/70 max-xl:to-transparent lg:to-60% lg:py-12"
     >
       <p class="cf-label">Kolonie · Übersicht</p>
       <h1 class="cf-title mt-1">{{ colony }}</h1>
