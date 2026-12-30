@@ -23,6 +23,18 @@ sources:
   - id: Q4103
     resource: ../sources.csv
     x-cf-aspects: [buildings, research]
+  - id: Q3984
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
+  - id: Q5140
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
+  - id: Q5143
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
+  - id: Q4498
+    resource: ../sources.csv
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Which mine unlocks a steelworks?
 
@@ -34,17 +46,27 @@ Could the player now order a [Kleines Stahlwerk](../buildings/kleines-stahlwerk.
 
 - **A specific tier.** The [Kleine Eisenmine](../buildings/kleine-eisenmine.md)
   article (revision 10325) explicitly names itself as required for both
-  works. The large mine article requires [Robotik](../research/robotik.md) for its own construction
+  works and says nothing about the complex. The large mine article
+  requires [Robotik](../research/robotik.md) for its own construction
   and gives no substitution rule.[^Q2894][^Q3978]
 - **A building class.** *Liste von Förderungsgebäuden* (11338) asks for
   *Eisenmine* on both rows. Only the [large works](../buildings/grosses-stahlwerk.md)
   adds [VV4A](../research/vv4a.md). A generic label might allow either tier
   or simply abbreviate the specific one.[^Q3882]
 
-*Eisenmine* and *Stahlwerk* have generic definitions by function. The
-first extracts iron and the second turns it into steel. *Forschung* gives
-the sequence Eisenmine → Stahlwerk → Forschungslabor without specifying
-tiers. None of these texts resolves the ambiguity.[^Q2999][^Q3936][^Q3263][^Q4103]
+The [steel complex](../buildings/kleiner-stahlkomplex.md) also lists
+*Eisenmine*. Both
+rolling mills require *Stahlwerk* without a size. All three layouts
+of its definition (9282) describe a class by function, just as
+*Eisenmine* names a class of extractors.[^Q3882][^Q2999][^Q3936][^Q3263][^Q3984][^Q5140]
+
+**What about the next unlock?** *Forschung* gives the sequence
+Eisenmine → Stahlwerk → Forschungslabor. The FAQ puts both prerequisites
+on the planet building the lab. For the [small](../buildings/kleines-forschungslabor.md)
+and [large](../buildings/grosses-forschungslabor.md) labs the list links
+the small works but qualifies it with *Gruppe*. That label leaves
+substitution open. It cannot settle the rolling mills' gate or whether
+an installed mill can run on imported steel alone.[^Q4103][^Q4498][^Q5143][^Q3882]
 
 ## Check the evidence
 
@@ -90,8 +112,12 @@ it would also leave the question of prior ownership open.
 
 [^Q2894]: [Q2894](../sources.csv) Z16
 [^Q3978]: [Q3978](../sources.csv) Z6-8
-[^Q3882]: [Q3882](../sources.csv) Z25-27
+[^Q3882]: [Q3882](../sources.csv) Z25-30
 [^Q2999]: [Q2999](../sources.csv) Z1
 [^Q3936]: [Q3936](../sources.csv) Z1
 [^Q3263]: [Q3263](../sources.csv) Z1
 [^Q4103]: [Q4103](../sources.csv) Z1-5
+[^Q3984]: [Q3984](../sources.csv) Z1
+[^Q5140]: [Q5140](../sources.csv) Z1
+[^Q5143]: [Q5143](../sources.csv) Z11-12, Z19-20
+[^Q4498]: [Q4498](../sources.csv) Z23-24

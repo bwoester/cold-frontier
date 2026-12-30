@@ -44,6 +44,7 @@ Check [Demokratie](../governments/demokratie.md) before applying unmodified cost
 
 - [Forschungslabore and account-wide Kostensprünge](../analyses/research-laboratories.md)
 - [semiintelligente KI-Technik](../research/semiintelligente-ki-technik.md)
+- [Which mine unlocks a steelworks?](../mechanics/steelworks.md)
 
 <!-- /icewars:links -->
 

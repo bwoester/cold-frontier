@@ -88,6 +88,7 @@ to check how much steel would be needed.[^Q3333][^Q3882]
 - [Passiver Basensonnensystemscanner](../buildings/passiver-basensonnensystemscanner.md)
 - [Pflaumenmus](../ships/pflaumenmus.md)
 - [Quantencomputer](../buildings/quantencomputer.md)
+- [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robominer V1](../ships/robominer-v1.md)
 - [Seepferdchen](../ships/seepferdchen.md)
 - [Shark](../ships/shark.md)

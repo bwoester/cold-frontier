@@ -10,16 +10,16 @@ sources:
     x-cf-aspects: [buildings, mechanics, resources]
   - id: Q4019
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q3882
     resource: ../sources.csv
     x-cf-aspects: [buildings, mechanics, resources, research]
   - id: Q2508
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
   - id: Q4113
     resource: ../sources.csv
-    x-cf-aspects: [mechanics]
+    x-cf-aspects: [buildings, mechanics]
 ---
 # Großes Stahlwerk
 
