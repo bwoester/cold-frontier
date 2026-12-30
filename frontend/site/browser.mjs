@@ -11,6 +11,7 @@ import {
   expectRelit,
   expectSynchronousPulse,
 } from './displays.mjs'
+import { checkNavigation } from './navigation.mjs'
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -665,6 +666,7 @@ try {
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }
     await checkDisplays(page, story, mobile, capture)
+    await checkNavigation(page, story, mobile, capture)
     await page.goto('storybook/?path=/story/kolonie-frosthafen--normalbetrieb')
     await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
     await expect(story.locator('.stars')).toHaveCSS('animation-name', 'none')

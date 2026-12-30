@@ -6,6 +6,7 @@ import ProtectedLayout from './ProtectedLayout.vue'
 import ExampleIndicators from './ExampleIndicators.vue'
 import { colonies } from './gameNavigationData'
 import { resources } from './colonyResources'
+import './ColonyNavigation.stories.css'
 
 // Sample data only. Include a balanced rate and a deficit under both lights.
 const dense = {
@@ -24,7 +25,7 @@ const dense = {
 const meta = {
   title: 'Kolonie/Frosthafen',
   component: ColonyOverview,
-  args: { colony: colonies[0], underAttack: false },
+  args: { colony: colonies[0], underAttack: false, pulse: false },
   argTypes: { colony: { table: { disable: true } }, stocks: { table: { disable: true } } },
   render: (args, { parameters }) => ({
     components: { ColonyOverview, ProtectedLayout, ExampleIndicators },
@@ -32,9 +33,10 @@ const meta = {
       args,
       stocks: parameters.dense ? dense : undefined,
       indicators: parameters.indicators,
+      navigation: parameters.navigation,
     }),
     template: `
-      <ProtectedLayout v-slot="{ colony }">
+      <ProtectedLayout v-slot="{ colony }" :class="navigation">
         <ColonyOverview v-bind="args" :colony="colony" :stocks="stocks">
           <template v-if="indicators" #indicators><ExampleIndicators /></template>
         </ColonyOverview>
@@ -54,6 +56,14 @@ export const Angriffsalarm: Story = {
 export const AngriffsalarmPuls: Story = {
   name: 'Angriffsalarm · Pulsierendes Rot',
   args: { underAttack: true, pulse: true },
+}
+export const NavigationA: Story = {
+  name: 'Navigation A · Ruhige Fläche',
+  parameters: { navigation: 'nav-review' },
+}
+export const NavigationB: Story = {
+  name: 'Navigation B · Lichtkante',
+  parameters: { navigation: 'nav-review nav-edge' },
 }
 export const Lager: Story = {
   name: '12 Vorräte · Eisblau',

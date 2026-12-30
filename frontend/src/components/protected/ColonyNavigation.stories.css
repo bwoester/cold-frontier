@@ -1,0 +1,97 @@
+@reference '../../assets/theme.css';
+
+/* #312 · Both proposals use the same menu, route and space in ProtectedLayout. */
+.nav-review aside {
+  @apply sticky top-0 z-10 flex max-h-dvh flex-col border-b bg-night p-0 md:h-dvh md:border-b-0;
+
+  /* Tabbing past logout must reveal the focused action, even below a full-height menu. */
+  &:has(button[aria-expanded='true']):has(+ main :focus-visible) {
+    @apply max-md:top-auto;
+  }
+
+  header {
+    @apply min-h-14 shrink-0 px-panel py-1;
+  }
+
+  header > div {
+    @apply gap-tight text-brand;
+  }
+
+  button {
+    @apply size-11 rounded-lg text-interactive hover:bg-interactive/10;
+  }
+
+  button[aria-expanded='true'] {
+    background: var(--cf-highlight);
+  }
+
+  /* Only the menu scrolls. Leave room for the outer focus outline on all sides. */
+  > div {
+    @apply overflow-y-auto overscroll-contain px-panel pb-tight;
+    scroll-padding-block: var(--cf-tight);
+  }
+
+  .game-field {
+    @apply mt-1 mb-panel min-h-11 rounded-lg bg-surface px-panel text-base md:text-sm;
+    border-color: color-mix(in srgb, var(--cf-interactive) 50%, transparent);
+  }
+
+  ul {
+    @apply my-tight border-t pt-tight;
+  }
+
+  ul:first-child {
+    @apply mt-0 border-0 pt-0;
+  }
+
+  ul:last-of-type {
+    @apply border-b pb-tight;
+  }
+
+  nav > .game-link {
+    @apply border-0;
+  }
+
+  .game-link {
+    @apply min-h-11 gap-panel rounded-lg px-panel md:min-h-10;
+  }
+
+  .game-link svg {
+    @apply size-5 shrink-0 text-muted;
+  }
+
+  .game-link:is(:hover, [aria-current]) svg {
+    color: currentColor;
+  }
+
+  /* A solid bar on the icon side mirrors the direction of the group. */
+  .game-link[aria-current='page'] {
+    @apply relative font-bold underline-offset-4 hover:underline;
+  }
+
+  .game-link[aria-current='page']::before {
+    content: '';
+    @apply absolute left-0 h-5 w-1 rounded-full bg-selection;
+  }
+
+  .flex-row-reverse[aria-current='page']::before {
+    @apply right-0 left-auto;
+  }
+}
+
+/* B lights only the outside edge facing the displays. */
+.nav-edge aside {
+  border-radius: 0 0 var(--cf-radius) var(--cf-radius);
+  border-color: color-mix(in srgb, var(--cf-ice) 65%, transparent);
+  box-shadow:
+    var(--cf-glow),
+    inset 0 -1px var(--cf-highlight),
+    0 2px var(--cf-tight) var(--cf-highlight);
+  @variant md {
+    border-radius: 0 var(--cf-radius) var(--cf-radius) 0;
+    box-shadow:
+      var(--cf-glow),
+      inset -1px 0 var(--cf-highlight),
+      2px 0 var(--cf-tight) var(--cf-highlight);
+  }
+}
