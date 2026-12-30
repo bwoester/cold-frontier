@@ -39,7 +39,6 @@ export function useReadouts(guide: Ref<HTMLElement | null>) {
       'nav .game-link',
       'nav .game-link svg',
       'dl svg',
-      '.game-warning svg',
       '.card-title',
     ]) {
       const element = root.querySelector(selector)

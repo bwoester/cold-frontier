@@ -15,10 +15,8 @@
 
   .game-action {
     @apply flex items-center gap-tight rounded-md bg-interactive/10 px-panel py-tight text-sm text-interactive hover:bg-interactive/20;
-  }
-
-  .game-warning {
-    @apply rounded-lg border border-warning/50 bg-warning/5 px-inset py-panel text-sm text-warning;
+    box-shadow: inset 0 0 0 1px var(--cf-control-edge, transparent);
+    text-shadow: 0 0 6px var(--cf-control-light, transparent);
   }
 
   .game-table {
@@ -30,15 +28,18 @@
   }
 
   .game-table th {
-    @apply text-ice;
+    @apply text-accent;
   }
 
   .game-table tbody tr {
-    @apply border-t border-line hover:bg-ice/5;
+    @apply border-t border-line hover:bg-accent/5;
   }
 
   .game-meter {
-    @apply block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-night text-ice;
+    @apply block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-night text-accent;
+    box-shadow:
+      0 0 0 1px var(--cf-control-edge, transparent),
+      0 0 5px var(--cf-control-light, transparent);
   }
 
   .game-meter::-webkit-progress-bar {
@@ -46,8 +47,10 @@
   }
   .game-meter::-webkit-progress-value {
     background: currentColor;
+    border-radius: inherit;
   }
   .game-meter::-moz-progress-bar {
     background: currentColor;
+    border-radius: inherit;
   }
 }

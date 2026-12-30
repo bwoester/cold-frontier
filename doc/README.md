@@ -4,7 +4,7 @@ This documentation is a **working model that evolves with the project**. It does
 
 ## Browse online
 
-The [project hub](https://bwoester.github.io/cold-frontier/) links the published documentation and [Storybook](https://bwoester.github.io/cold-frontier/storybook/). In [Frosthafen](https://bwoester.github.io/cold-frontier/storybook/?path=/story/kolonie-holocard--frosthafen), expand **Versorgung prüfen** to explore a HoloCard with illustrative data. The example runs without a game account or backend.
+The [project hub](https://bwoester.github.io/cold-frontier/) links the published documentation and [Storybook](https://bwoester.github.io/cold-frontier/storybook/). In [Frosthafen](https://bwoester.github.io/cold-frontier/storybook/?path=/story/kolonie-holocard--frosthafen), use Controls to change the title and corner accents of a HoloCard containing four sample stocks. The example runs without a game account or backend.
 
 ## Getting Started in Obsidian
 

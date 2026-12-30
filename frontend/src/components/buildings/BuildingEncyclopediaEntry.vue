@@ -147,7 +147,7 @@ img {
   display: grid;
   place-items: center;
   background: var(--cf-highlight);
-  color: var(--cf-ice);
+  color: var(--cf-accent);
   font-size: 1.5rem;
   font-weight: bold;
 }
@@ -194,7 +194,7 @@ li {
   margin-top: var(--cf-gap);
 }
 b {
-  color: var(--cf-ice);
+  color: var(--cf-accent);
   margin-right: var(--cf-unit);
 }
 @container (max-width: 27rem) {

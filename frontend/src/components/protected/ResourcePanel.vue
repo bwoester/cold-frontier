@@ -1,50 +1,40 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
+import type { Stocks } from './colonyResources'
+import ProductionRate from './ProductionRate.vue'
 
-defineProps<{
-  resources: Record<
-    string,
-    {
-      name: string
-      stock: number
-      capacity: number
-      production: string
-      icon: string | Component
-    }
-  >
-}>()
+defineProps<{ resources: Stocks }>()
 </script>
 
 <template>
-  <dl aria-label="Ressourcen" class="grid grid-cols-2 gap-tight xl:grid-cols-4">
+  <dl
+    aria-label="Ressourcen"
+    class="grid grid-cols-2 gap-x-inset gap-y-tight sm:gap-y-inset lg:grid-cols-4"
+  >
     <div
       v-for="(resource, key) in resources"
       :key="key"
-      class="cf-inset grid items-center gap-x-tight gap-y-1 p-tight sm:grid-cols-[auto_1fr] sm:p-panel"
+      class="@container relative grid grid-cols-[1fr_auto] items-center gap-x-1 gap-y-0.5 sm:grid-cols-[auto_1fr_auto] sm:gap-x-tight sm:gap-y-1"
     >
       <dt class="cf-label sm:col-start-2">{{ resource.name }}</dt>
       <dd
-        class="hidden text-ice sm:col-start-1 sm:row-span-3 sm:row-start-1 sm:block"
+        class="hidden text-accent sm:col-start-1 sm:row-span-3 sm:row-start-1 sm:block"
         aria-hidden="true"
       >
-        <span v-if="typeof resource.icon === 'string'">{{ resource.icon }}</span>
-        <component :is="resource.icon" v-else :size="26" />
+        <component :is="resource.icon" :size="26" />
       </dd>
-      <dd class="flex flex-wrap items-baseline justify-between gap-x-tight sm:col-start-2">
-        <span>
+      <dd class="contents">
+        <span class="col-span-2 sm:col-start-2">
           <strong class="cf-quantity">{{ resource.stock.toLocaleString('de-DE') }}</strong>
           <span class="cf-figure text-muted">
             / {{ resource.capacity.toLocaleString('de-DE') }}</span
           >
         </span>
-        <span
-          class="cf-figure"
-          :class="resource.production.startsWith('-') ? 'text-warning' : 'text-gain'"
-        >
-          {{ resource.production }}
-        </span>
+        <ProductionRate
+          :rate="resource.production"
+          class="cf-figure -col-start-2 row-start-1 text-right"
+        />
       </dd>
-      <dd class="sm:col-start-2">
+      <dd class="col-span-2 sm:col-start-2">
         <progress
           class="game-meter"
           :aria-label="resource.name"
@@ -55,3 +45,30 @@ defineProps<{
     </div>
   </dl>
 </template>
+
+<style scoped>
+/* Narrow columns need room for the rate and, on larger screens, the icon. */
+@container (width < 12rem) {
+  dt {
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Place separators in the column gaps so every reading has the same width. */
+dl > :nth-child(even)::before,
+dl > :nth-child(4n + 3)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--cf-pad) / -2);
+  border-inline-start: 1px solid var(--cf-line);
+}
+
+@media (width < 64rem) {
+  dl > :nth-child(4n + 3)::before {
+    content: none;
+  }
+}
+</style>

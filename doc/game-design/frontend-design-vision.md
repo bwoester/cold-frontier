@@ -36,11 +36,11 @@ These are working interpretations for exploration, not additional accepted requi
 
 ## Current prototype
 
-Open **Layout → GameLayout → Cold Frontier** in the [component catalogue](https://bwoester.github.io/cold-frontier/storybook/). The overview gives the colony a visual identity with a landscape, a resource summary and a supply warning. Open **Flotten verwalten** to see how a management page gives that space to a table while retaining the same navigation and resource display. All figures are illustrative.
+Open **Kolonie → Frosthafen** in the [component catalogue](https://bwoester.github.io/cold-frontier/storybook/). The overview places the colony name and stocks on one continuous display, followed by the projected panorama, construction and fleets. Fine dividers and aligned figures keep related readings together. Open **Flotten verwalten** to see the same resources without a surrounding HoloCard above the fleet table. All figures are illustrative.
 
-The first shared styles use a system font, tabular figures, a common spacing scale and restrained blue surfaces. Short cyan labels mark sections. Amber draws attention to shortages. HoloCards frame related content with corner accents and a static glow. Resource values use quieter surfaces so adjacent figures remain easy to scan. The starfield belongs to the surrounding layout. Its twinkle stops when the reader requests reduced motion.
+The first shared styles use a system font, tabular figures and a common spacing scale. A HoloCard sets the local light for labels, icons, readings, dividers and meters. Positive hourly rates follow that light. Zero uses muted text. Deficits remain amber.
 
-In Storybook, compare **Normalbetrieb**, **Wasserknappheit** and **Angriffsalarm** under **Kolonie → Frosthafen**. An attack on the player's own colony should be unmistakable even during a shortage. The [presentation pilot](../../frontend/README.md#design-system-inventory) proposes a steady red edge, a siren symbol and a prominent colony name. The amber supply warning remains available. These examples use sample data and define no attack or notification mechanics.
+Compare **Normalbetrieb** and both **Angriffsalarm** stories. All four displays turn red during an attack. The readings stay the same. The pulsing example varies only the glow around the edges. Reduced motion keeps the light steady and stops the starfield twinkle. The [examples](../../frontend/README.md#design-system-inventory) define no attack or notification mechanics.
 
 Compare **Frosthafen** under **Kolonie → HoloCard** and **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**, with their **Neutral** stories. Check legibility and information density on phones and desktops. The static encyclopedia uses the same card on a plain page. See [the presentation review](https://github.com/bwoester/cold-frontier/issues/191) and [browser checks](../automated-verification.md#project-site-checks).
 

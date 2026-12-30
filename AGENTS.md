@@ -20,6 +20,11 @@
 - During current development there is no general technical backward compatibility or prototype-data migration requirement. Replace obsolete APIs and formats rather than introducing compatibility wrappers unless a concrete requirement exists. Preserve accepted gameplay contracts and agreed legacy build isolation. Reassess compatibility before operating a persistent product.
 - Keep changes small, understandable and independently reviewable. For consequential architecture changes, present alternatives and obtain owner approval before implementation; do not merge or close issues on behalf of the owner without authorization. Report tests actually executed, limitations and unresolved questions. Agent choice is task-dependent; the same rules apply to all agents.
 
+## Frontend components
+
+- Use [shared colour roles](frontend/README.md#colour-roles-and-review) for new and changed UI. HoloCard maps the parent's light to local roles. Keep reusable children independent of the frame and attack state. Use ProductionRate for hourly readings. Positive rates follow the local accent, zero follows muted text and deficits stay amber. Preserve unrelated status, selection and focus colours.
+- When changing or reviewing display content, compare the rendered component under ice and attack lighting with the same data. Flag fixed hues on neutral content, lighting logic in children and changes leaking outside the display. Report the story, states checked and any justified exceptions or gaps.
+
 ## GitHub workflow
 
 - In pull request descriptions, use GitHub's closing keyword `Closes #<issue-number>` for each issue fully resolved by the PR, so merging into the default branch closes it automatically. Use `Refs #<issue-number>` for partial work, related issues, or overarching tracking issues with remaining scope. Verify acceptance criteria before using a closing keyword; this convention does not authorize merging or manually closing issues without owner approval.

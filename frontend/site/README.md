@@ -40,6 +40,43 @@ the project hub. It refreshes main and one PR while retaining the other.
 It also checks 404s after removal and the same URLs after reopening.
 It does not publish or test GitHub permissions or build ordering.
 
+## Profile the halo pulse
+
+Use the [manual Chromium probe](profile-pulse.mjs) to isolate the animation
+strategy on one built twelve-stock attack story. Run from `frontend/` with
+Node 24. Use a checkout containing the reviewed revision of PR #305.
+Set `CHROMIUM` to an installed browser or install Playwright's Chromium.
+Keep other workloads off the machine during capture.
+
+```sh
+npm run build-storybook
+python3 -m http.server 6006 --bind 127.0.0.1 --directory storybook-static
+```
+
+In another terminal, extract the previous animation from Git. The probe loads
+it into the test page alone. The old styles are absent from the shipped app.
+
+```sh
+git show 9ff830d98425dcac865309c7c20c4762cfd591c5:frontend/src/components/protected/ColonyOverview.stories.css > /tmp/pulse-before.css
+node site/profile-pulse.mjs http://127.0.0.1:6006/ /tmp/pulse-before.css
+TRACE=1 node site/profile-pulse.mjs http://127.0.0.1:6006/ /tmp/pulse-before.css
+```
+
+Headless Chromium uses a 390 × 844 viewport and `--disable-gpu`. The same
+page, readings, red light and twinkling stars stay mounted. The script rotates
+three conditions across three runs. **steady** disables the halo animation,
+**before** enables the previous inherited CSS animation and **after** runs
+the production opacity animation. Each sample settles for one second before
+measuring three five-second cycles. Scrolling traverses the available range
+and back every 2.5 seconds using `requestAnimationFrame`.
+
+Report the median for each condition and activity. CDP style duration is part
+of main-thread task duration. Frame callback counts and p95 gaps describe
+scheduling. The separate trace pass counts paint, layer and draw events once
+per case. Event availability varies by Chromium version. Neither measurement
+establishes physical frame presentation, touch latency, GPU load or battery
+cost. Avoid absolute timing thresholds in CI.
+
 ## Building encyclopedia
 
 [Regenerate the catalog](../../tooling/README.md) after editing building content.
@@ -237,9 +274,10 @@ old hub and deep links can return 404. Main and other previews keep their files.
 
 ### Rollout and recovery
 
-After merge check the first main run, then the publisher. On draft #293, open
-the check, reload a documentation article and the GameLayout story on a phone,
-then compare both with main. Verify refresh at the same URL on a new commit.
+After a merge, check the main run and the publisher. On an open PR, follow
+the preview check, reload a documentation article and the Frosthafen
+**Normalbetrieb** story on a phone, then compare both with main. Verify that
+a new commit refreshes the same URL.
 
 Check the last successful **deploy** job and its **bundle** commit to identify
 the published revisions. To retry a failed deployment or recover after inactivity,

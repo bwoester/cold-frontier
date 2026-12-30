@@ -4,6 +4,13 @@ import { mkdirSync } from 'node:fs'
 
 import players from '../../tooling/generated/players.json' with { type: 'json' }
 import playable from '../../tooling/generated/playable.json' with { type: 'json' }
+import {
+  checkDisplays,
+  checkProjection,
+  checkStocks,
+  expectRelit,
+  expectSynchronousPulse,
+} from './displays.mjs'
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -49,10 +56,18 @@ try {
   expect(players.map((p) => p.id)).toEqual(mine ? ['iron-mine'] : [])
   await expect(plain.locator('.entry')).toHaveCount(players.length)
   if (mine) {
-    const card = plain.locator('.entry .cf-panel').first()
+    const card = plain.locator('.entry .holo-card').first()
     await expect(card).toBeVisible()
     await expect(card).toHaveCSS('font-variant-numeric', 'tabular-nums')
-    await expect(plain.locator('.stars')).toHaveCount(0)
+    await expect(plain.locator('.stars, .entry .card-title')).toHaveCount(0)
+    await expect(card.locator('dl.cf-inset')).toContainText('Production per game hour')
+    for (const width of [320, 1366]) {
+      await plain.setViewportSize({ width, height: 900 })
+      // The card's halo extends over its border. Check the content and the enclosing entry.
+      for (const box of [plain.locator('.entry').first(), card.locator('.sheet')]) {
+        expect(await box.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+      }
+    }
   }
   await plain.close()
 
@@ -428,6 +443,10 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('storybook/?path=/story/design-system--overview')
     const guide = story.getByRole('main')
+    await expect(guide.getByRole('link', { name: 'HoloCard Playground' })).toHaveAttribute(
+      'href',
+      './?path=/story/design-system--holo-card-playground',
+    )
     const accent = guide.locator('[data-sample="--cf-ice"]')
     const readout = accent.locator('..').locator('code').last()
     await expect(readout).toHaveText(/^#[0-9a-f]{6}$/)
@@ -450,15 +469,20 @@ try {
     // Locate the originals by content, independently of the guide's source selectors.
     const dashboard = guide.locator('#Interaktion')
     for (const [role, label] of [
+      ['Kolonietitel', 'Frosthafen'],
+      ['Gewinnrate', '+120/h'],
       ['HoloCard-Titel', '« Bauaufträge »'],
       ['Aktiver Bauauftrag', 'Eisförderanlage'],
       ['Bauzeit', '01:42:08'],
       ['Bauauftrag in Warteschlange', 'Wohnkomplex'],
       ['Flottensumme', '12 Schiffe'],
-      ['Versorgungswarnung', 'Versorgung prüfen'],
+      ['Verlustrate', '-60/h'],
       ['Link', 'Zur Übersicht'],
     ]) {
-      const source = dashboard.getByText(label)
+      const source =
+        role === 'Kolonietitel'
+          ? dashboard.getByRole('heading', { name: label })
+          : dashboard.getByText(label)
       const sample = guide.locator(`#Typografie [data-sample="${role}"]`)
       await expect(source).toBeVisible()
       await expect(sample).toHaveText(label)
@@ -482,9 +506,9 @@ try {
       await expect(readout).toHaveText('#ffffff')
       // The title readout resolves the mixed highlight from the rendered HoloCard.
       await expect(guide.locator('#Flächen').getByText('#ffffff', { exact: true })).toBeVisible()
-      await expect(guide.locator('[data-sample="text-ice bg-night"]').locator('..')).toContainText(
-        '21.00 : 1',
-      )
+      await expect(
+        guide.locator('[data-sample="text-accent bg-night"]').locator('..'),
+      ).toContainText('21.00 : 1')
     } finally {
       await root.evaluate((el) => {
         el.style.removeProperty('--cf-ice')
@@ -493,32 +517,28 @@ try {
     }
     await expect(readout).toHaveText(original)
 
-    // The alarm is independent of ordinary warnings, production and menu selection.
+    // The warning role drives deficits independently of attack lighting.
     const attackSwatch = guide.locator('[data-sample="--cf-attack"]')
-    const alarm = guide.locator('.game-attack')
-    const initial = await attackSwatch.evaluate((el) => getComputedStyle(el).backgroundColor)
-    const otherRoles = () =>
-      dashboard
-        .locator('.game-warning, .text-warning, .game-link[aria-current="page"]')
-        .evaluateAll((elements) =>
-          elements.map((el) => {
-            const { color, backgroundColor, boxShadow } = getComputedStyle(el)
-            return [color, backgroundColor, boxShadow]
-          }),
-        )
-    const unchanged = await otherRoles()
-    expect(unchanged).toHaveLength(3)
-    await expect(alarm).toHaveCSS('border-top-color', initial)
+    const warningSwatch = guide.locator('[data-sample="--cf-warning"]')
+    const deficit = dashboard.getByText('-60/h')
+    const warning = await warningSwatch.evaluate((el) => getComputedStyle(el).backgroundColor)
+    await expect(deficit).toHaveCSS('color', warning)
     try {
       await root.evaluate((el) => el.style.setProperty('--cf-attack', '#cc00ff'))
       await expect(attackSwatch).toHaveCSS('background-color', 'rgb(204, 0, 255)')
       await expect(attackSwatch.locator('..')).toContainText('#cc00ff')
-      await expect(alarm).toHaveCSS('border-top-color', 'rgb(204, 0, 255)')
-      expect(await otherRoles()).toEqual(unchanged)
+      await expect(deficit).toHaveCSS('color', warning)
+      await root.evaluate((el) => el.style.setProperty('--cf-warning', 'yellow'))
+      await expect(warningSwatch).toHaveCSS('background-color', 'rgb(255, 255, 0)')
+      await expect(deficit).toHaveCSS('color', 'rgb(255, 255, 0)')
+      await expect(attackSwatch).toHaveCSS('background-color', 'rgb(204, 0, 255)')
     } finally {
-      await root.evaluate((el) => el.style.removeProperty('--cf-attack'))
+      await root.evaluate((el) => {
+        el.style.removeProperty('--cf-attack')
+        el.style.removeProperty('--cf-warning')
+      })
     }
-    await expect(alarm).toHaveCSS('border-top-color', initial)
+    await expect(deficit).toHaveCSS('color', warning)
     const sections = guide.getByRole('navigation', { name: 'Abschnitte' })
     const back = guide.locator('#Typografie').getByRole('link', { name: 'Nach oben' }).first()
     await sections.getByRole('link', { name: 'Typografie' }).press('Enter')
@@ -548,7 +568,7 @@ try {
         await spacing('--cf-gap'),
       )
     const inset = await spacing('--cf-pad')
-    const cards = story.locator('.holo-card')
+    const cards = story.locator('.holo-card:has(> .card-title)')
     const checkCardLayout = async () => {
       await expect(cards.first().locator('..')).toHaveCSS('gap', inset)
       for (const card of await cards.all()) {
@@ -586,101 +606,66 @@ try {
           return [color, backgroundColor, borderTopColor, boxShadow]
         }),
       )
-    let blue, red, unchangedRoles, blueControls, redControls
-    for (const scenario of [
-      'normalbetrieb',
-      'wasserknappheit',
-      'angriffsalarm',
-      'angriffsalarm-puls',
-    ]) {
+    let blue, red
+    const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
+    const gameLink = (name) => story.getByRole('link', { name, exact: true })
+    for (const scenario of ['normalbetrieb', 'angriffsalarm', 'angriffsalarm-puls']) {
       await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
       await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
-      const warning = story.getByText('Wasser reicht noch 6 Stunden')
-      const attack = story.getByText('Angriff auf Frosthafen')
-      const hasAttack = scenario.startsWith('angriffsalarm')
-      await expect(warning).toHaveCount(scenario === 'normalbetrieb' ? 0 : 1)
-      await expect(attack).toHaveCount(hasAttack ? 1 : 0)
+      const pulse = scenario === 'angriffsalarm-puls'
+      const projection = await checkProjection(story, 4, scenario !== 'normalbetrieb')
+      expect(projection.readings.map((row) => row.rate)).toContain('-60/h')
+      // Reduced motion keeps all four displays steady at full intensity.
       await expect(cards).toHaveCount(2)
-      // Start with reduced motion. The experiment must match static red at full intensity.
       const [frame, fleetFrame] = await cardFrames()
       expect(fleetFrame).toEqual(frame)
-      expect(frame).toMatchObject({ animationName: 'none', opacity: '1' })
+      const roles = await colours('.game-link, .text-warning')
+      const contentStyles = await colours(
+        '.holo-card:has(> .card-title) :is(.game-meter, .border-line, .game-action, strong, dd, .text-muted)',
+      )
+      expect(contentStyles).toHaveLength(9)
+      const state = { projection, frame, roles, contentStyles }
       if (scenario === 'normalbetrieb') {
-        blue = frame
-        continue
-      }
-      const roles = await colours(
-        '.game-warning, .game-link, .cf-inset .game-meter, .text-gain, .text-warning, .cf-quantity, .holo-card strong, .holo-card dd',
-      )
-      const controls = await colours(
-        '.holo-card .game-meter, .holo-card .border-line, .game-action',
-      )
-      expect(controls).toHaveLength(3)
-      if (!hasAttack) {
-        expect(frame).toEqual(blue)
-        unchangedRoles = roles
-        blueControls = controls
+        blue = state
+      } else if (pulse) {
+        expect(state).toEqual(red)
       } else {
-        expect(roles).toEqual(unchangedRoles)
-        await expect(story.locator('.game-attack')).toHaveCSS('border-top-color', initial)
-        await expect(story.locator('.game-attack svg')).toBeVisible()
-        await expect(attack).toBeVisible()
-      }
-      if (scenario === 'angriffsalarm') {
-        red = frame
-        redControls = controls
+        red = state
+        expect(roles).toEqual(blue.roles)
+        expectRelit(blue.projection, projection)
         for (const key of ['edge', 'background', 'glow', 'title'])
-          expect(red[key]).not.toBe(blue[key])
-        controls.forEach((value, i) => expect(value).not.toEqual(blueControls[i]))
-      }
-      const pulse = scenario === 'angriffsalarm-puls'
-      if (pulse) {
-        expect(frame).toEqual(red)
-        expect(controls).toEqual(redControls)
+          expect(frame[key]).not.toBe(blue.frame[key])
+        contentStyles.forEach((value, i) => expect(value).not.toEqual(blue.contentStyles[i]))
       }
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       if (pulse) {
-        const animations = await cards.evaluateAll((elements) =>
-          Promise.all(
-            elements.map(async (el) => {
-              const [animation] = el.getAnimations({ subtree: true })
-              await animation.ready
-              return [
-                animation.startTime,
-                animation.effect.getTiming().duration,
-                animation.effect.pseudoElement,
-              ]
-            }),
-          ),
-        )
-        expect(animations[0]).toEqual([expect.any(Number), 5000, '::before'])
-        expect(animations[0]).toEqual(animations[1])
+        await expectSynchronousPulse(story.locator('.holo-pulse'))
       } else {
         expect(await cardFrames()).toEqual([frame, frame])
       }
-      if (hasAttack) await expect(story.locator('.game-attack')).toHaveCSS('animation-name', 'none')
-      await expect(warning).toBeVisible()
       await checkCardLayout()
-      await capture(scenario === 'angriffsalarm' ? 'attack' : scenario)
+      await capture(scenario)
       if (mobile) {
         await page.setViewportSize({ width: 320, height: 844 })
         await checkCardLayout()
       }
-      const summary = story.locator('.game-warning summary')
-      await summary.press('Enter')
-      await expect(story.getByText(/Fehlmenge 60/)).toBeVisible()
-      await summary.press('Enter')
-      await page.keyboard.press('Tab')
+      await (mobile ? gameMenu : gameLink('Abmelden')).press('Tab')
       await expect(story.locator('.game-action')).toBeFocused()
       await page.keyboard.press('Enter')
       await expect(story.getByRole('table', { name: 'Flottenbewegungen' })).toBeVisible()
-      expect(await cardFrames()).toEqual([blue])
+      expect(await cardFrames()).toEqual([blue.frame])
+      await expect(story.locator('.holo-pulse, .emergency-light')).toHaveCount(0)
+      await expect(story.locator('.holo-card')).toHaveCount(1)
+      await expect(story.locator('.holo-card dl[aria-label="Ressourcen"]')).toHaveCount(0)
+      const fleet = await checkStocks(story, 4)
+      expect(fleet.readings.map((row) => row.value)).toEqual(
+        projection.readings.map((row) => row.value),
+      )
       if (mobile) await page.setViewportSize({ width, height: 844 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
     }
-    await page.goto('storybook/?path=/story/layout-gamelayout--cold-frontier')
-    const gameMenu = story.getByRole('button', { name: 'Spielmenü' })
-    const gameLink = (name) => story.getByRole('link', { name, exact: true })
+    await checkDisplays(page, story, mobile, capture)
+    await page.goto('storybook/?path=/story/kolonie-frosthafen--normalbetrieb')
     await expect(story.getByRole('heading', { name: 'Frosthafen' })).toBeVisible()
     await expect(story.locator('.stars')).toHaveCSS('animation-name', 'none')
     await capture('colony')
@@ -702,18 +687,20 @@ try {
     await expect(gameLink('Flotten')).toHaveAttribute('aria-current', 'page')
     await gameLink('Übersicht').click()
     await expect(story.getByRole('heading', { name: 'Ignis Prime' })).toBeVisible()
+    await expect(story.locator('.holo-card').first().getByText('Ignis Prime · Lager')).toBeVisible()
     if (mobile) await expect(gameMenu).toHaveAttribute('aria-expanded', 'false')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('storybook/?path=/story/kolonie-resourcepanel--frosthafen')
+    const standalone = await checkStocks(story, 4)
+    await expect(story.locator('.holo-card')).toHaveCount(0)
     await page.goto('storybook/?path=/story/kolonie-holocard--frosthafen')
     await expect(story.getByText('Frosthafen')).toBeVisible()
     await page.reload()
-    await story.getByText('Versorgung prüfen').click()
-    await expect(story.getByText(/Zufluss 40/)).toBeVisible()
-    const explanation = story.getByText(/reicht der Vorrat noch 6 Stunden/)
-    await expect(explanation).toBeVisible()
+    const framed = await checkStocks(story.locator('.holo-card'), 4)
+    expect(framed.readings.map((row) => row.value)).toEqual(
+      standalone.readings.map((row) => row.value),
+    )
     await capture('story')
-    await story.getByText('Versorgung prüfen').click()
-    await expect(explanation).toBeHidden()
     if (width === 390) await page.getByRole('button', { name: 'Open navigation menu' }).click()
     if (width > 760) {
       await expect(story.locator('.corner-accent')).toHaveCount(4)

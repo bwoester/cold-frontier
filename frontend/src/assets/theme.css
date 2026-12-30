@@ -10,6 +10,7 @@
   --color-surface: var(--cf-surface);
   --color-foreground: var(--cf-text);
   --color-ice: var(--cf-ice);
+  --color-accent: var(--cf-accent);
   --color-muted: var(--cf-muted);
   --color-line: var(--cf-line);
   --color-interactive: var(--cf-interactive);

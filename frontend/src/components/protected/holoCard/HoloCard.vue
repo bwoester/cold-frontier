@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 const props = defineProps({
+  flush: Boolean,
   title: { type: String, default: '' },
   accent: {
     type: String,
@@ -9,6 +10,20 @@ const props = defineProps({
     validator: (value: string) => ['all', 'none', 'top', 'bottom', 'left', 'right'].includes(value),
   },
 })
+
+// All halos use the document timeline, even when a card appears mid-cycle.
+// Align each CSS animation once. No frame-by-frame work in Vue or inherited styles.
+function alignHalo(event: AnimationEvent) {
+  if (event.pseudoElement !== '::before') return
+  const card = event.currentTarget as HTMLElement
+  const halo = card
+    .getAnimations({ subtree: true })
+    .find(
+      (animation) =>
+        animation instanceof CSSAnimation && animation.animationName === event.animationName,
+    )
+  if (halo) halo.startTime = 0
+}
 
 const corners = computed(() =>
   ['top-left', 'top-right', 'bottom-left', 'bottom-right'].filter(
@@ -18,7 +33,7 @@ const corners = computed(() =>
 </script>
 
 <template>
-  <div class="cf-panel holo-card">
+  <div class="cf-panel holo-card" :class="{ flush }" @animationstart.self="alignHalo">
     <i
       v-for="corner in corners"
       :key="corner"
@@ -29,7 +44,8 @@ const corners = computed(() =>
     <div v-if="title" class="cf-label card-title">
       <span aria-hidden="true">«</span> {{ title }} <span aria-hidden="true">»</span>
     </div>
-    <slot />
+    <div v-if="flush" class="media"><slot /></div>
+    <slot v-else />
   </div>
 </template>
 
@@ -42,18 +58,33 @@ const corners = computed(() =>
   --holo-glow: color-mix(in srgb, var(--holo-beam) var(--holo-strength), transparent);
   --holo-highlight: color-mix(in srgb, var(--holo-light) 18%, white);
   --holo-edge: color-mix(in srgb, var(--holo-light) 55%, white);
-  --holo-base: color-mix(in srgb, var(--cf-night) 25%, rgb(0 0 0 / 80%));
+  --holo-lines: repeating-linear-gradient(
+    transparent 0 2px,
+    color-mix(in srgb, var(--holo-glow) 5%, transparent) 2px 3px
+  );
+
+  /* Resolve neutral roles once at the display boundary. Status and focus stay independent. */
+  --cf-accent: color-mix(in srgb, var(--holo-light) 65%, white);
+  --cf-text: color-mix(in srgb, var(--holo-light) 7%, white);
+  --cf-muted: color-mix(in srgb, var(--holo-light) 24%, #d2d6dc);
+  --cf-interactive: var(--holo-highlight);
+  --cf-line: color-mix(in srgb, var(--holo-edge) 32%, transparent);
+  --cf-highlight: color-mix(in srgb, var(--holo-glow) 18%, transparent);
+  --cf-control-edge: color-mix(in srgb, var(--holo-edge) 75%, transparent);
+  --cf-control-light: color-mix(in srgb, var(--holo-glow) 55%, transparent);
+  --cf-night: color-mix(in srgb, var(--holo-light) 6%, black);
+  --cf-surface: color-mix(in srgb, var(--holo-light) 12%, black);
+  --cf-panel-fill: var(--cf-surface);
+  --cf-inset-fill: color-mix(in srgb, var(--cf-night) 70%, transparent);
+  --cf-glow: none;
+  --cf-image-overlay: var(--holo-lines), color-mix(in srgb, var(--holo-glow) 12%, transparent);
 
   position: relative;
+  isolation: isolate;
   min-width: 0;
   padding: var(--cf-gap);
   border-color: var(--holo-edge);
-  background:
-    repeating-linear-gradient(
-      transparent 0 2px,
-      color-mix(in srgb, var(--holo-glow) 5%, transparent) 2px 3px
-    ),
-    color-mix(in srgb, var(--holo-glow) 13%, var(--holo-base));
+  background: var(--holo-lines), color-mix(in srgb, var(--holo-glow) 13%, rgb(0 2 6 / 85%));
   box-shadow:
     0 0 2px var(--holo-glow),
     inset 0 0 2px var(--holo-glow);
@@ -64,6 +95,7 @@ const corners = computed(() =>
   content: '';
   position: absolute;
   inset: -1px;
+  z-index: 1;
   border: 1px solid transparent;
   border-radius: inherit;
   box-shadow:
@@ -74,8 +106,38 @@ const corners = computed(() =>
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .holo-pulse .holo-card::before {
+    animation: halo var(--pulse-period, 5s) ease-in-out infinite;
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .holo-card:has(> .card-title) {
   padding: var(--cf-pad);
+}
+
+.holo-card.flush {
+  padding: 0;
+}
+
+.flush .card-title {
+  margin: var(--cf-pad);
+}
+
+/* Clip full-bleed content, leaving the halo free to extend outside the card. */
+.media {
+  overflow: hidden;
+  border-radius: calc(var(--cf-radius) - 1px);
 }
 
 .card-title {
@@ -86,42 +148,9 @@ const corners = computed(() =>
   text-shadow: 0 0 8px var(--holo-glow);
 }
 
-:slotted(.border-line) {
-  border-color: var(--holo-edge);
-}
-
-:slotted(.game-meter) {
-  color: color-mix(in srgb, var(--holo-edge) var(--holo-strength), var(--holo-beam));
-  background-color: var(--holo-base);
-  box-shadow:
-    0 0 0 1px var(--holo-light),
-    0 0 5px var(--holo-glow);
-}
-
-:slotted(.game-meter::-webkit-progress-value) {
-  border-radius: var(--cf-radius);
-  box-shadow: 0 0 6px var(--holo-glow);
-}
-:slotted(.game-meter::-moz-progress-bar) {
-  border-radius: var(--cf-radius);
-  box-shadow: 0 0 6px var(--holo-glow);
-}
-
-:slotted(.game-action) {
-  color: var(--holo-highlight);
-  text-shadow: 0 0 6px var(--holo-glow);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--holo-edge) 80%, transparent);
-  background-color: color-mix(in srgb, var(--holo-glow) 18%, transparent);
-}
-
-@media (hover: hover) {
-  :slotted(.game-action:hover) {
-    background-color: color-mix(in srgb, var(--holo-glow) 32%, transparent);
-  }
-}
-
 .corner-accent {
   position: absolute;
+  z-index: 2;
   width: 1.75rem;
   height: 1.75rem;
   border: 0 solid white;
