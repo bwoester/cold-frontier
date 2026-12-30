@@ -64,7 +64,7 @@ const authProviders = [
     <div class="register-container flex-1 flex items-center justify-center p-8">
       <div class="auth-card cf-panel">
         <div class="register-header mb-8 text-center">
-          <h1 class="text-4xl font-bold mb-4 text-light">Join the Galaxy</h1>
+          <h1 class="text-4xl font-bold mb-4 text-foreground">Join the Galaxy</h1>
           <p class="text-muted text-lg leading-relaxed">Create your account and begin your quest to dominate the Cold Frontier</p>
         </div>
 

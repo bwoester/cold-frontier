@@ -2,18 +2,32 @@
    Keep the page background and resets out of the documentation. */
 :root {
   --cf-font: ui-sans-serif, system-ui, sans-serif;
+  --cf-compact-size: 0.875rem;
   --cf-unit: 0.25rem;
+  --cf-tight: calc(2 * var(--cf-unit));
   --cf-gap: calc(3 * var(--cf-unit));
   --cf-pad: calc(4 * var(--cf-unit));
   --cf-radius: 0.75rem;
+
   --cf-night: #060f21;
+  --cf-surface: #0f172a;
   --cf-text: #edf6ff;
   --cf-muted: #b6cce2;
   --cf-ice: #8beaff;
-  --cf-warning: #ffda80;
   --cf-line: rgb(114 211 255 / 24%);
   --cf-highlight: rgb(75 222 255 / 16%);
   --cf-glow: 0 0 24px rgb(0 174 255 / 10%), 0 8px 24px rgb(0 0 0 / 22%);
+
+  --cf-interactive: var(--cf-ice);
+  --cf-selection: var(--cf-ice);
+  --cf-focus: white;
+  --cf-action: #3554cf;
+  --cf-brand: #a6baff;
+
+  --cf-gain: var(--cf-ice);
+  --cf-warning: #ffda80;
+  /* Reserved for an attack on the player's own colony. */
+  --cf-attack: #ff3344;
 }
 
 .cf-panel {
@@ -21,30 +35,66 @@
   border: 1px solid var(--cf-line);
   border-radius: var(--cf-radius);
   box-shadow: var(--cf-glow);
-  font: 1rem/1.5 var(--cf-font);
   color: var(--cf-text);
-  font-variant-numeric: tabular-nums;
 }
 
 .cf-inset {
   background: rgb(5 18 39 / 72%);
   border: 1px solid var(--cf-line);
   border-radius: calc(2 * var(--cf-unit));
-  font-variant-numeric: tabular-nums;
+}
+
+.cf-body,
+.cf-panel {
+  font: 1rem/1.5 var(--cf-font);
+  letter-spacing: normal;
+}
+
+.cf-compact {
+  font: var(--cf-compact-size) / 1.25rem var(--cf-font);
+  letter-spacing: normal;
+}
+
+.cf-title {
+  font: 600 1.875rem/2.25rem var(--cf-font);
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 64rem) {
+  .cf-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.cf-heading {
+  font: 650 1.5rem/1.25 var(--cf-font);
+  letter-spacing: -0.02em;
 }
 
 .cf-label {
-  font-size: 0.75rem;
-  line-height: 1.4;
-  font-weight: 600;
+  font: 600 0.75rem/1.4 var(--cf-font);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--cf-ice);
 }
 
-.cf-heading {
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+.cf-quantity {
+  font: 700 1rem/1.5 var(--cf-font);
+  letter-spacing: normal;
+}
+
+.cf-figure {
+  font: 0.75rem/1rem var(--cf-font);
+  letter-spacing: normal;
+}
+
+/* The font shorthand resets numeric variants, including those inherited from a panel. */
+.cf-panel,
+.cf-inset,
+.cf-compact,
+.cf-heading,
+.cf-quantity,
+.cf-figure {
+  font-variant-numeric: tabular-nums;
 }

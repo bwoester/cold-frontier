@@ -3,8 +3,13 @@ import { create } from 'storybook/theming/create'
 
 addons.setConfig({
   layoutCustomisations: {
-    // Give the scrollable guide the space otherwise occupied by an empty Controls panel.
-    showPanel: ({ storyId }, visible) => (storyId === 'design-system--overview' ? false : visible),
+    // Leave room for the guide and both dashboard cards in the lighting comparison.
+    showPanel: ({ storyId }, visible) =>
+      storyId === 'design-system--overview' ||
+      storyId === 'kolonie-frosthafen--wasserknappheit' ||
+      storyId?.startsWith('kolonie-frosthafen--angriffsalarm')
+        ? false
+        : visible,
   },
   theme: create({
     base: 'light',

@@ -4,40 +4,40 @@
 @import './protected.css';
 @source not "../explainers";
 
-@theme {
-  --color-primary: oklch(0.59 0.2223 268.91);
-  --color-primary-dark: oklch(0.5 0.2223 268.91);
-  --color-secondary: oklch(0.76 0.1811 155.62);
-  --color-dark: oklch(0.21 0.0542 270.26);
-  --color-darker: oklch(0.16 0.0409 269.62);
-  --color-darkest: oklch(0.14 0.0317 270.28);
-  --color-light: oklch(0.96 0.0182 269.09);
-}
-
 @theme inline {
   --font-sans: var(--cf-font);
   --color-night: var(--cf-night);
+  --color-surface: var(--cf-surface);
+  --color-foreground: var(--cf-text);
   --color-ice: var(--cf-ice);
   --color-muted: var(--cf-muted);
   --color-line: var(--cf-line);
+  --color-interactive: var(--cf-interactive);
+  --color-selection: var(--cf-selection);
+  --color-action: var(--cf-action);
+  --color-brand: var(--cf-brand);
+  --color-gain: var(--cf-gain);
   --color-warning: var(--cf-warning);
+  --color-attack: var(--cf-attack);
   --spacing: var(--cf-unit);
+  --spacing-tight: var(--cf-tight);
+  --spacing-panel: var(--cf-gap);
+  --spacing-inset: var(--cf-pad);
 }
 
 @layer base {
   body {
-    @apply bg-slate-900 font-sans;
-    color: var(--cf-text);
+    @apply bg-surface font-sans text-foreground;
   }
 
   :focus-visible {
-    outline: 2px solid var(--cf-ice);
+    outline: 2px solid var(--cf-focus);
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .cf-link {
-    @apply cursor-pointer font-medium text-ice underline-offset-4 hover:underline;
+    @apply cursor-pointer font-medium text-interactive underline-offset-4 hover:underline;
   }
 }

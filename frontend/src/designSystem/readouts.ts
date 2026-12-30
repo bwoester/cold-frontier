@@ -20,6 +20,7 @@ export function useReadouts(guide: Ref<HTMLElement | null>) {
           'fontFamily',
           'fontSize',
           'fontWeight',
+          'fontVariantNumeric',
           'lineHeight',
           'letterSpacing',
           'textTransform',

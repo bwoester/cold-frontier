@@ -1,0 +1,16 @@
+/* The shared projection stays static. Only the light around its edge breathes here. */
+@media (prefers-reduced-motion: no-preference) {
+  .frosthafen-pulse .emergency-light .holo-card::before {
+    animation: frosthafen-light 5s ease-in-out infinite;
+  }
+}
+
+@keyframes frosthafen-light {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}

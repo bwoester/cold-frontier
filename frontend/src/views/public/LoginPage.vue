@@ -82,7 +82,7 @@ onMounted(() => {
     <div class="login-container flex-1 flex items-center justify-center p-8">
       <div class="auth-card cf-panel">
         <div class="login-header mb-8">
-          <h1 class="text-4xl font-bold mb-4 text-light">Welcome Back</h1>
+          <h1 class="text-4xl font-bold mb-4 text-foreground">Welcome Back</h1>
           <p class="text-muted text-lg leading-relaxed">Login to continue your conquest of the
             Cold Frontier</p>
         </div>

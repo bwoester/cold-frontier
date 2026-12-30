@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { Snowflake } from '@lucide/vue'
 import StarsBackground from '../components/StarsBackground.vue'
+import AttackAlarm from '../components/protected/AttackAlarm.vue'
 import ColonyNavigation from '../components/protected/ColonyNavigation.vue'
 import HoloCard from '../components/protected/holoCard/HoloCard.vue'
 import ColonyOverview from '../components/protected/ColonyOverview.vue'
@@ -26,6 +27,7 @@ const metrics = {
 } as const
 const guide = ref<HTMLElement | null>(null)
 const styles = useReadouts(guide)
+const alarmContrast = computed(() => contrast(styles.value.alarm))
 const contrasts = computed(() =>
   pairs.map(([sample, classes]) => ({
     sample,
@@ -50,8 +52,10 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           <div class="cf-label flex items-center gap-2">
             <Snowflake aria-hidden="true" /> Cold Frontier
           </div>
-          <h1 class="mt-2 text-3xl font-semibold tracking-tight lg:text-4xl">Design System</h1>
-          <p class="mt-1 text-sm text-muted">Bestandsaufnahme · Spiel und öffentlicher Bereich</p>
+          <h1 class="cf-title mt-tight">Design System</h1>
+          <p class="mt-1 text-sm text-muted">
+            Gestaltungsregeln für Spiel und öffentlichen Bereich
+          </p>
         </div>
       </div>
       <nav aria-label="Abschnitte" class="flex flex-wrap gap-x-6 px-5 text-sm sm:px-8">
@@ -69,6 +73,11 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
 
     <section id="Farben" class="space-y-4">
       <h2 class="cf-heading">Farben</h2>
+      <p class="cf-body text-muted">
+        Links, Auswahl und Zuwachs teilen den Eiston. Die aktive Seite hat eine gefüllte Fläche, der
+        Tastaturfokus einen weißen Außenring. Öffentliche Hauptaktionen zeigen hellen Text auf
+        kräftigem Blau. Die Wortmarke nutzt helles Blau auf dunklem Grund.
+      </p>
       <div v-for="(colors, title) in palettes" :key="title">
         <h3 class="cf-label mb-2">{{ title }}</h3>
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
@@ -79,7 +88,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
               :class="swatch"
             />
             <p class="text-sm">{{ use }}</p>
-            <code class="block text-xs text-muted">{{ name }}</code>
+            <code class="block text-xs text-muted wrap-anywhere">{{ name }}</code>
             <code class="block text-xs text-muted" :title="styles[name]?.backgroundColor">{{
               swatchValue(styles[name]?.backgroundColor)
             }}</code>
@@ -87,11 +96,51 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         </div>
       </div>
 
-      <div class="cf-inset space-y-3 p-4">
+      <div class="grid items-center gap-panel lg:grid-cols-2">
+        <div>
+          <AttackAlarm colony="Frosthafen" data-sample="alarm" />
+          <p class="cf-compact mt-tight text-muted">
+            <code>AttackAlarm</code> · Text auf Grundfarbe
+            <span v-if="alarmContrast" :class="{ 'text-warning': alarmContrast < 4.5 }">
+              {{ alarmContrast.toFixed(2) }} : 1 {{ alarmContrast < 4.5 ? '· unter AA' : '' }}
+            </span>
+            <span v-else>Nicht messbar</span>
+          </p>
+        </div>
+        <p class="cf-compact">
+          Rot bleibt dem Angriff auf die eigene Kolonie vorbehalten. Sirene, Fettdruck und
+          Koloniename machen die Gefahr auch ohne Farbe erkennbar. Knappheit bleibt bernsteinfarben.
+          Vergleiche die Karten bei gleicher Wasserknappheit in
+          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--wasserknappheit"
+            >Eisblau</a
+          >, bei
+          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--angriffsalarm"
+            >Angriffsalarm</a
+          >
+          und im
+          <a
+            class="cf-link"
+            target="_top"
+            href="./?path=/story/kolonie-frosthafen--angriffsalarm-puls"
+            >Puls-Experiment</a
+          >. Im
+          <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
+            >Normalbetrieb</a
+          >
+          wächst der Wasservorrat.
+        </p>
+      </div>
+      <div class="cf-inset space-y-panel p-inset">
         <h3 class="cf-label">Textkontrast · sRGB</h3>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div v-for="{ sample, classes, ratio } in contrasts" :key="classes">
-            <div :data-sample="classes" :class="classes" class="rounded-md px-3 py-2">
+            <div
+              :data-sample="classes"
+              :class="[
+                classes,
+                classes === 'btn-primary' ? 'w-full' : 'rounded-md px-panel py-tight',
+              ]"
+            >
               {{ sample }}
             </div>
             <div class="mt-1 flex flex-col gap-1">
@@ -114,8 +163,10 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
 
     <section id="Typografie" class="space-y-3">
       <h2 class="cf-heading">Typografie</h2>
-      <p class="text-sm text-muted">
-        Schriftfamilie · <code>{{ styles.Kartentext?.fontFamily }}</code>
+      <p class="cf-compact text-muted">
+        Der Kolonietitel steht über dem Panorama. Für Flotten, Gebäude und andere Arbeitsbereiche
+        genügt <code>cf-heading</code>. Mengen und Raten nutzen tabellarische Ziffern.
+        <br />Schriftfamilie · <code>{{ styles.Kartentext?.fontFamily }}</code>
       </p>
       <div v-for="(roles, group) in typography" :key="group">
         <h3 class="cf-label mb-2">{{ group }}</h3>
@@ -135,7 +186,7 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
                 :data-sample="role"
                 :data-from="from"
                 class="pointer-events-none"
-                :class="[classes, { 'px-2 py-1': classes === 'cf-panel' }]"
+                :class="classes"
                 >{{ sample }}</span
               >
               <code
@@ -214,20 +265,25 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         </div>
         <div class="space-y-3 text-sm">
           <p class="text-muted">
-            Die Balken zeigen die tatsächliche Breite. Cyan markiert den freien Raum zwischen und um
-            die Elemente.
+            Cyan zeigt den freien Raum. Zwischen zwei HoloCards lässt <code>gap-inset</code>
+            Platz für beide Leuchtkanten. Die Karte mit Titel nutzt denselben Abstand innen und
+            unter dem Titel. Ohne Titel bleibt der Rahmen kompakt, etwa im Gebäudelexikon.
           </p>
           <div
-            v-for="gap in ['gap-2', 'gap-3']"
+            v-for="(label, gap) in {
+              'gap-tight': 'Ressourcen',
+              'gap-panel': 'Gruppen',
+              'gap-inset': 'HoloCards',
+            }"
             :key="gap"
             class="grid grid-cols-2 rounded-lg bg-ice"
             :class="gap"
           >
             <code class="bg-night p-2">{{ gap }}</code>
-            <span class="bg-night p-2">{{ gap === 'gap-2' ? 'Ressourcen' : 'Karten' }}</span>
+            <span class="bg-night p-2">{{ label }}</span>
           </div>
-          <div class="rounded-lg bg-ice p-4">
-            <p class="bg-night p-2"><code>p-4</code> · Innenabstand</p>
+          <div class="rounded-lg bg-ice p-inset">
+            <p class="bg-night p-2"><code>p-inset</code> · Innenabstand</p>
           </div>
         </div>
       </div>
@@ -276,10 +332,15 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             Schatten und Licht · <code>{{ styles[key]?.boxShadow }}</code>
           </dd>
           <dd v-if="key === 'holo'">
-            Wie cf-panel mit Ecken und {{ styles[key]?.backdropFilter }}
+            Innenabstand {{ styles[key]?.paddingTop }} · Feine Scanlinien auf dunkler Fläche. Die
+            Kontur strahlt nach innen und außen. <code>--cf-holo-light</code> und
+            <code>--cf-holo-strength</code> steuern das Licht der Kartengruppe. Zahlen und Fokusring
+            behalten ihre Farbe.
           </dd>
           <dd v-if="key === '.card-title'">
-            Licht · <code>{{ styles[key]?.textShadow }}</code>
+            Abstand zur ersten Zeile {{ styles[key]?.marginBottom }} · Farbe
+            <code>{{ swatchValue(styles[key]?.color) }}</code> · Licht
+            <code>{{ styles[key]?.textShadow }}</code>
           </dd>
         </div>
       </dl>
@@ -309,9 +370,9 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             <h3 class="cf-label">Zustände im Spiel</h3>
             <RouterLink class="cf-link" to="/game">Zur Übersicht</RouterLink>
             <p class="text-sm text-muted">
-              <code>game-link</code> markiert die aktive Seite mit einer Kontur. Bei Hover erhalten
-              Menü und <code>game-action</code> eine Fläche, <code>cf-link</code> eine
-              Unterstreichung.
+              <code>game-link</code> markiert die aktive Seite mit einer Innenkontur. Der weiße
+              Fokusring liegt außen. Bei Hover erhalten Menü und <code>game-action</code> eine
+              Fläche, <code>cf-link</code> eine Unterstreichung.
             </p>
             <label class="flex flex-wrap items-center gap-3 text-sm">
               <select disabled class="game-field">
@@ -333,8 +394,10 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
               <a class="btn-secondary" target="_self" href="#start">Nach oben</a>
             </div>
             <p class="text-sm text-muted">
-              <code>btn-primary</code> und <code>btn-secondary</code> bewegen sich bei Hover auch
-              mit reduzierter Bewegung.
+              <code>btn-primary</code> und <code>btn-secondary</code> heben sich bei Hover nur an,
+              wenn Bewegung erlaubt ist. Das Alarmbanner bleibt statisch. Nur im
+              Storybook-Experiment pulsiert das Licht an beiden Kartenrändern im Fünf-Sekunden-Takt.
+              Bei reduzierter Bewegung leuchten sie durchgehend rot.
             </p>
           </div>
           <div class="cf-inset p-3">

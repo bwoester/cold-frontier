@@ -1,13 +1,16 @@
 @layer components {
-  /* Common button styles used across the application */
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-block rounded-lg px-5 py-panel text-center font-medium text-foreground;
+    @apply motion-safe:transition motion-safe:duration-300 motion-safe:hover:-translate-y-0.5;
+  }
+
   .btn-primary {
-    @apply inline-block px-5 py-3 bg-primary text-slate-100 font-medium rounded-lg text-center transition-all duration-300
-    hover:bg-primary/90 hover:transform-[translateY(-2px)] hover:shadow-lg hover:shadow-primary/30;
+    @apply bg-action hover:shadow-lg hover:shadow-action/30;
   }
 
   .btn-secondary {
-    @apply inline-block px-5 py-3 bg-transparent border border-primary text-slate-100 font-medium rounded-lg text-center transition-all duration-300
-    hover:bg-primary/10 hover:transform-[translateY(-2px)];
+    @apply border border-brand hover:bg-brand/10;
   }
 
   .auth-card {

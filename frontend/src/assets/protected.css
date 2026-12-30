@@ -1,25 +1,24 @@
 @layer components {
   .game-field {
-    @apply rounded-md border border-line bg-night p-2 text-sm text-ice;
+    @apply rounded-md border border-line bg-night p-tight text-sm text-interactive;
     color-scheme: dark;
   }
 
   .game-link {
-    @apply flex min-h-10 items-center gap-2.5 px-2 py-2 text-sm font-medium;
-    @apply motion-safe:transition-colors hover:bg-ice/10 hover:text-ice;
+    @apply flex min-h-10 items-center gap-tight p-tight text-sm font-medium;
+    @apply motion-safe:transition-colors hover:bg-interactive/10 hover:text-interactive;
   }
 
   .game-link[aria-current='page'] {
-    @apply text-ice inset-ring inset-ring-ice/60;
-    background: var(--cf-highlight);
+    @apply bg-selection/15 text-selection inset-ring inset-ring-selection/60;
   }
 
   .game-action {
-    @apply flex items-center gap-2 rounded-md bg-ice/10 px-3 py-2 text-sm text-ice hover:bg-ice/20;
+    @apply flex items-center gap-tight rounded-md bg-interactive/10 px-panel py-tight text-sm text-interactive hover:bg-interactive/20;
   }
 
   .game-warning {
-    @apply rounded-lg border border-warning/50 bg-warning/5 px-4 py-3 text-sm text-warning;
+    @apply rounded-lg border border-warning/50 bg-warning/5 px-inset py-panel text-sm text-warning;
   }
 
   .game-table {
@@ -27,7 +26,7 @@
   }
 
   .game-table :is(th, td) {
-    @apply p-2;
+    @apply p-tight;
   }
 
   .game-table th {

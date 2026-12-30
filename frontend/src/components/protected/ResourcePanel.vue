@@ -16,11 +16,11 @@ defineProps<{
 </script>
 
 <template>
-  <dl aria-label="Ressourcen" class="grid grid-cols-2 gap-2 xl:grid-cols-4">
+  <dl aria-label="Ressourcen" class="grid grid-cols-2 gap-tight xl:grid-cols-4">
     <div
       v-for="(resource, key) in resources"
       :key="key"
-      class="cf-inset grid items-center gap-x-2 gap-y-1 p-2 sm:grid-cols-[auto_1fr] sm:p-3"
+      class="cf-inset grid items-center gap-x-tight gap-y-1 p-tight sm:grid-cols-[auto_1fr] sm:p-panel"
     >
       <dt class="cf-label sm:col-start-2">{{ resource.name }}</dt>
       <dd
@@ -30,14 +30,16 @@ defineProps<{
         <span v-if="typeof resource.icon === 'string'">{{ resource.icon }}</span>
         <component :is="resource.icon" v-else :size="26" />
       </dd>
-      <dd class="flex flex-wrap items-baseline justify-between gap-x-2 sm:col-start-2">
+      <dd class="flex flex-wrap items-baseline justify-between gap-x-tight sm:col-start-2">
         <span>
-          <strong>{{ resource.stock.toLocaleString('de-DE') }}</strong>
-          <span class="text-xs text-muted"> / {{ resource.capacity.toLocaleString('de-DE') }}</span>
+          <strong class="cf-quantity">{{ resource.stock.toLocaleString('de-DE') }}</strong>
+          <span class="cf-figure text-muted">
+            / {{ resource.capacity.toLocaleString('de-DE') }}</span
+          >
         </span>
         <span
-          class="text-xs"
-          :class="resource.production.startsWith('-') ? 'text-warning' : 'text-ice'"
+          class="cf-figure"
+          :class="resource.production.startsWith('-') ? 'text-warning' : 'text-gain'"
         >
           {{ resource.production }}
         </span>
