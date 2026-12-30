@@ -100,16 +100,43 @@ and supply data in one place. The frame choices stay in the
 Compare all four displays in [normal operation](http://localhost:6006/?path=/story/kolonie-displayvergleich--normalbetrieb),
 [static alarm](http://localhost:6006/?path=/story/kolonie-displayvergleich--alarm)
 and [pulsing alarm](http://localhost:6006/?path=/story/kolonie-displayvergleich--puls).
-Only the dashboard sets the group's light. Each HoloCard maps it to the
-[shared roles](src/components/protected/holoCard/README.md#local-lighting)
-for its whole subtree. Use `text-accent` for symbols, `cf-label` for captions
-and `game-meter` for capacity. Use `text-gain` and `text-warning` for production
-rates so they retain their meaning under any lighting.
+These views vary the supply situation as well as the light. To isolate
+the effect of lighting, follow the [colour review](#colour-roles-and-review).
 
 Use [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
 to inspect the light inherited by two cards and compare it with a third
 outside the group. On phones open Controls with the bottom-right button.
 The readouts use the rendered cards. **Zurücksetzen** resets the story args.
+
+### Colour roles and review
+
+Choose colours by purpose. The parent sets the light and
+[HoloCard](src/components/protected/holoCard/README.md#local-lighting)
+maps it to shared roles throughout the subtree. For example, a resource
+icon uses `text-accent` and SVG `currentColor`. A positive rate uses
+`text-gain`. Both can look blue by default, but only the icon follows
+the light. In plain CSS the corresponding roles are `--cf-accent` and
+`--cf-gain`.
+
+Use this checklist when implementing or reviewing display content.
+
+1. **Check the source.** Use shared roles and controls such as `cf-label`
+   and `game-meter`. Flag fixed colours, `text-ice` or `--cf-ice` on
+   neutral content, selectors that reach into child markup for lighting,
+   and attack props used only for styling. Explain any fixed decoration.
+2. **Change only the light.** Render the affected component inside a card
+   with the same data in both states. In [Displayvergleich → B](http://localhost:6006/?path=/story/kolonie-displayvergleich--ressourcen)
+   switch **Beleuchtung** from **Eisblau** to **Angriff**. Check labels,
+   icons, quantities, progress bars, borders and surfaces, including those
+   inside nested components. A changing frame alone is insufficient.
+3. **Check what stays stable.** Gains, deficits, warnings, selection and
+   visible keyboard focus keep their own colours. An unframed sibling
+   stays unchanged. In B, **Ressourcen → Display · Eis** also lets you
+   reset just the resource display while the other cards stay red.
+
+In the PR, link the story you checked and record what changed, what stayed
+stable and any gaps. For regressions, follow the [browser checks](site/displays.mjs)
+and compare computed styles on the affected elements across states.
 
 ### Design system inventory
 
@@ -173,7 +200,8 @@ A clearer disabled select treatment remains open. Game links have no disabled st
 The choice of frames and emergency lighting in the [display study](#composing-displays)
 remains open for [#191](https://github.com/bwoester/cold-frontier/issues/191).
 Try a building overview with a heading, HoloCard, ResourcePanel, progress and
-an action. Broader migration and binding agent instructions remain open in
+an action. The [colour rules](../AGENTS.md#frontend-components) already apply.
+Broader migration and the proposed component discovery workflow remain open in
 [#301](https://github.com/bwoester/cold-frontier/issues/301). Trial the guidance
 with only the player task “Find out whether I can afford a mine and see what
 is still missing”. Record discovery gaps, reuse and custom styling before

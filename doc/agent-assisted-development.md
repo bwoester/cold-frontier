@@ -73,7 +73,7 @@ Design experiments should address both efficient, information-dense colony manag
 
 1. Describe the player action and the states to compare. Search the local catalogue for a reusable example. Follow the [frontend instructions](../frontend/README.md#reuse-and-review-a-component) for commands and optional tooling.
 2. Check the Vue source and story controls for constraints and conditional rendering. For example, an empty HoloCard title removes both the heading and its brackets. The `OhneTitel` story changes only the title argument, keeping the example content constant.
-3. Exercise the interaction and record [what was tested](automated-verification.md#project-site-checks). Distinguish tests run by an agent from instructions it read.
+3. Exercise the interaction and record [what was tested](automated-verification.md#project-site-checks). For display content, follow the [colour inheritance checklist](../frontend/README.md#colour-roles-and-review). Distinguish tests run by an agent from instructions it read.
 4. Group current stories for local review when useful. A group alone cannot show what changed between revisions. For remote review, share comparable before-and-after captures at the same viewport and state. Ask the reviewer to assess readability, usability and fit with the design vision.
 
 ### Storybook plugin and test limitations
