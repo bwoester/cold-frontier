@@ -34,8 +34,8 @@
             "description": "",
             "tags": [],
             "required": true,
-            "type": "Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>",
-            "schema": "Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>",
+            "type": "Stocks",
+            "schema": "Stocks",
             "declarations": []
           },
           {
@@ -304,18 +304,18 @@
           "description": "",
           "type": {
             "name": "other",
-            "value": "Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>",
+            "value": "Stocks",
             "required": true
           },
           "table": {
             "type": {
-              "summary": "Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>"
+              "summary": "Stocks"
             },
             "category": "props"
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type ResourcePanelProps = {\n  continuous?: boolean;\n  resources: Record<string, { name: string; stock: number; capacity: number; production: string; icon: string | Component; }>;\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type ResourcePanelProps = {\n  continuous?: boolean;\n  resources: Stocks;\n}\n```",
       "renderer": "vue3"
     }
   }

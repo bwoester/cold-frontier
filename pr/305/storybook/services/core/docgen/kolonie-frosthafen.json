@@ -58,6 +58,41 @@
             "declarations": []
           },
           {
+            "name": "pulse",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "stocks",
+            "global": false,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "Stocks | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "Stocks | undefined",
+              "schema": [
+                "undefined",
+                "Stocks"
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "key",
             "global": true,
             "description": "",
@@ -301,29 +336,7 @@
         "events": [],
         "slots": [
           {
-            "name": "panorama",
-            "type": "{}",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "object",
-              "type": "{}"
-            },
-            "declarations": []
-          },
-          {
-            "name": "resources",
-            "type": "{ resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; }",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "object",
-              "type": "{ resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; }"
-            },
-            "declarations": []
-          },
-          {
-            "name": "panoramaAfterResources",
+            "name": "indicators",
             "type": "{}",
             "description": "",
             "tags": [],
@@ -383,36 +396,37 @@
             "category": "props"
           }
         },
-        "panorama": {
-          "name": "panorama",
+        "pulse": {
+          "name": "pulse",
           "description": "",
           "type": {
-            "name": "other",
-            "value": "{}"
+            "name": "boolean",
+            "required": false
           },
           "table": {
             "type": {
-              "summary": "{}"
+              "summary": "boolean"
             },
-            "category": "slots"
+            "category": "props"
           }
         },
-        "resources": {
-          "name": "resources",
+        "stocks": {
+          "name": "stocks",
           "description": "",
           "type": {
             "name": "other",
-            "value": "{ resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; }"
+            "value": "Stocks | undefined",
+            "required": false
           },
           "table": {
             "type": {
-              "summary": "{ resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; }"
+              "summary": "Stocks"
             },
-            "category": "slots"
+            "category": "props"
           }
         },
-        "panoramaAfterResources": {
-          "name": "panoramaAfterResources",
+        "indicators": {
+          "name": "indicators",
           "description": "",
           "type": {
             "name": "other",
@@ -426,7 +440,7 @@
           }
         }
       },
-      "apiDescription": "## Props\n\n```\nexport type ColonyOverviewProps = {\n  colony: string;\n  /** @default true */\n  waterShortage?: boolean;\n  underAttack?: boolean;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyOverviewSlots = {\n  panorama: {};\n  resources: { resources: { water: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; ice: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; iron: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; silicon: { name: string; stock: number; production: string; capacity: number; icon: LucideIcon; }; }; };\n  panoramaAfterResources: {};\n}\n```",
+      "apiDescription": "## Props\n\n```\nexport type ColonyOverviewProps = {\n  colony: string;\n  /** @default true */\n  waterShortage?: boolean;\n  underAttack?: boolean;\n  pulse?: boolean;\n  stocks?: Stocks;\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyOverviewSlots = {\n  indicators: {};\n}\n```",
       "renderer": "vue3"
     }
   }
