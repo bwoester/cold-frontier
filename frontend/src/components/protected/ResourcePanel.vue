@@ -81,8 +81,8 @@ defineProps<{
 </template>
 
 <style scoped>
-/* Leave room for the rate with wider system fonts in narrow columns. */
-@container (width < 9rem) {
+/* Narrow columns need room for the rate and, on larger screens, the icon. */
+@container (width < 12rem) {
   .continuous dt {
     text-transform: none;
     letter-spacing: normal;
