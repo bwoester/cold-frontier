@@ -1,0 +1,1 @@
+@media (prefers-reduced-motion: no-preference){.frosthafen-pulse.emergency-light .holo-card:before,.holo-pulse .holo-card:before{animation:frosthafen-light var(--pulse-period, 5s) ease-in-out infinite}}@keyframes frosthafen-light{0%,to{opacity:.4}50%{opacity:1}}

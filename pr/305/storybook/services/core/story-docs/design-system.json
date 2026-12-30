@@ -1,0 +1,34 @@
+{
+  "components": {
+    "design-system": {
+      "id": "design-system",
+      "name": "DesignSystem",
+      "path": "./src/designSystem/DesignSystem.stories.ts",
+      "stories": {
+        "design-system--overview": {
+          "id": "design-system--overview",
+          "name": "Overview",
+          "snippet": "<script lang=\"ts\" setup>\nimport DesignSystem from './DesignSystem.vue';\n</script>\n\n<template>\n  <DesignSystem />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DesignSystem from './DesignSystem.vue';\n</script>\n\n<template>\n  <DesignSystem",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "design-system--holo-card-playground": {
+          "id": "design-system--holo-card-playground",
+          "name": "HoloCard Playground",
+          "warning": "No static snippet: the `render` function could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

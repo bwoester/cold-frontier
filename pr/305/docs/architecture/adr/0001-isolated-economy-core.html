@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 0001 — Isolated economy core · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../site.css">
+
+
+<script defer src="../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 0b6a158cf4d5</div>
+<header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/adr/0001-isolated-economy-core.md" href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/architecture/adr/0001-isolated-economy-core.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary><a href="../../architecture/index.html">Architecture</a></summary><div><details open><summary><a href="../../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../../architecture/adr/0001-isolated-economy-core.html" aria-current="page">ADR 0001 — Isolated economy core</a></div></details></div></details></nav></details>
+
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:ADR 0001 — Isolated economy core"><h1 id="adr-0001--isolated-economy-core">ADR 0001 — Isolated economy core</h1>
+<p>Status: Accepted</p>
+<p>Context: the prototype couples business logic to fine-grained stored values and NATS-specific abstractions; accepted settlement differs from legacy behavior. Owner values familiar tooling and independent maintainability.</p>
+<p>Alternatives: refactor in place (reuse but risks mixing incompatible semantics); isolated module (clear boundary, unfamiliar new code); new complete backend structure (premature scope).</p>
+<p>Decision: isolated new Java/Gradle module in the same repository, separate namespace and no legacy dependency. Current LTS Java and current stable compatible Gradle; precise versions pending planning. Legacy remains runnable; new tests in overall build/CI. See <a href="../economy-core.html#1-isolation-and-build">guidelines</a>.</p>
+<p>Consequences: selective reuse needs justification; integration comes later. Small vertical increments and review mitigate unfamiliar code. No speculative language bridges or compatibility layer.</p>
+<p>Revisit if actual integration or measured performance warrants changes. <a href="https://github.com/bwoester/cold-frontier/issues/105#issuecomment-7453215932">Owner decision and discussion</a>.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

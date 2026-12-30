@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economy workload and quality scenarios · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 0b6a158cf4d5</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/architecture/workload-model.md" href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/architecture/workload-model.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary><a href="../architecture/index.html">Architecture</a></summary><div><a href="../architecture/workload-model.html" aria-current="page">Economy workload and quality scenarios</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#operating-goals">Operating goals</a>
+<a class="h2" href="#construction-estimate">Construction estimate</a>
+<a class="h2" href="#reference-colonies">Reference colonies</a>
+<a class="h2" href="#quality-scenarios">Quality scenarios</a>
+<a class="h2" href="#system-experiments">System experiments</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Economy workload and quality scenarios"><h1 id="economy-workload-and-quality-scenarios">Economy workload and quality scenarios</h1>
+<p><strong>Proposed planning model.</strong> These estimates guide experiments. Gameplay limits, measured capacity and deployment choices remain open. See the <a href="economy-core.html">economy core guidelines</a> and <a href="simulation-baseline/index.html">historical coordinator baseline</a>.</p>
+<h2 id="operating-goals">Operating goals</h2>
+<p>Keep a privately funded hobby game inexpensive to run even for a handful of players. Compare idle resource use, work per operation and operational complexity. No monthly budget or revenue assumption applies. Aim to accommodate threefold growth by adding capacity. Measure how well independent colonies can share work across instances before selecting a topology.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align:right">Active players</th>
+<th style="text-align:right">Colonies at eight per active player</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Development</td>
+<td style="text-align:right">1–10</td>
+<td style="text-align:right">8–80</td>
+</tr>
+<tr>
+<td>Closed test</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">400</td>
+</tr>
+<tr>
+<td>Small community</td>
+<td style="text-align:right">250</td>
+<td style="text-align:right">2,000</td>
+</tr>
+<tr>
+<td>Reference world</td>
+<td style="text-align:right">2,500</td>
+<td style="text-align:right">20,000</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td style="text-align:right">7,500</td>
+<td style="text-align:right">60,000</td>
+</tr>
+</tbody>
+</table>
+<p>The reference assumes half of 5,000 registered players are active. Vary expansion from one to eight planets including home. Count economically relevant colonies of inactive accounts separately. Offline colonies may still receive deliveries or affect other players. The activity window and the treatment of abandoned colonies remain open.</p>
+<p>Separate four quantities when reporting capacity.</p>
+<ul>
+<li><strong>World size</strong> counts all relevant colonies, including unloaded ones.</li>
+<li><strong>Concurrency</strong> counts online players. Trial inputs of 10% and 30% of active players give 250 and 750 in the reference world. Replace these guesses with observed sessions when available.</li>
+<li><strong>Work</strong> depends on actions per second, external events, scheduled work and elapsed simulation time per request. Report each input. A session count alone gives no request rate.</li>
+<li><strong>Resident state</strong> depends on which colonies each instance holds. Estimate live colony bytes by summing resident counts times measured checkpoint bytes per profile. Account separately for shared definitions, runtime overhead and peak working memory.</li>
+</ul>
+<p>Test growth and short bursts separately. Threefold growth implies no fixed per-instance headroom requirement.</p>
+<h2 id="construction-estimate">Construction estimate</h2>
+<p>Model 730 days (17,520 hours), one construction slot per planet and no build-time reduction. Start planets at months 0, 3, 6, 9, 12, 15, 18 and 21 using equal model months of 730 hours. The eight-planet interpretation includes home.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th style="text-align:right">Duration</th>
+<th style="text-align:right">Mean hours per building tested</th>
+<th style="text-align:right">Central value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early</td>
+<td style="text-align:right">5,840 h</td>
+<td style="text-align:right">3–4</td>
+<td style="text-align:right">3.5</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td style="text-align:right">5,840 h</td>
+<td style="text-align:right">6–8</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>Late</td>
+<td style="text-align:right">5,840 h</td>
+<td style="text-align:right">10–12</td>
+<td style="text-align:right">11</td>
+</tr>
+</tbody>
+</table>
+<p>For each planet, sum the hours it exists within each phase divided by that phase's mean build time. Multiply by queue utilization and round only after summing. This estimates construction volume, ignoring initial structures, losses, demolition and other uses of the queue. At full utilization the home planet yields about 3,034 buildings at central values and 3,504 at the shortest means.</p>
+<table>
+<thead>
+<tr>
+<th>Phase clock</th>
+<th style="text-align:right">Eight planets at 100%</th>
+<th style="text-align:right">At 75%</th>
+<th style="text-align:right">Reference world at 75%</th>
+<th style="text-align:right">Growth at 75%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global round thirds</td>
+<td style="text-align:right">10,666</td>
+<td style="text-align:right">7,999</td>
+<td style="text-align:right">20.0 million</td>
+<td style="text-align:right">60.0 million</td>
+</tr>
+<tr>
+<td>First 8, next 8 and remaining months of each colony</td>
+<td style="text-align:right">16,638</td>
+<td style="text-align:right">12,479</td>
+<td style="text-align:right">31.2 million</td>
+<td style="text-align:right">93.6 million</td>
+</tr>
+</tbody>
+</table>
+<p>A planet founded in month 21 gets 2,190 hours. It builds about 199 late buildings under the global clock or 626 early ones under the local clock at full utilization. Both clocks are sensitivity cases. The world totals assume every active player expands on schedule and 75% utilization is illustrative. Neither predicts average player behavior.</p>
+<h2 id="reference-colonies">Reference colonies</h2>
+<p>Use 10, 100, 500, 1,000, 1,500, 2,000 and 3,000 buildings to sample growth, 4,000 for the upper range and 6,000 for stress. Assume a catalog of at least 100 types, potentially all present together. Players choose their mix. These synthetic percentages by building count describe possible workloads.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th style="text-align:right">Types</th>
+<th style="text-align:right">Extraction</th>
+<th style="text-align:right">Processing</th>
+<th style="text-align:right">Energy</th>
+<th style="text-align:right">Housing</th>
+<th style="text-align:right">Storage</th>
+<th style="text-align:right">Other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generalist</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">20%</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">20%</td>
+</tr>
+<tr>
+<td>Industry</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">60%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">8%</td>
+<td style="text-align:right">2%</td>
+</tr>
+<tr>
+<td>Extraction</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">65%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">8%</td>
+<td style="text-align:right">2%</td>
+</tr>
+</tbody>
+</table>
+<p>Start with 1,000 buildings per profile. Compare a dominant single mine type plus support with a 200-type expansion stress case at 3,000. Use supported definitions and positive population. Record actual counts, supply and any substitutions. Keep unsupported categories explicit as gaps. Do not invent mechanics to fill them.</p>
+<p>Hold building count and mix fixed while varying aligned versus staggered progress and retry deadlines. Report distinct pools, deposits and operating states. Compare surplus, near balance, one shortage, coupled shortages, widespread shutdown, recovery and declining yields selectively. Reuse existing fixtures and vary one dimension at a time where feasible. Avoid a full Cartesian product.</p>
+<h2 id="quality-scenarios">Quality scenarios</h2>
+<p>The following are measurement proposals. Preserve domain results throughout. Set latency and resource thresholds after baseline measurements.</p>
+<table>
+<thead>
+<tr>
+<th>Investigation</th>
+<th>Stimulus and expected response</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/81">#81</a> Advancement</td>
+<td>Advance stable and staggered production by 1 s, 1 h, 12 h and 14 days where feasible. Compare one advance with partitioned execution including a timed delivery. Preserve effective order, outcomes and continuation state.</td>
+<td>CPU and elapsed time, internal boundaries, work per simulated hour, costs of restore and output separately. Record infeasible runs and distinguish legacy from core.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/135">#135</a> Allocation</td>
+<td>Repeat steady work and aligned versus staggered recovery after warmup.</td>
+<td>Temporary bytes per operation, dominant sites, GC time and pauses.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/136">#136</a> Residency</td>
+<td>Retain checkpoints after releasing transient results. Resume and compare with uninterrupted execution.</td>
+<td>Live bytes per colony by size and state diversity, shared data counted once.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/137">#137</a> Aging</td>
+<td>Repeat comparable work over two simulated years with stable and changing supply. Keep exact arithmetic.</td>
+<td>Numerator and denominator bit lengths, intermediate peaks and time for equal work at successive ages.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bwoester/cold-frontier/issues/138">#138</a> Shutdown</td>
+<td>Compare a feasible control with one removal, many removals and cascading shortages. Replay the decision.</td>
+<td>Candidate trials, validation cost and total time relative to control.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="system-experiments">System experiments</h2>
+<p>These later experiments require application coordination beyond the core studies.</p>
+<ul>
+<li><strong>Small deployment and growth.</strong> Replay a fixed action and external event trace per player at the operating points above. Compare one and several workers on equivalent hardware where feasible. Report idle memory, CPU, throughput, queue growth and p50/p95/p99 response times alongside worker counts. Check results against a serial reference.</li>
+<li><strong>Cold return.</strong> Compare resident execution with restoring after 12 hours offline, including an intervening delivery and an externally visible event. Measure reads, writes, restore, catch-up and end-to-end delay. Affected parties must observe effects at the correct effective time even before the owner returns. Pure login-triggered execution may fail this case.</li>
+<li><strong>Restart burst.</strong> After a simulated outage, replay synchronized and spread-out returns with identical inputs. Report peak memory, backlog drain time and tail latency. Verify no lost or duplicate effects during handoff.</li>
+</ul>
+<p>Persistence, eviction, partitioning and scheduling remain open. Report revision, commands, fixture inputs, environment, warmup, repetitions, raw results and limitations. Keep stress runs outside routine CI.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

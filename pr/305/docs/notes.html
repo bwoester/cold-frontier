@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game loop · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="./../site.css">
+
+
+<script defer src="./pagefind/pagefind-ui.js"></script>
+<script src="./mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',flowchart:{useMaxWidth:false},sequence:{useMaxWidth:false}})</script>
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 0b6a158cf4d5</div>
+<header><nav><a href="./../">← Cold Frontier</a><a href="./">Docs</a>
+<a href="./../storybook/">Storybook</a><a data-source="doc/notes.md" href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/notes.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="./index.html#docs:tree">All documents</a><a href="./notes.html" aria-current="page">Game loop</a></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#other">Other</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('./', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Game loop"><h1 id="game-loop">Game loop</h1>
+<p>These historical design notes describe the fixed-tick prototype. The <a href="game-design/colony-phases.html">current colony gameplay phases</a> govern the game-time simulation.</p>
+<ol>
+<li>
+<p>Input Processing</p>
+<p>Example:</p>
+<ul>
+<li>Players submit fleet movement orders, which take effect at the start of the tick.</li>
+<li>Players submit building construction orders, which take effect at the start of the tick.</li>
+</ul>
+</li>
+<li>
+<p>Resource Updates</p>
+<ul>
+<li>Calculate income and subtract maintenance costs.</li>
+<li>Apply effects like energy shortages or bonuses.</li>
+</ul>
+<p>Example: Mines produce resources, power plants consume fuel, research progresses.</p>
+</li>
+<li>
+<p>Building and Unit Production</p>
+<ul>
+<li>Check for completed buildings, units, and tech.</li>
+<li>Trigger construction completion events.</li>
+</ul>
+<p>Start any queued constructions that should begin this tick.</p>
+</li>
+<li>
+<p>Movement and Position Updates</p>
+<ul>
+<li>Move ships, convoys, or units.</li>
+<li>Update positions based on velocity, current paths, or warp mechanics.</li>
+</ul>
+<p>Resolve arrival events.</p>
+</li>
+<li>
+<p>Conflict Resolution</p>
+<ul>
+<li>Handle combat (space battles, ground combat).</li>
+<li>Compute outcomes based on engagement rules.</li>
+<li>Apply damage, destruction, or retreat mechanics.</li>
+</ul>
+</li>
+<li>
+<p>Player Visibility &amp; Sensor Updates</p>
+<ul>
+<li>Update fog of war and detected objects.</li>
+<li>Notify players of newly detected threats, anomalies, or fleets.</li>
+</ul>
+</li>
+<li>
+<p>Cleanup &amp; Persistence</p>
+<ul>
+<li>Remove dead objects (destroyed ships, depleted resources).</li>
+<li>Update player logs, database state, and notifications.</li>
+<li>Store only the changes since the last tick.</li>
+</ul>
+</li>
+</ol>
+<p>Considerations When Ordering Phases</p>
+<ul>
+<li>Resource updates first ensures all phases have correct values.</li>
+<li>Building completion before combat allows finished defenses to help.</li>
+<li>Movement before combat ensures battles happen at the correct location.</li>
+<li>Combat before persistence cleanup ensures destroyed units/buildings don’t interfere.</li>
+</ul>
+<h2 id="other">Other</h2>
+<ul>
+<li>Resource <strong>Production</strong> depends on
+<ul>
+<li>Resource <em>stock</em></li>
+<li>Workforce (population)
+<ul>
+<li>TODO is it another <em>resource</em>?</li>
+</ul>
+</li>
+<li>Available energy (another <em>resource</em>)</li>
+<li>Game modifiers</li>
+<li>Player modifiers</li>
+<li>Planet modifiers
+<ul>
+<li>Sol modifiers</li>
+<li>Gal modifiers</li>
+</ul>
+</li>
+<li>Available buildings</li>
+</ul>
+</li>
+</ul>
+<pre class="mermaid" data-pagefind-ignore>sequenceDiagram
+    GameLoop-&gt;&gt;Production: getProduction(tick)
+    Production-&gt;&gt;Stock: getStock(tick)
+    Stock-&gt;&gt;Production: StockMsg
+    Production-&gt;&gt;Modifiers: getModifiers(tick)
+    Modifiers-&gt;&gt;Production: ModifiersMsg
+    Production-&gt;&gt;Buildings: getBuildings(tick)
+    Buildings-&gt;&gt;Production: BuildingsMsg
+    Production-&gt;&gt;Production: Logic
+    Production-&gt;&gt;GameLoop: ProductionMsg
+
+</pre><ul>
+<li>Construction <strong>Progress</strong> depends on
+<ul>
+<li>Item specific construction time</li>
+<li>Delayed by
+<ul>
+<li>Energy shortage</li>
+<li>Workforce motivation</li>
+</ul>
+</li>
+<li>Modifiers</li>
+</ul>
+</li>
+</ul>
+<pre class="mermaid" data-pagefind-ignore>sequenceDiagram
+    actor Alice
+    Alice-&gt;&gt;Buildings: getBuildings(tick)
+    Buildings-&gt;&gt;Construction: getProgress(tick)
+    Construction-&gt;&gt;Buildings: ProgressMsg
+    Buildings-&gt;&gt;Teardown: getProgress(tick)
+    Teardown-&gt;&gt;Buildings: ProgressMsg
+    Buildings-&gt;&gt;Alice: BuildingsMsg
+
+</pre><pre class="mermaid" data-pagefind-ignore>graph TD
+  subgraph Player
+    A[Game Client]
+  end
+
+  subgraph Galaxy Zone
+    PlanetSim[Planet Simulation Service]
+    FleetSim[Fleet Simulation Service]
+    CombatService[Combat Service]
+    ResourceLedger[Accounting / Ledger Service]
+  end
+
+  subgraph Shared Services
+    Auth[Auth / Player Data]
+    Market[Market &amp; Trade]
+    Notification[Event Notification / SSE]
+  end
+
+  A --&gt;|Login| Auth
+  A --&gt;|View Planet| PlanetSim
+  A --&gt;|Send Fleet| FleetSim
+  A --&gt;|Build / Upgrade| PlanetSim
+  A --&gt;|Check Resources| ResourceLedger
+  A --&gt;|Market Info| Market
+  A --&gt;|Get Notified| Notification
+
+  PlanetSim --&gt;|Tick: Production| ResourceLedger
+  FleetSim --&gt;|Fleet Arrived| PlanetSim
+  FleetSim --&gt;|Fleet Entered Combat Zone| CombatService
+  CombatService --&gt;|Combat Outcome| FleetSim
+  PlanetSim --&gt;|Mining Impact| Market
+  Market --&gt;|Price Update| PlanetSim
+
+  PlanetSim --&gt; Notification
+  FleetSim --&gt; Notification
+  CombatService --&gt; Notification
+</pre>
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

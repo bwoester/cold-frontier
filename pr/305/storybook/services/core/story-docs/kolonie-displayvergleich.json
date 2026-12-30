@@ -1,0 +1,111 @@
+{
+  "components": {
+    "kolonie-displayvergleich": {
+      "id": "kolonie-displayvergleich",
+      "name": "DisplayComparison",
+      "path": "./src/components/protected/DisplayComparison.stories.ts",
+      "stories": {
+        "kolonie-displayvergleich--raster": {
+          "id": "kolonie-displayvergleich--raster",
+          "name": "A · Raster und Panel",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "kolonie-displayvergleich--ressourcen": {
+          "id": "kolonie-displayvergleich--ressourcen",
+          "name": "B · Ressourcendisplay",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison framedResources />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "attr",
+              "arg": "framedResources",
+              "text": " framedResources",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "framedResources"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "kolonie-displayvergleich--panorama": {
+          "id": "kolonie-displayvergleich--panorama",
+          "name": "C · Panoramadisplay",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison framedPanorama />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "attr",
+              "arg": "framedPanorama",
+              "text": " framedPanorama",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "framedPanorama"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        },
+        "kolonie-displayvergleich--angriff": {
+          "id": "kolonie-displayvergleich--angriff",
+          "name": "D · Ressourcendisplay bei Angriff",
+          "snippet": "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison attack framedResources />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DisplayComparison from './DisplayComparison.vue';\n</script>\n\n<template>\n  <DisplayComparison",
+            {
+              "kind": "attr",
+              "arg": "attack",
+              "text": " attack",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "framedResources",
+              "text": " framedResources",
+              "space": " "
+            },
+            {
+              "kind": "props",
+              "except": [
+                "framedResources",
+                "attack"
+              ],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend Design Vision · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 0b6a158cf4d5</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/frontend-design-vision.md" href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/frontend-design-vision.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/frontend-design-vision.html" aria-current="page">Frontend Design Vision</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#heritage-icewars">Heritage: IceWars</a>
+<a class="h2" href="#atmosphere-cold-deep-space">Atmosphere: Cold, deep space</a>
+<a class="h2" href="#futuristic-interface">Futuristic interface</a>
+<a class="h2" href="#modern-usability">Modern usability</a>
+<a class="h2" href="#proposed-design-principles">Proposed design principles</a>
+<a class="h2" href="#current-prototype">Current prototype</a>
+<a class="h2" href="#open-questions">Open questions</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Frontend Design Vision"><small data-pagefind-ignore>status: under-discussion · type: game-design</small><h1 id="frontend-design-vision">Frontend Design Vision</h1>
+<p><strong>Project goal — stated by the project owner on 2026-11-30.</strong> This document describes the intended player experience and visual identity, not the current implementation or an agreed frontend architecture.</p>
+<h2 id="heritage-icewars">Heritage: IceWars</h2>
+<p>Stay true to the original IceWars theme from a layout perspective. Preserve its recognisable browser strategy game heritage while modernising navigation, presentation and interaction. The <a href="https://github.com/bwoester/cold-frontier/pull/293">navigation review</a> settled on the Cold Frontier layout with alternating groups. Colony links start on the left, military links on the right, and communication links on the left again. Icons follow the same edge as their labels. The grouping carries the IceWars reference into the integrated sidebar and the collapsible phone menu.</p>
+<h2 id="atmosphere-cold-deep-space">Atmosphere: Cold, deep space</h2>
+<p>Cold Frontier should feel like deep space: cold, vast and distant. Deep blues and whites evoke ice and snow. A starfield with very subtle twinkling contributes to the atmosphere. The goal is a recognisable visual identity rather than a generic dark dashboard.</p>
+<h2 id="futuristic-interface">Futuristic interface</h2>
+<p>Holographic cards (HoloCards) and the starfield are intentional parts of the visual direction. Futuristic details should convey advanced technology without overwhelming the information being presented. The precise balance of transparency, highlights, motion and other effects remains open.</p>
+<h2 id="modern-usability">Modern usability</h2>
+<p>The interface must also be genuinely user-friendly, modern, easy to navigate and efficient to use. The visual identity should support, not compete with, the player's ability to understand information and perform actions.</p>
+<h2 id="proposed-design-principles">Proposed design principles</h2>
+<p>These are working interpretations for exploration, not additional accepted requirements:</p>
+<ul>
+<li>Use a restrained industrial science-fiction interface as the primary direction, with subtle immersive holographic accents.</li>
+<li>Make the overall interface atmospheric while keeping everyday controls and information calm, legible and predictable.</li>
+<li>Preserve blue and white as the defining atmospheric palette, while allowing distinct semantic colours for important states.</li>
+<li>Use motion purposefully; keep the starfield twinkle subtle and explore reduced-motion support.</li>
+<li>Prefer consistent navigation and reusable visual patterns over page-specific styling.</li>
+<li>Evaluate information density, accessibility, responsiveness and repeated management tasks alongside visual appeal.</li>
+<li>Let the humorous advisors complement the visual identity; see <a href="../personas/overall-tone.html">Narrative Tone</a>.</li>
+</ul>
+<h2 id="current-prototype">Current prototype</h2>
+<p>Open <strong>Layout → GameLayout → Cold Frontier</strong> in the <a href="../../storybook/">component catalogue</a>. The overview gives the colony a visual identity with a landscape, a resource summary and a supply warning. Open <strong>Flotten verwalten</strong> to see how a management page gives that space to a table while retaining the same navigation and resource display. All figures are illustrative.</p>
+<p>The first shared styles use a system font, tabular figures, a common spacing scale and restrained blue surfaces. Short cyan labels mark sections. Amber draws attention to shortages. HoloCards frame related content with corner accents and a static glow. Resource values use quieter surfaces so adjacent figures remain easy to scan. The starfield belongs to the surrounding layout. Its twinkle stops when the reader requests reduced motion.</p>
+<p>In Storybook, compare <strong>Normalbetrieb</strong>, <strong>Wasserknappheit</strong> and <strong>Angriffsalarm</strong> under <strong>Kolonie → Frosthafen</strong>. An attack on the player's own colony should be unmistakable even during a shortage. The <a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/frontend/README.md#design-system-inventory" data-source="frontend/README.md">presentation pilot</a> proposes a steady red edge, a siren symbol and a prominent colony name. The amber supply warning remains available. These examples use sample data and define no attack or notification mechanics.</p>
+<p>Compare <strong>Frosthafen</strong> under <strong>Kolonie → HoloCard</strong> and <strong>Kolonie → ResourcePanel</strong>, and <strong>Iron Mine</strong> under <strong>Encyclopedia → Buildings</strong>, with their <strong>Neutral</strong> stories. Check legibility and information density on phones and desktops. The static encyclopedia uses the same card on a plain page. See <a href="https://github.com/bwoester/cold-frontier/issues/191">the presentation review</a> and <a href="../automated-verification.html#project-site-checks">browser checks</a>.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>How prominent should holographic cards, transparency and animation be across different screens?</li>
+<li>What information density and navigation patterns work best on desktop and smaller screens?</li>
+<li>How should the public-facing area and the in-game interface share a visual identity?</li>
+<li>How should we validate usability and consistency across new screens?</li>
+</ul>
+<p>No frontend framework, CSS framework, component library, colour values, layout dimensions or implementation approach is decided here.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

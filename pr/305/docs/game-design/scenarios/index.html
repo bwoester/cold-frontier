@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colony economy scenarios · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../site.css">
+
+
+<script defer src="../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #305 · 0b6a158cf4d5</div>
+<header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/game-design/scenarios/README.md" href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/README.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><details open><summary><a href="../../game-design/scenarios/index.html" aria-current="page">Colony economy scenarios</a></summary><div></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#resource-names-in-tests">Resource names in tests</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Colony economy scenarios"><h1 id="colony-economy-scenarios">Colony economy scenarios</h1>
+<p>The <a href="../economy.html#resource-settlement-catalog">economy rules</a> and <a href="../colony-phases.html">phase order</a> define accepted behavior. Features tagged <code>@pending</code> describe cases awaiting implementation. The prototype suite excludes pending cases and cases tagged <code>@economy-core</code>. Both suites run the <code>@shared-extraction</code> cases. The core suite also runs <code>@economy-core</code> cases against the public colony simulation API.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Features</th>
+<th>How to read the expectations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planetary deposit depletion, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/deposit-extraction.feature" data-source="doc/game-design/scenarios/deposit-extraction.feature">Quadratic ice extraction</a></td>
+<td>Exact credit and funding times, the frozen floor, storage loss and a change of active mining capacity across restore.</td>
+</tr>
+<tr>
+<td>Accepted mixed recipes, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/resource-settlement.feature" data-source="doc/game-design/scenarios/resource-settlement.feature">Extraction and recipe settlement</a></td>
+<td>Both resource vocabularies, atomic funding, interrupted work and restore, competing discrete bills and 59/60/61-second player visibility.</td>
+</tr>
+<tr>
+<td>Ordinary sharing and resident protection, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/shared-input-allocation.feature" data-source="doc/game-design/scenarios/shared-input-allocation.feature">Shared input allocation</a></td>
+<td>Direct upkeep priority, joint progressive filling, cooling from actual work, an industrial expansion and drinking-water protection across exhaustion and restore.</td>
+</tr>
+<tr>
+<td>Shared continuous ingredients, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/resource-settlement.feature" data-source="doc/game-design/scenarios/resource-settlement.feature">Extraction and recipe settlement</a></td>
+<td>Waterworks and steelworks draw from one energy stock, with simultaneous inflow or exhaustion at a shared boundary.</td>
+</tr>
+<tr>
+<td>Resident drinking water, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/drinking-water-timing.feature" data-source="doc/game-design/scenarios/drinking-water-timing.feature">Drinking water</a></td>
+<td>Population-derived demand, exact exhaustion and immediate recovery across checkpoints.</td>
+</tr>
+<tr>
+<td>Accepted continuous extraction, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/resource-settlement.feature" data-source="doc/game-design/scenarios/resource-settlement.feature">Extraction and recipe settlement</a></td>
+<td>Three exact brine purchase outcomes at 99, 100 and 101 seconds, plus fractional chemical extraction with subdivision and restore.</td>
+</tr>
+<tr>
+<td>Mixed upkeep, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/mixed-upkeep.feature" data-source="doc/game-design/scenarios/mixed-upkeep.feature">Mixed upkeep</a></td>
+<td>Continuous exhaustion, pooled prepayment and retained coverage, mixed funding, feasible operating selection, activation and eight-hour retries against shared supply. Includes empty and already replenished water storage for a pump and generator due together.</td>
+</tr>
+<tr>
+<td>Accepted discrete extraction, bound in both suites</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/pooled-extraction.feature" data-source="doc/game-design/scenarios/pooled-extraction.feature">Pooled iron extraction</a>, <a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/production-progress.feature" data-source="doc/game-design/scenarios/production-progress.feature">iron progress</a></td>
+<td>Whole iron becomes available at the pooled crossing. Construction and repeated observations preserve prior progress.</td>
+</tr>
+<tr>
+<td>Shared storage, bound in the core</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/storage-settlement.feature" data-source="doc/game-design/scenarios/storage-settlement.feature">Storage settlement</a></td>
+<td>Zero-capacity transitions, instantaneous funding, elapsed flow, identified deliveries and aggregate loss. Includes delivery-funded store activation. Restart of a collapsed flow loop remains pending.</td>
+</tr>
+<tr>
+<td>Accepted delivery timing, pending</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/delivery-completion.feature" data-source="doc/game-design/scenarios/delivery-completion.feature">Delivery completion</a></td>
+<td>Authorization, cancellation, action visibility, gross transfer and aggregate overflow.</td>
+</tr>
+<tr>
+<td>Bound prototype regressions</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/water-production.feature" data-source="doc/game-design/scenarios/water-production.feature">Water production</a>, <a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/water-production-restart.feature" data-source="doc/game-design/scenarios/water-production-restart.feature">restart</a>, <a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/pooled-processing.feature" data-source="doc/game-design/scenarios/pooled-processing.feature">pooled processing</a></td>
+<td>The engine prepays energy and credits water at completion. Shared capacity and funded progress carry forward into the accepted model.</td>
+</tr>
+<tr>
+<td>Phase and billing coverage</td>
+<td><a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/colony-phases.feature" data-source="doc/game-design/scenarios/colony-phases.feature">Colony phases</a>, <a href="https://github.com/bwoester/cold-frontier/blob/0b6a158cf4d58acb13b2f661106ce057017ab96a/doc/game-design/scenarios/fixed-upkeep.feature" data-source="doc/game-design/scenarios/fixed-upkeep.feature">fixed upkeep</a></td>
+<td>The bound cases include whole-unit bill or credit timing and immediate storage loss. The core runs the #107 replacement outline at the same instant and one second later. Activation and player-action ordering still apply.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="resource-names-in-tests">Resource names in tests</h2>
+<p>Use Cold Frontier resource names in gameplay scenarios where they make the story easier to read or where the rule concerns a specific game resource. For example, residents drink water, and a waterworks uses ice and energy. Scenario rates and quantities are illustrative unless the scenario explicitly specifies catalog values.</p>
+<p>Use synthetic resources for targeted checks that generic settlement follows each resource definition when the names change. Declare the mode explicitly in the fixture. The generic settlement scenarios share these names:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Settlement</th>
+<th>Role in the current scenarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brine</code></td>
+<td>Continuous</td>
+<td>Pooled extraction and exact purchase affordability. Also the continuous output in the renamed mixed recipe.</td>
+</tr>
+<tr>
+<td><code>charge</code></td>
+<td>Continuous</td>
+<td>Continuous input in the renamed mixed recipe.</td>
+</tr>
+<tr>
+<td><code>pellet</code></td>
+<td>Discrete</td>
+<td>First discrete ingredient in the renamed mixed recipe.</td>
+</tr>
+<tr>
+<td><code>sleeve</code></td>
+<td>Discrete</td>
+<td>Second discrete ingredient, so atomic funding covers two distinct stock balances.</td>
+</tr>
+<tr>
+<td><code>insert</code></td>
+<td>Discrete</td>
+<td>Discrete output, tracked independently of the two funded inputs.</td>
+</tr>
+</tbody>
+</table>
+<p>Reuse these names in new generic settlement scenarios. Add a name to this list only when a specific test needs a distinct resource that the existing set cannot represent, and explain its role. These names are local to test catalogs.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
