@@ -42,6 +42,7 @@ Compare [Wasserwerk](wasserwerk.md) and test both readings in the [cold start](.
 
 - [KISS-01](../ships/kiss-01.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
+- [Starting a colony without power or fuel](../scenarios/cold-start.md)
 - [Umwandlung from input to output](../mechanics/conversion.md)
 - [Wasserwerk](wasserwerk.md)
 - [What arrived with a colony ship?](../analyses/colony-ships.md)

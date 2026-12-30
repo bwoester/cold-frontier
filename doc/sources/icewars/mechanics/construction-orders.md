@@ -283,6 +283,7 @@ withdraws the right to start buildings. Separate three questions.
 - [Imperiale Hilfsgüter](../resources/hilfsgueter.md)
 - [Lager and the last free slot](storage.md)
 - [Recycling after destruction](recycling.md)
+- [Stromerzeugung and the limits of each Kraftwerk](power-generation.md)
 
 <!-- /icewars:links -->
 

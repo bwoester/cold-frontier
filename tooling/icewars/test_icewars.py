@@ -536,11 +536,14 @@ class Pilot(unittest.TestCase):
         body = pages[SCENARIO].partition("<!-- icewars:links -->")[0]
         full = " ".join(body.partition("## How much iron")[2].partition("## ")[0].split())
         self.assertIn("[VV4A-Walzwerk](../buildings/walzwerk.md)", full)
+        self.assertIn("Start with 80 iron, 40 steel, no VV4A and 64 energy", full)
         self.assertIn("4 × 20 = 80 iron for 4 × 1 = 4 energy", full)
         self.assertIn("2 × 40 = 80 iron and deliver 2 × 20 = 40 steel for 2 × 20 = 40 energy", full)
         self.assertIn("40 steel and delivers 20 VV4A for 20 energy", full)
         self.assertIn("**Closing stocks** are 80 iron, 40 steel, 20 VV4A and zero energy", full)
         self.assertIn("4 + 40 + 20 = **64 energy**", full)
+        self.assertIn("At half, 40 iron makes 20 steel, which makes 10 VV4A. Iron rises by 40, steel stays level", full)
+        self.assertIn("4 + 20 + 10 = 34 energy", full)
         limited = " ".join(body.partition("## What if the steel runs out?")[2].partition("## ")[0].split())
         self.assertIn("20 + 20 − 40 = 0", limited)
         self.assertIn("2 + 20 + 20 = 42 energy", limited)
@@ -610,6 +613,40 @@ class ObjectEvidence(unittest.TestCase):
         self.assertIn("8 h in revision 9425, 10 h in 11338 and 11652",
                       self.authored("buildings/kleiner-chemischer-fabrikkomplex"))
         self.assertIn("dash", self.authored("buildings/tauchsieder-mkiv"))
+
+    def test_plant_inputs_and_joint_outputs(self):
+        for plant, amount, resource, target in (
+            ("verbrennung", "60", "Chemie", "chemische-elemente"),
+            ("atom", "5", "Wasser", "wasser"),
+            ("brennstoffzellen", "150", "Chemie", "chemische-elemente"),
+            ("fernwaermekomplex", "500", "Wasser", "wasser"),
+        ):
+            with self.subTest(plant=plant):
+                entry = "buildings/kraftwerk-" + plant
+                self.assert_link(entry, "resources/" + target, resource)
+                body = " ".join(self.authored(entry).split())
+                self.assertIn(f" {amount} [{resource}](../resources/{target}.md)", body)
+        cell = self.authored("buildings/kraftwerk-brennstoffzellen")
+        self.assertIn("950 [Energie](../resources/energie.md) and 5 [Wasser](../resources/wasser.md) per hour", cell)
+        orbital = self.authored("buildings/kraftwerk-solar-orbital")
+        self.assertIn("The expense column has a dash.", orbital)
+        self.assertIn("The building article explicitly excludes running costs.", orbital)
+        self.assertIn("[^Q2289]: [Q2289](../sources.csv) Z60-61", self.pages[Path("genetics/sonnen.md")].splitlines())
+
+    def test_second_payment_and_delivered_power(self):
+        body = self.authored("scenarios/cold-start")
+        restart = " ".join(body.partition("## When could the plant")[2].partition("## ")[0].split())
+        self.assertIn("At minute 45 the colony has 50 energy and no chemicals", restart)
+        self.assertIn("At minute 60 it has **46 energy and 15 chemicals**", restart)
+        self.assertIn("paying 4 energy and 15 chemicals and receiving 50 energy and 15 chemicals", restart)
+        self.assertIn("**92 energy and 15 chemicals**", restart)
+        self.assertIn("This path requires permission to resume work", restart)
+        load = " ".join(body.partition("## How much power reaches the mill?")[2].partition("## ")[0].split())
+        self.assertIn("revision 11338", load)
+        self.assertIn("4 × 20 − 64 = **16 energy**", load)
+        self.assertIn("200 − 15 − 64 = **121 energy**", load)
+        self.assertIn("400 − 5 − 1 − 20 − 64 = **310 energy**", load)
+        self.assertIn("950 − 40 − 64 = **846 energy**, 10 chemicals and 5 water", load)
 
     def test_charges_and_yards_keep_unknowns_distinct(self):
         self.assert_link("buildings/massdriver", "resources/energie", "Energie")

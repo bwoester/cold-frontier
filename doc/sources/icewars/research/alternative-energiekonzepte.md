@@ -8,7 +8,7 @@ sources:
 ---
 # Alternative Energiekonzepte
 
-Required for the two outputs of [Kraftwerk (Brennstoffzellen)](../buildings/kraftwerk-brennstoffzellen.md).[^Q4113]
+Listed as a prerequisite for [Kraftwerk (Brennstoffzellen)](../buildings/kraftwerk-brennstoffzellen.md).[^Q4113]
 
 **Context** · [Stromerzeugung and the limits of each Kraftwerk](../mechanics/power-generation.md)
 
@@ -22,4 +22,4 @@ Required for the two outputs of [Kraftwerk (Brennstoffzellen)](../buildings/kraf
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z20, Z34-35

@@ -26,5 +26,5 @@ The row spells this *Heißer öhm \*hust\* Rauch*. Both [Fernwärmekraftwerk](..
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z22-23
-[^Q3882]: [Q3882](../sources.csv) Z22-23
+[^Q4113]: [Q4113](../sources.csv) Z2, Z22-23, Z34-35
+[^Q3882]: [Q3882](../sources.csv) Z2, Z22-23, Z34-35

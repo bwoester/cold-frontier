@@ -22,4 +22,4 @@ Unlocks [Kraftwerk (Atom)](../buildings/kraftwerk-atom.md) in the table. The [wa
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z19, Z34-35

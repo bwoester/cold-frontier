@@ -20,6 +20,9 @@ sources:
   - id: Q3477
     resource: ../sources.csv
     x-cf-aspects: [mechanics]
+  - id: Q3882
+    resource: ../sources.csv
+    x-cf-aspects: [mechanics]
 ---
 # Starting a colony without power or fuel
 
@@ -135,6 +138,52 @@ remains after household demand and which output stops when only one
 store fills. No minimum input, payment order, automatic start or rule
 for a blocked co-product follows from these balances.
 
+## When could the plant run a second time?
+
+**Continue the prepaid example.** Suppose the producers wait from
+minute 30 to 45. At minute 45 the colony has 50 energy and no chemicals.
+Spend 4 energy on the producers alone. At minute 60 it has **46 energy
+and 15 chemicals**. Only now can the plant pay again. Run both sides
+from 60 to 75. After paying 4 energy and 15 chemicals and receiving
+50 energy and 15 chemicals, it has **92 energy and 15 chemicals**.
+The mine adds 5 iron in each powered interval. This path requires
+permission to resume work, available staff and space, no competing
+withdrawals and no outstanding energy charge.[^Q4113]
+
+**Change just the delivery time.** Start with no chemicals and bring
+in 15 per quarter-hour. End credits leave the first burn unfunded.
+Matching deliveries to use within the interval could fund it immediately.
+At half that inflow an opening 15 pays once and leaves only 7.5 for
+the second burn. The timing of payment matters even at zero net flow.
+
+## How much power reaches the mill?
+
+**One hour, one load.** Use revision 11338 at the same baseline.
+The [rolling chain](iron-and-steel.md#how-much-iron-reaches-the-rolling-mill)
+already includes four mines. Reserve **64 energy** for all seven buildings.
+Assume unlocked, built and staffed plants, opening stocks for all inputs
+and room for every output. Run whole buildings at the listed rates.
+Exclude construction, other consumers and any mood feedback.[^Q3882]
+
+- Four panels leave 4 × 20 − 64 = **16 energy**. Three fall short by 4.
+- One combustion plant with three small factories leaves
+  200 − 15 − 64 = **121 energy** and no spare chemicals.
+- For one nuclear plant use one small factory, one [Design Eiscrusher](../buildings/design-eiscrusher.md)
+  and one [Tauchsieder](../buildings/tauchsieder-mkiv.md). The crusher supplies 21 ice.
+  The heater takes 20 ice and 20 energy for 10 water. With the full list
+  expense the balance is 400 − 5 − 1 − 20 − 64 = **310 energy**,
+  1 ice, 5 water and no spare chemicals. A sixth unit of household water
+  would draw down a buffer.[^Q3882]
+- One fuel cell with eight small factories leaves
+  950 − 40 − 64 = **846 energy**, 10 chemicals and 5 water.
+  With no room for water, discarding the excess would preserve the
+  energy balance. Stopping joint production would remove the entire
+  950 and could leave the factories without power.[^Q3882]
+
+These surpluses can fill storage. Repeating the hour requires a use
+for the excess or a rule for what happens at the limit. The calculation
+gives no automatic adjustment to demand.
+
 [Storage and timing](../mechanics/storage.md)
 
 <!-- icewars:links -->
@@ -158,3 +207,4 @@ for a blocked co-product follows from these balances.
 [^Q4007]: [Q4007](../sources.csv) Z1
 [^Q4008]: [Q4008](../sources.csv) Z1
 [^Q3477]: [Q3477](../sources.csv) Z1
+[^Q3882]: [Q3882](../sources.csv) Z2-3, Z6, Z9, Z15-23, Z25-26, Z29, Z31, Z34-35
