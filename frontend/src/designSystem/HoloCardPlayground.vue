@@ -88,7 +88,7 @@ watch(props, measure, { flush: 'post' })
           <div v-for="(item, i) in group.readings" :key="item.name" class="min-w-0">
             <HoloCard class="wrap-anywhere" v-bind="group.shared ? display : {}">
               <div class="flex items-center gap-tight">
-                <component :is="item.icon" aria-hidden="true" class="text-ice" :size="22" />
+                <component :is="item.icon" aria-hidden="true" class="text-accent" :size="22" />
                 <strong>{{ item.name }}</strong>
                 <span
                   class="ml-auto cf-compact"
@@ -128,8 +128,8 @@ watch(props, measure, { flush: 'post' })
           <span>Innenabstand in Pixeln</span>
         </p>
         <p>
-          Rahmen, Titel, Trennlinie, Balken und Aktion folgen dem Licht. Zahlen, Raten und der weiße
-          Tastaturfokus behalten ihre Farbe.
+          Rahmen, Schrift, Symbole, Balken und Aktionen übernehmen die Lichtfarbe. Die Raten für
+          Verbrauch und Zuwachs sowie der weiße Tastaturfokus behalten ihre eigenen Farben.
         </p>
       </div>
     </div>

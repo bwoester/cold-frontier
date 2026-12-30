@@ -302,7 +302,20 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           >Displayvergleich</a
         >
         wechselst du zwischen dem ruhigen Raster und einem gemeinsamen Rahmen für alle vier
-        Ressourcen.
+        Ressourcen. Vergleiche alle vier Displays mit Panorama im
+        <a
+          class="cf-link"
+          target="_top"
+          href="./?path=/story/kolonie-displayvergleich--normalbetrieb"
+          >Normalbetrieb</a
+        >, bei
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-displayvergleich--alarm"
+          >statischem Alarm</a
+        >
+        und bei
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-displayvergleich--puls"
+          >pulsierendem Alarm</a
+        >.
       </p>
       <div
         v-for="context in ['Neutral', 'Sternenhimmel']"
@@ -346,8 +359,9 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
           <dd v-if="key === 'holo'">
             Innenabstand {{ styles[key]?.paddingTop }} · Feine Scanlinien auf dunkler Fläche. Die
             Kontur strahlt nach innen und außen. <code>--cf-holo-light</code> und
-            <code>--cf-holo-strength</code> steuern das Licht der Kartengruppe. Zahlen und Fokusring
-            behalten ihre Farbe.
+            <code>--cf-holo-strength</code> steuern das Licht der Kartengruppe. Jede Karte gibt die
+            Lichtfarbe an Beschriftungen, Zahlen, Symbole, Balken und Flächen weiter.
+            Produktionsraten, Warnungen und Fokusring behalten ihre eigene Farbe.
           </dd>
           <dd v-if="key === '.card-title'">
             Abstand zur ersten Zeile {{ styles[key]?.marginBottom }} · Farbe

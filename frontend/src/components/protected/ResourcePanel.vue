@@ -24,7 +24,7 @@ defineProps<{
     >
       <dt class="cf-label sm:col-start-2">{{ resource.name }}</dt>
       <dd
-        class="hidden text-ice sm:col-start-1 sm:row-span-3 sm:row-start-1 sm:block"
+        class="hidden text-accent sm:col-start-1 sm:row-span-3 sm:row-start-1 sm:block"
         aria-hidden="true"
       >
         <span v-if="typeof resource.icon === 'string'">{{ resource.icon }}</span>

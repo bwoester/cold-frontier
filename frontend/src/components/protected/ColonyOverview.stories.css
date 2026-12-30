@@ -1,17 +1,27 @@
-/* The shared projection stays static. Only the light around its edge breathes here. */
+/* One clock for the group, including displays switched on during the pulse. */
+@property --frosthafen-halo {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .frosthafen-pulse.emergency-light .holo-card::before,
-  .holo-pulse .holo-card::before {
+  .frosthafen-pulse.emergency-light,
+  .holo-pulse {
     animation: frosthafen-light var(--pulse-period, 5s) ease-in-out infinite;
+  }
+
+  .holo-card::before {
+    opacity: var(--frosthafen-halo, 1);
   }
 }
 
 @keyframes frosthafen-light {
   0%,
   100% {
-    opacity: 0.4;
+    --frosthafen-halo: 0.4;
   }
   50% {
-    opacity: 1;
+    --frosthafen-halo: 1;
   }
 }

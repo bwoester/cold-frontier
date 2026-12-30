@@ -14,5 +14,19 @@ export const Ressourcen: Story = { name: 'B · Ressourcendisplay', args: { frame
 export const Panorama: Story = { name: 'C · Panoramadisplay', args: { framedPanorama: true } }
 export const Angriff: Story = {
   name: 'D · Ressourcendisplay bei Angriff',
-  args: { framedResources: true, attack: true },
+  args: { framedResources: true, lighting: 'attack' },
+}
+
+const overview = { overview: true, framedResources: true, framedPanorama: true }
+export const Normalbetrieb: Story = {
+  name: 'Gesamtansicht · Normalbetrieb',
+  args: overview,
+}
+export const Alarm: Story = {
+  name: 'Gesamtansicht · Statischer Alarm',
+  args: { ...overview, lighting: 'attack' },
+}
+export const Puls: Story = {
+  name: 'Gesamtansicht · Pulsierender Alarm',
+  args: { ...overview, lighting: 'pulse' },
 }

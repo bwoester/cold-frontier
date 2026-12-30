@@ -83,17 +83,28 @@ Choose the boundary by what the player needs to read together.
   per group, rates take their own line. The longest sample stock, capacity,
   gap and rate need about 130px at the default font size.
 - **Plain layout.** Use spacing, type and a divider for related rows, as in
-  the construction queue. The panorama supplies its own visual hierarchy.
-  Keep its existing `cf-panel` for image clipping and a quiet boundary.
+  the construction queue.
+- **Illustration.** Use a plain `cf-panel` for a quiet image or compose
+  `<HoloCard flush>` with [ColonyPanorama](src/components/protected/ColonyPanorama.vue)
+  to project it to the inner edge. Place `cf-illustration` on the positioned
+  image layer. Keep the caption above it so scanlines only cross the scene.
 
 [Kolonie → Displayvergleich](http://localhost:6006/?path=/story/kolonie-displayvergleich--ressourcen)
-is a Storybook study. Start with **Raster**, then choose **Display** to place
-one titleless HoloCard around the same ResourcePanel. Toggle the panorama
-separately. **Angriff** changes the light for all framed displays.
-**Display · Eis** keeps the resource frame at its own defaults for comparison.
-Stock meters inside ResourcePanel stay cool in both cases. The overview's
-`panorama` and `resources` slots keep the default game layout and supply data
-in one place. The frame choices stay in the [study](src/components/protected/DisplayComparison.vue).
+is a Storybook study. The [four presets](src/components/protected/DisplayComparison.stories.ts)
+let you switch the resource frame, panorama, lighting and backdrop independently.
+**Display · Eis** resets the resource display to its defaults even in an attack.
+The overview's `panorama` and `resources` slots keep the default game layout
+and supply data in one place. The frame choices stay in the
+[study](src/components/protected/DisplayComparison.vue).
+
+Compare all four displays in [normal operation](http://localhost:6006/?path=/story/kolonie-displayvergleich--normalbetrieb),
+[static alarm](http://localhost:6006/?path=/story/kolonie-displayvergleich--alarm)
+and [pulsing alarm](http://localhost:6006/?path=/story/kolonie-displayvergleich--puls).
+Only the dashboard sets the group's light. Each HoloCard maps it to the
+[shared roles](src/components/protected/holoCard/README.md#local-lighting)
+for its whole subtree. Use `text-accent` for symbols, `cf-label` for captions
+and `game-meter` for capacity. Use `text-gain` and `text-warning` for production
+rates so they retain their meaning under any lighting.
 
 Use [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
 to inspect the light inherited by two cards and compare it with a third
@@ -124,20 +135,20 @@ timers, updates, sound and dismissal remain outside the pilot.
 Compare [ice blue](http://localhost:6006/?path=/story/kolonie-frosthafen--wasserknappheit),
 [static red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm)
 and the [pulse experiment](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
-with the same six-hour shortage. The [overview](src/components/protected/ColonyOverview.vue)
-sets the inherited light on the dashboard for its two displays. The projection changes
-colour through the frame, surface and controls. The resource display, navigation,
-warning and keyboard focus keep their own colours. Only the
+with the same six-hour shortage. In this layout construction and fleets
+share the emergency light. The unframed resources, navigation, warning
+and keyboard focus keep their own colours. Only the
 [Storybook experiment](src/components/protected/ColonyOverview.stories.css)
-varies the halo opacity over five seconds. Its peak and reduced-motion state
-match static red. The choice of alarm presentation remains open.
+varies halo opacity over five seconds. One animated property on the group
+keeps displays in sync even when a frame is added mid-cycle. Its peak and
+reduced-motion state match static red. The choice of alarm presentation remains open.
 
 **Deliberate distinctions**
 
 - Links, selection and gains share the Ice hue through independent roles.
   The selected row has a fill and inner edge. The white keyboard focus
-  outline sits outside, even on the selected row. Keep `text-ice` for
-  decorative accents. Public buttons use a dark opaque blue for light text.
+  outline sits outside, even on the selected row. Reserve `text-ice` for
+  decoration that is always ice blue. Public buttons use a dark opaque blue for light text.
   The lighter `text-brand` serves the wordmark and attributions on dark surfaces.
 - The [building entry](src/components/buildings/BuildingEncyclopediaEntry.vue)
   wraps by card width and caps fluid padding at `--cf-pad`. Its titleless

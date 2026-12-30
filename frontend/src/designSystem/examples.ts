@@ -5,7 +5,8 @@ export const palettes = {
     ['--cf-night', 'Felder, Fußzeile', 'bg-night'],
     ['--cf-text', 'Text', 'bg-foreground'],
     ['--cf-muted', 'Kontext', 'bg-muted'],
-    ['--cf-ice', 'Schmuckakzent', 'bg-ice'],
+    ['--cf-ice', 'Eisblau', 'bg-ice'],
+    ['--cf-accent', 'Lokaler Akzent', 'bg-accent'],
     ['--cf-line', 'Kontur', 'bg-line'],
     ['--cf-highlight', 'Lichtreflex', 'bg-(--cf-highlight)'],
     ['--cf-brand', 'Wortmarke, Autor', 'bg-brand'],
@@ -24,7 +25,7 @@ export const palettes = {
 export const pairs = [
   ['Wasservorrat', 'text-foreground bg-night'],
   ['Lagerkapazität', 'text-muted bg-night'],
-  ['Ressourcenlabel', 'text-ice bg-night'],
+  ['Ressourcenlabel', 'text-accent bg-night'],
   ['Zur Übersicht', 'text-interactive bg-night'],
   ['−60/h', 'text-warning bg-night'],
   ['Register', 'btn-primary'],

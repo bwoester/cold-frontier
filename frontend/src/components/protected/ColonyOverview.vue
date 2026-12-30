@@ -28,8 +28,10 @@ const fleets = [
 
 <template>
   <div
-    class="space-y-panel"
-    :class="{ 'emergency-light': underAttack && route.name === 'game-dashboard' }"
+    :class="[
+      $slots.panorama && $slots.resources ? 'space-y-inset' : 'space-y-panel',
+      { 'emergency-light': underAttack && route.name === 'game-dashboard' },
+    ]"
   >
     <slot v-if="route.name === 'game-dashboard'" name="panorama">
       <ColonyPanorama class="cf-panel" :colony="colony" />

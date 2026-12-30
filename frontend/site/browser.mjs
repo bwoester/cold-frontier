@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs'
 
 import players from '../../tooling/generated/players.json' with { type: 'json' }
 import playable from '../../tooling/generated/playable.json' with { type: 'json' }
-import { checkDisplays } from './displays.mjs'
+import { checkDisplays, expectSynchronousPulse } from './displays.mjs'
 import { repo, revision } from './sources.mjs'
 
 const base = process.argv[2] || '/cold-frontier/'
@@ -495,9 +495,9 @@ try {
       await expect(readout).toHaveText('#ffffff')
       // The title readout resolves the mixed highlight from the rendered HoloCard.
       await expect(guide.locator('#Flächen').getByText('#ffffff', { exact: true })).toBeVisible()
-      await expect(guide.locator('[data-sample="text-ice bg-night"]').locator('..')).toContainText(
-        '21.00 : 1',
-      )
+      await expect(
+        guide.locator('[data-sample="text-accent bg-night"]').locator('..'),
+      ).toContainText('21.00 : 1')
     } finally {
       await root.evaluate((el) => {
         el.style.removeProperty('--cf-ice')
@@ -599,7 +599,7 @@ try {
           return [color, backgroundColor, borderTopColor, boxShadow]
         }),
       )
-    let blue, red, unchangedRoles, blueControls, redControls
+    let blue, red, unchangedRoles, blueContent, redContent
     for (const scenario of [
       'normalbetrieb',
       'wasserknappheit',
@@ -623,16 +623,16 @@ try {
         continue
       }
       const roles = await colours(
-        '.game-warning, .game-link, .cf-inset .game-meter, .text-gain, .text-warning, .cf-quantity, .holo-card strong, .holo-card dd',
+        '.game-warning, .game-link, .cf-inset .game-meter, .text-gain, .text-warning, .cf-quantity',
       )
-      const controls = await colours(
-        '.holo-card .game-meter, .holo-card .border-line, .game-action',
+      const contentStyles = await colours(
+        '.holo-card .game-meter, .holo-card .border-line, .game-action, .holo-card strong, .holo-card dd, .holo-card .text-muted',
       )
-      expect(controls).toHaveLength(3)
+      expect(contentStyles).toHaveLength(9)
       if (!hasAttack) {
         expect(frame).toEqual(blue)
         unchangedRoles = roles
-        blueControls = controls
+        blueContent = contentStyles
       } else {
         expect(roles).toEqual(unchangedRoles)
         await expect(story.locator('.game-attack')).toHaveCSS('border-top-color', initial)
@@ -641,33 +641,19 @@ try {
       }
       if (scenario === 'angriffsalarm') {
         red = frame
-        redControls = controls
+        redContent = contentStyles
         for (const key of ['edge', 'background', 'glow', 'title'])
           expect(red[key]).not.toBe(blue[key])
-        controls.forEach((value, i) => expect(value).not.toEqual(blueControls[i]))
+        contentStyles.forEach((value, i) => expect(value).not.toEqual(blueContent[i]))
       }
       const pulse = scenario === 'angriffsalarm-puls'
       if (pulse) {
         expect(frame).toEqual(red)
-        expect(controls).toEqual(redControls)
+        expect(contentStyles).toEqual(redContent)
       }
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       if (pulse) {
-        const animations = await cards.evaluateAll((elements) =>
-          Promise.all(
-            elements.map(async (el) => {
-              const [animation] = el.getAnimations({ subtree: true })
-              await animation.ready
-              return [
-                animation.startTime,
-                animation.effect.getTiming().duration,
-                animation.effect.pseudoElement,
-              ]
-            }),
-          ),
-        )
-        expect(animations[0]).toEqual([expect.any(Number), 5000, '::before'])
-        expect(animations[0]).toEqual(animations[1])
+        await expectSynchronousPulse(story.locator('.frosthafen-pulse'))
       } else {
         expect(await cardFrames()).toEqual([frame, frame])
       }

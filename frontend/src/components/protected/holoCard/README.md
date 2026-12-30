@@ -22,15 +22,22 @@ Use the [shared presentation](../../../../README.md#shared-presentation)
 for typography, spacing, surface color and glow. The parent supplies the
 background. Avoid an opaque wrapper around the card.
 
-The card derives its fine outline, curved highlights, inner and outer glow,
-scanlines and title from one light colour. Direct slot children using
-`border-line`, `game-meter` or `game-action` pick up the same light. Keep
-figures, semantic statuses and the focus outline in their shared roles.
+## Local lighting
 
-The default uses `--cf-ice` at 45% light strength. When a group needs a
-different light, set `--cf-holo-light` to a shared colour and
-`--cf-holo-strength` to a percentage on the common parent. Leave the reason
-for the change with the parent. The card supplies the geometry and falloff.
+Set `--cf-holo-light` and `--cf-holo-strength` once on a common ancestor.
+The parent decides when to change the light. Each card resolves the inputs
+(defaults `--cf-ice` and 45%) to local design roles for its entire subtree.
+An unframed sibling keeps the document palette.
+
+- Inherit text or use `text-foreground`, `text-muted`, `cf-label` and
+  `text-accent`. SVG icons use `currentColor`. Avoid literal hues and
+  `text-ice` for neutral information.
+- Use `border-line`, `cf-inset`, `game-meter` and `game-action`. Their
+  surfaces, outlines and controls resolve the same roles through any
+  number of nested components. No slot selectors or state props are needed.
+- Keep semantic roles separate. Positive rates, deficits, selection and
+  keyboard focus keep their colours. Mapping `--cf-accent` locally leaves
+  the base `--cf-ice` and the roles based on it intact.
 
 In [Design System → HoloCard Playground](http://localhost:6006/?path=/story/design-system--holo-card-playground)
 compare two siblings with a reference outside their parent. Select **Attack**
@@ -41,12 +48,25 @@ steps. Scanline visibility, pulse and period are local story experiments.
 Reduced motion keeps the light steady. **Zurücksetzen** restores the story
 defaults.
 
+## Composition
+
 For a group of related measurements, wrap the whole group once. The existing
 [ResourcePanel](../ResourcePanel.vue) owns its quiet insets and status colours.
 
 ```vue
 <HoloCard>
   <ResourcePanel :resources="resources" />
+</HoloCard>
+```
+
+Use `flush` for an edge-to-edge image. The inner wrapper clips its corners
+without cutting off the halo. A positioned `cf-illustration` layer paints
+the inherited scanlines and tint over the image. Keep the caption on a
+separate layer and place any interactive controls clear of the clipped edge.
+
+```vue
+<HoloCard flush>
+  <ColonyPanorama :colony="colony" />
 </HoloCard>
 ```
 

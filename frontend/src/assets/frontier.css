@@ -18,6 +18,9 @@
   --cf-highlight: rgb(75 222 255 / 16%);
   --cf-glow: 0 0 24px rgb(0 174 255 / 10%), 0 8px 24px rgb(0 0 0 / 22%);
 
+  --cf-accent: var(--cf-ice);
+  --cf-panel-fill: linear-gradient(130deg, rgb(9 29 54 / 96%), rgb(16 44 71 / 94%));
+  --cf-inset-fill: rgb(5 18 39 / 72%);
   --cf-interactive: var(--cf-ice);
   --cf-selection: var(--cf-ice);
   --cf-focus: white;
@@ -31,7 +34,7 @@
 }
 
 .cf-panel {
-  background: linear-gradient(130deg, rgb(9 29 54 / 96%), rgb(16 44 71 / 94%));
+  background: var(--cf-panel-fill);
   border: 1px solid var(--cf-line);
   border-radius: var(--cf-radius);
   box-shadow: var(--cf-glow);
@@ -39,9 +42,18 @@
 }
 
 .cf-inset {
-  background: rgb(5 18 39 / 72%);
+  background: var(--cf-inset-fill);
   border: 1px solid var(--cf-line);
   border-radius: calc(2 * var(--cf-unit));
+}
+
+/* Only the illustration receives the surface treatment. Captions sit above it. */
+.cf-illustration::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cf-image-overlay, none);
+  pointer-events: none;
 }
 
 .cf-body,
@@ -76,7 +88,7 @@
   font: 600 0.75rem/1.4 var(--cf-font);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cf-ice);
+  color: var(--cf-accent);
 }
 
 .cf-quantity {
