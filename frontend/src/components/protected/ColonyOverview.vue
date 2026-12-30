@@ -64,14 +64,14 @@ const fleets = [
           </div>
         </HoloCard>
         <HoloCard title="Flotten">
-          <dl class="grid grid-cols-2 gap-panel cf-compact">
+          <dl class="@container grid grid-cols-2 gap-panel cf-heading">
             <div>
-              <dt class="text-muted">Im Orbit</dt>
-              <dd class="cf-heading">12 Schiffe</dd>
+              <dt class="cf-compact text-muted">Im Orbit</dt>
+              <dd class="@max-2xs:text-xl">12 Schiffe</dd>
             </div>
             <div>
-              <dt class="text-muted">Unterwegs</dt>
-              <dd class="cf-heading">14 Schiffe</dd>
+              <dt class="cf-compact text-muted">Unterwegs</dt>
+              <dd class="@max-2xs:text-xl">14 Schiffe</dd>
             </div>
           </dl>
           <RouterLink class="game-action mt-panel" to="/game/fleet">Flotten verwalten →</RouterLink>

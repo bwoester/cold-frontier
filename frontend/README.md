@@ -65,8 +65,9 @@ the same hit area. The tight step also groups icons and labels in game actions.
 
 Use `gap-inset` between neighbouring HoloCards to give both halos room.
 In Frosthafen the active job and timer use the panel's body type. Fleet
-totals use `cf-heading` with tabular digits. Keep the queue and supporting
-labels in `cf-compact` so primary values stand out at a glance.
+totals use `cf-heading` with tabular digits. Below the `2xs` container width
+the totals use `text-xl` so the unit still fits beside the count with wider
+system fonts. Keep the queue and supporting labels in `cf-compact`.
 
 ### Design system inventory
 
