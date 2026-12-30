@@ -51,9 +51,9 @@ const fleets = [
         </summary>
         <p class="mt-tight text-muted">Zufluss 40/h · Verbrauch 100/h · Fehlmenge 60/h</p>
       </details>
-      <div class="grid gap-panel lg:grid-cols-2" :class="{ 'emergency-light': underAttack }">
+      <div class="grid gap-inset lg:grid-cols-2" :class="{ 'emergency-light': underAttack }">
         <HoloCard title="Bauaufträge">
-          <div class="flex justify-between gap-tight cf-compact">
+          <div class="flex flex-wrap justify-between gap-tight">
             <strong>Eisförderanlage</strong><span>01:42:08</span>
           </div>
           <progress class="game-meter mt-tight" aria-label="Baufortschritt" value="38" max="100" />
@@ -67,11 +67,11 @@ const fleets = [
           <dl class="grid grid-cols-2 gap-panel cf-compact">
             <div>
               <dt class="text-muted">Im Orbit</dt>
-              <dd class="text-xl">12 Schiffe</dd>
+              <dd class="cf-heading">12 Schiffe</dd>
             </div>
             <div>
               <dt class="text-muted">Unterwegs</dt>
-              <dd class="text-xl">14 Schiffe</dd>
+              <dd class="cf-heading">14 Schiffe</dd>
             </div>
           </dl>
           <RouterLink class="game-action mt-panel" to="/game/fleet">Flotten verwalten →</RouterLink>

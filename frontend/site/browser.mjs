@@ -450,8 +450,11 @@ try {
     // Locate the originals by content, independently of the guide's source selectors.
     const dashboard = guide.locator('#Interaktion')
     for (const [role, label] of [
+      ['HoloCard-Titel', '« Bauaufträge »'],
       ['Aktiver Bauauftrag', 'Eisförderanlage'],
+      ['Bauzeit', '01:42:08'],
       ['Bauauftrag in Warteschlange', 'Wohnkomplex'],
+      ['Flottensumme', '12 Schiffe'],
       ['Versorgungswarnung', 'Versorgung prüfen'],
       ['Link', 'Zur Übersicht'],
     ]) {
@@ -537,7 +540,36 @@ try {
     await sections.getByRole('link', { name: 'Interaktion' }).press('Enter')
     await expect(guide.getByRole('heading', { name: 'Interaktion', exact: true })).toBeInViewport()
 
+    const spacing = (token) =>
+      guide.locator(`[data-sample="${token}"]`).evaluate((el) => getComputedStyle(el).width)
+    if (mine)
+      await expect(guide.locator('.entry .holo-card')).toHaveCSS(
+        'padding',
+        await spacing('--cf-gap'),
+      )
+    const inset = await spacing('--cf-pad')
     const cards = story.locator('.holo-card')
+    const checkCardLayout = async () => {
+      await expect(cards.first().locator('..')).toHaveCSS('gap', inset)
+      for (const card of await cards.all()) {
+        await expect(card).toHaveCSS('padding', inset)
+        await expect(card.locator('.card-title')).toHaveCSS('margin-bottom', inset)
+      }
+      // Check whole rows as well as the two totals. An intact timer can still drop below its label.
+      const rows = cards.locator('div:has(> strong), progress + div, dd')
+      await expect(rows).toHaveCount(4)
+      const wrapped = await rows.evaluateAll((elements) =>
+        elements
+          .filter((el) => {
+            const { paddingTop, paddingBottom, lineHeight } = getComputedStyle(el)
+            const content = el.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom)
+            return content > Math.ceil(parseFloat(lineHeight)) || el.scrollWidth > el.clientWidth
+          })
+          .map((el) => el.innerText),
+      )
+      expect(wrapped).toEqual([])
+      expect(await root.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+    }
     const cardFrames = () =>
       cards.evaluateAll((elements) =>
         elements.map((el) => {
@@ -628,10 +660,11 @@ try {
       }
       if (hasAttack) await expect(story.locator('.game-attack')).toHaveCSS('animation-name', 'none')
       await expect(warning).toBeVisible()
+      await checkCardLayout()
       await capture(scenario === 'angriffsalarm' ? 'attack' : scenario)
       if (mobile) {
         await page.setViewportSize({ width: 320, height: 844 })
-        expect(await root.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+        await checkCardLayout()
       }
       const summary = story.locator('.game-warning summary')
       await summary.press('Enter')

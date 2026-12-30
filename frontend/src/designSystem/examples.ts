@@ -38,7 +38,8 @@ export const typography = {
     ['Bereich & Gebäude', 'Eisenmine', 'cf-heading'],
     ['Kartentext', 'Zufluss 40/h', 'cf-body'],
     ['Kompakte Zeile', 'In Warteschlange', 'cf-compact'],
-    ['Karten- & Ressourcenlabel', 'Wasservorrat', 'cf-label'],
+    ['Ressourcenlabel', 'Wasservorrat', 'cf-label'],
+    ['HoloCard-Titel', '« Bauaufträge »', null, '.holo-card .card-title'],
     ['Lagermenge', '4.820', 'cf-quantity'],
     ['Kapazität', '/ 1.200', 'cf-figure text-muted'],
     ['Gewinnrate', '+120/h', 'cf-figure text-gain'],
@@ -52,6 +53,7 @@ export const typography = {
     ['Wortmarke', 'Cold Frontier', null, 'aside header > div'],
     ['Menüeintrag', 'Schiffbau', 'game-link'],
     ['Aktiver Bauauftrag', 'Eisförderanlage', null, '.holo-card strong'],
+    ['Bauzeit', '01:42:08', null, '.holo-card strong + span'],
     ['Bauauftrag in Warteschlange', 'Wohnkomplex', null, '.holo-card progress + div'],
   ],
   'Öffentlicher Bereich · Bestand, keine zusätzliche Schriftskala': [
@@ -87,8 +89,8 @@ export const buildingRoles = {
 export const spacing = [
   ['--cf-unit', 'w-(--cf-unit)', 'Grundschritt'],
   ['--cf-tight', 'w-tight', 'Symbol und Text · gap-tight'],
-  ['--cf-gap', 'w-panel', 'Karten · gap-panel'],
-  ['--cf-pad', 'w-inset', 'Innenabstand · p-inset'],
+  ['--cf-gap', 'w-panel', 'Gruppen · gap-panel'],
+  ['--cf-pad', 'w-inset', 'Innenabstand · p-inset, gap-inset'],
   ['p-5', 'w-5', 'Spielfläche ab lg'],
   ['p-6', 'w-6', 'Anmeldung'],
   ['p-8', 'w-8', 'Anmeldung ab sm'],

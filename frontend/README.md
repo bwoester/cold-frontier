@@ -63,6 +63,11 @@ The shared gap and padding steps are two, three and four quarter-rem units
 8, 10 and 12 px at the default font size kept every entry on one line with
 the same hit area. The tight step also groups icons and labels in game actions.
 
+Use `gap-inset` between neighbouring HoloCards to give both halos room.
+In Frosthafen the active job and timer use the panel's body type. Fleet
+totals use `cf-heading` with tabular digits. Keep the queue and supporting
+labels in `cf-compact` so primary values stand out at a glance.
+
 ### Design system inventory
 
 [Design System → Overview](src/designSystem/DesignSystem.vue) shows the
@@ -93,7 +98,7 @@ colour through the frame, surface and controls. The resource display, navigation
 warning and keyboard focus keep their own colours. Only the
 [Storybook experiment](src/components/protected/ColonyOverview.stories.css)
 varies the halo opacity over five seconds. Its peak and reduced-motion state
-match static red.
+match static red. The choice of alarm presentation remains open.
 
 **Deliberate distinctions**
 
@@ -103,8 +108,9 @@ match static red.
   decorative accents. Public buttons use a dark opaque blue for light text.
   The lighter `text-brand` serves the wordmark and attributions on dark surfaces.
 - The [building entry](src/components/buildings/BuildingEncyclopediaEntry.vue)
-  wraps by card width and caps fluid padding at `--cf-pad`. HoloCard uses
-  `--cf-gap` around content and beneath its title. Its corner accents, scanlines
+  wraps by card width and caps fluid padding at `--cf-pad`. Its titleless
+  HoloCard keeps a compact `--cf-gap` frame. Titled cards use `--cf-pad`
+  around content and beneath the title. Corner accents, scanlines
   and glow belong to the frame. The alternating navigation groups,
   mobile disclosure and focus handling belong to ColonyNavigation.
 - Apply the [gameCanvas](src/components/gameCanvas.ts) decorator to isolated
@@ -115,8 +121,8 @@ match static red.
 
 **Existing exceptions.** The landing page still has local display sizes,
 quotation styling, green check marks and generous section spacing. Provider
-buttons retain their own colours. The game wordmark, clock and fleet totals
-also remain local examples. Avoid copying these combinations into new screens.
+buttons retain their own colours. The game wordmark and clock also remain
+local examples. Avoid copying these combinations into new screens.
 A clearer disabled select treatment remains open. Game links have no disabled state.
 
 ### Proposed follow-up work

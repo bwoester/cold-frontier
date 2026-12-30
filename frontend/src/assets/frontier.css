@@ -2,6 +2,7 @@
    Keep the page background and resets out of the documentation. */
 :root {
   --cf-font: ui-sans-serif, system-ui, sans-serif;
+  --cf-compact-size: 0.875rem;
   --cf-unit: 0.25rem;
   --cf-tight: calc(2 * var(--cf-unit));
   --cf-gap: calc(3 * var(--cf-unit));
@@ -50,7 +51,7 @@
 }
 
 .cf-compact {
-  font: 0.875rem/1.25rem var(--cf-font);
+  font: var(--cf-compact-size) / 1.25rem var(--cf-font);
   letter-spacing: normal;
 }
 
@@ -92,6 +93,7 @@
 .cf-panel,
 .cf-inset,
 .cf-compact,
+.cf-heading,
 .cf-quantity,
 .cf-figure {
   font-variant-numeric: tabular-nums;

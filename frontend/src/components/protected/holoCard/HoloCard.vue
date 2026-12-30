@@ -74,10 +74,15 @@ const corners = computed(() =>
   pointer-events: none;
 }
 
+.holo-card:has(> .card-title) {
+  padding: var(--cf-pad);
+}
+
 .card-title {
   color: var(--holo-highlight);
+  font-size: var(--cf-compact-size);
   text-align: center;
-  margin-bottom: var(--cf-gap);
+  margin-bottom: var(--cf-pad);
   text-shadow: 0 0 8px var(--holo-glow);
 }
 

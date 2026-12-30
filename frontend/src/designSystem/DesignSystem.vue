@@ -265,17 +265,22 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         </div>
         <div class="space-y-3 text-sm">
           <p class="text-muted">
-            Cyan zeigt den freien Raum. Nutze die drei benannten Schritte für Gruppen, Karten und
-            Innenabstand. Größere Außenabstände wie auf der Startseite bleiben lokal.
+            Cyan zeigt den freien Raum. Zwischen zwei HoloCards lässt <code>gap-inset</code>
+            Platz für beide Leuchtkanten. Die Karte mit Titel nutzt denselben Abstand innen und
+            unter dem Titel. Ohne Titel bleibt der Rahmen kompakt, etwa im Gebäudelexikon.
           </p>
           <div
-            v-for="gap in ['gap-tight', 'gap-panel']"
+            v-for="(label, gap) in {
+              'gap-tight': 'Ressourcen',
+              'gap-panel': 'Gruppen',
+              'gap-inset': 'HoloCards',
+            }"
             :key="gap"
             class="grid grid-cols-2 rounded-lg bg-ice"
             :class="gap"
           >
             <code class="bg-night p-2">{{ gap }}</code>
-            <span class="bg-night p-2">{{ gap === 'gap-tight' ? 'Ressourcen' : 'Karten' }}</span>
+            <span class="bg-night p-2">{{ label }}</span>
           </div>
           <div class="rounded-lg bg-ice p-inset">
             <p class="bg-night p-2"><code>p-inset</code> · Innenabstand</p>
@@ -327,12 +332,14 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             Schatten und Licht · <code>{{ styles[key]?.boxShadow }}</code>
           </dd>
           <dd v-if="key === 'holo'">
-            Feine Scanlinien auf dunkler Fläche. Die Kontur strahlt nach innen und außen.
-            <code>--cf-holo-light</code> und <code>--cf-holo-strength</code> steuern das Licht der
-            Kartengruppe. Zahlen und Fokusring behalten ihre Farbe.
+            Innenabstand {{ styles[key]?.paddingTop }} · Feine Scanlinien auf dunkler Fläche. Die
+            Kontur strahlt nach innen und außen. <code>--cf-holo-light</code> und
+            <code>--cf-holo-strength</code> steuern das Licht der Kartengruppe. Zahlen und Fokusring
+            behalten ihre Farbe.
           </dd>
           <dd v-if="key === '.card-title'">
-            Farbe <code>{{ swatchValue(styles[key]?.color) }}</code> · Licht
+            Abstand zur ersten Zeile {{ styles[key]?.marginBottom }} · Farbe
+            <code>{{ swatchValue(styles[key]?.color) }}</code> · Licht
             <code>{{ styles[key]?.textShadow }}</code>
           </dd>
         </div>
