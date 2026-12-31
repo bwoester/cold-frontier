@@ -4,6 +4,7 @@ from contextlib import redirect_stdout
 import csv
 from io import StringIO
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -14,6 +15,10 @@ from icewars import ROOT, run
 from steel import COMPARISON, SCENARIO
 from register import alias_digest, key
 from review import ASPECTS, overall
+
+
+def normalize_space(text):
+    return " ".join(text.split())
 
 
 def capture(n, title="Example", status="article", **changes):
@@ -172,7 +177,8 @@ class Pilot(unittest.TestCase):
         self.assertIn(old, self.rows())
         for row in self.rows():
             self.assertEqual(overall(row, ASPECTS), "complete" if row == old else "pending")
-        self.assertIn("complete=1 partial=0 pending=3", self.execute("report"))
+        self.assertIn("Groups=2 Content states (n=4) complete=1 partial=0 pending=3 blocked=0",
+                      self.execute("report").splitlines())
 
     def test_extend_reopens_all_irrelevant_and_preserves_every_existing_cell(self):
         self.edit(**dict.fromkeys(ASPECTS, "irrelevant"), irrelevant_reason="Pure decoration")
@@ -221,19 +227,21 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len(self.rows()), 1)
         self.assertEqual({r["reason"] for r in self.rows("sources.csv")}, {"", "error", "missing", "unrelated"})
         report = self.execute("report", captures=True)
-        for part in ["missing=1/4", "technical exclusions=1/4", "unrelated=1/2", "reviewable=1/4"]:
-            self.assertIn(part, report)
+        self.assertIn("Index entries=4 HTML=3/4 technical positives=2/4 technical exclusions=1/4 "
+                      "missing=1/4 unrelated=1/2 reviewable=1/4", report.splitlines())
         inputs[1] = capture(2, Text="c"*64)
         self.execute("import", inputs)
         self.assertEqual(len(self.rows()), 2)
 
     def test_conflict_cited_is_still_pending_until_review_and_backlinks_are_derived(self):
         self.write_claim(CLAIM)
-        self.assertIn("pending=1", self.execute("report"))
+        self.assertIn("Groups=1 Content states (n=1) complete=0 partial=0 pending=1 blocked=0",
+                      self.execute("report").splitlines())
         self.edit(mechanics="done", combat="blocked", blocked_reason="Missing chart")
         self.execute("import", [self.initial, capture(2, Text="c"*64)])
         details = self.execute("report", captures=True)
-        self.assertIn("blocked=1", details)
+        self.assertIn("Groups=1 Content states (n=2) complete=0 partial=0 pending=1 blocked=1",
+                      details.splitlines())
         self.assertIn("Missing chart", details)
         self.assertIn("mechanics/same.md\tmechanics/same.md", details)
         self.assertIn("\t\tmechanics/same.md\thttps:", details)
@@ -467,14 +475,14 @@ class Pilot(unittest.TestCase):
                 authored = pages[Path("buildings", name + ".md")].partition("<!-- icewars:links -->")[0]
                 individual, separator, lists = authored.partition("**Production lists.**")
                 self.assertTrue(separator)
-                self.assertIn(f"**{lower} [Energie](../resources/energie.md)**", individual)
+                self.assertIn(f"and **{lower} [Energie](../resources/energie.md)**", normalize_space(individual))
                 self.assertIn(f"[^{article}]", individual)
-                self.assertIn(f"**{higher} Energie**", lists)
+                self.assertIn(f"the tables give **{higher} Energie**", normalize_space(lists))
                 self.assertIn("[^Q2508][^Q3882]", lists)
                 for resource in ("eis", "wasser"):
                     self.assertIn(f"](../resources/{resource}.md)", individual)
                 self.assertIn("](../scenarios/cold-start.md)", authored)
-        self.assertIn("**19,800 or 19,600**", pages[Path("scenarios/cold-start.md")])
+        self.assertIn("Energie leaves **19,800 or 19,600**", normalize_space(pages[Path("scenarios/cold-start.md")]))
 
     def test_rolling_mill_distinguishes_research_from_output_after_regeneration(self):
         pages = read_pages(ROOT)
@@ -503,13 +511,13 @@ class Pilot(unittest.TestCase):
         generated = navigation(ROOT, pages)
         self.assertEqual(generated[SCENARIO], pages[SCENARIO])
         self.assertEqual(generated[COMPARISON], pages[COMPARISON])
-        for result in ("**40 Eisen**", "**20 Stahl**", "**22 Energie**"):
+        for result in ("supply 2 × 20 = **40 Eisen**", "to make **20 Stahl**", "= **22 Energie**"):
             self.assertIn(result, pages[SCENARIO])
-        for result in ("**80 Stahl/h**", "4 × 22", "**88 Energie/h**", "**90 Energie/h**"):
-            self.assertIn(result, pages[COMPARISON])
+        self.assertIn("Match **80 Stahl/h**", pages[COMPARISON])
+        self.assertIn("That costs 4 × 22 = **88 Energie/h** against **90 Energie/h**", pages[COMPARISON])
         mine = Path("buildings/grosse-eisenmine.md")
         pages[mine] = pages[mine].replace("for 5 Energie.", "for 6 Energie.")
-        self.assertIn("**92 Energie/h**", navigation(ROOT, pages)[COMPARISON])
+        self.assertIn("against **92 Energie/h**", navigation(ROOT, pages)[COMPARISON])
         pages[mine] = pages[mine].replace("80 Eisen for", "79 Eisen for")
         with self.assertRaisesRegex(ValueError, "no longer balances"):
             navigation(ROOT, pages)
@@ -523,31 +531,32 @@ class Pilot(unittest.TestCase):
             with self.subTest(page=path):
                 body = pages[path].partition("<!-- icewars:links -->")[0]
                 intro, _, steps = body.partition("<!-- icewars:calculation -->")
-                self.assertIn("revision 11338", intro)
-                self.assertIn(calculation, steps.partition("<!-- /icewars:calculation -->")[0])
+                self.assertRegex(normalize_space(intro), r"revision 11338\)?\.(?: |$)")
+                self.assertIn(f"Extraction and conversion together cost {calculation}.",
+                              steps.partition("<!-- /icewars:calculation -->")[0])
                 self.assertIn(f"[^Q3882]: [Q3882](../sources.csv) {locator}", pages[path].splitlines())
         works = pages[Path("buildings/grosses-stahlwerk.md")]
         self.assertIn("[^Q3882]: [Q3882](../sources.csv) Z25-27, Z34-35", works.splitlines())
         balance = pages[SCENARIO].split("<!-- /icewars:calculation -->")[1].partition("## ")[0]
-        self.assertIn("net change in iron stock is zero", " ".join(balance.split()))
+        self.assertIn("net change in iron stock is zero", normalize_space(balance))
 
     def test_rolling_example_distinguishes_steel_draw_from_final_output(self):
         pages = navigation(ROOT, read_pages(ROOT))
         body = pages[SCENARIO].partition("<!-- icewars:links -->")[0]
-        full = " ".join(body.partition("## How much iron")[2].partition("## ")[0].split())
+        full = normalize_space(body.partition("## How much iron")[2].partition("## ")[0])
         self.assertIn("[VV4A-Walzwerk](../buildings/walzwerk.md)", full)
         self.assertIn("Start with 80 iron, 40 steel, no VV4A and 64 energy", full)
-        self.assertIn("4 × 20 = 80 iron for 4 × 1 = 4 energy", full)
-        self.assertIn("2 × 40 = 80 iron and deliver 2 × 20 = 40 steel for 2 × 20 = 40 energy", full)
-        self.assertIn("40 steel and delivers 20 VV4A for 20 energy", full)
+        self.assertIn("Four mines deliver 4 × 20 = 80 iron for 4 × 1 = 4 energy.", full)
+        self.assertIn("Two works take 2 × 40 = 80 iron and deliver 2 × 20 = 40 steel for 2 × 20 = 40 energy.", full)
+        self.assertIn("The mill takes 40 steel and delivers 20 VV4A for 20 energy.", full)
         self.assertIn("**Closing stocks** are 80 iron, 40 steel, 20 VV4A and zero energy", full)
-        self.assertIn("4 + 40 + 20 = **64 energy**", full)
+        self.assertIn("The bill is 4 + 40 + 20 = **64 energy**", full)
         self.assertIn("At half, 40 iron makes 20 steel, which makes 10 VV4A. Iron rises by 40, steel stays level", full)
-        self.assertIn("4 + 20 + 10 = 34 energy", full)
-        limited = " ".join(body.partition("## What if the steel runs out?")[2].partition("## ")[0].split())
-        self.assertIn("20 + 20 − 40 = 0", limited)
-        self.assertIn("2 + 20 + 20 = 42 energy", limited)
-        self.assertIn("2 + 20 + 10 = 32 energy/h", limited)
+        self.assertIn("power use is 4 + 20 + 10 = 34 energy", full)
+        limited = normalize_space(body.partition("## What if the steel runs out?")[2].partition("## ")[0])
+        self.assertIn("The steel stock goes from 20 to 20 + 20 − 40 = 0. ", limited)
+        self.assertIn("The three stages spend 2 + 20 + 20 = 42 energy.", limited)
+        self.assertIn("would cost the same 2 + 20 + 10 = 32 energy/h", limited)
 
 class ObjectEvidence(unittest.TestCase):
     """Independently reviewed values on the owning pages, even after regenerating links."""
@@ -609,48 +618,114 @@ class ObjectEvidence(unittest.TestCase):
         ):
             for building in buildings:
                 with self.subTest(building=building):
-                    self.assertIn(f"**Construction** · {hours} h.", self.authored("buildings/" + building))
-        self.assertIn("8 h in revision 9425, 10 h in 11338 and 11652",
-                      self.authored("buildings/kleiner-chemischer-fabrikkomplex"))
+                    body = self.authored("buildings/" + building)
+                    self.assertIn(f"**Construction** · {hours} h.", normalize_space(body))
+        complex_page = self.authored("buildings/kleiner-chemischer-fabrikkomplex")
+        self.assertIn("**Construction** · 8 h in revision 9425, 10 h in 11338 and 11652. ",
+                      normalize_space(complex_page))
         self.assertIn("dash", self.authored("buildings/tauchsieder-mkiv"))
 
     def test_plant_inputs_and_joint_outputs(self):
-        for plant, amount, resource, target in (
-            ("verbrennung", "60", "Chemie", "chemische-elemente"),
-            ("atom", "5", "Wasser", "wasser"),
-            ("brennstoffzellen", "150", "Chemie", "chemische-elemente"),
-            ("fernwaermekomplex", "500", "Wasser", "wasser"),
+        for plant, requirement, resource, target in (
+            ("verbrennung", "At the listed rate, 60", "Chemie", "chemische-elemente"),
+            ("atom", "At the listed rate, 20", "Chemie", "chemische-elemente"),
+            ("atom", "and 5", "Wasser", "wasser"),
+            ("brennstoffzellen", "per hour for 150", "Chemie", "chemische-elemente"),
+            ("fernwaermekomplex", "plus 200", "Chemie", "chemische-elemente"),
+            ("fernwaermekomplex", "for 500", "Wasser", "wasser"),
         ):
             with self.subTest(plant=plant):
                 entry = "buildings/kraftwerk-" + plant
                 self.assert_link(entry, "resources/" + target, resource)
-                body = " ".join(self.authored(entry).split())
-                self.assertIn(f" {amount} [{resource}](../resources/{target}.md)", body)
+                body = normalize_space(self.authored(entry))
+                self.assertIn(f"{requirement} [{resource}](../resources/{target}.md)", body)
         cell = self.authored("buildings/kraftwerk-brennstoffzellen")
-        self.assertIn("950 [Energie](../resources/energie.md) and 5 [Wasser](../resources/wasser.md) per hour", cell)
+        self.assertIn("a joint output of 950 [Energie](../resources/energie.md) and "
+                      "5 [Wasser](../resources/wasser.md) per hour", normalize_space(cell))
         orbital = self.authored("buildings/kraftwerk-solar-orbital")
         self.assertIn("The expense column has a dash.", orbital)
         self.assertIn("The building article explicitly excludes running costs.", orbital)
         self.assertIn("[^Q2289]: [Q2289](../sources.csv) Z60-61", self.pages[Path("genetics/sonnen.md")].splitlines())
 
+    def assert_lunar_operation(self, authored):
+        def passage(heading):
+            for paragraph in re.split(r"\n\s*\n", authored):
+                text = normalize_space(paragraph)
+                if text.startswith(f"**{heading}.**"):
+                    return text.replace("**", "")
+            self.fail(f"Missing lunar passage: {heading}")
+
+        self.assertIn("Up to ten mines fit on a moon.", passage("Access"))
+        self.assertIn(
+            "At 100% [iron](../resources/eisen.md) and [chemicals](../resources/chemische-elemente.md), "
+            "30% [ice](../resources/eis.md) and no genetic or government adjustment, "
+            "one mine supplies 40 Eisen, 40 Chemie and 23 Eis together per hour "
+            "for 20 [Energie](../resources/energie.md)/h.",
+            passage("What to budget"))
+
+    def test_lunar_products_share_one_hourly_charge(self):
+        mine = "buildings/mondbergwerk"
+        self.assert_lunar_operation(self.authored(mine))
+        for label, slug in (("iron", "eisen"), ("chemicals", "chemische-elemente"), ("ice", "eis"),
+                            ("Energie", "energie")):
+            self.assert_link(mine, "resources/" + slug, label)
+        self.assert_link(mine, "research/extraterrestrischer-bergbau", "extraterrestrischer Bergbau")
+        for page in (mine, "research/extraterrestrischer-bergbau"):
+            self.assertIn("[^Q4113]: [Q4113](../sources.csv) Z2, Z13, Z34-35",
+                          self.pages[Path(page + ".md")].splitlines())
+
+    def test_lunar_operation_rejects_changed_amounts_and_reference_conditions(self):
+        authored = self.authored("buildings/mondbergwerk")
+        for original, replacement in (
+            (r"40\s+Eisen", "140 Eisen"),
+            (r"40\s+Eisen", "−40 Eisen"),
+            (r"40\s+Eisen", "-40 Eisen"),
+            (r"40\s+Eisen", "− 40 Eisen"),
+            (r"100%\s+\[iron\]", "1100% [iron]"),
+            (r"30%\s+\[ice\]", "20% [ice]"),
+            (r"Up\s+to\s+ten\s+mines", "Up to twenty mines"),
+        ):
+            with self.subTest(replacement=replacement):
+                changed, count = re.subn(original, replacement, authored)
+                self.assertEqual(count, 1)
+                with self.assertRaises(AssertionError):
+                    self.assert_lunar_operation(changed)
+
+    def test_lunar_operation_allows_whitespace_changes(self):
+        authored = self.authored("buildings/mondbergwerk")
+        reflowed = re.sub(r"40\s+Eisen", "40\n  Eisen", authored.replace(" ", "   "))
+        self.assertNotEqual(reflowed, authored)
+        self.assert_lunar_operation(reflowed)
+
     def test_second_payment_and_delivered_power(self):
         body = self.authored("scenarios/cold-start")
-        restart = " ".join(body.partition("## When could the plant")[2].partition("## ")[0].split())
+        restart = normalize_space(body.partition("## When could the plant")[2].partition("## ")[0])
         self.assertIn("At minute 45 the colony has 50 energy and no chemicals", restart)
+        self.assertIn("Spend 4 energy on the producers alone", restart)
         self.assertIn("At minute 60 it has **46 energy and 15 chemicals**", restart)
-        self.assertIn("paying 4 energy and 15 chemicals and receiving 50 energy and 15 chemicals", restart)
-        self.assertIn("**92 energy and 15 chemicals**", restart)
+        interval = re.search(
+            r"Run both sides from (\d+) to (\d+)\. After paying (\d+) energy and (\d+) chemicals "
+            r"and receiving (\d+) energy and (\d+) chemicals,", restart)
+        self.assertIsNotNone(interval)
+        start, end, *amounts = map(int, interval.groups())
+        self.assertEqual((start, end), (60, 75))
+        # Q4113. Three small factories, one small iron mine and one combustion plant.
+        hourly = [3 * 5 + 1, 60, 200, 3 * 20]
+        self.assertEqual([60 * amount for amount in amounts], [(end - start) * rate for rate in hourly])
+        self.assertIn("it has **92 energy and 15 chemicals**", restart)
         self.assertIn("This path requires permission to resume work", restart)
-        load = " ".join(body.partition("## How much power reaches the mill?")[2].partition("## ")[0].split())
-        self.assertIn("revision 11338", load)
-        self.assertIn("4 × 20 − 64 = **16 energy**", load)
-        self.assertIn("200 − 15 − 64 = **121 energy**", load)
-        self.assertIn("400 − 5 − 1 − 20 − 64 = **310 energy**", load)
-        self.assertIn("950 − 40 − 64 = **846 energy**, 10 chemicals and 5 water", load)
+        load = normalize_space(body.partition("## How much power reaches the mill?")[2].partition("## ")[0])
+        self.assertIn("Use revision 11338 at the same baseline.", load)
+        self.assertIn("Four panels leave 4 × 20 − 64 = **16 energy**", load)
+        self.assertIn("One combustion plant with three small factories leaves 200 − 15 − 64 = **121 energy**", load)
+        self.assertIn("the balance is 400 − 5 − 1 − 20 − 64 = **310 energy**", load)
+        self.assertIn("One fuel cell with eight small factories leaves "
+                      "950 − 40 − 64 = **846 energy**, 10 chemicals and 5 water.", load)
 
     def test_charges_and_yards_keep_unknowns_distinct(self):
         self.assert_link("buildings/massdriver", "resources/energie", "Energie")
-        self.assertIn("[Energie](../resources/energie.md) per 1,000", self.authored("buildings/massdriver"))
+        driver = self.authored("buildings/massdriver")
+        self.assertIn("| [Energie](../resources/energie.md) per 1,000 |", normalize_space(driver))
         for yard, ships in (
             ("grosse-werft", ("big-daddy", "kronk", "mule", "kamel-z-98")),
             ("dn-werft", ("artefaktsammelbasis-beta", "flughund", "gargoil",
@@ -663,9 +738,10 @@ class ObjectEvidence(unittest.TestCase):
             self.assertNotIn("-werft.md", self.authored("ships/" + ship))
         flight, _, cards = self.authored("ships/kamel-z-98").partition("**Construction · Kamel · Q2272**")
         early, _, late = cards.partition("**Construction · Kamel z-98 · Q4723**")
-        self.assertIn("20 / blank", flight)
+        self.assertIn("[Energie](../resources/energie.md)) 20 / blank.", normalize_space(flight))
         self.assertIn("Grosse Orbitale", early)
-        self.assertIn("[Eis](../resources/eis.md) · 0 / 0", early)
+        self.assertIn("- [Eisen](../resources/eisen.md) / [Eis](../resources/eis.md) · 0 / 0",
+                      [normalize_space(line) for line in early.splitlines()])
         self.assertIn("[Große Werften](../buildings/grosse-werft.md)", late)
         self.assertIn("Eisen / Eis · - / -", late)
 
@@ -685,31 +761,35 @@ class ObjectEvidence(unittest.TestCase):
                 self.assert_link(entry, "research/" + gate)
                 self.assert_link(entry, "resources/energie")
         self.assert_link("research/pizzadienst", "buildings/pizzadienst")
-        self.assertIn("2 [Wasser](../resources/wasser.md) and 5 [Energie]", self.authored("buildings/waffelstand"))
-        self.assertIn("115 [Chemie]", self.authored("buildings/schoenheitssalon"))
-        self.assertIn("135 [Chemie]", self.authored("buildings/destillerie"))
+        waffle = self.authored("buildings/waffelstand")
+        self.assertIn("Hourly costs are 5 [Chemie](../resources/chemische-elemente.md), "
+                      "2 [Wasser](../resources/wasser.md) and 5 [Energie]", normalize_space(waffle))
+        for building, amount in (("schoenheitssalon", 115), ("destillerie", 135)):
+            body = self.authored("buildings/" + building)
+            self.assertIn(f"Hourly cost per building is {amount} [Chemie]", normalize_space(body))
 
     def test_ship_bills_survive_alongside_flight_and_availability(self):
         for ship, detail in (
-            ("mule", "28 h, 250 people"),
-            ("eraser", "4 h, 25 people"),
-            ("silent-sorrow", "19 h, 65 people"),
-            ("x12", "4,645 to 4,565"),
+            ("mule", "**Construction** · 28 h, 250 people."),
+            ("eraser", "**Construction** · 4 h, 25 people."),
+            ("silent-sorrow", "**Construction** · 19 h, 65 people."),
+            ("x12", "bill moves from 4,645 to 4,565. "),
             ("pflaumenmus", "*nix*"),
-            ("stormbringer", "100 versus 1,000"),
+            ("stormbringer", "disagree on Chemie, 100 versus 1,000. "),
             ("atombomber", "explicit zeros"),
-            ("nepomuk", "3,250 [VV4A]"),
+            ("nepomuk", ", 3,250 [VV4A]"),
             ("nova", "to dashes"),
             ("sirius-xpi", "denies player construction"),
             ("tag-vario-kreuzer", "admin ship"),
         ):
             with self.subTest(ship=ship):
                 entry = "ships/" + ship
-                self.assertIn(detail, self.authored(entry))
+                self.assertIn(detail, normalize_space(self.authored(entry)))
                 for resource in ("eisen", "stahl", "vv4a", "chemische-elemente", "energie", "credits", "eis", "wasser"):
                     self.assert_link(entry, "resources/" + resource)
-        self.assertIn("12,300 [Chemie]", self.authored("ships/sirius-xpi"))
-        self.assertIn("35 Chemie and 45 Energie", self.authored("ships/sirius-xpi"))
+        sirius = normalize_space(self.authored("ships/sirius-xpi"))
+        self.assertIn(", 12,300 [Chemie]", sirius)
+        self.assertIn("separate consumption figures of 35 Chemie and 45 Energie.", sirius)
 
     def test_distinct_phenomena_and_local_command_evidence(self):
         self.assertNotIn("scanner damage", self.authored("features/elektrosturm"))

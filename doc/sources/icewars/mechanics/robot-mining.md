@@ -170,6 +170,7 @@ at the end are leads, with no independent play logs in the article.[^Q5204]
 - [Flotten and the limits of command](fleet-control.md)
 - [Kampfbasis services, upgrades and exceptions](base-services.md)
 - [Lager and the last free slot](storage.md)
+- [Mondbergwerk](../buildings/mondbergwerk.md)
 - [Raumschiffsdaten and ship roles](../analyses/ship-roles.md)
 - [Reading the Liste von Förderungsgebäuden](../analyses/production-buildings.md)
 - [Robominer V1](../ships/robominer-v1.md)

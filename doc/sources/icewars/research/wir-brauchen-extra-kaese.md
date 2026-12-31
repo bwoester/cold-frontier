@@ -22,4 +22,4 @@ The chemical complex lists this instead of the two factory requirements. Compare
 
 <!-- /icewars:links -->
 
-[^Q4113]: [Q4113](../sources.csv) Z2-14, Z15-23, Z24-36, L89
+[^Q4113]: [Q4113](../sources.csv) Z2, Z6-8, Z34-35
