@@ -11,6 +11,27 @@
         "type": 1,
         "props": [
           {
+            "name": "attacks",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "readonly string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "readonly string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "readonly string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "modelValue",
             "global": false,
             "default": "colonies[0]",
@@ -287,6 +308,24 @@
         "sourceFiles": "src/components/protected/ColonyNavigation.vue"
       },
       "argTypes": {
+        "attacks": {
+          "name": "attacks",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "readonly string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
         "modelValue": {
           "name": "modelValue",
           "description": "",
@@ -322,7 +361,7 @@
           }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type ColonyNavigationModels = {\n  /** @default colonies[0] */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Events\n\n```\nexport type ColonyNavigationEvents = {\n  \"update:modelValue\": [value: string];\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type ColonyNavigationModels = {\n  /** @default colonies[0] */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type ColonyNavigationProps = {\n  /** @default [] */\n  attacks?: readonly string[];\n}\n```\n\n## Events\n\n```\nexport type ColonyNavigationEvents = {\n  \"update:modelValue\": [value: string];\n}\n```",
       "renderer": "vue3"
     }
   }

@@ -9,7 +9,7 @@
 
 </head><body>
 <header><nav><a href="../../../">← Cold Frontier</a><a href="../../">Docs</a>
-<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/adr/0007-static-documentation-publishing.md" href="https://github.com/bwoester/cold-frontier/blob/6e65cb0561f92b3ec16d6725d20c8ccc08fa47d7/doc/architecture/adr/0007-static-documentation-publishing.md">Source ↗</a></nav></header>
+<a href="../../../storybook/">Storybook</a><a data-source="doc/architecture/adr/0007-static-documentation-publishing.md" href="https://github.com/bwoester/cold-frontier/blob/b0039eea0634563d90c7d9ac9bd2fe5181d1ecb8/doc/architecture/adr/0007-static-documentation-publishing.md">Source ↗</a></nav></header>
 <div data-pagefind-ui aria-live="polite"></div>
 <main class="reader"><aside>
 <details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../index.html#docs:tree">All documents</a><details open><summary><a href="../../architecture/index.html">Architecture</a></summary><div><details open><summary><a href="../../architecture/adr/index.html">Architecture decision records</a></summary><div><a href="../../architecture/adr/0007-static-documentation-publishing.html" aria-current="page">ADR 0007 — Static documentation publishing</a></div></details></div></details></nav></details>
@@ -49,7 +49,7 @@ that follows the directory tree. The hub, documentation and Storybook share a
 static artifact that must work at different URL prefixes. We want full-text
 search without maintaining a search service or a second content hierarchy.</p>
 <h2 id="decision">Decision</h2>
-<p>Keep the existing Node-based <a href="https://github.com/bwoester/cold-frontier/blob/6e65cb0561f92b3ec16d6725d20c8ccc08fa47d7/frontend/site/README.md" data-source="frontend/site/README.md">site build</a>.
+<p>Keep the existing Node-based <a href="https://github.com/bwoester/cold-frontier/blob/b0039eea0634563d90c7d9ac9bd2fe5181d1ecb8/frontend/site/README.md" data-source="frontend/site/README.md">site build</a>.
 Keep relative repository links in authored Markdown. Render published pages
 and local assets within the active site prefix. Retain the current heading
 IDs, build-time KaTeX rendering and locally served Mermaid diagrams.</p>
@@ -60,7 +60,7 @@ Other articles show only the path to the current page. Ancestors with a
 README link to their overview. Directories without one remain collapsible
 groups. <strong>All documents</strong> links to the full tree on the home page.
 Native links and disclosure controls work without JavaScript. See the
-<a href="https://github.com/bwoester/cold-frontier/blob/6e65cb0561f92b3ec16d6725d20c8ccc08fa47d7/frontend/site/README.md#directory-navigation" data-source="frontend/site/README.md">reader guide</a>
+<a href="https://github.com/bwoester/cold-frontier/blob/b0039eea0634563d90c7d9ac9bd2fe5181d1ecb8/frontend/site/README.md#directory-navigation" data-source="frontend/site/README.md">reader guide</a>
 and <a href="https://github.com/bwoester/cold-frontier/pull/299">PR #299</a>.</p>
 <h3 id="revision-specific-source-links">Revision-specific source links</h3>
 <p>Each published page’s Source link and generated links to repository-only
