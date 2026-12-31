@@ -44,7 +44,7 @@ It does not publish or test GitHub permissions or build ordering.
 
 Use the [manual Chromium probe](profile-pulse.mjs) to isolate the animation
 strategy on one built twelve-stock attack story. Run from `frontend/` with
-Node 24. Use a checkout containing the reviewed revision of PR #305.
+Node 24. The page includes the empire navigation and four colony displays.
 Set `CHROMIUM` to an installed browser or install Playwright's Chromium.
 Keep other workloads off the machine during capture.
 
@@ -53,8 +53,15 @@ npm run build-storybook
 python3 -m http.server 6006 --bind 127.0.0.1 --directory storybook-static
 ```
 
-In another terminal, extract the previous animation from Git. The probe loads
-it into the test page alone. The old styles are absent from the shipped app.
+In another terminal compare steady red with the current pulse. Omit
+`SCROLL_ONLY=1` to include idle samples.
+
+```sh
+SCROLL_ONLY=1 node site/profile-pulse.mjs http://127.0.0.1:6006/
+```
+
+Optionally include the inherited animation from the earlier #305 comparison.
+The probe loads the historical CSS into the test page alone.
 
 ```sh
 git show 9ff830d98425dcac865309c7c20c4762cfd591c5:frontend/src/components/protected/ColonyOverview.stories.css > /tmp/pulse-before.css
@@ -64,8 +71,8 @@ TRACE=1 node site/profile-pulse.mjs http://127.0.0.1:6006/ /tmp/pulse-before.css
 
 Headless Chromium uses a 390 × 844 viewport and `--disable-gpu`. The same
 page, readings, red light and twinkling stars stay mounted. The script rotates
-three conditions across three runs. **steady** disables the halo animation,
-**before** enables the previous inherited CSS animation and **after** runs
+the selected conditions across three runs. **steady** disables the halo animation,
+the optional **before** enables the previous inherited CSS animation and **after** runs
 the production opacity animation. Each sample settles for one second before
 measuring three five-second cycles. Scrolling traverses the available range
 and back every 2.5 seconds using `requestAnimationFrame`.

@@ -8,7 +8,7 @@ type: game-design
 
 ## Heritage: IceWars
 
-Stay true to the original IceWars theme from a layout perspective. Preserve its recognisable browser strategy game heritage while modernising navigation, presentation and interaction. The [navigation review](https://github.com/bwoester/cold-frontier/pull/293) settled on the Cold Frontier layout with alternating groups. Colony links start on the left, military links on the right, and communication links on the left again. Icons follow the same edge as their labels. The grouping carries the IceWars reference into the integrated sidebar and the collapsible phone menu.
+Stay true to the original IceWars theme from a layout perspective. Preserve its recognisable browser strategy game heritage while modernising navigation, presentation and interaction. The [navigation review](https://github.com/bwoester/cold-frontier/pull/293) settled on the Cold Frontier layout with alternating groups. Colony links start on the left, military links on the right, and communication links on the left again. Icons follow the same edge as their labels. One HoloCard frames the whole navigation. The current page has a bold label and a solid marker on the same side as its icon. Hover brightens the row. The white keyboard focus outline stays distinct. On phones the sticky header keeps the wordmark and any attack status visible while the menu is closed.
 
 ## Atmosphere: Cold, deep space
 
@@ -36,11 +36,13 @@ These are working interpretations for exploration, not additional accepted requi
 
 ## Current prototype
 
-Open **Kolonie → Frosthafen** in the [component catalogue](https://bwoester.github.io/cold-frontier/storybook/). The overview places the colony name and stocks on one continuous display, followed by the projected panorama, construction and fleets. Fine dividers and aligned figures keep related readings together. Open **Flotten verwalten** to see the same resources without a surrounding HoloCard above the fleet table. All figures are illustrative.
+Open **Kolonie → Frosthafen** in the [component catalogue](https://bwoester.github.io/cold-frontier/storybook/). Every colony page starts with the same HoloCard for the colony name, stocks and capacities. Fine dividers and aligned figures keep related readings together. The overview adds the projected panorama, construction and fleets below it. Open **Flotten verwalten** to see the stock display stay in place above the fleet heading and table. All figures are illustrative.
 
 The first shared styles use a system font, tabular figures and a common spacing scale. A HoloCard sets the local light for labels, icons, readings, dividers and meters. Positive hourly rates follow that light. Zero uses muted text. Deficits remain amber.
 
-Compare **Normalbetrieb** and both **Angriffsalarm** stories. All four displays turn red during an attack. The readings stay the same. The pulsing example varies only the glow around the edges. Reduced motion keeps the light steady and stops the starfield twinkle. The [examples](../../frontend/README.md#design-system-inventory) define no attack or notification mechanics.
+Compare **Normalbetrieb** and both **Angriffsalarm** stories. In **Imperium**, an attack on any owned colony turns the navigation red. The current page marker turns light red and its label and icon turn pale rose. Only the viewed colony determines the light of the other displays. One attack shows the target name under the wordmark. Multiple attacks show the number of affected colonies. The picker marks each target with **⚠ Angriff** before its name and leaves the choice to the player. The readings stay the same.
+
+The pulsing example varies only the glow around the edges. Reduced motion keeps the light steady and stops the starfield twinkle. The [examples](../../frontend/README.md#design-system-inventory) define no attack or notification mechanics.
 
 Compare **Frosthafen** under **Kolonie → HoloCard** and **Kolonie → ResourcePanel**, and **Iron Mine** under **Encyclopedia → Buildings**, with their **Neutral** stories. Check legibility and information density on phones and desktops. The static encyclopedia uses the same card on a plain page. See [the presentation review](https://github.com/bwoester/cold-frontier/issues/191) and [browser checks](../automated-verification.md#project-site-checks).
 

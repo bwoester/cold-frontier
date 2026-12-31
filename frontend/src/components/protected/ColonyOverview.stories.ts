@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { computed } from 'vue'
 import { Anvil, Box, Cable, CircuitBoard, Diamond, Flame, Layers, Wrench } from '@lucide/vue'
 import GameDashboard from '../../views/protected/GameDashboard.vue'
 import ColonyOverview from './ColonyOverview.vue'
 import ProtectedLayout from './ProtectedLayout.vue'
 import ExampleIndicators from './ExampleIndicators.vue'
-import EmpireNavigationExample from './EmpireNavigationExample.vue'
 import { colonies } from './gameNavigationData'
 import { resources } from './colonyResources'
-import './ColonyNavigation.stories.css'
 
 // Sample data only. Include a balanced rate and a deficit under both lights.
 const dense = {
@@ -23,62 +22,65 @@ const dense = {
   fuel: { name: 'Treibstoff', stock: 3450, production: 42, capacity: 5000, icon: Flame },
 }
 
+// Keep attacks tied to the same targets across colony and route changes.
+type Scenario = { frosthafen: boolean; ignis: boolean; pulse: boolean }
 const meta = {
   title: 'Kolonie/Frosthafen',
-  component: ColonyOverview,
-  args: { colony: colonies[0], underAttack: false, pulse: false },
-  argTypes: { colony: { table: { disable: true } }, stocks: { table: { disable: true } } },
+  args: { frosthafen: false, ignis: false, pulse: false },
+  argTypes: {
+    frosthafen: { name: 'Angriff auf Frosthafen', control: 'boolean' },
+    ignis: { name: 'Angriff auf Ignis Prime', control: 'boolean' },
+    pulse: { name: 'Puls', control: 'boolean' },
+  },
   render: (args, { parameters }) => ({
     components: { ColonyOverview, ProtectedLayout, ExampleIndicators },
     setup: () => ({
       args,
+      attacks: computed(() =>
+        colonies.filter(
+          (name) =>
+            (name === 'Frosthafen' && args.frosthafen) || (name === 'Ignis Prime' && args.ignis),
+        ),
+      ),
       stocks: parameters.dense ? dense : undefined,
       indicators: parameters.indicators,
-      navigation: parameters.navigation,
     }),
     template: `
-      <ProtectedLayout v-slot="{ colony }" :class="navigation">
-        <ColonyOverview v-bind="args" :colony="colony" :stocks="stocks">
+      <ProtectedLayout v-slot="{ colony }" :attacks="attacks" :pulse="args.pulse">
+        <ColonyOverview :colony="colony" :stocks="stocks">
           <template v-if="indicators" #indicators><ExampleIndicators /></template>
         </ColonyOverview>
       </ProtectedLayout>`,
   }),
-} satisfies Meta<typeof ColonyOverview>
+} satisfies Meta<Scenario>
 
 export default meta
 type Story = StoryObj<typeof meta>
 export const Normalbetrieb: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({ components: { GameDashboard }, template: '<GameDashboard />' }),
 }
 export const Angriffsalarm: Story = {
   name: 'Angriffsalarm · Statisches Rot',
-  args: { underAttack: true },
+  args: { frosthafen: true },
 }
 export const AngriffsalarmPuls: Story = {
   name: 'Angriffsalarm · Pulsierendes Rot',
-  args: { underAttack: true, pulse: true },
+  args: { frosthafen: true, pulse: true },
 }
-export const NavigationA: Story = {
-  name: 'Navigation A · Ruhige Fläche',
-  parameters: { navigation: 'nav-review' },
+export const Imperium: Story = {
+  name: 'Imperium · Angriffe auf Kolonien',
+  args: { ignis: true },
 }
-export const NavigationB: Story = {
-  name: 'Navigation B · Lichtkante',
-  parameters: { navigation: 'nav-review nav-edge' },
-}
-export const NavigationC: StoryObj<typeof EmpireNavigationExample> = {
-  name: 'Navigation C · Imperium',
-  args: { underAttack: false, ignis: false, pulse: false },
-  argTypes: {
-    underAttack: { name: 'Angriff auf Frosthafen', control: 'boolean' },
-    ignis: { name: 'Angriff auf Ignis Prime', control: 'boolean' },
-    pulse: { name: 'Puls', control: 'boolean' },
+export const Flotten: Story = {
+  name: 'Flotten · Ignis Prime unter Angriff',
+  args: { ignis: true, pulse: true },
+  play: async ({ canvas, userEvent }) => {
+    const menu = canvas.queryByRole('button', { name: 'Spielmenü' })
+    if (menu) await userEvent.click(menu)
+    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Kolonie' }), 'Ignis Prime')
+    await userEvent.click(canvas.getByRole('link', { name: 'Flotten' }))
   },
-  render: (args) => ({
-    components: { EmpireNavigationExample },
-    setup: () => ({ args }),
-    template: '<EmpireNavigationExample v-bind="args" />',
-  }),
 }
 export const Lager: Story = {
   name: '12 Vorräte · Eisblau',
@@ -86,7 +88,7 @@ export const Lager: Story = {
 }
 export const LagerPuls: Story = {
   name: '12 Vorräte · Angriff mit Puls',
-  args: { underAttack: true, pulse: true },
+  args: { frosthafen: true, pulse: true },
   parameters: { dense: true },
 }
 export const Kennzahlen: Story = {

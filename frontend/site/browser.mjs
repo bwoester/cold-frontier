@@ -616,11 +616,11 @@ try {
       const pulse = scenario === 'angriffsalarm-puls'
       const projection = await checkProjection(story, 4, scenario !== 'normalbetrieb')
       expect(projection.readings.map((row) => row.rate)).toContain('-60/h')
-      // Reduced motion keeps all four displays steady at full intensity.
+      // Reduced motion keeps all five displays steady at full intensity.
       await expect(cards).toHaveCount(2)
       const [frame, fleetFrame] = await cardFrames()
       expect(fleetFrame).toEqual(frame)
-      const roles = await colours('.game-link, .text-warning')
+      const roles = await colours('.text-warning')
       const contentStyles = await colours(
         '.holo-card:has(> .card-title) :is(.game-meter, .border-line, .game-action, strong, dd, .text-muted)',
       )
@@ -640,7 +640,7 @@ try {
       }
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       if (pulse) {
-        await expectSynchronousPulse(story.locator('.holo-pulse'))
+        await expectSynchronousPulse(story.locator('main').locator('..'))
       } else {
         expect(await cardFrames()).toEqual([frame, frame])
       }
@@ -650,20 +650,21 @@ try {
         await page.setViewportSize({ width: 320, height: 844 })
         await checkCardLayout()
       }
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await (mobile ? gameMenu : gameLink('Abmelden')).press('Tab')
       await expect(story.locator('.game-action')).toBeFocused()
       await page.keyboard.press('Enter')
       await expect(story.getByRole('table', { name: 'Flottenbewegungen' })).toBeVisible()
-      expect(await cardFrames()).toEqual([blue.frame])
-      await expect(story.locator('.holo-pulse, .emergency-light')).toHaveCount(0)
-      await expect(story.locator('.holo-card')).toHaveCount(1)
-      await expect(story.locator('.holo-card dl[aria-label="Ressourcen"]')).toHaveCount(0)
-      const fleet = await checkStocks(story, 4)
-      expect(fleet.readings.map((row) => row.value)).toEqual(
-        projection.readings.map((row) => row.value),
+      expect(await cardFrames()).toEqual([frame])
+      await expect(story.locator('.emergency-light')).toHaveCount(
+        scenario === 'normalbetrieb' ? 0 : 2,
       )
+      await expect(story.locator('.holo-card')).toHaveCount(3)
+      await expect(story.locator('.holo-card dl[aria-label="Ressourcen"]')).toHaveCount(1)
       if (mobile) await page.setViewportSize({ width, height: 844 })
-      await page.emulateMedia({ reducedMotion: 'reduce' })
+      const fleet = await checkStocks(story, 4)
+      expect(fleet.divider).toBe(projection.divider)
+      expect(fleet.readings).toEqual(projection.readings)
     }
     await checkDisplays(page, story, mobile, capture)
     await checkNavigation(page, story, mobile, capture)
@@ -689,7 +690,9 @@ try {
     await expect(gameLink('Flotten')).toHaveAttribute('aria-current', 'page')
     await gameLink('Übersicht').click()
     await expect(story.getByRole('heading', { name: 'Ignis Prime' })).toBeVisible()
-    await expect(story.locator('.holo-card').first().getByText('Ignis Prime · Lager')).toBeVisible()
+    await expect(
+      story.locator('main .holo-card').first().getByText('Ignis Prime · Lager'),
+    ).toBeVisible()
     if (mobile) await expect(gameMenu).toHaveAttribute('aria-expanded', 'false')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('storybook/?path=/story/kolonie-resourcepanel--frosthafen')

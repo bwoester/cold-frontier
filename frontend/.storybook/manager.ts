@@ -4,10 +4,9 @@ import { create } from 'storybook/theming/create'
 addons.setConfig({
   layoutCustomisations: {
     showPanel: ({ storyId }, visible) => {
-      // Keep the same canvas size for A, B and C while reviewing the alarm controls.
       if (
         storyId === 'design-system--holo-card-playground' ||
-        storyId?.startsWith('kolonie-frosthafen--navigation-')
+        storyId === 'kolonie-frosthafen--imperium'
       )
         return true
       if (storyId === 'design-system--overview' || storyId?.startsWith('kolonie-frosthafen--'))

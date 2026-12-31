@@ -1,24 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { resources, type Stocks } from './colonyResources'
 import ResourcePanel from './ResourcePanel.vue'
 import HoloCard from './holoCard/HoloCard.vue'
 import ColonyPanorama from './ColonyPanorama.vue'
 
-const {
-  colony,
-  stocks = resources,
-  underAttack,
-  pulse,
-} = defineProps<{
+const { colony, stocks = resources } = defineProps<{
   colony: string
   stocks?: Stocks
-  underAttack?: boolean
-  pulse?: boolean
 }>()
 const route = useRoute()
-const overview = computed(() => route.name === 'game-dashboard')
 
 const fleets = [
   ['Nordlicht', '12', 'Frosthafen', 'Im Orbit', '–'],
@@ -29,24 +20,16 @@ const fleets = [
 </script>
 
 <template>
-  <div
-    :class="[
-      overview ? 'space-y-inset' : 'space-y-panel',
-      {
-        'emergency-light': overview && underAttack,
-        'holo-pulse': overview && underAttack && pulse,
-      },
-    ]"
-  >
-    <template v-if="overview">
-      <HoloCard>
-        <div class="mb-tight flex flex-wrap items-baseline justify-between gap-x-tight">
-          <strong class="cf-quantity">{{ colony }} · Lager</strong>
-          <span class="cf-figure text-muted">Bestand / Kapazität</span>
-        </div>
-        <ResourcePanel :resources="stocks" />
-        <slot name="indicators" />
-      </HoloCard>
+  <div class="space-y-inset">
+    <HoloCard>
+      <div class="mb-tight flex flex-wrap items-baseline justify-between gap-x-tight">
+        <strong class="cf-quantity wrap-anywhere">{{ colony }} · Lager</strong>
+        <span class="cf-figure text-muted">Bestand / Kapazität</span>
+      </div>
+      <ResourcePanel :resources="stocks" />
+      <slot name="indicators" />
+    </HoloCard>
+    <template v-if="route.name === 'game-dashboard'">
       <HoloCard flush>
         <ColonyPanorama :colony="colony" />
       </HoloCard>
@@ -78,11 +61,7 @@ const fleets = [
       </div>
     </template>
     <template v-else>
-      <header class="flex flex-wrap items-baseline justify-between gap-tight">
-        <h1 class="cf-heading">{{ route.meta.title }}</h1>
-        <span class="text-ice">{{ colony }}</span>
-      </header>
-      <ResourcePanel :resources="stocks" />
+      <h1 class="cf-heading">{{ route.meta.title }}</h1>
       <HoloCard v-if="route.name === 'fleet'" title="Flottenbewegungen">
         <div class="overflow-x-auto">
           <table class="game-table" aria-label="Flottenbewegungen">
