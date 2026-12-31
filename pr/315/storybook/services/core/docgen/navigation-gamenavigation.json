@@ -11,6 +11,27 @@
         "type": 1,
         "props": [
           {
+            "name": "attacks",
+            "global": false,
+            "default": "[]",
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "readonly string[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "readonly string[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "readonly string[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
             "name": "modelValue",
             "global": false,
             "default": "colonies[0]",
@@ -282,34 +303,29 @@
             "declarations": []
           }
         ],
-        "slots": [
-          {
-            "name": "status",
-            "type": "{}",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "object",
-              "type": "{}"
-            },
-            "declarations": []
-          },
-          {
-            "name": "option",
-            "type": "{ colony: \"Frosthafen\" | \"Ignis Prime\" | \"Verdant Echo\"; }",
-            "description": "",
-            "tags": [],
-            "schema": {
-              "kind": "object",
-              "type": "{ colony: \"Frosthafen\" | \"Ignis Prime\" | \"Verdant Echo\"; }"
-            },
-            "declarations": []
-          }
-        ],
+        "slots": [],
         "exposed": [],
         "sourceFiles": "src/components/protected/ColonyNavigation.vue"
       },
       "argTypes": {
+        "attacks": {
+          "name": "attacks",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "readonly string[] | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "props"
+          }
+        },
         "modelValue": {
           "name": "modelValue",
           "description": "",
@@ -343,37 +359,9 @@
           "control": {
             "disable": true
           }
-        },
-        "status": {
-          "name": "status",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "{}"
-          },
-          "table": {
-            "type": {
-              "summary": "{}"
-            },
-            "category": "slots"
-          }
-        },
-        "option": {
-          "name": "option",
-          "description": "",
-          "type": {
-            "name": "other",
-            "value": "{ colony: \"Frosthafen\" | \"Ignis Prime\" | \"Verdant Echo\"; }"
-          },
-          "table": {
-            "type": {
-              "summary": "{ colony: \"Frosthafen\" | \"Ignis Prime\" | \"Verdant Echo\"; }"
-            },
-            "category": "slots"
-          }
         }
       },
-      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type ColonyNavigationModels = {\n  /** @default colonies[0] */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Events\n\n```\nexport type ColonyNavigationEvents = {\n  \"update:modelValue\": [value: string];\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type ColonyNavigationSlots = {\n  status: {};\n  option: { colony: \"Frosthafen\" | \"Ignis Prime\" | \"Verdant Echo\"; };\n}\n```",
+      "apiDescription": "## Models\n\nTwo-way bindings. Bind each one with the `v-model` syntax shown next to it — do not pass the prop and listen to its `update:` event separately.\n\n```\nexport type ColonyNavigationModels = {\n  /** @default colonies[0] */\n  modelValue?: string; // v-model=\"...\"\n}\n```\n\n## Props\n\n```\nexport type ColonyNavigationProps = {\n  /** @default [] */\n  attacks?: readonly string[];\n}\n```\n\n## Events\n\n```\nexport type ColonyNavigationEvents = {\n  \"update:modelValue\": [value: string];\n}\n```",
       "renderer": "vue3"
     }
   }

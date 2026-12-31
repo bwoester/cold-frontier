@@ -2,93 +2,40 @@
   "components": {
     "kolonie-frosthafen": {
       "id": "kolonie-frosthafen",
-      "name": "ColonyOverview",
+      "name": "Frosthafen",
       "path": "./src/components/protected/ColonyOverview.stories.ts",
       "stories": {
         "kolonie-frosthafen--normalbetrieb": {
           "id": "kolonie-frosthafen--normalbetrieb",
-          "name": "Normalbetrieb",
-          "snippet": "<script lang=\"ts\" setup>\nimport GameDashboard from '../../views/protected/GameDashboard.vue';\n</script>\n\n<template>\n  <GameDashboard />\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport GameDashboard from '../../views/protected/GameDashboard.vue';\n</script>\n\n<template>\n  <GameDashboard />\n</template>"
-          ],
-          "warning": "Incomplete snippet: `colony: colonies[0]` could not be resolved statically."
+          "name": "Normalbetrieb"
         },
         "kolonie-frosthafen--angriffsalarm": {
           "id": "kolonie-frosthafen--angriffsalarm",
-          "name": "Angriffsalarm · Statisches Rot",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "name": "Angriffsalarm · Statisches Rot"
         },
         "kolonie-frosthafen--angriffsalarm-puls": {
           "id": "kolonie-frosthafen--angriffsalarm-puls",
-          "name": "Angriffsalarm · Pulsierendes Rot",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "name": "Angriffsalarm · Pulsierendes Rot"
         },
-        "kolonie-frosthafen--navigation-a": {
-          "id": "kolonie-frosthafen--navigation-a",
-          "name": "Navigation A · Ruhige Fläche",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+        "kolonie-frosthafen--imperium": {
+          "id": "kolonie-frosthafen--imperium",
+          "name": "Imperium · Angriffe auf Kolonien"
         },
-        "kolonie-frosthafen--navigation-b": {
-          "id": "kolonie-frosthafen--navigation-b",
-          "name": "Navigation B · Lichtkante",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
-        },
-        "kolonie-frosthafen--navigation-c": {
-          "id": "kolonie-frosthafen--navigation-c",
-          "name": "Navigation C · Imperium",
-          "snippet": "<script lang=\"ts\" setup>\nimport EmpireNavigationExample from './EmpireNavigationExample.vue';\n</script>\n\n<template>\n  <EmpireNavigationExample :ignis=\"false\" :pulse=\"false\" :underAttack=\"false\" />\n</template>",
-          "template": [
-            "<script lang=\"ts\" setup>\nimport EmpireNavigationExample from './EmpireNavigationExample.vue';\n</script>\n\n<template>\n  <EmpireNavigationExample",
-            {
-              "kind": "attr",
-              "arg": "ignis",
-              "text": " :ignis=\"false\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "pulse",
-              "text": " :pulse=\"false\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "underAttack",
-              "text": " :underAttack=\"false\"",
-              "space": " "
-            },
-            {
-              "kind": "props",
-              "except": [
-                "underAttack",
-                "pulse",
-                "ignis",
-                "indicators"
-              ],
-              "separator": " ",
-              "spread": true,
-              "text": "",
-              "space": " "
-            },
-            " />\n</template>"
-          ],
-          "warning": "Incomplete snippet: `colony: colonies[0]` could not be resolved statically."
+        "kolonie-frosthafen--flotten": {
+          "id": "kolonie-frosthafen--flotten",
+          "name": "Flotten · Ignis Prime unter Angriff"
         },
         "kolonie-frosthafen--lager": {
           "id": "kolonie-frosthafen--lager",
-          "name": "12 Vorräte · Eisblau",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "name": "12 Vorräte · Eisblau"
         },
         "kolonie-frosthafen--lager-puls": {
           "id": "kolonie-frosthafen--lager-puls",
-          "name": "12 Vorräte · Angriff mit Puls",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "name": "12 Vorräte · Angriff mit Puls"
         },
         "kolonie-frosthafen--kennzahlen": {
           "id": "kolonie-frosthafen--kennzahlen",
-          "name": "12 Vorräte · Beispielkennzahlen",
-          "warning": "No static snippet: the `setup` return value could not be read statically."
+          "name": "12 Vorräte · Beispielkennzahlen"
         }
       }
     }

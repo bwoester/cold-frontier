@@ -1,4 +1,0 @@
-import{H as e}from"./HoloCard-0e0U3nqb.js";import{r as t,R as r}from"./ResourcePanel-DKmLDOxS.js";import{g as a}from"./gameCanvas-Bx4Tzqlr.js";import"./iframe-XxZyYKys.js";import"./preload-helper-Dp1pzeXC.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";import"./snowflake-CvAXivkk.js";import"./StarsBackground-lcOknvmJ.js";const f={title:"Kolonie/HoloCard",component:e,decorators:[a],args:{title:"Frosthafen",accent:"all"},argTypes:{accent:{control:"select",options:["all","none","top","bottom","left","right"]}},render:o=>({components:{HoloCard:e,ResourcePanel:r},setup:()=>({args:o,resources:t}),template:`
-      <HoloCard v-bind="args">
-        <ResourcePanel :resources="resources" />
-      </HoloCard>`})},u={},g={parameters:{starfield:!1}},h={args:{accent:"none"}},C={args:{title:""}},H=["Frosthafen","Neutral","OhneEckakzente","OhneTitel"];export{u as Frosthafen,g as Neutral,h as OhneEckakzente,C as OhneTitel,H as __namedExportsOrder,f as default};
