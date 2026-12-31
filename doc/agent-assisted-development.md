@@ -69,7 +69,7 @@ Design experiments should address both efficient, information-dense colony manag
 
 **Observed in the [HoloCard pilot](https://github.com/bwoester/cold-frontier/pull/153).** Storybook 11's local CLI found the component, its optional props and defaults, the default slot and example uses. It reported `accent` as a string and omitted the Vue validator's allowed values. The pilot started with a named component. It leaves open how reliably an agent can select a suitable component from a larger catalogue.
 
-**Suggested workflow for UI changes**
+**Applying the [frontend instructions](../AGENTS.md#frontend-components)**
 
 1. Describe the player action and the states to compare. Search the local catalogue for a reusable example. Follow the [frontend instructions](../frontend/README.md#reuse-and-review-a-component) for commands and optional tooling.
 2. Check the Vue source and story controls for constraints and conditional rendering. For example, an empty HoloCard title removes both the heading and its brackets. The `OhneTitel` story changes only the title argument, keeping the example content constant.

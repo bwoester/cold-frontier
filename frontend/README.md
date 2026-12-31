@@ -105,6 +105,12 @@ construction and fleets below. Other routes start their own content with
 a section heading below the stocks. Check [Flotten](http://localhost:6006/?path=/story/kolonie-frosthafen--flotten)
 under the same local light.
 
+For a comparison with different columns, use a semantic table. Start with
+`game-table` from [protected.css](src/assets/protected.css) and the fleet
+example. It keeps cells on one line. Check narrow widths and contain any
+horizontal scrolling within the table wrapper. If a smaller comparison fits
+without scrolling using shared type and spacing classes, explain that choice.
+
 The [Frosthafen stories](src/components/protected/ColonyOverview.stories.ts)
 use the same composition as the game. Compare [four stocks](http://localhost:6006/?path=/story/kolonie-frosthafen--normalbetrieb)
 with [twelve](http://localhost:6006/?path=/story/kolonie-frosthafen--lager).
@@ -125,6 +131,11 @@ maps it to shared roles throughout the subtree. Icons and positive hourly
 rates use `text-accent` (ice blue or light coral), zero uses `text-muted`
 and a deficit uses `text-warning`. Preserve the sign. Leave the independent
 `text-gain` role for other gains unchanged.
+
+For a standard attack preview, put `emergency-light` on the parent of the
+affected displays, as in [ProtectedLayout](src/components/protected/ProtectedLayout.vue).
+This sets both light colour and strength. Add `holo-pulse` to the same parent
+for the animated example. Keep the data and unaffected siblings unchanged.
 
 Use this checklist when implementing or reviewing display content.
 
@@ -204,24 +215,6 @@ quotation styling, green check marks and generous section spacing. Provider
 buttons retain their own colours. The game wordmark and clock also remain
 local examples. Avoid copying these combinations into new screens.
 A clearer disabled select treatment remains open. Game links have no disabled state.
-
-### Proposed follow-up work
-
-Review the two alarm presentations and use of frames on other screens in [#191](https://github.com/bwoester/cold-frontier/issues/191).
-Try a building overview with a heading, HoloCard, ResourcePanel, progress and
-an action. The [colour rules](../AGENTS.md#frontend-components) already apply.
-Broader migration and the proposed component discovery workflow remain open in
-[#301](https://github.com/bwoester/cold-frontier/issues/301). Trial the guidance
-with only the player task “Find out whether I can afford a mine and see what
-is still missing”. Record discovery gaps, reuse and custom styling before
-adopting the proposed `AGENTS.md` text below.
-
-> Start from the player task and states. Search the [catalogue and Vue source](#reuse-and-review-a-component)
-> and consult the [design system inventory](#design-system-inventory). Compose
-> existing elements first, then consider extending one. Reuse shared styles
-> for common decisions. Explain any new component, variant or one-off value.
-> Update relevant stories and report the checks actually run, visual findings
-> and remaining gaps.
 
 ### Reuse and review a component
 
