@@ -22,6 +22,9 @@
 
 ## Frontend components
 
+- Start with the player's task and the states they need to distinguish. Read the [design vision](doc/game-design/frontend-design-vision.md) and [shared presentation guidance](frontend/README.md#shared-presentation). Search the [Storybook catalogue and Vue source](frontend/README.md#reuse-and-review-a-component) for existing examples and check the actual component contracts.
+- Compose existing elements first. If a state is missing, consider extending the closest component. Reuse [shared tokens and styles](frontend/README.md#design-system-inventory) for typography, spacing, surfaces and interaction. Explain the gap that requires a new component, variant or one-off value.
+- Add or update relevant [stories](frontend/README.md#storybook) for UI changes. Report the checks actually run, visual findings and remaining gaps separately.
 - Use [shared colour roles](frontend/README.md#colour-roles-and-review) for new and changed UI. HoloCard maps the parent's light to local roles. Keep reusable children independent of the frame and attack state. Use ProductionRate for hourly readings. Positive rates follow the local accent, zero follows muted text and deficits stay amber. Preserve unrelated status, selection and focus colours.
 - When changing or reviewing display content, compare the rendered component under ice and attack lighting with the same data. Flag fixed hues on neutral content, lighting logic in children and changes leaking outside the display. Report the story, states checked and any justified exceptions or gaps.
 
