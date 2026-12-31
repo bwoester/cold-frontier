@@ -70,7 +70,7 @@ Serialization is an adapter responsibility, not a domain dependency. Protobuf is
 
 ## 5. Time and arithmetic
 
-Continuous domain time; strong preference for Instant and Duration in domain-facing contracts and relevant state. Alternatives require strong justification; internal representations may differ. No fixed technical tick implied. Select numeric types per computation, documenting alternatives, rationale, precision, supported range, overflow, threshold and conversion behavior, error bounds/limitations and worked examples. Prefer simple analytical solutions, controlled numerical methods where necessary, and justified batching. Evaluate libraries for concrete benefits; no universal solver mandate.
+The [whole-nanosecond decision](https://github.com/bwoester/cold-frontier/issues/286) sets the target economic time grid for continuous work. The current core can still order rational sub-nanosecond events. See [numbers and time](economy-boundaries.md#numbers-and-time) for the observable difference. Prefer `Instant` and `Duration` in domain-facing contracts and relevant state. Alternatives require strong justification. No fixed technical tick is implied. Select numeric types per computation, documenting alternatives, rationale, precision, supported range, overflow, threshold and conversion behavior, error bounds/limitations and worked examples. Prefer simple analytical solutions, controlled numerical methods where necessary, and justified batching. Evaluate libraries for concrete benefits; no universal solver mandate.
 
 Reproducibility, semantic partition independence, resource conservation, correct discrete authorization and settlement, event ordering, faithful restore and justified numerical accuracy are required. Approximate continuous values need not be bit-identical across partitions; specify defensible tolerances and discrete guarantees. Never use tolerance to grant unfunded actions. See the [domain contract](resource-simulation-contract.md).
 
@@ -81,6 +81,8 @@ Business acceptance scenarios have highest priority; preserve accepted rules thr
 Regular build/CI includes bounded correctness and architecture tests; larger generated runs, benchmarks, profiling, load and stress tests separately executable and run as needed. Use #43/#81 and #95 workloads, vary groups, pools, dependencies, economic events and partitions. Coverage diagnostic, no blanket threshold; no timing-based routine CI gate. Concrete tools and commands are planning outputs.
 
 ## 7. Documentation and evolution
+
+Use [Economy mathematics](economy-mathematics.md) to check a proposed production path against the assumptions, cost bounds and counterexamples for each calculation.
 
 Follow [AGENTS.md](../../AGENTS.md). Gameplay and scenarios own rules; architecture describes target vs observed state; ADRs record significant decisions; mathematical documentation explains derivations and examples; package-info/Javadoc document boundaries and contracts, comments explain non-obvious implementation choices. Link instead of duplicating. The [project site](../../frontend/site/README.md) publishes documentation and Storybook together. Interactive explanations of mechanics and algorithms remain a [proposed pilot](https://github.com/bwoester/cold-frontier/issues/148). Keep the core build independent of the site tooling.
 
