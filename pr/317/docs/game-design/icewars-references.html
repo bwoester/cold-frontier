@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IceWars – Historical Inspiration · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../site.css">
+
+
+<script defer src="../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #317 · 34aafb3dba02</div>
+<header><nav><a href="../../">← Cold Frontier</a><a href="../">Docs</a>
+<a href="../../storybook/">Storybook</a><a data-source="doc/game-design/icewars-references.md" href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/game-design/icewars-references.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../index.html#docs:tree">All documents</a><details open><summary>game-design</summary><div><a href="../game-design/icewars-references.html" aria-current="page">IceWars – Historical Inspiration</a></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#documented-background">Documented Background</a>
+<a class="h2" href="#player-recollection--ice-extraction-and-competing-construction-priorities">Player Recollection – Ice Extraction and Competing Construction Priorities</a>
+<a class="h2" href="#drinking-water-and-population">Drinking Water and Population</a>
+<a class="h2" href="#historical-resource-simulation">Historical Resource Simulation</a>
+<a class="h2" href="#historical-buildings-and-headquarters">Historical Buildings and Headquarters</a>
+<a class="h2" href="#reconstructed-historical-units">Reconstructed Historical Units</a>
+<a class="h2" href="#player-recollection--free-construction-minutes">Player Recollection – Free Construction Minutes</a>
+<a class="h2" href="#player-recollection--planetary-construction-queues">Player Recollection – Planetary Construction Queues</a>
+<a class="h2" href="#player-recollection--sitter-login">Player Recollection – Sitter Login</a>
+<a class="h2" href="#player-recollection--specialization-through-genetics">Player Recollection – Specialization Through Genetics</a>
+<a class="h2" href="#player-recollection--galaxies-and-colonization-range">Player Recollection – Galaxies and Colonization Range</a>
+<a class="h2" href="#player-recollection--end-of-round-penguins">Player Recollection – End-of-Round Penguins</a>
+<a class="h2" href="#player-recollection--raids-and-large-wars">Player Recollection – Raids and Large Wars</a>
+<a class="h2" href="#historical-reference--resource-trading-and-its-unlocks">Historical Reference – Resource Trading and Its Unlocks</a>
+<a class="h2" href="#potential-areas-of-inspiration">Potential Areas of Inspiration</a>
+<a class="h2" href="#research-still-open">Research Still Open</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:IceWars – Historical Inspiration"><small data-pagefind-ignore>status: research · type: source-notes</small><h1 id="icewars--historical-inspiration">IceWars – Historical Inspiration</h1>
+<p>The following information comes from historical web sources, supplied materials, and an explicitly identified player's recollections of the original IceWars. Its numbers and mechanics may have changed between IceWars rounds. Cold Frontier's rules are decided separately.</p>
+<p>The <a href="../sources/icewars-catalog.html">source catalog</a> lists the supplied materials and tracks analysis, documentation, and archiving.</p>
+<h2 id="documented-background">Documented Background</h2>
+<ul>
+<li>The game described itself in terms of colonizing planets, competing for resources, ships, research, and increasingly complex construction and technology options. Humor and self-mockery were explicitly part of its identity. <a href="https://www.gamessphere.de/games/icewars">GamesSphere – Game Description</a></li>
+<li>The game ran in real time, with rounds of about 9–12 months according to the overview. <a href="https://www.gamessphere.de/games/icewars">GamesSphere – Overview</a></li>
+<li>Changes to research, aliens and pirates as NPCs, and quests were among the features announced in 2009. <a href="https://gamessphere.de/games/icewars/news/2480_rundenneustart_mit_neuen_features">GamesSphere – Round Restart</a></li>
+<li>In 2008, new players had their own galaxies with protection mechanisms. <a href="https://gamessphere.de/games/icewars/news/1577_neueinsteiger_in_zukunft_mit_mehr_schutz">GamesSphere – New Players</a></li>
+<li>In 2010, an upgrade system for existing ships was described with research prerequisites, construction costs, and time-dependent modifiers. <a href="https://gamessphere.de/games/icewars/news/3565_pimp_my_shuttle_-_aus_alt_mach_neu">GamesSphere – Ship Upgrades</a></li>
+<li>For the ninth round in 2009, the IceWars team reported <strong>several thousand participating players</strong>, exceeding the initial estimate of fewer than 1,000. <a href="https://gamessphere.de/games/icewars/news/2510_erfolgreicher_start_in_die_neunte_runde">GamesSphere – Round Start</a></li>
+</ul>
+<h2 id="player-recollection--ice-extraction-and-competing-construction-priorities">Player Recollection – Ice Extraction and Competing Construction Priorities</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-01. Player recollection without independent confirmation in the supplied XML files. The round or version remains unknown.</p>
+<ul>
+<li>According to the recollection, declining yields affected only ice. Extraction was proportional to ice density. At 15% density the same mines yielded half as much as at 30%.</li>
+<li>Density stayed at or above 5% on ordinary planets and 15% on special ice planets. Extraction remained possible at those floors.</li>
+<li>The starting planet may have started at 30% density. The recollection is uncertain.</li>
+<li>The effect was barely noticeable for months. Players already had hundreds of ice mines by the time shortages became pronounced. Typical responses included building more mines, raiding, and choosing an ice planet for the next colony.</li>
+<li>Multiplying the number of mines would have taken months and displaced construction for research, the military, and the economy. Build time was therefore a major bottleneck.</li>
+<li>In the player's experience, even well-organized players rarely colonized more than six planets. Seven or eight were reported, and some beginners reached four. A hard game limit is unproven.</li>
+</ul>
+<p><strong>Separate supporting sources:</strong></p>
+<ul>
+<li>The <a href="../sources/icewars-catalog.html#inventory">Evo 1 Tech Tree</a> labels the large iron mine under <em>Robotik</em> as <em>gr.Eisenmine</em>. For the larger ice crusher, see <a href="../sources/icewars/analyses/production-buildings.html#which-building-does-a-prerequisite-name">Glace la mine and the diagram comparison</a>.</li>
+<li><a href="../sources/icewars-catalog.html#inventory">Resource Extraction</a> is an earlier redesign. The inspected values make extraction proportional to the relative remaining deposit. An initial density of 1 does not directly imply a planet with 100% absolute ice density. The spreadsheet does not establish the historical formula.</li>
+</ul>
+<p>The resulting Cold Frontier design direction and absence protection goal are in <a href="economy.html#declining-yield-and-time-as-a-resource">Declining Yield and Time as a Resource</a>. The historical numbers remain reference material.</p>
+<h2 id="drinking-water-and-population">Drinking Water and Population</h2>
+<p>The <a href="../sources/icewars-catalog.html#official-xmls-according-to-the-project-owner-iw-01-to-iw-03">resource XML</a> lists water and population separately; a <a href="https://www.mastersforum.de/index.php?page=Thread&amp;postID=352483">2005 forum discussion</a> mentions waterworks and population costs. The archived wiki adds direct historical descriptions (IW-16 and IW-17 in the <a href="../sources/icewars-catalog.html#archived-wiki-articles">source catalog</a>).</p>
+<p><strong>Population (<a href="https://web.archive.org/web/20131106051804/http://doku.icewars.de/index.php/Bev%C3%B6lkerung">Bevölkerung, revision 9766</a>, 2007-07-31).</strong></p>
+<ul>
+<li>Most buildings need workers; ships need crews. Tents provide residents immediately on completion, while houses provide more housing that fills through growth. Growth depends on satisfaction and existing population and stops at housing capacity.</li>
+<li>The article specifies one water unit per 50 residents, without an explicit consumption interval. Insufficient water stops growth; a negative water balance causes population loss until remaining residents can be supplied. The exact interpretation of negative water, partial coverage and timing is not defined.</li>
+<li>Employed residents generate tax income; unemployed residents incur unemployment benefits. The resource display distinguishes free population, total population and housing capacity, and shows hourly growth when space is available.</li>
+<li>Ship construction recruits unemployed residents who then no longer occupy planetary housing; workers trained for buildings remain housed. Few buildings and no ships can be built without free population, according to this revision.</li>
+<li>Crux and Kolpor transport colonists at one cargo resource slot per person. Arrivals without housing disappear. Planet size limits population, reportedly significant mainly for asteroids.</li>
+</ul>
+<p><strong>Water shortage (<a href="https://web.archive.org/web/20131106082327/http://doku.icewars.de/index.php/Wassermangel">Wassermangel, revision 7164</a>, 2006-04-17).</strong> Residents without water suffer a satisfaction reduction of 0.5 until supplied again; the time basis is unspecified. The article describes deaths associated with both lack of water and low satisfaction and mentions deliberate deprivation as a player tactic, without establishing a precise mechanic or formula.</p>
+<p><strong>Interpretation and Cold Frontier relevance.</strong> The <a href="#historical-resource-simulation">production calculation example</a> implies an additional 10 water consumption per hour for 500 additional residents if other rates are unchanged. This corroborates an hourly interpretation of the 1:50 ratio (0.02 water per resident per hour), but the population article alone does not specify the interval and the example is not an explicit general formula. Cold Frontier adopts the historically supported ratio of one unit of drinking water per 50 residents per game hour as its <a href="economy.html#colony-survival-and-critical-supply">confirmed initial balancing</a> (#41). For example, 200 residents require 4 water/h. Autonomous accrual remains #74; population reactions, housing and survival remain #30. Historical satisfaction, tax, employment, immediate tent population and transport behavior are inspiration, not accepted Cold Frontier rules. The two wiki revisions need not describe the same game round.</p>
+<h2 id="historical-resource-simulation">Historical Resource Simulation</h2>
+<p><strong>Source:</strong> <a href="https://web.archive.org/web/20130825045046/http://doku.icewars.de/index.php/Ressourcenproduktionsberechnung">Ressourcenproduktionsberechnung, revision 11971</a>, last edited 2011-06-24 (IW-18).</p>
+<p>The article explicitly distinguishes real-time progression from periodic bulk ticks. A planet's ongoing quantities are materialized on activity rather than persisted each second. It motivates this with an illustrative workload of 5,000 accounts, five to seven planets and eleven resource-display values, plus fleet and construction computations; these are not measured load statistics. The last timestamp, quantity and rate determine the change. The display normally uses two decimal places while internal precision is higher; exact representation is unspecified.</p>
+<ul>
+<li>At 600 iron/h, a stock of 1,000 becomes 1,050 after five minutes. This illustrates elapsed-time calculation.</li>
+<li>Coupled changing rates during absence use the last known rates. The article's example starts at 2,000 residents, housing 2,500, growth 100/h, water stock 1,000 and net water production 20/h. After ten hours without updating, population is capped at 2,500 and water becomes 1,200; the newly calculated net rate is 10/h. The article notes housing would have filled after five hours. This is evidence for stale-rate behavior, not a fully specified population or water formula.</li>
+<li>Credits are player-wide but planet updates may materialize only one planet's contribution. With 1,000 credits and planetary rates +300/h and -100/h, updating the loss-making planet alone after one hour yields 900, then updating the other yields 1,200.</li>
+<li>Satisfaction can similarly retain stale effective values until refresh. Login, sitter activity, scans and raids trigger updates of relevant planets; the colony/resource overview updates all planets.</li>
+<li>Completed buildings contribute starting at their completion time, even during absence: a mine completed three hours before refresh at 20 iron/h contributes 60 iron.</li>
+</ul>
+<p><strong>Comparison, not a claim about historical implementation internals.</strong> Cold Frontier shares the goal of continuous effective-time progression without requiring every quantity to be written every second. Unlike the documented stale-rate approximation, our <a href="../architecture/resource-simulation-contract.html">simulation contract</a> requires advancement subdivision invariance and effective-time settlement. Population-derived rates and shortage reactions are still outstanding (#74, #30). The historical example provides motivation for verifying coupled rates across effective changes, not for copying the approximation or mandating an execution architecture.</p>
+<h2 id="historical-buildings-and-headquarters">Historical Buildings and Headquarters</h2>
+<p><strong>Source:</strong> <a href="https://web.archive.org/web/20131106021056/http://doku.icewars.de/index.php/Geb%C3%A4ude">Gebäude, revision 10204</a>, last edited 2008-02-25 (IW-19). The article distinguishes nine functional groups: observation, population, research, leisure, extraction, storage/bunkers, spaceflight, defense, and economy/administration. It separately discusses special buildings and demolition. Leisure improves satisfaction; some resources (water, ice, oil in the example) need silos, with bunkers protecting against raids, while iron and steel are described as easy to store. Orbital shipyards are described as cheaper for ship construction than planetary yards; armor upgrades increase building durability against bombardment. Some administrative/economic special buildings are required to progress in research. The article's irreverent group descriptions are narrative inspiration. It provides no complete building list, costs, numeric capacities or unlock matrix. Its category structure is a candidate reference for our future catalog, not an adopted classification.</p>
+<p><strong>Source:</strong> <a href="https://web.archive.org/web/20131106113222/http://doku.icewars.de/index.php/Hauptquartier">Hauptquartier, revision 11864</a>, last edited 2010-10-21 (IW-20). This special economy/administration building allows relocation of the player's headquarters and home planet after research named <em>Interstellarem Vordringen</em> in the article. The strategic motivation is that visible player profiles reveal home-planet coordinates, often near valuable unique buildings (e.g. colonization center), scanners and nearby colonies; relocation may mislead enemies but is not guaranteed protection. Genetics and government form can also motivate relocation; the article hints at a government prerequisite beyond barbarism without naming a precise unlock condition. No housing, autonomous water, indestructibility, build cost or timing is documented. The historical headquarters is functionally distinct from Cold Frontier's <a href="economy.html#autonomous-starting-habitat-proposal">proposed autonomous starting habitat</a>. Do not infer the latter's properties or adopt historical headquarters relocation from the name alone.</p>
+<h2 id="reconstructed-historical-units">Reconstructed Historical Units</h2>
+<p>The <a href="../sources/icewars-ships.html">XML unit catalog</a> preserves all 64 export entries with material costs, duration, and <code>baubar</code>. The <a href="../sources/icewars-ship-research.html">research mapping</a> records 37 name-based matches in series B1–B5, one in A2, and 26 units without reliable research evidence. It distinguishes direct research prerequisites, explicit extra fields, selected indirect building requirements, and unknown construction prerequisites. Version and naming conflicts remain visible.</p>
+<p><strong>Historical reference.</strong> Cold Frontier can draw inspiration from these units. The list, costs, and prerequisites have no confirmed status as game rules.</p>
+<h2 id="player-recollection--free-construction-minutes">Player Recollection – Free Construction Minutes</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-02. Recollection of BFM without independent confirmation in the files reviewed. Adoption for Cold Frontier remains open.</p>
+<ul>
+<li>Free construction minutes (Bau-Frei-Minuten, BFM) mainly helped late entrants catch up in an advanced round.</li>
+<li>Players could use a BFM balance to speed up building construction. The difference from normal build time was deducted from that balance.</li>
+<li>The player tentatively recalls that builds could be shortened to a remaining or minimum time of <strong>5 or 15 minutes</strong>. The exact floor and usage are uncertain.</li>
+<li>Awarding, expiry, time of use, refunds on cancellation, interactions with shortages, and use for other order types remain open.</li>
+<li>BFM shows a tracked balance for acceleration. How to model ordinary elapsed time remains a separate question.</li>
+</ul>
+<p>Current construction cost and cancellation rules are in <a href="economy.html#costs-cancellation-and-progress">Costs, Cancellation, and Progress</a>.</p>
+<h2 id="player-recollection--planetary-construction-queues">Player Recollection – Planetary Construction Queues</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-02. The available files have not independently confirmed the recollection. Adoption for Cold Frontier remains open.</p>
+<ul>
+<li>Each planet had its own construction queue.</li>
+<li>The player recalls having resources deducted when the order was queued, before work started.</li>
+<li>The first building used normal cost and time. The second queued building cost <strong>10% more resources and time</strong>.</li>
+<li>Submitting manually after the queue emptied avoided the surcharge. Planning ahead cost more and allowed longer absences without frequent logins.</li>
+<li>Later <strong>genetics options</strong> could add a waiting slot. Base capacity, the exact option, and the number of upgrades remain uncertain.</li>
+<li>Surcharges for later positions (equal, linear, or multiplicative), which resources they affected, and rounding remain open.</li>
+<li>Did an order keep its surcharge when it moved up? How did cancellation or reordering affect other costs and times? Did unstarted orders also receive partial refunds? These details remain open.</li>
+</ul>
+<p><strong>Analysis.</strong> The surcharge gives absence and convenience an economic value. Frequent players can act sooner and save resources and time. On 2026-11-02 Cold Frontier confirmed retaining a surcharge as a design direction. Parameters remain open. See <a href="economy.html#queue-surcharges-and-collaboration">Queue Surcharges and Collaboration</a>.</p>
+<h2 id="player-recollection--sitter-login">Player Recollection – Sitter Login</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-02. Historical recollection without independent confirmation from the supplied files.</p>
+<ul>
+<li>A dedicated sitter login allowed other players to take certain actions in the account they looked after.</li>
+<li>According to the recollection, permissions covered actions inside that account and prevented interactions with other players.</li>
+<li>This made it easier to cover absences and rewarded collaboration and coordination, including through construction queues.</li>
+<li><strong>Project owner's interpretation.</strong> The restriction aimed to prevent one person from using multiple accounts to benefit one another.</li>
+<li><strong>Evidence and analysis.</strong> The exact permissions and enforcement are undocumented. Blocking direct interactions alone cannot establish that the system prevented every kind of multi-account use or indirect benefit.</li>
+<li>Permitted construction and research, visibility of account information, permission management, and restrictions per account remain open.</li>
+</ul>
+<p>Possible relevance for Cold Frontier is described in <a href="economy.html#queue-surcharges-and-collaboration">Queue Surcharges and Collaboration</a>. A sitter system remains open.</p>
+<h2 id="player-recollection--specialization-through-genetics">Player Recollection – Specialization Through Genetics</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-02. Historical recollection without independent confirmation in the files reviewed.</p>
+<p>The project owner recalls that genetics supported specializations, encouraging distinct roles and collaboration between players. Specific options, effects, costs, and switching rules remain unreconstructed. Extraction, shipbuilding, and trade profiles are current Cold Frontier ideas. The historical options are unverified.</p>
+<h2 id="player-recollection--galaxies-and-colonization-range">Player Recollection – Galaxies and Colonization Range</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-03.</p>
+<ul>
+<li>Solar systems reportedly had about 1 to 15 planets. In principle every ship type could travel between systems within a galaxy. The project owner does not recall ships confined to a single solar system.</li>
+<li>Crossing galaxies required specialized research and suitable ships. The INS-03A is remembered as part of this advanced stage. The KISS-01 name “Systemkolonieschiff” alone does not establish a single-system limit.</li>
+<li>The player recalls every fourth galaxy being a chaos galaxy. They had extreme planets with large deposits often concentrated in one resource, plus anomalies such as time distortions and antimatter vortices. The player does not recall whether anomalies affected gameplay.</li>
+<li><strong>Inspiration for Cold Frontier.</strong> Chaos galaxies with extreme deposits and anomalies as narrative elements. Placement and deposit rules remain open. Anomalies currently have no planned simulation effect.</li>
+</ul>
+<h2 id="player-recollection--end-of-round-penguins">Player Recollection – End-of-Round Penguins</h2>
+<p>In the 2026-11-03 project discussion, Benjamin Wöster recalled penguins appearing shortly before the round ended. They spread and multiplied uncontrollably. As harbingers of the apocalypse they were part of IceWars humor. The resource XML lists penguins under ID 8. Timing and effects come from recollection. <a href="../sources/icewars-ships.html#resource-mapping">Resource Mapping</a></p>
+<h2 id="player-recollection--raids-and-large-wars">Player Recollection – Raids and Large Wars</h2>
+<p><strong>Source.</strong> Benjamin Wöster, project discussion on 2026-11-08. Round and version are unknown, and the available files have not independently verified this recollection. Adoption for Cold Frontier remains open.</p>
+<table>
+<thead>
+<tr>
+<th>Conflict</th>
+<th>Recalled conduct and effects</th>
+<th>Recalled role in the game</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raids</td>
+<td>Limited losses of defensive installations and defending and attacking ships. A victorious attacking fleet could steal already extracted planetary resources that bunkers did not protect. The account does not mention destruction of civilian buildings during raids.</td>
+<td>Occurred more often, though they were not an everyday event.</td>
+</tr>
+<tr>
+<td>Large wars</td>
+<td>Large fleets were destroyed and colonies bombarded, destroying buildings. Rebuilding consumed significant resources and game time.</td>
+<td>The project owner recalls this as the largest balancing problem in IceWars because it substantially set back long-term development.</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier blanket statement that costs prevented conflicts applies more specifically to large destructive wars. Raids were an established part of play. Loss limits, loot formulas, cargo limits, and bombardment rules remain unreconstructed.</p>
+<p><strong>Open design question for Cold Frontier.</strong> How can far-reaching wars coexist with the value of long-term development? The project owner has yet to find a satisfactory way to compensate for those losses. See <a href="evolution-and-balancing.html#late-evolution-and-appealing-conflicts">Late Evolution and Conflicts</a>.</p>
+<h2 id="historical-reference--resource-trading-and-its-unlocks">Historical Reference – Resource Trading and Its Unlocks</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IW-02 · <code>handelskurse.xml</code></td>
+<td>The historical IceWars trading-rate export lists buy and sell prices for resources, enables trading for seven resource entries, and includes fee and minimum-quantity fields. The export contains no research or building prerequisites and does not identify the order workflow.</td>
+</tr>
+<tr>
+<td>IW-05 · Evo 1, series A</td>
+<td>The community diagram shows the research <code>Handel</code> at 5,000 research points after <code>Race into Space</code>, with <code>Handelsgesellschaft 1+2</code> and <code>SpacePort</code> in its unlock field.</td>
+</tr>
+<tr>
+<td>IW-11 · Evo 1, series B</td>
+<td>Another community diagram shows <code>Handel</code> at 5,000 research points, with <code>HG 1,2,3</code> and <code>Spaceport</code> in its unlock field. The listed building levels differ from the series A diagram.</td>
+</tr>
+<tr>
+<td>IW-12 and IW-14 · Evo 2 and 4, series B</td>
+<td>The matching building icon appears under <code>interstellare Kommunikation</code> as <code>HG 3,4</code> and under <code>Das hab ich bestellt ??</code> as <code>Handelsg. 5,6</code>. These are additional entries for the trade building.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Open historical question.</strong> The sources establish resource trading and a documented research-to-building path. An official feature or building description that connects a specific <code>Handelsgesellschaft</code> level or a <code>Spaceport</code> to the intergalactic exchange remains unverified. The <a href="../sources/icewars-catalog.html">source catalog</a> records the provenance of the XML and the community diagrams.</p>
+<h2 id="potential-areas-of-inspiration">Potential Areas of Inspiration</h2>
+<ul>
+<li>A deep technology tree and unusual buildings</li>
+<li>Economic side effects of population and social mechanics</li>
+<li>Diplomacy, communities, and alliances</li>
+<li>Asymmetric ships, pirates, quests, and events</li>
+<li>Humor through advisors, event text, and mechanics</li>
+</ul>
+<h2 id="research-still-open">Research Still Open</h2>
+<ul>
+<li>The supplied resource XML includes VV4A. See <a href="../sources/icewars-catalog.html#official-xmls-according-to-the-project-owner-iw-01-to-iw-03">Official XMLs According to the Project Owner</a>. Confirm the original endpoint and game version. The XML does not establish production chains.</li>
+<li>Further building and research dependencies. Some unit mappings are reconstructed. Complete transitive chains, shipyards required for construction, and missing or unreadable later Tech Tree pages remain open.</li>
+<li>Construction, transport, and combat rules by game version.</li>
+</ul>
+<p><strong>Source criteria.</strong> Similar games such as XWars and GalaxyWars are separate sources and cannot establish IceWars rules.</p>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energiemangel and other supply failures · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #317 · 34aafb3dba02</div>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/mechanics/shortages.md" href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/mechanics/shortages.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/mechanics/index.html">Mechanics</a></summary><div><a href="../../../sources/icewars/mechanics/shortages.html" aria-current="page">Energiemangel and other supply failures</a></div></details></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#what-still-works">What still works?</a>
+<a class="h2" href="#where-the-accounts-diverge">Where the accounts diverge</a>
+<a class="h2" href="#which-output-was-halved">Which output was halved?</a>
+<a class="h3" href="#what-if-no-power-arrives">What if no power arrives?</a>
+<a class="h2" href="#observations-that-would-discriminate">Observations that would discriminate</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Energiemangel and other supply failures"><h1 id="energiemangel-and-other-supply-failures">Energiemangel and other supply failures</h1>
+<p><strong>Empty storage alone is a poor test.</strong> The most specific power warning
+requires both zero stored <a href="../resources/energie.html">Energie</a> and negative production on the affected
+planet. It describes failure of research and conversion buildings there.
+The same wiki also reports half production for two other activities.
+It supplies no single factor for the colony. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z60, Z77-80, Z84-90, L154</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a></p>
+<h2 id="what-still-works">What still works?</h2>
+<p>“Direct” means an explicit wiki statement. “Conflict” marks competing
+descriptions. “Open” means the source supplies a normal input or cost
+but no shortage response. A question mark leaves that detail unresolved,
+including whether staff stay assigned. No controlled outage trace
+accompanies these claims.</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Activity</th>
+<th>Remaining output</th>
+<th>Ongoing cost</th>
+<th>Recovery</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty + negative power</td>
+<td>Local research</td>
+<td>None despite displayed FP</td>
+<td>Lab bills?</td>
+<td>Power needed, delay?</td>
+<td>Direct <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z60, Z77-80, Z84-90, L154</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3114 Z2-5, L64</a></td>
+</tr>
+<tr>
+<td>Energiemangel</td>
+<td>Eisenminen, Chemiewerke</td>
+<td>Half</td>
+<td>Power and crew?</td>
+<td>Automatic?</td>
+<td>Direct, threshold? <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a></td>
+</tr>
+<tr>
+<td>Power short or absent</td>
+<td><a href="../resources/stahl.html">Stahl</a>, VV4A, <a href="../resources/wasser.html">Wasser</a></td>
+<td>Impaired or none</td>
+<td>Material and power?</td>
+<td>Check settings</td>
+<td>Conflict <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3114 Z2-5, L64</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z60, Z77-80, Z84-90, L154</a></td>
+</tr>
+<tr>
+<td>Power short</td>
+<td>Ice extraction</td>
+<td>?</td>
+<td>Work and crew?</td>
+<td>?</td>
+<td>Open <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-11, Z15-23, Z25-35</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a></td>
+</tr>
+<tr>
+<td>No <a href="../resources/eisen.html">Eisen</a>, Stahl or <a href="../resources/eis.html">Eis</a></td>
+<td>Corresponding conversion</td>
+<td>?</td>
+<td>Other inputs?</td>
+<td>Buffer or queue?</td>
+<td>Open <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-11, Z15-23, Z25-35</a></td>
+</tr>
+<tr>
+<td>No <a href="../resources/chemische-elemente.html">Chemie</a> or cooling water</td>
+<td>Dependent generators</td>
+<td>?</td>
+<td>Other inputs and mood?</td>
+<td>Can they start cold?</td>
+<td>Open <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-11, Z15-23, Z25-35</a></td>
+</tr>
+<tr>
+<td>Chemie shortage</td>
+<td>Scanner</td>
+<td>Outage</td>
+<td>Secondary draw?</td>
+<td>?</td>
+<td>Direct, type? <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1691 Z6</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4391 Z17, Z22-23</a></td>
+</tr>
+<tr>
+<td>Last Chemie lost during deficit</td>
+<td>Orbital yards</td>
+<td>Current ships finish</td>
+<td>Lifting costs extra</td>
+<td>Player lifts yard</td>
+<td>Direct <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4944 Z4-14</a></td>
+</tr>
+<tr>
+<td>No water distributed</td>
+<td>Residents</td>
+<td>Mood falls, lives at risk</td>
+<td>Demand may fall</td>
+<td>Serve again</td>
+<td>Direct, rate unclear <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3817 Z5-9</a></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="production-display.html">production displays</a>, <a href="water-shortage.html">water and staffing</a>
+and <a href="../scenarios/orbital-recovery.html">orbital recovery</a> for the witnesses behind the exceptions.</p>
+<h2 id="where-the-accounts-diverge">Where the accounts diverge</h2>
+<p>The March 2004 <em>Ressourcen</em> text stresses dependence on power. An October
+edit gives the two-part test. A later link to <em>Energiemangel</em> connects
+the articles. By February 2005 the warning explicitly locates the
+failure on the planet. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0013 Z13-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0237 Z21-26</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0414 Z25-26</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0779 Z25-26</a> The condition persists through
+8498 and the layouts of 11979. The latter was edited in July 2011.
+Its June 2015 capture supplies no new round-specific evidence. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1197 Z87-88</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4471 Z90-91</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4788 Z90-91</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z60, Z77-80, Z84-90, L154</a></p>
+<p>In the May 2008 edits, <em>Fallen</em> (10894) describes no production without
+power, while <em>Energiemangel</em> (10910) qualifies the effect on conversion.
+One possible reading distinguishes total loss from insufficient supply.
+Another is imprecise or obsolete advice. Neither article gives a curve
+or a second threshold. See <a href="conversion.html#which-shortage">earlier versions and manual controls</a>. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3114 Z2-5, L64</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-11, Z15-23, Z25-35</a></p>
+<p><strong>Research has separate gates.</strong> <em>Forschung</em> requires energy in store to
+begin. The FAQ repeats that research fails during Energiemangel.
+Whether an empty, balanced colony can start or continue work stays
+open. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4103 Z2-6, Z9</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1030 Z20-21</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5193 Z22-23</a> Cancelling loses investment and idle FP lapse.
+Neither tells us whether an outage cancels an order, suppresses future
+points alone or affects other planets' contributions. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4103 Z2-6, Z9</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z60, Z77-80, Z84-90, L154</a>
+The building tables illustrate the exposure. The <em><a href="../buildings/kleines-forschungslabor.html">kleines Forschungslabor</a></em>
+pairs 25 FP with 20 energy per hour. <a href="../buildings/area-42-unterirdischer-forschungskomplex.html">Area 42</a> pairs 185 with 380 energy
+and 50 Chemie. The later table also charges <em><a href="../buildings/geheimes-vulkanlabor.html">Geheimes Vulkanlabor</a></em>
+both inputs. No rule assigns priority or states which bill survives an
+interruption. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3470 Z2-5, Z10-11</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5143 Z11-12, Z36-37, Z44-45</a></p>
+<p>The August 2013 edit lies in the <a href="research-penalty.html#how-strong-is-the-dating">final round window</a>.
+It cannot date the outage rule to that round or to XII. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5143 Z11-12, Z36-37, Z44-45</a></p>
+<p><strong>Other consumers.</strong> <em>Startseite</em> names scanner failure through lack of
+Chemie. The <a href="../buildings/flottenscanner.html">Flottenscanner</a> lists 20 Chemie and 25 Energie, <em><a href="../buildings/orbitaler-galaxienscanner.html">orbitaler Galaxienscanner</a></em> lists 50 Chemie. The warning identifies neither model.
+A reservation option explicitly concerns User2User trade in one settings
+account. It cannot establish production reservations or debts. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1691 Z6</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4391 Z17, Z22-23</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0008 Z19-20</a></p>
+<h2 id="which-output-was-halved">Which output was halved?</h2>
+<p><strong>Only two collective terms.</strong> The May and July 2004 texts and revision
+7497 discuss research and conversion. In May 2008 revision 10910 says
+<em>Eisenminen</em> and <em>Chemiewerke</em> produce half as much. The three layouts
+repeat one reading. Neither term links to a model. No round is named. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0083 Z1-5</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0231 Z1-6</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1315 Z1-6</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4149 Z1-6, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5131 Z1-6, L53</a></p>
+<ul>
+<li><strong>Iron.</strong> The <a href="steelworks.html#which-prerequisite-counts">generic definition</a> and the small
+and large mine rows make those tiers plausible. Including the
+separately named iron complex requires another inference. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2999 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-11, Z15-23, Z25-35</a></li>
+<li><strong>Chemicals.</strong> The list names two factories and one factory
+complex. Applying <em>Chemiewerke</em> to any of them is an inference.
+There is no stated extension to ice, moon mines or remote devices. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4113 Z2-11, Z15-23, Z25-35</a></li>
+</ul>
+<p><strong>Half of what?</strong> The sentence concerns output. It does not identify
+the denominator as listed, modified or recently achieved production.
+Halving output does not establish half the work or half the energy debit. A displayed
+rate cannot establish a stock credit. Hold modifiers fixed and compare
+the increment at two different densities to test the reference. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3114 Z2-5, L64</a></p>
+<p><strong>Stored power and supply.</strong> The <a href="https://github.com/bwoester/cold-frontier/issues/289">owner clarification</a>
+adds a condition separate from the wiki evidence. A deficit with usable
+reserves does not trigger halving. An empty store is necessary. Its
+sufficiency is open. Apply these distinctions to each family separately.</p>
+<ul>
+<li>With adequate supply, establish a staffed baseline with free space.
+During a buffered deficit, follow the falling store until it empties.</li>
+<li>At zero stock, balanced inflow can still cover demand. Some inflow
+below demand leaves a shortfall. No inflow leaves the whole demand
+uncovered. Only the latter two fit the negative balance test for
+research and conversion. Neither proves how extractors settle. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5252 Z60, Z77-80, Z84-90, L154</a></li>
+<li>After supply returns, players are advised to restore conversion
+settings and recheck power. For neither family do we know the
+duration, staff retention, pending progress, arrears or restart
+policy. Control separately for <a href="strikes.html">strikes</a>, <a href="water-shortage.html">loss of workers</a>
+and <a href="storage.html">full chemical stores</a>. Iron is reported unlimited. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3333 Z28</a></li>
+</ul>
+<h3 id="what-if-no-power-arrives">What if no power arrives?</h3>
+<p><strong><a href="https://github.com/bwoester/cold-frontier/pull/298#discussion_r5086305987">Owner’s working hypothesis</a>.</strong> With an empty store and no incoming
+power, otherwise eligible extractors could deliver 50% of their
+normally supplied output under otherwise identical conditions.
+Compare each building with its own powered run at the same density,
+staffing and modifiers. Partial supply below demand remains open.
+The <a href="../scenarios/cold-start.html#could-the-factories-power-a-mine-too">startup example</a> tests this alternative.</p>
+<p><strong>Evidence boundary.</strong> Revision 10910 names only the two families
+above. Extending the hypothesis to other extractors, including ice,
+goes beyond that evidence. No Cold Frontier rule follows from this
+hypothesis. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4149 Z1-6, L76</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5131 Z1-6, L53</a></p>
+<h2 id="observations-that-would-discriminate">Observations that would discriminate</h2>
+<p>These are proposed comparisons. No matched before and after balances
+were found in the cited accounts.</p>
+<ol>
+<li>Hold settings, staff, inputs and free storage fixed. Follow a deficit
+through the last stored unit. Contrast zero with balanced inflow,
+an uncovered deficit and zero inflow. Record displayed net, usable
+stock, actual debits, credited goods and FP per planet separately.
+A deficit with reserves never satisfies the explicit two-part test.</li>
+<li>Supply a quarter, then half, then three quarters of demand. Half
+output in the middle case alone fits both a fixed cut and proportional
+operation. Compare individual buildings and exchange their order to
+detect priority. Repeat separately with only iron, steel, ice, water
+or chemicals missing and power held adequate.</li>
+<li>Compare a short interruption with prolonged loss. Deliver one unit,
+then a sustained flow. Watch the first debit, first credit, work in
+progress, other inputs, staffing and any catch-up charge. Repeat
+without touching controls and then with a manual reset. Vary pulse
+spacing to look for delays, restart order or protection against
+repeated stops. A player's advice to buy energy establishes none of
+these policies. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3468 Z1-6, L74</a></li>
+</ol>
+<p><a href="../scenarios/cold-start.html">Generation and cold starts</a> · <a href="storage.html">Storage and offline updates</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Mechanics</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="../analyses/player-shorthand.html">Abkürzungsfimmel and the meaning of player reports</a></li>
+<li><a href="../scenarios/orbital-recovery.html">Chemische Kriegsführung and recovery of orbital yards</a></li>
+<li><a href="ice-extraction.html">Eisabbau and changing Eisdichte</a></li>
+<li><a href="../resources/energie.html">Energie</a></li>
+<li><a href="../analyses/evolution-and-score.html">Evolutionsstufe and Highscore</a></li>
+<li><a href="../scenarios/iron-and-steel.html">From Eisen to Stahl</a></li>
+<li><a href="../buildings/mondbergwerk.html">Mondbergwerk</a></li>
+<li><a href="production-display.html">Produktionsübersicht and Fallen</a></li>
+<li><a href="../analyses/production-buildings.html">Reading the Liste von Förderungsgebäuden</a></li>
+<li><a href="../scenarios/cold-start.html">Starting a colony without power or fuel</a></li>
+<li><a href="conversion.html">Umwandlung from input to output</a></li>
+<li><a href="water-shortage.html">Wassermangel from the store to the workforce</a></li>
+<li><a href="../analyses/resource-quantities.html">What counted as a resource in IceWars?</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inactivity and removal of accounts · Cold Frontier</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../../../site.css">
+
+
+<script defer src="../../../pagefind/pagefind-ui.js"></script>
+
+</head><body><div style="background:#13243a;color:white;font:12px monospace;padding:3px;text-align:center">PR #317 · 34aafb3dba02</div>
+<header><nav><a href="../../../../">← Cold Frontier</a><a href="../../../">Docs</a>
+<a href="../../../../storybook/">Storybook</a><a data-source="doc/sources/icewars/mechanics/inactivity.md" href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/mechanics/inactivity.md">Source ↗</a></nav></header>
+<div data-pagefind-ui aria-live="polite"></div>
+<main class="reader"><aside>
+<details open class="documents" id="docs:tree"><summary>Documents</summary><nav aria-label="Documents"><a href="../../../index.html#docs:tree">All documents</a><details open><summary><a href="../../../sources/index.html">Historical Sources</a></summary><div><details open><summary><a href="../../../sources/icewars/index.html">IceWars encyclopedia</a></summary><div><details open><summary><a href="../../../sources/icewars/mechanics/index.html">Mechanics</a></summary><div><a href="../../../sources/icewars/mechanics/inactivity.html" aria-current="page">Inactivity and removal of accounts</a></div></details></div></details></div></details></nav></details>
+<details open><summary>On this page</summary><a class="h2" href="#which-loss-of-access">Which loss of access?</a>
+<a class="h2" href="#did-a-sitter-keep-an-account-alive">Did a sitter keep an account alive?</a></details>
+</aside>
+<script>
+addEventListener('DOMContentLoaded', () => new PagefindUI({
+  baseUrl: new URL('../../../', location.href).pathname,
+  showImages: false,
+  translations: { placeholder: 'Search docs' }
+}))
+const menu = document.querySelector('.documents')
+if (matchMedia('(max-width:760px)').matches)
+  document.querySelectorAll('aside > details').forEach(d => d.open = d === menu && location.hash === '#docs:tree')
+menu.addEventListener('toggle', () => {
+  if (!menu.open) return
+  const current = menu.querySelector('[aria-current]')
+  if (current.offsetTop + current.offsetHeight > menu.clientHeight)
+    menu.scrollTop = current.offsetTop + current.offsetHeight - menu.clientHeight
+})
+</script>
+<article data-pagefind-body data-pagefind-meta="title:Inactivity and removal of accounts"><h1 id="inactivity-and-removal-of-accounts">Inactivity and removal of accounts</h1>
+<p>Did an account vanish by request, sanction or lack of activity?
+Check <a href="sitters.html">who logged in</a> and the separate rules
+for <a href="account-access.html#what-did-logout-change">switching accounts</a>.</p>
+<h2 id="which-loss-of-access">Which loss of access?</h2>
+<ul>
+<li><strong>Owner request.</strong> Both <em>Account löschen</em> edits require following
+the instructions for deletion to take effect. The August 2007 edit
+retains the settings wording and adds <em>Administration</em> as parent.
+The older menu and the revised menus support that distinction. The
+later captured administration index cannot confirm the exact screen
+on the edit date. No grace period or rule for pending work is
+stated. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2414 Z1</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2865 Z1-2</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2627 Z1-3</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4908 Z1-3</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5105 Z1-2</a></li>
+<li><strong>Suspension.</strong> In revision 5876 of <em>Aaaargh! Ich wurde gesperrt!
+Wieso nur?</em> the player sees a reason instead of the start page.
+Insults can mean one or two weeks through to permanent suspension,
+generally shorter for forum offences. For an in-game insult the
+writer requires a forum apology accepted by the injured party to
+lift the ban. Severe cases can lead directly to deletion. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3125 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4143 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5029 Z1-6, Z7-14, Z15-22, Z23-27</a></li>
+<li><strong>Different consequences.</strong> That guide expects suspension followed
+by deletion for <em>Multi</em>, prolonged sitting or substituting via normal
+login, with little prospect of reversal. It describes immediate
+suspension for automatic game actions or attempted database reading
+without stating deletion in those cases. <em>Multi</em> warns that all
+affected accounts can be deleted without warning. These accounts
+supply no reliable interval between sanction and removal. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3125 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4143 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5029 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0758 Z1-5</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2482 Z1-8, Z9-13, Z14-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3354 Z1-6, Z7-15, Z16-20</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4059 Z1-6, Z7-16, Z17-21</a></li>
+</ul>
+<p>All three copies of 5876 show the same text despite the displayed
+edit crossing midnight on 5–6 June 2005. Revision 11603 of <em>Multi</em>
+was captured in July 2009 without an edit date. None of these dates
+establishes which version applied during XII. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3125 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4143 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5029 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4059 Z1-6, Z7-16, Z17-21</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5226 Z6-15</a></p>
+<h2 id="did-a-sitter-keep-an-account-alive">Did a sitter keep an account alive?</h2>
+<p><strong>The answer changes in the text.</strong> Hold the owner's last full login
+fixed and let a sitter log in alone a week later. At the two-week
+boundary, the full-login reading still leaves the account exposed.
+Under the later login reading the qualifying gap would be only a week
+if this event counts. There is no paired deletion log or exact cutoff
+time. These are predictions from the wording. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2635 Z1-17, L63</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3171 Z1-17, L63</a></p>
+<table>
+<thead>
+<tr>
+<th>Evidence by edit</th>
+<th>Reported 14-day test</th>
+<th>What differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>September 2004</td>
+<td>Intended continuous removal, reportedly run manually at irregular intervals. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0183 Z1-9, L39</a></td>
+<td>Eligibility could precede deletion.</td>
+</tr>
+<tr>
+<td>February 2005</td>
+<td>Described as automatic every day. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0562 Z1-9, L39</a></td>
+<td>A daily pass still gives no exact hour.</td>
+</tr>
+<tr>
+<td>March 2005 and June 2007</td>
+<td>Described as always active. Explicit absence of a <em>Full-Login</em>. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1001 Z1-16, L36</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1144 Z1-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2635 Z1-17, L63</a></td>
+<td>A sitter login is a different mode.</td>
+</tr>
+<tr>
+<td>August 2008 and September 2011</td>
+<td>Absence of login. Explicitly drops the full-login requirement and points to <em>Urlaubsmodus</em>. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3171 Z1-17, L63</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3184 Z1-17, L68</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3523 Z1-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4677 Z1-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4915 Z1-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5222 Z1-17, L47</a></td>
+<td>Supports a sitter login counting. The 2014 capture Q5222 still carries the 2011 edit. No precise change date or proof for XII.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three different clocks.</strong> The later <a href="account-access.html#what-did-logout-change">return rule</a> applies to the
+player changing full accounts. Inactivity concerns the account's
+qualifying logins. A third limit concerns the owner's absence.
+The 2005 sanctions guide lists prolonged
+sitting beyond two to three weeks and using ordinary login for someone
+else as risks of suspension followed by deletion. Later <em>Multi</em> accounts
+describe a maximum 14-day tolerated owner absence with a sitter, longer
+absences requiring vacation mode. Predominantly sitter-run accounts
+risk suspension. The short absence needs no special registration.
+The earlier two-to-three-week warning persists in the November 2006
+<em>Multi</em> edit. No fraction defines predominant use and no passage says
+that one visit resets all three clocks. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0758 Z1-5</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2482 Z1-8, Z9-13, Z14-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3125 Z1-6, Z7-14, Z15-22, Z23-27</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3354 Z1-6, Z7-15, Z16-20</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4059 Z1-6, Z7-16, Z17-21</a></p>
+<p>For the separate exception during leave, see <a href="vacation.html#what-continued-during-urlaubsmodus">Urlaubsmodus</a>.</p>
+<p><strong>Who else notices?</strong> The script descriptions report lost raid targets,
+large apparent rank gains for some low scorers and newcomers entering
+galaxies. They describe a name displaced for one ranking interval
+(04:00 to 16:00 or the reverse). This wording survives alongside a
+changed <a href="../analyses/highscore.html">Highscore display</a>. It cannot date deletion,
+prove replacement at the same coordinates or explain the fate of
+already dispatched fleets. <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0183 Z1-9, L39</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q0562 Z1-9, L39</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1001 Z1-16, L36</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q1144 Z1-16</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q2635 Z1-17, L63</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3171 Z1-17, L63</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3184 Z1-17, L68</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q3523 Z1-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4677 Z1-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q4915 Z1-17</a> <a href="https://github.com/bwoester/cold-frontier/blob/34aafb3dba02d933390406baee76ad9c98fcc708/doc/sources/icewars/sources.csv" data-source="doc/sources/icewars/sources.csv">Q5222 Z1-17, L47</a></p>
+<p><a href="../index.html">IceWars</a> › <a href="index.html">Mechanics</a></p>
+<p><strong>Referenced by</strong></p>
+<ul>
+<li><a href="sitters.html">Accountsitter and delegated permissions</a></li>
+<li><a href="../analyses/highscore.html">Highscore-Spieler and what counted</a></li>
+<li><a href="account-access.html">Registration, logins and switching accounts</a></li>
+<li><a href="vacation.html">Urlaubsmodus and incoming fleets</a></li>
+<li><a href="../history/wiki-navigation.html">What can Hauptseite tell us about play?</a></li>
+</ul>
+
+<a data-pagefind-ignore href="#">↑ Back to top</a></article></main></body></html>
