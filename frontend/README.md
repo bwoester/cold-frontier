@@ -15,8 +15,10 @@ The figures are illustrative. No backend or account is required.
 
 Open **Kolonie → Frosthafen → Normalbetrieb** for the game dashboard.
 **Navigation → ColonyNavigation → Cold Frontier** isolates the same menu.
-The three groups alternate left, right and left. On phones, use **Spielmenü**
-and press Escape to close it. Select Ignis Prime and open
+One HoloCard holds the wordmark, native colony picker and three groups of
+links aligned left, right and left. The sticky phone header keeps the status
+visible with **Spielmenü** closed. Escape and route selection close the menu
+and return focus to the toggle. Select Ignis Prime and open
 **Flotten verwalten** for the compact table. The other destinations
 are placeholders. Storybook uses in-memory routing. In the app, open `/game`
 or `/game/fleet` directly. Colony selection lasts while the dashboard is mounted.
@@ -61,9 +63,11 @@ on dark surfaces. Apply `text-muted` for context. Reuse
 [ProductionRate](src/components/protected/ProductionRate.vue) for signed
 hourly rates and `text-warning` for deficits.
 The shared gap and padding steps are two, three and four quarter-rem units
-(`--cf-tight`, `--cf-gap`, `--cf-pad`). The menu uses the tight step. Comparing
-8, 10 and 12 px at the default font size kept every entry on one line with
-the same hit area. The tight step also groups icons and labels in game actions.
+(`--cf-tight`, `--cf-gap`, `--cf-pad`). Use the tight step around group
+dividers and the middle step between menu icons and labels. Keep targets
+at least 44 px tall on phones and 40 px on desktop at the default font size.
+The outer inset and gap between navigation and colony displays use the
+same 16 px step in both layouts.
 
 Use `gap-inset` between neighbouring HoloCards to give both halos room.
 In Frosthafen the active job and timer use the panel's body type. Fleet
@@ -95,9 +99,11 @@ dividers sit in the column gaps. Narrow columns use normal case and spacing
 so wider system fonts leave room for the rate.
 
 The parent chooses the frame. [ColonyOverview](src/components/protected/ColonyOverview.vue)
-places one HoloCard around the colony name and ResourcePanel, followed by
-the full-bleed panorama, construction and fleets. Management pages put the
-same ResourcePanel directly below the page heading without a HoloCard.
+keeps the colony name, capacity caption and ResourcePanel in one HoloCard
+at the top of every colony page. The overview adds the full-bleed panorama,
+construction and fleets below. Other routes start their own content with
+a section heading below the stocks. Check [Flotten](http://localhost:6006/?path=/story/kolonie-frosthafen--flotten)
+under the same local light.
 
 The [Frosthafen stories](src/components/protected/ColonyOverview.stories.ts)
 use the same composition as the game. Compare [four stocks](http://localhost:6006/?path=/story/kolonie-frosthafen--normalbetrieb)
@@ -131,9 +137,10 @@ Use this checklist when implementing or reviewing display content.
    and [attack lighting](http://localhost:6006/?path=/story/kolonie-frosthafen--lager-puls).
    Check labels, icons, quantities, meters, borders, surfaces and hourly
    rates, including water (+40/h), ice (+120/h), chips (0/h) and tools (−12/h).
-3. **Check what stays stable.** Deficits, warnings, selection and keyboard
-   focus retain their colours. Check an independent sibling in the playground.
-   Follow the fleet link to confirm the management view has its own palette.
+3. **Check what stays stable.** Deficits, warnings, unrelated selection and
+   keyboard focus retain their colours. Check an independent sibling in the
+   playground. Follow the fleet link and check the same stock frame, light
+   and readings above the table.
 
 In the PR, link the story you checked and record what changed, what stayed
 stable and any gaps. For regressions, follow the [browser checks](site/displays.mjs)
@@ -152,16 +159,31 @@ panorama, starfield, glow, translucent navigation and gradients separately.
 [static red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm)
 and [pulsing red](http://localhost:6006/?path=/story/kolonie-frosthafen--angriffsalarm-puls)
 with the same four readings. Water stays at −60/h in the warning colour.
-Reserve `--cf-attack` for an attack on the player's own colony. The four
-displays share the light. Only the halos pulse. Reduced motion keeps the
-peak intensity and stops the stars.
+
+**[Imperium](http://localhost:6006/?path=/story/kolonie-frosthafen--imperium).**
+The navigation shows `--cf-attack` while any owned colony is under attack.
+Only the viewed colony sets the light for stocks and page content. Start on
+safe Frosthafen, select **⚠ Angriff · Ignis Prime** and open **Flotten**.
+Switch to Verdant Echo. In Controls enable the second target and clear them
+one by one. The header names one target, counts multiple colonies and clears
+after the last attack. Prefixes affect the displayed options only. Keep the
+native values and the user's selection stable.
+
+**Puls** synchronises illuminated red frames across both areas, including
+newly mounted cards. Only the halos pulse. Reduced motion keeps peak intensity
+and stops the stars. Attacks are Storybook fixtures. Detection and notifications
+remain in [#311](https://github.com/bwoester/cold-frontier/issues/311), the
+game's lighting preference in [#304](https://github.com/bwoester/cold-frontier/issues/304).
 See [synchronisation](src/components/protected/holoCard/README.md#motion)
 and [manual profiling](site/README.md#profile-the-halo-pulse).
 
 **Deliberate distinctions**
 
 - Links, selection and gains share the Ice hue through independent roles.
-  The selected row has a fill and inner edge. The white keyboard focus
+  Only the navigation changes its selection under alarm. Use the local
+  interactive highlight for the bold label and icon, the accent for the
+  solid side marker and translucent red for the fill. Hover brightens
+  the fill without underlining the current link. The white keyboard focus
   outline sits outside, even on the selected row. Reserve `text-ice` for
   decoration that is always ice blue. Public buttons use a dark opaque blue for light text.
   The lighter `text-brand` serves the wordmark and attributions on dark surfaces.

@@ -41,20 +41,25 @@ async function startTrace() {
 
 async function sample(mode, scrolling, sheet) {
   await sheet.evaluate((tag, mode) => {
-    const group = document.querySelector('.emergency-light')
     tag.sheet.disabled = mode !== 'before'
-    group.classList.toggle('frosthafen-pulse', mode === 'before')
-    group.classList.toggle('holo-pulse', mode === 'after')
+    for (const group of document.querySelectorAll('.emergency-light')) {
+      group.classList.toggle('frosthafen-pulse', mode === 'before')
+      group.classList.toggle('holo-pulse', mode === 'after')
+    }
     window.scrollTo(0, 0)
   }, mode)
   await page.waitForTimeout(1000)
   // Never poll computed styles during the measurement.
   const animations = await page
     .locator('.emergency-light')
-    .evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.effect.pseudoElement))
+    .evaluateAll((groups) =>
+      groups.flatMap((el) =>
+        el.getAnimations({ subtree: true }).map((a) => a.effect.pseudoElement),
+      ),
+    )
   assert.deepEqual(
     animations,
-    { steady: [], before: [null], after: Array(4).fill('::before') }[mode],
+    { steady: [], before: [null, null], after: Array(5).fill('::before') }[mode],
   )
   const stop = trace && (await startTrace())
   const start = await metrics()
@@ -100,15 +105,17 @@ try {
   await page.goto(
     new URL('iframe.html?viewMode=story&id=kolonie-frosthafen--lager-puls', base).href,
   )
-  await page.locator('.holo-pulse').waitFor()
+  await page.locator('.holo-pulse').first().waitFor()
   assert.equal(await page.locator('dl[aria-label="Ressourcen"] progress').count(), 12)
   await page.locator('.stars').waitFor()
-  const sheet = await page.addStyleTag({ path: baseline })
+  const sheet = await page.addStyleTag(
+    baseline ? { path: baseline } : { content: '/* no historical baseline */' },
+  )
   console.log({ chromium: browser.version(), viewport, duration, trace })
   // Rotate order across runs to distribute warm-up and load effects.
-  const modes = ['steady', 'before', 'after']
+  const modes = baseline ? ['steady', 'before', 'after'] : ['steady', 'after']
   for (let run = 1; run <= (trace ? 1 : 3); run++) {
-    for (const scrolling of [false, true]) {
+    for (const scrolling of process.env.SCROLL_ONLY === '1' ? [true] : [false, true]) {
       for (const mode of modes) {
         console.log(
           JSON.stringify({ run, scrolling, mode, ...(await sample(mode, scrolling, sheet)) }),

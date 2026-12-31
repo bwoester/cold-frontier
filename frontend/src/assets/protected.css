@@ -1,16 +1,43 @@
 @layer components {
+  /* The parent sets the scope of an alarm. Each HoloCard resolves its own light. */
+  .emergency-light {
+    --cf-holo-light: var(--cf-attack);
+    --cf-holo-strength: 100%;
+  }
+
   .game-field {
-    @apply rounded-md border border-line bg-night p-tight text-sm text-interactive;
+    @apply min-h-11 rounded-lg border bg-surface px-panel py-tight text-ellipsis text-base text-interactive md:text-sm;
+    border-color: color-mix(in srgb, var(--cf-interactive) 50%, transparent);
     color-scheme: dark;
   }
 
   .game-link {
-    @apply flex min-h-10 items-center gap-tight p-tight text-sm font-medium;
+    @apply flex min-h-11 items-center gap-panel rounded-lg px-panel py-tight text-sm font-medium md:min-h-10;
     @apply motion-safe:transition-colors hover:bg-interactive/10 hover:text-interactive;
   }
 
+  .game-link svg {
+    @apply shrink-0 text-muted;
+  }
+
+  .game-link:is(:hover, [aria-current]) svg {
+    color: currentColor;
+  }
+
   .game-link[aria-current='page'] {
-    @apply bg-selection/15 text-selection inset-ring inset-ring-selection/60;
+    @apply relative bg-selection/15 font-bold inset-ring inset-ring-selection/60 hover:bg-selection/25;
+    color: var(--selected-label, var(--cf-selection));
+  }
+
+  /* Mirror the current page marker with the group's icons. */
+  .game-link[aria-current='page']::before {
+    content: '';
+    @apply absolute left-0 h-5 w-1 rounded-full;
+    background: var(--selected-marker, var(--cf-selection));
+  }
+
+  .game-link.flex-row-reverse[aria-current='page']::before {
+    @apply right-0 left-auto;
   }
 
   .game-action {

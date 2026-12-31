@@ -29,6 +29,13 @@ The parent decides when to change the light. Each card resolves the inputs
 (defaults `--cf-ice` and 45%) to local design roles for its entire subtree.
 An unframed sibling keeps the document palette.
 
+[ProtectedLayout](../ProtectedLayout.vue) sets the empire light on the
+navigation and the viewed colony's light on the main area independently.
+[ColonyNavigation](../ColonyNavigation.vue) scopes the current page treatment
+to its own links. Under alarm the label and icon use the interactive highlight,
+the side marker uses the local accent and the background uses the local light.
+All other selections and the white focus outline retain their own roles.
+
 - Inherit text or use `text-foreground`, `text-muted`, `cf-label` and
   `text-accent`. SVG icons use `currentColor`. Avoid literal hues and
   `text-ice` for neutral information.

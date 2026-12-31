@@ -47,9 +47,10 @@ export async function expectSynchronousPulse(group, seconds = 5) {
 
 // Read real descendants, including both sides of each progress bar and the divider.
 export async function checkProjection(story, count, attack) {
-  const cards = story.locator('.holo-card')
+  const cards = story.locator('main .holo-card')
   await expect(cards).toHaveCount(4)
-  await expect(cards.locator('.holo-card')).toHaveCount(0)
+  await expect(story.locator('aside .holo-card')).toHaveCount(1)
+  await expect(story.locator('.holo-card .holo-card')).toHaveCount(0)
   await expect(cards.first().getByText('Frosthafen · Lager')).toBeVisible()
   // The stocks lead straight into the panorama, with no separate notice or disclosure.
   await expect(story.locator('.holo-card:first-child + .holo-card.flush')).toHaveCount(1)
@@ -75,7 +76,7 @@ export async function checkProjection(story, count, attack) {
   expect(overlay).toMatchObject({ flush: true, cornersAbove: true })
   expect(overlay.lines).toContain('repeating-linear-gradient')
   expect(overlay.tint).not.toBe('rgba(0, 0, 0, 0)')
-  const frames = await cards.evaluateAll((els) =>
+  const frames = await story.locator('.holo-card').evaluateAll((els) =>
     els.map((el) => {
       const css = getComputedStyle(el)
       const halo = getComputedStyle(el, '::before')
@@ -88,7 +89,7 @@ export async function checkProjection(story, count, attack) {
       ]
     }),
   )
-  expect(frames).toEqual(Array(4).fill(frames[0]))
+  expect(frames).toEqual(Array(5).fill(frames[0]))
   expect(frames[0].slice(-2)).toEqual(['none', '1'])
 
   const light = await story
@@ -292,14 +293,15 @@ export async function checkDisplays(page, story, mobile, capture) {
   let ice
   for (const scenario of ['lager', 'lager-puls', 'kennzahlen']) {
     await page.goto('storybook/?path=/story/kolonie-frosthafen--' + scenario)
-    await expect(cards).toHaveCount(4)
+    await expect(cards).toHaveCount(5)
     if (mobile) await page.setViewportSize({ width: 320, height: 844 })
     const projection = await checkProjection(story, 12, scenario === 'lager-puls')
     const rates = projection.readings.map((row) => row.rate)
     expect(rates).toEqual(expect.arrayContaining(['+40/h', '+120/h', '0/h', '-12/h']))
-    await expect(cards.first().locator('progress')).toHaveCount(12)
+    const stocks = story.locator('main .holo-card').first()
+    await expect(stocks.locator('progress')).toHaveCount(12)
     for (const title of ['Kolonie', 'Spielerkonto']) {
-      await expect(cards.first().locator('dl[aria-label="' + title + '"]')).toHaveCount(
+      await expect(stocks.locator('dl[aria-label="' + title + '"]')).toHaveCount(
         scenario === 'kennzahlen' ? 1 : 0,
       )
     }
@@ -308,7 +310,7 @@ export async function checkDisplays(page, story, mobile, capture) {
     else if (scenario === 'lager-puls') {
       expectRelit(ice, projection)
       await page.emulateMedia({ reducedMotion: 'no-preference' })
-      await expectSynchronousPulse(story.locator('.holo-pulse'))
+      await expectSynchronousPulse(story.locator('main').locator('..'))
       await page.emulateMedia({ reducedMotion: 'reduce' })
     } else expect(projection).toEqual(ice)
     if (mobile) {

@@ -95,7 +95,11 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
       </div>
 
       <p class="cf-compact">
-        Rot ist dem Angriff auf die eigene Kolonie vorbehalten. Vergleiche dieselben Vorräte im
+        Die Navigation zeigt Angriffe im ganzen
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--imperium"
+          >Imperium</a
+        >. Nur wenn die gewählte Kolonie betroffen ist, leuchten auch ihre Anzeigen rot. Vergleiche
+        dieselben Vorräte im
         <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--normalbetrieb"
           >Normalbetrieb</a
         >, bei
@@ -282,9 +286,12 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         <a class="cf-link" target="_top" href="./?path=/story/kolonie-resourcepanel--frosthafen"
           >ResourcePanel</a
         >
-        trennt die Vorräte durch feine Linien. Die Übersicht setzt eine HoloCard um die gesamte
-        Gruppe. In der Flottenansicht steht dieselbe Gruppe direkt auf dem Seitenhintergrund.
-        Vergleiche
+        trennt die Vorräte durch feine Linien. Eine HoloCard fasst Koloniename, Kapazitätshinweis
+        und alle Vorräte zusammen. Sie bleibt auf jeder Kolonieseite an derselben Stelle, auch über
+        den
+        <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--flotten"
+          >Flottenbewegungen</a
+        >. Vergleiche
         <a class="cf-link" target="_top" href="./?path=/story/kolonie-frosthafen--lager"
           >zwölf Vorräte</a
         >
@@ -362,8 +369,8 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
         „Spielmenü“ die Navigation. Bewege den Zeiger über die Links oder nutze Tab und Umschalt +
         Tab für den Fokusring.
       </p>
-      <div class="flex flex-col gap-3 md:flex-row">
-        <ColonyNavigation v-model="colony" />
+      <div class="flex flex-col gap-inset md:flex-row">
+        <ColonyNavigation v-model="colony" class="md:w-56 md:shrink-0" />
         <div class="min-w-0 flex-1 space-y-4">
           <ColonyOverview :colony="colony" />
           <p class="text-sm text-muted">
@@ -375,9 +382,10 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             <h3 class="cf-label">Zustände im Spiel</h3>
             <RouterLink class="cf-link" to="/game">Zur Übersicht</RouterLink>
             <p class="text-sm text-muted">
-              <code>game-link</code> markiert die aktive Seite mit einer Innenkontur. Der weiße
-              Fokusring liegt außen. Bei Hover erhalten Menü und <code>game-action</code> eine
-              Fläche, <code>cf-link</code> eine Unterstreichung.
+              <code>game-link</code> zeigt die aktive Seite in Fettschrift mit einem Balken am Rand
+              der Gruppe. Bei Alarm leuchten Text und Symbol zartrosa, der Balken hellrot. Bei Hover
+              wird die Fläche heller. Der weiße Fokusring liegt außen. Nur
+              <code>cf-link</code> erhält eine Unterstreichung.
             </p>
             <label class="flex flex-wrap items-center gap-3 text-sm">
               <select disabled class="game-field">
@@ -400,8 +408,9 @@ const sections = ['Farben', 'Typografie', 'Abstände', 'Flächen', 'Interaktion'
             </div>
             <p class="text-sm text-muted">
               <code>btn-primary</code> und <code>btn-secondary</code> heben sich bei Hover nur an,
-              wenn Bewegung erlaubt ist. Im Pulsmodus leuchten die Ränder der vier HoloCards
-              synchron im Fünf-Sekunden-Takt. Bei reduzierter Bewegung leuchten sie durchgehend rot.
+              wenn Bewegung erlaubt ist. Im Pulsmodus leuchten die Ränder aller betroffenen
+              HoloCards synchron im Fünf-Sekunden-Takt. Bei reduzierter Bewegung leuchten sie
+              durchgehend rot.
             </p>
           </div>
           <div class="cf-inset p-3">

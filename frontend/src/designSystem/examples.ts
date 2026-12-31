@@ -88,10 +88,10 @@ export const buildingRoles = {
 
 export const spacing = [
   ['--cf-unit', 'w-(--cf-unit)', 'Grundschritt'],
-  ['--cf-tight', 'w-tight', 'Symbol und Text · gap-tight'],
-  ['--cf-gap', 'w-panel', 'Gruppen · gap-panel'],
-  ['--cf-pad', 'w-inset', 'Innenabstand · p-inset, gap-inset'],
-  ['p-5', 'w-5', 'Spielfläche ab lg'],
+  ['--cf-tight', 'w-tight', 'Menügruppen · my-tight'],
+  ['--cf-gap', 'w-panel', 'Menüsymbol und Text · gap-panel'],
+  ['--cf-pad', 'w-inset', 'Spielfläche und Karten · p-inset, gap-inset'],
+  ['px-5', 'w-5', 'Panorama'],
   ['p-6', 'w-6', 'Anmeldung'],
   ['p-8', 'w-8', 'Anmeldung ab sm'],
   ['p-12', 'w-12', 'Anmeldung ab lg'],
